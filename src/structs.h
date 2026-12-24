@@ -630,7 +630,9 @@ typedef char bool; /**< Technically 1 signed byte; vals should only = TRUE or FA
 #endif /* C23 and later provide bool as a keyword. */
 #endif
 
-#if !defined(CIRCLE_WINDOWS) || defined(LCC_WIN32)	/* Hm, sysdep.h? */
+/* The full windows.h has a byte of its own, which is unsigned.
+ * WIN32_LEAN_AND_MEAN leaves it out, so the game's type is the same everywhere. */
+#if !defined(CIRCLE_WINDOWS) || defined(LCC_WIN32) || defined(WIN32_LEAN_AND_MEAN)
 typedef signed char byte; /**< Technically 1 signed byte; vals should only = TRUE or FALSE. */
 #endif
 

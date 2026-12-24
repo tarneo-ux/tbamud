@@ -1,21 +1,39 @@
-Updated: Apr 2025
-                 Compiling CircleMUD under Microsoft Windows XP
-                     using Microsoft Visual C++ 2022 (8.0)
-
-### Overview
-This guide describes how to build TbaMUD in the Visual Studio through the new experimental CMake environment.
+Updated: Dec 2026
+                 Compiling tbaMUD under Microsoft Windows
+                     using Visual Studio 2022
 
 ### Prerequisites
-* [Visual Studio 2022+](https://visualstudio.microsoft.com/ru/vs/)
-* [CMake 3.27+](https://cmake.org/)
+* Visual Studio 2022 with the "Desktop development with C++" workload, which
+  includes CMake.
+* A MUD client such as Mudlet, or PuTTY set to "Telnet".
 
-### Build Steps
-1. Goto the folder `src` and copy `conf.h.win` to `conf.h`.
+### Build in Visual Studio
+1. File > Open > Folder, and pick the folder that holds CMakeLists.txt.
+2. Wait for "CMake generation finished" in the Output window.
+3. Build > Build All.
 
-2. Run this command in the root folder:
+### Or build from a "Developer PowerShell for VS 2022" prompt
 
     cmake -B build -S . -G "Visual Studio 17 2022"
+    cmake --build build --config Release
 
-3. Open `build/circle.sln` in Visual Studio.
+This also makes a solution file in build\. Open it in Visual Studio if you want
+to start the game in the debugger with F5.
 
-4. Compile and run.
+### Run
+Start the game from the folder that holds lib\, not from inside bin\:
+
+    bin\circle.exe
+
+When the log says "Entering game loop", connect your client to localhost,
+port 4000. The first character you create is the implementor.
+
+### Notes
+* Do not copy conf.h.win to src\conf.h, as older instructions said to. CMake
+  makes conf.h itself, and a copy in src\ would override it.
+* Passwords are stored as the same hashes as on Linux (src/win32), so player
+  files can move between Windows and Linux.
+* The "copyover" command does not work on Windows. Use "shutdown" and start
+  the game again.
+* The unit tests and the rebuildIndex, rebuildMailIndex and sign tools are not
+  built on Windows.

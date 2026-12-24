@@ -14,7 +14,12 @@ instructions below for the platform you are building on.
 CMake builds can be configured either from the command line, or from one of
 CMake's GUIs. 
 
-NOTE: The current CMakeLists.txt only supports linux.
+CMakeLists.txt supports Linux and Windows. For Windows, see README.MSVC2022.
+On Fedora, install the tools first:
+
+```shell
+$ sudo dnf install gcc make cmake libxcrypt-devel
+```
 
 # Configuring
 
