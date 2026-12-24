@@ -8,8 +8,8 @@ disheveled and hanging in strands about her pale, milky shoulders.  Her face, a
 mask of pain and anguish, is contorted and crazed.
 ~
 254076 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 9
 E
@@ -22,8 +22,8 @@ A hulking knight with a blackened, charred skull and glowing eyes assaults you.
 is well over six feet in height, weighing more than three hundred pounds.
 ~
 188540 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 12
 E
@@ -36,8 +36,8 @@ A mass of shadows and teeth comes flying directly for you!
 insubstantial, especially here within the Maw.
 ~
 123000 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 8
 E
@@ -50,8 +50,8 @@ A beautiful young female swims your way, a wicked smile upon her clear lips.
 is truly beautiful, however not in any way sweet.
 ~
 254072 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 1
 E
@@ -65,8 +65,8 @@ the caricature of a disgusting, undead thing - doomed to spend eternity feeding
 upon the flesh of corpses.
 ~
 188540 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 7
 E
@@ -80,8 +80,8 @@ by the black magic of the Nether and transformed into what you see before you.
 
 ~
 188536 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 9
 E
@@ -95,8 +95,8 @@ ability.  It movements are all fast and fluid - it is a true predator of the
 deep.
 ~
 123000 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 1
 E
@@ -109,8 +109,8 @@ An enormous serpent lies in wait for anyone fool enough to swim into its lair.
 in a frenzy of attack.
 ~
 123000 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 1
 E
@@ -123,8 +123,8 @@ A giant eagle-thing with a stag's head roars a challenge and attacks.
 upon its muzzle unmatched.
 ~
 122938 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 8
 E
@@ -137,8 +137,8 @@ A shadow floats from a dark corner and attacks.
 and vaporous.
 ~
 254072 0 0 0 1048744 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 9
 E
@@ -151,8 +151,8 @@ An enormous warrior with a greenish cast to his skin spots you and attacks.
 and east later types.  His malevolent eyes scorch you with their hatred.
 ~
 57464 0 0 0 524448 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 BareHandAttack: 6
 E
@@ -165,8 +165,8 @@ A troglodyte sniffs the air, sensing your arrival. It looks you way and grins.
 evil appearance - especially when it grins like that.
 ~
 16508 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 9
 E
@@ -180,8 +180,8 @@ are nearly as thick as its legs and end in long, curved claws - each one sharp
 as a razor.
 ~
 16508 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 10
 E
@@ -195,8 +195,8 @@ communicates in the same way as most humans might, but only through strange
 hisses and shrieks.
 ~
 57464 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 8
 E
@@ -209,8 +209,8 @@ The fawning shade of a soul wishing for the End screeches at your intrusion.
 You will NOT take its place in the Line.
 ~
 254072 0 0 0 160 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 12
 E
@@ -224,8 +224,8 @@ Lord makes his own decisions on when he will and will not allow an audience -
 this is most certainly not one of those times.
 ~
 254010 0 0 0 176 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 6
 E
@@ -238,8 +238,8 @@ A death tyrant floats at you, its gaping wounds dripping puss across the floor.
 it strength.
 ~
 254076 0 0 0 0 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 9
 E
@@ -252,8 +252,8 @@ An undead mass of rotting flesh moves toward you, its mouth dripping gore.
 organs showing through.
 ~
 188536 0 0 0 0 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 4
 E

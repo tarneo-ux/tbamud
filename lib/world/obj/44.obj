@@ -4,7 +4,7 @@ an orcish bastardsword~
 A big sword with crude edges is lying here.~
 ~
 5 fgjn 0 0 0 an 0 0 0 0 0 0 0
-6 3 3 3
+1 3 3 3
 12 480 48 0
 E
 sword~
@@ -23,7 +23,7 @@ an orcish longsword~
 A longsword of orcish origin has been thrown here.~
 ~
 5 gjn 0 0 0 an 0 0 0 0 0 0 0
-6 1 8 3
+1 1 8 3
 5 100 10 0
 A
 19 2
@@ -35,7 +35,7 @@ a rusty spiked mace~
 A wicked looking spiked iron mace has been left here.~
 ~
 5 gjo 0 0 0 an 0 0 0 0 0 0 0
-3 2 3 5
+0 2 3 5
 10 200 20 0
 A
 18 -2
@@ -47,7 +47,7 @@ a sacrificial bonedagger~
 A dagger with a bloodstain on its tip has been plunged into the ground here.~
 ~
 5 aghj 0 0 0 an 0 0 0 0 0 0 0
-5 2 2 14
+1 2 2 14
 1 150 15 0
 A
 4 -1

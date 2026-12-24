@@ -28,7 +28,7 @@ an iron flail~
 An iron flail has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 4 5 5
+0 4 5 5
 5 25 0 22 0
 E
 flail~
@@ -68,7 +68,7 @@ a halberd~
 A runed halberd lies on the ground here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 5 5 3
+3 5 5 3
 16 750 0 0 0
 E
 halberd~
@@ -139,7 +139,7 @@ a knife~
 A sturdily made butcher's knife rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 14
+1 2 5 14
 8 10 0 0 0
 #25612
 sword long~
@@ -147,7 +147,7 @@ a long sword~
 A superb long sword sticks in the earth.~
 ~
 5 dmn 0 0 0 ano 0 0 0 0 0 0 0
-0 2 7 3
+1 2 7 3
 15 750 0 0 0
 E
 sword long~
@@ -165,7 +165,7 @@ a short sword~
 A short sword lies here... a work of art!~
 ~
 5 adimn 0 0 0 ano 0 0 0 0 0 0 0
-3 4 6 3
+1 4 6 3
 10 821 0 29 0
 E
 sword short~

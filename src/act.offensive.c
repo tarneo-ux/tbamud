@@ -21,6 +21,7 @@
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
+#include "d20.h"
 
 ACMD(do_assist)
 {
@@ -89,7 +90,7 @@ ACMD(do_hit)
     }
 
     if ((GET_POS(ch) == POS_STANDING) && (vict != FIGHTING(ch))) { 
-      if (GET_DEX(ch) > GET_DEX(vict) || (GET_DEX(ch) == GET_DEX(vict) && rand_number(1, 2) == 1))  /* if faster */
+      if (wins_initiative(ch, vict))
         hit(ch, vict, TYPE_UNDEFINED);  /* first */
       else hit(vict, ch, TYPE_UNDEFINED);  /* or the victim is first */
         WAIT_STATE(ch, PULSE_VIOLENCE + 2); 
@@ -120,7 +121,7 @@ ACMD(do_kill)
       act("You chop $M to pieces!  Ah!  The blood!", FALSE, ch, 0, vict, TO_CHAR);
       act("$N chops you to pieces!", FALSE, vict, 0, ch, TO_CHAR);
       act("$n brutally slays $N!", FALSE, ch, 0, vict, TO_NOTVICT);
-      raw_kill(vict, ch);
+      die(vict, ch);
     }
   }
 }
@@ -175,6 +176,7 @@ ACMD(do_backstab)
   else
     hit(ch, vict, SKILL_BACKSTAB);
 
+  use_action(ch);
   WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
 
@@ -234,7 +236,7 @@ ACMD(do_order)
 
 ACMD(do_flee)
 {
-  int i, attempt, loss;
+  int i, attempt;
   struct char_data *was_fighting;
 
   if (GET_POS(ch) < POS_FIGHTING) {
@@ -247,14 +249,13 @@ ACMD(do_flee)
     if (CAN_GO(ch, attempt) &&
 	!ROOM_FLAGGED(EXIT(ch, attempt)->to_room, ROOM_DEATH)) {
       act("$n panics, and attempts to flee!", TRUE, ch, 0, 0, TO_ROOM);
+      /* Running away lets everyone fighting ch have a parting shot. One of
+       * them may set off wimpy, which gets here first. */
+      if (provoke_attacks(ch) < 0)
+        return;
       was_fighting = FIGHTING(ch);
       if (do_simple_move(ch, attempt, TRUE)) {
 	send_to_char(ch, "You flee head over heels.\r\n");
-        if (was_fighting && !IS_NPC(ch)) {
-	  loss = GET_MAX_HIT(was_fighting) - GET_HIT(was_fighting);
-	  loss *= GET_LEVEL(was_fighting);
-	  gain_exp(ch, -loss);
-        }
       if (FIGHTING(ch)) 
         stop_fighting(ch); 
       if (was_fighting && ch == FIGHTING(was_fighting))
@@ -327,6 +328,7 @@ ACMD(do_bash)
         GET_POS(vict) = POS_SITTING;
     }
   }
+  use_action(ch);
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
 
@@ -400,6 +402,7 @@ EVENTFUNC(event_whirlwind)
   struct char_data *ch, *tch;
   struct mud_event_data *pMudEvent;
   struct list_data *room_list;
+  room_rnum room;
   int count;
 	
   /* This is just a dummy check, but we'll do it anyway */
@@ -411,9 +414,14 @@ EVENTFUNC(event_whirlwind)
   pMudEvent = (struct mud_event_data *) event_obj;
   ch = (struct char_data *) pMudEvent->pStruct;    
   
+  /* Whoever is down, or woke up in the temple, has stopped spinning. */
+  if (GET_POS(ch) < POS_FIGHTING || GET_ROOM_VNUM(IN_ROOM(ch)) != atoi(pMudEvent->sVariables))
+    return 0;
+
   /* When using a list, we have to make sure to allocate the list as it
    * uses dynamic memory */
   room_list = create_list();
+  room = IN_ROOM(ch);
   
   /* We search through the "next_in_room", and grab all NPCs and add them
    * to our list */
@@ -438,6 +446,8 @@ EVENTFUNC(event_whirlwind)
   for (count = dice(1, 4); count > 0; count--) {
     tch = random_from_list(room_list);
     hit(ch, tch, TYPE_UNDEFINED);
+    if (IN_ROOM(ch) != room)
+      break;
   }
   end_rescue_action();
   
@@ -458,7 +468,8 @@ EVENTFUNC(event_whirlwind)
  * mud event and list systems. */
 ACMD(do_whirlwind)
 {
-  
+  char room[16];
+
   if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_WHIRLWIND)) {
     send_to_char(ch, "You have no idea how.\r\n");
     return;
@@ -488,9 +499,10 @@ ACMD(do_whirlwind)
   act("$n begins to rapidly spin in a circle!", FALSE, ch, 0, 0, TO_ROOM);
   
   /* NEW_EVENT() will add a new mud event to the event list of the character.
-   * This function below adds a new event of "eWHIRLWIND", to "ch", and passes "NULL" as
+   * This function below adds a new event of "eWHIRLWIND", to "ch", and passes the room as
    * additional data. The event will be called in "3 * PASSES_PER_SEC" or 3 seconds */
-  NEW_EVENT(eWHIRLWIND, ch, NULL, 3 * PASSES_PER_SEC);
+  snprintf(room, sizeof(room), "%d", GET_ROOM_VNUM(IN_ROOM(ch)));
+  NEW_EVENT(eWHIRLWIND, ch, room, 3 * PASSES_PER_SEC);
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
 }
 
@@ -537,13 +549,7 @@ ACMD(do_bandage)
   struct char_data * vict;
   int percent, prob, old_position;
 
-  if (!GET_SKILL(ch, SKILL_BANDAGE))
-  {
-    send_to_char(ch, "You are unskilled in the art of bandaging.\r\n");
-    return;
-  }
-
-  if (GET_POS(ch) != POS_STANDING) {
+  if (GET_POS(ch) < POS_FIGHTING) {
     send_to_char(ch, "You are not in a proper position for that!\r\n");
     return;
   }
@@ -560,6 +566,24 @@ ACMD(do_bandage)
     return;
   }
 
+  use_action(ch);
+
+  /* Anyone can try to stop the bleeding. The skill does more: it brings the
+   * patient back to the edge of consciousness. */
+  if (!GET_SKILL(ch, SKILL_BANDAGE)) {
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+    if (GET_POS(vict) != POS_MORTALLYW)
+      act("$N is not bleeding. There is no more you can do.", FALSE, ch, 0, vict, TO_CHAR);
+    else if (heal_check(ch)) {
+      act("You stop $N's bleeding.", FALSE, ch, 0, vict, TO_CHAR);
+      stabilize(vict);
+    } else {
+      act("You cannot stop $N's bleeding!", FALSE, ch, 0, vict, TO_CHAR);
+      act("$n tries to stop $N's bleeding, but fails.", TRUE, ch, 0, vict, TO_NOTVICT);
+    }
+    return;
+  }
+
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 
   percent = rand_number(1, 101);        /* 101% is a complete failure */
@@ -569,7 +593,6 @@ ACMD(do_bandage)
     act("Your attempt to bandage fails.", FALSE, ch, 0, 0, TO_CHAR);
     act("$n tries to bandage $N, but fails miserably.", TRUE, ch, 
       0, vict, TO_NOTVICT);
-    damage(vict, vict, 2, TYPE_SUFFERING);
     return;
   }
 

@@ -401,11 +401,13 @@ void point_update(void)
       if (GET_POS(i) <= POS_STUNNED)
 	update_pos(i);
     } else if (GET_POS(i) == POS_INCAP) {
-      if (damage(i, i, 1, TYPE_SUFFERING) == -1)
-	continue;
-    } else if (GET_POS(i) == POS_MORTALLYW) {
-      if (damage(i, i, 2, TYPE_SUFFERING) == -1)
-	continue;
+      /* Stable, and slowly coming round. The dying are perform_violence()'s. */
+      GET_HIT(i) = MIN(GET_HIT(i) + MAX(1, hit_gain(i)), GET_MAX_HIT(i));
+      update_pos(i);
+      if (GET_POS(i) > POS_STUNNED) {
+        send_to_char(i, "You come to your senses.\r\n");
+        act("$n comes to, and struggles to $s feet.", TRUE, i, 0, 0, TO_ROOM);
+      }
     }
     if (!IS_NPC(i)) {
       update_char_objects(i);

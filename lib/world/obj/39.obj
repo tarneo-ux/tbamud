@@ -204,7 +204,7 @@ a twisted staff~
 A twisted quarterstaff is here, looking rather harmless.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 2 3 7
+0 2 3 7
 8 40 4 0 0
 #3925
 barbed spear~
@@ -212,7 +212,7 @@ a barbed spear~
 A dangerous barbed spear is here, looking nasty.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 2 4 3
+3 2 4 3
 10 200 20 0 0
 #3926
 awl pike~
@@ -220,7 +220,7 @@ an awl pike~
 An awl pike is here, taking up much space.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 3 5 3
+3 3 5 3
 15 750 75 0 0
 #3927
 jeweled dagger~
@@ -228,7 +228,7 @@ a jeweled dagger~
 A dagger is lying here, its jewels sparkling merrily.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 2 3 14
+1 2 3 14
 4 120 12 0 0
 #3928
 curving dagger~
@@ -236,7 +236,7 @@ a wickedly curving dagger~
 A dagger lies here on the ground, its curve looking particularly wicked.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 4 1
+1 1 4 1
 3 150 15 0 0
 #3929
 chain~
@@ -244,7 +244,7 @@ a length of chain~
 A lenght of chain is lying on the ground, gleaming.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-7 1 5 2
+0 1 5 2
 7 350 35 0 0
 #3930
 large flail~
@@ -252,7 +252,7 @@ a large flail~
 A large flail is lying here, looking abandoned.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 2 4 10
+0 2 4 10
 20 1000 100 0 0
 #3931
 bench~
@@ -396,7 +396,7 @@ a steel longsword~
 A steel longsword is here on the ground, neglected.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-6 1 9 3
+1 1 9 3
 10 750 75 0 0
 #3949
 old leather dog collar~
@@ -480,7 +480,7 @@ a steel shortsword~
 A steel shortsword is on the ground here.  Pity.  It might rust.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 6 3
+1 1 6 3
 6 450 45 0 0
 #3959
 black silk skirt~
@@ -504,7 +504,7 @@ a false peg leg~
 A false peg leg is here, lying in the open.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 1 6 5
+0 1 6 5
 3 15 1 0 0
 #3962
 rusty cup water~
@@ -520,7 +520,7 @@ a short, curving sword~
 A short, curving sword is lying here glimmering.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 5 3
+1 1 5 3
 10 500 50 0 0
 #3964
 curving dagger~
@@ -528,7 +528,7 @@ a curving dagger~
 A strange curved dagger is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 4 14
+1 1 4 14
 2 100 10 0 0
 #3965
 black silk pants~
@@ -580,7 +580,7 @@ a sharp cutlass~
 A cutlass is here, gleaming sharply.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 4 1
+2 1 4 1
 2 100 10 0 0
 #3971
 net~
@@ -604,7 +604,7 @@ a broken bottle~
 A half-shattered broken bottle has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 3 14
+1 1 3 14
 1 15 1 0 0
 #3974
 wine glass wine~
@@ -678,7 +678,7 @@ a cruel-looking barbed whip~
 A barbed whip is here, looking malicious.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
-7 2 4 1
+0 2 4 1
 3 30 3 0 0
 #3983
 wooden spoon~
@@ -710,7 +710,7 @@ a bullwhip~
 A bullwhip is here, looking menacing.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-7 1 5 2
+0 1 5 2
 3 30 3 0 0
 #3987
 saddlebag~
@@ -726,7 +726,7 @@ a sparkling silver mace~
 A sparkling silver, but heavy-looking, mace is lying here unattended~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
-3 1 5 6
+0 1 5 6
 50 375 375 0 0
 E
 sparkling mace~
@@ -743,7 +743,7 @@ a merchant's sword~
 A shimmering sword is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 7 3
+1 1 7 3
 15 900 112 0 0
 E
 merchant's sword~
@@ -756,7 +756,7 @@ a commoner's sword~
 An unusually common looking sword is here, gleaming slightly.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 7 3
+1 1 7 3
 12 240 24 0 0
 E
 commoner's sword~
@@ -802,7 +802,7 @@ a sharp whittling knife~
 A whittling knife is lying here.  It looks sharp.~
 ~
 5 i 0 0 0 an 0 0 0 0 0 0 0
-5 1 3 1
+1 1 3 1
 2 100 10 0 0
 E
 whittling knife~
@@ -815,7 +815,7 @@ a gull-marked sword~
 A sword with a stylized gull engraved onto the hilt is here, looking special.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-6 1 9 3
+1 1 9 3
 20 1000 100 0 0
 E
 gull~

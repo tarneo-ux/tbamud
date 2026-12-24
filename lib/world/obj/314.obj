@@ -112,7 +112,7 @@ a shining curved blade~
 An evil-looking dagger with a curved blade has been left here.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
-2 6 6 11
+1 6 6 11
 9 300 0 22 0
 A
 6 2
@@ -222,7 +222,7 @@ a black leather whip~
 A black leather whip has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 5 4 2
+0 5 4 2
 6 100 0 23 0
 A
 19 1
@@ -251,7 +251,7 @@ an inlaid black sword~
 An inlaid black sword lies here forgotten.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 5 3 3
+1 5 3 3
 9 10 0 19 0
 A
 2 2

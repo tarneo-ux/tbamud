@@ -7,8 +7,8 @@ A dwarven construction worker is here, tending the road.
 he loves his work.
 ~
 6216 0 0 0 0 0 0 0 100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #23701
@@ -21,8 +21,8 @@ instructed by his superiors to keep an eye on his fellow workers.  He rather
 enjoys that power...
 ~
 6216 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #23702
@@ -35,8 +35,8 @@ he's look like he might actually pose a threat, should you encounter him in
 battle.
 ~
 6154 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #23703
@@ -49,8 +49,8 @@ he's look like he might actually pose a threat, should you encounter him in
 battle.
 ~
 6216 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #23704
@@ -63,8 +63,8 @@ that he alone can determine when to set off the traps, you've noticed further
 down the road.
 ~
 137226 0 0 0 16 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 6 6 1
 BareHandAttack: 13
 E
@@ -80,8 +80,8 @@ always done, and keeps his money in his hands always, lest someone steal them.
 
 ~
 30750 0 0 0 80 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 T 23702
@@ -97,8 +97,8 @@ sure enough.  Following the trader wherever he goes, takes him around to parts
 of the world he only dreamed about.
 ~
 6154 0 0 0 0 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 T 23703
@@ -114,8 +114,8 @@ A cur dog is here, barking at you.
 buried a week.
 ~
 232 0 0 0 524288 0 0 0 -100 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -127,8 +127,8 @@ A small mouse scurries about here.
    It looks soft and ready for your blade..
 ~
 72 0 0 0 524288 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -141,8 +141,8 @@ A crow is flying around here, looking for carcasses.
 looking at.
 ~
 76 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 8
 E
@@ -154,8 +154,8 @@ A hawk has landed not far from you. It stares at you with one eye.
    A hawk, seemingly untamed and ready to put both beak and claws to use.
 ~
 232 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 8
 E
@@ -168,8 +168,8 @@ A small white centipede tries to hide under a nearby rock.
 really not worth looking at.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E

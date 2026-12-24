@@ -7,8 +7,8 @@ A small, poisonous asp slithers over your feet.
 poison bite of this snake has felled many a mighty pharaoh.
 ~
 72 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 T 5301
@@ -22,8 +22,8 @@ brilliant colors designed to serve notice to its prey that it is about to
 strike.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 T 5301
@@ -36,8 +36,8 @@ A small mongoose slinks along the ground, hunting snakes.
 She sniffs you and appears to be looking for food in your hand.
 ~
 104 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 2
 E
 #5303
@@ -50,8 +50,8 @@ tombs of the pharaohs.  He is clad from head to foot in utilitarian sand-colored
 clothing.
 ~
 4122 0 0 0 65536 0 0 0 250 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #5304
@@ -62,8 +62,8 @@ A sneaky tomb thief moves about in search of treasure.
    The thief brushes against you briefly, then slinks back into the shadows.
 ~
 200 0 0 0 1638400 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 5303
@@ -78,8 +78,8 @@ stolen recently from under the nose of the hapless guardians of this pyramid.
 Someday he might get caught, but not today...
 ~
 2140 0 0 0 589824 0 0 0 -300 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 T 5303
@@ -93,8 +93,8 @@ It seems to rise up at the touch of your feet.  Wait, it is rising, a few feet
 above the ground!  In fact, it seems to be ALIVE!
 ~
 256026 0 0 0 65552 0 0 0 500 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #5307
@@ -106,8 +106,8 @@ A mummy reaches for you, disturbed by your presence.
 animated by the distempered spirit of a long-deceased person.
 ~
 188520 0 0 0 65616 0 0 0 -600 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 E
 #5308
@@ -120,8 +120,8 @@ sands of the desert floor.  It seems quite large and strong and at home in the
 heat and sandy winds.
 ~
 190584 0 0 0 65552 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #5309
@@ -133,8 +133,8 @@ The efreeti stands here, sheathed in a column of fire.
 with disdain and scorn, arms folded across his mighty chest.
 ~
 256026 0 0 0 65552 0 0 0 -600 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 T 5304
@@ -148,8 +148,8 @@ outward into the room.  The sandstone of the caryatid is smooth with age, but
 you can still make out a deadly stone sword in the hands of each figure.
 ~
 260122 0 0 0 65536 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 2
 E
 #5311
@@ -163,8 +163,8 @@ smiles down at you congenially, arms folded across his blue-tinged skin, and
 strokes his goatee.
 ~
 256026 0 0 0 65552 0 0 0 600 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 T 5302
@@ -179,8 +179,8 @@ pieces.  They tend to be quite jealous of the sharper wits of their older
 cousins.
 ~
 92280 0 0 0 65536 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #5313
@@ -194,8 +194,8 @@ hind legs of a mighty cat.  Right now she is confused, having just heard a
 puzzling riddle from a cousin criosphinx.
 ~
 92186 0 0 0 65552 0 0 0 100 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 2
 E
 T 5305
@@ -209,8 +209,8 @@ the body of a well-furred feline with eagle-like wings.  He delights in riddles,
 and in poking occasional fun at his easily confused lesser cousins.
 ~
 92186 0 0 0 65552 0 0 0 300 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 T 5305
@@ -225,8 +225,8 @@ Tales are told of pharaohs that were rendered permanently deaf by the mighty
 roar of this sphinx.
 ~
 92186 0 0 0 65552 0 0 0 400 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 T 5305
@@ -241,8 +241,8 @@ it, although you can still make out the features of the handsome face that once
 advised many rulers.
 ~
 256026 0 0 0 65552 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 T 5305
@@ -258,8 +258,8 @@ soft black, his skin a deep chocolate, and his tall frame is totally still, his
 chest not even moving to breathe.
 ~
 190554 0 0 0 65552 0 0 0 150 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 5302

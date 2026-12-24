@@ -8,8 +8,8 @@ This is a creature completely at peace with him self.  He is dressed in some
 nice red robes, and wearing a pair of worn out sandals.
 ~
 6600 0 0 0 8200 0 0 0 1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 BareHandAttack: 8
 E
@@ -21,8 +21,8 @@ A mousy looking monk stands here.
    You see a mouse wearing a monk's robe.  He is walking about intently.
 ~
 6600 0 0 0 8192 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 4
 E
@@ -35,8 +35,8 @@ A squirrel monk darts around.
 weird twitch.
 ~
 6476 0 0 0 8192 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 4
 E
@@ -49,8 +49,8 @@ An assistant stands here nervously.
 Maybe his shift has been a little too long...
 ~
 4234 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #4509
@@ -62,8 +62,8 @@ A large badger stands here, barking orders.
 within the kitchen.  She looks upset.
 ~
 37130 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #4516
@@ -76,8 +76,8 @@ patches of feathers.  One wing hangs slightly limp.  It's head contains a crest
 with several very long ornamental feathers.
 ~
 178446 0 0 0 8272 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 11
 E
@@ -91,8 +91,8 @@ watching the people sitting within the pews as the choir behind him sings
 quietly.
 ~
 14602 0 0 0 8192 0 0 0 1000 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 BareHandAttack: 8
 E
@@ -104,8 +104,8 @@ A gopher sits here, watching you intently.
    You see an ordinary gopher.  It seems a little big for it's kind.
 ~
 14 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -119,8 +119,8 @@ suit.  On his back hangs a quiver and a bow.  A sword hangs loosely by his side.
 He stares at you, waiting for a response.
 ~
 6158 0 0 0 0 0 0 0 700 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 BareHandAttack: 3
 E
@@ -132,8 +132,8 @@ A sentry stands here.
    You see a very alert guard, intently gazing into the surrounding territory.
 ~
 72 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #4570
@@ -147,8 +147,8 @@ forest.  To large red eyes turn and concentrate on you.  You shudder as you feel
 a wave of hate and anger ripple through you from the dragon.
 ~
 256030 0 0 0 8192 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 8
 E
@@ -162,8 +162,8 @@ any sign of movement in the forest, which he takes care of with one quickly shot
 arrow.
 ~
 179276 0 0 0 16 0 0 0 350 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 12
 E

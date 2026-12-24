@@ -8,8 +8,8 @@ His thin, stick-like limbs and torso look frail, but for some reason give a
 formidable impression of strength.
 ~
 10 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 12
 Int: 18
@@ -24,8 +24,8 @@ A large squid rests just beneath the surface of the water here.
 discounting the tentacles, and it looks hungry.  Not to mention dangerous.
 ~
 4138 0 0 0 0 0 0 0 125 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 1
 E
@@ -40,8 +40,8 @@ tentacles.  Which is hard to do, due to the sharp, claw-like tip on on the end
 of all eight limbs.
 ~
 4138 0 0 0 0 0 0 0 225 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 14
 E
@@ -55,8 +55,8 @@ A Kraken swims here, growling menacingly.
 end of each tentacle.
 ~
 4138 0 0 0 0 0 0 0 300 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 1
 E
@@ -72,8 +72,8 @@ little beady eyes looking back at you, and the large beak opening and closing in
 anticipation.
 ~
 4138 0 0 0 0 0 0 0 410 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 6
 E
@@ -87,8 +87,8 @@ A Water Elemental stands before you, rippling to faint vibrations.
 be liquid, but it looks tough.
 ~
 4138 0 0 0 0 0 0 0 410 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 T 17501
@@ -103,8 +103,8 @@ only splash of color in her form is her eyes, which are a shade of piercing
 electric blue.
 ~
 266 0 0 0 8400 0 0 0 1000 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 12
 Int: 15
@@ -119,8 +119,8 @@ The Light Guardian stands here, glowing with intense light.
 a formidable foe.
 ~
 4106 0 0 0 0 0 0 0 1000 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 7 -6 30d4+78 4d6+5
+180 1500
 8 8 1
 BareHandAttack: 3
 Str: 18
@@ -137,8 +137,8 @@ A Dark Sentinel watches vigilantly, sucking light from the room.
 becomes an effort not to fall over.
 ~
 4106 0 0 0 0 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 7 -6 30d4+78 4d6+5
+180 1500
 8 8 1
 Str: 18
 Dex: 18
@@ -154,8 +154,8 @@ Shadimar's Spectre floats here, glowing with faint gray light.
 the background through the Spectre's form.
 ~
 10 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 12
 E
@@ -170,8 +170,8 @@ must haunt these halls looking for revenge on the one that sent him to hell, or
 at least this eternal limbo.
 ~
 10 0 0 0 80 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 T 17511
@@ -186,8 +186,8 @@ flowing robes and occult sigils adorning them let you know that this is not
 someone to be trifled with.
 ~
 522 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 5 -8 36d4+93 4d8+5
+220 1800
 8 8 1
 BareHandAttack: 12
 Str: 18
@@ -208,8 +208,8 @@ opposite, as it sucks the light and warmth from the room with its dark, liquid
 eyes.
 ~
 4106 0 0 0 0 0 0 0 -900 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 8
 E

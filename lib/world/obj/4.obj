@@ -45,7 +45,7 @@ rawhide whip~
 A rawhide whip~
 ~
 5 b 0 0 0 ano 0 0 0 0 0 0 0
-2 2 3 2
+0 2 3 2
 7 300 0 10 0
 E
 rawhide whip~
@@ -165,7 +165,7 @@ a dagger~
 A dagger with a long thin blade is here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 2 30 0 0 0
 E
 dagger~
@@ -191,7 +191,7 @@ a dirk~
 A long, single-edged knife lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 15 0 0 0
 #427
 plant~

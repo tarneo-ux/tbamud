@@ -8,8 +8,8 @@ certain death.  Ever since that day she has sworn to do everything that Gatia
 says...
 ~
 192538 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #5701
@@ -20,8 +20,8 @@ The Gemini stands here.
    Gemini is a sign of the zodiac and is represented by the twins.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 13 1 16d4+43 2d8+2
+100 800
 8 8 0
 BareHandAttack: 10
 Str: 15
@@ -37,8 +37,8 @@ Pisces the fish are swimming here.
    Pisces is represented by the two fish.
 ~
 522 0 0 0 8192 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 10 -3 23d4+61 3d8+2
+140 1150
 8 8 1
 BareHandAttack: 4
 Str: 17
@@ -56,8 +56,8 @@ back, it looks too much for a lady to carry but she handles it very well, almost
 as if she was a man...
 ~
 106 0 0 0 0 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 13
 E
@@ -70,8 +70,8 @@ Leo the Lion stands here proudly.
 be messed with.  Treat him with care.
 ~
 82250 0 0 0 0 0 0 0 879 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 3
 E
@@ -84,8 +84,8 @@ Taurus the Bull walks around his pen grunting.
 size!  Getting on his bad side would be a big mistake.
 ~
 172074 0 0 0 0 0 0 0 184 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 11 -3 23d4+61 3d8+1
+140 1150
 8 8 1
 Str: 18
 Dex: 17
@@ -102,8 +102,8 @@ competition hand (er, hooves) down.  He is a good starsign and dislikes evil
 things.
 ~
 266 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 7
 E
@@ -116,8 +116,8 @@ Sagittarius is here stringing a bow.
 the zodiac and is famous because of this.
 ~
 10 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 11 -3 23d4+61 3d8+1
+140 1150
 8 8 1
 BareHandAttack: 12
 Str: 18
@@ -134,8 +134,8 @@ Cancer the Crab squats here bubbling at the mouth.
 claws gleam in the half light as she clacks them through the air.
 ~
 164362 0 0 0 0 0 0 0 -600 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 6
 Dex: 18
@@ -152,8 +152,8 @@ Virgos' dress at a Fancy Dress Ball two years ago.  Since then he has spent his
 life in this cramped little shop.
 ~
 254030 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #5714
@@ -165,8 +165,8 @@ Virgo is imprisoned here.
 probably end up as his next meal.
 ~
 10 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 #5724
@@ -177,8 +177,8 @@ Capricorn rests his head here.
    Capricorn is resting his head on a bed of moss.  He looks so relaxed.
 ~
 10 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 11 -3 23d4+61 3d8+1
+140 1150
 5 5 1
 Str: 18
 Dex: 18
@@ -194,8 +194,8 @@ A Male Goat stands here.
 the oak tree.
 ~
 4106 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 10 -2 20d4+53 3d6+4
+120 1000
 8 8 1
 Str: 15
 Dex: 18
@@ -210,8 +210,8 @@ Scorpio, the 8th sign of the zodiac stands here.
    Scorpio is the 8th sign of the zodiac.
 ~
 16458 0 0 0 0 0 0 0 -1000 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 T 5730
@@ -224,8 +224,8 @@ Crannasia the Drow Assassin stands here with an evil grin upon her face.
 best there is.  She has never missed a target...
 ~
 258058 0 0 0 8212 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 11 -3 23d4+61 3d8+1
+140 1150
 8 8 2
 BareHandAttack: 10
 Str: 18

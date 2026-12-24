@@ -7,8 +7,8 @@ An Elven Guardian is standing here guarding the portal.
 
 ~
 10 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #24802
@@ -20,8 +20,8 @@ An Elven Soldier is standing here guarding the path.
 guard the path from any intruder not wanted here.
 ~
 10 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #24803
@@ -33,8 +33,8 @@ An Elven Guard is walking around, protecting the villagers.
 guard the village from unwanted intruders.
 ~
 72 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #24804
@@ -45,8 +45,8 @@ A Large Elven weaponsmith is walking behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #24805
@@ -57,8 +57,8 @@ A Large Elven armorsmith is walking around behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #24806
@@ -69,8 +69,8 @@ A Tiny Elven mage is floating behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #24807
@@ -81,8 +81,8 @@ An Elf named Quintor is here counting money behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #24808
@@ -93,8 +93,8 @@ A fat Elf is standing behind the bar taking orders.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #24809
@@ -105,8 +105,8 @@ A nice-looking Elf is standing in the reception.
    You notice a tired look on her face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 E
 #24810
@@ -120,8 +120,8 @@ notice some scars on the hands and one on the neck of the elf.  He has
 obviously been in battle in his days.
 ~
 72 0 0 0 16 0 0 0 1000 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 4 4 1
 E
 $

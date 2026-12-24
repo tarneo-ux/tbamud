@@ -8,8 +8,8 @@ splattered with the blood of innocent citizens of Midgaard!  Cliche practically
 oozes off him.  Get him!
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #29601
@@ -21,8 +21,8 @@ An odd spirit guards an expensive-looking wagon here.
 about.  It seems pretty serious about guarding this wagon...
 ~
 10 0 0 0 16 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #29602
@@ -35,8 +35,8 @@ forced to work to exhaustion, he still holds his head high.  You can have his
 life, but not his dignity.
 ~
 10 0 0 0 0 0 0 0 250 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #29603
@@ -49,8 +49,8 @@ skin is going gray and patchy in areas, and its eyes are white and misty.
 Poor thing!
 ~
 138 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #29604
@@ -63,8 +63,8 @@ order, and receiving the money, it quickly fetches and fixes the food,
 delivering it with a tinny 'Thank You!  '
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #29605
@@ -77,8 +77,8 @@ greeting visitors and answering the phone, she never bats an eye as she says to
 you, 'May I help you?  '
 ~
 10 0 0 0 0 0 0 0 150 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 6 6 2
 E
 #29606
@@ -91,8 +91,8 @@ Unfortunately, there isn't much room for advancement in this corporation, so
 now is as good a time as any to goof off.
 ~
 10 0 0 0 0 0 0 0 100 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #29607
@@ -104,8 +104,8 @@ A secretary runs around here, busier than anyone should be.
 other workers, etc.  You wonder why she puts up with this at all...
 ~
 10 0 0 0 0 0 0 0 300 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #29608
@@ -118,8 +118,8 @@ you!  For a second you get angry, before you realize that this is his _job_...
 To yell at people.
 ~
 142 0 0 0 0 0 0 0 -200 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 6 6 1
 E
 #29609
@@ -132,8 +132,8 @@ extruding parts look so hazardous that just thinking about entering the same
 room might get you extremely hurt!
 ~
 42 0 0 0 16 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #29610
@@ -145,8 +145,8 @@ A frightened looking ghost flits about looking for escape.
 You feel for it, probably because of the fate that was intended for it...
 ~
 10 0 0 0 4 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #29611
@@ -157,8 +157,8 @@ A Dock Worker moves big crates about here.
    He's big, he's brawny, he's busy.  Leave him alone.
 ~
 10 0 0 0 0 0 0 0 100 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #29612
@@ -170,8 +170,8 @@ A maintenance worker looks bored here.
 absently.  Not a real rocket scientist here.
 ~
 10 0 0 0 0 0 0 0 400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 $

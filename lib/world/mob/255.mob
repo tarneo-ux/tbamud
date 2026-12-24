@@ -6,8 +6,8 @@ A ghost parrot suddenly appears before you in a flurry of motion.
    Man that thing is fast!
 ~
 256282 0 0 0 65540 0 0 0 -1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 BareHandAttack: 4
 E
@@ -21,8 +21,8 @@ A pirate ghost fades into existence, intent on getting you off his ship.
 you to distinguish any specific features.
 ~
 231544 0 0 0 65556 0 0 0 -1000 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 BareHandAttack: 5
 E
@@ -35,8 +35,8 @@ The Captain blurs into focus, just as he slams his weapon into your head!
 And much meaner!
 ~
 239674 0 0 0 65556 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 BareHandAttack: 10
 E
@@ -49,8 +49,8 @@ The ghost of the pirate cook blurs into focus before your eyes.  Is that a meat 
 enough for that.
 ~
 231482 0 0 0 65540 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 3
 E
@@ -62,8 +62,8 @@ The ghost of the First Mate comes flying at you, a silent scream of fury on it's
    This man must have been a maniac even when he was alive!
 ~
 188536 0 0 0 65540 0 0 0 -1000 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 BareHandAttack: 9
 E
@@ -76,8 +76,8 @@ An old sailor sits before the fire, cross-legged, staring at the flames.
 domain.
 ~
 2074 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 6 6 1
 BareHandAttack: 5
 E
@@ -89,8 +89,8 @@ A pile of bones suddenly rises up, comes to life and attacks!
    Horror of horrors, RUN!
 ~
 229418 0 0 0 4 0 0 0 -1000 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 0
 BareHandAttack: 9
 E

@@ -8,7 +8,7 @@ vague outline of a humanoid figure.  Glowing faintly, it nonetheless appears the
 darkest thing in the room.
 ~
 221194 0 0 0 1048580 0 0 0 0 E
-33 9 -9 6d6+100 5d5+5
+55 -9 -18 1d191+0 6d8+14
 0 0
 8 8 0
 E
@@ -25,8 +25,8 @@ in because I didn't like seeing the error messages in zcheck la de la la de la
 la de la
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #1102
@@ -41,8 +41,8 @@ with snow as if the dragon has almost become part of the architecture.  His
 steely eyes are bright but cold, glimmering with a strange blue fire.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-500 90000
+50 -7 -16 50d4+128 6d8+10
+500 2500
 8 8 1
 BareHandAttack: 8
 E
@@ -58,8 +58,8 @@ dress merges with the floor in a flowing train of ice, rooting her to the spot
 for all eternity.
 ~
 24586 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 2
 E
 #1104
@@ -74,8 +74,8 @@ part of his body has turned almost completely into ice, rendering him a statue
 in his own abode.
 ~
 24586 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #1105
@@ -90,8 +90,8 @@ fine sheen of frozen droplets covers her gown, studding it with crystals as if
 bejewelled.
 ~
 253962 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #1199
@@ -102,7 +102,7 @@ A tester dealer stands here.
 It looks unfinished.
 ~
 10 0 0 0 0 0 0 0 0 E
-0 20 10 1d1+0 1d1+0
+1 17 7 1d1+0 1d2+0
 0 0
 8 8 1
 E

@@ -7,8 +7,8 @@ Farmer Bob wanders about looking for his lost cow.
 aged him beyond his years.
 ~
 72 0 0 0 0 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #10101
@@ -21,8 +21,8 @@ and friendly, having been domesticated to life on a farm.  Strange for it to be
 out roaming around.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #10102
@@ -34,8 +34,8 @@ A reddish brown weasel slinks along the road.
 very intelligent and resourceful.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10103
@@ -47,8 +47,8 @@ A newborn cow calf looks for its mother.
 you, looking for its mother.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10104
@@ -59,8 +59,8 @@ A heifer looks up at you.
    The heifer is a young cow that has not yet calved.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #10105
@@ -72,8 +72,8 @@ A fisherman walks between the cities to sell his latest catch.
 
 ~
 72 0 0 0 0 0 0 0 300 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #10106
@@ -85,8 +85,8 @@ A bandit pillages everything in sight.
 have just made a killing.
 ~
 72 0 0 0 0 0 0 0 -500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #10107
@@ -99,8 +99,8 @@ his caravan was looted by bandits.  All his accumulated wealth taken away in an
 instant.
 ~
 72 0 0 0 0 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #10108
@@ -112,8 +112,8 @@ A gypsy brags of her clairvoyant ability then stares at you, shocked by your fut
 a minimal fee I can tell you of yer future.'
 ~
 72 0 0 0 0 0 0 0 100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10109
@@ -124,8 +124,8 @@ A greedy trader has been mugged recently and has nothing of value.
    He is upset at his loss, but knows how to get it all back.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #10110
@@ -137,8 +137,8 @@ A small brown furry groundhog runs towards its hole as you approach.
 of a small dog.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10111
@@ -150,8 +150,8 @@ The wanderer is out on one her missions.
 or someone only known to her.
 ~
 72 0 0 0 0 0 0 0 800 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #10112
@@ -163,8 +163,8 @@ Bubba staggers by, a little tipsy from his moonshine.
 typical hillbilly, and fits his name to a tee.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

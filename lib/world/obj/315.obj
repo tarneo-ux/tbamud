@@ -4,7 +4,7 @@ Eventru~
 A large war hammer rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 7 4 9
+0 7 4 9
 12 100 0 24 0
 A
 3 3
@@ -28,7 +28,7 @@ a long spear~
 A long spear rests undisturbed on the ground.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-2 3 3 11
+3 3 3 11
 4 10 0 6 0
 #31503
 garden hoe~
@@ -44,7 +44,7 @@ Falconblade~
 A blade seems to quiet the air around it.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 5 4 14
+1 5 4 14
 20 1000 0 23 0
 A
 10 -40
@@ -78,7 +78,7 @@ a carpenters' hammer~
 A larger hammer lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 1 1 9
+3 1 1 9
 10 1 0 1 0
 #31508
 deputy badge~
@@ -261,7 +261,7 @@ a spiked bardiche~
 A spiked bardiche is on the ground here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 2 7 3
+3 2 7 3
 10 20 0 11 0
 E
 bardiche spiked~
@@ -487,7 +487,7 @@ a sabre~
 A sabre has been left behind.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 3 4 3
+2 3 4 3
 7 450 0 0 0
 E
 sabre~
@@ -501,7 +501,7 @@ a nail-studded mace~
 A mace, bristling with sharp nails, lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 6 5
+0 2 6 5
 10 30 0 8 0
 E
 mace studded nail-studded~
@@ -513,7 +513,7 @@ a simple bola~
 A bola is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 3 4 5
+0 3 4 5
 6 34 0 9 0
 E
 bola weapon~

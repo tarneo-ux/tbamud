@@ -36,7 +36,7 @@ an awl-pike~
 An awl pike lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 12 5
+3 1 12 5
 3 210 10 0 0
 #5405
 bardiche~
@@ -44,7 +44,7 @@ a bardiche~
 A bardiche lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 3
+3 2 6 3
 4 190 11 0 0
 #5406
 corbin bec~
@@ -52,7 +52,7 @@ a bec de corbin~
 A bec de corbin lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 3 540 50 0 0
 #5407
 guisarme bill~
@@ -60,7 +60,7 @@ a bill-guisarme~
 A bill-guisarme lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 10 3
+3 1 10 3
 3 130 50 0 0
 #5408
 fauchard~
@@ -76,7 +76,7 @@ a glaive~
 A glaive lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 10 5
+3 1 10 5
 3 187 20 0 0
 #5410
 guisarme~
@@ -84,7 +84,7 @@ a guisarme~
 A guisarme lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 4
+3 2 4 4
 4 195 20 0 0
 #5411
 sickle~
@@ -100,7 +100,7 @@ a two-handed bastard sword~
 A two handed bastard sword lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+1 2 8 3
 18 625 10 0 0
 #5413
 scimitar~
@@ -108,7 +108,7 @@ a scimitar~
 A scimitar lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 9 3
+2 1 9 3
 10 120 15 0 0
 A
 19 1
@@ -118,7 +118,7 @@ a rapier~
 A rapier lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+2 1 8 3
 10 310 10 0 0
 A
 18 1
@@ -696,7 +696,7 @@ a meat cleaver~
 A meat cleaver lies here~
 ~
 5 cd 0 0 0 an 0 0 0 0 0 0 0
-0 1 5 0
+1 1 5 0
 5 100 10 0 0
 #5485
 pen fountain~
@@ -712,7 +712,7 @@ a sledge hammer~
 A sledge hammer lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 3 6
+3 2 3 6
 24 200 40 0 0
 #5487
 shoe horse~

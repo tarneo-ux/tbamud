@@ -9,8 +9,8 @@ to house it.  Judging by that short sword on her side, she is something else
 than just a normal housewife.
 ~
 10 0 0 0 0 0 0 0 570 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 2
 E
 #28101
@@ -22,8 +22,8 @@ A herdsman sits here, concentrating on his beer.
 of wealth.
 ~
 10 0 0 0 0 0 0 0 350 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 6 6 1
 E
 #28102
@@ -35,8 +35,8 @@ You barely notice a hooded man, sitting at the corner.
 symbol on his wrist - like a small, reddish eye.
 ~
 10 0 0 0 16 0 0 0 600 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 6 6 1
 E
 #28103
@@ -50,8 +50,8 @@ as hammers and dark chisels, seem to be carried as though they weighted
 nothing.
 ~
 10 0 0 0 0 0 0 0 470 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28104
@@ -63,8 +63,8 @@ Barumafir, the keeper of this tavern is standing here.
 well with his tavern.
 ~
 188426 0 0 0 0 0 0 0 200 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #28105
@@ -76,8 +76,8 @@ A pale man is lying on the bed, moaning faintly.
 
 ~
 10 0 0 0 0 0 0 0 400 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 5 5 1
 E
 #28106
@@ -90,8 +90,8 @@ sick glow in his eyes he attacks you, intending to rob every- thing you
 possess.
 ~
 138 0 0 0 0 0 0 0 -150 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #28107
@@ -102,8 +102,8 @@ A brown pinemarten stars at you.
    The animal looks considerably meager.
 ~
 88 0 0 0 0 0 0 0 15 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #28108
@@ -117,8 +117,8 @@ patterned.  As he were ascertaining something, he utters odd words and beckons
 his companier.
 ~
 72 0 0 0 1048576 0 0 0 400 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28109
@@ -130,8 +130,8 @@ You barely see a short man with a greenish beard.
 harmless as they look like.
 ~
 10 0 0 0 0 0 0 0 350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28110
@@ -145,8 +145,8 @@ in the each.  The land of Gwyte is where they come from.  It is rumored that
 they serve the Evil and therefore were sent around as messengers of horror.
 ~
 10 0 0 0 0 0 0 0 -400 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #28111
@@ -159,8 +159,8 @@ He is hardened in his work and keeps his carriage through the years.  Though
 today's hunt does not seem a success at all.
 ~
 10 0 0 0 0 0 0 0 250 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #28112
@@ -171,8 +171,8 @@ A large steinbock is here.
    Eating in peace, it does not pay any attention to you.
 ~
 10 0 0 0 0 0 0 0 -1 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28113
@@ -185,8 +185,8 @@ although being a bit shorter.  But somehow you feel their personality might be
 entirely unlike, and include sides which are dark and strange.
 ~
 10 0 0 0 1048576 0 0 0 -90 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28114
@@ -200,8 +200,8 @@ making it difficult to leave this fabulous being.  No doubt she enjoys high
 esteem amidst the small folk of this forest.
 ~
 10 0 0 0 8 0 0 0 800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 5 5 2
 E
 #28115
@@ -214,8 +214,8 @@ white as snow and almost reaches his feet.  The jacket he uses is decorative,
 and his hat is high and very fine in its own manner.
 ~
 10 0 0 0 16 0 0 0 600 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 6 6 1
 E
 $

@@ -8,8 +8,8 @@ His armor is shiny and black.  He stands ready to give his life for the Crown.
 
 ~
 78 0 0 0 16 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #3601
@@ -22,8 +22,8 @@ His armor is spotless and white.  He stands ready to give his life for the
 Crown.
 ~
 78 0 0 0 16 0 0 0 400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #3602
@@ -35,8 +35,8 @@ In the corner you see a large, black, stone castle on wheels.
 of it, it will probably be YOUR tomb.
 ~
 229386 0 0 0 16 0 0 0 -600 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 #3603
@@ -48,8 +48,8 @@ In the corner you see a large, white, stone castle on wheels.
 of it, it will probably be YOUR tomb.
 ~
 229386 0 0 0 16 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 #3604
@@ -61,8 +61,8 @@ Here stands a magnificent knight of the dark realm.
 behind his visor in vengeance.
 ~
 42 0 0 0 16 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #3605
@@ -74,8 +74,8 @@ Here stands a magnificent knight of the light realm.
 behind his visor in joy.
 ~
 42 0 0 0 16 0 0 0 400 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #3606
@@ -87,8 +87,8 @@ A dark priest stands here.
 bless you properly.
 ~
 10 0 0 0 16 0 0 0 -500 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #3607
@@ -100,8 +100,8 @@ A light priest stands here.
 attain a higher spirituality.
 ~
 10 0 0 0 16 0 0 0 500 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #3608
@@ -114,8 +114,8 @@ dark hair that crowns her head like a black cloud.  If looks could kill, you
 would already be dead.
 ~
 2094 0 0 0 16 0 0 0 -750 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #3609
@@ -128,8 +128,8 @@ light hair that frames her head like the sun.  This is surely love at first
 sight for you.
 ~
 2094 0 0 0 16 0 0 0 750 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #3610
@@ -141,8 +141,8 @@ The Black King stands here.
 king and you are not.
 ~
 2110 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #3611
@@ -154,8 +154,8 @@ The White King stands here.
 king and you are not.
 ~
 2110 0 0 0 16 0 0 0 999 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 $

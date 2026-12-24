@@ -9,8 +9,8 @@ spent too long reading from books.  His hair is all but vanished except for two
 thin lines on the sides of his head.
 ~
 16394 0 0 0 0 0 0 0 800 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #30801
@@ -24,8 +24,8 @@ and his wife that she deal with the more mundane matters so that he might
 continue his studies without significant interruption.
 ~
 24586 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #30802
@@ -39,8 +39,8 @@ lightly, and makes it a point to make himself known to as many of the prominent
 men of the area that he can.
 ~
 6216 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #30803
@@ -54,8 +54,8 @@ from many years of study and dedication.  His father's work with healing will
 certainly go on even after his father has passed on.
 ~
 20490 0 0 0 0 0 0 0 600 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #30804
@@ -68,8 +68,8 @@ plane of existence.  He scratches notes in a small pad of paper every now and
 again.
 ~
 10 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #30805
@@ -81,8 +81,8 @@ A quiet servant glides about the tower, keeping the guests happy.
 brush the back of his coat.
 ~
 76 0 0 0 0 0 0 0 400 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #30806
@@ -95,8 +95,8 @@ thick, full robe of dark wool with the hood pulled up over his head.  He
 radiates a very mysterious aura.
 ~
 10 0 0 0 0 0 0 0 -500 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #30807
@@ -108,8 +108,8 @@ A humble petitioner pleads his cause with the Baroness.
 he bravely stands his ground and speaks with a strong voice to the Baroness.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 #30808
@@ -122,8 +122,8 @@ her bodice so that she might court even more favor with the locals.  It ain't
 workin'.
 ~
 10 0 0 0 0 0 0 0 200 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 2
 E
 #30809
@@ -135,8 +135,8 @@ A pious farmer patiently awaits his audience with his head bowed.
 nervous anticipation.
 ~
 10 0 0 0 0 0 0 0 600 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #30810
@@ -148,8 +148,8 @@ A lab assistant works about the tables, mixing various chemicals.
 be held in place with an iron will.  Her work is her life.
 ~
 10 0 0 0 0 0 0 0 600 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 2
 E
 #30811
@@ -161,8 +161,8 @@ A door guard stands post at the door, clicking his heels sharply as you enter.
 certainly seems to take his job very seriously.
 ~
 10 0 0 0 0 0 0 0 400 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 1
 E
 #30812
@@ -174,8 +174,8 @@ A chamber maid efficiently cleans and organizes the room.
 great deal.  She apparent hasn't noticed your entry into the room.
 ~
 10 0 0 0 0 0 0 0 600 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 2
 E
 #30813
@@ -188,8 +188,8 @@ Cailveh would come through with a few meals and maybe a bit of spare change for
 the road.
 ~
 18442 0 0 0 0 0 0 0 100 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #30814
@@ -202,8 +202,8 @@ to perform his regular duties without much trouble.  He notices you looking his
 way and gives a smile and a wink.
 ~
 10 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #30815
@@ -215,8 +215,8 @@ A fat cow waddles about, lazily chewing on some grass.
 fat cow chewing grass.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #30816
@@ -227,8 +227,8 @@ A busy housewife skitters about the house, cleaning everything.
    She must not have seen you enter yet or else your shoes would be *off*.
 ~
 10 0 0 0 0 0 0 0 400 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 2
 E
 #30817
@@ -240,8 +240,8 @@ A farmer snoozes in his favorite chair, his nose hairs vibrating as he snores.
 clothing that smells of cow.
 ~
 10 0 0 0 0 0 0 0 400 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #30818
@@ -253,8 +253,8 @@ A woodsman, still dressed in his work clothes, lounges in a chair.
 poor chap?
 ~
 10 0 0 0 0 0 0 0 300 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #30819
@@ -266,8 +266,8 @@ An old man sits humbly in an old wooden chair staring up at you.
 there, mouth half open and quiet.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 #30820
@@ -278,8 +278,8 @@ A poor, quiet housewife looks up in fear as you enter into her home.
    She says nothing, only stares at you with fear-filled eyes.
 ~
 10 0 0 0 0 0 0 0 800 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 2
 E
 #30821
@@ -291,8 +291,8 @@ A man sits at his small table, eating the last part of a meal.
 his face.
 ~
 10 0 0 0 0 0 0 0 499 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #30822
@@ -304,8 +304,8 @@ The school marm sits at her desk, scribbling some notes.
 sort of look.
 ~
 10 0 0 0 0 0 0 0 800 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 #30823
@@ -317,8 +317,8 @@ The barkeep gives you a warm smile and bids you welcome.
 down, relax a while and enjoy a fine meal.
 ~
 10 0 0 0 0 0 0 0 400 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #30824
@@ -331,8 +331,8 @@ characters of his stories.  Whether these people he tells of ever lived is a
 tale in itself, but it matters little - the stories are all good.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #30825
@@ -344,8 +344,8 @@ A man lounges back in a chair, listening good-naturedly to the storyteller.
 Hall's finest after a long day's work.
 ~
 10 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #30826
@@ -357,8 +357,8 @@ A well-dressed gentleman sits at the bar, sipping a tankard of ale.
 anyone.  He is obviously not a local.
 ~
 10 0 0 0 0 0 0 0 100 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #30827
@@ -370,8 +370,8 @@ A woman leans over her small table, smiling up at the storyteller.
 as much of her bosom as she might be able to.
 ~
 10 0 0 0 0 0 0 0 300 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 2
 E
 #30828
@@ -384,8 +384,8 @@ in the town, and beautiful as well.  Her long, dark hair falls in her face as
 grinds the herbs, causing her to brush it back with her fingers every so often.
 ~
 188426 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 2
 E
 #30829
@@ -397,8 +397,8 @@ A kind, plump woman beams a broad smile your way as you enter the restaurant.
 toward an empty table.
 ~
 188426 0 0 0 0 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #30830
@@ -411,8 +411,8 @@ envision a blacksmith to look like.  Strong, gruff, a bit dirty - this man is
 it.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #30831
@@ -424,8 +424,8 @@ The master apothecary is here, resting in a comfortable chair.
 and is now taking the time to rest and relax a bit.
 ~
 188426 0 0 0 0 0 0 0 300 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #30832
@@ -437,8 +437,8 @@ Mochaaska stands amid his many fine barrels of water, smiling you way.
 darker complexion, his teeth very large and white.
 ~
 188426 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #30833
@@ -450,8 +450,8 @@ The owner of the store wipes down her main counter, keeping things clean.
 browse for yourself.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #30834
@@ -466,8 +466,8 @@ might wish to sit and talk a while.  And every day, he looks just a little
 worse for the wear.
 ~
 72 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #30835
@@ -479,8 +479,8 @@ A townsman makes his way through the settlement.
 vigor.
 ~
 72 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #30836
@@ -492,8 +492,8 @@ A young lass skips past, her pigtails bouncing.
 on past.
 ~
 72 0 0 0 0 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #30837
@@ -504,8 +504,8 @@ The tailor awaits to serve you.
    He says nothing to you, only nods a great deal and smiles.
 ~
 188426 0 0 0 0 0 0 0 200 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 1
 E
 $

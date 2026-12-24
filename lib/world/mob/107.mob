@@ -7,8 +7,8 @@ A strongarm of Iuel is not willing to trade in business.
 instruments of death and destruction.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #10701
@@ -21,8 +21,8 @@ always been, and forever will be.  Gaining knowledge and insight into
 everything.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #10702
@@ -35,8 +35,8 @@ No longer a living presence in this world it has nothing to fear, but it still
 dwells in the lost arts of the arcane.
 ~
 16394 0 0 0 16 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #10703
@@ -48,8 +48,8 @@ A stoned drugkeeper stares at you with an empty eye.
 to have somehow transferred over to the other side.  It knows it's drugs.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #10704
@@ -60,8 +60,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
    The spirit floats towards you slowly, looking for anything of value.
 ~
 16460 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #10705
@@ -74,8 +74,8 @@ real world.  It stares with dull lifeless eyes at everything around it, seeming
 to be looking for something.
 ~
 18504 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #10706
@@ -88,8 +88,8 @@ really even discernible, besides the fact that it looks human in form and is
 layered in armor.
 ~
 16460 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #10707
@@ -100,8 +100,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
    An ephemeral form that almost seems to disappear when looked at directly.
 ~
 16460 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #10708
@@ -113,8 +113,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 carry with it an ill boding.
 ~
 16460 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10709
@@ -126,8 +126,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 only it's lifeless spirit can now seek fresh blood that it cannot consume.
 ~
 16460 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #10710
@@ -139,8 +139,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 grotesque features mark it as a ghoul that long since died.
 ~
 16460 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #10711
@@ -152,8 +152,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 immortality.  But could not bring it's mortal body along for the ride.
 ~
 16460 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10712
@@ -165,8 +165,8 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 absorb and return to life.
 ~
 16462 0 0 0 0 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #10713
@@ -177,8 +177,8 @@ A fat rat sits on a mat eating slabs of cat grinning like the mad hat-ter.
    This tamed rat waddles awkwardly due to it's massive girth.
 ~
 72 0 0 0 0 0 0 0 200 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #10714
@@ -190,8 +190,8 @@ A wog dog chews on a log releasing gas, causing a fog is here.
 maybe kill a frog.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #10715
@@ -203,8 +203,8 @@ A small boy named Roy sits here playing with this toy, his face full of joy.
 enjoy.
 ~
 16394 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #10716
@@ -216,8 +216,8 @@ A wolverine sick with disease growls at you.
 and snarls at anything that moves, even it's own shadow.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10717
@@ -229,8 +229,8 @@ A red and black striped tiger crawls in the shadows hoping not to be seen.
 it stalks back and forth waiting for some easy prey.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10718
@@ -243,8 +243,8 @@ Each limb measuring almost a span in length.  It's hard crustaceous shell and
 casings give it better armor than most other animals.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #10719
@@ -256,8 +256,8 @@ Writing equipment floats around in the air, waiting to take a message.
 and ink bottles also.  It is here where you may mail anyone within the mud.
 ~
 516106 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 $

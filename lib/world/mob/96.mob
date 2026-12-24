@@ -8,8 +8,8 @@ one, he grabs it and begins cracking it, before noticing you.  He stands stock
 still and stares, waiting for you to make a move.
 ~
 65608 0 0 0 0 0 0 0 153 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 8
 E
@@ -22,8 +22,8 @@ A sparrow buzzes erratically about.
 nest.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #9603
@@ -36,8 +36,8 @@ He dons a purple cone-shaped hat on his head, and he is dressed in ragged blue
 robes.
 ~
 10 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 12
 E
@@ -52,8 +52,8 @@ A mole squints at you from the safety of its den.
 his nose a few times, then resumes staring at the sky.
 ~
 10 0 0 0 2 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 6 6 1
 E
 #9617
@@ -66,8 +66,8 @@ appearance.  Standing about a foot high, the lanky white speedster expertly
 bounds around you, eluding your grasp.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 10
 E
@@ -81,8 +81,8 @@ stops momentarily and stares at you, then continues his everlasting search for
 rabbits.
 ~
 65608 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 4
 E
@@ -95,8 +95,8 @@ A demonic bear with blood-red eyes snarls at you.
 pulsate eerily, and it raises a blunt claw, making ready to swipe at you.
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 8
 E
@@ -108,8 +108,8 @@ A black rat scurries about.
    A small black rat, about a foot long, scurries about the floor.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -123,8 +123,8 @@ light, and this monster is a full 3 foot long, maybe even longer.  Teeth working
 in a mad frenzy, it looks ready to kill.
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 4
 E
@@ -138,8 +138,8 @@ he still finds the strength to wield his sword and armor.  What a valiant man.
 
 ~
 10 0 0 0 0 0 0 0 569 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 15 1 16d4+43 2d8+0
+100 800
 8 8 1
 Str: 18
 E
@@ -153,8 +153,8 @@ A small hairy gremlin hops about recklessly.
 Although he looks weak, appearances can be deceiving.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 8
 E
@@ -169,8 +169,8 @@ wrinkles.  He has sandy blond hair, but no beard.  His blue eyes seem to
 penetrate into one's very soul.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 3
 E

@@ -4,7 +4,7 @@ a small mining pick~
 A small mining pick made of what appears to be silver lies on the ground.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
-0 1 9 11
+4 1 9 11
 3 600 500 0
 #5001
 suit mail banded~
@@ -24,7 +24,7 @@ a halberd~
 A mighty halberd lies against the wall.~
 ~
 5 gi 0 0 0 an 0 0 0 0 0 0 0
-0 3 5 3
+3 3 5 3
 16 120 100 0
 A
 18 2
@@ -136,7 +136,7 @@ a long, curved sabre~
 A long, curved sabre stands upright in the ground.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+2 1 8 3
 7 105 20 0
 A
 18 2
@@ -146,7 +146,7 @@ a curved scimitar~
 A curved scimitar lies at your feet.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 3
+2 1 7 3
 6 600 150 0
 A
 18 1
@@ -156,7 +156,7 @@ a long, pointed cutlass~
 A long, pointed cutlass lies here.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 3
+2 1 7 3
 5 550 10 0
 #5019
 potion pink~
@@ -180,7 +180,7 @@ a golden bow~
 A powerful golden bow lies here.~
 ~
 5 abfgio 0 0 0 an 0 0 0 0 0 0 0
-0 4 6 12
+3 4 6 12
 20 150 20 0
 #5022
 scroll encrypted~

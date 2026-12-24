@@ -242,20 +242,20 @@ void send_char_pos(struct char_data *ch, int dam)
 {
   switch (GET_POS(ch)) {
     case POS_MORTALLYW:
-      act("$n is mortally wounded, and will die soon, if not aided.", TRUE, ch, 0, 0, TO_ROOM);
-      send_to_char(ch, "You are mortally wounded, and will die soon, if not aided.\r\n");
+      act("$n falls, dying and bleeding.", TRUE, ch, 0, 0, TO_ROOM);
+      send_to_char(ch, "You fall, dying. You will bleed to death unless someone helps you.\r\n");
       break;
     case POS_INCAP:
-      act("$n is incapacitated and will slowly die, if not aided.", TRUE, ch, 0, 0, TO_ROOM);
-      send_to_char(ch, "You are incapacitated and will slowly die, if not aided.\r\n");
+      act("$n is unconscious, but not bleeding.", TRUE, ch, 0, 0, TO_ROOM);
+      send_to_char(ch, "You are unconscious, but not bleeding.\r\n");
       break;
     case POS_STUNNED:
-      act("$n is stunned, but will probably regain consciousness again.", TRUE, ch, 0, 0, TO_ROOM);
-      send_to_char(ch, "You're stunned, but will probably regain consciousness again.\r\n");
+      act("$n is barely conscious.", TRUE, ch, 0, 0, TO_ROOM);
+      send_to_char(ch, "You are barely conscious, and can do nothing.\r\n");
       break;
     case POS_DEAD:
       act("$n is dead!  R.I.P.", FALSE, ch, 0, 0, TO_ROOM);
-      send_to_char(ch, "You are dead!  Sorry...\r\n");
+      send_to_char(ch, "You are dead!\r\n");
       break;
     default:                        /* >= POSITION SLEEPING */
       if (dam > (GET_MAX_HIT(ch) >> 2))
@@ -288,16 +288,22 @@ int valid_dg_target(struct char_data *ch, int bitvector)
 
 void script_damage(struct char_data *vict, int dam)
 {
-  if (GET_LEVEL(vict)>=LVL_IMMORT && (dam > 0)) {
+  if (!IS_NPC(vict) && GET_LEVEL(vict)>=LVL_IMMORT && (dam > 0)) {
     send_to_char(vict, "Being the cool immortal you are, you sidestep a trap, "
         "obviously placed to kill you.\r\n");
     return;
   }
 
+  /* A fresh wound starts someone who had stabilized bleeding again. */
+  if (dam > 0 && GET_POS(vict) == POS_INCAP)
+    GET_POS(vict) = POS_MORTALLYW;
+
   GET_HIT(vict) -= dam;
   GET_HIT(vict) = MIN(GET_HIT(vict), GET_MAX_HIT(vict));
 
   update_pos(vict);
+  if (dam < 0)
+    stabilize(vict);
   send_char_pos(vict, dam);
 
   if (GET_POS(vict) == POS_DEAD) {

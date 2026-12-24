@@ -24,6 +24,7 @@
 #include "class.h"
 #include "fight.h"
 #include "d20.h"
+#include "moblevel.h"
 #include "shop.h"
 #include "quest.h"
 
@@ -54,10 +55,20 @@ struct attack_hit_type attack_hit_text[] =
 /* local (file scope only) variables */
 static struct char_data *next_combat_list = NULL;
 
+/* The attack whose damage() call is running, so that the messages can show its
+ * dice. A trigger or a free attack can start another one inside it. */
+static struct shown_attack {
+  struct char_data *ch, *victim;
+  const struct attack_roll *roll;
+  char damage_dice[64];     /* "1d8+3" */
+  int rolled;               /* what the dice came to */
+} *shown_attack = NULL;
+
 /* local file scope utility functions */
 static void perform_group_gain(struct char_data *ch, int base, struct char_data *victim);
 static void dam_message(int dam, struct char_data *ch, struct char_data *victim, int w_type);
 static void make_corpse(struct char_data *ch);
+static void respawn(struct char_data *ch);
 static void change_alignment(struct char_data *ch, struct char_data *victim);
 static void group_gain(struct char_data *ch, struct char_data *victim);
 static void solo_gain(struct char_data *ch, struct char_data *victim);
@@ -75,7 +86,7 @@ void appear(struct char_data *ch)
   REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_INVISIBLE);
   REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
 
-  if (GET_LEVEL(ch) < LVL_IMMORT)
+  if (IS_NPC(ch) || GET_LEVEL(ch) < LVL_IMMORT)
     act("$n slowly fades into existence.", FALSE, ch, 0, 0, TO_ROOM);
   else
     act("You feel a strange presence as $n appears, seemingly from nowhere.",
@@ -83,10 +94,11 @@ void appear(struct char_data *ch)
 }
 
 /* The armor class ch is defending with right now. Someone asleep or worse has
- * no Dexterity bonus. */
+ * no Dexterity bonus, and neither has someone caught before their fight has
+ * begun. */
 int compute_armor_class(struct char_data *ch)
 {
-  return armor_class(ch, AWAKE(ch) ? AC_NORMAL : AC_FLAT_FOOTED);
+  return armor_class(ch, AWAKE(ch) && FIGHTING(ch) ? AC_NORMAL : AC_FLAT_FOOTED);
 }
 
 void update_pos(struct char_data *victim)
@@ -96,20 +108,31 @@ void update_pos(struct char_data *victim)
       GET_POS(victim) = POS_STANDING;
     clear_pet_combat_if_idle(victim);
   } else {
-    if (GET_HIT(victim) <= -11)
+    /* Below 0 is dying until something stops the bleeding. stabilize() does,
+     * and a new wound starts it again. */
+    if (GET_HIT(victim) <= DEATH_HP)
       GET_POS(victim) = POS_DEAD;
-    else if (GET_HIT(victim) <= -6)
-      GET_POS(victim) = POS_MORTALLYW;
-    else if (GET_HIT(victim) <= -3)
-      GET_POS(victim) = POS_INCAP;
-    else
+    else if (GET_HIT(victim) == 0)
       GET_POS(victim) = POS_STUNNED;
+    else if (GET_POS(victim) != POS_INCAP)
+      GET_POS(victim) = POS_MORTALLYW;
     if (is_player_pet(victim))
       victim->mob_specials.fought_as_player_pet = TRUE;
   }
   /* Healing during a lethal hit's messages lets a later hit cause a new death. */
   if (GET_POS(victim) > POS_DEAD)
     victim->char_specials.lethal_hit_pending = FALSE;
+}
+
+/* Stop someone dying from bleeding any further. */
+void stabilize(struct char_data *ch)
+{
+  if (GET_POS(ch) != POS_MORTALLYW)
+    return;
+
+  GET_POS(ch) = POS_INCAP;
+  send_to_char(ch, "Your bleeding stops. You are unconscious, but no longer dying.\r\n");
+  act("$n stops bleeding, and lies still.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
 void check_killer(struct char_data *ch, struct char_data *vict)
@@ -131,8 +154,9 @@ void check_killer(struct char_data *ch, struct char_data *vict)
 
 bool pk_allowed(struct char_data *ch, struct char_data *victim)
 {
-  /* NPCs are never restricted */
-  if (IS_NPC(ch) || IS_NPC(victim))
+  /* NPCs are never restricted, and nor are wounds or poison that a player
+   * takes damage from by themselves. */
+  if (IS_NPC(ch) || IS_NPC(victim) || ch == victim)
     return true;
 
   if (CONFIG_PK_SETTING == CONFIG_PK_OFF)
@@ -144,6 +168,44 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
   return true;
 }
 
+
+/* The combat list runs from the highest initiative to the lowest, which is the
+ * order perform_violence() lets people act in. */
+static void join_combat_list(struct char_data *ch)
+{
+  struct char_data **link;
+
+  if (!ch->char_specials.initiative_rolled) {
+    ch->char_specials.initiative = roll_initiative(ch);
+    ch->char_specials.initiative_rolled = TRUE;
+  }
+
+  for (link = &combat_list; *link; link = &(*link)->next_fighting)
+    if ((*link)->char_specials.initiative < ch->char_specials.initiative)
+      break;
+
+  ch->next_fighting = *link;
+  *link = ch;
+}
+
+/* TRUE if ch acts before vict in the fight that is about to start. Someone who
+ * cannot act, or is busy with another fight, is never first. */
+bool wins_initiative(struct char_data *ch, struct char_data *vict)
+{
+  int mine, theirs;
+
+  if (!AWAKE(vict) || FIGHTING(vict))
+    return TRUE;
+
+  mine = ch->char_specials.initiative = roll_initiative(ch);
+  theirs = vict->char_specials.initiative = roll_initiative(vict);
+  ch->char_specials.initiative_rolled = vict->char_specials.initiative_rolled = TRUE;
+
+  if (mine == theirs)
+    return ability_mod(GET_DEX(ch)) >= ability_mod(GET_DEX(vict));
+
+  return mine > theirs;
+}
 
 /* start one char fighting another (yes, it is horrible, I know... )  */
 void set_fighting(struct char_data *ch, struct char_data *vict)
@@ -162,8 +224,7 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     return;
   }
 
-  ch->next_fighting = combat_list;
-  combat_list = ch;
+  join_combat_list(ch);
 
   if (AFF_FLAGGED(ch, AFF_SLEEP))
     affect_from_char(ch, SPELL_SLEEP);
@@ -188,9 +249,47 @@ void stop_fighting(struct char_data *ch)
   REMOVE_FROM_LIST(ch, combat_list, next_fighting);
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
-  GET_POS(ch) = POS_STANDING;
+  ch->char_specials.initiative_rolled = FALSE;
+  ch->char_specials.action_used = FALSE;
+  ch->char_specials.reaction_used = FALSE;
+  if (GET_POS(ch) > POS_STUNNED)
+    GET_POS(ch) = POS_STANDING;
   update_pos(ch);
   clear_pet_combat_if_idle(opponent);
+}
+
+/* Everyone attacking ch stops. */
+static void stop_attackers(struct char_data *ch)
+{
+  struct char_data *k, *next;
+
+  for (k = combat_list; k; k = next) {
+    next = k->next_fighting;
+    if (FIGHTING(k) == ch)
+      stop_fighting(k);
+  }
+}
+
+/* A player is down. Monsters turn to whoever is still fighting them rather
+ * than finish someone who is no threat, which gives friends the rounds the
+ * SRD's dying rules are there for. */
+static void leave_the_fallen(struct char_data *victim)
+{
+  struct char_data *k, *next, *foe;
+
+  for (k = combat_list; k; k = next) {
+    next = k->next_fighting;
+    if (FIGHTING(k) != victim || !IS_NPC(k))
+      continue;
+    for (foe = world[IN_ROOM(k)].people; foe; foe = foe->next_in_room)
+      if (FIGHTING(foe) == k)
+        break;
+    /* Turning around keeps k's place in the round. */
+    if (foe)
+      FIGHTING(k) = foe;
+    else
+      stop_fighting(k);
+  }
 }
 
 static void make_corpse(struct char_data *ch)
@@ -299,19 +398,41 @@ static struct kill_witnesses *witnesses_to_death(struct char_data *victim, struc
   return note_kill_witnesses(killer, IN_ROOM(victim));
 }
 
+/* Death costs a player nothing but the walk back: no corpse, and no experience
+ * or equipment lost. */
+static void respawn(struct char_data *ch)
+{
+  room_rnum temple = GET_LEVEL(ch) >= LVL_IMMORT ? r_immort_start_room : r_mortal_start_room;
+
+  stop_attackers(ch);
+  char_from_furniture(ch);
+  char_from_room(ch);
+  char_to_room(ch, temple);
+
+  GET_HIT(ch) = MAX(1, GET_MAX_HIT(ch) / 2);
+  GET_POS(ch) = POS_STANDING;
+  update_pos(ch);
+  GET_WAIT_STATE(ch) = 0;
+
+  send_to_char(ch, "\r\nThe world goes dark. Then you smell incense, and open your eyes.\r\n\r\n");
+  act("$n appears, looking pale and shaken.", TRUE, ch, 0, 0, TO_ROOM);
+  if (ch->desc)
+    look_at_room(ch, 0);
+
+  save_char(ch);
+  Crash_crashsave(ch);
+}
+
 static void finish_kill(struct char_data *ch, struct char_data *killer,
-                        struct kill_witnesses *witnesses, bool apply_death_penalty)
+                        struct kill_witnesses *witnesses)
 {
   /* Removing affects below can strip a pet's charm before quest checks. */
   const bool victim_was_player_pet = is_player_pet_kill(ch);
 
   ch->char_specials.death_in_progress = TRUE;
-  if (apply_death_penalty) {
-    gain_exp(ch, -(GET_EXP(ch) / 2));
-    if (!IS_NPC(ch)) {
-      REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_KILLER);
-      REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_THIEF);
-    }
+  if (!IS_NPC(ch)) {
+    REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_KILLER);
+    REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_THIEF);
   }
 
   begin_pet_combat_action();
@@ -336,12 +457,14 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   if (GROUP(ch))
     send_to_group(ch, GROUP(ch), "%s has died.\r\n", GET_NAME(ch));
 
-  update_pos(ch);
-
-  make_corpse(ch);
-  if (victim_was_player_pet)
-    ch->mob_specials.died_as_player_pet = TRUE;
-  extract_char(ch);
+  if (IS_NPC(ch)) {
+    update_pos(ch);
+    make_corpse(ch);
+    if (victim_was_player_pet)
+      ch->mob_specials.died_as_player_pet = TRUE;
+    extract_char(ch);
+  } else if (!DEAD(ch))
+    respawn(ch);
   ch->char_specials.death_in_progress = FALSE;
 
   /* A death script may move the victim or anyone on the killer's side. */
@@ -349,16 +472,17 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   end_pet_combat_action();
 }
 
-void raw_kill(struct char_data *ch, struct char_data *killer)
-{
-  if (!death_already_started(ch))
-    finish_kill(ch, killer, witnesses_to_death(ch, killer), FALSE);
-}
-
 void die(struct char_data *ch, struct char_data *killer)
 {
   if (!death_already_started(ch))
-    finish_kill(ch, killer, witnesses_to_death(ch, killer), TRUE);
+    finish_kill(ch, killer, witnesses_to_death(ch, killer));
+}
+
+/* What a kill is worth, before it is shared. A player is worth what a monster
+ * of the same level is. */
+static int kill_exp(struct char_data *victim)
+{
+  return IS_NPC(victim) ? GET_EXP(victim) : mob_level(GET_LEVEL(victim))->exp;
 }
 
 static void perform_group_gain(struct char_data *ch, int base,
@@ -390,11 +514,7 @@ static void group_gain(struct char_data *ch, struct char_data *victim)
       tot_members++;
 
   /* round up to the nearest tot_members */
-  tot_gain = (GET_EXP(victim) / 3) + tot_members - 1;
-
-  /* prevent illegal xp creation when killing players */
-  if (!IS_NPC(victim))
-    tot_gain = MIN(CONFIG_MAX_EXP_LOSS * 2 / 3, tot_gain);
+  tot_gain = kill_exp(victim) + tot_members - 1;
 
   if (tot_members >= 1)
     base = MAX(1, tot_gain / tot_members);
@@ -410,15 +530,7 @@ static void solo_gain(struct char_data *ch, struct char_data *victim)
 {
   int exp, award;
 
-  exp = MIN(CONFIG_MAX_EXP_GAIN, GET_EXP(victim) / 3);
-
-  /* Calculate level-difference bonus */
-  if (IS_NPC(ch))
-    exp += MAX(0, (exp * MIN(4, (GET_LEVEL(victim) - GET_LEVEL(ch)))) / 8);
-  else
-    exp += MAX(0, (exp * MIN(8, (GET_LEVEL(victim) - GET_LEVEL(ch)))) / 8);
-
-  exp = MAX(exp, 1);
+  exp = MAX(1, MIN(CONFIG_MAX_EXP_GAIN, kill_exp(victim)));
 
   award = calculate_exp_gain(ch, exp);
 
@@ -456,6 +568,66 @@ static char *replace_string(const char *str, const char *weapon_singular, const 
   }				/* For */
 
   return (buf);
+}
+
+/* Does viewer see the dice of the attack ch is making on victim? */
+static bool sees_roll(struct char_data *viewer, struct char_data *ch, struct char_data *victim)
+{
+  return shown_attack && shown_attack->ch == ch && shown_attack->victim == victim &&
+         !IS_NPC(viewer) && !PRF_FLAGGED(viewer, PRF_NOROLLS);
+}
+
+/* You slash at the orc: d20 (17) + 5 = 22 vs AC 14, hit! 1d8+3 = 9 damage. */
+static void show_roll(struct char_data *viewer, struct char_data *ch,
+                      struct char_data *victim, int dam, int attacktype)
+{
+  const struct attack_roll *roll = shown_attack->roll;
+  const char *verb = "swing", *verbs = "swings";
+  char buf[MAX_STRING_LENGTH];
+  size_t len;
+
+  if (attacktype == SKILL_BACKSTAB) {
+    verb = "stab";
+    verbs = "stabs";
+  } else if (attacktype > TYPE_HIT) {
+    verb = attack_hit_text[attacktype - TYPE_HIT].singular;
+    verbs = attack_hit_text[attacktype - TYPE_HIT].plural;
+  }
+
+  if (viewer == ch)
+    len = snprintf(buf, sizeof(buf), "You %s at $N: ", verb);
+  else
+    len = snprintf(buf, sizeof(buf), "$n %s at you: ", verbs);
+
+  if (!roll->die)
+    len += snprintf(buf + len, sizeof(buf) - len, "helpless, critical hit!");
+  else {
+    len += snprintf(buf + len, sizeof(buf) - len, "d20 (%d) %c %d = %d vs AC %d, ",
+        roll->die, roll->bonus < 0 ? '-' : '+', abs(roll->bonus),
+        roll->die + roll->bonus, roll->ac);
+    if (!roll->hit)
+      len += snprintf(buf + len, sizeof(buf) - len, "miss.");
+    else if (!roll->confirm)
+      len += snprintf(buf + len, sizeof(buf) - len, "hit!");
+    else
+      len += snprintf(buf + len, sizeof(buf) - len, "threat (%d) %c %d = %d, %s!",
+          roll->confirm, roll->bonus < 0 ? '-' : '+', abs(roll->bonus),
+          roll->confirm + roll->bonus, roll->critical ? "critical hit" : "hit");
+  }
+
+  if (roll->hit) {
+    len += snprintf(buf + len, sizeof(buf) - len, " %s = %d", shown_attack->damage_dice,
+        shown_attack->rolled);
+    if (dam != shown_attack->rolled)
+      len += snprintf(buf + len, sizeof(buf) - len, ", %s to %d",
+          dam < shown_attack->rolled ? "reduced" : "raised", dam);
+    snprintf(buf + len, sizeof(buf) - len, " damage.");
+  }
+
+  if (viewer == ch)
+    act(buf, FALSE, ch, NULL, victim, TO_CHAR);
+  else
+    act(buf, FALSE, ch, NULL, victim, TO_VICT | TO_SLEEP);
 }
 
 /* message for doing damage with a weapon */
@@ -545,15 +717,19 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
 	  attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
   act(buf, FALSE, ch, NULL, victim, TO_NOTVICT);
 
-  /* damage message to damager */
-  if (GET_LEVEL(ch) >= LVL_IMMORT)
-	send_to_char(ch, "(%d) ", dam);
-  buf = replace_string(dam_weapons[msgnum].to_char,
-	  attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
-  act(buf, FALSE, ch, NULL, victim, TO_CHAR);
-  send_to_char(ch, CCNRM(ch, C_CMP));
+  /* damage message to damager, unless the dice have said it already */
+  if (!sees_roll(ch, ch, victim)) {
+    if (GET_LEVEL(ch) >= LVL_IMMORT)
+      send_to_char(ch, "(%d) ", dam);
+    buf = replace_string(dam_weapons[msgnum].to_char,
+        attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
+    act(buf, FALSE, ch, NULL, victim, TO_CHAR);
+    send_to_char(ch, CCNRM(ch, C_CMP));
+  }
 
   /* damage message to damagee */
+  if (sees_roll(victim, ch, victim))
+    return;
   if (GET_LEVEL(victim) >= LVL_IMMORT)
     send_to_char(victim, "\tR(%d)", dam);
   buf = replace_string(dam_weapons[msgnum].to_victim,
@@ -615,15 +791,17 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           act(msg->hit_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
         }
       } else if (ch != vict) {	/* Dam == 0 */
-        if (msg->miss_msg.attacker_msg) {
+        if (msg->miss_msg.attacker_msg && !sees_roll(ch, ch, vict)) {
           send_to_char(ch, CCYEL(ch, C_CMP));
           act(msg->miss_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
           send_to_char(ch, CCNRM(ch, C_CMP));
         }
 
-        send_to_char(vict, CCRED(vict, C_CMP));
-        act(msg->miss_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
-        send_to_char(vict, CCNRM(vict, C_CMP));
+        if (!sees_roll(vict, ch, vict)) {
+          send_to_char(vict, CCRED(vict, C_CMP));
+          act(msg->miss_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
+          send_to_char(vict, CCNRM(vict, C_CMP));
+        }
 
         act(msg->miss_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
       }
@@ -641,6 +819,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
   bool attacker_was_pet, victim_was_pet, lethal_hit;
+  int old_pos;
 
   /* A combat or death message can trigger another hit on the same victim. */
   if (death_already_started(victim))
@@ -717,9 +896,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
     dam /= 2;
 
-  /* Set the maximum damage per round and subtract the hit points */
-  dam = MAX(MIN(dam, 100), 0);
-  GET_HIT(victim) -= dam;
+  /* A fresh wound starts someone who had stabilized bleeding again. */
+  dam = MAX(dam, 0);
+  old_pos = GET_POS(victim);
+  if (dam > 0 && GET_POS(victim) == POS_INCAP)
+    GET_POS(victim) = POS_MORTALLYW;
+  GET_HIT(victim) = MAX(GET_HIT(victim) - dam, -10000);
   update_pos(victim);
 
   /* The hit has landed. XP and combat messages may run scripts that move
@@ -730,9 +912,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     witnesses = witnesses_to_death(victim, ch);
   }
 
-  /* Gain exp for the hit */
-  if (ch != victim)
-    gain_exp(ch, GET_LEVEL(victim) * dam);
+  /* The dice come first, so that they lead into a killing blow. */
+  if (sees_roll(ch, ch, victim))
+    show_roll(ch, ch, victim, dam, attacktype);
+  if (sees_roll(victim, ch, victim))
+    show_roll(victim, ch, victim, dam, attacktype);
 
   /* skill_message sends a message from the messages file in lib/misc.
    * dam_message just sends a generic "You hit $n extremely hard.".
@@ -757,16 +941,19 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* Use send_to_char -- act() doesn't send message if you are DEAD. */
   switch (GET_POS(victim)) {
   case POS_MORTALLYW:
-    act("$n is mortally wounded, and will die soon, if not aided.", TRUE, victim, 0, 0, TO_ROOM);
-    send_to_char(victim, "You are mortally wounded, and will die soon, if not aided.\r\n");
+    if (old_pos == POS_MORTALLYW) {
+      send_to_char(victim, "You are bleeding to death! You have %d hit points, and die at %d.\r\n",
+          GET_HIT(victim), DEATH_HP);
+      break;
+    }
+    act("$n falls to the ground, dying.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char(victim, "You fall to the ground, dying. You will bleed to death unless someone helps.\r\n");
     break;
   case POS_INCAP:
-    act("$n is incapacitated and will slowly die, if not aided.", TRUE, victim, 0, 0, TO_ROOM);
-    send_to_char(victim, "You are incapacitated and will slowly die, if not aided.\r\n");
     break;
   case POS_STUNNED:
-    act("$n is stunned, but will probably regain consciousness again.", TRUE, victim, 0, 0, TO_ROOM);
-    send_to_char(victim, "You're stunned, but will probably regain consciousness again.\r\n");
+    act("$n collapses, barely conscious.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char(victim, "You collapse, barely conscious. You can do nothing until you recover.\r\n");
     break;
   case POS_DEAD:
     act("$n is dead!  R.I.P.", FALSE, victim, 0, 0, TO_ROOM);
@@ -812,6 +999,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
 
   if (GET_POS(victim) <= POS_STUNNED && FIGHTING(victim) != NULL)
     stop_fighting(victim);
+  if (GET_POS(victim) <= POS_STUNNED && GET_POS(victim) > POS_DEAD && !IS_NPC(victim))
+    leave_the_fallen(victim);
 
   /* Uh oh.  Victim died. */
   if (GET_POS(victim) == POS_DEAD) {
@@ -829,7 +1018,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
       /* ch is whatever did the killing, and a mob has no invis level to
        * read: asking for one logs a SYSERR on every such death. */
       mudlog(BRF, MAX(LVL_IMMORT, MAX(IS_NPC(ch) ? 0 : GET_INVIS_LEV(ch), GET_INVIS_LEV(victim))), 
-        TRUE, "%s killed by %s at %s", GET_NAME(victim), GET_NAME(ch), world[IN_ROOM(victim)].name);
+        TRUE, "%s killed by %s at %s", GET_NAME(victim),
+        ch == victim ? "wounds or poison" : GET_NAME(ch), world[IN_ROOM(victim)].name);
       if (MOB_FLAGGED(ch, MOB_MEMORY))
 	forget(ch, victim);
     }
@@ -845,7 +1035,10 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
       sprintf(local_buf,"%ld", (long)local_gold);
     }
 
-    finish_kill(victim, ch, witnesses, TRUE);
+    finish_kill(victim, ch, witnesses);
+    /* A player leaves no corpse to loot. */
+    if (!IS_NPC(victim))
+      return (-1);
     if (GROUP(ch) && (local_gold > 0) && PRF_FLAGGED(ch, PRF_AUTOSPLIT) ) {
       generic_find("last.corpse", FIND_OBJ_ROOM, ch, &tmp_char, &corpse_obj);
       if (corpse_obj) {
@@ -887,10 +1080,104 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
   return result;
 }
 
-void hit(struct char_data *ch, struct char_data *victim, int type)
+/* Roll weapon or natural damage once. A monster's own dice already stand for
+ * whatever it was built to fight with, so a weapon it picks up only counts if
+ * it is the better of the two. */
+static int roll_damage(struct char_data *ch, struct obj_data *weapon, int bonus,
+                       int times, char *dice_text, size_t size)
 {
-  struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
-  int w_type, victim_ac, bonus, dam, diceroll;
+  int num = 1, sides = 3, total = 0, i;
+
+  if (weapon) {
+    num = GET_OBJ_VAL(weapon, 1);
+    sides = GET_OBJ_VAL(weapon, 2);
+  }
+  if (IS_NPC(ch) && (!weapon ||
+      ch->mob_specials.damnodice * (ch->mob_specials.damsizedice + 1) >= num * (sides + 1))) {
+    num = ch->mob_specials.damnodice;
+    sides = ch->mob_specials.damsizedice;
+  }
+
+  /* A critical hit rolls everything again, bonuses and all. */
+  for (i = 0; i < times; i++)
+    total += dice(num, sides) + bonus;
+
+  if (times > 1)
+    snprintf(dice_text, size, "%d x (%dd%d%+d)", times, num, sides, bonus);
+  else
+    snprintf(dice_text, size, "%dd%d%+d", num, sides, bonus);
+
+  return MAX(1, total);
+}
+
+/* One attack, start to finish. A penalty is for the later attacks in a round. */
+static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty)
+{
+  struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
+  struct attack_roll roll;
+  struct shown_attack shown, *outer = shown_attack;
+  int w_type = TYPE_HIT, crit = CRIT_20_X2, bonus, dam = 0;
+
+  if (weapon && GET_OBJ_TYPE(weapon) != ITEM_WEAPON)
+    weapon = NULL;
+
+  if (weapon) {
+    w_type = GET_OBJ_VAL(weapon, 3) + TYPE_HIT;
+    crit = GET_OBJ_VAL(weapon, 0);
+  } else if (IS_NPC(ch) && ch->mob_specials.attack_type != 0)
+    w_type = ch->mob_specials.attack_type + TYPE_HIT;
+
+  bonus = attack_bonus(ch) - penalty;
+
+  if (!AWAKE(victim)) {
+    /* The SRD's coup de grace: it cannot miss, and it is always a critical. */
+    memset(&roll, 0, sizeof(roll));
+    roll.hit = roll.critical = TRUE;
+  } else {
+    /* On the ground is easier to hit. */
+    if (GET_POS(victim) < POS_FIGHTING)
+      bonus += 4;
+    roll_attack(&roll, bonus, compute_armor_class(victim), crit);
+  }
+
+  shown.ch = ch;
+  shown.victim = victim;
+  shown.roll = &roll;
+  shown.rolled = 0;
+  *shown.damage_dice = '\0';
+
+  if (roll.hit) {
+    dam = roll_damage(ch, weapon, ability_mod(GET_STR(ch)) + GET_DAMROLL(ch),
+        roll.critical ? crit_multiplier(crit) : 1, shown.damage_dice, sizeof(shown.damage_dice));
+
+    if (type == SKILL_BACKSTAB) {
+      size_t len = strlen(shown.damage_dice);
+
+      dam *= backstab_mult(GET_LEVEL(ch));
+      snprintf(shown.damage_dice + len, sizeof(shown.damage_dice) - len, ", backstab x%d",
+          backstab_mult(GET_LEVEL(ch)));
+    }
+    shown.rolled = dam;
+  }
+
+  shown_attack = &shown;
+  damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+  shown_attack = outer;
+}
+
+/* Can ch go on attacking victim? Any attack can kill either one, send a player
+ * back to the temple, or run a script that moves them. */
+static bool still_fighting(struct char_data *ch, struct char_data *victim)
+{
+  return FIGHTING(ch) == victim && IN_ROOM(ch) == IN_ROOM(victim) &&
+         !DEAD(ch) && !DEAD(victim) && GET_POS(ch) >= POS_FIGHTING &&
+         GET_POS(victim) > POS_DEAD;
+}
+
+/* Up to a number of attacks by ch on victim, each harder to land than the last. */
+static void attack_sequence(struct char_data *ch, struct char_data *victim, int type, int attacks)
+{
+  int i;
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
@@ -905,88 +1192,98 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
     return;
   }
 
-  /* Find the weapon type (for display purposes only) */
-  if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON)
-    w_type = GET_OBJ_VAL(wielded, 3) + TYPE_HIT;
-  else {
-    if (IS_NPC(ch) && ch->mob_specials.attack_type != 0)
-      w_type = ch->mob_specials.attack_type + TYPE_HIT;
-    else
-      w_type = TYPE_HIT;
-  }
-
-  /* d20 + base attack bonus + Strength + size, against armor class. */
-  bonus = attack_bonus(ch);
-  victim_ac = compute_armor_class(victim);
-
-  /* roll the die and take your chances... */
-  diceroll = roll_d20();
-
-  /* report for debugging if necessary */
-  if (CONFIG_DEBUG_MODE >= NRM)
-    send_to_char(ch, "\t1Debug:\r\n   \t2Attack: \t3%+d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn\r\n",
-      bonus, victim_ac, diceroll);
-
-  /* Decide whether this is a hit or a miss.
-   *  Victim asleep = hit, otherwise:
-   *     1   = Automatic miss.
-   *   2..19 = Checked vs. AC.
-   *    20   = Automatic hit. */
-  dam = !AWAKE(victim) || attack_hits(diceroll, bonus, victim_ac);
-
-  if (!dam)
-    /* the attacker missed the victim */
-    damage(ch, victim, 0, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
-  else {
-    /* okay, we know the guy has been hit.  now calculate damage.
-     * Start with the damage bonuses: the damroll and strength apply */
-    dam = ability_mod(GET_STR(ch));
-    dam += GET_DAMROLL(ch);
-
-    /* Maybe holding arrow? */
-    if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON) {
-      /* Add weapon-based damage if a weapon is being wielded */
-      dam += dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2));
-    } else {
-      /* If no weapon, add bare hand damage instead */
-        if (IS_NPC(ch))
-          dam += dice(ch->mob_specials.damnodice, ch->mob_specials.damsizedice);
-        else
-          dam += rand_number(0, 2);	/* Max 2 bare hand damage for players */
-    }
-
-    /* Include a damage multiplier if victim isn't ready to fight:
-     * Position sitting  1.33 x normal
-     * Position resting  1.66 x normal
-     * Position sleeping 2.00 x normal
-     * Position stunned  2.33 x normal
-     * Position incap    2.66 x normal
-     * Position mortally 3.00 x normal
-     * Note, this is a hack because it depends on the particular
-     * values of the POSITION_XXX constants. */
-    if (GET_POS(victim) < POS_FIGHTING)
-      dam *= 1 + (POS_FIGHTING - GET_POS(victim)) / 3;
-
-    /* at least 1 hp damage min per hit */
-    dam = MAX(1, dam);
-
-    if (type == SKILL_BACKSTAB)
-      damage(ch, victim, dam * backstab_mult(GET_LEVEL(ch)), SKILL_BACKSTAB);
-    else
-      damage(ch, victim, dam, w_type);
+  for (i = 0; i < attacks; i++) {
+    if (i > 0 && !still_fighting(ch, victim))
+      break;
+    make_attack(ch, victim, type, i * ITERATIVE_PENALTY);
   }
 
   /* check if the victim has a hitprcnt trigger */
   hitprcnt_mtrigger(victim);
 }
 
-/* control the fights going on.  Called every 2 seconds from comm.c. */
+/* A single attack, outside the rounds: the blow that starts a fight, or one a
+ * skill or a script gives. */
+void hit(struct char_data *ch, struct char_data *victim, int type)
+{
+  attack_sequence(ch, victim, type, 1);
+}
+
+/* ch lets their guard down. Everyone fighting them in the room gets a free
+ * attack, once a round. Returns the damage taken, or -1 if ch is no longer
+ * there or no longer able to go on. */
+int provoke_attacks(struct char_data *ch)
+{
+  struct char_data *foe, *next;
+  room_rnum room = IN_ROOM(ch);
+  int before = GET_HIT(ch);
+
+  for (foe = world[room].people; foe; foe = next) {
+    next = foe->next_in_room;
+    if (FIGHTING(foe) != ch || GET_POS(foe) != POS_FIGHTING ||
+        foe->char_specials.reaction_used || !CAN_SEE(foe, ch) || (IS_NPC(foe) && GET_MOB_WAIT(foe) > 0))
+      continue;
+
+    foe->char_specials.reaction_used = TRUE;
+    act("$N seizes the opening!", FALSE, ch, 0, foe, TO_CHAR);
+    act("You seize the opening!", FALSE, foe, 0, ch, TO_CHAR);
+    make_attack(foe, ch, TYPE_UNDEFINED, 0);
+
+    if (DEAD(ch) || IN_ROOM(ch) != room || GET_POS(ch) <= POS_STUNNED)
+      return (-1);
+    /* The attack can run a script that moves anyone, next included. */
+    if (next && IN_ROOM(next) != room)
+      break;
+  }
+
+  return MAX(0, before - GET_HIT(ch));
+}
+
+/* A spell or special attack takes the place of this round's attacks. */
+void use_action(struct char_data *ch)
+{
+  if (FIGHTING(ch))
+    ch->char_specials.action_used = TRUE;
+}
+
+static bool is_attacked(struct char_data *ch)
+{
+  struct char_data *foe;
+
+  for (foe = combat_list; foe; foe = foe->next_fighting)
+    if (FIGHTING(foe) == ch)
+      return TRUE;
+
+  return FALSE;
+}
+
+/* Everyone dying gets worse or better by one round. Someone still under attack
+ * is left to the attacker, who would otherwise be robbed of the kill. */
+static void bleed(void)
+{
+  struct char_data *ch, *next;
+
+  for (ch = character_list; ch; ch = next) {
+    next = ch->next;
+    if (GET_POS(ch) != POS_MORTALLYW || DEAD(ch) || IN_ROOM(ch) == NOWHERE || is_attacked(ch))
+      continue;
+    if (roll_stabilize())
+      stabilize(ch);
+    else
+      damage(ch, ch, 1, TYPE_SUFFERING);
+  }
+}
+
+/* control the fights going on.  Called every PULSE_VIOLENCE from comm.c. */
 void perform_violence(void)
 {
   struct char_data *ch, *tch;
 
+  bleed();
+
   for (ch = combat_list; ch; ch = next_combat_list) {
     next_combat_list = ch->next_fighting;
+    ch->char_specials.reaction_used = FALSE;
 
     if (FIGHTING(ch) == NULL || IN_ROOM(ch) != IN_ROOM(FIGHTING(ch))) {
       stop_fighting(ch);
@@ -1032,7 +1329,10 @@ void perform_violence(void)
       }
     }
 
-    hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
+    if (ch->char_specials.action_used)
+      ch->char_specials.action_used = FALSE;
+    else
+      attack_sequence(ch, FIGHTING(ch), TYPE_UNDEFINED, attacks_per_round(ch));
     if (MOB_FLAGGED(ch, MOB_SPEC) && GET_MOB_SPEC(ch) && !MOB_FLAGGED(ch, MOB_NOTDEADYET)) {
       char actbuf[MAX_INPUT_LENGTH] = "";
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);

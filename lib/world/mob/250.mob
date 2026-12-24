@@ -8,8 +8,8 @@ copper scales seems to stop time.  The Dragon does not seem happy that you are
 here.  It ATTACKS.
 ~
 2058 0 0 0 80 0 0 0 350 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #25001
@@ -21,8 +21,8 @@ The White Dragon of Ice stands before you
 enough for the Ice Dragon to devour you.
 ~
 2058 0 0 0 80 0 0 0 -350 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #25002
@@ -34,8 +34,8 @@ A Pixie flits about the room
 travelers, and guess what....  It's your turn :).
 ~
 200 0 0 0 0 0 0 0 500 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 E
 #25003
@@ -48,8 +48,8 @@ dragons who have stood sentinel over this spot.  The Spirit lunges for your
 SOUL!!!!!!!
 ~
 2058 0 0 0 524372 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #25004
@@ -62,8 +62,8 @@ dragon guardians.  The Spirit attempts to leech you life blood from your body.
 
 ~
 2058 0 0 0 524372 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #25005
@@ -76,8 +76,8 @@ The King loves to frolic and play, especially with new friends.  He asks you
 "Will you be my fwiend?  ".
 ~
 2058 0 0 0 80 0 0 0 1000 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #25006
@@ -90,8 +90,8 @@ carrying a large burden for some time.  You feel sorry for him, but he does
 have the key that you need to continue on through the cave.
 ~
 2058 0 0 0 80 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #25007
@@ -107,8 +107,8 @@ but you can tell that attacking it would be the dumbest, and last thing you
 ever did.
 ~
 72 0 0 0 524372 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #25008
@@ -121,8 +121,8 @@ you suppose that if pressed, he could fight quite viciously compared to most
 Pixies.
 ~
 4106 0 0 0 1048576 0 0 0 1000 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #25009
@@ -136,8 +136,8 @@ you maliciously.  The Staff he carries seems familiar, but you are not sure
 from where you remember it.
 ~
 2058 0 0 0 16 0 0 0 -500 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 $

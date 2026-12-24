@@ -72,7 +72,7 @@ an elven bow~
 An elven bow lies here.~
 ~
 5 bgk 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 4
+3 2 8 4
 10 200 0 0 0
 A
 18 2
@@ -82,7 +82,7 @@ a mithril axe~
 A mithril axe lies here.~
 ~
 5 acmno 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 5
+3 2 8 5
 12 400 0 0 0
 A
 19 2
@@ -102,7 +102,7 @@ a tiny dagger~
 A tiny dagger lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+1 1 6 11
 3 40 0 0 0
 #27710
 egg~
@@ -134,7 +134,7 @@ a bardiche~
 A long weapon with a sharp end is on the floor.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 3
+3 3 4 3
 10 1000 0 0 0
 A
 18 4
@@ -615,7 +615,7 @@ a hunter's knife~
 A hunter's knife lies forgotten here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 4 3 11
+1 4 3 11
 1 150 0 0 0
 E
 hunter's knife~

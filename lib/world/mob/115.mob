@@ -7,8 +7,8 @@ A woodchuck runs for its hole.
 small dog.  It is built very low to the ground and is actually pretty quick.
 ~
 72 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #11501
@@ -19,8 +19,8 @@ A large dusty rat crawls around here.
    This rat seems to be oblivious to all around it.
 ~
 92 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -33,8 +33,8 @@ A goblin raider stands here with a really angry look on his face.
 up and down trying to determine what you might have of value.
 ~
 72 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #11503
@@ -45,8 +45,8 @@ A mon's goblin is walking around looking for more artifacts to steal.
    He carries a sack of useless loot.  Loot only to him you guess.
 ~
 72 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #11504
@@ -57,8 +57,8 @@ A hulk goblin is here tearing the place down.
    Larger than the typical goblin this beast relies on his brawn to win.
 ~
 76 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #11505
@@ -70,8 +70,8 @@ This is a small unfeathered vicious looking bat.
 feast.
 ~
 88 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -84,8 +84,8 @@ A goblin bomber is here setting up an explosive.
 person you would trust with explosives.
 ~
 76 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #11507
@@ -98,8 +98,8 @@ proof to his earned position within the military ranks of centaurs as an expert
 archer.
 ~
 76 0 0 0 0 0 0 0 -500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11508
@@ -111,8 +111,8 @@ A peaceful monk wanders the halls in thought.
 underneath his robes.
 ~
 10314 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 18 3 11d4+31 2d6+-2
+70 550
 8 8 1
 BareHandAttack: 11
 Str: 20
@@ -129,8 +129,8 @@ A centaur warrior runs around the area looking for someone to kill
 It looks like she has had a long battle.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #11510
@@ -141,8 +141,8 @@ An oversized rat with large fangs looks at you curiously.
    This one looks weak.  Though those fangs look deadly.
 ~
 72 0 0 0 0 0 0 0 300 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -154,8 +154,8 @@ A crazy monk stands her muttering gibberish.
    It appears he saw some things that he really wished he hadn't.
 ~
 10254 0 0 0 0 0 0 0 800 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 13
 E
@@ -168,8 +168,8 @@ A deranged monk screams in fear at your presence and cowers in the corner.
 upstairs.
 ~
 57434 0 0 0 65538 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 18 3 11d4+31 2d6+-2
+70 550
 8 8 1
 BareHandAttack: 12
 Str: 20
@@ -186,8 +186,8 @@ A centaur swordswoman stands here looking pretty.
 breaking bones as she passes.
 ~
 76 0 0 0 0 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #11514
@@ -198,8 +198,8 @@ A monk who was kneeling in prayer before you interrupted him.
    The monk looks upset to have been interrupted from his daily ritual.
 ~
 10 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11515
@@ -210,8 +210,8 @@ A centaur axeman is here waiting to pick a fight.
    He looks crazed and in pursuit of more blood.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11516
@@ -223,8 +223,8 @@ A centaur warpriest stands his ground, casting spells on all the enemies.
 
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11517
@@ -235,8 +235,8 @@ A centaur samite healer runs around trying to revive the wounded centaurs
    He dwells in the arcane art of healing and looks to be very gifted at it.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #11518
@@ -249,8 +249,8 @@ and the cold stare from his green eyes shows a wisdom and intelligence
 unparalleled.
 ~
 188442 0 0 0 80 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11519
@@ -261,8 +261,8 @@ A goblin horde rushes in, attacking you from all directions.
    These goblins are short, fat, and smelly.
 ~
 76 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #11520
@@ -274,8 +274,8 @@ An obese goblin charges in, trying to run you over.
 as this creature can survive its own breath.
 ~
 76 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #11521
@@ -286,8 +286,8 @@ A white and tan centaur gallops in your direction.
    This massive beast is half horse and half man.
 ~
 10 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11522
@@ -299,8 +299,8 @@ A heavily armored centaur points an intimidating finger in your direction.
 heavily from the added weight.
 ~
 10 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11523
@@ -311,8 +311,8 @@ A dying monk sits here in agony.
    This man looks as if he has been attacked by a pack of some wild beasts.
 ~
 138 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 9 3 11d4+31 2d6+7
+70 550
 5 5 0
 Str: 3
 Dex: 3
@@ -328,8 +328,8 @@ An ensign goblin straight out from military camp, leads the raid at the front li
 
 ~
 76 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #11525
@@ -341,8 +341,8 @@ A raging troll clenches his fist in anger pulling the surroundings down.
 he snorts and grunts in anger.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11526
@@ -354,8 +354,8 @@ With skin of stone hardness, this troll runs up and down the monastery crashing 
 bludgeoning weapons against anything he comes across.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11527
@@ -367,8 +367,8 @@ An enormously huge troll stands his ground, ready to take on a whole party of wa
 slaughter.  He looks your way.
 ~
 76 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11528
@@ -382,8 +382,8 @@ acknowledges your presence and stands even closer to the Doom Priest guild
 entrance.
 ~
 188442 0 0 0 80 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11529
@@ -394,8 +394,8 @@ A small lamb is here looking for little boo peek.
    This poor lamb looks lost and lonely.
 ~
 72 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #11530
@@ -406,8 +406,8 @@ Little bow peek is here looking for her lost sheep
    Nothing.
 ~
 10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #11534
@@ -418,8 +418,8 @@ A very small white bird is perched here.
    This bird looks very gentle and sweet.
 ~
 163866 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 16 6 4d4+12 1d6+2
+30 200
 8 8 2
 BareHandAttack: 8
 Str: 9
@@ -435,8 +435,8 @@ A small black fish swims here.
    This fish looks good.
 ~
 26 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 13 6 4d4+12 1d6+5
+30 200
 8 8 0
 BareHandAttack: 1
 Str: 3
@@ -452,8 +452,8 @@ A small piglet dashes around.
    The small pig is covered in mud and is enjoying the mess it is making.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #11539
@@ -464,8 +464,8 @@ A small snake lurks here waiting for something to eat.
    This snake looks as if it has been waiting for a while.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 24 6 4d4+12 1d6+-6
+30 200
 8 8 0
 BareHandAttack: 4
 Str: 25
@@ -482,8 +482,8 @@ A goblin is sneaking around looking for some backup.
 himself without friends to hide behind.
 ~
 2058 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 24 6 4d4+12 1d6+-6
+30 200
 8 8 1
 BareHandAttack: 10
 Str: 25
@@ -499,8 +499,8 @@ A large purple toad squats here.
    This thing looks uninterested in everything.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 12
 E
@@ -513,8 +513,8 @@ A goblin soldier is finishing off a few of the remaining monks.
 smell him from here.
 ~
 72 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 22 6 4d4+12 1d6+-4
+30 200
 8 8 1
 BareHandAttack: 7
 Str: 20
@@ -530,8 +530,8 @@ The ghost of a monk who died in an unfair game of politics haunts this room fore
    Nothing.
 ~
 90158 0 0 0 88 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 10
 E
@@ -544,8 +544,8 @@ A small troll stomps around trying to look tough.
 underestimated.
 ~
 72 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 9 3 11d4+31 2d6+7
+70 550
 8 8 0
 BareHandAttack: 1
 Str: 3
@@ -561,8 +561,8 @@ A heap of grass lies here.
    The grass looks like some kind of weed.
 ~
 10 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 22 6 4d4+12 1d6+-4
+30 200
 8 8 0
 Str: 20
 Dex: 3
@@ -577,8 +577,8 @@ A wounded monk is scrunched up here in the corner.
    The monk looks as if he had been attacked.
 ~
 10 0 0 0 0 0 0 0 400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 20 3 11d4+31 2d6+-4
+70 550
 8 8 1
 BareHandAttack: 10
 Str: 25
@@ -594,8 +594,8 @@ A very large orc is here dead.
    This orc looks as if it was torn apart by a pack of wolves.
 ~
 10 0 0 0 0 0 0 0 -500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 0 0 1
 E
 $

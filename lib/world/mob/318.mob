@@ -8,8 +8,8 @@ meal.  The stubble on his face is only overshadowed by the hair which grows out
 of the top of the back of his shirt.
 ~
 200 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31801
@@ -21,8 +21,8 @@ A gambler is here, shouting at the top of his lungs at the cocks fighting in the
 HE would probably not understand.
 ~
 10 0 0 0 0 0 0 0 100 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #31802
@@ -34,8 +34,8 @@ A Dead Boy eyes you evilly.
 you did to offend him but hey, it could be any...  Nothing.
 ~
 4680 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 BareHandAttack: 13
 E
@@ -48,8 +48,8 @@ A member of Bloody Scythe eyes you evilly.
 what you did to offend him but hey, it could be any...  Nothing.
 ~
 4680 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 BareHandAttack: 13
 E
@@ -61,8 +61,8 @@ A giant cockroach looks about ready to eat you.
    QUICK!!!  Squish it, before it squishes you!!
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #31805
@@ -74,8 +74,8 @@ A beggar stands here, pleading for a few coins.
 byes.
 ~
 72 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 BareHandAttack: 4
 E
@@ -89,8 +89,8 @@ you, almost pleasantly, until he flashes the knife in his hand, in which his
 pleasant smile fades.
 ~
 152074 0 0 0 0 0 0 0 -1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 BareHandAttack: 14
 E
@@ -106,8 +106,8 @@ your attack.  She taps her boot heel to the ground and a razor juts out the toe
 of her boot.  You sense that this isn't going to be pretty.
 ~
 153610 0 0 0 0 0 0 0 -1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 6 6 2
 BareHandAttack: 12
 E
@@ -120,8 +120,8 @@ A man is here, hammering on some rounded ship's boards.
 what motivates a man who does a job such as this to get up every morning.
 ~
 10 0 0 0 0 0 0 0 200 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #31809
@@ -133,8 +133,8 @@ The shipyard foreman struts through the room, kicking his workers, telling them 
 anonymous.
 ~
 10 0 0 0 0 0 0 0 -400 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31810
@@ -146,8 +146,8 @@ A hard working sailor struggles along, loaded down with nets and rigging.
 nahhhh...
 ~
 72 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31811
@@ -159,8 +159,8 @@ A very self important woman stands here with a clipboard.
 passengers to every ship that docks in this cove.
 ~
 2248 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31812
@@ -172,8 +172,8 @@ The Dockmaster's assistant proudly follows along beside her.
 wouldn't kick his ass, so he's hanging on for dear life.
 ~
 6216 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31813
@@ -185,8 +185,8 @@ A bum lays on a bench, snoring softly.
 he's done.
 ~
 10 0 0 0 0 0 0 0 200 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #31814
@@ -198,8 +198,8 @@ A woman sits behind the glass, selling boat tickets.
 for a long time.
 ~
 16394 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #31815
@@ -212,8 +212,8 @@ something to himself.  Perhaps he's looking for a bar or a fight, who knows.
 
 ~
 104 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 BareHandAttack: 9
 E
@@ -225,8 +225,8 @@ A pack rat is sifting through trash.
    It's a large, fat rat, what else would it be.
 ~
 76 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -239,8 +239,8 @@ Cap'n Darby is here, fighting.
 this old sailor EVER take a break?!?
 ~
 190536 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 7 7 1
 BareHandAttack: 13
 E
@@ -253,8 +253,8 @@ The netweaver is here, sewing some netting together.
 which he is currently working on.
 ~
 10 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 6 6 1
 E
 #31819
@@ -266,8 +266,8 @@ A street punk is here, getting to throw a set of dice.
 
 ~
 42 0 0 0 0 0 0 0 -300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31820
@@ -279,8 +279,8 @@ A sailor is lounging near the piano, singing his heart out.
 feet still.
 ~
 10 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31821
@@ -292,8 +292,8 @@ Madame Myra is here, selling herself and any of her girls for the right price.
 is one nasty specimen.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31822
@@ -304,8 +304,8 @@ The man reads his book behind the glass without glancing up.
    You clear your throat, but he just continues to ignore you.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 $

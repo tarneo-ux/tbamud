@@ -8,8 +8,8 @@ see his morningstar on his saddle.  His colors fly from a banner carried by his
 squire.
 ~
 65546 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 11
 E
@@ -21,8 +21,8 @@ A knight of quality looks down upon you from his mount.
    The knight is in full plate mail on a barded horse and carries a lance.
 ~
 65546 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 11
 E
@@ -36,8 +36,8 @@ armor emblazoned with the sign of a gold dragon.  He carries Excalibur in a
 strange looking sheath.
 ~
 65546 0 0 0 80 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 3
 E
@@ -50,8 +50,8 @@ A dirty serf shuffles along here.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 13
 E
@@ -63,8 +63,8 @@ A squire is here on an errand from his lord.
    He is practicing diligently to become a knight.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 11
 E
@@ -77,8 +77,8 @@ A knight dressed in black armor says "NONE SHALL PASS"
 two handed sword.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 10
 E
@@ -92,8 +92,8 @@ the twelve of Morgan le Fey, and enemy of Sir Gawaine, is fully armored and
 mounted.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 3
 E
@@ -106,8 +106,8 @@ Sir Lancelot, champion of the Round Table, smiles at you.
 raises in salute to you.
 ~
 65546 0 0 0 80 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #1708
@@ -121,8 +121,8 @@ disguise.  She is wearing silk robes which do little to hide her ugly, hateful,
 and twisted body.
 ~
 2120 0 0 0 1572948 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 5
 E
@@ -136,8 +136,8 @@ of your last campaign.  She is clad in a long gown and garlands of flowers are
 in her hair.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 8
 E
@@ -149,8 +149,8 @@ A raven haired queen winks at you from behind her fan.
    Guinevere tells you a sorry tale about her forbidden love with Lancelot.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 8
 E
@@ -164,8 +164,8 @@ adorn him in the form of chains and a rather heavy looking purse.  He seems
 intent on going somewhere.
 ~
 76 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -178,8 +178,8 @@ A brightly clothed merchant hawks his goods to you!
 
 ~
 76 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 5
 E
@@ -192,8 +192,8 @@ A monk is here, mumbling in Latin.
 piece of rope.  The top of his head is shaved in the Fransician fashion.
 ~
 72 0 0 0 8192 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 7
 E
@@ -205,8 +205,8 @@ A troubadour is here, strumming a merry tune.
    The troubadour, dressed in festival colors, is playing on a mandolin.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 5
 E
@@ -219,8 +219,8 @@ A bard is here, singing a sweet ballad.
 shirt.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 12
 E
@@ -233,8 +233,8 @@ An entertainer is here, leaping with great acrobatic prowess!
 progression.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 8
 E
@@ -246,8 +246,8 @@ A servant is rushing by
    The servant has a plate of hot food that looks delicious.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -260,8 +260,8 @@ A stablehand is cleaning up after the horses.
 has a piece of straw between his teeth.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 13
 E
@@ -274,8 +274,8 @@ Stirrup, the stable master of Camelot is here.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #1720
@@ -287,8 +287,8 @@ A riding horse is here.
 speed.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -301,8 +301,8 @@ A medium warhorse is tethered here.
 trained and waits patiently to be taken out of its stall.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 4
 E
@@ -314,8 +314,8 @@ A heavy warhorse paws the ground and snorts in preparation for battle!
    The heavy warhorse has full chain barding and stands 17 hands.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 10
 E
@@ -328,8 +328,8 @@ A slave is here, cringing from everything.
 station and bearing.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #1724
@@ -343,8 +343,8 @@ a sheaf with a fork more than 20 feet in the air.  He looks like he could down a
 barrel of ale and still have his whiskey.  He looks...
 ~
 65546 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 9
 E
@@ -358,8 +358,8 @@ of cloth wrapped around his shoulders.  He carries a beautiful claymore which is
 about four feet long.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 3
 E
@@ -373,8 +373,8 @@ very much into the game and seems to have the hots for one of the jousters.
 
 ~
 2120 0 0 0 65536 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 13
 E
@@ -387,8 +387,8 @@ A sheep is grazing here.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -400,8 +400,8 @@ A ram is guarding his flock.
    Yet another animal with a set of horns.  He looks mean.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 9
 E
@@ -414,8 +414,8 @@ An ox is pulling a plow, tilling the fields.
 day.
 ~
 98376 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 6
 E
@@ -428,8 +428,8 @@ The Archbishop of Cantebury is praying that you'll leave him alone.
 him most of his life.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 10
 E
@@ -441,8 +441,8 @@ A goat with some wicked looking horns is about to charge.
    You've done nothing to this goat but it seems ready to attack you.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -454,8 +454,8 @@ A stubborn mule is standing in your way.
    This mule doesn't move for anybody.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -468,8 +468,8 @@ A cow looks at you stupidly.
 are everywhere.  You try to keep your distance.
 ~
 65608 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -481,8 +481,8 @@ A shepherd is looking for his flock of sheep.
    He watches over his flock, keeping an eye out for wolves.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 7
 E
@@ -494,8 +494,8 @@ A sheep dog barks at you playfully.
    This dog seems smarter than most people you've known.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -508,8 +508,8 @@ A farmer is hard at work.
 little money.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -521,8 +521,8 @@ A guard is protecting the city.
    He looks like he's in a bad mood.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 $

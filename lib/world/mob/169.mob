@@ -9,8 +9,8 @@ chattering noises from it's grinning, canine visage, which is encircled by a
 wild black mane, almost covering it's pointed ears.
 ~
 104 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 14
 Int: 5
@@ -24,8 +24,8 @@ A cougar is on the prowl here.
 for fresh meat to fill it's savage belly until the next kill.
 ~
 328 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 9
 E
@@ -39,8 +39,8 @@ the shadows, and you can almost see a glint of unusually high intellect in the
 creatures' beady black eyes.
 ~
 204 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 Int: 15
 E
@@ -56,8 +56,8 @@ noises it continually makes, are enough to unnerve even the most experienced
 warriors.
 ~
 104 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #16904
@@ -70,8 +70,8 @@ into an even more disgusting expression, than the usual horrific scowl of these
 vicious creatures.  Even the other gibberlings seem to avoid contact with it.
 ~
 108 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 Int: 5
 Wis: 5
@@ -88,8 +88,8 @@ white mane frames his terrible face, and each rasping breath he takes, seems to
 drain some of your lifeforce, to replenish his own horrifying being.
 ~
 2058 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 15 3 11d4+31 2d6+1
+70 550
 6 8 1
 Str: 14
 Dex: 8
@@ -107,8 +107,8 @@ and of course completely insane, as she leaps and pounces around you, baring her
 razor-sharp teeth!
 ~
 104 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 4
 Str: 10
@@ -126,8 +126,8 @@ beady eyes gleam with a maniacal glint as she consumes any and all edible
 materials in sight!
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 9
 Int: 3
@@ -145,8 +145,8 @@ out, sunken deep into his dog-face, with a sadistic intelligence found seldom
 among the savage hordes of gibberlings.
 ~
 42 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 12
 Wis: 15
@@ -160,8 +160,8 @@ A small marmot is scurrying about.
 to be in a playful mood.
 ~
 200 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 Int: 18
 E
@@ -177,8 +177,8 @@ bloodthirsty to dwell even among the general population of gibberlings in the
 cave.
 ~
 42 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 10
 Dex: 4

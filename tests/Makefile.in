@@ -31,7 +31,7 @@ UNITY_SRC  = $(UNITYDIR)/unity.c
 STUBS_SRC  = test_stubs.c
 
 # tbaMUD source files used by the tests
-UTILS_SRC  = $(SRCDIR)/utils.c $(SRCDIR)/random.c $(SRCDIR)/d20.c
+UTILS_SRC  = $(SRCDIR)/utils.c $(SRCDIR)/random.c $(SRCDIR)/d20.c $(SRCDIR)/moblevel.c
 
 # All test binaries
 TESTS = test_utils test_random test_d20 test_interpreter test_class test_lists test_handler test_mud_event test_handler_prefix test_improved_edit test_obj_walk test_trigger_save test_genolc_savers test_ibt test_editor_lifecycle test_quest test_exp_gain test_advance test_flight test_shop test_areas test_house_save test_mail test_objsave test_players test_world_editor_delete test_display test_boards test_redit_save_drafts test_db test_oasis_dig_buildwalk test_dg_detach test_diagonal_exits

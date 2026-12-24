@@ -294,7 +294,7 @@ a flaming sword~
 There is a sword here with a blade of red.~
 ~
 5 agk 0 0 0 an 0 0 0 0 0 0 0
-0 4 3 3
+1 4 3 3
 12 180 18 0 0
 A
 17 2
@@ -304,7 +304,7 @@ the dreamblade~
 A sword lies here with a shifting blade that hurts your eyes.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 5 500 10 0 0
 E
 dreamblade blade~
@@ -344,7 +344,7 @@ an elite sword~
 A beautiful sword has been discarded here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+1 2 8 3
 8 800 80 0 0
 #29233
 amulet protection~
@@ -393,7 +393,7 @@ an axe~
 A big axe is here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 3
+3 1 6 3
 14 900 20 0 0
 A
 19 4

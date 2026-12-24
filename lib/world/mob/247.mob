@@ -7,8 +7,8 @@ A brain dead zombie is here, drooling all over himself.
 slow and very stupid.  It looks back at you and says 'fooooooood.  '
 ~
 72 0 0 0 0 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #24701
@@ -20,8 +20,8 @@ A mourner stands here weeping over a lost love.
 She has been paying her last respects for the third time this week.
 ~
 2248 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #24702
@@ -35,8 +35,8 @@ to dig graves instead of ascending to immortality.  You'd best keep out of his
 way.
 ~
 2124 0 0 0 524288 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #24703
@@ -49,8 +49,8 @@ of as "father".  He stands at the podium and lectures over some drivel that you
 really don't care about.
 ~
 2248 0 0 0 524288 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 T 24702
@@ -64,8 +64,8 @@ through the corner of his eyes as if he's expecting another flogging at any
 moment.
 ~
 2186 0 0 0 0 0 0 0 1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 5 5 1
 E
 #24705
@@ -77,8 +77,8 @@ A nasty ghoul is here, and it wants to eat you for dinner.
 of its face, probably the remains of whatever it caught last.
 ~
 10 0 0 0 80 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 T 24701
@@ -92,8 +92,8 @@ to toe in a thick blanket of dirt.  Its claws look very nasty and the mere
 thought of being struck by them sends shivers up and down your spine.
 ~
 10 0 0 0 524368 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #24707
@@ -105,8 +105,8 @@ A mean looking skeleton warrior is here grinning at you.
 what kind of forces keep it from collapsing into a heap on the floor.
 ~
 72 0 0 0 524368 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #24708
@@ -118,8 +118,8 @@ The shadows in this room seem to move of their own will.
 weak.
 ~
 72 0 0 0 524368 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #24709
@@ -131,8 +131,8 @@ A rotting mummy wrapped in dirty cloth is here.
 in its eye sockets and pus drips from between bandages.
 ~
 10 0 0 0 524368 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #24710
@@ -144,8 +144,8 @@ A banshee is here, leaning on a sarcophagus and crying loudly.
 cheek bones.  You wonder why she is so upset.
 ~
 10 0 0 0 524288 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 6 6 2
 E
 #24711
@@ -157,8 +157,8 @@ You glance right through the spectre and see the wall on the other side.
 by the way he's coming after you, he'd like to see through you.
 ~
 10 0 0 0 524372 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #24712
@@ -170,8 +170,8 @@ A jeweled skull is sitting here, grinning at you.
 jewel encrusted skull and a pile of fine dust.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 T 24700
@@ -184,8 +184,8 @@ A huge guardian daemon with huge teeth is guarding the door.
 
 ~
 10 0 0 0 524368 0 0 0 -750 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #24714
@@ -198,8 +198,8 @@ trying to raise an army of undead with which to destroy Midgaard.  You must
 stop him!
 ~
 10 0 0 0 524368 0 0 0 -1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #24715
@@ -210,8 +210,8 @@ An Imp is here, don't even ask it for reimbursement.
    Well, you've always wanted to talk to an IMP.  Now here's your chance!
 ~
 142 0 0 0 1572864 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #24716
@@ -223,8 +223,8 @@ A man sits here, snoring loudly.
 him to sleep.
 ~
 2248 0 0 0 0 0 0 0 500 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 4 4 1
 E
 #24717
@@ -236,8 +236,8 @@ An undead spider is here, spinning more cobwebs.
 moves about on its thin legs and still spins its ghostlike cobwebs.
 ~
 10 0 0 0 84 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 $

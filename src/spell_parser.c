@@ -19,6 +19,7 @@
 #include "db.h"
 #include "dg_scripts.h"
 #include "fight.h"  /* for hit() */
+#include "d20.h"
 #include "quest.h"
 
 #define SINFO spell_info[spellnum]
@@ -330,6 +331,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
     } else {
       GET_OBJ_VAL(obj, 2)--;
       WAIT_STATE(ch, PULSE_VIOLENCE);
+      use_action(ch);
       /* Level to cast spell at. */
       k = GET_OBJ_VAL(obj, 0) ? GET_OBJ_VAL(obj, 0) : DEFAULT_STAFF_LVL;
 
@@ -385,6 +387,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
     }
     GET_OBJ_VAL(obj, 2)--;
     WAIT_STATE(ch, PULSE_VIOLENCE);
+    use_action(ch);
     if (GET_OBJ_VAL(obj, 0))
       call_magic(ch, tch, tobj, GET_OBJ_VAL(obj, 3), GET_OBJ_VAL(obj, 0),
           CAST_WAND);
@@ -409,6 +412,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
       act("$n recites $p.", FALSE, ch, obj, NULL, TO_ROOM);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
+    use_action(ch);
     for (i = 1; i <= 3; i++)
       if (call_magic(ch, tch, tobj, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
           CAST_SCROLL) <= 0)
@@ -430,6 +434,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
       act("$n quaffs $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
+    use_action(ch);
     for (i = 1; i <= 3; i++)
       if (call_magic(ch, ch, NULL, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
           CAST_POTION) <= 0)
@@ -444,6 +449,24 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
     break;
   }
   end_rescue_action();
+}
+
+/* Casting with an enemy at your throat gives them a free attack, and a wound
+ * can cost the spell. TRUE if it did, or if the caster or the target is gone. */
+static bool casting_disrupted(struct char_data *ch, struct char_data *tch)
+{
+  room_rnum room = IN_ROOM(ch);
+  bool target_here = (tch && IN_ROOM(tch) == room);
+  int taken = provoke_attacks(ch);
+
+  if (taken < 0 || (tch && DEAD(tch)) || (target_here && IN_ROOM(tch) != room))
+    return (TRUE);
+  if (taken == 0 || concentration_check(ch, taken))
+    return (FALSE);
+
+  send_to_char(ch, "The blow breaks your concentration, and the spell is lost!\r\n");
+  act("$n's spell falters and is lost.", TRUE, ch, 0, 0, TO_ROOM);
+  return (TRUE);
 }
 
 /* cast_spell is used generically to cast any spoken spell, assuming we already
@@ -495,6 +518,12 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   if (IS_SET(SINFO.routines, MAG_GROUPS) && !GROUP(ch)) {
     send_to_char(ch, "You can't cast this spell if you're not in a group!\r\n");
     return (0);
+  }
+  /* A player's was settled in do_cast(), before any mana was spent. */
+  if (IS_NPC(ch)) {
+    if (casting_disrupted(ch, tch))
+      return (0);
+    use_action(ch);
   }
   send_to_char(ch, "%s", CONFIG_OK);
   /* The target can react to the spoken words through an act trigger. */
@@ -630,6 +659,14 @@ ACMD(do_cast) {
     send_to_char(ch, "You haven't the energy to cast that spell!\r\n");
     return;
   }
+
+  if (casting_disrupted(ch, tch)) {
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+    if (mana > 0)
+      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - (mana / 2)));
+    return;
+  }
+  use_action(ch);
 
   /* You throws the dice and you takes your chances.. 101% is total failure */
   if (rand_number(0, 101) > GET_SKILL(ch, spellnum)) {

@@ -28,8 +28,11 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
 void death_cry(struct char_data *ch);
 void die(struct char_data * ch, struct char_data * killer);
 void hit(struct char_data *ch, struct char_data *victim, int type);
+int provoke_attacks(struct char_data *ch);
+void stabilize(struct char_data *ch);
+void use_action(struct char_data *ch);
+bool wins_initiative(struct char_data *ch, struct char_data *vict);
 void perform_violence(void);
-void raw_kill(struct char_data * ch, struct char_data * killer);
 void  set_fighting(struct char_data *ch, struct char_data *victim);
 int skill_message(int dam, struct char_data *ch, struct char_data *vict,
           int attacktype);

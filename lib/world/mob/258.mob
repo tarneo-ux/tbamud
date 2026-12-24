@@ -7,8 +7,8 @@ A man dressed in dusty clothes gives you a smile and a wave as he walks by.
 comfortable.
 ~
 76 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #25801
@@ -20,8 +20,8 @@ A man wearing a blue and gray uniform reading 'XXXX POSTAL SERVICE' runs by.
 doing his job.
 ~
 200 0 0 0 0 0 0 0 -250 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #25802
@@ -32,8 +32,8 @@ A small, white rabbit hops by you, making it's way into the woods.
    Cute little guy - but he IS in your way.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 4
 E
@@ -45,8 +45,8 @@ A hiker trudges by, loaded down with his backpack.
    This man looks as if he could walk you into the ground and then some.
 ~
 2120 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 $

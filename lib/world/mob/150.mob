@@ -7,8 +7,8 @@ Gwydion the Royal Guard is here on duty.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 75 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #15001
@@ -22,8 +22,8 @@ that, you know he is well-loved throughout the land, and has a reputation as a
 wise and just ruler.
 ~
 11 0 0 0 16 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 6 8 1
 E
 #15002
@@ -34,8 +34,8 @@ You hear a frightening wail, and see a horrible ghost approaching.
    The ghost is almost translucent, and looks really SCARY!
 ~
 254014 0 0 0 524304 0 0 0 -700 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #15003
@@ -47,8 +47,8 @@ Jim the Royal Guard is here on duty.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 73 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #15004
@@ -60,8 +60,8 @@ Brian the Royal Guard is here, training with the Master.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 75 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #15005
@@ -73,8 +73,8 @@ Mick the Royal Guard is here, training with the Master.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 75 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #15006
@@ -86,8 +86,8 @@ Matt the Royal Guard is here on duty.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 73 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #15007
@@ -100,8 +100,8 @@ uniform.  He seems very well trained, and moves like a fighter who has seen more
 than one battle, and longs to see the next!
 ~
 73 0 0 0 0 0 0 0 900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 6 6 1
 E
 #15008
@@ -114,8 +114,8 @@ uniform.  She seems very well trained, and moves like a fighter who has seen
 more than one battle, and longs to see the next!
 ~
 73 0 0 0 0 0 0 0 900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 2
 E
 #15009
@@ -128,8 +128,8 @@ uniform.  He seems very well trained, and moves like a fighter who has seen more
 than one battle, and longs to see the next!
 ~
 73 0 0 0 0 0 0 0 900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #15010
@@ -142,8 +142,8 @@ uniform.  He seems very well trained, and carries his scars with pride.  This
 guy seems tough...
 ~
 73 0 0 0 0 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #15011
@@ -156,8 +156,8 @@ as uniform.  She seems very well trained, and carries her scars with pride.
 This girl could be nasty if she wanted to...
 ~
 73 0 0 0 0 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #15012
@@ -173,8 +173,8 @@ radiates strength and confidence, and you have to fight a sudden urge to come to
 attention as you see him.
 ~
 73 0 0 0 0 0 0 0 900 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #15013
@@ -186,8 +186,8 @@ The Training Master is here, supervising.
 every weapon type invented by Man.
 ~
 75 0 0 0 0 0 0 0 950 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #15014
@@ -199,8 +199,8 @@ The Royal Herald is standing here.
 Royal Announcements.
 ~
 72 0 0 0 0 0 0 0 800 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #15015
@@ -214,8 +214,8 @@ Townsbridge.  He was imprisoned, and here he is - a shadow of the undoubtedly
 great warrior he once was, but still to be reckoned with.
 ~
 24828 0 0 0 589824 0 0 0 -1000 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 6 6 1
 E
 T 15000
@@ -228,8 +228,8 @@ James the Butler is standing here, looking pompous.
 impressive belly.
 ~
 73 0 0 0 0 0 0 0 500 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #15017
@@ -240,8 +240,8 @@ There is a Cleaning Woman here, trying not be noticed.
    Although she has a menial job, she seems to like it.
 ~
 73 0 0 0 0 0 0 0 800 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #15018
@@ -252,8 +252,8 @@ A large cockroach is crawling by the wall.
    Very large indeed, and they say cockroaches are hard to kill...
 ~
 196696 0 0 0 0 0 0 0 -250 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #15019
@@ -266,8 +266,8 @@ almost believe the rumors about stars deciding Fate, and that astrology is
 capable of seeing the future.
 ~
 26651 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 6 6 1
 E
 #15020
@@ -279,8 +279,8 @@ Tim, the King's Lifeguard, is standing here.
 is completely prepared to give his life for the King, if necessary.
 ~
 11 0 0 0 16 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #15021
@@ -292,8 +292,8 @@ Tom, the King's Lifeguard, is standing here.
 is completely prepared to give his life for the King, if necessary.
 ~
 11 0 0 0 16 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #15022
@@ -305,8 +305,8 @@ The Chef is here, shouting orders to the other cooks.
 in other words, a bit fat.
 ~
 26778 0 0 0 0 0 0 0 500 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #15023
@@ -317,8 +317,8 @@ There is a cook here, making himself busy with a pot.
    A junior cook, eager to do the Chef's bidding.
 ~
 138 0 0 0 0 0 0 0 300 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #15024
@@ -330,8 +330,8 @@ David, a big, mean-looking man, stands here, guarding the door.
 attempt to get past him.
 ~
 11 0 0 0 16 0 0 0 250 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #15025
@@ -343,8 +343,8 @@ Dick, a big, mean-looking man, stands here, guarding the door.
 attempt to get past him.
 ~
 11 0 0 0 16 0 0 0 250 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #15026
@@ -356,8 +356,8 @@ Jerry the Royal Guard is here off duty, playing dice.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 73 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 5 5 1
 E
 #15027
@@ -369,8 +369,8 @@ Michael the Royal Guard is here off duty, playing dice.
 uniform.  He seems very well trained, and moves like an experienced fighter.
 ~
 73 0 0 0 0 0 0 0 800 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 5 5 1
 E
 #15028
@@ -383,8 +383,8 @@ uniform.  He seems very well trained, and moves like a fighter who has seen more
 than one battle, and longs to see the next!
 ~
 73 0 0 0 0 0 0 0 900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #15029
@@ -397,8 +397,8 @@ uniform.  He seems very well trained, and carries his scars with pride.  This
 guy seems tough...
 ~
 73 0 0 0 0 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #15030
@@ -411,8 +411,8 @@ Townsbridge who has been brought to an undead life by a fuelling desire for
 revenge.
 ~
 172090 0 0 0 524368 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #15031
@@ -425,8 +425,8 @@ Townsbridge who has been brought to an undead life by a fuelling desire for
 revenge.
 ~
 172090 0 0 0 80 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #15032
@@ -439,8 +439,8 @@ It glares down at you through blood-red eyes, and bares its huge white fangs and
 its razor-sharp talons.
 ~
 256058 0 0 0 80 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 6 8 1
 E
 T 15001

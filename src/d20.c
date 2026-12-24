@@ -29,6 +29,12 @@ const char *size_names[] = {
   "Gargantuan", "Colossal", "\n"
 };
 
+/* In the order of the CRIT_ defines. */
+const char *crit_type_names[] = {
+  "20/x2", "19-20/x2", "18-20/x2", "20/x3", "20/x4", "17-20/x2", "15-20/x2",
+  "\n"
+};
+
 /* Division that rounds down for negative numbers too. */
 static int floor_div(int num, int den)
 {
@@ -137,6 +143,42 @@ int point_buy_cost(int score)
     return -1;
 
   return cost[score - POINT_BUY_MIN];
+}
+
+/* The lowest natural roll that threatens a critical hit. */
+int crit_threat(int crit_type)
+{
+  static const int threat[NUM_CRIT_TYPES] = { 20, 19, 18, 20, 20, 17, 15 };
+
+  return (crit_type < 0 || crit_type >= NUM_CRIT_TYPES) ? 20 : threat[crit_type];
+}
+
+int crit_multiplier(int crit_type)
+{
+  static const int mult[NUM_CRIT_TYPES] = { 2, 2, 2, 3, 4, 2, 2 };
+
+  return (crit_type < 0 || crit_type >= NUM_CRIT_TYPES) ? 2 : mult[crit_type];
+}
+
+const char *crit_type_name(int crit_type)
+{
+  return crit_type_names[(crit_type < 0 || crit_type >= NUM_CRIT_TYPES) ? CRIT_20_X2 : crit_type];
+}
+
+/* Attacks in a round. The SRD takes these from base attack bonus; here they
+ * are Extra Attack feats that come with class levels. The levels are on the
+ * 50-level scale, like effective_level(). */
+int class_attacks(int chclass, int level)
+{
+  switch (chclass) {
+  case CLASS_WARRIOR:
+    return 1 + (level >= 15) + (level >= 28) + (level >= 40);
+  case CLASS_CLERIC:
+  case CLASS_THIEF:
+    return 1 + (level >= 20) + (level >= 38);
+  default:
+    return 1 + (level >= 30);
+  }
 }
 
 sbyte *ability_score(struct char_ability_data *abils, int which)
@@ -349,6 +391,12 @@ int spell_save_dc(struct char_data *ch, int level)
   return 10 + effective_level(level) / 2 + ability_mod(ability);
 }
 
+/* Monsters have no class, and their damage already allows for one attack. */
+int attacks_per_round(struct char_data *ch)
+{
+  return IS_NPC(ch) ? 1 : class_attacks(GET_CLASS(ch), GET_LEVEL(ch));
+}
+
 int roll_d20(void)
 {
   return rand_number(1, 20);
@@ -365,6 +413,23 @@ bool attack_hits(int roll, int bonus, int ac)
   return (roll + bonus >= ac);
 }
 
+/* Make one attack roll, and the second roll if the first threatens a critical.
+ * A threat is only a critical if the same attack would hit again. */
+void roll_attack(struct attack_roll *roll, int bonus, int ac, int crit_type)
+{
+  roll->bonus = bonus;
+  roll->ac = ac;
+  roll->die = roll_d20();
+  roll->confirm = 0;
+  roll->critical = FALSE;
+  roll->hit = attack_hits(roll->die, bonus, ac);
+
+  if (roll->hit && roll->die >= crit_threat(crit_type)) {
+    roll->confirm = roll_d20();
+    roll->critical = attack_hits(roll->confirm, bonus, ac);
+  }
+}
+
 /* TRUE if ch makes the save. Naturals decide it here too. */
 bool saving_throw(struct char_data *ch, int save, int dc)
 {
@@ -376,4 +441,29 @@ bool saving_throw(struct char_data *ch, int save, int dc)
     return FALSE;
 
   return (roll + save_bonus(ch, save) >= dc);
+}
+
+int roll_initiative(struct char_data *ch)
+{
+  return roll_d20() + ability_mod(GET_DEX(ch));
+}
+
+/* TRUE if ch keeps hold of a spell after taking damage while casting it. The
+ * SRD skill has a rank for each level, plus 3. */
+bool concentration_check(struct char_data *ch, int damage)
+{
+  return roll_d20() + effective_level(GET_LEVEL(ch)) + 3 +
+         ability_mod(GET_CON(ch)) >= 10 + damage;
+}
+
+/* First aid by someone with no training: an untrained Heal check, DC 15. */
+bool heal_check(struct char_data *ch)
+{
+  return roll_d20() + ability_mod(GET_WIS(ch)) >= 15;
+}
+
+/* The one in ten chance that someone dying stops bleeding by themselves. */
+bool roll_stabilize(void)
+{
+  return rand_number(1, 100) <= 10;
 }

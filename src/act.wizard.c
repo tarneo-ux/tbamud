@@ -36,6 +36,7 @@
 #include "protocol.h" /* for ReportBugFlush */
 #include "screen.h"
 #include "d20.h"
+#include "moblevel.h"
 
 /* local utility functions with file scope */
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg);
@@ -687,8 +688,9 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
 	    GET_OBJ_VAL(j, 2), GET_OBJ_VAL(j, 1));
     break;
   case ITEM_WEAPON:
-    send_to_char(ch, "Todam: %dd%d, Avg Damage: %.1f. Message type: %s\r\n",
-	    GET_OBJ_VAL(j, 1), GET_OBJ_VAL(j, 2), ((GET_OBJ_VAL(j, 2) + 1) / 2.0) * GET_OBJ_VAL(j, 1),  attack_hit_text[GET_OBJ_VAL(j, 3)].singular);
+    send_to_char(ch, "Todam: %dd%d, Avg Damage: %.1f, Critical: %s. Message type: %s\r\n",
+	    GET_OBJ_VAL(j, 1), GET_OBJ_VAL(j, 2), ((GET_OBJ_VAL(j, 2) + 1) / 2.0) * GET_OBJ_VAL(j, 1),
+	    crit_type_name(GET_OBJ_VAL(j, 0)), attack_hit_text[GET_OBJ_VAL(j, 3)].singular);
     break;
   case ITEM_ARMOR:
     send_to_char(ch, "AC-apply: [%d]\r\n", GET_OBJ_VAL(j, 0));
@@ -3574,11 +3576,11 @@ ACMD(do_links)
 
 /* Zone Checker Code below */
 /*mob limits*/
-#define MAX_DAMROLL_ALLOWED      MAX(GET_LEVEL(mob)/5, 1)
-#define MAX_HITROLL_ALLOWED      MAX(GET_LEVEL(mob)/3, 1)
+#define MAX_DAMROLL_ALLOWED      (mob_level(GET_LEVEL(mob))->dam_add + 10)
+#define MAX_HITROLL_ALLOWED      (mob_level(GET_LEVEL(mob))->attack + 5)
 #define MAX_MOB_GOLD_ALLOWED     GET_LEVEL(mob)*3000
-#define MAX_EXP_ALLOWED          GET_LEVEL(mob)*GET_LEVEL(mob) * 120
-#define MAX_LEVEL_ALLOWED        LVL_IMPL
+#define MAX_EXP_ALLOWED          (mob_level(GET_LEVEL(mob))->exp * 2)
+#define MAX_LEVEL_ALLOWED        MAX_MOB_LEVEL
 #define GET_OBJ_AVG_DAM(obj)     (((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1))
 /* arbitrary limit for per round dam */
 #define MAX_MOB_DAM_ALLOWED      500

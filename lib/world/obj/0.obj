@@ -131,7 +131,7 @@ the Staff of Sanctum~
 The Staff of Sanctum stands here waiting to be taken up by those who are worthy.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-50 10 5 7
+0 10 5 7
 20 1000 0 30 0
 T 85
 #13
@@ -221,7 +221,7 @@ War's Blood~
 The sword of kings awaits a hero to wield it.~
 ~
 5 abdgimnoq 0 0 0 ano 0 0 0 0 0 0 0
-8 10 9 3
+1 10 9 3
 1 1000 0 20 0
 T 80
 E
@@ -246,7 +246,7 @@ shadow stealer~
 A piece of deepest midnight calls to you here.~
 ~
 5 bdgmnpq 0 0 0 ano 0 0 0 0 0 0 0
-10 10 9 11
+0 10 9 11
 1 1000 0 20 0
 T 84
 E
@@ -271,7 +271,7 @@ the staff of spellfire~
 A burning staff of magical power floats in the air under its own power.~
 ~
 5 abdfginopq 0 0 0 ano 0 0 0 0 0 0 0
-6 10 9 7
+0 10 9 7
 1 1000 0 20 0
 E
 staff spellfire quest~
@@ -295,7 +295,7 @@ the mace of divine blessing~
 A gift from the gods is here seeking a worthy mortal.~
 ~
 5 abdgimopq 0 0 0 ano 0 0 0 0 0 0 0
-6 10 9 7
+0 10 9 7
 1 1 0 20 0
 E
 mace quest divine blessing~
@@ -317,7 +317,7 @@ the silver bow of the light~
 A mighty force for good seeks a champion of the light.~
 ~
 5 abdgiklq 0 0 0 ano 0 0 0 0 0 0 0
-8 10 9 14
+3 10 9 14
 1 1000 0 20 0
 E
 silver bow quest light~
@@ -342,7 +342,7 @@ the spear of balance~
 The greatest symbol of balance seeks the hearts of evil and good alike.~
 ~
 5 abdgjkq 0 0 0 ano 0 0 0 0 0 0 0
-8 10 9 11
+3 10 9 11
 1 1000 0 20 0
 E
 spear quest balance~
@@ -368,7 +368,7 @@ the axe of doomslaying~
 The axe meant to end all that is good in the realms floats here seeking a head to remove.~
 ~
 5 bdgjlq 0 0 0 ano 0 0 0 0 0 0 0
-10 10 9 3
+3 10 9 3
 1 1000 0 20 0
 T 83
 E
@@ -567,7 +567,7 @@ the Battleaxe of Dragonbane~
 The bane of all wyrmkin seeks the heart of a dragon.~
 ~
 5 abdgiq 0 0 0 ano 0 0 0 0 0 0 0
-10 10 9 3
+3 10 9 3
 10 1000 0 20 0
 E
 battleaxe dragonbane quest~
@@ -994,7 +994,7 @@ a generic weapon~
 A generic weapon is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 2 0
+0 2 2 0
 1 2 0 0 0
 E
 generic weapon~
@@ -1326,7 +1326,7 @@ the Scythe of Death~
 The Scythe of Death rests heavily on the ground.~
 ~
 5 jkmno 0 0 0 an 0 0 0 0 0 0 0
-0 5 10 5
+4 5 10 5
 40 1000 0 20 0
 E
 scythe death~

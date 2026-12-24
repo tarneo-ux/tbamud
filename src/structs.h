@@ -170,8 +170,8 @@
 
 /* Positions */
 #define POS_DEAD       0	/**< Position = dead */
-#define POS_MORTALLYW  1	/**< Position = mortally wounded */
-#define POS_INCAP      2	/**< Position = incapacitated */
+#define POS_MORTALLYW  1	/**< Position = dying: below 0 hit points and bleeding */
+#define POS_INCAP      2	/**< Position = below 0 hit points, but stable */
 #define POS_STUNNED    3	/**< Position = stunned	*/
 #define POS_SLEEPING   4	/**< Position = sleeping */
 #define POS_RESTING    5	/**< Position = resting	*/
@@ -264,8 +264,9 @@
 #define PRF_AUTODOOR     33   /**< Use the next available door */
 #define PRF_ZONERESETS   34   /**< Show when zones reset */
 #define PRF_VERBOSE      35   /**< Listings like where are more verbose */
+#define PRF_NOROLLS      36   /**< Combat shows no dice, only what they did */
 /** Total number of available PRF flags */
-#define NUM_PRF_FLAGS    36
+#define NUM_PRF_FLAGS    37
 
 /* Affect bits: used in char_data.char_specials.saved.affected_by */
 /* WARNING: In the world files, NEVER set the bits marked "R" ("Reserved") */
@@ -590,8 +591,9 @@
 #define PULSE_ZONE      (10 RL_SEC)
 /** Controls when mobile (NPC) actions and updates will occur. */
 #define PULSE_MOBILE    (10 RL_SEC)
-/** Controls the time between turns of combat. */
-#define PULSE_VIOLENCE  ( 2 RL_SEC)
+/** Controls the time between turns of combat: one SRD round, which is six
+ * seconds in the book. */
+#define PULSE_VIOLENCE  ( 3 RL_SEC)
 /** Controls when characters and houses (if implemented) will be autosaved.
  * @see CONFIG_AUTO_SAVE
  */
@@ -956,6 +958,11 @@ struct char_special_data
   byte position; /**< Standing, fighting, sleeping, etc. */
   bool lethal_hit_pending; /**< A lethal hit is still running combat messages. */
   bool death_in_progress; /**< Death processing has started and extraction is still pending. */
+
+  bool initiative_rolled; /**< Is initiative below for the present fight? */
+  sh_int initiative;      /**< Highest acts first in a round */
+  bool action_used;       /**< A spell or special attack replaces this round's attacks */
+  bool reaction_used;     /**< Has made this round's attack of opportunity */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

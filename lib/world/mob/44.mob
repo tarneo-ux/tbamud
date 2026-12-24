@@ -8,8 +8,8 @@ wasn't first in line when the gods handed out beauty.  However, there seem to be
 nothing amiss with his sword arm, and he doesn't seem to like you.
 ~
 6252 0 0 0 0 0 0 0 -650 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 T 4401
@@ -23,8 +23,8 @@ A seriously menacing orc is here, resting.
 unintelligent conversation with his friends.
 ~
 6252 0 0 0 0 0 0 0 -650 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 5 5 1
 E
 T 4401
@@ -38,8 +38,8 @@ A seriously menacing orc is getting a - much needed - beauty sleep here.
 he's just getting ready to go back in the fray.
 ~
 6252 0 0 0 0 0 0 0 -650 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 4 4 1
 E
 T 4401
@@ -54,8 +54,8 @@ obviously lives in this room, just to protect the Boss around the clock.  As if
 he knew what that is.
 ~
 6206 0 0 0 0 0 0 0 -650 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #4405
@@ -68,8 +68,8 @@ obviously lives in this room, just to protect the Boss around the clock.  As if
 he knew what that is.
 ~
 6206 0 0 0 0 0 0 0 -650 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #4406
@@ -84,8 +84,8 @@ Dra'L, there has been little said against his position.  As you look closer he
 turns to you and reaches for his sword.
 ~
 6190 0 0 0 16 0 0 0 -650 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 18 3 11d4+31 2d6+-2
+70 550
 8 8 1
 BareHandAttack: 7
 Str: 21
@@ -100,8 +100,8 @@ helps a bit.  He seems to be all but out of his mind, and you decide to put him
 out of his misery.
 ~
 14382 0 0 0 48 0 0 0 -650 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

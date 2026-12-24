@@ -32,7 +32,7 @@ the Dragynblade~
 A sword with a dragon curled along the pommel is sticking out of the ground.~
 ~
 5 gj 0 0 0 an 0 0 0 m 0 0 0
-6 8 4 3
+1 8 4 3
 5 1000 250 0
 E
 dragynsword dragon sword~
@@ -51,7 +51,7 @@ a mop~
 A mop is lying on the floor here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-4 3 6 7
+0 3 6 7
 3 15 1 0
 A
 6 -1

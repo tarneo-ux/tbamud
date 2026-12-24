@@ -9,8 +9,8 @@ of sand and stone and two large pointed ears twitch at any sound.  Large yellow
 eyes seem to fill its face with an expression of despair and helplessness.
 ~
 72 0 0 0 2048 0 0 0 100 E
-10 19 6 2d1+110 1d2+2
-150 10000
+16 13 3 16d4+50 2d8+9
+150 800
 8 8 0
 BareHandAttack: 5
 E
@@ -26,8 +26,8 @@ grim as though he takes his duties seriously, but his wide eyes betray a sense
 of concealed desperation.
 ~
 26 0 0 0 0 0 0 0 0 E
-15 19 4 3d2+165 0d6+3
-225 22500
+25 10 -1 25d4+77 1d22+0
+225 1250
 8 8 1
 E
 T 2702
@@ -41,8 +41,8 @@ observed.  Its characteristic black furred body and webbed wings are somewhat
 harmless looking until several sharp teeth glint in the subdued light.
 ~
 135178 0 0 0 67664 0 0 0 -500 E
-10 17 4 2d2+500 1d2+1
-100 10000
+16 11 1 16d4+365 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -57,8 +57,8 @@ shuffling various items into some resemblance of order, he seems scarcely aware
 of anyone else's presence.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 15 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 2704
@@ -75,8 +75,8 @@ drifts deliberately closer.  This creature's mere presence seems to freshen the
 air, as though it were somehow filtering and replenishing it.
 ~
 72 0 0 0 2048 0 0 0 0 E
-15 18 1 3d3+150 2d2+2
-150 22500
+25 9 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 T 2703
@@ -91,8 +91,8 @@ metal visor over his face, though somehow he seems to perceive his surroundings
 very well indeed.
 ~
 135226 0 0 0 64 0 0 0 -50 E
-16 18 3 3d2+200 1d2+3
-240 25600
+26 9 -2 26d4+99 3d8+5
+240 1300
 8 8 1
 BareHandAttack: 3
 E
@@ -109,8 +109,8 @@ amber eyes of a feline, only unsettlingly vacant.  She seems confused at the
 workings of the world around her and draws shyly away on approach.
 ~
 138 0 0 0 80 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 T 2713
@@ -128,8 +128,8 @@ warm bespeckled brown that covers most of its body, a brilliant patch of
 eggshell blue and light purple fanning out into its tail.
 ~
 10 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-0 6400
+13 12 1 13d4+36 2d6+4
+0 650
 8 8 0
 E
 T 2774
@@ -143,8 +143,8 @@ contemplation.  Tranquil yellow eyes betray no hint of emotion or thought, and
 only the faint swishing of robes can be heard as he moves about the room.
 ~
 172042 0 0 0 0 0 0 0 0 E
-30 15 -8 6d6+300 5d5+5
-300 90000
+50 -2 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 2708
@@ -161,8 +161,8 @@ useful for excavation sites.  Black smoke rises from the creature, the product
 of its constant digestion.
 ~
 72 0 0 0 0 0 0 0 0 E
-15 18 1 3d3+150 3d7+2
-0 22500
+25 9 -4 25d4+66 3d8+26
+0 1250
 8 8 0
 BareHandAttack: 12
 E
@@ -180,8 +180,8 @@ folds about his skeletal body, the eerie rattling sound as he struggles for
 breath a sure sign of his imminent death.
 ~
 74 0 0 0 0 0 0 0 0 E
-8 19 5 0d0+0 1d2+1
-0 6400
+13 13 1 1d1+0 2d6+4
+0 650
 8 8 1
 E
 #2711
@@ -195,8 +195,8 @@ slowly waving as if by its own accord.  It looks as though there is more to it
 than what can be seen protruding from the ice.
 ~
 147482 0 0 0 0 0 0 0 0 E
-20 17 -2 4d4+200 3d3+3
-200 40000
+33 5 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #2712
@@ -210,8 +210,8 @@ currents from its siblings dry it off, making it increasingly capable of
 navigating its way through the slight breeze.
 ~
 10 0 0 0 0 0 0 0 0 E
-12 18 2 2d2+120 2d2+2
-0 14400
+20 10 -2 20d4+53 3d6+6
+0 1000
 8 8 0
 BareHandAttack: 4
 E
@@ -228,8 +228,8 @@ gigantic spider-like hands curl protectively around a glowing object in its
 lap.
 ~
 188442 0 0 0 80 0 0 0 0 E
-15 18 1 3d3+150 2d2+2
-150 22500
+25 9 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 4
 E
@@ -246,8 +246,8 @@ completely into stone, the petrification creeping higher like a black spreading
 stain.
 ~
 24586 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+0 1d2+0
-120 100
+1 17 6 1d1+0 1d4+0
+120 50
 5 5 1
 E
 T 2707
@@ -264,8 +264,8 @@ piles of rubble, ore and all with its massive fiery mouth, acting almost as
 living waste disposal.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 18 1 3d3+150 2d2+2
-150 22500
+25 9 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #2716
@@ -279,8 +279,8 @@ matted dark fur.  Two predatory black eyes scan the surroundings as the animal
 apparently continues its scavenges for anything edible.
 ~
 6264 0 0 0 64 0 0 0 0 E
-10 19 4 2d2+100 1d2+1
-0 10000
+16 13 1 16d4+43 2d8+4
+0 800
 8 8 0
 BareHandAttack: 4
 E
@@ -296,8 +296,8 @@ creature scuttles nervously around, streaks of blue and green glinting in its
 black armor.
 ~
 200 0 0 0 2048 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 BareHandAttack: 4
 E
@@ -312,8 +312,8 @@ mouth like fire, highlighting the scarlet diamond markings all down the length
 of its body.
 ~
 2120 0 0 0 0 0 0 0 0 E
-17 18 0 3d3+170 2d2+2
-170 28900
+28 8 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 4
 E
@@ -328,8 +328,8 @@ kneads.  Traces of white powder and the scent of herbs and spices linger on her
 clothes and skin.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 18 1 3d3+150 2d2+2
-150 22500
+25 9 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 T 2776
@@ -345,8 +345,8 @@ likewise out of proportion to his fragile build.  Kicking his feet lazily, his
 expression is one of almost meditative calm.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 19 4 2d2+100 1d2+1
-100 10000
+16 13 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 2757
@@ -366,8 +366,8 @@ of odd coloring too, one glowing bright ember red and the other gleaming
 charcoal black.
 ~
 253978 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 0
 E
 T 2760
@@ -386,8 +386,8 @@ brightly to appear normal, vivid splashes of green fading and dying as though
 some strange force pulses through them.
 ~
 253978 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 2
 E
 T 2762
@@ -404,8 +404,8 @@ his sides and his black teeth are small and pointed.  Powerful and intimidating,
 he gives an air of formidable confidence and proud fearlessness.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #2724
@@ -419,8 +419,8 @@ glows like moonlight.  His soft, fair hair seems almost to float through the air
 as he moves and his large violet eyes are almost childishly innocent.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #2725
@@ -435,8 +435,8 @@ looks eager to learn and explore, peering easily and perceptively about in the
 shadows.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #2726
@@ -449,8 +449,8 @@ color as an ember about to die.  His expression is firm and troubled, as though
 he has seen enough for many lifetimes.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 2763
@@ -466,8 +466,8 @@ dangling down either side of its head.  Oblivious to everything, it chews
 happily on the abundant grass, constantly sniffing as it hops about.
 ~
 10 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-0 6400
+13 12 1 13d4+36 2d6+4
+0 650
 8 8 0
 E
 #2728
@@ -481,8 +481,8 @@ glances around at everything, flickers of emotion passing over his face like
 wind-blown clouds.
 ~
 253962 0 0 0 0 0 0 0 0 E
-10 17 4 2d0+100 1d2+1
-100 10000
+16 11 1 16d4+41 2d8+4
+100 800
 8 8 1
 E
 T 2766
@@ -505,8 +505,8 @@ of her lips, so sharp and pointed as to appear almost feral, her smooth scaled
 skin as dark and glossy as slick oil.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+700 4d4+4
-500 62500
+42 -2 -11 42d4+470 5d8+9
+500 2100
 8 8 2
 E
 T 2720
@@ -523,8 +523,8 @@ formidable beak sharply curved, obviously made for tearing flesh.  Two tiny
 gleaming eyes peer suspiciously about, the color of deep emerald green.
 ~
 10 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
-0 52900
+38 0 -10 38d4+98 4d8+11
+0 1900
 8 8 0
 E
 $

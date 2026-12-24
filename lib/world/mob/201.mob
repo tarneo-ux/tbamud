@@ -7,8 +7,8 @@ A very unhappy crab crawls around the area.
 When danger approaches, it uses its razor-sharp pincers to defend itself.
 ~
 76 0 0 0 1048576 0 0 0 0 E
-10 17 2 2d2+100 1d2+1
-0 10000
+16 11 -1 16d4+43 2d8+4
+0 800
 8 8 0
 BareHandAttack: 8
 E
@@ -23,8 +23,8 @@ It's white and near translucent, and you can see its insides which looks like
 silverish ribbons.
 ~
 16426 0 0 0 1572868 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
-0 22500
+25 6 -4 25d4+66 3d8+6
+0 1250
 8 8 0
 BareHandAttack: 1
 E
@@ -38,8 +38,8 @@ painted black.  Its beck is yellow, which it uses to break the shells of crabs,
 its main food source.
 ~
 72 0 0 0 524416 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-0 40000
+33 2 -7 33d4+86 4d8+7
+0 1650
 8 8 0
 BareHandAttack: 4
 E
@@ -54,8 +54,8 @@ complexion, and her voluptuous, full lips are the main features of this
 marvelous creature.
 ~
 16410 0 0 0 8272 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 8
 E
@@ -70,7 +70,7 @@ Tryny the Widow~
 with streaks of gray, and her face has numerous wrinkles on it.
 ~
 10 0 0 0 8192 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+16 11 1 16d4+43 2d8+4
 100 0
 8 8 2
 E
@@ -86,7 +86,7 @@ and charred black from the sun, and he is bald, with only a few miserable
 strands of hair left on his head.
 ~
 2074 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
+11 13 3 11d4+31 2d6+3
 70 0
 8 8 1
 BareHandAttack: 13
@@ -108,8 +108,8 @@ plenty of important documents.  To delete/add questflags to unable you to do the
 quest again or enable quest, type @rplease add/delete@n
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+10000 5d5+5
-10000 115600
+55 -9 -18 55d4+1255 6d8+14
+10000 2750
 8 8 2
 E
 T 20188
@@ -122,8 +122,8 @@ A tour guide stands here, ready to assist you.
 will give you some stuff to begin your exploration of the Sapphire Islands.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 20195
@@ -136,8 +136,8 @@ A horizontally-challenged cook is here, awaiting your orders.
    This lady looks plump and is undeniably horizontally challenged.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 T 20199

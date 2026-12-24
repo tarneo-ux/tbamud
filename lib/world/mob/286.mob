@@ -9,8 +9,8 @@ shiver.  The guardian stands motionless before you.  Its rough gray skin looks
 impervious to normal weapons.
 ~
 6236 0 0 0 2128 0 0 0 -900 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28602
@@ -21,8 +21,8 @@ A pile of gold coins lies on the ground.
    A large sparkly pile of gold coins.
 ~
 30 0 0 0 2128 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28603
@@ -34,8 +34,8 @@ The male demon Dee lies on the bed here waiting to please you.
 your mouth water.
 ~
 4638 0 0 0 2048 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 #28604
@@ -47,8 +47,8 @@ The female demon Dee lies on the bed here waiting to please you.
 naked body make you sweat, and babble uncontrollably.
 ~
 4638 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #28605
@@ -59,8 +59,8 @@ A shiny gold bar lies on the ground.
    This gold bar must be worth bucks!
 ~
 30 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28606
@@ -71,8 +71,8 @@ A yummy looking chicken pot pie is here on the ground.
    You see a golden crusted pot pie filled with chicken and vegetables.
 ~
 30 0 0 0 0 0 0 0 -800 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28607
@@ -83,8 +83,8 @@ A yummy looking beef pot pie is here on the ground.
    You see a golden crusted pot pie filled with beef and vegetables.
 ~
 30 0 0 0 0 0 0 0 -800 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28608
@@ -95,8 +95,8 @@ A yummy looking vegetable pot pie is here on the ground.
    You see a golden crusted pot pie filled with vegetables.
 ~
 30 0 0 0 0 0 0 0 -800 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28609
@@ -108,8 +108,8 @@ A damned soul wanders aimlessly here.
 barely make out features that would identify it as the person it was in life.
 ~
 92 0 0 0 0 0 0 0 -700 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28610
@@ -121,8 +121,8 @@ A tortured soul screams out in pain.
 torture.  It screams out at you in pain and terror.
 ~
 220 0 0 0 0 0 0 0 -800 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28611
@@ -135,8 +135,8 @@ writhes in agony and pain as it gasps frantically for Death to answer its
 desperate plea...
 ~
 94 0 0 0 0 0 0 0 -757 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28612
@@ -149,8 +149,8 @@ feet, and toes jutting from the surface.  You hear low moans of horror, pain,
 and sorrow issuing from the walls.
 ~
 260190 0 0 0 65600 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28613
@@ -162,8 +162,8 @@ A skeletal warrior wanders the planes of hell.
 eyes stare at you intently as it sees only you delicious and juicy brain.
 ~
 76 0 0 0 0 0 0 0 -743 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28614
@@ -175,8 +175,8 @@ A bloody severed arm lies here.
 covered limb makes you want to retch.
 ~
 78 0 0 0 0 0 0 0 -884 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28615
@@ -187,8 +187,8 @@ A bloody severed foot lies here.
    This bloody foot definitely wasn't a lucky one.
 ~
 78 0 0 0 0 0 0 0 -800 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #28616
@@ -200,8 +200,8 @@ A bloody severed nose lies here.
 this nose does...
 ~
 78 0 0 0 0 0 0 0 -800 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #28617
@@ -213,8 +213,8 @@ The blood in the fountain gurgles merrily.
 
 ~
 78 0 0 0 0 0 0 0 -950 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #28618
@@ -226,8 +226,8 @@ A lost soul stands here looking lost.
 reads #14349023402342039840293481234900049.
 ~
 76 0 0 0 0 0 0 0 -500 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28619
@@ -240,8 +240,8 @@ that is being burned for eternity...  I screams out as the flames lick at its
 body and devour its flesh...
 ~
 22638 0 0 0 0 0 0 0 -800 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28620
@@ -253,8 +253,8 @@ A decaying pile of bones lies here on the ground.
 walk by them.
 ~
 2126 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28621
@@ -269,8 +269,8 @@ gives them a diseased and decaying look.  They somewhat resemble shadows or
 ghasts.
 ~
 71772 0 0 0 0 0 0 0 -900 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 #28622
@@ -283,8 +283,8 @@ been thrown at him.  He sits here chained to the wall; banished to hell forever
 by the God.
 ~
 22622 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #28623
@@ -296,8 +296,8 @@ A sad looking individual sits here awaiting torture.
 burns cover her face and arms.
 ~
 222 0 0 0 0 0 0 0 -800 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 #28624
@@ -310,8 +310,8 @@ burns cover her face and arms.  One of his arms is broken at the forearm and
 hangs limply by his side.
 ~
 222 0 0 0 0 0 0 0 -800 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #28625
@@ -323,8 +323,8 @@ A demonguard patrols the planes of hell.
 Yellow spittle runs down the scales of his blackened skin.
 ~
 76 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28626
@@ -336,8 +336,8 @@ A burning fool is here, crisping away.
 of hell consuming it and the smell of burning flesh.
 ~
 46 0 0 0 0 0 0 0 -900 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28627
@@ -350,8 +350,8 @@ you look closer at the hard hat you notice it says, '4th DEMONsion Construction
 Co.  '
 ~
 22782 0 0 0 0 0 0 0 -666 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #28628
@@ -364,8 +364,8 @@ As you look closer at the hard hat you notice it says, '4th DEMONsion
 Construction Co.  '
 ~
 22782 0 0 0 0 0 0 0 -666 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 2
 E
 #28629
@@ -378,8 +378,8 @@ As you look closer at the hard hat you notice it says, '4th DEMONsion
 Construction Co.  '
 ~
 22782 0 0 0 0 0 0 0 -666 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #28630
@@ -392,8 +392,8 @@ with blisters and puss.  As you look at it, it smiles at you with sharp blood
 covered teeth.  This is definitely a face only a mother could love.
 ~
 2140 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28631
@@ -406,8 +406,8 @@ room burning everything in its path; Including the poor souls that are chained
 to various posts around the room.
 ~
 126 0 0 0 0 0 0 0 -600 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #28632
@@ -420,8 +420,8 @@ ghastly red.  Its sooty black teeth and tongue are covered with green spittle
 that runs down its dung covered coat.
 ~
 260316 0 0 0 0 0 0 0 -900 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #28633
@@ -433,8 +433,8 @@ A frozen body lies here on the ground.
 They stare intently from its bluish face as if pleading for your help.
 ~
 10 0 0 0 0 0 0 0 -900 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28634
@@ -449,8 +449,8 @@ over.  Every couple of minutes it takes time out to break an appendage off of a
 nearby soul and beat the soul with it.
 ~
 18526 0 0 0 0 0 0 0 -1000 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #28635
@@ -463,8 +463,8 @@ ice-flow.  It desperately gasps for air for a few minutes and then seems to die
 for a second before it is restored and begins thrashing about again.
 ~
 10 0 0 0 0 0 0 0 -789 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28636
@@ -477,8 +477,8 @@ small white maggots eating away at the body.  The flesh seems to move and
 wriggle with a life of its own...
 ~
 10 0 0 0 0 0 0 0 -876 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28637
@@ -490,8 +490,8 @@ A small penguin waddles around here on the ice.
 HEY!  Penguins don't have teeth!
 ~
 204 0 0 0 0 0 0 0 -876 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28638
@@ -504,8 +504,8 @@ It runs about screaming, 'I SCREAM, YOU SCREAM!  WE ALL SCREAM FOR I SCREAM!!!
 '
 ~
 2300 0 0 0 0 0 0 0 -706 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28639
@@ -517,8 +517,8 @@ An Ice Screamer is here yelling into empty cartons.
 written on it in large yellow letters.
 ~
 2300 0 0 0 0 0 0 0 -706 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28640
@@ -531,8 +531,8 @@ jumpsuit.  The words, '4th DEMONsion Construction Co.  ' are written on the
 back in large black letters.  He seems none to happy to see you.
 ~
 260222 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #28641
@@ -545,8 +545,8 @@ watching the little lights on the telephone blink.  She is oblivious to your
 presence and seems fascinated by the phones.
 ~
 18654 0 0 0 0 0 0 0 -700 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 2
 E
 #28642
@@ -558,8 +558,8 @@ An office worker from hell is here looking for a boss to piss off.
 AAAAAAAAAAaaaaaaaaaaaarrrrrrrrgggggghhhhh!!!!!!!!!!!
 ~
 204 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28643
@@ -571,8 +571,8 @@ A records worker is here filing bad reports.
 someone.
 ~
 204 0 0 0 0 0 0 0 -1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28644
@@ -584,8 +584,8 @@ Santa Claus is here checking who has been naughty...
 jolly as you can get.
 ~
 260350 0 0 0 0 0 0 0 1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #28645
@@ -597,8 +597,8 @@ The High Priest of Hell is here eating 'I Scream'.
 his emaciated face beneath his hood.
 ~
 2634 0 0 0 0 0 0 0 -1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #28646
@@ -609,8 +609,8 @@ A bowl of blood sits here on the altar.
    Its is a wooden bowl filled with blood and bits of flesh.
 ~
 16394 0 0 0 0 0 0 0 -900 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28647
@@ -622,8 +622,8 @@ A jury member sits here with a guilty sign, waiting for a trial to begin.
 likely.
 ~
 2186 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28648
@@ -635,8 +635,8 @@ Judge Whopper sits here trying to think of a painful sentence.
 notorious for his painful and harsh punishments.
 ~
 260314 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28649
@@ -647,8 +647,8 @@ The Lawyer from Hell sits here playing games on his laptop computer.
    Slimy, sleazy and has very sharp teeth...  A lawyer all right...
 ~
 2190 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28650
@@ -660,8 +660,8 @@ The Complaints Officer is here watching her favorite soap opera.
 Hell Burns'
 ~
 2186 0 0 0 0 0 0 0 -1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 2
 E
 #28651
@@ -674,8 +674,8 @@ to practicing.  He is known to buy anything....  And sell anything people sell
 him.
 ~
 18446 0 0 0 0 0 0 0 -600 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #28652
@@ -687,8 +687,8 @@ A maintenance worker is here fixing stuff.
 
 ~
 22748 0 0 0 0 0 0 0 -750 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28653
@@ -699,8 +699,8 @@ A weed is growing out of the cement here.
    You see a nasty yellow and purple weed.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28654
@@ -713,8 +713,8 @@ are pretty well known.  He was rumored to disappear around Solace 100 years
 ago.
 ~
 16394 0 0 0 0 0 0 0 -700 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #28655
@@ -726,8 +726,8 @@ A half eaten horse carcass is here being digested.
 has been digested already.
 ~
 10 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28656
@@ -739,8 +739,8 @@ A stomach dragon is here digesting Big Mouth's food.
 each food item and proceed to barf acid all over it.
 ~
 16394 0 0 0 0 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28657
@@ -752,8 +752,8 @@ A rancid turkey leg sits in a pool of slime here.
 disappears and you wonder if it just walked away....
 ~
 10 0 0 0 0 0 0 0 -900 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #28658
@@ -765,8 +765,8 @@ A reactor specialist sits here checking on the reactor core.
 back.
 ~
 22750 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #28659
@@ -778,8 +778,8 @@ A reactor worker sits here monitoring various screens.
 back.
 ~
 22750 0 0 0 0 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #28660
@@ -793,8 +793,8 @@ shorts out the control panel.  Homer calmly stands up and unplugs the control
 panel and sits down for a nap.
 ~
 16522 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #28661
@@ -805,8 +805,8 @@ A nice slice of devils food cake is here waiting to be eaten.
    Mmmmmm...  Don't you just want to take a bite?
 ~
 16394 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28662
@@ -817,8 +817,8 @@ A mad cook is here cooking up a storm.
    You spots you and screams, 'Git awa froom mi food!  ' 'I'll kill you!  '
 ~
 16604 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #28663
@@ -829,8 +829,8 @@ A frantic lady is here tearing her hair out looking for a sale.
    Ugly!
 ~
 16604 0 0 0 0 0 0 0 -600 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 2
 E
 #28664
@@ -841,8 +841,8 @@ A nuclear technician is here fiddling with his rad suit.
    Wau, dont get too close, he seems to be glowing!
 ~
 22750 0 0 0 0 0 0 0 -850 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #28665
@@ -853,8 +853,8 @@ A stray proton is here whizzing about.
    I can't see it.  Can you?
 ~
 72 0 0 0 0 0 0 0 -850 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #28666
@@ -865,8 +865,8 @@ Radiation is here doing unknown things to you.
    Eagle eyes?
 ~
 104 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28667
@@ -879,8 +879,8 @@ panic button at the moment; Chuckling happily as workers below on the reactor
 floor frantically check dials and gauges while flashing lights and sirens sound.
 ~
 18590 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28668
@@ -894,8 +894,8 @@ enough to be tortured close to him.  His black taloned nails rip slowly through
 their flesh, as he cackles with glee at the sounds of their unending pain...
 ~
 22620 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28669
@@ -907,8 +907,8 @@ A frozen side of beef hangs here on a hook.
 large cow.
 ~
 16394 0 0 0 0 0 0 0 -675 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28670
@@ -919,8 +919,8 @@ A guard dog sits here guarding the break room.
    A vicious looking pit bull / demon dog mix is here slobbering on the donuts.
 ~
 10 0 0 0 0 0 0 0 -900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #28671
@@ -931,8 +931,8 @@ A mouth watering juicy steak is here steaming.
    Mmmmmmm.....  Steak....  Mmmmmm...  You feel your mouth start to water.
 ~
 10 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 $

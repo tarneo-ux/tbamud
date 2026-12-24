@@ -7,8 +7,8 @@ A large earthworm is here.
 several scars on this creature.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 3
 E
@@ -22,8 +22,8 @@ sharp.  She appears to be blind in one eye, making it more difficult to see her
 enemies.
 ~
 200 0 0 0 0 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 2
 BareHandAttack: 11
 E
@@ -37,8 +37,8 @@ has 5 legs instead of four.  This gives him the ability to move much more
 quickly.
 ~
 10 0 0 0 0 0 0 0 -275 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 BareHandAttack: 9
 E
@@ -51,8 +51,8 @@ A mean looking black beetle is here.
 lost it in combat, but that doesn't make him any less strong.
 ~
 10 0 0 0 0 0 0 0 -250 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 4
 E
@@ -66,8 +66,8 @@ badly need of being cut.  Her sharp teeth are slightly discolored, dripping
 with saliva.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 BareHandAttack: 3
 E
@@ -80,8 +80,8 @@ A small snake is coiled up in an eye of one of the skulls looking at you.
 like it has.  It watches you with its deadly eyes, ready to attack.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 11
 E
@@ -94,8 +94,8 @@ A beautiful butterfly is flying around your head.
 
 ~
 72 0 0 0 0 0 0 0 250 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 BareHandAttack: 1
 E
@@ -108,8 +108,8 @@ An apparition is floating before your eyes!
 imagination?
 ~
 10 0 0 0 0 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 12
 E
@@ -123,8 +123,8 @@ It almost looks to have been made out of metal.  It chitters evilly at you.
 
 ~
 10 0 0 0 0 0 0 0 -275 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 4
 E
@@ -137,8 +137,8 @@ A mutant spider is here chittering evilly at you.
 Maybe you should think twice before attacking him.
 ~
 10 0 0 0 0 0 0 0 -350 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 BareHandAttack: 5
 E
@@ -151,8 +151,8 @@ A giant bat is flying around in here.
 feel rather small.
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 BareHandAttack: 4
 E
@@ -164,8 +164,8 @@ A beautiful ladybug is here.
    The creature is rather delicate looking, but looks can be deceiving.
 ~
 10 0 0 0 0 0 0 0 -250 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 BareHandAttack: 3
 E
@@ -178,8 +178,8 @@ A lonely hermit is here.
 you should still keep your distance.
 ~
 10 0 0 0 0 0 0 0 250 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 3
 E
@@ -192,8 +192,8 @@ A large red dragon is here.
 could easily rip you apart.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 BareHandAttack: 11
 E
@@ -205,8 +205,8 @@ A large blue dragon stands here, blocking your way.
    The creature is quite large.  You can smell a foul odor coming from it.
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 6
 E
@@ -219,8 +219,8 @@ A two-headed cat is here, hissing at you.
 making it look rather unattractive.
 ~
 10 0 0 0 0 0 0 0 -325 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 8
 E
@@ -233,8 +233,8 @@ A rather large dragonfly is here.
 face.  She looks rather tough.
 ~
 10 0 0 0 0 0 0 0 -250 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 2
 BareHandAttack: 1
 E
@@ -248,8 +248,8 @@ and notice it has puss oozing from its eyes.  It will probably go blind soon.
 
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 5
 E
@@ -262,8 +262,8 @@ A small dragon child is sitting here watching you.
 far away.
 ~
 10 0 0 0 0 0 0 0 -275 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 8
 E
@@ -276,8 +276,8 @@ An adventurer has lost his way and is trying to figure out how to get home.
 how lost and how much trouble he is in.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #23370
@@ -289,8 +289,8 @@ A hawk is flying around above you.
 probably kill you easily.
 ~
 10 0 0 0 0 0 0 0 -250 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 6
 E
@@ -303,8 +303,8 @@ A dragon is here.
 It could still more than likely kill you.
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 BareHandAttack: 12
 E
@@ -317,8 +317,8 @@ The dragon queen is here, looking directly at YOU!
 help you could take her out.
 ~
 10 0 0 0 0 0 0 0 -500 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 2
 BareHandAttack: 5
 E
@@ -331,8 +331,8 @@ A green dragon is standing before you.
 fear.
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 BareHandAttack: 8
 E

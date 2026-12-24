@@ -7,8 +7,8 @@ An electron is here, doing electron things.
 electron.  It glows a bright yellow, and it crackles with energy.
 ~
 192712 0 0 0 65616 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 BareHandAttack: 12
 E
@@ -23,8 +23,8 @@ given off by something of that size is ungodly, you are sweating heavily under
 your armor.
 ~
 256010 0 0 0 65536 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #28002
@@ -35,8 +35,8 @@ There is a massive floating point processor here.
    This is basically a really $#@%!  Big calculator.
 ~
 256074 0 0 0 65536 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 E
 #28003
@@ -48,8 +48,8 @@ There is a 16MB EDO SIMM chip here, running programs.
 board, only this one's a lot larger, and oddly enough, looks mean.
 ~
 221194 0 0 0 65536 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 E
 #28004
@@ -61,8 +61,8 @@ There is a 28.8kbps modem here, emitting a hideous noise.
 times bigger.
 ~
 256010 0 0 0 65536 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #28005
@@ -74,8 +74,8 @@ There is a massive video card here.
 metal connectors are the size of your fist.
 ~
 256010 0 0 0 65536 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #28006
@@ -87,8 +87,8 @@ There is a gargantuan sound card here.
 drive is huge.
 ~
 256010 0 0 0 65536 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #28007
@@ -100,8 +100,8 @@ There is a huge SCSI controller here.
 and the like.
 ~
 256010 0 0 0 65536 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 $

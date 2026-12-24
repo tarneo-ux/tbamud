@@ -57,7 +57,7 @@ a set of spiked knuckles~
 A set of spiked knuckles have been left here.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
-3 5 3 9
+0 5 3 9
 1 1 0 20 0
 E
 knuckles spiked~
@@ -84,7 +84,7 @@ a wicked looking scythe~
 A wicked looking scythe lies on the ground.~
 ~
 5 no 0 0 0 an 0 0 0 0 0 0 0
-3 5 3 3
+4 5 3 3
 1 1 0 20 0
 E
 wicked scythe~
@@ -110,7 +110,7 @@ Marcko's Blade~
 A black knife has been left here.~
 ~
 5 adjn 0 0 0 an 0 0 0 0 0 0 0
-3 5 8 11
+1 5 8 11
 1 1 0 28 0
 E
 blade marcko's dagger~
@@ -166,7 +166,7 @@ a hammer~
 A hammer has been left here on the ground.~
 ~
 5 o 0 0 0 an 0 0 0 0 0 0 0
-2 4 5 7
+3 4 5 7
 1 1 0 22 0
 E
 hammer~
@@ -355,7 +355,7 @@ a backhand whip~
 A small whip has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 4 2
+0 2 4 2
 1 1 0 2 0
 E
 whip backhand~

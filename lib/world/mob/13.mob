@@ -10,8 +10,8 @@ that traditional values had lost their power in the lives of individuals.
 Nietzsche maintained that all human behavior is motivated by the will to power.
 ~
 253962 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 24 6 1d4+5 1d4+-7
+10 50
 8 8 1
 Str: 25
 Dex: 25
@@ -30,8 +30,8 @@ Sophroniscus, a sculptor, and Phaenarete, a midwife, he received the regular
 elementary education in literature
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 T 1303
@@ -45,8 +45,8 @@ Plato offers advice to any who are in need.
 influential thinkers in Western philosophy.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 1301
@@ -59,8 +59,8 @@ The Builder Academy librarian sorts through her inventory.
 available to anyone who needs them.
 ~
 10 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 2
 E
 #1304
@@ -73,8 +73,8 @@ Plato and Socrates the distinction of being the most famous of ancient
 philosophers.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 1302
@@ -91,8 +91,8 @@ standards of social value, and provided the background for Chinese political
 theories and institutions.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 1304
@@ -106,8 +106,8 @@ data flow into his gaping maw as he consumes every ounce of bandwidth possible.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #1307
@@ -119,8 +119,8 @@ A cute little rabbit hops around innocently.
 constantly twitching as it hops around looking for something to chew on.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 T 1398
@@ -136,8 +136,8 @@ gloves and matching white shoes.  The only part of his body that is visible are
 the eyes.  Very disturbing eyes.
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 T 1331
@@ -152,8 +152,8 @@ impossible.  But they will always be a challenge.  The questmaster looks at you
 and says, 'are you up for a challenge?'
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 1400
@@ -169,8 +169,8 @@ scare it shitless.  It is as if he has seen the future and he knows he is going
 to die.
 ~
 253962 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 1401
@@ -185,8 +185,8 @@ the local government and the miserable wages has corrupted most of the
 gateguards.  A simple bribe of about 10 gold is all it takes to get past them.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 4
@@ -221,8 +221,8 @@ considered lucky, while in America we basically believe the opposite.
           (___)))__))(__))(__)))
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 T 1395
@@ -236,8 +236,8 @@ you wish to trade horror stories about billing and cell phones just ask Rumble.
 He has seen it all.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 1307
@@ -250,8 +250,8 @@ A spy roams secretly about gleaning information for Rumble.
 wanders the halls of TBA looking for troublemakers.
 ~
 253978 0 0 0 1638484 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 T 1354
@@ -268,8 +268,8 @@ civil rights in the United States.  After his assassination in 1968, King
 became a symbol of protest in the struggle for racial justice.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #1317
@@ -281,8 +281,8 @@ The variable questmaster is waiting to set you.
 or not you have done his quest.  This way you can only do this quest once.
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 T 1409
@@ -307,8 +307,8 @@ on this day.
 Six more weeks of winter for 2003!
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 0
 E
 T 1357
@@ -323,8 +323,8 @@ pencil is stuck behind one ear and a notepad sticks out of his back pocket.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 1327
@@ -346,8 +346,8 @@ has released more than 30 videos and published nine books (3 best-selling
 cookbooks).
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #1321
@@ -360,8 +360,8 @@ white robe cinched about the waist with a white rope.  It seems to have a
 strange power about it.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 T 1416
@@ -375,8 +375,8 @@ its bald head and neck which is a reddish-blue.  The long flap of skin under the
 chin means this is a large Tom ready to be served up for a meal.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 1363
@@ -388,8 +388,8 @@ the hidden mob~
    This mob is hiding. You shouldn't be reading this.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 0
 E
 #1324
@@ -401,8 +401,8 @@ A bedbug lies in waiting.
 them!
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #1328
@@ -415,8 +415,8 @@ greatest of all writers in the English language and in Western literature, as
 well as one of the world's pre-eminent dramatists.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 $

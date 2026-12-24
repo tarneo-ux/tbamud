@@ -22,7 +22,7 @@ a bardiche~
 A bardiche leans against the wall, casting a long shadow.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 3
+3 2 5 3
 14 950 0 0
 #28403
 fly key~
@@ -46,7 +46,7 @@ the Corkscrew of the GODS~
 A corkscrew lies here, a cork still in it.~
 ~
 5 abgh 0 0 0 an 0 0 0 0 0 0 0
-1 3 5 11
+0 3 5 11
 1 1 0 0
 #28407
 ghenna blood~
@@ -86,7 +86,7 @@ a spear~
 A wooden spear, with a crudely fashioned stone tip, sits here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 11
+3 2 4 11
 8 200 0 0
 #28412
 gorgimera wings~
@@ -143,7 +143,7 @@ a dragon's claw~
 The severed claw of a maroon colored beast squirms in the dirth here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 7 4 3
+1 7 4 3
 10 1000 0 0
 #28419
 oriental rug~
@@ -195,7 +195,7 @@ the sword of Nosferatu~
 A small sword with a zigzag blade lies here.~
 ~
 5 efg 0 0 0 an 0 0 0 0 0 0 0
-0 8 3 11
+1 8 3 11
 10 690 0 0
 E
 nosferatu sword~
@@ -379,7 +379,7 @@ a light mahogany bow~
 A thin bow hewn from mahogany lies here.~
 ~
 5 afk 0 0 0 an 0 0 0 0 0 0 0
-0 3 6 11
+3 3 6 11
 3 400 0 0
 A
 2 1

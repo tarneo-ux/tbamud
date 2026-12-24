@@ -4,7 +4,7 @@ a dwarven axe~
 An axe, obviously of dwarven manufacture, has been left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-1 3 6 3
+3 3 6 3
 12 600 60 0
 E
 axe dwarven~
@@ -16,7 +16,7 @@ a dwarven shortsword~
 A short sword with a broad blade has been left here.~
 ~
 5 gn 0 0 0 an 0 0 0 0 0 0 0
-5 2 6 11
+1 2 6 11
 8 700 70 0
 E
 short sword shortsword dwarven~
@@ -32,7 +32,7 @@ a dwarven dagger~
 A large dagger, almost resembling a small sword, is here.~
 ~
 5 gn 0 0 0 an 0 0 0 0 0 0 0
-5 2 4 11
+1 2 4 11
 1 175 17 0
 A
 19 1
@@ -42,7 +42,7 @@ a dwarven pick~
 A small pick has been left here, gathering dust.~
 ~
 5 mn 0 0 0 an 0 0 0 0 0 0 0
-0 3 5 10
+4 3 5 10
 4 200 20 0
 E
 pick dwarven~
@@ -54,7 +54,7 @@ a dwarven hammer~
 A hammer, ready for pounding on armor, worn or not, is here.~
 ~
 5 mo 0 0 0 an 0 0 0 0 0 0 0
-2 2 8 7
+3 2 8 7
 6 300 30 0
 E
 hammer dwarven~

@@ -8,8 +8,8 @@ Obviously daydreaming of better things.  His white apron is covered in floor.
 He stands a good six feet tall, all skin and bones.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 T 78
@@ -24,8 +24,8 @@ those physically wounded, but are seldom known for their great prowess in the
 emotoinal aid they give.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 T 146
@@ -37,8 +37,8 @@ A beautiful horse shakes his mane and swishes his tail.
    The horse has been well groomed and seems to be in excellent shape.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #203
@@ -52,8 +52,8 @@ He could definitely use a bath.  But he does know his horses and makes a living
 selling, training, and breeding them.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 338
@@ -66,8 +66,8 @@ A gentle and kind horse stares at you.
 though her build shows promise of endurance.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 2
 E
 #205
@@ -79,8 +79,8 @@ A sleek and mean looking horse tramps impatiently.
 wonder why this animal is even standing here.  The animal looks wild.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #206
@@ -94,8 +94,8 @@ rambles on about truth, existence, and other esoteric topics that better mind
 than his have already questioned.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 T 200
@@ -109,8 +109,8 @@ attention or someone to play with.  Her breath smells strangely of bacon.  She
 appears to be beggin for some treats.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 4
 E
@@ -127,8 +127,8 @@ A haruspex is predicting your demise.
 the inspection of the entrails of sacrificial animals.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 T 222
@@ -143,8 +143,8 @@ short stature puts him about waist level to most people.  Bob is an
 achondroplastic dwarf.  His torso is normal while his limbs are extremely short.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #210
@@ -157,8 +157,8 @@ equipment in the realm. But, the prices are steep and only the most experienced
 questors can afford to pay her.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 167
@@ -171,8 +171,8 @@ A phoenix looks up at you with intelligent eyes.
 outrageous they can't be true, or can they?
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-0 900
+4 17 6 4d4+12 1d6+1
+0 200
 8 8 0
 E
 T 203
@@ -186,8 +186,8 @@ scratching of its small feet is punctuated by a thudding.  Upon closer
 inspection the parrot has a wooden leg and an eye patch!
 ~
 8 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 T 204
@@ -205,8 +205,8 @@ this day is still the day of gift-giving although in America it's celebrated on
 Dec.  24 and 25.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 215
@@ -221,8 +221,8 @@ He wears a plain gray robe and is a member of the magi guards, a once elite
 group of magi dedicated to protecting the Orb of Sanctum.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 T 61
@@ -237,8 +237,8 @@ Sanctus.  The magi guards numbers have dwindled over the years to only a select
 few who have the necessary skills to protect this most valuable of treasures.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 62
@@ -251,8 +251,8 @@ Jedi Master Yoda.
 small cane, and speaks oddly.
 ~
 8 0 0 0 0 0 0 0 1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 BareHandAttack: 10
 E
@@ -267,8 +267,8 @@ air.  She looks around in discuss at her surroundings.  A large badge over her
 right breast is labeled "interior designer."
 ~
 8 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 SavingPara: 2
 SavingRod: 2

@@ -6,8 +6,8 @@ A rat is chewing on an moldy piece of bread here.
    A rat is a small, black, greasy looking rodent with a tiny twitching nose.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 6 8 0
 BareHandAttack: 4
 E
@@ -20,8 +20,8 @@ A dusty white moth beats her wings here.
 looking for more curtains to chew upon.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #8603
@@ -33,8 +33,8 @@ A rat is wiggling beneath the covers here.
 odor about him.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #8604
@@ -46,8 +46,8 @@ A small rat is here, nibbling on something.
 His eyes are shiny black and his coat is of a dark brown color.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -61,8 +61,8 @@ over his face.  The bandits clothing is ripped and riddled with lice and food.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 5 8 1
 BareHandAttack: 11
 E
@@ -76,8 +76,8 @@ dresses.  The dress has been ripped at the hem and is missing a sleeve.  The
 young woman is rummaging through her closet for a better one.
 ~
 74 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 8
 E
@@ -89,8 +89,8 @@ A bat is flapping about here.
    It looks like a flying rat!
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #8608
@@ -102,8 +102,8 @@ A mouse is running about here, looking for a scrap of food.
 twitch quickly and it blinks rapidly.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #8609
@@ -117,8 +117,8 @@ seem to quiver and its eyes almost shift.  Whomever set them here must have
 something to protect...
 ~
 174154 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 5
 E
@@ -132,8 +132,8 @@ over his desk scribbling and mumbling to himself about his ultimate revenge upon
 the bandits who took his wife.
 ~
 172106 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 6 8 1
 BareHandAttack: 3
 E
@@ -146,8 +146,8 @@ A wandering bandit is here, staring off into the distance.
 broadly as he stares off into the distance.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 3
 E
@@ -160,8 +160,8 @@ A dirty bandit is standing here.
 could kill.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 13
 E
@@ -175,8 +175,8 @@ riff-raff.  His hair is bound back with a leather fillip and he appears to be
 writing something down in a notebook.
 ~
 172106 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 2
 E
@@ -190,8 +190,8 @@ he walks with the confidence of a much older individual.  The calluses on his
 hands prove that he knows his way around a sword.
 ~
 12360 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

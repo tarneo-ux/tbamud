@@ -4,7 +4,7 @@ a diamond-edged sword~
 A long sharp-edged sword is stuck half into a stone.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
-0 6 5 4
+1 6 5 4
 15 1000 1000 0 0
 E
 diamond edge edged sword long~
@@ -27,7 +27,7 @@ a fine Longsword~
 A shiny longsword is lying on the ground.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 3
+1 3 4 3
 8 600 200 0 0
 #24802
 armor elven chain chainmail~
@@ -55,7 +55,7 @@ a Two-handed Mithril Sword~
 A large sword is stuck into the ground.~
 ~
 5 agik 0 0 0 an 0 0 0 0 0 0 0
-0 4 4 3
+1 4 4 3
 18 1000 100 0 0
 A
 18 1
@@ -75,7 +75,7 @@ an Elven hunting bow~
 A wooden bow has been left here lying on the ground.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 7
+3 2 6 7
 1 1000 330 0 0
 A
 18 2

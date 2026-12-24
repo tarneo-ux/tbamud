@@ -8,8 +8,8 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 T 26701
@@ -24,8 +24,8 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 T 26701
@@ -40,8 +40,8 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 T 26703
@@ -56,8 +56,8 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 T 26703
@@ -72,8 +72,8 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #26706
@@ -86,8 +86,8 @@ women, because he certainly doesn't have the face for it.  He looks somewhat
 like a cross between a pear and a potato, but without the good looks.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 26700
@@ -101,8 +101,8 @@ A small, red crab scuttles along the beach.
 looks benign, but probably wouldn't appreciate being attacked.
 ~
 88 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #26708
@@ -115,8 +115,8 @@ first sign of human life.  And it's just so cute you can't want to kill it!
 
 ~
 220 0 0 0 16 0 0 0 500 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 T 26707
@@ -129,8 +129,8 @@ A seagull flies about the cliff.
 whether you look closely at it or not.
 ~
 26 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #26710
@@ -144,8 +144,8 @@ You'd most likely *NOT* want to attempt to kill this man!  He's one mean
 fellow!
 ~
 88 0 0 0 16 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 26705
@@ -158,8 +158,8 @@ A wailing ghost floats about the halls.
 faint outline of something making the wall shimmer.
 ~
 248 0 0 0 1122376 0 0 0 -750 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #26712
@@ -173,8 +173,8 @@ and almost naked--his rags barely cover him.  He is covered in his own filth.
 Just looking at him makes you want to retch.
 ~
 14 0 0 0 16 0 0 0 -900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #26713
@@ -186,8 +186,8 @@ The butcher stands here, waiting for his next kill.
 
 ~
 10 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 T 26706
@@ -203,8 +203,8 @@ strong, she is also quite voluptuous.  She looks at you with the most
 sympathetic eyes--you just want to give yourself over to her.
 ~
 88 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 2
 E
 T 26709
@@ -217,8 +217,8 @@ The Keeper of the Shrine of Vice guards the alter from desecration.
 he would like to make you his next. Keep clear of this guy.
 ~
 14 0 0 0 16 0 0 0 -800 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #26716
@@ -235,8 +235,8 @@ little bit of resignation, as though it knows you will eventually get around to
 attacking it.
 ~
 90 0 0 0 16 0 0 0 -750 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 5 5 0
 E
 #26717
@@ -249,8 +249,8 @@ the air with a mad cackle, and looks at you.  With an evil grin, he says, "ah,
 my next victim!  Yessssss" and launches himself at you.
 ~
 26 0 0 0 16 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #26718
@@ -263,8 +263,8 @@ dangerous to attack.  He looks at you with steel-rimmed glasses and says,
 "shall ve beegeen?  "
 ~
 216 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 6 6 1
 E
 #26719
@@ -277,8 +277,8 @@ his eye.  He looks quite sinister, as though he expects to get information out
 of you--whether you know it or not.
 ~
 216 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 26708
@@ -291,8 +291,8 @@ The Priest of Hopelessness stands here, waiting to remove all hope of leaving.
 look at me!?  " and promptly attacks you.
 ~
 10 0 0 0 1048576 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 $

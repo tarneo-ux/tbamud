@@ -8,8 +8,8 @@ meager wildlife.  His tan coat blends with the sand around him, making him
 almost impossible to follow as he never stays out in the open for long.
 ~
 76 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 4
 E
@@ -24,8 +24,8 @@ deadly venom.  It's been rumored that these spiders can even take down full
 grown camels.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -40,8 +40,8 @@ only resembles but also acts like a mule.  But they are invaluable to someone
 trying to cross the desert.  They have been known to go months without water.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 4
 E
@@ -55,8 +55,8 @@ deserts.  They are known for their intelligence and cunning fighting skills.
 They sometimes wander in packs and have been known to attack travellers.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #9004
@@ -69,8 +69,8 @@ in these parts.  They are very quick and can attack even when unprovoked.  Many
 a traveller has been killed simply by almost stepping on one.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 1
 E
@@ -84,8 +84,8 @@ packs to take down large animals.  They have an impressive set of sharp small
 teeth.  They are rarely found alone and always rely on strength in numbers.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -100,8 +100,8 @@ one any harm.  He is just here to train those seeking to learn the ways of the
 Ranger.
 ~
 260106 0 0 0 80 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #9007
@@ -115,8 +115,8 @@ in his middle years and has several scars from what must have been some
 horrendous battles.
 ~
 194570 0 0 0 65616 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

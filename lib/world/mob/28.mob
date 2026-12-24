@@ -7,8 +7,8 @@ A teacher of skills and spells sits here, waiting for someone to teach.
 To be taught what you can, type <prac> now.
 ~
 253978 0 0 0 80 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 1
 BareHandAttack: 7
 E
@@ -22,8 +22,8 @@ Type <consider piglet> first and read what you're told.  Then <kill piglet> to
 start fighting it.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 4 4 0
 BareHandAttack: 4
 E
@@ -36,8 +36,8 @@ The shopkeeper for Mudschool is ready to sell newbie-items.
 too low prices.  To see what he sells type <list>, then <buy> to buy it.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 $

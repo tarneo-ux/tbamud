@@ -19,6 +19,7 @@
 #include "act.h"
 #include "quest.h"
 #include "comm.h"
+#include "d20.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -26,6 +27,7 @@ extern struct room_data *world;
 extern room_rnum top_of_world;
 extern struct index_data *mob_index;
 extern mob_rnum top_of_mobt;
+extern room_rnum r_mortal_start_room;
 
 /* db.c is not linked, so the quest table lives here. */
 struct aq_data *aquest_table = NULL;
@@ -39,6 +41,7 @@ byte saving_throws(int class_num, int type, int level)
 obj_rnum real_object(obj_vnum vnum) { (void)vnum; return NOTHING; }
 struct obj_data *read_object(obj_vnum nr, int type) { (void)nr; (void)type; return NULL; }
 void gain_exp(struct char_data *ch, int gain) { (void)ch; (void)gain; }
+int backstab_mult(int level) { (void)level; return 2; }
 int increase_gold(struct char_data *ch, int amt) { (void)ch; return amt; }
 
 /* The fixture controls scripts and movement, and stubs shops and mobile memory. */
@@ -97,6 +100,8 @@ int leave_mtrigger(char_data *ch, int dir)
 int leave_wtrigger(room_data *room, char_data *ch, int dir) { return TRUE; }
 int leave_otrigger(room_data *room, char_data *ch, int dir) { return TRUE; }
 int entry_mtrigger(char_data *ch) { return TRUE; }
+void fight_mtrigger(struct char_data *ch) {}
+void hitprcnt_mtrigger(struct char_data *ch) {}
 int enter_wtrigger(room_data *room, char_data *ch, int dir)
 {
   if (reject_entry) {
@@ -202,13 +207,13 @@ static void give_quest(struct char_data *ch, qst_vnum vnum)
   set_quest(ch, real_quest(vnum));
 }
 
-/* What extract_char() does to a mob before raw_kill() runs the checks. */
+/* What extract_char() does to a mob before die() runs the checks. */
 static void kill_mob(struct char_data *mob)
 {
   SET_BIT_AR(MOB_FLAGS(mob), MOB_NOTDEADYET);
 }
 
-/* The rescue check raw_kill() runs for the holder once mob has died. */
+/* The rescue check die() runs for the holder once mob has died. */
 static void holder_sees_death(struct char_data *holder, struct char_data *mob)
 {
   kill_mob(mob);
@@ -716,14 +721,14 @@ static void test_finishing_a_stunned_pet_while_fighting_another_mob_does_not_cou
 
   new_mob(CAPTIVE, CELL);
   give_quest(holder, Q_RESCUE);
-  pet = down_pet_while_fighting_another_mob(holder, 11);
+  pet = down_pet_while_fighting_another_mob(holder, 10);
   TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(pet));
   TEST_ASSERT_EQUAL_INT(-1, damage(holder, pet, 30, TYPE_HIT));
   assert_not_rescued(holder);
   TEST_ASSERT_EQUAL_INT(1, GET_QUEST_COUNTER(holder));
 }
 
-static void test_returning_to_finish_an_incapacitated_pet_does_not_count(void)
+static void test_returning_to_finish_a_dying_pet_does_not_count(void)
 {
   struct char_data *holder = new_player(CELL);
   struct char_data *pet = new_combat_pet(holder);
@@ -735,7 +740,7 @@ static void test_returning_to_finish_an_incapacitated_pet_does_not_count(void)
   char_to_room(holder, HALL);
   char_from_room(holder);
   char_to_room(holder, CELL);
-  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(pet));
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(pet));
   TEST_ASSERT_NULL(FIGHTING(holder));
   TEST_ASSERT_EQUAL_INT(-1, damage(holder, pet, 30, TYPE_HIT));
   assert_not_rescued(holder);
@@ -750,7 +755,7 @@ static void test_recovered_idle_former_pet_counts_in_a_new_fight(void)
 
   new_mob(CAPTIVE, CELL);
   give_quest(holder, Q_RESCUE);
-  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(pet));
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(pet));
   mag_points(20, holder, pet, SPELL_HEAL, 0);
   TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(pet));
   assert_not_rescued(holder);
@@ -1326,7 +1331,7 @@ static void test_a_pets_kill_completes_the_rescue(void)
 
   new_mob(CAPTIVE, CELL);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, pet);
+  die(guard, pet);
   assert_rescued(holder);
 }
 
@@ -1339,7 +1344,7 @@ static void test_a_groupmates_kill_completes_the_rescue(void)
   new_mob(CAPTIVE, CELL);
   group_up(holder, mate);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_rescued(holder);
 }
 
@@ -1353,7 +1358,7 @@ static void test_a_groupmates_pets_kill_completes_the_rescue(void)
   new_mob(CAPTIVE, CELL);
   group_up(holder, mate);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, pet);
+  die(guard, pet);
   assert_rescued(holder);
 }
 
@@ -1364,7 +1369,7 @@ static void test_a_pets_kill_clears_the_room(void)
   struct char_data *guard = new_guard(CELL);
 
   give_room_clear_quest(holder, CELL);
-  raw_kill(guard, pet);
+  die(guard, pet);
   assert_cleared(holder);  /* the pet is still in the room */
 }
 
@@ -1376,7 +1381,7 @@ static void test_a_groupmates_kill_clears_the_room(void)
 
   group_up(holder, mate);
   give_room_clear_quest(holder, CELL);
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_cleared(holder);
 }
 
@@ -1653,7 +1658,7 @@ static void test_a_killing_pet_moved_by_the_death_script_cannot_clear_for_its_ma
 
   give_room_clear_quest(holder, CELL);
   death_script_killer_room = HALL;
-  raw_kill(guard, pet);
+  die(guard, pet);
   TEST_ASSERT_EQUAL_INT(HALL, IN_ROOM(pet));
   assert_not_cleared(holder);
 }
@@ -1667,7 +1672,7 @@ static void test_a_kill_in_another_room_does_not_count(void)
   new_mob(CAPTIVE, HALL);  /* alone with the holder, but nobody killed here */
   group_up(holder, mate);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_not_rescued(holder);
 }
 
@@ -1680,7 +1685,7 @@ static void test_a_groupmates_kill_from_another_room_does_not_count(void)
   new_mob(CAPTIVE, CELL);
   group_up(holder, mate);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_not_rescued(holder);
 }
 
@@ -1692,7 +1697,7 @@ static void test_a_cell_someone_else_cleared_stays_open(void)
 
   new_mob(CAPTIVE, CELL);
   give_quest(holder, Q_RESCUE);
-  raw_kill(guard, stranger);
+  die(guard, stranger);
   assert_not_rescued(holder);
 
   move_to(holder, CELL);
@@ -1708,7 +1713,7 @@ static void test_a_dead_groupmate_is_not_credited(void)
   group_up(holder, mate);
   give_room_clear_quest(holder, CELL);
   SET_BIT_AR(PLR_FLAGS(holder), PLR_NOTDEADYET);
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_not_cleared(holder);
 }
 
@@ -1728,7 +1733,7 @@ static void test_a_groupmate_a_death_script_kills_gets_no_credit(void)
   give_room_clear_quest(holder, CELL);
   script_moves = holder;
   death_script = kill_someone;
-  raw_kill(guard, mate);
+  die(guard, mate);
   assert_not_cleared(holder);
 }
 
@@ -1819,9 +1824,10 @@ static void heal_then_script_damage_from_announcement(struct char_data *victim)
 {
   death_announcement_script = NULL;
   /* The original blow left the guard at -20 HP. Bring it back just above death. */
-  script_damage(victim, -11);
-  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(victim));
+  script_damage(victim, -12);
+  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(victim));
   script_damage(victim, 1);
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(victim));
   TEST_ASSERT_FALSE(DEAD(victim));
   script_damage(victim, 1);
 }
@@ -1866,7 +1872,7 @@ static void test_a_groupmate_a_death_script_brings_in_gets_no_credit(void)
   script_moves = holder;
   script_moves_to = CELL;
   death_script = move_someone;
-  raw_kill(guard, mate);
+  die(guard, mate);
   TEST_ASSERT_EQUAL_INT(CELL, IN_ROOM(holder));
   assert_not_cleared(holder);
 }
@@ -1882,7 +1888,7 @@ static void test_a_groupmate_a_death_script_takes_away_gets_no_credit(void)
   script_moves = holder;
   script_moves_to = HALL;
   death_script = move_someone;
-  raw_kill(guard, mate);
+  die(guard, mate);
   TEST_ASSERT_EQUAL_INT(HALL, IN_ROOM(holder));
   assert_not_cleared(holder);
 }
@@ -2003,7 +2009,7 @@ static void test_a_pet_dying_of_its_wounds_credits_nobody(void)
 
   new_mob(CAPTIVE, CELL);  /* someone else killed the guards */
   give_quest(holder, Q_RESCUE);
-  raw_kill(pet, pet);
+  die(pet, pet);
   assert_not_rescued(holder);
 }
 
@@ -2016,7 +2022,7 @@ static void test_a_groupmate_dying_of_its_wounds_credits_nobody(void)
   new_mob(CAPTIVE, CELL);
   group_up(holder, hireling);
   give_quest(holder, Q_RESCUE);
-  raw_kill(hireling, hireling);
+  die(hireling, hireling);
   assert_not_rescued(holder);
 }
 
@@ -2295,11 +2301,11 @@ static void test_stunning_a_sole_attacker_mid_area_action_keeps_former_pet_marke
   TEST_ASSERT_NULL(FIGHTING(pet));
   TEST_ASSERT_EQUAL_PTR(pet, FIGHTING(attacker_pet));
 
-  /* Down attacker_pet to POS_INCAP mid-action: pet must stay marked through
+  /* Down attacker_pet mid-action: pet must stay marked through
    * the rest of the area action, so killing pet next grants no rescue credit. */
   begin_rescue_action();
   TEST_ASSERT_EQUAL_INT(14, damage(holder, attacker_pet, 14, TYPE_HIT));
-  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(attacker_pet));
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(attacker_pet));
   TEST_ASSERT_NULL(FIGHTING(attacker_pet));
   TEST_ASSERT_TRUE(pet->mob_specials.fought_as_player_pet);
   TEST_ASSERT_EQUAL_INT(-1, damage(holder, pet, 30, TYPE_HIT));
@@ -2317,7 +2323,7 @@ static void test_a_poisoned_downed_pet_losing_charm_clears_no_room(void)
   give_room_clear_quest(holder, CELL);
   /* Self-damage (like poison ticks in point_update) downs pet without combat. */
   TEST_ASSERT_EQUAL_INT(14, damage(pet, pet, 14, SPELL_POISON));
-  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(pet));
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(pet));
   TEST_ASSERT_NULL(FIGHTING(pet));
 
   pet->affected->duration = 0;
@@ -2433,7 +2439,7 @@ static void test_a_large_group_credits_every_living_quest_holder_in_the_room(voi
   for (n = 0; n < 5; n++)
     give_room_clear_quest(members[n], CELL);
 
-  raw_kill(guard, members[4]);
+  die(guard, members[4]);
   for (n = 0; n < 5; n++)
     assert_cleared(members[n]);
 }
@@ -2657,7 +2663,6 @@ static void test_a_dying_holder_cannot_share_a_guard_kill_triggered_by_their_dea
   death_script = groupmate_finishes_guard_during_holders_death;
   TEST_ASSERT_EQUAL_INT(-1, damage(guard, holder, 30, TYPE_HIT));
   TEST_ASSERT_TRUE(DEAD(guard));
-  TEST_ASSERT_TRUE(DEAD(holder));
   assert_cleared(mate);
   assert_not_cleared(holder);
 }
@@ -2692,6 +2697,123 @@ static void test_a_dying_captive_is_not_rescued_by_a_kill_during_its_death(void)
   TEST_ASSERT_TRUE(DEAD(guard_killing_captive));
   TEST_ASSERT_TRUE(DEAD(captive));
   assert_not_rescued(holder);
+}
+
+/* Death and dying */
+static struct char_data *new_wounded_player(int hit)
+{
+  struct char_data *ch = new_player(CELL);
+
+  ch->player.name = "wounded";
+  GET_MAX_HIT(ch) = 20;
+  GET_HIT(ch) = hit;
+  return ch;
+}
+
+static void test_hit_points_decide_who_is_dying(void)
+{
+  struct char_data *ch = new_wounded_player(0);
+
+  update_pos(ch);
+  TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(ch));
+  GET_HIT(ch) = -1;
+  update_pos(ch);
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(ch));
+  GET_HIT(ch) = -9;
+  update_pos(ch);
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(ch));
+  GET_HIT(ch) = -10;
+  update_pos(ch);
+  TEST_ASSERT_EQUAL_INT(POS_DEAD, GET_POS(ch));
+}
+
+static void test_a_new_wound_reopens_a_stable_one(void)
+{
+  struct char_data *ch = new_wounded_player(-3);
+  struct char_data *guard = new_guard(CELL);
+
+  update_pos(ch);
+  stabilize(ch);
+  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(ch));
+  update_pos(ch);
+  TEST_ASSERT_EQUAL_INT(POS_INCAP, GET_POS(ch));
+  damage(guard, ch, 1, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(ch));
+}
+
+static void test_any_healing_stops_the_bleeding(void)
+{
+  struct char_data *ch = new_wounded_player(-9);
+
+  update_pos(ch);
+  mag_points(1, ch, ch, SPELL_CURE_LIGHT, 0);
+  TEST_ASSERT_NOT_EQUAL_INT(POS_MORTALLYW, GET_POS(ch));
+}
+
+/* Left alone, someone dying either stabilizes or dies within ten rounds. */
+static void test_bleeding_ends_one_way_or_the_other(void)
+{
+  int i, round, survived = 0;
+  struct char_data *ch = new_wounded_player(20);
+
+  r_mortal_start_room = HALL;
+  for (i = 0; i < 300; i++) {
+    GET_HIT(ch) = -1;
+    GET_POS(ch) = POS_STANDING;
+    update_pos(ch);
+    char_from_room(ch);
+    char_to_room(ch, CELL);
+    for (round = 0; round < 10 && GET_POS(ch) == POS_MORTALLYW; round++)
+      perform_violence();
+    if (GET_POS(ch) == POS_INCAP) {
+      survived++;
+      TEST_ASSERT_EQUAL_INT(CELL, IN_ROOM(ch));
+      TEST_ASSERT_GREATER_THAN_INT(DEATH_HP, GET_HIT(ch));
+    } else
+      TEST_ASSERT_EQUAL_INT(HALL, IN_ROOM(ch));
+  }
+  /* Nine chances of one in ten: 61%. */
+  TEST_ASSERT_INT_WITHIN(45, 184, survived);
+  r_mortal_start_room = CELL;
+}
+
+static void test_a_dead_player_wakes_in_the_temple_with_everything(void)
+{
+  struct char_data *ch = new_wounded_player(5);
+  struct char_data *guard = new_guard(CELL);
+  struct obj_data *sword = create_obj();
+
+  r_mortal_start_room = HALL;
+  GET_EXP(ch) = 12345;
+  GET_GOLD(ch) = 678;
+  obj_to_char(sword, ch);
+  TEST_ASSERT_EQUAL_INT(-1, damage(guard, ch, 40, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(HALL, IN_ROOM(ch));
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(ch));
+  TEST_ASSERT_EQUAL_INT(10, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(12345, GET_EXP(ch));
+  TEST_ASSERT_EQUAL_INT(678, GET_GOLD(ch));
+  TEST_ASSERT_EQUAL_PTR(sword, ch->carrying);
+  TEST_ASSERT_NULL(rooms[CELL].contents);
+  TEST_ASSERT_NULL(FIGHTING(guard));
+  TEST_ASSERT_NULL(FIGHTING(ch));
+  r_mortal_start_room = CELL;
+}
+
+static void test_a_monster_leaves_the_fallen_for_someone_still_fighting(void)
+{
+  struct char_data *first = new_wounded_player(5);
+  struct char_data *second = new_wounded_player(20);
+  struct char_data *guard = new_guard(CELL);
+
+  GET_HIT(guard) = GET_MAX_HIT(guard) = 500;
+  damage(second, guard, 1, TYPE_HIT);
+  stop_fighting(guard);
+  damage(guard, first, 1, TYPE_HIT);
+  TEST_ASSERT_EQUAL_PTR(first, FIGHTING(guard));
+  damage(guard, first, 6, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(first));
+  TEST_ASSERT_EQUAL_PTR(second, FIGHTING(guard));
 }
 
 /* Other spell routines referenced by call_magic() are outside this fixture. */
@@ -2984,6 +3106,7 @@ static void test_unchained_mob_find_completes_once_with_multiple_copies(void)
 
 int main(void)
 {
+  circle_srandom(1);
   UNITY_BEGIN();
   RUN_TEST(test_rescue_completes_when_the_captive_is_left_alive);
   RUN_TEST(test_rescue_waits_while_a_captor_lives);
@@ -3012,7 +3135,7 @@ int main(void)
   RUN_TEST(test_rescuing_a_former_pets_owner_does_not_make_its_death_count);
   RUN_TEST(test_a_downed_former_pet_still_being_attacked_does_not_count);
   RUN_TEST(test_finishing_a_stunned_pet_while_fighting_another_mob_does_not_count);
-  RUN_TEST(test_returning_to_finish_an_incapacitated_pet_does_not_count);
+  RUN_TEST(test_returning_to_finish_a_dying_pet_does_not_count);
   RUN_TEST(test_recovered_idle_former_pet_counts_in_a_new_fight);
   RUN_TEST(test_healing_a_pet_with_an_active_attacker_preserves_the_fight);
   RUN_TEST(test_a_former_pet_transformed_during_the_fight_does_not_count);
@@ -3125,5 +3248,11 @@ int main(void)
   RUN_TEST(test_multi_target_mob_find_stops_before_the_next_quest_stage);
   RUN_TEST(test_multi_target_mob_find_counts_available_copies_in_room);
   RUN_TEST(test_unchained_mob_find_completes_once_with_multiple_copies);
+  RUN_TEST(test_hit_points_decide_who_is_dying);
+  RUN_TEST(test_a_new_wound_reopens_a_stable_one);
+  RUN_TEST(test_any_healing_stops_the_bleeding);
+  RUN_TEST(test_bleeding_ends_one_way_or_the_other);
+  RUN_TEST(test_a_dead_player_wakes_in_the_temple_with_everything);
+  RUN_TEST(test_a_monster_leaves_the_fallen_for_someone_still_fighting);
   return UNITY_END();
 }

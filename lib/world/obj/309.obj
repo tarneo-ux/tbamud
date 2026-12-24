@@ -30,7 +30,7 @@ a guardsman's sword~
 A guardsman's sword has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 4 5 3
+1 4 5 3
 8 100 0 20 0
 A
 19 4
@@ -275,7 +275,7 @@ a red steel short sword~
 A red steel short sword has been left here.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-0 4 7 14
+1 4 7 14
 8 400 0 23 0
 A
 18 4
@@ -303,7 +303,7 @@ a titanium blade~
 A beautiful titanium blade has been somehow left behind.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
-0 6 6 3
+1 6 6 3
 10 500 0 25 0
 A
 18 5
@@ -353,7 +353,7 @@ a forgeman's hammer~
 A huge forgeman's hammer lies on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 6 8 7
+3 6 8 7
 14 100 0 21 0
 A
 19 4

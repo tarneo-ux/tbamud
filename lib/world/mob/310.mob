@@ -7,8 +7,8 @@ A forest brownie scampers about here.
 fellow.
 ~
 204 0 0 0 1048580 0 0 0 800 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #31002
@@ -20,8 +20,8 @@ a wolf trots by, looking for a rabbit
 like rabbit.
 ~
 76 0 0 0 1048576 0 0 0 -300 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 0
 E
 #31003
@@ -33,8 +33,8 @@ A brown rabbit hops along merrily.
 There goes lunch!
 ~
 200 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #31004
@@ -46,8 +46,8 @@ A woodsman watches you, a stalk of grass hanging from his mouth
 doing?  '
 ~
 76 0 0 0 0 0 0 0 800 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #31005
@@ -59,8 +59,8 @@ A shadowy form steps out of the mist.
 determined to rip your guts out.
 ~
 42 0 0 0 56 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #31006
@@ -72,8 +72,8 @@ The Graye guardsman is posted here.
 its a dangerous world out there.  '
 ~
 10 0 0 0 0 0 0 0 900 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31007
@@ -85,8 +85,8 @@ A tiny demon snarls at you.
 might hurt if they were wrapped around your arm.
 ~
 76 0 0 0 1048576 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 E
 #31008
@@ -98,8 +98,8 @@ A minor demon jumps out of the shadows at you!
 It glares at you with pure fury in it's eyes.
 ~
 104 0 0 0 4 0 0 0 -900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 0
 E
 #31009
@@ -111,8 +111,8 @@ A citizen of Graye rushes by here, looking over his shoulder.
 demons.
 ~
 200 0 0 0 0 0 0 0 700 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #31010
@@ -124,8 +124,8 @@ A citizen of Graye rushes by here, looking over her shoulder.
 demons.
 ~
 200 0 0 0 0 0 0 0 700 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #31011
@@ -137,8 +137,8 @@ A major demon lurks about here.
 intellect, only raw power and rage.
 ~
 108 0 0 0 4 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #31012
@@ -149,8 +149,8 @@ A shadow wraith drifts into your way.
    All you see is a fog-like apparition, with two glowing red eyes...
 ~
 42 0 0 0 4 0 0 0 -900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 E
 #31013
@@ -163,8 +163,8 @@ of hair.  He glares at you with his one good eye and says, 'Put down that
 weapon, prisoner!  '
 ~
 46 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31014
@@ -177,8 +177,8 @@ are a great adventurer..  Please bring him back to us!  ' The advisor turns
 from you and continues to sob uncontrollably.
 ~
 10 0 0 0 0 0 0 0 900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #31015
@@ -190,8 +190,8 @@ The Arch-Demon Irgon emerges from the shadows.
 A thick white claw points at you, and he utters, 'prepare to die.  '
 ~
 42 0 0 0 4 0 0 0 -900 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #31016
@@ -205,8 +205,8 @@ and deeper...  NOOO!!  Scrytin growls, 'Won't become a minion of mine eh?..
 Then you shall DIE!  '
 ~
 104 0 0 0 0 0 0 0 -999 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31017
@@ -218,8 +218,8 @@ The good king Relnar is here.
 is so prosperous and happy.
 ~
 10 0 0 0 0 0 0 0 999 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 $

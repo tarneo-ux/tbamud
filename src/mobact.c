@@ -113,6 +113,9 @@ void mobile_activity(void)
       for (vict = world[IN_ROOM(ch)].people; vict && !found; vict = vict->next_in_room) {
 	if (IS_NPC(vict) || !CAN_SEE(ch, vict) || PRF_FLAGGED(vict, PRF_NOHASSLE))
 	  continue;
+	/* Someone already down is no threat. */
+	if (GET_POS(vict) <= POS_STUNNED)
+	  continue;
 
 	if (MOB_FLAGGED(ch, MOB_WIMPY) && AWAKE(vict))
 	  continue;
@@ -137,6 +140,9 @@ void mobile_activity(void)
       found = FALSE;
       for (vict = world[IN_ROOM(ch)].people; vict && !found; vict = vict->next_in_room) {
 	if (IS_NPC(vict) || !CAN_SEE(ch, vict) || PRF_FLAGGED(vict, PRF_NOHASSLE))
+	  continue;
+	/* Someone already down is no threat. */
+	if (GET_POS(vict) <= POS_STUNNED)
 	  continue;
 
 	for (names = MEMORY(ch); names && !found; names = names->next) {

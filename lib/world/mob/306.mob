@@ -7,8 +7,8 @@ A stealthy brown jaguar makes its way along the branches.
 slink across the Tree's branches.
 ~
 16456 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 Dex: 12
 Int: 13
@@ -23,8 +23,8 @@ An elven cat lies on a branch, deep in sleep.
 completely safe.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 4 4 0
 Dex: 12
 Int: 13
@@ -38,8 +38,8 @@ A spotted leopard lazily preens its coat as you walk past.
    It does not even glance your way as it goes about its bathing needs.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 Dex: 12
 Int: 13
@@ -53,8 +53,8 @@ A small tree snake slithers past.
    It is a very small, green thing which has made its home in the Great Tree.
 ~
 72 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 Dex: 12
 Int: 13
@@ -68,8 +68,8 @@ A small tree frog hops about.
    It is a little green thing, looking for a few good insects to munch.
 ~
 72 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 Dex: 12
 Int: 13
@@ -84,8 +84,8 @@ A wild baboon ambles about.
 interest.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 Dex: 12
 Int: 13
@@ -100,8 +100,8 @@ A carnivorous ape swings from branch to branch.
 it exists only by the grace of the creatures around it.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 Dex: 12
 Int: 13
@@ -116,8 +116,8 @@ An Atomie Shaman walks slowly past.
 expression of intense concentration.
 ~
 72 0 0 0 0 0 0 0 600 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 Dex: 12
 Int: 13
@@ -132,8 +132,8 @@ An Atomie father works diligently for his family.
 trees in which they reside.
 ~
 72 0 0 0 0 0 0 0 700 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 Dex: 12
 Int: 13
@@ -148,8 +148,8 @@ An Atomie mother fusses about the tree, cleaning and straightening.
 people, which age all prematurely.
 ~
 72 0 0 0 0 0 0 0 900 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 Dex: 12
 Int: 13
@@ -164,8 +164,8 @@ An Atomie child plays about the tree branches.
 place.
 ~
 72 0 0 0 0 0 0 0 600 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 Dex: 12
 Int: 13
@@ -179,8 +179,8 @@ A dryad walks about the branches with a lithe dexterity.
    She politely nods to you and continues on her way.
 ~
 72 0 0 0 0 0 0 0 500 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 Dex: 12
 Int: 13
@@ -195,8 +195,8 @@ A sylph flitters and flutters about the Tree.
 
 ~
 72 0 0 0 0 0 0 0 400 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 Dex: 12
 Int: 13
@@ -210,8 +210,8 @@ A sprite moves past, all grace and mischief.
    She grins wickedly your way and winks before moving on.
 ~
 72 0 0 0 0 0 0 0 600 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 Dex: 12
 Int: 13
@@ -226,8 +226,8 @@ An ettercap lounges in a small branching of the tree.
 start.
 ~
 74 0 0 0 0 0 0 0 800 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 Dex: 12
 Int: 13
@@ -241,8 +241,8 @@ A Grig shaman moves purposefully about the Tree.
    He is lost in deep thought, taking no notice of those around him.
 ~
 72 0 0 0 0 0 0 0 900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 Dex: 12
 Int: 13
@@ -256,8 +256,8 @@ A grig father works about the Tree.
    The father works hard for the well-being of the Tree.
 ~
 72 0 0 0 0 0 0 0 800 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 Dex: 12
 Int: 13
@@ -272,8 +272,8 @@ A grig mother clucks and tsks over the condition of the Tree.
 which need doing.
 ~
 72 0 0 0 0 0 0 0 800 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 Dex: 12
 Int: 13
@@ -288,8 +288,8 @@ A grig child performs some small, menial chores about the Tree.
 Tree due to her age.
 ~
 72 0 0 0 0 0 0 0 900 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 Dex: 12
 Int: 13

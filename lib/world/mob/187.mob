@@ -6,8 +6,8 @@ A small lion cubs lays here, looking helpless.
    It looks so cute and cuddly, but looks can be deceiving.
 ~
 74 0 0 0 0 0 0 0 -50 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #18703
@@ -21,8 +21,8 @@ he has to wear suspenders to keep them up, and those feet ....  They look like
 boats!
 ~
 78 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 T 18702
@@ -34,8 +34,8 @@ Renuer, the wandering minstrel stands here playing a sad song.
    His face is drooped and sad conveying the song he currently plays.
 ~
 76 0 0 0 0 0 0 0 800 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #18706
@@ -47,8 +47,8 @@ Matrissa is here greeting you.
 circus.  Her warm smile and friendly voice make you at ease as you listen.
 ~
 2058 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 7
 E
@@ -61,8 +61,8 @@ A small black mole.
    A small black mole is sitting here waiting to be wacked at by someone.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 0
 BareHandAttack: 4
 E
@@ -75,8 +75,8 @@ A small yellow chick is sitting here
 baby eyes.  Awww, how precious.
 ~
 10 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 6 0
 BareHandAttack: 4
 E
@@ -90,8 +90,8 @@ pale and emancipated.  He looks up at you with fear in his eyes.  He is truly a
 poor soul if you ever saw one.
 ~
 18442 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 1
 E
 #18710
@@ -104,8 +104,8 @@ stern face looks at you with hatred and pleasure at the same time.  Come hit my
 slave he seems to say with his eyes.  I dare you....
 ~
 18442 0 0 0 0 0 0 0 -650 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 13
 E
@@ -119,8 +119,8 @@ head of a boy and the body of a walrus.  It's sad eyes look up at you as if
 pleading for mercy.
 ~
 16394 0 0 0 0 0 0 0 850 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 1
 BareHandAttack: 7
 E
@@ -133,8 +133,8 @@ A snarling Croc Man is standing here
 There is only on thing that it wants....  Your flesh!
 ~
 16394 0 0 0 0 0 0 0 -500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 9
 E
@@ -147,8 +147,8 @@ The organ grinder who plays a merry tune, is here.
    He looks really happy.
 ~
 200 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 7
 E
@@ -161,8 +161,8 @@ The powerful Ringmaster stands here.
 a ominous presence to him.
 ~
 78 0 0 0 0 0 0 0 -100 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 2
 E

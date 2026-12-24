@@ -36,7 +36,7 @@ a dwarven hammer~
 There is a dwarven hammer lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 7
+3 2 6 7
 13 550 100 0 0
 #6505
 plate dwarven mail~
@@ -76,7 +76,7 @@ a two-handed dwarven axe~
 A two-handed dwarven axe is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 2 7 3
+3 2 7 3
 14 500 30 0 0
 A
 18 2
@@ -128,7 +128,7 @@ a mining pick~
 There is a mining pick here.~
 ~
 5 i 0 0 0 an 0 0 0 0 0 0 0
-0 2 3 11
+4 2 3 11
 9 300 10 0 0
 E
 pick mining~
@@ -156,7 +156,7 @@ a long sword~
 A long sword has been left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 8 600 10 0 0
 #6518
 barrel beer~

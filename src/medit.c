@@ -27,6 +27,7 @@
 #include "fight.h"
 #include "modify.h"      /* for smash_tilde */
 #include "d20.h"
+#include "moblevel.h"
 
 /* local functions */
 static void medit_setup_new(struct descriptor_data *d);
@@ -488,9 +489,11 @@ static void medit_disp_menu(struct descriptor_data *d)
 static void medit_disp_stats_menu(struct descriptor_data *d)
 {
   struct char_data *mob;
+  const struct mob_level_data *target;
   char buf[MAX_STRING_LENGTH];
 
   mob = OLC_MOB(d);
+  target = mob_level(GET_LEVEL(mob));
   get_char_colors(d->character);
   clear_screen(d);
 
@@ -526,6 +529,14 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
       cyn, nrm, cyn, yel, GET_EXP(mob), cyn, nrm,  cyn, nrm, cyn, yel, GET_ALIGNMENT(mob), cyn, nrm,
       cyn, nrm, cyn, yel, GET_GOLD(mob), cyn, nrm
       );
+
+  write_to_output(d,
+      "Level %d monsters have about %d hit points, armor class %d, attack %+d and\r\n"
+      "%dd%d%+d damage, and are worth %d experience. This one attacks at %+d for %dd%d%+d.\r\n\r\n",
+      GET_LEVEL(mob), target->hp_dice * (target->hp_size + 1) / 2 + target->hp_add,
+      target->ac, target->attack, target->dam_dice, target->dam_size, target->dam_add,
+      target->exp, attack_bonus(mob), GET_NDD(mob), GET_SDD(mob),
+      GET_DAMROLL(mob) + ability_mod(GET_STR(mob)));
 
   if (CONFIG_MEDIT_ADVANCED) {
     /* Bottom section - non-standard stats, togglable in cedit */
@@ -1038,13 +1049,13 @@ void medit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case MEDIT_HITROLL:
-    GET_MOB_BAB(OLC_MOB(d)) = LIMIT(i, 0, 50);
+    GET_MOB_BAB(OLC_MOB(d)) = LIMIT(i, -20, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_DAMROLL:
-    GET_DAMROLL(OLC_MOB(d)) = LIMIT(i, 0, 50);
+    GET_DAMROLL(OLC_MOB(d)) = LIMIT(i, -20, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1062,7 +1073,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case MEDIT_NUM_HP_DICE:
-    GET_HIT(OLC_MOB(d)) = LIMIT(i, 0, 30);
+    GET_HIT(OLC_MOB(d)) = LIMIT(i, 0, MAX_MOB_LEVEL);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1200,7 +1211,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case MEDIT_LEVEL:
-    GET_LEVEL(OLC_MOB(d)) = LIMIT(i, 1, LVL_IMPL);
+    GET_LEVEL(OLC_MOB(d)) = LIMIT(i, 1, MAX_MOB_LEVEL);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1280,41 +1291,38 @@ void medit_string_cleanup(struct descriptor_data *d, int terminator)
   }
 }
 
+/* Fill in a monster from the table in moblevel.c. */
 void medit_autoroll_stats(struct descriptor_data *d)
 {
-  int mob_lev;
+  struct char_data *mob = OLC_MOB(d);
+  int level = GET_LEVEL(mob) = LIMIT(GET_LEVEL(mob), 1, MAX_MOB_LEVEL);
+  const struct mob_level_data *target = mob_level(level);
 
-  mob_lev = GET_LEVEL(OLC_MOB(d));
-  mob_lev = GET_LEVEL(OLC_MOB(d)) = LIMIT(mob_lev, 1, LVL_IMPL);
+  /* A prototype keeps its hit dice in hit points, mana and movement. */
+  GET_HIT(mob)     = target->hp_dice;
+  GET_MANA(mob)    = target->hp_size;
+  GET_MOVE(mob)    = target->hp_add;
 
-  GET_MOVE(OLC_MOB(d))    = mob_lev*10;          /* hit point bonus (mobs don't use movement points */
-  GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
-  GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
-
-  GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-5  */
-  GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
-  GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-5 */
-
-  GET_MOB_BAB(OLC_MOB(d)) = base_attack_bonus(CLASS_WARRIOR, mob_lev);
-  GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
-  GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
+  GET_NDD(mob)     = target->dam_dice;
+  GET_SDD(mob)     = target->dam_size;
+  GET_EXP(mob)     = target->exp;
+  GET_GOLD(mob)    = level * 10;
 
   /* 'Advanced' stats are only rolled if advanced options are enabled */
   if (CONFIG_MEDIT_ADVANCED) {
-    GET_STR(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18); /* 2/3 level in range 11 to 18 */
-    GET_INT(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_WIS(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_DEX(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_CON(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_CHA(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
+    GET_STR(mob) = GET_INT(mob) = GET_WIS(mob) = GET_DEX(mob) = GET_CON(mob) =
+        GET_CHA(mob) = LIMIT(level * 2 / 5, 11, 18);
 
     /* The base saves already follow the level. */
-    GET_SAVE(OLC_MOB(d), SAVE_FORT) = 0;
-    GET_SAVE(OLC_MOB(d), SAVE_REF)  = 0;
-    GET_SAVE(OLC_MOB(d), SAVE_WILL) = 0;
+    GET_SAVE(mob, SAVE_FORT) = 0;
+    GET_SAVE(mob, SAVE_REF)  = 0;
+    GET_SAVE(mob, SAVE_WILL) = 0;
   }
 
-  /* After Dexterity, which is part of it. 10 at level 1 to 30 at level 34. */
-  set_total_ac(OLC_MOB(d), 10 + mob_lev * 3 / 5);
-
+  /* The table has totals. Strength and size are part of the attack bonus and
+   * Strength is part of the damage. Dexterity is part of armor class. */
+  GET_MOB_BAB(mob) = 0;
+  GET_MOB_BAB(mob) = target->attack - attack_bonus(mob);
+  GET_DAMROLL(mob) = target->dam_add - ability_mod(GET_STR(mob));
+  set_total_ac(mob, target->ac);
 }

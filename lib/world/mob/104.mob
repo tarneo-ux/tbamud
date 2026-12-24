@@ -8,8 +8,8 @@ nice silk shirt, and a pair of silk pants.  Her long whit hair flows gently down
 her back, and she wears a small pair of half-moon glasses.
 ~
 10 0 0 0 120 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 T 10406
@@ -22,8 +22,8 @@ Chwin stands behind his desk polishing a sword.
 his hair is all messed up.
 ~
 10 0 0 0 120 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 10406
@@ -37,8 +37,8 @@ ever seen, they seem to be custom made, and very expensive.  He has short blond
 hair, and he stands rather tall.
 ~
 10 0 0 0 120 0 0 0 0 E
-34 9 10 6d6+340 5d5+5
-340 115600
+55 -9 -13 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 10406
@@ -52,8 +52,8 @@ all look almost exactly the same, his hair is blond, and shoulder length.  His
 cloths look new and he has a peaceful aura about him.
 ~
 72 0 0 0 96 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #10404
@@ -65,8 +65,8 @@ An elven woman walks about the city.
 Her cloths are well crafted and she looks to be loving.
 ~
 72 0 0 0 96 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 BareHandAttack: 13
 E
@@ -80,8 +80,8 @@ his face is worn looking.  Even though he looks old, he still seems to be
 beautiful.  His clothes look to be some of the best you have seen.
 ~
 10 0 0 0 96 0 0 0 0 E
-21 13 12 4d4+210 3d3+3
-210 44100
+35 1 -3 35d4+91 4d8+9
+210 1750
 6 6 1
 BareHandAttack: 13
 E
@@ -99,8 +99,8 @@ Although he has many scars, he looks to be strong, and more powerful then any
 other in the village.
 ~
 10 0 0 0 96 0 0 0 0 E
-31 10 20 6d6+310 5d5+5
-310 96100
+52 -7 -11 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #10407
@@ -112,8 +112,8 @@ A small squirrel frolics around.
 woods.
 ~
 72 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #10408
@@ -126,8 +126,8 @@ body, and in some places it is missing skin.  He wears nothing but a loincloth,
 and a small belt.
 ~
 104 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #10409
@@ -139,8 +139,8 @@ Jak the shop keeper sits behind his desk.
 multiple cuts on his face, and a long beard.
 ~
 10 0 0 0 120 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 10406
@@ -154,8 +154,8 @@ him smells like rotting flesh.  His armor looks weak, and he wears no weapon.
 He looks to be a little strong.
 ~
 104 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 13
 E
@@ -168,8 +168,8 @@ A wood imp watches you carefully.
 beard.  His branches are all messed up and he has no leaves.
 ~
 3144 0 0 0 32 0 0 0 0 E
-16 15 10 3d3+160 2d2+2
-160 25600
+26 6 1 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 7
 E
@@ -182,8 +182,8 @@ A woman stands about the room, giving people there mail.
 pink, and is in a pony tail.  She stands up straight looking at you sternly.
 ~
 518154 0 0 0 0 0 0 0 0 E
-34 9 20 6d6+340 5d5+5
-340 115600
+55 -9 -13 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #10413
@@ -195,8 +195,8 @@ Jewel stands here smiling sweetly.
 looking clothes.  She has a well built body and looks very nice.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 20 6d6+340 5d5+5
-340 115600
+55 -9 -13 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #10414
@@ -207,8 +207,8 @@ A hell hound looks at you angrily.
    This is a very large dog, his hair is messed up, and he glows a bit.
 ~
 104 0 0 0 120 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 3
 E
@@ -222,8 +222,8 @@ small head.  Her head cocks sideways as you look at her, and she wears an
 expression as if asking who you are.
 ~
 74 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 6 6 2
 E
 #10416
@@ -236,8 +236,8 @@ completely covered by armor. His face expressionless, his body motionless. He
 just looks to be one big living statue.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #10429
@@ -249,8 +249,8 @@ The Weatherman watches the sky.
 clothes.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 10416

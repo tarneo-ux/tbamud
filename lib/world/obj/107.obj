@@ -207,7 +207,7 @@ a long bone ~
 A really long bone, belonging to a incredibly huge creature lays here now.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 3 4 7
+0 3 4 7
 4 40 4 0
 E
 long bone~
@@ -220,7 +220,7 @@ a spiked handwrap~
 A handwrap with elugated spikes pertuding is here on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-8 3 3 8
+0 3 3 8
 4 40 4 0
 E
 spiked handwrap~
@@ -593,7 +593,7 @@ a gray sword from Ieul~
 A medium sized sword made from a land far away sits here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-6 4 5 3
+1 4 5 3
 5 375 37 0
 E
 Ieulish gray sword~
@@ -606,7 +606,7 @@ an ieulic battleaxe~
 A battleaxe from the land of Ieul is sits here humming.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-1 10 4 3
+3 10 4 3
 20 150 15 0
 E
 ieulish battleaxe~
@@ -619,7 +619,7 @@ an Iuelic polearm~
 A polearm from the land of Ieul stands against the wall.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 5 5 3
+1 5 5 3
 9 675 67 0
 E
 ieulish polearm~
@@ -632,7 +632,7 @@ a war mallet from Iuel~
 A large headed war mallet from the land of Iuel is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 5 5 7
+0 5 5 7
 15 112 11 0
 E
 war mallet iuel~
@@ -645,7 +645,7 @@ a long sabertooth tiger's tooth~
 The tooth of a grand sabertooth now lays here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-8 5 5 4
+0 5 5 4
 3 30 3 0
 E
 tiger sabertooth tooth~
@@ -658,7 +658,7 @@ an Iuelic spiked ball and chain~
 A spiked ball connected to a long wooden handle lays here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 6 3 6
+0 6 3 6
 10 750 75 0
 E
 ieulic spiked ball chain~
@@ -671,7 +671,7 @@ a weed vine from the wetlands of Iuel~
 A short rope made from vines lay here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-7 4 4 2
+0 4 4 2
 3 30 3 0
 E
 weed vine iuel~
@@ -683,7 +683,7 @@ an odylic spike from Iuel~
 A sharp very long spiked jets out from the ground here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 3 4 11
+0 3 4 11
 2 100 10 0
 E
 odylic spike iuel~

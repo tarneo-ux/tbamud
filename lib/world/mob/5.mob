@@ -7,8 +7,8 @@ A cute little bunny is here.
 
 ~
 10 0 0 0 0 0 0 0 200 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 BareHandAttack: 4
 E
@@ -22,8 +22,8 @@ A dirty boy is waiting for the next apple to fall.
 he waits for the ripe apples to fall from the breeze.
 ~
 10 0 0 0 80 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 T 503
@@ -36,8 +36,8 @@ A small mouse is here.
 hurt terribly if he bit you.
 ~
 10 0 0 0 0 0 0 0 250 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 BareHandAttack: 4
 E
@@ -51,8 +51,8 @@ An old farmer sits underneath the shade of the apple tree.
 hay.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #504
@@ -64,8 +64,8 @@ An ugly little rooster is here.
 half of his feathers and has a large scar over his left eye.
 ~
 10 0 0 0 0 0 0 0 -200 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 BareHandAttack: 8
 E
@@ -79,8 +79,8 @@ A large rat is here.
 The hair on the rat is matted down, probably from some sewer water.
 ~
 10 0 0 0 0 0 0 0 -250 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 BareHandAttack: 4
 E
@@ -92,8 +92,8 @@ A sly looking weasel is here.
    She looks very sneaky and could easily sneak up on her prey.
 ~
 10 0 0 0 0 0 0 0 -250 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 BareHandAttack: 9
 E
@@ -105,8 +105,8 @@ A goose is here, walking along the trail.
    Her feathers are as white as snow, she looks friendly enough to touch.
 ~
 10 0 0 0 0 0 0 0 300 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 BareHandAttack: 4
 E
@@ -118,8 +118,8 @@ A furry little chick is here.
    She is a small little thing and looks quite weak.
 ~
 10 0 0 0 0 0 0 0 250 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 4
 E
@@ -132,8 +132,8 @@ A hen is here.
 of death.
 ~
 10 0 0 0 0 0 0 0 -300 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 8
 E
@@ -146,8 +146,8 @@ A large dog is here.
 him alone.
 ~
 10 0 0 0 0 0 0 0 300 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 BareHandAttack: 4
 E
@@ -160,8 +160,8 @@ Farmer Pete is here, busily working.
 reflects in the sunlight.
 ~
 10 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 7
 E
@@ -174,8 +174,8 @@ A cow is here.
    She is very clean and well groomed.
 ~
 10 0 0 0 0 0 0 0 300 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 4
 E
@@ -188,8 +188,8 @@ A lazy barn cat is roaming around here.
 with stripes of brown.
 ~
 10 0 0 0 0 0 0 0 -300 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 BareHandAttack: 8
 E
@@ -202,8 +202,8 @@ An ugly crow is here.
 blood on his beak.
 ~
 10 0 0 0 0 0 0 0 -300 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 BareHandAttack: 4
 E
@@ -216,8 +216,8 @@ Helen, the farmers wife is standing here.
 must be younger than the farmer.
 ~
 10 0 0 0 0 0 0 0 350 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 BareHandAttack: 13
 E
@@ -230,8 +230,8 @@ A sheep is here.
    She looks very tired.  Maybe you should let her rest.
 ~
 10 0 0 0 0 0 0 0 400 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 4
 E
@@ -244,8 +244,8 @@ A small calf is here.
 her?
 ~
 10 0 0 0 0 0 0 0 300 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 BareHandAttack: 9
 E
@@ -258,8 +258,8 @@ A young farm boy named Jonathan is here.
 His face is boney and looks like it's been caved in.  How gross!
 ~
 10 0 0 0 0 0 0 0 300 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 9
 E
@@ -272,8 +272,8 @@ An owl is here
 freshly fallen snow.
 ~
 10 0 0 0 8 0 0 0 200 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 BareHandAttack: 8
 E
@@ -285,8 +285,8 @@ A furry sheepdog is here.
    He is quite friendly looking.  He must belong to the farmer.
 ~
 10 0 0 0 0 0 0 0 400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 4
 E
@@ -298,8 +298,8 @@ A blackbird is flying around above you.
    She is old and mean looking.  She carries a lot of battle scars.
 ~
 10 0 0 0 0 0 0 0 -300 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 BareHandAttack: 8
 E
@@ -312,8 +312,8 @@ A raven is here.
 you.
 ~
 10 0 0 0 0 0 0 0 -600 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 BareHandAttack: 4
 E
@@ -326,8 +326,8 @@ A snarling wolf is here.
 Maybe you should just leave him alone.
 ~
 10 0 0 0 0 0 0 0 -500 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 BareHandAttack: 9
 E
@@ -340,8 +340,8 @@ A cute little squirrel is here.
 provoked him.
 ~
 10 0 0 0 0 0 0 0 -250 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 3
 E
@@ -353,8 +353,8 @@ A small gopher is here
    She must be a baby.  She is half the size of a normal gopher.
 ~
 10 0 0 0 0 0 0 0 -300 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 BareHandAttack: 4
 E
@@ -367,8 +367,8 @@ A small bat is hanging from the wall.
 black holes.  They remind you of death.
 ~
 10 0 0 0 0 0 0 0 -400 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 BareHandAttack: 8
 E
@@ -381,8 +381,8 @@ A fiery colt is here.
    He looks quite mean.  He must be the bully of the farm.
 ~
 10 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 10
 E
@@ -394,8 +394,8 @@ A mare is here.
    She is a cute little thing, almost too weak to stand on her own.
 ~
 10 0 0 0 0 0 0 0 -300 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 BareHandAttack: 4
 E
@@ -408,8 +408,8 @@ A beautiful horse stands here.
 legs.
 ~
 10 0 0 0 0 0 0 0 -200 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 4
 E
@@ -422,8 +422,8 @@ A fierce looking stallion is here.
 leave.
 ~
 10 0 0 0 0 0 0 0 -500 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 BareHandAttack: 4
 E
@@ -436,8 +436,8 @@ An annoying turkey is here.
 in them.  Maybe he can't see as well as he used to.
 ~
 10 0 0 0 0 0 0 0 -400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 4
 E
@@ -450,8 +450,8 @@ A beautiful butterfly is here.
 creature you have ever seen.
 ~
 10 0 0 0 0 0 0 0 600 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 9
 E
@@ -464,8 +464,8 @@ Arthur is sitting here in his rocking chair, warming himself by the fire.
 and hunt in his spare time.
 ~
 10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 9
 E
@@ -479,8 +479,8 @@ A coyote is here.
 tear you open.
 ~
 10 0 0 0 0 0 0 0 -800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 8
 E
@@ -493,8 +493,8 @@ A hawk is here.
 enabling her to fly faster.
 ~
 10 0 0 0 0 0 0 0 -300 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 BareHandAttack: 8
 E
@@ -507,8 +507,8 @@ A large roach is here.
 some what deformed.
 ~
 10 0 0 0 0 0 0 0 -300 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 BareHandAttack: 4
 E
@@ -520,8 +520,8 @@ A small sparrow is here.
    She is delicate looking, but looks can be deceiving.
 ~
 10 0 0 0 0 0 0 0 -300 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 BareHandAttack: 4
 E

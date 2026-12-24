@@ -9,8 +9,8 @@ looks quite confident in his abilities to defend himself, and has gone on to
 wining, dining and governing the human population.
 ~
 2264 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27105
@@ -25,8 +25,8 @@ colors of the town banner, and the sword that hangs from his hip looks more
 than idle decoration.
 ~
 72 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27102
@@ -39,8 +39,8 @@ eye-patch, from his days as a pirate along the northern coast.  He has, of
 course, since seen the light and sticks to legal murder.
 ~
 2058 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27102
@@ -54,8 +54,8 @@ somber but pleasant manner.  He carries a small kaleidoscope in one hand, with
 which he watches the movements of his elusive deity.
 ~
 2062 0 0 0 16 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27104
@@ -68,8 +68,8 @@ to give you a nod as you pass in.  Her beauty, though great, is surpassed by
 the swirl of etherous colors that she busies herself with.
 ~
 2058 0 0 0 16 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #27105
@@ -81,8 +81,8 @@ A shadow passes along the ground something flies overhead.
 it passes over.
 ~
 10 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 E
 #27106
@@ -94,8 +94,8 @@ A smoke-colored rat sits in the shadows.
 
 ~
 76 0 0 0 524288 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27107
@@ -107,8 +107,8 @@ You sense someone lurking about.
 Better check your pockets.
 ~
 200 0 0 0 1572864 0 0 0 -600 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 T 27110
@@ -122,8 +122,8 @@ Black hair frames a gentle face and broad gray eyes accustomed to hardship.
 She gives you a shy smile and feigns interest in a fray of her sleeve.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #27109
@@ -137,8 +137,8 @@ wealth.  He wears a tray of spices and other goods on a strap around his neck.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #27110
@@ -150,8 +150,8 @@ A mendicant in rags shoves a cup in your face.
 are worse odors among the wild regions of the vast world.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #27111
@@ -163,8 +163,8 @@ A knight in bright armor is telling tales in a roaring voice.
 merely has a master blacksmith, or an overactive imagination.
 ~
 10 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27112
@@ -176,8 +176,8 @@ An eager squire stands attendant.
 seems to pay more attention to his cold mug of ale.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27113
@@ -189,8 +189,8 @@ A foreign princess is downing shots at the bar.
 interest in you as an empty keg.
 ~
 138 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #27114
@@ -203,8 +203,8 @@ for the attention of the eye.  She has thrown down his feathered cap and seems
 ready for donations.
 ~
 72 0 0 0 524288 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #27115
@@ -216,8 +216,8 @@ The village idiot is dancing about.
 reciting bad poetry.  He looks suspiciously like someone you know.
 ~
 220 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 T 27107
@@ -231,8 +231,8 @@ priestly arts.  The black gown that she wears flows past her toes to the stone
 floor.
 ~
 10 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #27117
@@ -245,8 +245,8 @@ assassins guild.  She is willing to train newcomers to her roguish trade, after
 that you must search elsewhere for learnings.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27118
@@ -258,8 +258,8 @@ The Knightmaster fingers his beard and ponders you.
 Thick auburn hair and beard frame a face intelligent in battle.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27119
@@ -272,8 +272,8 @@ but his powers have only grown throughout the years.  He is willing to teach
 his mystical arts to newcomers.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27120
@@ -286,8 +286,8 @@ find their way to this bar from all lands have had an effect on him.  He
 glances up and gives you a lopsided grin as he mumbles to the floor.
 ~
 188426 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27121
@@ -300,8 +300,8 @@ the Nightbreak Cafe for the assassins guild.  So may you, if you become
 addicted enough to caffeine.
 ~
 188426 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27122
@@ -314,8 +314,8 @@ his taloned birds.  A magnificent white kestrel stares at you from his left
 shoulder.
 ~
 10 0 0 0 0 0 0 0 600 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27123
@@ -328,8 +328,8 @@ ready to cut some deals.  There is a rumor he was kicked out of the mages
 guild for fraud.  Can you trust his goods?
 ~
 188426 0 0 0 0 0 0 0 -800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27124
@@ -340,8 +340,8 @@ The town treasurer sits happily on a huge pile of gold.
    This little man has found his bliss.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27125
@@ -353,8 +353,8 @@ The blacksmith stands in the glare of the fire.
 is carrying a hot poker though, better not mess with him.
 ~
 10 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27126
@@ -366,8 +366,8 @@ The jeweller stands behind a glass case of rubies.
 doing very well for herself.  A black gem sparkles dimly round her neck.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27127
@@ -380,8 +380,8 @@ superstitious.  Her dark eyes look sharply into yours in the mirror on the far
 wall.  Her black hair and turban remind you of her exotic origins.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27128
@@ -393,8 +393,8 @@ The hobbit pastry chef rolls some dough behind the counter.
 corn shed, snacking on his sticky creations perpetually.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27129
@@ -406,8 +406,8 @@ The old alchemist stands here preparing bubbling vials.
 Glass vials of all colors surround him, attesting to his knowledge.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27130
@@ -419,8 +419,8 @@ The wise magess flies about the shop.
 tomes and organizes scrolls and parchments.
 ~
 188426 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #27131
@@ -433,8 +433,8 @@ spicy-hot dishes for this heavily traversed town.  She sings a foreign song in
 a bizarre, guttural tongue.
 ~
 188426 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #27132
@@ -447,8 +447,8 @@ hundred pounds..  Needless to say, he has many friends.  He stands rose-buffing
 a beautiful suit of scale mail.
 ~
 188426 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27133
@@ -461,8 +461,8 @@ alone in the world of blade artistry, and generally people grant him his wish
 with pleasure.
 ~
 188426 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 5 8 1
 E
 #27134
@@ -474,8 +474,8 @@ A little old lady hovers around you.
 You cringe as she gives you a warm toothless smile.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27135
@@ -488,8 +488,8 @@ impression that looks very familiar and makes your friends crack up laughing.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #27136
@@ -501,8 +501,8 @@ A paranoid adventurer hides within the town walls, afraid to leave.
 and they were too much for him.
 ~
 200 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27137
@@ -515,8 +515,8 @@ face.  When he notes you looking him over he smiles cunningly and shows you a
 variety of colored silk goods.
 ~
 72 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 T 27100
@@ -529,8 +529,8 @@ A mischievous boy is looking for something to set on fire.
 since his sling shot was taken away, he has been playing with torches.
 ~
 72 0 0 0 524288 0 0 0 -40 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #27139
@@ -542,8 +542,8 @@ A dark-haired girl is eyeing you curiously.
 must be a wealthy citizen's daughter, perhaps a merchant or judge.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #27140
@@ -556,8 +556,8 @@ on a fluttering mockingbird, the stripes of her thick black and brown fur
 mingling with the lines of the grasses.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #27141
@@ -569,8 +569,8 @@ An old mage studies the chessboard in rapt contemplation.
 in contemplation, but a wine-induced smile plays on his lips.
 ~
 2058 0 0 0 16 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27142
@@ -582,8 +582,8 @@ A young warrior is sparring with his shadow.
 absorbed to notice you watching him.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27143
@@ -596,8 +596,8 @@ crimes.  With his feet up and margarita in hand, he kicks back in an easy chair
 and thumbs through a magazine.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 T 27110
@@ -611,8 +611,8 @@ a dark water over the animal.  She asks that you take a seat and keep quiet.
 
 ~
 2058 0 0 0 16 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #27145
@@ -625,8 +625,8 @@ chained to the back wall.  Even its eyes are darkened as a black fold of cloth
 covers them until the moment of its departure from the world.
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #27146
@@ -638,8 +638,8 @@ A gray cat pads around, sniffing things.
 senses, as cats often are.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #27147
@@ -651,8 +651,8 @@ A large white cat is sunning himself on a wall.
 the sunlight.  His eyes are closed as he lies in bliss in the heat.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #27148
@@ -665,8 +665,8 @@ he hurls several sharp meat cleavers around the edge of the door without
 looking up.
 ~
 188426 0 0 0 0 0 0 0 -700 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27103
@@ -680,8 +680,8 @@ but doesn't strike you as having the froth-mouthed drive to fight as seen in the
 town guards.
 ~
 2058 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27150
@@ -694,8 +694,8 @@ someone's pet.  It regards you with one eye then the other in a nervous
 fashion, awaiting its first chance to fly to freedom.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27151
@@ -708,8 +708,8 @@ a keen eye.  The small metal clasp round one leg tells you it is someone's
 trained pet.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #27152
@@ -722,8 +722,8 @@ but the sharp curved beak and arched talons remind you of its predatory habits.
 A tiny metal ring is clasped round one leg..  It must be someone's pet.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #27153
@@ -737,8 +737,8 @@ depicts a man of learning and his voice one of some foul experience.
 Something - or someone - still haunts him to this day.
 ~
 2058 0 0 0 8 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27101
@@ -753,8 +753,8 @@ blue and widened with anger, or perhaps a tinge of fear.  Long presumed dead,
 she wears one of many guises and is accustomed to discarding lives.
 ~
 10 0 0 0 524288 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27155
@@ -768,8 +768,8 @@ writhing.  It looks intelligent enough to judge whether you are worthy to pass
 into the guild of rogues that is its keeping.
 ~
 10 0 0 0 80 0 0 0 -900 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #27156
@@ -782,8 +782,8 @@ passively at you with cold red eyes.  It watches faithfully over the guild of
 physical battle that is its charge; only those worthy may enter.
 ~
 10 0 0 0 80 0 0 0 900 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #27157
@@ -796,8 +796,8 @@ Nonetheless, this reptile, a figure born of a cold wisdom, knows well enough if
 you are worthy to pass into the guild of priests.
 ~
 10 0 0 0 80 0 0 0 900 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #27158
@@ -811,8 +811,8 @@ unwelcome intruders.  Its wickedly curving horns and innocuous teeth attest to
 its ability to....  Well, dispose of you.
 ~
 10 0 0 0 80 0 0 0 -900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #27159
@@ -824,8 +824,8 @@ A warrior of the Black Watch maintains a alert vigilance here.
 tireless watch over the peace of the town.
 ~
 72 0 0 0 80 0 0 0 800 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27160
@@ -838,8 +838,8 @@ Sundhaven, seems a fairly complacent noble confident in his own strength.  He
 surveys his surroundings casually over the rim of a glass of strong drink.
 ~
 2120 0 0 0 80 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27161
@@ -852,8 +852,8 @@ right through you.  His sanity, also long lost, might have made him a fine
 fellow once, but he would best be left alone now.
 ~
 14 0 0 0 0 0 0 0 -800 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 T 27106
@@ -867,8 +867,8 @@ skin wet and oil-black.  The row of teeth that gapes for an instant above the
 waterline gives a hint of its hunger for prey in this deserted place.
 ~
 72 0 0 0 524496 0 0 0 -900 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #27163
@@ -880,8 +880,8 @@ A small moth flits about nearby.
 ferns nearby.  It seems quite harmless.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27164
@@ -895,8 +895,8 @@ foul weather of all sorts on the roads, and nothing you could request would
 surprise him.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #27165
@@ -909,8 +909,8 @@ finery.  He appears unaware of your presence, and preoccupied with his own
 affairs.
 ~
 2120 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27166
@@ -921,8 +921,8 @@ Stu the Recruit is standing here.
    Achhh!  Dont pay too much attention to him or you'll regret it.
 ~
 220 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 T 27104

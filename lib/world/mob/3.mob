@@ -9,8 +9,8 @@ clothing. She works diligently over her cauldron. Camille has been known to
 concoct many different potions and is most famous for her liquid fire.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 300
@@ -24,8 +24,8 @@ A magi sits against a wall wearing nothing but a towel.
 face with slanted blue eyes.  She is striking in her beauty and grace.
 ~
 10 0 0 0 2112 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 T 305
@@ -37,8 +37,8 @@ An unfinished mob stands here.
 It looks unfinished.
 ~
 8 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 $

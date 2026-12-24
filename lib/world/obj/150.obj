@@ -79,7 +79,7 @@ a training sword~
 A training sword with blunt edges is leaned against a wall.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 3
+1 1 4 3
 7 300 5 0
 A
 18 -2
@@ -188,7 +188,7 @@ a large broadsword~
 There is a large broadsword lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 3
+1 2 6 3
 14 130 30 0
 #15017
 key cell~

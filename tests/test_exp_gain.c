@@ -129,7 +129,7 @@ void setUp(void)
   set_happy_hour(0, 0);
   reset_char_pc(&pc, &pc_specials, 10, 0);
   reset_char_npc(&npc, 10, 0);
-  reset_char_npc(&victim, 10, 3000);
+  reset_char_npc(&victim, 10, 1000);
 
   memset(&test_quest, 0, sizeof(test_quest));
   test_quest.vnum = 100;
@@ -241,7 +241,7 @@ static void test_gain_exp_applies_bonus_once_and_caps_pc(void)
 
 static void test_solo_gain_pc_happy_hour_applied_once(void)
 {
-  /* victim exp 3000 -> base exp 1000; +50% Happy Hour -> 1500 once. */
+  /* victim exp 1000; +50% Happy Hour -> 1500 once. */
   set_happy_hour(50, 10);
   solo_gain(&pc, &victim);
 
@@ -259,15 +259,22 @@ static void test_solo_gain_pc_capped_with_and_without_happy_hour(void)
   TEST_ASSERT_EQUAL_INT(1200, GET_EXP(&pc));
   TEST_ASSERT_EQUAL_STRING("You receive 1200 experience points.\r\n", shown);
 
-  /* Without Happy Hour: level-diff bonus pushes 1000 -> 2000 -> capped at 1200. */
+  /* Without Happy Hour: 2000 -> capped at 1200. */
   shown[0] = '\0';
   GET_EXP(&pc) = 0;
-  GET_LEVEL(&victim) = GET_LEVEL(&pc) + 8;
+  GET_EXP(&victim) = 2000;
   set_happy_hour(0, 0);
   solo_gain(&pc, &victim);
 
   TEST_ASSERT_EQUAL_INT(1200, GET_EXP(&pc));
   TEST_ASSERT_EQUAL_STRING("You receive 1200 experience points.\r\n", shown);
+}
+
+static void test_solo_gain_ignores_the_level_difference(void)
+{
+  GET_LEVEL(&victim) = GET_LEVEL(&pc) + 20;
+  solo_gain(&pc, &victim);
+  TEST_ASSERT_EQUAL_INT(1000, GET_EXP(&pc));
 }
 
 static void test_solo_gain_npc_happy_hour_applied_once_uncapped(void)
@@ -322,7 +329,7 @@ static void test_group_gain_awards_each_member_once(void)
   pc.group = &grp;
   pc2.group = &grp;
 
-  /* victim exp 3000 -> tot_gain = 1000 + 2 - 1 = 1001 -> base = 500 each.
+  /* victim exp 1000 -> tot_gain = 1000 + 2 - 1 = 1001 -> base = 500 each.
    * +50% Happy Hour -> 750 each (not 1125). */
   set_happy_hour(50, 10);
   group_gain(&pc, &victim);
@@ -475,6 +482,7 @@ int main(void)
   RUN_TEST(test_gain_exp_applies_bonus_once_and_caps_pc);
   RUN_TEST(test_solo_gain_pc_happy_hour_applied_once);
   RUN_TEST(test_solo_gain_pc_capped_with_and_without_happy_hour);
+  RUN_TEST(test_solo_gain_ignores_the_level_difference);
   RUN_TEST(test_solo_gain_npc_happy_hour_applied_once_uncapped);
   RUN_TEST(test_perform_group_gain_pc_happy_hour_applied_once);
   RUN_TEST(test_perform_group_gain_pc_and_npc_capped);

@@ -12,7 +12,7 @@ an elite temple guard sword~
 A black temple guard's sword is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-6 2 13 3
+1 2 13 3
 18 135 13 0
 A
 18 3
@@ -87,7 +87,7 @@ a thieves dagger~
 A dagger belonging to some thief tribes lay here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 1 10 14
+1 1 10 14
 1 50 5 0
 #12512
 soldiers lance~
@@ -95,7 +95,7 @@ a soldiers lance~
 A soldiers lance is propped up here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 2 12 12
+3 2 12 12
 10 500 50 0
 #12520
 moki bird feather~

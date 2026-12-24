@@ -92,7 +92,7 @@ a golden lance~
 A large weapon sticks into the ground here, glowing a golden color.~
 ~
 5 i 0 0 0 an 0 0 0 0 0 0 0
-1 5 4 6
+3 5 4 6
 4 700 0 0
 #28310
 torch~
@@ -112,7 +112,7 @@ a pair of bloody claws~
 Claws lay here in a pool of blood.~
 ~
 5 e 0 0 0 an 0 0 0 0 0 0 0
-3 3 6 5
+0 3 6 5
 2 907 0 0
 E
 bloody claws~
@@ -130,7 +130,7 @@ the PUNISHER~
 A huge weapon lays here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 5 6 3
+1 5 6 3
 5 909 0 30
 E
 punisher~
@@ -148,7 +148,7 @@ a rusty sword~
 A sword has been stuck in the wall here.~
 ~
 5 e 0 0 0 an 0 0 0 0 0 0 0
-0 1 2 0
+1 1 2 0
 4 1 0 0
 #28314
 potion purple~
@@ -282,7 +282,7 @@ the dark sword of power~
 A shadowy sword lies here, deserted.~
 ~
 5 f 0 0 0 an 0 0 0 0 0 0 0
-0 4 6 3
+1 4 6 3
 4 543 0 0
 A
 18 2
@@ -324,7 +324,7 @@ a dragon tail~
 A dragon's tail sits here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 5 5 10
+0 5 5 10
 6 450 0 0
 A
 19 1

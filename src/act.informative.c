@@ -290,7 +290,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
   struct obj_data *furniture;
   const char *positions[] = {
     " is lying here, dead.",
-    " is lying here, mortally wounded.",
+    " is lying here, dying.",
     " is lying here, incapacitated.",
     " is lying here, stunned.",
     " is sleeping here.",
@@ -936,7 +936,8 @@ static void score_save(struct char_data *ch, int save, const char *ability, int 
 static void score_combat(struct char_data *ch)
 {
   int str = ability_mod(GET_STR(ch)), size = size_modifier(GET_SIZE(ch));
-  int total = armor_class(ch, AC_NORMAL);
+  int total = armor_class(ch, AC_NORMAL), i;
+  struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
   char num[16], parts[MAX_INPUT_LENGTH];
 
   score_ability(ch, ABIL_STR);
@@ -977,6 +978,21 @@ static void score_combat(struct char_data *ch)
   score_save(ch, SAVE_REF, "Dex", GET_DEX(ch));
   send_to_char(ch, "%28s", "");
   score_save(ch, SAVE_WILL, "Wis", GET_WIS(ch));
+
+  *parts = '\0';
+  for (i = 0; i < attacks_per_round(ch); i++) {
+    size_t len = strlen(parts);
+    snprintf(parts + len, sizeof(parts) - len, "%s%+d", i ? ", " : "at ",
+        attack_bonus(ch) - i * ITERATIVE_PENALTY);
+  }
+  if (weapon && GET_OBJ_TYPE(weapon) == ITEM_WEAPON) {
+    size_t len = strlen(parts);
+    snprintf(parts + len, sizeof(parts) - len, ", critical %s",
+        crit_type_name(GET_OBJ_VAL(weapon, 0)));
+  }
+  snprintf(num, sizeof(num), "%d", attacks_per_round(ch));
+  send_to_char(ch, "%28s", "");
+  score_number(ch, "Attacks", num, parts);
 }
 
 ACMD(do_score)
@@ -1049,13 +1065,13 @@ ACMD(do_score)
     send_to_char(ch, "You are DEAD!\r\n");
     break;
   case POS_MORTALLYW:
-    send_to_char(ch, "You are mortally wounded!  You should seek help!\r\n");
+    send_to_char(ch, "You are dying, and bleeding fast!\r\n");
     break;
   case POS_INCAP:
-    send_to_char(ch, "You are incapacitated, slowly fading away...\r\n");
+    send_to_char(ch, "You are unconscious, but no longer bleeding.\r\n");
     break;
   case POS_STUNNED:
-    send_to_char(ch, "You are stunned!  You can't move!\r\n");
+    send_to_char(ch, "You are barely conscious, and can't move!\r\n");
     break;
   case POS_SLEEPING:
     send_to_char(ch, "You are sleeping.\r\n");
@@ -2247,6 +2263,9 @@ ACMD(do_toggle)
     {"verbose", PRF_VERBOSE, LVL_IMMORT,
       "You will no longer see verbose output in listings.\n",
       "You will now see verbose listings.\n"},
+    {"rolls", PRF_NOROLLS, 0,
+    "You will now see the dice in combat.\r\n",
+    "You will no longer see the dice in combat.\r\n"},
     {"\n", 0, -1, "\n", "\n"} /* must be last */
   };
 
@@ -2335,7 +2354,9 @@ ACMD(do_toggle)
 
     "        Autokey: %-3s    "
     "       Autodoor: %-3s    "
-    "          Color: %s     \r\n ",
+    "          Color: %s     \r\n"
+
+    "          Rolls: %-3s\r\n ",
 
     ONOFF(PRF_FLAGGED(ch, PRF_DISPHP)),
     ONOFF(PRF_FLAGGED(ch, PRF_BRIEF)),
@@ -2371,7 +2392,9 @@ ACMD(do_toggle)
 
     ONOFF(PRF_FLAGGED(ch, PRF_AUTOKEY)),
     ONOFF(PRF_FLAGGED(ch, PRF_AUTODOOR)),
-    types[COLOR_LEV(ch)]);
+    types[COLOR_LEV(ch)],
+
+    ONOFF(!PRF_FLAGGED(ch, PRF_NOROLLS)));
     return;
   }
 
@@ -2383,6 +2406,14 @@ ACMD(do_toggle)
   if (*tog_messages[toggle].command == '\n' || tog_messages[toggle].min_level > GET_LEVEL(ch)) {
     send_to_char(ch, "You can't toggle that!\r\n");
     return;
+  }
+
+  /* Stored the other way round, so that everyone starts out seeing the dice. */
+  if (tog_messages[toggle].toggle == PRF_NOROLLS) {
+    if (!str_cmp(arg2, "on"))
+      strcpy(arg2, "off");	/* strcpy: OK */
+    else if (!str_cmp(arg2, "off"))
+      strcpy(arg2, "on");	/* strcpy: OK */
   }
 
   switch (toggle) {

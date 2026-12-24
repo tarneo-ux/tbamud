@@ -7,8 +7,8 @@ A mountain goat nibbles at a piece of grass here.
 you and shies away a little.
 ~
 200 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 BareHandAttack: 4
 E
@@ -21,8 +21,8 @@ A cloaked and clawed demon of decay comes at you viciously!
 I guess that means you!
 ~
 194618 0 0 0 16 0 0 0 -1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 BareHandAttack: 8
 E
@@ -34,8 +34,8 @@ A mound of books rise up into a human shape and tries to hit you!
    Ironically enough, the book-monster's head is War and Peace.  Hmm.
 ~
 260154 0 0 0 16 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #6403
@@ -47,8 +47,8 @@ A bad feeling chokes your throat.
 tangible...  Magic?
 ~
 260154 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #6404
@@ -60,8 +60,8 @@ Your worst nightmare coalesces in front of you and attacks!
 your deepest, darkest fears personified!
 ~
 260154 0 0 0 16 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 0
 E
 #6405
@@ -73,8 +73,8 @@ A guardian guards the door.  It looks at you and attacks!
 guarding.
 ~
 194618 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 9
 E
@@ -88,8 +88,8 @@ It looks ready and able to take out vengeance on anyone silly enough to enter
 the pentagram that contains its power.
 ~
 16394 0 0 0 80 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 0
 E
 T 6400

@@ -179,7 +179,7 @@ a slightly dented billiard ball~
 A slightly dented billiard ball has been left lying on the floor.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 3 4 5
+0 3 4 5
 1 1 0 0
 E
 slightly dented billiard ball~
@@ -529,7 +529,7 @@ a sword of words~
 A sword lies gathering dust here.~
 ~
 5 dgq 0 0 0 an 0 0 0 0 0 0 0
-2 6 2 3
+1 6 2 3
 1 1 0 0
 E
 sword words~
@@ -630,7 +630,7 @@ a screwdriver~
 A screwdriver has been left here.~
 ~
 5 jl 0 0 0 an 0 0 0 0 0 0 0
-2 5 2 11
+0 5 2 11
 1 30 0 0
 E
 screwdriver~
@@ -674,7 +674,7 @@ a pair of pliers~
 A pair of pliers glint dangerously.~
 ~
 5 jl 0 0 0 an 0 0 0 0 0 0 0
-2 4 3 11
+0 4 3 11
 2 20 0 0
 E
 pair pliers~
@@ -794,7 +794,7 @@ a sharp knife~
 A sharp knife lies glinting cruelly on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 6 2 3
+1 6 2 3
 2 200 0 0
 E
 sharp knife~

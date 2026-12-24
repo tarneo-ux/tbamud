@@ -404,7 +404,7 @@ if %object.vnum% == 11807
     wait 1 s
     give journal %actor.name%
     drop journal
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     smile
     rdelete zn118_crayonquest %actor.id%
     set zn118_crayondone 1
@@ -473,7 +473,7 @@ if %object.vnum% == 11807
     wait 2 s
     emote scribbles something into a leather-strapped journal.
     wait 2 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     wait 1 s
@@ -662,7 +662,7 @@ elseif %object.vnum%==11807
     set zn118_ridleydone 1
     remote zn118_ridleydone %actor.id%
     wait 1 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     wait 1 s
@@ -823,7 +823,7 @@ if %object.vnum% == 11807
       set zn118_tunneldone 1
       remote zn118_tunneldone %actor.id%
       wait 3 s
-      nop %actor.exp(10000)%
+      nop %actor.exp(500)%
       give journal %actor.name%
       drop journal
       %load% obj 11855
@@ -1261,7 +1261,7 @@ if %object.vnum% == 11807
     wait 1 s
     emote scrawls something carefully into a leather-strapped journal.
     wait 1 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     rdelete zn118_runningquest %actor.id%
@@ -1380,7 +1380,7 @@ if %object.vnum% == 11807
     wait 1 s
     emote feels her way along the pages, and writes carefully into the journal.
     wait 2 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give jounal %actor.name%
     drop journal
     rdelete zn118_blindword %actor.id%
@@ -1598,7 +1598,7 @@ elseif %speech% < 4
     say Ah you are correct!
 set answer void
 global answer
-    nop nop %actor.exp(1000)%
+    nop nop %actor.exp(50)%
     if %actor.varexists(zn118_knifestart)%
       eval zn118_knifestart %actor.zn118_knifestart% + 1
       remote zn118_knifestart %actor.id%
@@ -1856,7 +1856,7 @@ if %object.vnum% == 11807
     wait 1 s
     emote etches something into the journal with a piece of glass.
     wait 1 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     wait 1 s
@@ -1917,7 +1917,7 @@ if %object.vnum% == 11807
     wait 1 s
     emote carves something into the journal with her knife.
     wait 1 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     wait 1 s
@@ -2025,7 +2025,7 @@ elseif %object.vnum% == 11807
     wait 2 s
     say What you are doing will shake the foundations of this place.
     wait 2 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     rdelete zn118_ruthwrite %actor.id%
@@ -2298,7 +2298,7 @@ if %object.vnum% == 11807
     say Look after it... my only child.
     wait 1 s
     say It is done.
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     rdelete zn118_thinwrite %actor.id%
@@ -2596,7 +2596,7 @@ elseif %object.vnum% == 11807
     wait 2 s
     say My book tells only my story, yours tells all of ours... when the story is told, the voices need not remain.
     wait 2 s
-    nop %actor.exp(10000)%
+    nop %actor.exp(500)%
     give journal %actor.name%
     drop journal
     rdelete zn118_scarredwrite %actor.id%

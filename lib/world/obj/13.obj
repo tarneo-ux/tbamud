@@ -47,7 +47,7 @@ the gun~
 A small silver plated pistol.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-1 1 1 0
+0 1 1 0
 1 1 0 0 0
 T 1352
 #1304
@@ -531,7 +531,7 @@ the ultimate cheesy sword of destruction~
 A sword so ultimately powerful that it is cheesy.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 4 5 14
+1 4 5 14
 1 1 0 0 0
 #1345
 key gateguard~
@@ -677,7 +677,7 @@ a postal worker's shotgun~
 A postal worker's shotgun is beckoning you.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-1 1 1 12
+0 1 1 12
 1 1 0 0 0
 T 45
 E
