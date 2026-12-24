@@ -39,13 +39,12 @@ extern const char *color_liquid[];
 extern const char *fullness[];
 extern const char *weekdays[];
 extern const char *month_name[];
-extern const struct str_app_type str_app[];
-extern const struct dex_skill_type dex_app_skill[];
-extern const struct dex_app_type dex_app[];
-extern const struct con_app_type con_app[];
-extern const struct int_app_type int_app[];
-extern const struct wis_app_type wis_app[];
 extern int rev_dir[];
+
+/* Attribute lookups that are safe for any score. */
+int wield_limit(int strength);
+int learn_rate(int intelligence);
+int wisdom_practices(int wisdom);
 extern int movement_loss[];
 extern int drink_aff[][3];
 extern const char *trig_types[];

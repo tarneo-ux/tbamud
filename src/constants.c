@@ -325,6 +325,7 @@ const char *connected_types[] = {
   "IBT edit",
   "Message edit",
   "Protocol Detection",
+  "Buying abilities",
   "\n"
 };
 
@@ -476,14 +477,15 @@ const char *apply_types[] = {
   "MAXMOVE",
   "GOLD",
   "EXP",
-  "ARMOR",
+  "AC_DEFLECTION",
   "HITROLL",
   "DAMROLL",
-  "SAVING_PARA",
-  "SAVING_ROD",
-  "SAVING_PETRI",
-  "SAVING_BREATH",
-  "SAVING_SPELL",
+  "SAVE_FORT",
+  "SAVE_REF",
+  "SAVE_WILL",
+  "AC_ARMOR",
+  "AC_SHIELD",
+  "AC_NATURAL",
   "\n"
 };
 
@@ -602,134 +604,35 @@ const char *fullness[] =
   ""
 };
 
-/** Strength attribute affects.
- * The fields are hit mod, damage mod, weight carried mod, and weight wielded
- * mod. */
+/** The heaviest weapon each strength score can wield, in pounds. Read it
+ * through wield_limit(), which copes with scores off the end. */
 cpp_extern const struct str_app_type str_app[] = {
-  {-5, -4, 0, 0},	/* str = 0 */
-  {-5, -4, 3, 1},	/* str = 1 */
-  {-3, -2, 3, 2},
-  {-3, -1, 10, 3},
-  {-2, -1, 25, 4},
-  {-2, -1, 55, 5},	/* str = 5 */
-  {-1, 0, 80, 6},
-  {-1, 0, 90, 7},
-  {0, 0, 100, 8},
-  {0, 0, 100, 9},
-  {0, 0, 115, 10},	/* str = 10 */
-  {0, 0, 115, 11},
-  {0, 0, 140, 12},
-  {0, 0, 140, 13},
-  {0, 0, 170, 14},
-  {0, 0, 170, 15},	/* str = 15 */
-  {0, 1, 195, 16},
-  {1, 1, 220, 18},
-  {1, 2, 255, 20},	/* str = 18 */
-  {3, 7, 640, 40},
-  {3, 8, 700, 40},	/* str = 20 */
-  {4, 9, 810, 40},
-  {4, 10, 970, 40},
-  {5, 11, 1130, 40},
-  {6, 12, 1440, 40},
-  {7, 14, 1750, 40},	/* str = 25 */
-  {1, 3, 280, 22},	/* str = 18/0 - 18-50 */
-  {2, 3, 305, 24},	/* str = 18/51 - 18-75 */
-  {2, 4, 330, 26},	/* str = 18/76 - 18-90 */
-  {2, 5, 380, 28},	/* str = 18/91 - 18-99 */
-  {3, 6, 480, 30}	/* str = 18/100 */
-};
-
-/** Dexterity skill modifiers for thieves.
- * The fields are for pick pockets, pick locks, find traps, sneak and hide. */
-cpp_extern const struct dex_skill_type dex_app_skill[] = {
-  {-99, -99, -90, -99, -60},	/* dex = 0 */
-  {-90, -90, -60, -90, -50},	/* dex = 1 */
-  {-80, -80, -40, -80, -45},
-  {-70, -70, -30, -70, -40},
-  {-60, -60, -30, -60, -35},
-  {-50, -50, -20, -50, -30},	/* dex = 5 */
-  {-40, -40, -20, -40, -25},
-  {-30, -30, -15, -30, -20},
-  {-20, -20, -15, -20, -15},
-  {-15, -10, -10, -20, -10},
-  {-10, -5, -10, -15, -5},	/* dex = 10 */
-  {-5, 0, -5, -10, 0},
-  {0, 0, 0, -5, 0},
-  {0, 0, 0, 0, 0},
-  {0, 0, 0, 0, 0},
-  {0, 0, 0, 0, 0},		/* dex = 15 */
-  {0, 5, 0, 0, 0},
-  {5, 10, 0, 5, 5},
-  {10, 15, 5, 10, 10},		/* dex = 18 */
-  {15, 20, 10, 15, 15},
-  {15, 20, 10, 15, 15},		/* dex = 20 */
-  {20, 25, 10, 15, 20},
-  {20, 25, 15, 20, 20},
-  {25, 25, 15, 20, 20},
-  {25, 30, 15, 25, 25},
-  {25, 30, 15, 25, 25}		/* dex = 25 */
-};
-
-/** Dexterity attribute affects.
- * The fields are reaction, missile attacks, and defensive (armor class). */
-cpp_extern const struct dex_app_type dex_app[] = {
-  {-7, -7, 6},		/* dex = 0 */
-  {-6, -6, 5},		/* dex = 1 */
-  {-4, -4, 5},
-  {-3, -3, 4},
-  {-2, -2, 3},
-  {-1, -1, 2},		/* dex = 5 */
-  {0, 0, 1},
-  {0, 0, 0},
-  {0, 0, 0},
-  {0, 0, 0},
-  {0, 0, 0},		/* dex = 10 */
-  {0, 0, 0},
-  {0, 0, 0},
-  {0, 0, 0},
-  {0, 0, 0},
-  {0, 0, -1},		/* dex = 15 */
-  {1, 1, -2},
-  {2, 2, -3},
-  {2, 2, -4},		/* dex = 18 */
-  {3, 3, -4},
-  {3, 3, -4},		/* dex = 20 */
-  {4, 4, -5},
-  {4, 4, -5},
-  {4, 4, -5},
-  {5, 5, -6},
-  {5, 5, -6}		/* dex = 25 */
-};
-
-/** Constitution attribute affects.
- * The field referenced is for hitpoint bonus. */
-cpp_extern const struct con_app_type con_app[] = {
-  {-4},		/* con = 0 */
-  {-3},		/* con = 1 */
-  {-2},
-  {-2},
-  {-1},
-  {-1},		/* con = 5 */
-  {-1},
-  {0},
-  {0},
-  {0},
-  {0},		/* con = 10 */
-  {0},
-  {0},
-  {0},
-  {0},
-  {1},		/* con = 15 */
+  {0},	/* str = 0 */
+  {1},	/* str = 1 */
   {2},
-  {2},
-  {3},		/* con = 18 */
   {3},
-  {4},		/* con = 20 */
-  {5},
-  {5},
-  {5},
+  {4},
+  {5},	/* str = 5 */
   {6},
-  {6}		/* con = 25 */
+  {7},
+  {8},
+  {9},
+  {10},	/* str = 10 */
+  {11},
+  {12},
+  {13},
+  {14},
+  {15},	/* str = 15 */
+  {16},
+  {18},
+  {20},	/* str = 18 */
+  {40},
+  {40},	/* str = 20 */
+  {40},
+  {40},
+  {40},
+  {40},
+  {40}	/* str = 25 */
 };
 
 /** Intelligence attribute affects.
@@ -793,6 +696,25 @@ cpp_extern const struct wis_app_type wis_app[] = {
   {7},
   {7}  /* wis = 25 */
 };
+
+/* The tables above stop at 25 and ability scores do not. */
+#define ABILITY_ROW(score, table) \
+  MAX(0, MIN((int)(sizeof(table) / sizeof(table[0])) - 1, (score)))
+
+int wield_limit(int strength)
+{
+  return str_app[ABILITY_ROW(strength, str_app)].wield_w;
+}
+
+int learn_rate(int intelligence)
+{
+  return int_app[ABILITY_ROW(intelligence, int_app)].learn;
+}
+
+int wisdom_practices(int wisdom)
+{
+  return wis_app[ABILITY_ROW(wisdom, wis_app)].bonus;
+}
 
 /** Define a set of opposite directions from the cardinal directions. */
 int rev_dir[] =

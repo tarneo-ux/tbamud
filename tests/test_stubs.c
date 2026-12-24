@@ -56,6 +56,7 @@ char                      *GREETINGS        = NULL;
 char                      *background       = NULL;
 struct happyhour           happy_data;             /* zero-init */
 struct player_index_element *player_table   = NULL;
+__attribute__((weak)) int  top_of_p_table   = 0;
 struct player_special_data dummy_mob;              /* zero-init */
 struct config_data         config_info;            /* zero-init */
 time_t                     motdmod          = 0;
@@ -69,9 +70,8 @@ room_rnum r_frozen_start_room = 0;
 /* config.c */
 int selfdelete_fastwipe = 0;
 
-/* constants.c – only needed when class.c is NOT in the build */
-__attribute__((weak)) const struct con_app_type con_app[26];
-__attribute__((weak)) const struct wis_app_type wis_app[26];
+/* constants.c – only needed when class.c is in the build without it */
+__attribute__((weak)) int wisdom_practices(int wisdom) { (void)wisdom; return 0; }
 
 /* class.c – only needed when class.c is NOT in the build */
 __attribute__((weak)) const char *class_menu = "";
@@ -146,6 +146,9 @@ void affect_from_char(struct char_data *ch, int type)
 { (void)ch; (void)type; }
 
 __attribute__((weak))
+void affect_total(struct char_data *ch) { (void)ch; }
+
+__attribute__((weak))
 void extract_char(struct char_data *ch) { (void)ch; }
 
 __attribute__((weak))
@@ -160,6 +163,12 @@ void char_to_room(struct char_data *ch, room_rnum room)
 
 __attribute__((weak))
 void free_char(struct char_data *ch) { (void)ch; }
+
+/* ---------- magic.c ---------- */
+int spell_save_type(int spellnum);
+
+__attribute__((weak))
+int spell_save_type(int spellnum) { (void)spellnum; return 0; }
 
 /* ---------- interpreter.c ---------- */
 __attribute__((weak))

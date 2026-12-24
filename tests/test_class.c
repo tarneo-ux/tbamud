@@ -1,7 +1,7 @@
 /**
  * @file test_class.c
  * Unit tests for pure functions in src/class.c:
- *   parse_class, thaco, backstab_mult, level_exp
+ *   parse_class, backstab_mult, level_exp
  */
 
 #include "unity.h"
@@ -21,32 +21,34 @@ void tearDown(void) { logfile = NULL; }
  * parse_class
  * ========================================================= */
 
-void test_parse_class_magic_user_lowercase(void)
+void test_parse_class_wizard(void)
 {
+    TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('w'));
     TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('m'));
 }
 
-void test_parse_class_cleric_lowercase(void)
+void test_parse_class_cleric(void)
 {
     TEST_ASSERT_EQUAL_INT(CLASS_CLERIC, parse_class('c'));
 }
 
-void test_parse_class_warrior_lowercase(void)
+void test_parse_class_fighter(void)
 {
-    TEST_ASSERT_EQUAL_INT(CLASS_WARRIOR, parse_class('w'));
+    TEST_ASSERT_EQUAL_INT(CLASS_WARRIOR, parse_class('f'));
 }
 
-void test_parse_class_thief_lowercase(void)
+void test_parse_class_rogue(void)
 {
+    TEST_ASSERT_EQUAL_INT(CLASS_THIEF, parse_class('r'));
     TEST_ASSERT_EQUAL_INT(CLASS_THIEF, parse_class('t'));
 }
 
 void test_parse_class_uppercase(void)
 {
-    TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('M'));
+    TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('W'));
     TEST_ASSERT_EQUAL_INT(CLASS_CLERIC,     parse_class('C'));
-    TEST_ASSERT_EQUAL_INT(CLASS_WARRIOR,    parse_class('W'));
-    TEST_ASSERT_EQUAL_INT(CLASS_THIEF,      parse_class('T'));
+    TEST_ASSERT_EQUAL_INT(CLASS_WARRIOR,    parse_class('F'));
+    TEST_ASSERT_EQUAL_INT(CLASS_THIEF,      parse_class('R'));
 }
 
 void test_parse_class_invalid(void)
@@ -54,47 +56,6 @@ void test_parse_class_invalid(void)
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class('x'));
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class('?'));
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class(' '));
-}
-
-/* =========================================================
- * thaco
- * ========================================================= */
-
-void test_thaco_magic_user_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_MAGIC_USER, 1));
-}
-
-void test_thaco_magic_user_level_10(void)
-{
-    TEST_ASSERT_EQUAL_INT(17, thaco(CLASS_MAGIC_USER, 10));
-}
-
-void test_thaco_cleric_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_CLERIC, 1));
-}
-
-void test_thaco_warrior_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_WARRIOR, 1));
-}
-
-void test_thaco_warrior_level_20(void)
-{
-    TEST_ASSERT_EQUAL_INT(2, thaco(CLASS_WARRIOR, 20));
-}
-
-void test_thaco_warrior_high_level_is_one(void)
-{
-    /* Warriors hit thac0=1 around level 21 and stay there */
-    TEST_ASSERT_EQUAL_INT(1, thaco(CLASS_WARRIOR, 21));
-    TEST_ASSERT_EQUAL_INT(1, thaco(CLASS_WARRIOR, LVL_IMPL));
-}
-
-void test_thaco_thief_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_THIEF, 1));
 }
 
 /* =========================================================
@@ -197,21 +158,13 @@ int main(void)
     UNITY_BEGIN();
 
     /* parse_class */
-    RUN_TEST(test_parse_class_magic_user_lowercase);
-    RUN_TEST(test_parse_class_cleric_lowercase);
-    RUN_TEST(test_parse_class_warrior_lowercase);
-    RUN_TEST(test_parse_class_thief_lowercase);
+    RUN_TEST(test_parse_class_wizard);
+    RUN_TEST(test_parse_class_cleric);
+    RUN_TEST(test_parse_class_fighter);
+    RUN_TEST(test_parse_class_rogue);
     RUN_TEST(test_parse_class_uppercase);
     RUN_TEST(test_parse_class_invalid);
 
-    /* thaco */
-    RUN_TEST(test_thaco_magic_user_level_1);
-    RUN_TEST(test_thaco_magic_user_level_10);
-    RUN_TEST(test_thaco_cleric_level_1);
-    RUN_TEST(test_thaco_warrior_level_1);
-    RUN_TEST(test_thaco_warrior_level_20);
-    RUN_TEST(test_thaco_warrior_high_level_is_one);
-    RUN_TEST(test_thaco_thief_level_1);
 
     /* backstab_mult */
     RUN_TEST(test_backstab_mult_level_1);

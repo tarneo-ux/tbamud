@@ -21,6 +21,7 @@
 #include "dg_scripts.h"
 #include "act.h"
 #include "fight.h"
+#include "d20.h"
 
 
 
@@ -144,7 +145,7 @@ ASPELL(spell_summon)
   }
 
   if (MOB_FLAGGED(victim, MOB_NOSUMMON) ||
-      (IS_NPC(victim) && mag_savingthrow(victim, SAVING_SPELL, 0))) {
+      (IS_NPC(victim) && saving_throw(victim, SAVE_WILL, spell_save_dc(ch, level)))) {
     send_to_char(ch, "%s", SUMMON_FAIL);
     return;
   }
@@ -272,7 +273,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You fail - shouldn't be doing it anyway.\r\n");
   else if (circle_follow(victim, ch))
     send_to_char(ch, "Sorry, following in circles is not allowed.\r\n");
-  else if (mag_savingthrow(victim, SAVING_PARA, 0))
+  else if (saving_throw(victim, SAVE_WILL, spell_save_dc(ch, level)))
     send_to_char(ch, "Your victim resists!\r\n");
   else {
     if (victim->master)
@@ -352,7 +353,7 @@ ASPELL(spell_identify)
 		GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2), ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1));
       break;
     case ITEM_ARMOR:
-      send_to_char(ch, "AC-apply is %d\r\n", GET_OBJ_VAL(obj, 0));
+      send_to_char(ch, "Armor bonus is %+d\r\n", GET_OBJ_VAL(obj, 0));
       break;
     }
     found = FALSE;
@@ -375,9 +376,9 @@ ASPELL(spell_identify)
 	      age(victim)->day, age(victim)->hours);
     send_to_char(ch, "Height %d cm, Weight %d pounds\r\n", GET_HEIGHT(victim), GET_WEIGHT(victim));
     send_to_char(ch, "Level: %d, Hits: %d, Mana: %d\r\n", GET_LEVEL(victim), GET_HIT(victim), GET_MANA(victim));
-    send_to_char(ch, "AC: %d, Hitroll: %d, Damroll: %d\r\n", compute_armor_class(victim), GET_HITROLL(victim), GET_DAMROLL(victim));
-    send_to_char(ch, "Str: %d/%d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
-	GET_STR(victim), GET_ADD(victim), GET_INT(victim),
+    send_to_char(ch, "AC: %d, Attack bonus: %+d, Damage bonus: %+d\r\n", compute_armor_class(victim), attack_bonus(victim), ability_mod(GET_STR(victim)) + GET_DAMROLL(victim));
+    send_to_char(ch, "Str: %d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
+	GET_STR(victim), GET_INT(victim),
 	GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_CHA(victim));
   }
 }

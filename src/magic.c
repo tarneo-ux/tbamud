@@ -23,6 +23,7 @@
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
+#include "d20.h"
 
 
 /* local file scope function prototypes */
@@ -30,29 +31,26 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0, IDXTYPE item1, IDX
 static void perform_mag_groups(int level, struct char_data *ch, struct char_data *tch, int spellnum, int savetype);
 
 
-/* Negative apply_saving_throw[] values make saving throws better! So do
- * negative modifiers.  Though people may be used to the reverse of that.
- * It's due to the code modifying the target saving throw instead of the
- * random number of the character as in some other systems. */
-int mag_savingthrow(struct char_data *ch, int type, int modifier)
+/* Which saving throw resists a spell. The SRD names one for each spell; these
+ * are the stock spells that allow one. */
+int spell_save_type(int spellnum)
 {
-  /* NPCs use warrior tables according to some book */
-  int class_sav = CLASS_WARRIOR;
-  int save;
-
-  if (!IS_NPC(ch))
-    class_sav = GET_CLASS(ch);
-
-  save = saving_throws(class_sav, type, GET_LEVEL(ch));
-  save += GET_SAVE(ch, type);
-  save += modifier;
-
-  /* Throwing a 0 is always a failure. */
-  if (MAX(1, save) < rand_number(0, 99))
-    return (TRUE);
-
-  /* Oops, failed. Sorry. */
-  return (FALSE);
+  switch (spellnum) {
+  case SPELL_BURNING_HANDS:
+  case SPELL_CALL_LIGHTNING:
+  case SPELL_EARTHQUAKE:
+  case SPELL_FIREBALL:
+  case SPELL_LIGHTNING_BOLT:
+    return SAVE_REF;
+  case SPELL_BLINDNESS:
+  case SPELL_CHILL_TOUCH:
+  case SPELL_ENERGY_DRAIN:
+  case SPELL_POISON:
+  case SPELL_SHOCKING_GRASP:
+    return SAVE_FORT;
+  default:
+    return SAVE_WILL;
+  }
 }
 
 /* affect_update: called from comm.c (causes spells to wear off) */
@@ -288,7 +286,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
 
   /* divide damage by two if victim makes his saving throw */
-  if (mag_savingthrow(victim, savetype, 0))
+  if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
     dam /= 2;
 
   /* and finally, inflict the damage */
@@ -322,7 +320,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_CHILL_TOUCH:
     af[0].location = APPLY_STR;
-    if (mag_savingthrow(victim, savetype, 0))
+    if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
       af[0].duration = 1;
     else
       af[0].duration = 4;
@@ -333,7 +331,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_ARMOR:
     af[0].location = APPLY_AC;
-    af[0].modifier = -20;
+    af[0].modifier = 2;
     af[0].duration = 24;
     accum_duration = TRUE;
     to_vict = "You feel someone protecting you.";
@@ -344,8 +342,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     af[0].modifier = 2;
     af[0].duration = 6;
 
-    af[1].location = APPLY_SAVING_SPELL;
-    af[1].modifier = -1;
+    af[1].location = APPLY_SAVE_WILL;
+    af[1].modifier = 1;
     af[1].duration = 6;
 
     accum_duration = TRUE;
@@ -353,7 +351,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_BLINDNESS:
-    if (MOB_FLAGGED(victim, MOB_NOBLIND) || GET_LEVEL(victim) >= LVL_IMMORT || mag_savingthrow(victim, savetype, 0)) {
+    if (MOB_FLAGGED(victim, MOB_NOBLIND) || GET_LEVEL(victim) >= LVL_IMMORT || saving_throw(victim, savetype, spell_save_dc(ch, level))) {
       send_to_char(ch, "You fail.\r\n");
       return;
     }
@@ -364,7 +362,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_BLIND);
 
     af[1].location = APPLY_AC;
-    af[1].modifier = 40;
+    af[1].modifier = -4;
     af[1].duration = 2;
     SET_BIT_AR(af[1].bitvector, AFF_BLIND);
 
@@ -373,7 +371,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_CURSE:
-    if (mag_savingthrow(victim, savetype, 0)) {
+    if (saving_throw(victim, savetype, spell_save_dc(ch, level))) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }
@@ -435,7 +433,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       victim = ch;
 
     af[0].duration = 12 + (GET_LEVEL(ch) / 4);
-    af[0].modifier = -40;
+    af[0].modifier = 4;
     af[0].location = APPLY_AC;
     SET_BIT_AR(af[0].bitvector, AFF_INVISIBLE);
     accum_duration = TRUE;
@@ -444,7 +442,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_POISON:
-    if (mag_savingthrow(victim, savetype, 0)) {
+    if (saving_throw(victim, savetype, spell_save_dc(ch, level))) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }
@@ -478,7 +476,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       return;
     if (MOB_FLAGGED(victim, MOB_NOSLEEP))
       return;
-    if (mag_savingthrow(victim, savetype, 0))
+    if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
       return;
 
     af[0].duration = 4 + (GET_LEVEL(ch) / 4);
@@ -492,14 +490,10 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_STRENGTH:
-    if (GET_ADD(victim) == 100)
-      return;
-
     af[0].location = APPLY_STR;
     af[0].duration = (GET_LEVEL(ch) / 2) + 4;
     af[0].modifier = 1 + (level > 18);
     accum_duration = TRUE;
-    accum_affect = TRUE;
     to_vict = "You feel stronger!";
     break;
 

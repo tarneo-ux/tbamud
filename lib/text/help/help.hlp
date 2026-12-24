@@ -298,24 +298,41 @@ types <action> rumble rumbl rumb rum ru.
 #31
 AC-CONFIDENCE ARMOR-CLASS ARMOUR-CLASS AC-APPLY 
 
-   Your Armor Class (often called AC) is an expression for how good your armor
-is at protecting you.  When you don armor, any AC apply that armor has is 
-subtracted from your standard (naked) AC value, modified depending on where on
-the body you are wearing the armor.  Some items have a special bonus, and 
-subtract from the AC directly. Negative AC is better. Modifiers: Body X3, 
-head and legs X2.
+   Your armor class (AC) is what an attacker has to roll to hit you, so higher
+is better. It is 10 plus:
 
-See also: MEDIT-AC
+armor       - Body armor counts in full. Other pieces add a tenth of their
+              value, or a fifth for the head and legs.
+shield      - Counts in full.
+Dex         - Your Dexterity modifier.
+size        - Small creatures are harder to hit and large ones easier.
+natural     - A thick hide or scales.
+deflection  - Magic that turns blows aside, such as the armor spell.
+
+   Only the best bonus of each kind counts, but every penalty does. Touch AC
+leaves out armor, shield and natural armor. Flat-footed AC leaves out a
+Dexterity bonus.
+
+See also: SCORE, ATTACK-BONUS, ARMOR-SPELL, MEDIT-AC
 #31
 AC-CONFIDENCE ARMOR-CLASS ARMOUR-CLASS AC-APPLY 
 
-   Your Armor Class (often called AC) is an expression for how good your armor
-is at protecting you.  When you don armor, any AC apply that armor has is 
-subtracted from your standard (naked) AC value, modified depending on where on
-the body you are wearing the armor.  Some items have a special bonus, and 
-subtract from the AC directly. Negative AC is better. 
+   Your armor class (AC) is what an attacker has to roll to hit you, so higher
+is better. It is 10 plus:
 
-See Also: ARMOR-SPELL
+armor       - Body armor counts in full. Other pieces add a tenth of their
+              value, or a fifth for the head and legs.
+shield      - Counts in full.
+Dex         - Your Dexterity modifier.
+size        - Small creatures are harder to hit and large ones easier.
+natural     - A thick hide or scales.
+deflection  - Magic that turns blows aside, such as the armor spell.
+
+   Only the best bonus of each kind counts, but every penalty does. Touch AC
+leaves out armor, shield and natural armor. Flat-footed AC leaves out a
+Dexterity bonus.
+
+See also: SCORE, ATTACK-BONUS, ARMOR-SPELL, MEDIT-AC
 #0
 ACRONYMS TERMINOLOGY VOCABULARY
 
@@ -652,7 +669,7 @@ Accumulative: No
 Duration    : 24 Hours
 Level       : Mage level 4, Cleric level 1.
 
-The Armor spell will improve your AC by 20 points or up to 10%.
+The armor spell gives you a +2 deflection bonus to armor class.
 
 See also: AC
 #0
@@ -1031,7 +1048,7 @@ Accumulative: No
 Duration    : 6 Hours, permanent for objects.
 Level       : Cleric level 5.
 
-Bless on a victim will improve the victims saving throw versus spells
+Bless on a victim will improve the victims Will saves
 by 1, and furthermore improve the hitroll by 2.
 
 Bless on an item currently has no defined action.  It is only possible
@@ -1621,11 +1638,11 @@ Excluding the subfield () returns the value. Adding a subfield adjusts it.
 @uField@n            - @uvariable returns:@n
 
 cha/con/dex/int - Checks the stat. @RHELP TRIG-STAT@n. Subfield adjusts. 
-str/stradd/wis()  () is a subfield and allows a change to the variable.
+str/wis()       - The same. () is a subfield and allows a change to the variable.
 alias           - The list of aliases of the mob or the player name. 
 align()         - The actor's alignment @RHELP ALIGN@n. Subfield adjusts.
 affect()        - Checks the actor for the affect. @RHELP AFFECT@n 
-armor           - Checks the actor's armor class.
+armor           - The actor's armor class. Higher is better.
 canbeseen       - Checks if the the mob can see the actor. @RHELP CANBESEEN@n
 class           - The actor's class, as a string. @RHELP ACTOR.CLASS@n
 drunk()         - The actor's drunkenness. Subfield sets, -1 is off.
@@ -1664,11 +1681,9 @@ quest           - Returns the current quest (or 0 if there's no current quest).
 questdone(#)    - Returns TRUE (1) if the quest vnum (#) has been completed. 
 questpoints()   - Checks the actor's questpoints. Subfield modifies. @RHELP NOP@n
 room            - The room the actor is in as a room variable. 
-saving_para()   - The actors saving throw for paralysis. Subfield adjusts.
-saving_rod()    - The actors saving throw for staffs/wands. Subfield adjusts.
-saving_petri()  - The actors saving throw for petrification. Subfield adjusts.
-saving_breath() - The actors saving throw for breath weapons. Subfield adjusts.
-saving_spell()  - The actors saving throw for spells. Subfield adjusts.
+save_fort()     - The actor's Fortitude save bonus. Subfield adjusts.
+save_ref()      - The actor's Reflex save bonus. Subfield adjusts.
+save_will()     - The actor's Will save bonus. Subfield adjusts.
 sex             - The actor's sex, as a string: MALE, FEMALE, or NEUTRAL.
 skill()         - The percentage of learnedness in the skill subfield.
 skillset("" #)  - Set the actors practiced level any skill or spell (1-100).
@@ -1696,7 +1711,7 @@ Level       : Mage level 16.
 
 It is not possible to charm anyone that is already charmed, if
 you're charmed yourself, or if the person is higher level than
-yourself.  The person will get a saving throw versus "paralysis".
+yourself.  The person will get a Will save.
 
 A charmed person will follow you, and not be able to attack you, you
 can order the charmed person using the order command.
@@ -1800,10 +1815,10 @@ CLASSES
 
    There are 4 classes on tbaMUD. See the help files on each for details.
 
-WARRIOR
-MAGIC USER
+FIGHTER
+WIZARD
 CLERIC
-THIEF
+ROGUE
 
 #0
 CLEAR CLS
@@ -1818,6 +1833,9 @@ CLERIC
 Clerics have an ancient belief in not carrying sharp weapons.  Hence, they can
 only wield bludgeoning weapons.  This class gives you the wisdom of peace,
 blessing and healing, though it is possible to learn more violent spells.
+
+Hit die d8, base attack 3/4, good saves Fortitude and Will. Wisdom is their
+ability.
 
 You can improve your spells by using the practice command.
 
@@ -3889,15 +3907,17 @@ all channels.
 
 See also: CHANNELS, MUD-HISTORY
 #0
-HITROLL
+HITROLL ATTACK-BONUS BAB BASE-ATTACK
 
-   A bonus added to your armor and weapons that increases your chances of 
-hitting a creature while in battle. This does not affect how hard you hit, 
-just how often.
-   A player at level fifteen with a Hitroll of +25 will hit a creature more
-often than a level fifteen player would with a Hitroll of +10.
+   To hit, you roll a d20 and add your attack bonus. If the total is at least
+the armor class of your target, you hit. A natural 20 always hits and a
+natural 1 always misses.
 
-See also: DAMROLL, AC, STATS, DAMAGE
+   Your attack bonus is your base attack bonus, which comes from your class and
+level, plus your Strength modifier, a modifier for your size, and any hitroll
+from magic and equipment.
+
+See also: DAMROLL, ARMOR-CLASS, SCORE, STATS
 #0
 HOLYLIGHT LIGHTING LIGHTS TORCHES HOLY-LIGHTING 
 
@@ -4621,12 +4641,11 @@ OBJECT STANDARDS:
 |Gold                          |   Do not use.    |
 |Experience                    |   Do not use.    |
 |Armor Class Values            |   10   |   -10   |
-|Armor Class Applies^          |   10   |   -10   |  
+|Armor Class Applies           |    5   |   -5    |
 |Hitroll & Damroll             |    5   |   -5    |
-|Saving_throws^                |    2   |   -2    |
+|Saving throws                 |    5   |   -5    |
 |Weapon Damage                 |   50   |    1    |
 |==================================================
-^These applies should be negative to benefit the player.
 
 MOBILE STANDARDS: See @RMEDIT STANDARDS@n
 
@@ -4823,10 +4842,12 @@ Save        : Versus spell for half damage.
 Causes a bolt of magical energy to be thrown from the casters hands at the
 victim.
 #0
-MAGIC-USER WIZARD MAGE
+WIZARD MAGIC-USER MAGE
 
-This is the class of powerful and violent magic, but the magic user do not
-control the nature, and can therefore not bless and such.
+This is the class of powerful and violent magic, but wizards do not control
+nature, and can therefore not bless and such.
+
+Hit die d4, base attack 1/2, good save Will. Intelligence is their ability.
 
 You can improve your spells by using the practice command.
 
@@ -4934,15 +4955,17 @@ See also: INVIS, MEDIT-NPC-FLAGS, DG_AFFECT, TRIG-AFFECT
 MEDIT-ARMOR-CLASS MEDIT-AC
 
 (A) Armor Class: [#]
+(P) Armor  (R) Shield  (T) Deflection  (O) Size
 
-   Armor class is the ability of the monster to avoid damage. Range is from 
--100 to 100, with lower values indicating better armor. Roughly, the scale is:
- 
-AC   100    Naked person
-AC     0    Very heavily armored person (full plate mail)
-AC  -100    Armored Battle Tank (hopefully impossible for players)
- 
-See Also: MEDIT-MENU
+   What an attacker has to roll to hit the monster, from 0 to 100. Higher is
+better. Enter the total from the monster's stat block. A level 1 monster has
+about 10 to 15.
+
+   Armor, shield and deflection say how much of that total is what. Whatever
+they, size and Dexterity do not explain is natural armor. Changing one of them
+leaves the total alone.
+
+See Also: MEDIT-MENU, ARMOR-CLASS
 #31
 MEDIT-ATTACKS
 
@@ -4999,14 +5022,15 @@ MEDIT-HITROLL MEDIT-DAMROLL MEDIT-NUMDAMDICE MEDIT-SIZEDAMDICE MEDIT-BHD
 (8) DamRoll:      [    5]
    Damroll determines how much damage a mob does per hit when fighting.
    
-(D) Hitroll:   [   11]
-   Hitroll determines how often a mob lands a direct hit when fighting.
+(D) Base Atk:  [   11]
+   The base attack bonus. The mob's Strength and size modifiers are added.
  
 Bare Hand Damage (xdy+z): 
 (6) BHD NumDice:  [    5]
 (7) BHD SizeDice: [    5]
    For BHD (bare hand damage), xdy specifies the dice rolls and z is the 
-strength bonus added both to BHD and weapon-inflicted damage. For example,
+bonus added both to BHD and weapon-inflicted damage, on top of the mob's
+Strength modifier. For example, with a Strength of 10 or 11
 a monster with a BHD of 1d4+10 will do between 11 and 14 hit points each 
 round without a weapon. If the monster picks up and wields a tiny stick 
 which gives 1d2 damage, then the monster will do 1d2 + 10 points of damage 
@@ -5065,9 +5089,9 @@ Here is our autoroll standard, entering mob level will calculate the following:
       GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus         */
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* hitroll 0-10            */
+      GET_MOB_BAB(OLC_MOB(d)) = mob_lev*2/5;         /* base attack bonus       */
       GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-5             */
-      GET_AC(OLC_MOB(d))      = (100-(mob_lev*6));   /* AC 94 to -80            */
+      Armor class             = 10 + mob_lev*3/5;    /* AC 10 to 28             */
       GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-5  */
       GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
       GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
@@ -5235,16 +5259,18 @@ Hit Points  (xdy+z):        Bare Hand Damage (xdy+z):  @RHELP MEDIT-HP@n
 (@c5@n) HP Addition: @c[@y  340@c]@n    (@c8@n) DamRoll:      @c[@y    5@c]@n  @RHELP MEDIT-DAMROLL@n
 (range @y346@n to @y376@c)          (range @y10@n to @y30@n)
 
-(@cA@n) Armor Class: @c[@y-100@c]@n        (@cD@n) Hitroll:   @c[@y   11@c]@n  @RHELP MEDIT-ARMOR@n
+(@cA@n) Armor Class: @c[@y  28@c]@n        (@cD@n) Base Atk:  @c[@y   12@c]@n  @RHELP MEDIT-ARMOR@n
 (@cB@n) Exp Points:  @c[@y    115600@c]@n  (@cE@n) Alignment: @c[@y 1000@c]@n  @RHELP MEDIT-EXP@n
 (@cC@n) Gold:        @c[@y       340@c]@n                          @RHELP MEDIT-GOLD@n
 
-(@cF@n) Str: @c[@y11/  0@c]@n   Saving Throws
-(@cG@n) Int: @c[@y 11@c]@n      (@cL) Paralysis     @c[@y  0@c]@n
-(@cH@n) Wis: @c[@y 11@c]@n      (@cM) Rods/Staves   @c[@y  0@c]@n
-(@cI@n) Dex: @c[@y 11@c]@n      (@cN) Petrification @c[@y  0@c]@n
-(@cJ@n) Con: @c[@y 11@c]@n      (@cO) Breath        @c[@y  0@c]@n
-(@cK@n) Cha: @c[@y 11@c]@n      (@cP) Spells        @c[@y  0@c]@n
+(@cF@n) Str: @c[@y 18@c]@n      Added to saves:           Included in armor class:
+(@cG@n) Int: @c[@y 18@c]@n      (@cL@n) Fort  @c[@y +0@c]@n         (@cP@n) Armor       @c[@y  0@c]@n
+(@cH@n) Wis: @c[@y 18@c]@n      (@cM@n) Ref   @c[@y +0@c]@n         (@cR@n) Shield      @c[@y  0@c]@n
+(@cI@n) Dex: @c[@y 18@c]@n      (@cN@n) Will  @c[@y +0@c]@n         (@cT@n) Deflection  @c[@y  0@c]@n
+(@cJ@n) Con: @c[@y 18@c]@n                                    Natural     @c[@y 14@c]@n
+(@cK@n) Cha: @c[@y 18@c]@n      (@cO@n) Size: @yMedium@n
+
+The base saves come from the level. L, M and N are added to them.
 
 (@cQ@n) Quit to main menu
 Enter choice : 
@@ -5399,6 +5425,13 @@ MOBILE-FORMATS MOB-FORMATS MOB-FILES
 <level> <thaco> <armor class> <hitpoints> <damage>
 <gold> <experience points> 
 <load position> <default position> <sex> 
+
+   The file keeps the old THAC0 and armor class columns and turns them into d20
+numbers when it loads: base attack bonus = 20 - THAC0, and armor class = 20 - the
+number in the file. MEDIT shows and saves the converted values. An enhanced mob
+(type flag E) can also have these lines, each a keyword, a colon and a number:
+Str, Dex, Con, Int, Wis, Cha, SaveFort, SaveRef, SaveWill, Size (-4 fine to
+4 colossal, 0 is medium), ArmorBonus, ShieldBonus and DeflectionBonus.
 
 See also: MEDIT
 #31
@@ -5861,7 +5894,7 @@ $S his/her target of staff/wand/scroll/potion
 
 PROPER USAGE: @RVSTAT OBJ 350@n
 #31
-OEDIT-APPLIES-MENU OEDIT-APPLYS AFF-FLAGS HEIGHT SAVESPELL SAVING_PARA SAVING_ROD SAVING_PETRI SAVING_BREATH SAVING_SPELL APPLIES-MENU SAVING-THROWS SAVING_ROLLS ROLLS MAXHITS
+OEDIT-APPLIES-MENU OEDIT-APPLYS AFF-FLAGS HEIGHT SAVESPELL SAVE_FORT SAVE_REF SAVE_WILL AC_DEFLECTION AC_ARMOR AC_SHIELD AC_NATURAL APPLIES-MENU ROLLS MAXHITS
 
 D) Applies menu
 Applies are the aspects of the character affected by the object. Object 
@@ -5887,14 +5920,18 @@ applies. Suggested object standards are displayed at the end of each apply
 15)  MAXMOVE            Apply to MAX movement points.
 16)  GOLD               Unimplemented.  Do not use.
 17)  EXP                Unimplemented.  Do not use.
-18)  ARMOR              Apply to armor class (AC). negative is better.
+18)  AC_DEFLECTION      Deflection bonus to armor class.
 19)  HITROLL            Apply to hitroll. 
 20)  DAMROLL            Apply to damage roll bonus. 
-21)  SAVING_PARA        Apply to save throw: paralysis. negative is better.
-22)  SAVING_ROD         Apply to save throw: rods. negative is better.
-23)  SAVING_PETRI       Apply to save throw: petrify. negative is better.
-24)  SAVING_BREATH      Apply to save throw: breathe. negative is better.
-25)  SAVING_SPELL       Apply to save throw: spells. negative is better.
+21)  SAVE_FORT          Apply to Fortitude saves.
+22)  SAVE_REF           Apply to Reflex saves.
+23)  SAVE_WILL          Apply to Will saves.
+24)  AC_ARMOR           Armor bonus to armor class, for items that are not armor.
+25)  AC_SHIELD          Shield bonus to armor class.
+26)  AC_NATURAL         Natural armor bonus to armor class.
+
+Positive numbers are good. Of several bonuses to the same ability, save or part
+of armor class, only the best counts.
 
 See also: STANDARDS
 #31
@@ -6181,10 +6218,9 @@ FREE - Not used.
 TREASURE - No values currently used.
 
 ARMOR
-   value 0: AC-apply of the armor.  Note that the effective change to AC is
-this value times a multiplier based on where the armor is worn (Body X3,
-Head and Legs X2). Positive values enhance AC; negative values hurt AC
-(cursed armor for example).
+   value 0: The armor bonus. Body armor and shields add all of it to AC, head
+and legs a fifth, and everything else a tenth. Leather is 2, chainmail 5 and
+full plate 8. Negative values hurt AC (cursed armor for example).
    armor should be consistent with its description, meaning an item such as a
 cloth shirt is not expected to be good armor, therefore it should not be.
 Similarly, a tempered meteoric steel breastplate sounds rather impressive and
@@ -6253,8 +6289,8 @@ OEDIT-WEAR-FLAGS WEAR-FLAGS WIELD-FLAG WEAR-FLAG
 14) WIELD       Item can be wielded; e.g. weapons.
 15) HOLD        Item can be held (the "hold" command).
 
-   Wear position of body will cause the object to actually affect the
-players armor class by AC of object times 3. Head and Legs are times 2.
+   Body armor and shields add their whole armor bonus to armor class. Head and
+legs add a fifth of theirs, and other positions a tenth.
 
    If you plan to have an object that is not to be taken, you can either remove
 the take flag on it, or give it a large weight (50 max). This way, players 
@@ -8227,12 +8263,16 @@ SCORE
 
 Usage: score
 
-Provides useful information on your status such as age, hit points,
-mana, movement points, armor class, alignment, experience points, how long
-you've been playing, and your level. Your money can be viewed with the 
-'gold' command.
+   Shows your character sheet. On the left are your six abilities, each with its
+modifier. If magic or equipment changes a score, your own score follows in
+parentheses. On the right are your armor class, attack bonus, damage bonus and
+saving throws, each with what it is made of. Below are your hit points, mana,
+movement, experience, gold and quest points.
 
-See also: ARMOR-CLASS, EXPERIENCE, GOLD
+   Attack bonuses and saves are worked out from two fifths of your level, and
+never less than 1, because this MUD has more levels than the rule book's 20.
+
+See also: STATS, ARMOR-CLASS, ATTACK-BONUS, SAVING-THROWS, EXPERIENCE, GOLD
 #0
 SCREENWIDTHS SCREEN_WIDTHS
 
@@ -8632,7 +8672,7 @@ sex                 God    BOTH  MISC
 showvnums           Imm    PC    BINARY
 siteok              God    PC    BINARY
 str                 Imm    BOTH  NUMBER
-stradd              Imm    BOTH  NUMBER
+size                Imm    BOTH  MISC
 thief               God    PC    BINARY
 thirst              Imm    BOTH  MISC  
 title               God    PC    MISC  
@@ -9259,26 +9299,41 @@ See also: VSTAT, TSTAT, DETACH
 #31
 STATISTICS STATS STRENGTH INTELLIGENCE WISDOM CONSTITUTION DEXTERITY CHARISMA 
 
-Statistics (Stats)- How your character measures up mentally and physically. 
-A list is below:
+   You have six abilities. You buy them with 25 points when you create your
+character: every score starts at 8, and the higher a score, the more the next
+point costs. What counts in play is the modifier: (score - 10) / 2, rounded
+down. A score of 16 gives +3, and 8 gives -1.
 
-Wisdom       - How wise you are. Helps in combat, and when regaining mana.
-Constitution - How healthy and robust you are. Determines how many hit points
-               you gain per level, and how well you heal.
-Dexterity    - How agile you are. How many movement points you gain per level, 
-               and how well you dodge attacks, pick locks, and kick without 
-               falling over.
-Charisma     - How personable your character is. This can affect shop prices
-               and charm spells involving the living.
-Strength     - How physically mighty your character is. Determines how much 
-               stuff you can carry, how heavy a weapon you can wield, and what 
-               kind of bonus is added when  you hit things. 
-Intelligence - How smart you are. Determines how much mana you gain per level,
-               and how much you regain per hour, if you can outsmart your 
-               opponent and hit him more often, and if you're undead, helps 
-               control your followers.
-   
-See also: HITROLL, DAMROLL, AC
+Strength     - Attack and damage, how much you can carry, and how heavy a
+               weapon you can wield.
+Dexterity    - Armor class, Reflex saves, and hiding, sneaking, stealing and
+               picking locks (5% for each point of modifier).
+Constitution - Hit points at every level, and Fortitude saves.
+Intelligence - How much you learn from each practice, and how hard your spells
+               are to resist.
+Wisdom       - Will saves, practices gained each level, and how hard a cleric's
+               spells are to resist.
+Charisma     - Shop prices and charmed followers.
+
+   Two magic items that raise the same ability do not add up. The better one
+counts.
+
+See also: SCORE, SAVING-THROWS, HITROLL, DAMROLL, ARMOR-CLASS
+#0
+SAVING-THROWS SAVES FORTITUDE REFLEX WILL
+
+   A saving throw is a d20 roll to resist a spell. You add your save bonus, and
+succeed if the total is at least the difficulty of the spell. A natural 20
+always succeeds and a natural 1 always fails.
+
+Fortitude  - Poison, blindness and drained life. Uses Constitution.
+Reflex     - Fireballs, lightning and earthquakes. Uses Dexterity.
+Will       - Charm, sleep and curses. Uses Wisdom.
+
+   The difficulty is 10 + half the caster's SRD level + the caster's modifier in
+Intelligence, or Wisdom for a cleric.
+
+See also: SCORE, STATS
 #0
 STEAL
 
@@ -9345,12 +9400,12 @@ See also: AREAS
 STRENGTH
 
 Usage       : cast 'strength' <victim>
-Accumulative: Yes
+Accumulative: Duration only
 Duration    : Level/2 + 4
-Level       : Mage level 6.
+Level       : Wizard level 6.
 
-A person will gain 1 strength point per spell (2 points if level of
-caster is greater than 18).  Maximum strength is 18/100.
+A person will gain 1 strength point (2 points if level of caster is greater
+than 18).
 #0
 STYLISTICS ELASETH STYLE
 
@@ -10279,15 +10334,17 @@ sci-fi, futuristic, medieval, present day, ancient history, Jurassic, western,
 Chinese dynasty, etc. 
 
 #31
-THIEF THIEVES
+ROGUE THIEF THIEVES
 
-Thieves are known to have very special qualities, that no other class offers.
+Rogues are known to have very special qualities, that no other class offers.
 Their specialty tends to be in the darker, sneakier art.  Many of these
 qualities can come in handy in many situations, such as picking locks.
 
+Hit die d6, base attack 3/4, good save Reflex. Dexterity is their ability.
+
 You can improve you skills by using the practice command.
 
-Skills available to thieves: sneak, hide, steal, backstab, pick lock, track
+Skills available to rogues: sneak, hide, steal, backstab, pick lock, track
 
 See the help on each skill for more information.
 
@@ -10618,14 +10675,14 @@ Example: @RTSTAT 49, 41005@n
 
 See also: SET-EXAMPLES, EVAL, OSETVAL, UNSET
 #31
-TRIG-STATISTICS TRIGEDIT-STATISTICS TRIG-STATS %ACTOR.STR% %ACTOR.INT% STRADD 
+TRIG-STATISTICS TRIGEDIT-STATISTICS TRIG-STATS %ACTOR.STR% %ACTOR.INT%
 
 Trig Usage: %actor.<stat>(<#>)%
             %actor.str% returns the value
             %actor.str(18) sets it to 18
 
 Checks the actor's stat. A number in the subfield sets.
-Stats include: cha, con, dex, int, str, stradd (only if str is 18).
+Stats include: cha, con, dex, int, str, wis.
 
 See also: STATS
 #31
@@ -12524,16 +12581,18 @@ is a good idea to sit and rest for a while, or maybe even sleep. A
 player recovers hitpoints faster when resting or sleeping.
 
 #0
-WARRIOR FIGHTER
+FIGHTER WARRIOR
 
-Warriors are known to have more strength than the average player.  This makes
+Fighters are known to have more strength than the average player.  This makes
 them better at hand-to-hand-combat, as they possess skills of violence and
 fighting unequaled by the members of any other class.  However, they lack the
 ability to use magic of any sort.
 
+Hit die d10, base attack full, good save Fortitude. Strength is their ability.
+
 You can improve your skills by using the practice command.
 
-Skills available to warriors: kick, rescue, track, bash
+Skills available to fighters: kick, rescue, track, bash
 
 See also: PRACTICE
 #0

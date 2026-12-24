@@ -1,0 +1,379 @@
+/**************************************************************************
+*  File: d20.c                                             Part of tbaMUD *
+*  Usage: The 3.5 SRD arithmetic, in one place.                           *
+*                                                                         *
+*  All rights reserved.  See license for complete information.            *
+**************************************************************************/
+
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "spells.h"
+#include "d20.h"
+
+const char *ability_names[] = {
+  "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom",
+  "Charisma", "\n"
+};
+
+const char *ability_abbrevs[] = {
+  "Str", "Dex", "Con", "Int", "Wis", "Cha", "\n"
+};
+
+const char *save_names[] = { "Fortitude", "Reflex", "Will", "\n" };
+
+/* In the order of the SIZE_ defines in structs.h, which start at -4. */
+const char *size_names[] = {
+  "Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge",
+  "Gargantuan", "Colossal", "\n"
+};
+
+/* Division that rounds down for negative numbers too. */
+static int floor_div(int num, int den)
+{
+  int q = num / den;
+
+  return ((num % den) < 0) ? q - 1 : q;
+}
+
+/* (score - 10) / 2, rounded down: 8 is -1 and 7 is -2. */
+int ability_mod(int score)
+{
+  return floor_div(score - 10, 2);
+}
+
+/* The SRD-equivalent level. The game has 50 mortal levels to the SRD's 20, so
+ * a level counts for two fifths of one, and never for less than a whole first
+ * level: a new character is a level 1 character by the book. */
+int effective_level(int level)
+{
+  return MAX(1, level * 2 / 5);
+}
+
+int base_attack_bonus(int chclass, int level)
+{
+  int e = effective_level(level);
+
+  switch (chclass) {
+  case CLASS_WARRIOR:
+    return e;
+  case CLASS_CLERIC:
+  case CLASS_THIEF:
+    return e * 3 / 4;
+  default:
+    return e / 2;
+  }
+}
+
+int base_save_bonus(int chclass, int save, int level)
+{
+  int e = effective_level(level);
+  bool good = FALSE;
+
+  switch (chclass) {
+  case CLASS_WARRIOR:
+    good = (save == SAVE_FORT);
+    break;
+  case CLASS_THIEF:
+    good = (save == SAVE_REF);
+    break;
+  case CLASS_CLERIC:
+    good = (save == SAVE_FORT || save == SAVE_WILL);
+    break;
+  case CLASS_MAGIC_USER:
+    good = (save == SAVE_WILL);
+    break;
+  }
+
+  return good ? 2 + e / 2 : e / 3;
+}
+
+int hit_die(int chclass)
+{
+  switch (chclass) {
+  case CLASS_WARRIOR:
+    return 10;
+  case CLASS_CLERIC:
+    return 8;
+  case CLASS_THIEF:
+    return 6;
+  default:
+    return 4;
+  }
+}
+
+/* Added to both attack rolls and armor class. */
+int size_modifier(int size)
+{
+  static const int mods[] = { 8, 4, 2, 1, 0, -1, -2, -4, -8 };
+
+  return mods[MAX(SIZE_FINE, MIN(SIZE_COLOSSAL, size)) - SIZE_FINE];
+}
+
+/* The SRD's maximum heavy load in pounds. Past 29, ten more points of
+ * strength carry four times as much. */
+int max_load(int strength)
+{
+  static const int load[] = {
+      0,  10,  20,  30,  40,  50,  60,  70,  80,   90,
+    100, 115, 130, 150, 175, 200, 230, 260, 300,  350,
+    400, 460, 520, 600, 700, 800, 920, 1040, 1200, 1400
+  };
+  int factor = 1;
+
+  for (strength = MAX(0, MIN(ABILITY_MAX, strength)); strength > 29; strength -= 10)
+    factor *= 4;
+
+  return load[strength] * factor;
+}
+
+/* Points to raise a score from 8, or -1 if it cannot be bought. */
+int point_buy_cost(int score)
+{
+  static const int cost[] = { 0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 16 };
+
+  if (score < POINT_BUY_MIN || score > POINT_BUY_MAX)
+    return -1;
+
+  return cost[score - POINT_BUY_MIN];
+}
+
+sbyte *ability_score(struct char_ability_data *abils, int which)
+{
+  switch (which) {
+  case ABIL_STR: return &abils->str;
+  case ABIL_DEX: return &abils->dex;
+  case ABIL_CON: return &abils->con;
+  case ABIL_INT: return &abils->intel;
+  case ABIL_WIS: return &abils->wis;
+  default:       return &abils->cha;
+  }
+}
+
+int point_buy_spent(struct char_ability_data *abils)
+{
+  int i, spent = 0;
+
+  for (i = 0; i < NUM_ABILITIES; i++)
+    spent += MAX(0, point_buy_cost(*ability_score(abils, i)));
+
+  return spent;
+}
+
+/* A 25-point spread that suits the class, for players who do not want to
+ * choose and for characters made without the creation menu. */
+void default_abilities(int chclass, struct char_ability_data *abils)
+{
+  /*                                    Str Dex Con Int Wis Cha */
+  static const sbyte wizard[]       = {   8, 14, 14, 16, 11,  8 };
+  static const sbyte cleric[]       = {  13,  8, 14,  8, 16, 12 };
+  static const sbyte rogue[]        = {  12, 16, 14, 13,  8,  8 };
+  static const sbyte fighter[]      = {  16, 13, 14, 10, 10,  8 };
+  const sbyte *spread;
+  int i;
+
+  switch (chclass) {
+  case CLASS_MAGIC_USER: spread = wizard;  break;
+  case CLASS_CLERIC:     spread = cleric;  break;
+  case CLASS_THIEF:      spread = rogue;   break;
+  default:               spread = fighter; break;
+  }
+
+  for (i = 0; i < NUM_ABILITIES; i++)
+    *ability_score(abils, i) = spread[i];
+}
+
+/* What everything worn and every spell on ch adds at one APPLY_ location.
+ * Bonuses of one type do not stack in the SRD, so only the largest counts;
+ * penalties always do. */
+int typed_bonus(struct char_data *ch, int location)
+{
+  struct affected_type *af;
+  int i, j, best = 0, penalty = 0;
+
+  for (i = 0; i < NUM_WEARS; i++) {
+    if (!GET_EQ(ch, i))
+      continue;
+    for (j = 0; j < MAX_OBJ_AFFECT; j++) {
+      if (GET_EQ(ch, i)->affected[j].location != location)
+        continue;
+      if (GET_EQ(ch, i)->affected[j].modifier > 0)
+        best = MAX(best, GET_EQ(ch, i)->affected[j].modifier);
+      else
+        penalty += GET_EQ(ch, i)->affected[j].modifier;
+    }
+  }
+
+  for (af = ch->affected; af; af = af->next) {
+    if (af->location != location)
+      continue;
+    if (af->modifier > 0)
+      best = MAX(best, af->modifier);
+    else
+      penalty += af->modifier;
+  }
+
+  return best + penalty;
+}
+
+/* The armor bonus of what ch is wearing. Body armor is the SRD suit and counts
+ * in full. The SRD has no separate helmets or greaves, but the stock world is
+ * full of them, so the other pieces keep their old weights: head and legs a
+ * fifth of their value, everything else a tenth. */
+static int worn_armor(struct char_data *ch)
+{
+  struct obj_data *obj;
+  int i, body = 0, tenths = 0;
+
+  for (i = 0; i < NUM_WEARS; i++) {
+    obj = GET_EQ(ch, i);
+    if (!obj || GET_OBJ_TYPE(obj) != ITEM_ARMOR || i == WEAR_SHIELD)
+      continue;
+    if (i == WEAR_BODY)
+      body = GET_OBJ_VAL(obj, 0);
+    else if (i == WEAR_HEAD || i == WEAR_LEGS)
+      tenths += 2 * GET_OBJ_VAL(obj, 0);
+    else
+      tenths += GET_OBJ_VAL(obj, 0);
+  }
+
+  return body + tenths / 10;
+}
+
+static int worn_shield(struct char_data *ch)
+{
+  struct obj_data *obj = GET_EQ(ch, WEAR_SHIELD);
+
+  return (obj && GET_OBJ_TYPE(obj) == ITEM_ARMOR) ? GET_OBJ_VAL(obj, 0) : 0;
+}
+
+/* Two sources of the same type of bonus: the larger counts, and a penalty in
+ * either is always felt. */
+static int unstacked(int a, int b)
+{
+  return MAX(0, MAX(a, b)) + MIN(0, a) + MIN(0, b);
+}
+
+/* One of the typed parts of armor class: ch's own, or what is worn or cast on
+ * top of it. */
+int ac_part(struct char_data *ch, int part)
+{
+  int own = GET_AC_BASE(ch, part);
+
+  switch (part) {
+  case AC_PART_ARMOR:
+    own = unstacked(own, worn_armor(ch));
+    return unstacked(own, typed_bonus(ch, APPLY_AC_ARMOR));
+  case AC_PART_SHIELD:
+    own = unstacked(own, worn_shield(ch));
+    return unstacked(own, typed_bonus(ch, APPLY_AC_SHIELD));
+  case AC_PART_NATURAL:
+    /* An enhancement to natural armor does stack with the hide it is on. */
+    return own + typed_bonus(ch, APPLY_AC_NATURAL);
+  default:
+    return unstacked(own, typed_bonus(ch, APPLY_AC));
+  }
+}
+
+int armor_class(struct char_data *ch, int which)
+{
+  int dex = ability_mod(GET_DEX(ch));
+  int ac = 10 + size_modifier(GET_SIZE(ch)) + ac_part(ch, AC_PART_DEFLECTION);
+
+  if (which != AC_TOUCH)
+    ac += ac_part(ch, AC_PART_ARMOR) + ac_part(ch, AC_PART_SHIELD) +
+          ac_part(ch, AC_PART_NATURAL);
+
+  return ac + (which == AC_FLAT_FOOTED ? MIN(0, dex) : dex);
+}
+
+/* Give a monster a total armor class. Natural armor is whatever the other
+ * parts leave over, which is how a stat block with only a total is read. */
+void set_total_ac(struct char_data *ch, int total)
+{
+  GET_AC_BASE(ch, AC_PART_NATURAL) += total - armor_class(ch, AC_NORMAL);
+}
+
+/* A monster's comes from its file, a player's from class and level. */
+int char_base_attack(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return GET_MOB_BAB(ch);
+
+  return base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
+}
+
+int attack_bonus(struct char_data *ch)
+{
+  return char_base_attack(ch) + ability_mod(GET_STR(ch)) +
+         size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch);
+}
+
+/* Monsters have no class of their own yet, and save as fighters. */
+int char_base_save(struct char_data *ch, int save)
+{
+  return base_save_bonus(IS_NPC(ch) ? CLASS_WARRIOR : GET_CLASS(ch), save,
+                         GET_LEVEL(ch));
+}
+
+int save_bonus(struct char_data *ch, int save)
+{
+  int ability, location;
+
+  switch (save) {
+  case SAVE_FORT:
+    ability = GET_CON(ch);
+    location = APPLY_SAVE_FORT;
+    break;
+  case SAVE_REF:
+    ability = GET_DEX(ch);
+    location = APPLY_SAVE_REF;
+    break;
+  default:
+    ability = GET_WIS(ch);
+    location = APPLY_SAVE_WILL;
+    break;
+  }
+
+  return char_base_save(ch, save) + ability_mod(ability) + GET_SAVE(ch, save) +
+         typed_bonus(ch, location);
+}
+
+/* Spells have no SRD spell level yet, so their DC is the SRD's general one for
+ * special abilities: 10 + half the caster's level + the casting ability. */
+int spell_save_dc(struct char_data *ch, int level)
+{
+  int ability = (!IS_NPC(ch) && IS_CLERIC(ch)) ? GET_WIS(ch) : GET_INT(ch);
+
+  return 10 + effective_level(level) / 2 + ability_mod(ability);
+}
+
+int roll_d20(void)
+{
+  return rand_number(1, 20);
+}
+
+/* A natural 20 always hits and a natural 1 always misses. */
+bool attack_hits(int roll, int bonus, int ac)
+{
+  if (roll == 20)
+    return TRUE;
+  if (roll == 1)
+    return FALSE;
+
+  return (roll + bonus >= ac);
+}
+
+/* TRUE if ch makes the save. Naturals decide it here too. */
+bool saving_throw(struct char_data *ch, int save, int dc)
+{
+  int roll = roll_d20();
+
+  if (roll == 20)
+    return TRUE;
+  if (roll == 1)
+    return FALSE;
+
+  return (roll + save_bonus(ch, save) >= dc);
+}

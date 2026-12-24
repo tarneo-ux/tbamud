@@ -25,9 +25,6 @@ int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
 int parse_class(char arg);
 int practices_per_level(struct char_data *ch);
-void roll_real_abils(struct char_data *ch);
-byte saving_throws(int class_num, int type, int level);
-int thaco(int class_num, int level);
 const char *title_female(int chclass, int level);
 const char *title_male(int chclass, int level);
 

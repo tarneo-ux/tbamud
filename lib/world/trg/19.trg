@@ -767,7 +767,7 @@ if %arg% == red
 %send% %actor% You feel your muscles beginning to bulge enormously, your whole body becoming stronger and more hardy.
 dg_affect %actor% str 5 24
 dg_affect %actor% maxhit 100 24
-dg_affect %actor% armor 20 24
+dg_affect %actor% ac_deflection 2 24
 %purge% %self%
 else
 %send% %actor% Try specifying the color.

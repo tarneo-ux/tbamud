@@ -129,7 +129,7 @@ A large sword made from the nose of a swordfish lies here.~
 A
 14 -20
 A
-17 5
+17 -1
 #23837
 skull~
 a small skull~
@@ -272,7 +272,7 @@ A
 A
 2 -2
 A
-20 2
+20 -1
 #23855
 fountain~
 a large fountain~
@@ -302,7 +302,7 @@ A small titanuim key is lying here.~
 A
 3 -4
 A
-23 -2
+21 1
 A
 4 -3
 #23861
@@ -341,7 +341,7 @@ A pile of black plate is lying here.~
 10 0 0 0
 20 200 0 0 0
 A
-17 -2
+17 1
 A
 12 -50
 A

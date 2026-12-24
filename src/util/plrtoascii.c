@@ -286,7 +286,7 @@ void convert(char *filename)
 
 /* char_ability_data */
     cad = &(player.abilities);
-    if (cad->str != PFDEF_STR || cad->str_add != PFDEF_STRADD)
+    if (cad->str != PFDEF_STR || cad->str_add != 0)
       fprintf(outfile, "Str : %d/%d\n", cad->str, cad->str_add);
     if (cad->intel != PFDEF_INT)
       fprintf(outfile, "Int : %d\n", cad->intel);

@@ -406,7 +406,7 @@ removed from the forge for a long time, it seems to continue to glow as if
 Julia's vengeful spirit has taken its place.
 ~
 A
-23 -2
+21 1
 A
 19 3
 A
@@ -420,11 +420,11 @@ A most beautiful amulet lies in a pile here.~
 10 0 0 0
 1 500 0 15 0
 A
-22 -2
+20 1
 A
-23 -2
+21 1
 A
-24 -2
+22 1
 #55541
 sword~
 a shiny sword~
@@ -446,7 +446,7 @@ A paladin's suit of armor lies here.~
 A
 1 1
 A
-17 -5
+17 1
 #55543
 rapier~
 a rapier~
@@ -475,7 +475,7 @@ an unearthly tone, waiting for its power to be unleashed.
 A
 18 5
 A
-17 -5
+17 1
 #55545
 rusty sword~
 a rusty sword~
@@ -495,7 +495,7 @@ A spiked rusty shield lies here.~
 5 0 0 0
 5 50 0 20 0
 A
-17 3
+17 -1
 A
 19 -3
 #55547
@@ -521,7 +521,7 @@ A bright light of power shoots into the air.~
 A
 4 2
 A
-17 -10
+17 2
 #55549
 red helmet face~
 a big red face~
@@ -560,7 +560,7 @@ This completely black armor reeks of death.~
 8 0 0 0
 9 500 0 25 0
 A
-17 5
+17 -1
 A
 14 -50
 A
@@ -629,7 +629,7 @@ Sentri's girth is here.~
 A
 13 15
 A
-24 -2
+22 1
 #55557
 twohanded sword~
 Sentri's two-handed sword~

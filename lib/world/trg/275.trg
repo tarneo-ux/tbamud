@@ -5,7 +5,7 @@ Mage Guildguard - 27568~
 * Check the direction the player must go to enter the guild.
 if %direction% == north
   * Stop them if they are not the appropriate class.
-  if %actor.class% != magic user
+  if %actor.class% != Wizard
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -33,7 +33,7 @@ Thief Guildguard - 27570~
 * Check the direction the player must go to enter the guild.
 if %direction% == south
   * Stop them if they are not the appropriate class.
-  if %actor.class% != thief
+  if %actor.class% != Rogue
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -47,7 +47,7 @@ Warrior Guildguard - 27571~
 * Check the direction the player must go to enter the guild.
 if %direction% == south
   * Stop them if they are not the appropriate class.
-  if %actor.class% != warrior
+  if %actor.class% != Fighter
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.

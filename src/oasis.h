@@ -328,11 +328,13 @@ static inline int zedit_is_editing_command(int mode)
 #define MEDIT_DEX                       32
 #define MEDIT_CON                       33
 #define MEDIT_CHA                       34
-#define MEDIT_PARA                      35
-#define MEDIT_ROD                       36
-#define MEDIT_PETRI                     37
-#define MEDIT_BREATH                    38
-#define MEDIT_SPELL                     39
+#define MEDIT_FORT                      35
+#define MEDIT_REF                       36
+#define MEDIT_WILL                      37
+#define MEDIT_SIZE                      38
+#define MEDIT_AC_ARMOR                  39
+#define MEDIT_AC_SHIELD                 40
+#define MEDIT_AC_DEFLECTION             41
 
 /* Submodes of SEDIT connectedness. */
 #define SEDIT_MAIN_MENU              	0

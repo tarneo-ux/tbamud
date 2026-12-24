@@ -17,6 +17,7 @@
 #include "genzon.h"
 #include "dg_olc.h"
 #include "spells.h"
+#include "d20.h"
 
 /* local functions */
 static void extract_mobile_all(mob_vnum vnum);
@@ -463,8 +464,6 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "BareHandAttack: %d\n", GET_ATTACK(mob));
   if (GET_STR(mob) != 11)
     fprintf(fd, "Str: %d\n", GET_STR(mob));
-  if (GET_ADD(mob) != 0)
-    fprintf(fd, "StrAdd: %d\n", GET_ADD(mob));
   if (GET_DEX(mob) != 11)
     fprintf(fd, "Dex: %d\n", GET_DEX(mob));
   if (GET_INT(mob) != 11)
@@ -475,16 +474,20 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "Con: %d\n", GET_CON(mob));
   if (GET_CHA(mob) != 11)
     fprintf(fd, "Cha: %d\n", GET_CHA(mob));
-  if (GET_SAVE(mob, SAVING_PARA) != 0)
-    fprintf(fd, "SavingPara: %d\n", GET_SAVE(mob, SAVING_PARA));
-  if (GET_SAVE(mob, SAVING_ROD) != 0)
-    fprintf(fd, "SavingRod: %d\n", GET_SAVE(mob, SAVING_ROD));
-  if (GET_SAVE(mob, SAVING_PETRI) != 0)
-    fprintf(fd, "SavingPetri: %d\n", GET_SAVE(mob, SAVING_PETRI));
-  if (GET_SAVE(mob, SAVING_BREATH) != 0)
-    fprintf(fd, "SavingBreath: %d\n", GET_SAVE(mob, SAVING_BREATH));
-  if (GET_SAVE(mob, SAVING_SPELL) != 0)
-    fprintf(fd, "SavingSpell: %d\n", GET_SAVE(mob, SAVING_SPELL));
+  if (GET_SAVE(mob, SAVE_FORT) != 0)
+    fprintf(fd, "SaveFort: %d\n", GET_SAVE(mob, SAVE_FORT));
+  if (GET_SAVE(mob, SAVE_REF) != 0)
+    fprintf(fd, "SaveRef: %d\n", GET_SAVE(mob, SAVE_REF));
+  if (GET_SAVE(mob, SAVE_WILL) != 0)
+    fprintf(fd, "SaveWill: %d\n", GET_SAVE(mob, SAVE_WILL));
+  if (GET_SIZE(mob) != SIZE_MEDIUM)
+    fprintf(fd, "Size: %d\n", GET_SIZE(mob));
+  if (GET_AC_BASE(mob, AC_PART_ARMOR) != 0)
+    fprintf(fd, "ArmorBonus: %d\n", GET_AC_BASE(mob, AC_PART_ARMOR));
+  if (GET_AC_BASE(mob, AC_PART_SHIELD) != 0)
+    fprintf(fd, "ShieldBonus: %d\n", GET_AC_BASE(mob, AC_PART_SHIELD));
+  if (GET_AC_BASE(mob, AC_PART_DEFLECTION) != 0)
+    fprintf(fd, "DeflectionBonus: %d\n", GET_AC_BASE(mob, AC_PART_DEFLECTION));
   fputs("E\n", fd);
   return TRUE;
 }
@@ -541,7 +544,7 @@ int write_mobile_record(mob_vnum mvnum, struct char_data *mob, FILE *fd)
       AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
       AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
       GET_ALIGNMENT(mob),
-      GET_LEVEL(mob), 20 - GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
+      GET_LEVEL(mob), 20 - GET_MOB_BAB(mob), 20 - armor_class(mob, AC_NORMAL), GET_HIT(mob),
       GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
       GET_DAMROLL(mob));
 

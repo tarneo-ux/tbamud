@@ -163,7 +163,7 @@ An ancient mask of some sort, lies in pieces.~
 0 0 0 0
 2 10 0 23 0
 A
-17 -3
+17 1
 A
 5 -1
 A
@@ -254,7 +254,7 @@ hat dusty~
    Looks like this hat has seen much better days.
 ~
 A
-17 -3
+17 1
 #31525
 bardiche spiked~
 a spiked bardiche~
@@ -292,7 +292,7 @@ A pair of fancy boots sit together nicely.~
 A
 12 10
 A
-22 1
+20 -1
 #31528
 sign~
 a sign~
@@ -418,7 +418,7 @@ A small silver ring has been dropped here.~
 0 0 0 0
 4 20 0 3 0
 A
-17 -2
+17 1
 #31536
 bracelet pewter~
 a pewter bracelet~
@@ -428,7 +428,7 @@ Someone has left a pewter bracelet here.~
 0 0 0 0
 5 22 0 1 0
 A
-17 -2
+17 1
 #31537
 ring quartz stone~
 a ring with a quartz stone~
@@ -438,7 +438,7 @@ Someone dropped a ring adorned with a quartz stone here.~
 0 0 0 0
 3 30 0 1 0
 A
-17 -3
+17 1
 #31538
 necklace bismuth~
 a necklace made of bismuth~
@@ -448,7 +448,7 @@ A necklace made of some kind of element lies here.~
 0 0 0 0
 4 12 0 1 0
 A
-17 -3
+17 1
 #31539
 potion white fizzy~
 a fizzy white potion~
@@ -754,7 +754,7 @@ A bracelet made of bone has been left here.~
 0 0 0 0
 4 40 0 10 0
 A
-17 -3
+17 1
 A
 1 2
 #31574
@@ -766,7 +766,7 @@ A ring carved from bone has been dropped here.~
 0 0 0 0
 2 30 0 1 0
 A
-17 -2
+17 1
 #31575
 sabre tooth ring~
 a sabre tooth ring~
@@ -776,7 +776,7 @@ A ring made from a tiger's tooth has been left here.~
 0 0 0 0
 3 40 0 1 0
 A
-17 -2
+17 1
 A
 13 5
 #31576
@@ -972,7 +972,7 @@ Someone dropped their hat here - oh well, finders keepers!~
 0 0 0 0
 4 20 0 0 0
 A
-17 -3
+17 1
 #31599
 papers rolling~
 some rolling papers~

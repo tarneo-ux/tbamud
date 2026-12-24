@@ -520,7 +520,7 @@ ACMD(do_kick)
     return;
   }
   /* 101% is a complete failure */
-  percent = ((10 - (compute_armor_class(vict) / 10)) * 2) + rand_number(1, 101);
+  percent = ((compute_armor_class(vict) - 10) * 2) + rand_number(1, 101);
   prob = GET_SKILL(ch, SKILL_KICK);
 
   if (percent > prob) {

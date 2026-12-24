@@ -39,7 +39,7 @@ Some armor made from the remains of a black rook lies heaped on the floor.~
 2 0 0 0
 50 170 5 0 0
 A
-17 2
+17 -1
 A
 5 1
 #3605
@@ -51,7 +51,7 @@ Some armor made from the remains of a white rook lies heaped on the floor.~
 2 0 0 0
 50 170 5 0 0
 A
-17 2
+17 -1
 A
 5 1
 #3606
@@ -65,7 +65,7 @@ The Lance of the Black Knight lies here, waiting to rust.~
 A
 19 2
 A
-23 2
+21 -1
 #3607
 lance white knight~
 the Lance of the White Knight~
@@ -77,7 +77,7 @@ The Lance of the White Knight lies here, waiting to rust.~
 A
 19 2
 A
-23 2
+21 -1
 #3608
 staff black bishop~
 the Staff of the Black Bishop~

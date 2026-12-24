@@ -83,6 +83,7 @@
 #include "ibt.h" /* for free_ibt_lists */
 #include "class.h" /* for level_exp, in the MSDP experience variables */
 #include "mud_event.h"
+#include "d20.h"
 
 #ifndef INVALID_SOCKET
 #define INVALID_SOCKET (-1)
@@ -2963,16 +2964,13 @@ static void msdp_update( void )
        * server not supporting MSDP at all, the same argument as the room
        * variables below.
        */
-      MSDPSetNumber( d, eMSDP_HITROLL, GET_HITROLL(ch) );
-      MSDPSetNumber( d, eMSDP_DAMROLL, GET_DAMROLL(ch) );
+      MSDPSetNumber( d, eMSDP_HITROLL, attack_bonus(ch) );
+      MSDPSetNumber( d, eMSDP_DAMROLL, ability_mod(GET_STR(ch)) + GET_DAMROLL(ch) );
       MSDPSetNumber( d, eMSDP_PRACTICE, GET_PRACTICES(ch) );
 
       /* GET_STR() and friends read aff_abils, real_abils holds the scores
        * without modifiers, and that is exactly the split MSDP asks for with
-       * its plain and _PERM pair. tbaMUD's exceptional strength lives in a
-       * separate GET_ADD() that MSDP has no variable for, so STR reports the
-       * whole number a player sees on their sheet and nothing reports the
-       * fraction.
+       * its plain and _PERM pair.
        */
       MSDPSetNumber( d, eMSDP_STR,      GET_STR(ch) );
       MSDPSetNumber( d, eMSDP_INT,      GET_INT(ch) );

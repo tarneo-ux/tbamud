@@ -597,21 +597,21 @@ wait 2 s
 %load% obj 2727
 %echo% @BThe shard whispers: Healer... heal thyself.@n
 %purge% %self%
-elseif (%actor.class% == Magic User)
+elseif (%actor.class% == Wizard)
 %echoaround% %actor% @MThe shard suddenly glows purple in %actor.name%'s hand.@n
 %send% %actor% @MThe shard suddenly glows purple in your hand, causing you to drop it.@n
 wait 2 s
 %load% obj 2730
 %echo% @MThe shard whispers: Seeker... seek thyself.@n
 %purge% %self%
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Rogue)
 %echoaround% %actor% @GThe shard suddenly glows green in %actor.name%'s hand.@n
 %send% %actor% @GThe shard suddenly glows green in your hand, causing you to drop it.@n
 wait 2 s
 %load% obj 2729
 %echo% @GThe shard whispers: Deceiver... know thyself.@n
 %purge% %self%
-elseif (%actor.class% == Warrior)
+elseif (%actor.class% == Fighter)
 %echoaround% %actor% @RThe shard suddenly glows red in %actor.name%'s hand.@n
 %send% %actor% @RThe shard suddenly glows red in your hand, causing you to drop it.@n
 wait 2 s
@@ -730,13 +730,13 @@ end
 (2727) blue shard for healer~
 1 j 100
 ~
-if (%actor.class% == Magic User)
+if (%actor.class% == Wizard)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Rogue)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
-elseif (%actor.class% == Warrior)
+elseif (%actor.class% == Fighter)
 %send% %actor% @RThe shard whispers: I am not for you, Conqueror.@n
 return 0
 end
@@ -745,13 +745,13 @@ end
 (2728) red shard for conqueror~
 1 j 100
 ~
-if (%actor.class% == Magic User)
+if (%actor.class% == Wizard)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
 elseif (%actor.class% == Cleric)
 %send% %actor% @BThe shard whispers: I am not for you, Healer.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Rogue)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
 end
@@ -760,13 +760,13 @@ end
 (2729) green shard for deceiver~
 1 j 100
 ~
-if (%actor.class% == Magic User)
+if (%actor.class% == Wizard)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
 elseif (%actor.class% == Cleric)
 %send% %actor% @BThe shard whispers: I am not for you, Healer.@n
 return 0
-elseif (%actor.class% == Warrior)
+elseif (%actor.class% == Fighter)
 %send% %actor% @RThe shard whispers: I am not for you, Conqueror.@n
 return 0
 end
@@ -778,10 +778,10 @@ end
 if (%actor.class% == Cleric)
 %send% %actor% @BThe shard whispers: I am not for you, Healer.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Rogue)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
-elseif (%actor.class% == Warrior)
+elseif (%actor.class% == Fighter)
 %send% %actor% @RThe shard whispers: I am not for you, Conqueror.@n
 return 0
 end
@@ -997,13 +997,13 @@ end
 if %actor.class% == Cleric
   set zn27_class healer
 end
-if %actor.class% == Warrior
+if %actor.class% == Fighter
   set zn27_class conqueror
 end
-if %actor.class% == Magic User
+if %actor.class% == Wizard
   set zn27_class seeker
 end
-if %actor.class% == Thief
+if %actor.class% == Rogue
   set zn27_class deceiver
 end
 if %actor.name% == %zn27_first%
@@ -1063,13 +1063,13 @@ global zn27_greeted
 if %actor.class% == Cleric
   set zn27_class healer
 end
-if %actor.class% == Warrior
+if %actor.class% == Fighter
   set zn27_class conqueror
 end
-if %actor.class% == Magic User
+if %actor.class% == Wizard
   set zn27_class seeker
 end
-if %actor.class% == Thief
+if %actor.class% == Rogue
   set zn27_class deceiver
 end
 wait 1 s

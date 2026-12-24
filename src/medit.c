@@ -26,6 +26,7 @@
 #include "screen.h"
 #include "fight.h"
 #include "modify.h"      /* for smash_tilde */
+#include "d20.h"
 
 /* local functions */
 static void medit_setup_new(struct descriptor_data *d);
@@ -264,12 +265,6 @@ static void init_mobile(struct char_data *mob)
   mob->real_abils.str = mob->real_abils.intel = mob->real_abils.wis = 11;
   mob->real_abils.dex = mob->real_abils.con = mob->real_abils.cha = 11;
   mob->aff_abils = mob->real_abils;
-
-  GET_SAVE(mob, SAVING_PARA)   = 0;
-  GET_SAVE(mob, SAVING_ROD)    = 0;
-  GET_SAVE(mob, SAVING_PETRI)  = 0;
-  GET_SAVE(mob, SAVING_BREATH) = 0;
-  GET_SAVE(mob, SAVING_SPELL)  = 0;
 
   SET_BIT_AR(MOB_FLAGS(mob), MOB_ISNPC);
   mob->player_specials = &dummy_mob;
@@ -513,7 +508,7 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   "(%s5%s) HP Addition: %s[%s%5d%s]%s    (%s8%s) DamRoll:      %s[%s%5d%s]%s\r\n"
   "%-*s(range %s%d%s to %s%d%s)\r\n\r\n"
 
-  "(%sA%s) Armor Class: %s[%s%4d%s]%s        (%sD%s) Hitroll:   %s[%s%5d%s]%s\r\n"
+  "(%sA%s) Armor Class: %s[%s%4d%s]%s        (%sD%s) Base Atk:  %s[%s%5d%s]%s\r\n"
   "(%sB%s) Exp Points:  %s[%s%10d%s]%s  (%sE%s) Alignment: %s[%s%5d%s]%s\r\n"
   "(%sC%s) Gold:        %s[%s%10d%s]%s\r\n\r\n",
       cyn, yel, OLC_NUM(d), cyn, nrm,
@@ -527,7 +522,7 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
       yel, GET_NDD(mob) + GET_DAMROLL(mob), nrm,
       yel, (GET_NDD(mob) * GET_SDD(mob)) + GET_DAMROLL(mob), nrm,
 
-      cyn, nrm, cyn, yel, GET_AC(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_HITROLL(mob), cyn, nrm,
+      cyn, nrm, cyn, yel, armor_class(mob, AC_NORMAL), cyn, nrm,   cyn, nrm, cyn, yel, GET_MOB_BAB(mob), cyn, nrm,
       cyn, nrm, cyn, yel, GET_EXP(mob), cyn, nrm,  cyn, nrm, cyn, yel, GET_ALIGNMENT(mob), cyn, nrm,
       cyn, nrm, cyn, yel, GET_GOLD(mob), cyn, nrm
       );
@@ -535,18 +530,21 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   if (CONFIG_MEDIT_ADVANCED) {
     /* Bottom section - non-standard stats, togglable in cedit */
     write_to_output(d,
-    "(%sF%s) Str: %s[%s%2d/%3d%s]%s   Saving Throws\r\n"
-    "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Paralysis     %s[%s%3d%s]%s\r\n"
-    "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Rods/Staves   %s[%s%3d%s]%s\r\n"
-    "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Petrification %s[%s%3d%s]%s\r\n"
-    "(%sJ%s) Con: %s[%s%3d%s]%s      (%sO%s) Breath        %s[%s%3d%s]%s\r\n"
-    "(%sK%s) Cha: %s[%s%3d%s]%s      (%sP%s) Spells        %s[%s%3d%s]%s\r\n\r\n",
-        cyn, nrm, cyn, yel, GET_STR(mob), GET_ADD(mob), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PARA), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_ROD), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PETRI), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_BREATH), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_CHA(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_SPELL), cyn, nrm
+    "(%sF%s) Str: %s[%s%3d%s]%s      Added to saves:           Included in armor class:\r\n"
+    "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Fort  %s[%s%+3d%s]%s         (%sP%s) Armor       %s[%s%3d%s]%s\r\n"
+    "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Ref   %s[%s%+3d%s]%s         (%sR%s) Shield      %s[%s%3d%s]%s\r\n"
+    "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Will  %s[%s%+3d%s]%s         (%sT%s) Deflection  %s[%s%3d%s]%s\r\n"
+    "(%sJ%s) Con: %s[%s%3d%s]%s                                    Natural     %s[%s%3d%s]%s\r\n"
+    "(%sK%s) Cha: %s[%s%3d%s]%s      (%sO%s) Size: %s%s%s\r\n\r\n",
+        cyn, nrm, cyn, yel, GET_STR(mob), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVE_FORT), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_AC_BASE(mob, AC_PART_ARMOR), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVE_REF), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_AC_BASE(mob, AC_PART_SHIELD), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVE_WILL), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_AC_BASE(mob, AC_PART_DEFLECTION), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm,   cyn, yel, GET_AC_BASE(mob, AC_PART_NATURAL), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_CHA(mob), cyn, nrm,   cyn, nrm, yel, size_names[GET_SIZE(mob) - SIZE_FINE], nrm
         );
   }
 
@@ -894,7 +892,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_PARA;
+      OLC_MODE(d) = MEDIT_FORT;
       i++;
       break;
     case 'm':
@@ -903,7 +901,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_ROD;
+      OLC_MODE(d) = MEDIT_REF;
       i++;
       break;
     case 'n':
@@ -912,7 +910,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_PETRI;
+      OLC_MODE(d) = MEDIT_WILL;
       i++;
       break;
     case 'o':
@@ -920,17 +918,37 @@ void medit_parse(struct descriptor_data *d, char *arg)
       if (!CONFIG_MEDIT_ADVANCED) {
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
-	  }
-      OLC_MODE(d) = MEDIT_BREATH;
-      i++;
-      break;
+      }
+      OLC_MODE(d) = MEDIT_SIZE;
+      for (i = 0; *size_names[i] != '\n'; i++)
+        write_to_output(d, "%d) %s\r\n", i + 1, size_names[i]);
+      write_to_output(d, "Enter size : ");
+      return;
     case 'p':
     case 'P':
       if (!CONFIG_MEDIT_ADVANCED) {
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
-	  }
-      OLC_MODE(d) = MEDIT_SPELL;
+      }
+      OLC_MODE(d) = MEDIT_AC_ARMOR;
+      i++;
+      break;
+    case 'r':
+    case 'R':
+      if (!CONFIG_MEDIT_ADVANCED) {
+        write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
+        return;
+      }
+      OLC_MODE(d) = MEDIT_AC_SHIELD;
+      i++;
+      break;
+    case 't':
+    case 'T':
+      if (!CONFIG_MEDIT_ADVANCED) {
+        write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
+        return;
+      }
+      OLC_MODE(d) = MEDIT_AC_DEFLECTION;
       i++;
       break;
     default:
@@ -1020,7 +1038,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case MEDIT_HITROLL:
-    GET_HITROLL(OLC_MOB(d)) = LIMIT(i, 0, 50);
+    GET_MOB_BAB(OLC_MOB(d)) = LIMIT(i, 0, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1062,7 +1080,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case MEDIT_AC:
-    GET_AC(OLC_MOB(d)) = LIMIT(i, -200, 200);
+    set_total_ac(OLC_MOB(d), LIMIT(i, 0, 100));
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1080,67 +1098,91 @@ void medit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case MEDIT_STR:
-    GET_STR(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_STR(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_INT:
-    GET_INT(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_INT(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_WIS:
-    GET_WIS(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_WIS(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_DEX:
-    GET_DEX(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    /* The total is what a builder reads off a stat block, so it stays put
+     * and natural armor takes up the difference. */
+    j = armor_class(OLC_MOB(d), AC_NORMAL);
+    GET_DEX(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
+    set_total_ac(OLC_MOB(d), j);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_CON:
-    GET_CON(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_CON(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
   case MEDIT_CHA:
-    GET_CHA(OLC_MOB(d)) = LIMIT(i, 11, 25);
+    GET_CHA(OLC_MOB(d)) = LIMIT(i, ABILITY_MIN, ABILITY_MAX);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_PARA:
-    GET_SAVE(OLC_MOB(d), SAVING_PARA) = LIMIT(i, 0, 100);
+  case MEDIT_FORT:
+    GET_SAVE(OLC_MOB(d), SAVE_FORT) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_ROD:
-    GET_SAVE(OLC_MOB(d), SAVING_ROD) = LIMIT(i, 0, 100);
+  case MEDIT_REF:
+    GET_SAVE(OLC_MOB(d), SAVE_REF) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_PETRI:
-    GET_SAVE(OLC_MOB(d), SAVING_PETRI) = LIMIT(i, 0, 100);
+  case MEDIT_WILL:
+    GET_SAVE(OLC_MOB(d), SAVE_WILL) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_BREATH:
-    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = LIMIT(i, 0, 100);
+  case MEDIT_SIZE:
+    j = armor_class(OLC_MOB(d), AC_NORMAL);
+    GET_SIZE(OLC_MOB(d)) = LIMIT(i - 1 + SIZE_FINE, SIZE_FINE, SIZE_COLOSSAL);
+    set_total_ac(OLC_MOB(d), j);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_SPELL:
-    GET_SAVE(OLC_MOB(d), SAVING_SPELL) = LIMIT(i, 0, 100);
+  case MEDIT_AC_ARMOR:
+    j = armor_class(OLC_MOB(d), AC_NORMAL);
+    GET_AC_BASE(OLC_MOB(d), AC_PART_ARMOR) = LIMIT(i, 0, 100);
+    set_total_ac(OLC_MOB(d), j);
+    OLC_VAL(d) = TRUE;
+    medit_disp_stats_menu(d);
+    return;
+
+  case MEDIT_AC_SHIELD:
+    j = armor_class(OLC_MOB(d), AC_NORMAL);
+    GET_AC_BASE(OLC_MOB(d), AC_PART_SHIELD) = LIMIT(i, 0, 100);
+    set_total_ac(OLC_MOB(d), j);
+    OLC_VAL(d) = TRUE;
+    medit_disp_stats_menu(d);
+    return;
+
+  case MEDIT_AC_DEFLECTION:
+    j = armor_class(OLC_MOB(d), AC_NORMAL);
+    GET_AC_BASE(OLC_MOB(d), AC_PART_DEFLECTION) = LIMIT(i, 0, 100);
+    set_total_ac(OLC_MOB(d), j);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1253,10 +1295,9 @@ void medit_autoroll_stats(struct descriptor_data *d)
   GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
   GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-5 */
 
-  GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* hitroll 0-10            */
+  GET_MOB_BAB(OLC_MOB(d)) = base_attack_bonus(CLASS_WARRIOR, mob_lev);
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
   GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
-  GET_AC(OLC_MOB(d))      = (100-(mob_lev*6));   /* AC 94 to -80            */
 
   /* 'Advanced' stats are only rolled if advanced options are enabled */
   if (CONFIG_MEDIT_ADVANCED) {
@@ -1267,11 +1308,13 @@ void medit_autoroll_stats(struct descriptor_data *d)
     GET_CON(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
     GET_CHA(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
 
-    GET_SAVE(OLC_MOB(d), SAVING_PARA)   = mob_lev / 4;  /* All Saving throws */
-    GET_SAVE(OLC_MOB(d), SAVING_ROD)    = mob_lev / 4;  /* set to a quarter  */
-    GET_SAVE(OLC_MOB(d), SAVING_PETRI)  = mob_lev / 4;  /* of the mobs level */
-    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = mob_lev / 4;
-    GET_SAVE(OLC_MOB(d), SAVING_SPELL)  = mob_lev / 4;
+    /* The base saves already follow the level. */
+    GET_SAVE(OLC_MOB(d), SAVE_FORT) = 0;
+    GET_SAVE(OLC_MOB(d), SAVE_REF)  = 0;
+    GET_SAVE(OLC_MOB(d), SAVE_WILL) = 0;
   }
+
+  /* After Dexterity, which is part of it. 10 at level 1 to 30 at level 34. */
+  set_total_ac(OLC_MOB(d), 10 + mob_lev * 3 / 5);
 
 }

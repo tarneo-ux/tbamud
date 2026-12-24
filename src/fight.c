@@ -23,6 +23,7 @@
 #include "act.h"
 #include "class.h"
 #include "fight.h"
+#include "d20.h"
 #include "shop.h"
 #include "quest.h"
 
@@ -62,7 +63,6 @@ static void group_gain(struct char_data *ch, struct char_data *victim);
 static void solo_gain(struct char_data *ch, struct char_data *victim);
 /** @todo refactor this function name */
 static char *replace_string(const char *str, const char *weapon_singular, const char *weapon_plural);
-static int compute_thaco(struct char_data *ch, struct char_data *vict);
 
 
 #define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_SUFFERING))
@@ -82,14 +82,11 @@ void appear(struct char_data *ch)
 	FALSE, ch, 0, 0, TO_ROOM);
 }
 
+/* The armor class ch is defending with right now. Someone asleep or worse has
+ * no Dexterity bonus. */
 int compute_armor_class(struct char_data *ch)
 {
-  int armorclass = GET_AC(ch);
-
-  if (AWAKE(ch))
-    armorclass += dex_app[GET_DEX(ch)].defensive * 10;
-
-  return (MAX(-100, armorclass));      /* -100 is lowest */
+  return armor_class(ch, AWAKE(ch) ? AC_NORMAL : AC_FLAT_FOOTED);
 }
 
 void update_pos(struct char_data *victim)
@@ -890,29 +887,10 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
   return result;
 }
 
-/* Calculate the THAC0 of the attacker. 'victim' currently isn't used but you
- * could use it for special cases like weapons that hit evil creatures easier
- * or a weapon that always misses attacking an animal. */
-static int compute_thaco(struct char_data *ch, struct char_data *victim)
-{
-  int calc_thaco;
-
-  if (!IS_NPC(ch))
-    calc_thaco = thaco(GET_CLASS(ch), GET_LEVEL(ch));
-  else		/* THAC0 for monsters is set in the HitRoll */
-    calc_thaco = 20;
-  calc_thaco -= str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
-  calc_thaco -= GET_HITROLL(ch);
-  calc_thaco -= (int) ((GET_INT(ch) - 13) / 1.5);	/* Intelligence helps! */
-  calc_thaco -= (int) ((GET_WIS(ch) - 13) / 1.5);	/* So does wisdom */
-
-  return calc_thaco;
-}
-
 void hit(struct char_data *ch, struct char_data *victim, int type)
 {
   struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
-  int w_type, victim_ac, calc_thaco, dam, diceroll;
+  int w_type, victim_ac, bonus, dam, diceroll;
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
@@ -937,31 +915,24 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
       w_type = TYPE_HIT;
   }
 
-  /* Calculate chance of hit. Lower THAC0 is better for attacker. */
-  calc_thaco = compute_thaco(ch, victim);
-
-  /* Calculate the raw armor including magic armor.  Lower AC is better for defender. */
-  victim_ac = compute_armor_class(victim) / 10;
+  /* d20 + base attack bonus + Strength + size, against armor class. */
+  bonus = attack_bonus(ch);
+  victim_ac = compute_armor_class(victim);
 
   /* roll the die and take your chances... */
-  diceroll = rand_number(1, 20);
+  diceroll = roll_d20();
 
   /* report for debugging if necessary */
   if (CONFIG_DEBUG_MODE >= NRM)
-    send_to_char(ch, "\t1Debug:\r\n   \t2Thaco: \t3%d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn\r\n", 
-      calc_thaco, victim_ac, diceroll);
+    send_to_char(ch, "\t1Debug:\r\n   \t2Attack: \t3%+d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn\r\n",
+      bonus, victim_ac, diceroll);
 
   /* Decide whether this is a hit or a miss.
    *  Victim asleep = hit, otherwise:
    *     1   = Automatic miss.
    *   2..19 = Checked vs. AC.
    *    20   = Automatic hit. */
-  if (diceroll == 20 || !AWAKE(victim))
-    dam = TRUE;
-  else if (diceroll == 1)
-    dam = FALSE;
-  else
-    dam = (calc_thaco - diceroll <= victim_ac);
+  dam = !AWAKE(victim) || attack_hits(diceroll, bonus, victim_ac);
 
   if (!dam)
     /* the attacker missed the victim */
@@ -969,7 +940,7 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   else {
     /* okay, we know the guy has been hit.  now calculate damage.
      * Start with the damage bonuses: the damroll and strength apply */
-    dam = str_app[STRENGTH_APPLY_INDEX(ch)].todam;
+    dam = ability_mod(GET_STR(ch));
     dam += GET_DAMROLL(ch);
 
     /* Maybe holding arrow? */

@@ -19,7 +19,7 @@ Thief Guildguard - 29203~
 * Check the direction the player must go to enter the guild.
 if %direction% == west
   * Stop them if they are not the appropriate class.
-  if %actor.class% != thief
+  if %actor.class% != Rogue
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -33,7 +33,7 @@ Warrior Guildguard - 29228~
 * Check the direction the player must go to enter the guild.
 if %direction% == east
   * Stop them if they are not the appropriate class.
-  if %actor.class% != warrior
+  if %actor.class% != Fighter
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.

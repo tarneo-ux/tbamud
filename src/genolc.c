@@ -27,6 +27,7 @@
 #include "act.h"        /* for the space_to_minus function */
 #include "modify.h"      /* for smash_tilde */
 #include "quest.h"
+#include "d20.h"
 #include <errno.h>
 #if defined(CIRCLE_WINDOWS) || defined(_WIN32)
 #include <windows.h>
@@ -1149,7 +1150,7 @@ static int export_mobile_record(mob_vnum mvnum, struct char_data *mob, FILE *fd,
       AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
       AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
       GET_ALIGNMENT(mob),
-      GET_LEVEL(mob), 20 - GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
+      GET_LEVEL(mob), 20 - GET_MOB_BAB(mob), 20 - armor_class(mob, AC_NORMAL), GET_HIT(mob),
       GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
       GET_DAMROLL(mob));
 
