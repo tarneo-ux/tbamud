@@ -10,7 +10,7 @@ if(MSVC)
 endif()
 
 # circle itself
-file(GLOB CIRCLE_SOURCES
+file(GLOB CIRCLE_SOURCES CONFIGURE_DEPENDS
 	"*.h"
 	"*.c"
 )
