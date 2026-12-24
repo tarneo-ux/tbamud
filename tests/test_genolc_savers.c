@@ -42,6 +42,7 @@ static struct index_data object_index[2], mobile_index[2];
 struct index_data *obj_index = object_index, *mob_index = mobile_index;
 struct index_data **trig_index = NULL;
 struct config_data config_info;
+struct player_special_data dummy_mob;
 
 room_rnum real_room(room_vnum vnum)
 {
@@ -93,6 +94,7 @@ void setUp(void)
         objects[i].short_description = "an object";
         objects[i].description = "An object is here.";
         mobiles[i].nr = i;
+        mobiles[i].player_specials = &dummy_mob;
         mobile_index[i].vnum = 3000 + i;
         GET_ALIAS(&mobiles[i]) = "original";
         GET_SDESC(&mobiles[i]) = "a mobile";

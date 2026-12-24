@@ -97,7 +97,7 @@ a dark potion~
 A dark potion is sitting here on the floor, sucking up all the light.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-30 38 -1 -1
+50 38 -1 -1
 10 200 0 0 0
 E
 potion dark~
@@ -110,7 +110,7 @@ an ivory staff~
 An elegant ivory staff rests here, giving off a strange pure white light.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-15 3 3 36
+25 3 3 36
 20 800 0 0 0
 E
 staff ivory~

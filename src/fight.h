@@ -24,12 +24,16 @@ struct attack_hit_type {
 void appear(struct char_data *ch);
 void check_killer(struct char_data *ch, struct char_data *vict);
 int compute_armor_class(struct char_data *ch);
+int compute_touch_ac(struct char_data *ch);
 int damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype);
 void death_cry(struct char_data *ch);
 void die(struct char_data * ch, struct char_data * killer);
 void hit(struct char_data *ch, struct char_data *victim, int type);
 int provoke_attacks(struct char_data *ch);
 void stabilize(struct char_data *ch);
+void stun_char(struct char_data *ch, int rounds);
+void engage(struct char_data *ch, struct char_data *victim);
+bool touch_attack(struct char_data *ch, struct char_data *victim, int bonus);
 void use_action(struct char_data *ch);
 bool wins_initiative(struct char_data *ch, struct char_data *vict);
 void perform_violence(void);

@@ -5,7 +5,7 @@ A large war hammer rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 7 4 9
-12 100 0 24 0
+12 100 0 40 0
 A
 3 3
 A
@@ -17,7 +17,7 @@ Some finely crafted dragonskin armor lies here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
-37 1 0 16 0
+37 1 0 26 0
 A
 13 10
 A
@@ -29,7 +29,7 @@ A long spear rests undisturbed on the ground.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 3 3 3 11
-4 10 0 6 0
+4 10 0 9 0
 #31503
 garden hoe~
 a garden hoe~
@@ -45,7 +45,7 @@ A blade seems to quiet the air around it.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 4 14
-20 1000 0 23 0
+20 1000 0 38 0
 A
 10 -40
 A
@@ -57,7 +57,7 @@ Some cloth is neatly set here.~
 ~
 11 0 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 10 0
+3 10 0 16 0
 A
 1 -2
 A
@@ -70,7 +70,7 @@ a fishermans' pole~
 A fisherman's pole lies here, ready to catch some fish.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-10 7 7 12
+16 7 7 12
 2 1 0 0 0
 #31507
 carpenter hammer~
@@ -87,7 +87,7 @@ A small golden symbol is here.~
 ~
 11 a 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 19 0
+3 10 0 31 0
 A
 4 1
 A
@@ -99,7 +99,7 @@ Tess' battered helm rolls along on the ground.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-10 250 0 21 0
+10 250 0 35 0
 A
 5 2
 A
@@ -113,7 +113,7 @@ A crested disc leans on some nearby bricks.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 8 0 0 0
-12 10 0 14 0
+12 10 0 23 0
 #31511
 dried sea bass~
 some dried sea bass~
@@ -161,7 +161,7 @@ An ancient mask of some sort, lies in pieces.~
 ~
 11 0 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 23 0
+2 10 0 38 0
 A
 17 1
 A
@@ -175,7 +175,7 @@ A mighty shield lies here gathering dust.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 8 0 0 0
-23 10 0 24 0
+23 10 0 40 0
 A
 1 2
 #31518
@@ -193,7 +193,7 @@ Some thick gloves seem to be tossed to the ground.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 3 0 0 0
-2 20 0 10 0
+2 20 0 16 0
 #31520
 red steel gauntlets~
 a pair of red steel gauntlets~
@@ -201,7 +201,7 @@ A pair of gauntlets are tucked away in a corner.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 3 0 0 0
-14 1 0 20 0
+14 1 0 33 0
 A
 1 2
 A
@@ -221,7 +221,7 @@ A set of sleeves appear to blend in with the ground.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 2 0 0 0
-2 1 0 13 0
+2 1 0 21 0
 A
 9 5
 A
@@ -262,7 +262,7 @@ A spiked bardiche is on the ground here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 7 3
-10 20 0 11 0
+10 20 0 18 0
 E
 bardiche spiked~
    This spiked piece fo metal looks to be a fearsome weapon, indeed.
@@ -274,7 +274,7 @@ A guard's piece of expensive lightweight armor rests on the floor.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 7 0 0 0
-25 60 0 23 0
+25 60 0 38 0
 A
 18 1
 A
@@ -288,7 +288,7 @@ A pair of fancy boots sit together nicely.~
 ~
 9 g 0 0 0 ag 0 0 0 0 0 0 0
 3 0 0 0
-12 1000 0 20 0
+12 1000 0 33 0
 A
 12 10
 A
@@ -347,7 +347,7 @@ A silvery badge has been left behind.~
 ~
 11 f 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-6 800 0 12 0
+6 800 0 20 0
 E
 badge courage~
    The badge is an ornament to a plain leather strap.  It was surely meant to be
@@ -416,7 +416,7 @@ A small silver ring has been dropped here.~
 ~
 11 0 0 0 0 abo 0 0 0 0 0 0 0
 0 0 0 0
-4 20 0 3 0
+4 20 0 4 0
 A
 17 1
 #31536
@@ -463,7 +463,7 @@ a thick gray potion~
 A small gray vial has been left here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 1 -1 -1
+16 1 -1 -1
 1 520 0 0 0
 #31541
 potion blue sizzling~
@@ -479,7 +479,7 @@ a blue potion of recall~
 A blue potion of recall fizzes here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-20 42 -1 -1
+33 42 -1 -1
 2 230 0 0 0
 #31543
 sabre~
@@ -502,7 +502,7 @@ A mace, bristling with sharp nails, lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 5
-10 30 0 8 0
+10 30 0 13 0
 E
 mace studded nail-studded~
    Looks pretty mean - pretty tough.
@@ -514,7 +514,7 @@ A bola is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 3 4 5
-6 34 0 9 0
+6 34 0 15 0
 E
 bola weapon~
    This bola is made from thick leather wrapped about heavy rocks.  It doesn't
@@ -624,7 +624,7 @@ A nickel plated gauntlet has been dropped here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 4 0 0 0
-8 20 0 7 0
+8 20 0 11 0
 #31559
 glaive spiked~
 a spiked glaive~
@@ -632,7 +632,7 @@ A spiked glaive is on the ground.~
 ~
 9 0 0 0 0 an 0 0 0 0 0 0 0
 5 0 0 0
-7 31 0 4 0
+7 31 0 6 0
 #31560
 special house~
 the House Special~
@@ -716,7 +716,7 @@ A pair of wizards shoes lie here stacked nicely.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-5 799 0 10 0
+5 799 0 16 0
 A
 18 1
 A
@@ -752,7 +752,7 @@ A bracelet made of bone has been left here.~
 ~
 11 0 0 0 0 amo 0 0 0 0 0 0 0
 0 0 0 0
-4 40 0 10 0
+4 40 0 16 0
 A
 17 1
 A
@@ -817,7 +817,7 @@ a handmade glass pipe~
 A valuable and fragile glass pipe lies here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-5 15 15 15
+8 15 15 15
 1 70 0 0 0
 #31581
 fish salmon~
@@ -924,7 +924,7 @@ A gold-stitched wrap of some sort has been left here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 5 0 0 0
-10 24 0 4 0
+10 24 0 6 0
 A
 5 2
 #31594

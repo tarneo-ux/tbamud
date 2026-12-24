@@ -130,3 +130,14 @@ tests/test_boards
 tests/test_redit_save_drafts
 tests/test_oasis_dig_buildwalk
 tests/test_diagonal_exits
+tests/test_d20
+tests/test_editor_lifecycle
+tests/test_feats
+tests/test_handler_prefix
+tests/test_house_save
+tests/test_ibt
+tests/test_improved_edit
+tests/test_mud_event
+tests/test_obj_walk
+tests/test_trigger_save
+tests/test_world_editor_delete

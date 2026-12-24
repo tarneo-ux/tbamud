@@ -4,7 +4,7 @@ the Staff of Ra~
 The Staff of Ra has been left here unguarded! What luck!~
 ~
 4 adegiklop 0 0 0 ao 0 0 0 0 0 0 0
-30 5 5 26
+50 5 5 26
 15 1000 0 0
 E
 staff Ra ra~
@@ -73,7 +73,7 @@ A pair of ACEGs are laying here!~
 ~
 9 b 0 0 0 ah 0 0 0 0 0 0 0
 2 0 0 0
-2 290 0 20
+2 290 0 33
 A
 18 1
 A
@@ -85,7 +85,7 @@ An ACPEH is laying laying here! ~
 ~
 9 b 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-8 300 0 20
+8 300 0 33
 A
 3 2
 A
@@ -97,7 +97,7 @@ An ACEGP is laying here!~
 ~
 22 b 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
-13 340 0 20
+13 340 0 33
 A
 14 44
 #27308
@@ -115,7 +115,7 @@ A HEPG is laying here at your feet.~
 ~
 5 bm 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 12
-21 450 0 20
+21 450 0 33
 #27310
 laser pistol~
 a shiny new laser pistol~

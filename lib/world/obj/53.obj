@@ -75,7 +75,7 @@ a bottle of embalming fluid~
 A dusty bottle lies here on the ground.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-5 33 -1 -1
+8 33 -1 -1
 5 250 50 0
 E
 bottle fluid~
@@ -87,7 +87,7 @@ a jar of formaldehyde~
 A small jar lies here on the ground.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-10 16 -1 -1
+16 16 -1 -1
 6 300 60 0
 E
 jar formaldehyde~
@@ -186,7 +186,7 @@ the lamp~
 A small, tarnished, battered lamp has been dropped here.~
 ~
 4 abgk 0 0 0 ao 0 0 0 0 0 0 0
-25 5 5 51
+42 5 5 51
 10 250 60 0
 E
 lamp~
@@ -220,7 +220,7 @@ a book of riddles~
 A medium-sized parchment book with well-worn pages lies here.~
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
-21 1 20 21
+35 1 20 21
 15 750 25 0
 E
 book riddles~
@@ -309,7 +309,7 @@ a small elixir~
 A small glass elixir lies under your feet.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-30 39 1 36
+50 39 1 36
 2 1000 50 0
 E
 elixir small glass~
@@ -355,7 +355,7 @@ a blazing sun wand~
 A small length of brass pipe shines here with its own light.~
 ~
 3 agp 0 0 0 ao 0 0 0 0 0 0 0
-25 5 5 27
+42 5 5 27
 10 250 10 0
 E
 wand sun brass pipe~

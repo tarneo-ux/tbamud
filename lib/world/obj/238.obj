@@ -46,7 +46,7 @@ a wisdom wand~
 A very colorfull wand is lying here.~
 ~
 3 gklop 0 0 0 ao 0 0 0 0 0 0 0
-12 4 4 24
+20 4 4 24
 2 500 0 0 0
 A
 12 30
@@ -144,7 +144,7 @@ a light potion~
 A small light potion lies here.~
 ~
 10 a 0 0 0 a 0 0 0 0 0 0 0
-20 28 -1 -1
+33 28 -1 -1
 2 500 0 0 0
 #23840
 torch~

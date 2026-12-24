@@ -5,7 +5,7 @@ A green drgaon's hide has been left here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-11 800 0 20
+11 800 0 33
 A
 13 25
 A
@@ -19,7 +19,7 @@ The scale from a red dragon has been dropped here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 9 0 0 0
-10 700 0 25
+10 700 0 42
 A
 3 2
 A
@@ -33,7 +33,7 @@ The icy claw of a white dragon has been dropped here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 6 8 8
-5 1000 0 27
+5 1000 0 45
 A
 19 2
 A
@@ -47,7 +47,7 @@ A fang dripping with black ooze has been left here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-8 300 0 28
+8 300 0 47
 A
 12 30
 #31104
@@ -73,7 +73,7 @@ A gleaming blue blade lies on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 6 9 3
-11 654 0 29
+11 654 0 48
 A
 18 4
 A
@@ -87,7 +87,7 @@ A set of gleaming blue scale mail armor lies tossed to the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-50 1000 0 21
+50 1000 0 35
 A
 19 4
 A
@@ -100,7 +100,7 @@ a deep blue potion~
 A deep blue potion lies thrown to the ground, unbroken.~
 ~
 10 ac 0 0 0 a 0 0 0 0 0 0 0
-30 16 -1 -1
+50 16 -1 -1
 1 100 0 0
 #31109
 scale tiny blue~
@@ -117,7 +117,7 @@ A dragon's eye has been left on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-4 100 0 22
+4 100 0 36
 A
 12 30
 A

@@ -56,7 +56,7 @@ A Saint Brigid lance is here leaning against the wall. ~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 3 7
-100 250 0 5 0
+100 250 0 8 0
 E
 lance~
    The lance is long and cylindrical made of a fine ash tree that has been cut
@@ -91,7 +91,7 @@ A shiny Saint Brigid Bastard Sword is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 2 3
-15 120 0 5 0
+15 120 0 8 0
 E
 sword~
    The sword is well forged, with a simple handle made of wrapped wood and a
@@ -104,7 +104,7 @@ A greenand gray helmet is here laying in the dust~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-20 250 0 5 0
+20 250 0 8 0
 E
 helmet~
    The helmet is a full head with a visor and it is made of a hard iron that is
@@ -121,7 +121,7 @@ A gray cloak is fluttering in the breeze hanging from a hook.~
 ~
 9 0 0 0 0 ac 0 0 0 0 0 0 0
 1 0 0 0
-2 20 0 5 0
+2 20 0 8 0
 E
 cloak~
    The cloak is made of thick wool and is held together at the neck by a gold
@@ -143,7 +143,7 @@ A green and gray leather tunic is here wanting to be worn.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-20 500 0 5 0
+20 500 0 8 0
 E
 tunic~
    The body armor is a simple tunic made of greenand gray leather that clasps to
@@ -160,7 +160,7 @@ Green and gray leather bucklers are here.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 2 0 0 0
-20 50 0 5 0
+20 50 0 8 0
 E
 bucklers~
    The buckler are mere arm guards that strap onto the arm and they go up to the
@@ -175,7 +175,7 @@ Leather breeches are folded neatly into a pile~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 2 0 0 0
-5 25 0 5 0
+5 25 0 8 0
 E
 breeches~
    The breeches are leather pants that match the tunic and they blouse outward
@@ -192,7 +192,7 @@ An unfinished object is lying here.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-1 2 0 4 0
+1 2 0 6 0
 E
 belt~
    The belt is a woen lether strip that surrounds the waist.  It has a metal
@@ -211,7 +211,7 @@ D~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 -3 0 0 0
-5 50 0 5 0
+5 50 0 8 0
 E
 boots gray~
    Gray leather boots are soft and durable that seem to blend in with the tunic
@@ -228,7 +228,7 @@ A pair of green leather gloves lay on the ground.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 3 0 0 0
-3 75 10 5 0
+3 75 10 8 0
 A
 18 1
 A
@@ -240,7 +240,7 @@ A leather loop is here connected to a pair of dusters~
 ~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 1 0 0 0
-1 10 1 5 0
+1 10 1 8 0
 E
 leather ring~
    The ring is a simple ring of leather that has dusters attached that protect
@@ -257,7 +257,7 @@ A green and gray girdle is here looking to be tied.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 -10 0 0 0
-15 250 0 5 0
+15 250 0 8 0
 E
 girdle~
    The girdle slips on around the waist and is tightened by laces that are
@@ -274,7 +274,7 @@ A pair of green leather wristguards roll here when dropped.~
 ~
 9 0 0 0 0 am 0 0 0 0 0 0 0
 1 0 0 0
-10 150 0 5 0
+10 150 0 8 0
 E
 wristguards~
    The wristguards are a hard leather that have been bent and secured into a
@@ -289,7 +289,7 @@ A large metal shield is lying on the ground~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 -20 0 0 0
-3 100 10 5 0
+3 100 10 8 0
 E
 shield~
    The shield has a crescent moon and interlocked rayed star painted on the
@@ -304,7 +304,7 @@ A medium sized hammer is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 5 7
-6 50 10 5 0
+6 50 10 8 0
 #27419
 flail large~
 a Saint Brigid flail~
@@ -312,7 +312,7 @@ A large flail is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 4 7
-6 625 10 5 0
+6 625 10 8 0
 E
 Flail~
    The flail is a massive ball of spikes hooked to a chain connected to a large
@@ -325,7 +325,7 @@ A small sword is here laying on its side.~
 ~
 5 e 0 0 0 an 0 0 0 0 0 0 0
 1 1 6 11
-3 60 10 5 0
+3 60 10 8 0
 E
 inscription~
    It says: 'May this sword be a good companion.  '

@@ -37,6 +37,8 @@
 #include "screen.h"
 #include "d20.h"
 #include "moblevel.h"
+#include "feats.h"
+#include "race.h"
 
 /* local utility functions with file scope */
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg);
@@ -789,6 +791,8 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "D-Des: %s", k->player.description ? k->player.description : "<None>\r\n");
 
   sprinttype(k->player.chclass, pc_class_types, buf, sizeof(buf));
+  if (!IS_NPC(k))
+    send_to_char(ch, "Race: %s, ", race_name(k));
   send_to_char(ch, "%s%s, Lev: [%s%2d%s], XP: [%s%7d%s], Align: [%4d]\r\n",
 	IS_NPC(k) ? "Mobile" : "Class: ", IS_NPC(k) ? "" : buf, CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
 	CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM), GET_ALIGNMENT(k));
@@ -833,6 +837,19 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 	  CCGRN(ch, C_NRM), GET_HIT(k), GET_MAX_HIT(k), hit_gain(k), CCNRM(ch, C_NRM),
 	  CCGRN(ch, C_NRM), GET_MANA(k), GET_MAX_MANA(k), mana_gain(k), CCNRM(ch, C_NRM),
 	  CCGRN(ch, C_NRM), GET_MOVE(k), GET_MAX_MOVE(k), move_gain(k), CCNRM(ch, C_NRM));
+  if (!IS_NPC(k)) {
+    int f, listed = 0;
+
+    send_to_char(ch, "Power p.:[%s%d/%d+%d%s]  Feats:", CCGRN(ch, C_NRM), GET_PSP(k), GET_MAX_PSP(k),
+        psp_gain(k), CCNRM(ch, C_NRM));
+    for (f = 1; f < NUM_FEATS; f++)
+      if (GET_FEAT(k, f)) {
+        send_to_char(ch, "%s %s", listed++ ? "," : "", feat_table[f].name);
+        if (GET_FEAT(k, f) > 1)
+          send_to_char(ch, " x%d", GET_FEAT(k, f));
+      }
+    send_to_char(ch, "%s (%d unspent)\r\n", listed ? "" : " none", feats_unspent(k));
+  }
 
   send_to_char(ch, "Gold: [%9d], Bank: [%9d] (Total: %d), ",
 	  GET_GOLD(k), GET_BANK_GOLD(k), GET_GOLD(k) + GET_BANK_GOLD(k));
@@ -849,7 +866,7 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "Attack: [%+d] (BAB %+d, Str %+d, size %+d, hitroll %+d), Damage: [%+d] (Str %+d, damroll %+d)\r\n",
 	  attack_bonus(k), char_base_attack(k), ability_mod(GET_STR(k)),
 	  size_modifier(GET_SIZE(k)), GET_HITROLL(k),
-	  ability_mod(GET_STR(k)) + GET_DAMROLL(k), ability_mod(GET_STR(k)), GET_DAMROLL(k));
+	  damage_bonus(k), ability_mod(GET_STR(k)), GET_DAMROLL(k));
   send_to_char(ch, "Saves: Fort [%+d], Ref [%+d], Will [%+d], Size: [%s]\r\n",
 	  save_bonus(k, SAVE_FORT), save_bonus(k, SAVE_REF), save_bonus(k, SAVE_WILL),
 	  size_names[GET_SIZE(k) - SIZE_FINE]);
@@ -1596,6 +1613,7 @@ ACMD(do_restore)
 
       GET_HIT(vict)  = GET_MAX_HIT(vict);
       GET_MANA(vict) = GET_MAX_MANA(vict);
+      GET_PSP(vict) = GET_MAX_PSP(vict);
       GET_MOVE(vict) = GET_MAX_MOVE(vict);
 
       update_pos(vict);
@@ -1612,6 +1630,7 @@ ACMD(do_restore)
 
     GET_HIT(vict) = GET_MAX_HIT(vict);
     GET_MANA(vict) = GET_MAX_MANA(vict);
+    GET_PSP(vict) = GET_MAX_PSP(vict);
     GET_MOVE(vict) = GET_MAX_MOVE(vict);
 
     if (!IS_NPC(vict) && GET_LEVEL(ch) >= LVL_GRGOD) {
@@ -2395,6 +2414,8 @@ ACMD(do_wizutil)
     case SCMD_REROLL:
       send_to_char(ch, "Rerolled...\r\n");
       default_abilities(GET_CLASS(vict), &vict->real_abils);
+      apply_race(vict, GET_RACE(vict), 1);
+      GET_ABILITY_RAISES(vict) = 0;
       affect_total(vict);
       log("(GC) %s has rerolled %s.", GET_NAME(ch), GET_NAME(vict));
       send_to_char(ch, "New stats: Str %d, Int %d, Wis %d, Dex %d, Con %d, Cha %d\r\n",
@@ -2835,14 +2856,15 @@ ACMD(do_show)
 
   /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "Base attack bonus\r\nLvL - Wi  Cl  Ro  Fi\r\n--------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "Base attack bonus\r\nLvL - Wi  Cl  Ro  Fi  Ps\r\n------------------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %+-3d %+-3d %+-3d %+-3d\r\n", j,
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %+-3d %+-3d %+-3d %+-3d %+-3d\r\n", j,
 				base_attack_bonus(CLASS_MAGIC_USER, j),
 				base_attack_bonus(CLASS_CLERIC, j),
 				base_attack_bonus(CLASS_THIEF, j),
-				base_attack_bonus(CLASS_WARRIOR, j));
+				base_attack_bonus(CLASS_WARRIOR, j),
+				base_attack_bonus(CLASS_PSION, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -2853,14 +2875,15 @@ ACMD(do_show)
 
   /* show experience tables */
   case 12:
-    len = strlcpy(buf, "LvL - Wi     Cl     Ro     Fi\r\n--------------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "LvL - Wi     Cl     Ro     Fi     Ps\r\n------------------------------------\r\n", sizeof(buf));
 
     for (i = 1; i < LVL_IMMORT; i++) { 
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-6d %-6d %-6d %-6d\r\n", i,  
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-6d %-6d %-6d %-6d %-6d\r\n", i,  
 				level_exp(CLASS_MAGIC_USER, i) - level_exp(CLASS_MAGIC_USER, i - 1),
 				level_exp(CLASS_CLERIC, i) - level_exp(CLASS_CLERIC, i - 1),
 				level_exp(CLASS_THIEF, i) - level_exp(CLASS_THIEF, i - 1),
-				level_exp(CLASS_WARRIOR, i) - level_exp(CLASS_WARRIOR, i - 1));
+				level_exp(CLASS_WARRIOR, i) - level_exp(CLASS_WARRIOR, i - 1),
+				level_exp(CLASS_PSION, i) - level_exp(CLASS_PSION, i - 1));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -2972,6 +2995,10 @@ static struct set_struct {
    { "wis", 		LVL_BUILDER, 	BOTH, 	NUMBER }, /* 55 */
    { "questpoints",     LVL_GOD,        PC,     NUMBER },
    { "questhistory",    LVL_GOD,        PC,   NUMBER },
+   { "race",		LVL_BUILDER, 	PC, 	MISC },
+   { "psp",		LVL_BUILDER, 	PC, 	NUMBER },
+   { "maxpsp",		LVL_BUILDER, 	PC, 	NUMBER }, /* 60 */
+   { "feat",		LVL_GOD, 	PC, 	MISC },
    { "\n", 0, BOTH, MISC }
   };
 
@@ -3360,6 +3387,36 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
     case 56: /* questpoints */
       GET_QUESTPOINTS(vict) = RANGE(0, 100000000);
       break;
+    case 58: /* race */
+      if ((i = parse_race(val_arg)) == RACE_UNDEFINED) {
+        send_to_char(ch, "That is not a race.\r\n");
+        return (0);
+      }
+      set_race(vict, i);
+      affect_total(vict);
+      break;
+    case 59: /* psp */
+      vict->points.psp = RANGE(0, vict->points.max_psp);
+      affect_total(vict);
+      break;
+    case 60: /* maxpsp */
+      vict->points.max_psp = RANGE(0, 5000);
+      affect_total(vict);
+      break;
+    case 61: /* feat */
+      if ((i = find_feat(val_arg)) == FEAT_NONE || feat_table[i].type == FEAT_TYPE_CLASS) {
+        send_to_char(ch, "That is not a feat anyone can be given.\r\n");
+        return (0);
+      }
+      if (!GET_FEAT(vict, i)) {
+        learn_feat(vict, i);
+        send_to_char(ch, "%s now has the %s feat.\r\n", GET_NAME(vict), feat_table[i].name);
+      } else {
+        forget_feat(vict, i);
+        send_to_char(ch, "%s no longer has the %s feat.\r\n", GET_NAME(vict), feat_table[i].name);
+      }
+      affect_total(vict);
+      break;
     case 57: /* questhistory */
       qvnum = atoi(val_arg);
       if (real_quest(qvnum) == NOTHING) {
@@ -3647,7 +3704,9 @@ static struct zcheck_affs {
   {APPLY_SAVE_WILL,   -5,   5, "Will saves"},
   {APPLY_AC_ARMOR,    -5,  13, "armor bonus to AC"},
   {APPLY_AC_SHIELD,   -5,   9, "shield bonus to AC"},
-  {APPLY_AC_NATURAL,  -5,   5, "natural armor bonus to AC"}
+  {APPLY_AC_NATURAL,  -5,   5, "natural armor bonus to AC"},
+  {APPLY_PSP,        -50,  50, "power points"},
+  {APPLY_DR,           0,   5, "damage reduction"}
 };
 
 /* These are ABS() values. */

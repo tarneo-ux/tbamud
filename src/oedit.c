@@ -25,6 +25,7 @@
 #include "fight.h"
 #include "modify.h"
 #include "d20.h"
+#include "psionics.h"
 
 /* local functions */
 static void oedit_setup_new(struct descriptor_data *d);
@@ -415,6 +416,15 @@ static void oedit_disp_weapon_menu(struct descriptor_data *d)
   write_to_output(d, "\r\nEnter weapon type : ");
 }
 
+/* The nearest number to this one that a magic or psionic item can hold. */
+static int item_spell(int number)
+{
+  if (number >= FIRST_POWER)
+    return MIN(number, LAST_POWER);
+
+  return LIMIT(number, 1, NUM_SPELLS);
+}
+
 /* Spell type. */
 static void oedit_disp_spells_menu(struct descriptor_data *d)
 {
@@ -425,6 +435,11 @@ static void oedit_disp_spells_menu(struct descriptor_data *d)
 
   for (counter = 1; counter <= NUM_SPELLS; counter++) {
     write_to_output(d, "%s%2d%s) %s%-20.20s %s", grn, counter, nrm, yel,
+		spell_info[counter].name, !(++columns % 3) ? "\r\n" : "");
+  }
+  /* Dorjes and power stones hold psionic powers. */
+  for (counter = FIRST_POWER; counter <= LAST_POWER; counter++) {
+    write_to_output(d, "%s%3d%s) %s%-20.20s %s", grn, counter, nrm, yel,
 		spell_info[counter].name, !(++columns % 3) ? "\r\n" : "");
   }
   write_to_output(d, "\r\n%sEnter spell choice (-1 for none) : ", nrm);
@@ -1141,7 +1156,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
       if (number == 0 || number == -1)
 	GET_OBJ_VAL(OLC_OBJ(d), 1) = -1;
       else
-	GET_OBJ_VAL(OLC_OBJ(d), 1) = LIMIT(number, 1, NUM_SPELLS);
+	GET_OBJ_VAL(OLC_OBJ(d), 1) = item_spell(number);
 
       oedit_disp_val3_menu(d);
       break;
@@ -1179,7 +1194,8 @@ void oedit_parse(struct descriptor_data *d, char *arg)
 	return;
       }
       min_val = 1;
-      max_val = NUM_SPELLS;
+      number = item_spell(number);
+      max_val = LAST_POWER;
       break;
     case ITEM_WEAPON:
       min_val = 1;
@@ -1219,12 +1235,14 @@ void oedit_parse(struct descriptor_data *d, char *arg)
 	return;
       }
       min_val = 1;
-      max_val = NUM_SPELLS;
+      number = item_spell(number);
+      max_val = LAST_POWER;
       break;
     case ITEM_WAND:
     case ITEM_STAFF:
       min_val = 1;
-      max_val = NUM_SPELLS;
+      number = item_spell(number);
+      max_val = LAST_POWER;
       break;
     case ITEM_WEAPON:
       min_val = 0;

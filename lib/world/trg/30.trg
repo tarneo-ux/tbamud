@@ -5,7 +5,7 @@ Mage Guildguard - 3024~
 * Check the direction the player must go to enter the guild.
 if %direction% == south
   * Stop them if they are not the appropriate class.
-  if %actor.class% != Wizard
+  if %actor.class% != Wizard && %actor.class% != Psion
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -100,7 +100,9 @@ dg_cast 'poison' %actor%
 Stock Magic User~
 0 k 10
 ~
-switch %actor.level%
+* These cases were laid out for thirty levels.
+eval spell_level (%actor.level% * 3 + 4) / 5
+switch %spell_level%
   case 1
   case 2
   case 3

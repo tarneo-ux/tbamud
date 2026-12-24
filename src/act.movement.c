@@ -24,6 +24,7 @@
 #include "fight.h"
 #include "oasis.h" /* for buildwalk */
 #include "d20.h"
+#include "feats.h"
 
 
 /* local only functions */
@@ -112,6 +113,22 @@ static int has_scuba(struct char_data *ch)
       return (1);
 
   return (0);
+}
+
+/* Tell a room that ch is coming or going. Someone sneaking gets past everyone
+ * who does not notice. */
+static void announce_move(struct char_data *ch, const char *message)
+{
+  struct char_data *watcher;
+
+  if (!AFF_FLAGGED(ch, AFF_SNEAK)) {
+    act(message, TRUE, ch, 0, 0, TO_ROOM);
+    return;
+  }
+
+  for (watcher = world[IN_ROOM(ch)].people; watcher; watcher = watcher->next_in_room)
+    if (watcher != ch && !slips_past(ch, watcher, SKILL_SNEAK))
+      act(message, TRUE, ch, 0, watcher, TO_VICT);
 }
 
 /** Move a PC/NPC character from their current location to a new location. This
@@ -256,6 +273,11 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
   /* move points needed is avg. move loss for src and destination sect type */
   need_movement = (movement_loss[SECT(was_in)] +
 		   movement_loss[SECT(going_to)]) / 2;
+  if (has_feat(ch, FEAT_SPEED_OF_THOUGHT) && PSI_FOCUS(ch))
+    need_movement /= 2;
+  if (has_feat(ch, FEAT_RUN))
+    need_movement--;
+  need_movement = MAX(1, need_movement);
 
   /* Move Point Requirement Check */
   if (GET_MOVE(ch) < need_movement && !IS_NPC(ch))
@@ -279,11 +301,8 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
     GET_MOVE(ch) -= need_movement;
 
   /* Generate the leave message and display to others in the was_in room. */
-  if (!AFF_FLAGGED(ch, AFF_SNEAK))
-  {
-    snprintf(leave_message, sizeof(leave_message), "$n leaves %s.", dirs[dir]);
-    act(leave_message, TRUE, ch, 0, 0, TO_ROOM);
-  }
+  snprintf(leave_message, sizeof(leave_message), "$n leaves %s.", dirs[dir]);
+  announce_move(ch, leave_message);
 
   /* An entry or greet trigger can send ch back to its original opponent. */
   begin_pet_combat_action();
@@ -313,8 +332,7 @@ static int enter_room(struct char_data *ch, room_rnum was_in, room_rnum going_to
   }
 
   /* Display arrival information to anyone in the destination room... */
-  if (!AFF_FLAGGED(ch, AFF_SNEAK))
-    act("$n has arrived.", TRUE, ch, 0, 0, TO_ROOM);
+  announce_move(ch, "$n has arrived.");
 
   /* ... and the room description to the character. */
   if (ch->desc != NULL)
@@ -612,7 +630,7 @@ static int ok_pick(struct char_data *ch, obj_vnum keynum, int pickproof, int scm
     return (1);
 
   percent = rand_number(1, 101);
-  skill_lvl = GET_SKILL(ch, SKILL_PICK_LOCK) + 5 * ability_mod(GET_DEX(ch));
+  skill_lvl = skill_chance(ch, SKILL_PICK_LOCK);
 
   if (keynum == NOTHING)
     send_to_char(ch, "Odd - you can't seem to find a keyhole.\r\n");

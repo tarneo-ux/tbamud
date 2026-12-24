@@ -466,7 +466,7 @@ following values:
 8)  NO_MAGIC   - No magic will work here. 
 9)  TUNNEL     - Only one person allowed at one time.
 10) PRIVATE    - Only room for 2 players/mobs i.e. a tunnel or small space.
-11) GODROOM    - Only allows GODS of level 33 or above to goto.
+11) GODROOM    - Only allows GODS of level 53 or above to goto.
 12) HOUSE      - DO NOT USE. Room is a house.       \  automatically
 13) HCRSH      - DO NOT USE. House needs saving.     >    set by 
 14) ATRIUM     - DO NOT USE. The door to a house.   /    hcontrol
@@ -753,7 +753,7 @@ For type S mobs, the type-specific information should be in the following format
 <gold> <experience points> 
 <load position> <default position> <sex> 
 
-Level The level of the monster, from 1 to 34. 
+Level The level of the monster, from 1 to 54. 
 
 THAC0 “To Hit Armor Class 0” – a measure of the ability of the monster to 
 penetrate armor and cause damage, ranging from 0 to 20. Lower numbers mean the 

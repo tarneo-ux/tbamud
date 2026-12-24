@@ -21,6 +21,8 @@
 #include "fight.h"  /* for hit() */
 #include "d20.h"
 #include "quest.h"
+#include "feats.h"
+#include "psionics.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -36,6 +38,13 @@ static void spello(int spl, const char *name, int max_mana, int min_mana,
     int mana_change, int minpos, int targets, int violent, int routines,
     const char *wearoff);
 static int mag_manacost(struct char_data *ch, int spellnum);
+
+/* The metamagic on the spell a player is casting this moment: META_xxx. A
+ * spell from an object or a script has none. */
+int casting_meta = META_NONE;
+
+/* What each multiplies the mana by, in halves. */
+static const int meta_mana[NUM_META] = { 2, 3, 4, 5, 6, 2 };
 
 /* Local (File Scope) Variables */
 struct syllable {
@@ -203,11 +212,20 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
     send_to_char(caster, "This mob is protected.\r\n");
     return (0);
   }
+  if (IS_POWER(spellnum)) {
+    manifest_power(level, caster, cvict, spellnum);
+    return ((cvict && DEAD(cvict)) || DEAD(caster) ? -1 : 1);
+  }
   savetype = spell_save_type(spellnum);
 
-  if (IS_SET(SINFO.routines, MAG_DAMAGE))
-    if (mag_damage(level, caster, cvict, spellnum, savetype) == -1)
+  if (IS_SET(SINFO.routines, MAG_DAMAGE)) {
+    int dealt = mag_damage(level, caster, cvict, spellnum, savetype);
+
+    if (cvict && !DEAD(caster))
+      splash_damage(level, caster, cvict, spellnum, savetype);
+    if (dealt == -1 || DEAD(caster))
       return (-1); /* Successful and target died, don't cast again. */
+  }
 
   if (IS_SET(SINFO.routines, MAG_AFFECTS))
     mag_affects(level, caster, cvict, spellnum, savetype);
@@ -241,6 +259,9 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
 
   if (IS_SET(SINFO.routines, MAG_MANUAL))
     switch (spellnum) {
+    case SPELL_DISPEL_MAGIC:
+      dispel_affects(caster, cvict, level, 0);
+      break;
     case SPELL_CHARM:
       MANUAL_SPELL(spell_charm)
       ;
@@ -309,6 +330,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
   int i, k;
   struct char_data *tch = NULL, *next_tch;
   struct obj_data *tobj = NULL;
+  bool paid = FALSE;
 
   one_argument(argument, arg);
 
@@ -380,12 +402,15 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
       break;
     }
 
-    if (GET_OBJ_VAL(obj, 2) <= 0) {
-      send_to_char(ch, "It seems powerless.\r\n");
-      act("Nothing seems to happen.", FALSE, ch, obj, 0, TO_ROOM);
-      break;
+    /* A dorje can run on its user's own power points. */
+    if (!power_device(ch, obj, GET_OBJ_VAL(obj, 3))) {
+      if (GET_OBJ_VAL(obj, 2) <= 0) {
+        send_to_char(ch, "It seems powerless.\r\n");
+        act("Nothing seems to happen.", FALSE, ch, obj, 0, TO_ROOM);
+        break;
+      }
+      GET_OBJ_VAL(obj, 2)--;
     }
-    GET_OBJ_VAL(obj, 2)--;
     WAIT_STATE(ch, PULSE_VIOLENCE);
     use_action(ch);
     if (GET_OBJ_VAL(obj, 0))
@@ -405,8 +430,15 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
     } else
       tch = ch;
 
-    act("You recite $p which dissolves.", TRUE, ch, obj, 0, TO_CHAR);
-    if (obj->action_description)
+    /* So can a power stone, which then lasts for another time. */
+    if (power_device(ch, obj, GET_OBJ_VAL(obj, 1)))
+      paid = TRUE;
+    else
+      act(IS_POWER(GET_OBJ_VAL(obj, 1)) ? "You drain $p, which crumbles." :
+          "You recite $p which dissolves.", TRUE, ch, obj, 0, TO_CHAR);
+    if (IS_POWER(GET_OBJ_VAL(obj, 1)))
+      act("$n gazes into $p.", FALSE, ch, obj, NULL, TO_ROOM);
+    else if (obj->action_description)
       act(obj->action_description, FALSE, ch, obj, tch, TO_ROOM);
     else
       act("$n recites $p.", FALSE, ch, obj, NULL, TO_ROOM);
@@ -418,7 +450,7 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
           CAST_SCROLL) <= 0)
         break;
 
-    if (obj != NULL)
+    if (obj != NULL && !paid)
       extract_obj(obj);
     break;
   case ITEM_POTION:
@@ -451,21 +483,33 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
   end_rescue_action();
 }
 
+/* The SRD's DC for casting on the defensive is 15 and the level of the spell.
+ * Spells here have no such level. */
+#define DEFENSIVE_CASTING_DC 15
+
 /* Casting with an enemy at your throat gives them a free attack, and a wound
  * can cost the spell. TRUE if it did, or if the caster or the target is gone. */
-static bool casting_disrupted(struct char_data *ch, struct char_data *tch)
+bool casting_disrupted(struct char_data *ch, struct char_data *tch, int bonus, bool power)
 {
   room_rnum room = IN_ROOM(ch);
   bool target_here = (tch && IN_ROOM(tch) == room);
-  int taken = provoke_attacks(ch);
+  int taken;
 
-  if (taken < 0 || (tch && DEAD(tch)) || (target_here && IN_ROOM(tch) != room))
-    return (TRUE);
-  if (taken == 0 || concentration_check(ch, taken))
+  /* Casting on the defensive, which the SRD leaves to the caster: with a cool
+   * enough head there is no opening. Failing it only leaves the opening. */
+  if (concentration_check(ch, DEFENSIVE_CASTING_DC - 10, bonus))
     return (FALSE);
 
-  send_to_char(ch, "The blow breaks your concentration, and the spell is lost!\r\n");
-  act("$n's spell falters and is lost.", TRUE, ch, 0, 0, TO_ROOM);
+  taken = provoke_attacks(ch);
+  if (taken < 0 || (tch && DEAD(tch)) || (target_here && IN_ROOM(tch) != room))
+    return (TRUE);
+  if (taken == 0 || concentration_check(ch, taken, bonus))
+    return (FALSE);
+
+  send_to_char(ch, "The blow breaks your concentration, and the %s is lost!\r\n",
+      power ? "power" : "spell");
+  act(power ? "$n falters, and the hum in the air dies." : "$n's spell falters and is lost.",
+      TRUE, ch, 0, 0, TO_ROOM);
   return (TRUE);
 }
 
@@ -521,7 +565,7 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   }
   /* A player's was settled in do_cast(), before any mana was spent. */
   if (IS_NPC(ch)) {
-    if (casting_disrupted(ch, tch))
+    if (casting_disrupted(ch, tch, 0, FALSE))
       return (0);
     use_action(ch);
   }
@@ -534,6 +578,68 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   return result;
 }
 
+/* Find what a spell or power is aimed at. t is what was typed after its name,
+ * or NULL. FALSE, with the reason sent to ch, if there is nothing suitable. */
+bool find_magic_target(struct char_data *ch, int spellnum, char *t, struct char_data **tch,
+    struct obj_data **tobj, const char *what)
+{
+  char name[MAX_INPUT_LENGTH], *n = name;
+  int number, i, targets = SINFO.targets;
+
+  *tch = NULL;
+  *tobj = NULL;
+  one_argument(t ? t : "", name);
+
+  /* Copy target to global cast_arg2, for use in spells like locate object */
+  strcpy(cast_arg2, name);
+
+  if (IS_SET(targets, TAR_IGNORE))
+    return TRUE;
+
+  if (*name) {
+    number = get_number(&n);
+    if (!*tch && IS_SET(targets, TAR_CHAR_ROOM))
+      *tch = get_char_vis(ch, n, &number, FIND_CHAR_ROOM);
+    if (!*tch && IS_SET(targets, TAR_CHAR_WORLD))
+      *tch = get_char_vis(ch, n, &number, FIND_CHAR_WORLD);
+    if (!*tch && IS_SET(targets, TAR_OBJ_INV))
+      *tobj = get_obj_in_list_vis(ch, n, &number, ch->carrying);
+    if (!*tch && !*tobj && IS_SET(targets, TAR_OBJ_EQUIP))
+      for (i = 0; !*tobj && i < NUM_WEARS; i++)
+        if (GET_EQ(ch, i) && isname(n, GET_EQ(ch, i)->name))
+          *tobj = GET_EQ(ch, i);
+    if (!*tch && !*tobj && IS_SET(targets, TAR_OBJ_ROOM))
+      *tobj = get_obj_in_list_vis(ch, n, &number, world[IN_ROOM(ch)].contents);
+    if (!*tch && !*tobj && IS_SET(targets, TAR_OBJ_WORLD))
+      *tobj = get_obj_vis(ch, n, &number);
+  } else {
+    if (IS_SET(targets, TAR_FIGHT_SELF) && FIGHTING(ch))
+      *tch = ch;
+    if (!*tch && IS_SET(targets, TAR_FIGHT_VICT))
+      *tch = FIGHTING(ch);
+    /* if no target specified, and the spell isn't violent, default to self */
+    if (!*tch && IS_SET(targets, TAR_CHAR_ROOM) && !SINFO.violent)
+      *tch = ch;
+    if (!*tch) {
+      send_to_char(ch, "Upon %s should you %s?\r\n",
+          IS_SET(targets, TAR_OBJ_ROOM | TAR_OBJ_INV | TAR_OBJ_WORLD | TAR_OBJ_EQUIP) ?
+              "what" : "whom", what);
+      return FALSE;
+    }
+  }
+
+  if (!*tch && !*tobj) {
+    send_to_char(ch, "You cannot find anyone or anything like that here.\r\n");
+    return FALSE;
+  }
+  if (*tch == ch && SINFO.violent) {
+    send_to_char(ch, "You shouldn't do that to yourself -- could be bad for your health!\r\n");
+    return FALSE;
+  }
+
+  return TRUE;
+}
+
 /* do_cast is the entry point for PC-casted spells.  It parses the arguments,
  * determines the spell number and finds a target, throws the die to see if
  * the spell can be cast, checks for sufficient mana and subtracts it, and
@@ -542,7 +648,8 @@ ACMD(do_cast) {
   struct char_data *tch = NULL;
   struct obj_data *tobj = NULL;
   char *s, *t;
-  int number, mana, spellnum, i, target = 0;
+  int mana, spellnum, meta;
+  bool quick;
 
   if (IS_NPC(ch))
     return;
@@ -571,6 +678,10 @@ ACMD(do_cast) {
     send_to_char(ch, "Cast what?!?\r\n");
     return;
   }
+  if (IS_POWER(spellnum)) {
+    send_to_char(ch, "That is a psionic power, not a spell. See 'manifest'.\r\n");
+    return;
+  }
   if (GET_LEVEL(ch) < SINFO.min_level[(int) GET_CLASS(ch)]) {
     send_to_char(ch, "You do not know that spell!\r\n");
     return;
@@ -579,110 +690,50 @@ ACMD(do_cast) {
     send_to_char(ch, "You are unfamiliar with that spell.\r\n");
     return;
   }
-  /* Find the target */
-  if (t != NULL) {
-    char arg[MAX_INPUT_LENGTH];
+  if (!find_magic_target(ch, spellnum, t, &tch, &tobj, "cast that"))
+    return;
 
-    strlcpy(arg, t, sizeof(arg));
-    one_argument(arg, t);
-    skip_spaces(&t);
-
-    /* Copy target to global cast_arg2, for use in spells like locate object */
-    strcpy(cast_arg2, t);
-  }
-  if (IS_SET(SINFO.targets, TAR_IGNORE)) {
-    target = TRUE;
-  } else if (t != NULL && *t) {
-    number = get_number(&t);
-    if (!target && (IS_SET(SINFO.targets, TAR_CHAR_ROOM))) {
-      if ((tch = get_char_vis(ch, t, &number, FIND_CHAR_ROOM)) != NULL)
-        target = TRUE;
-    }
-    if (!target && IS_SET(SINFO.targets, TAR_CHAR_WORLD))
-      if ((tch = get_char_vis(ch, t, &number, FIND_CHAR_WORLD)) != NULL)
-        target = TRUE;
-
-    if (!target && IS_SET(SINFO.targets, TAR_OBJ_INV))
-      if ((tobj = get_obj_in_list_vis(ch, t, &number, ch->carrying)) != NULL)
-        target = TRUE;
-
-    if (!target && IS_SET(SINFO.targets, TAR_OBJ_EQUIP)) {
-      for (i = 0; !target && i < NUM_WEARS; i++)
-        if (GET_EQ(ch, i) && isname(t, GET_EQ(ch, i)->name)) {
-          tobj = GET_EQ(ch, i);
-          target = TRUE;
-        }
-    }
-    if (!target && IS_SET(SINFO.targets, TAR_OBJ_ROOM))
-      if ((tobj = get_obj_in_list_vis(ch, t, &number,
-          world[IN_ROOM(ch)].contents)) != NULL)
-        target = TRUE;
-
-    if (!target && IS_SET(SINFO.targets, TAR_OBJ_WORLD))
-      if ((tobj = get_obj_vis(ch, t, &number)) != NULL)
-        target = TRUE;
-
-  } else { /* if target string is empty */
-    if (!target && IS_SET(SINFO.targets, TAR_FIGHT_SELF))
-      if (FIGHTING(ch) != NULL) {
-        tch = ch;
-        target = TRUE;
-      }
-    if (!target && IS_SET(SINFO.targets, TAR_FIGHT_VICT))
-      if (FIGHTING(ch) != NULL) {
-        tch = FIGHTING(ch);
-        target = TRUE;
-      }
-    /* if no target specified, and the spell isn't violent, default to self */
-    if (!target && IS_SET(SINFO.targets, TAR_CHAR_ROOM) && !SINFO.violent) {
-      tch = ch;
-      target = TRUE;
-    }
-    if (!target) {
-      send_to_char(ch, "Upon %s should the spell be cast?\r\n",
-          IS_SET(SINFO.targets, TAR_OBJ_ROOM | TAR_OBJ_INV | TAR_OBJ_WORLD | TAR_OBJ_EQUIP) ?
-              "what" : "who");
-      return;
-    }
-  }
-
-  if (target && (tch == ch) && SINFO.violent) {
-    send_to_char(ch, "You shouldn't cast that on yourself -- could be bad for your health!\r\n");
+  meta = GET_METAMAGIC(ch);
+  if (!has_feat(ch, meta_feat(ch, meta, FALSE)))
+    meta = META_NONE;
+  quick = (meta == META_QUICKEN);
+  if (quick && FIGHTING(ch) && ch->char_specials.quickened) {
+    send_to_char(ch, "You can only do one quickened thing in a round.\r\n");
     return;
   }
-  if (!target) {
-    send_to_char(ch, "Cannot find the target of your spell!\r\n");
-    return;
-  }
-  mana = mag_manacost(ch, spellnum);
+
+  mana = mag_manacost(ch, spellnum) * meta_mana[meta] / 2;
   if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT)) {
     send_to_char(ch, "You haven't the energy to cast that spell!\r\n");
     return;
   }
 
-  if (casting_disrupted(ch, tch)) {
+  if (!quick && casting_disrupted(ch, tch, has_feat(ch, FEAT_COMBAT_CASTING) ? 4 : 0, FALSE)) {
     WAIT_STATE(ch, PULSE_VIOLENCE);
     if (mana > 0)
       GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - (mana / 2)));
     return;
   }
-  use_action(ch);
+  if (quick)
+    ch->char_specials.quickened = TRUE;
+  else {
+    use_action(ch);
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+  }
 
   /* You throws the dice and you takes your chances.. 101% is total failure */
   if (rand_number(0, 101) > GET_SKILL(ch, spellnum)) {
-    WAIT_STATE(ch, PULSE_VIOLENCE);
     if (!tch || !skill_message(0, ch, tch, spellnum))
       send_to_char(ch, "You lost your concentration!\r\n");
     if (mana > 0)
       GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - (mana / 2)));
     if (SINFO.violent && tch && IS_NPC(tch))
     hit(tch, ch, TYPE_UNDEFINED);
-  } else { /* cast spell returns 1 on success; subtract mana & set waitstate */
-    if (cast_spell(ch, tch, tobj, spellnum)) {
-      WAIT_STATE(ch, PULSE_VIOLENCE);
-      if (mana > 0)
-        GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
-    }
+  } else { /* cast spell returns 1 on success; subtract mana */
+    casting_meta = meta;
+    if (cast_spell(ch, tch, tobj, spellnum) && mana > 0)
+      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+    casting_meta = META_NONE;
   }
 }
 
@@ -810,7 +861,7 @@ void mag_assign_spells(void) {
   TAR_IGNORE, FALSE, MAG_SUMMONS, NULL);
 
   spello(SPELL_COLOR_SPRAY, "color spray", 30, 15, 3, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+  TAR_IGNORE, TRUE, MAG_AREAS, "You can see again.");
 
   spello(SPELL_CONTROL_WEATHER, "control weather", 75, 25, 5, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_MANUAL, NULL);
@@ -861,11 +912,15 @@ void mag_assign_spells(void) {
   spello(SPELL_EARTHQUAKE, "earthquake", 40, 25, 3, POS_FIGHTING,
   TAR_IGNORE, TRUE, MAG_AREAS, NULL);
 
+  spello(SPELL_DISPEL_MAGIC, "dispel magic", 40, 25, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_MANUAL, NULL);
+
   spello(SPELL_ENCHANT_WEAPON, "enchant weapon", 150, 100, 10, POS_STANDING,
   TAR_OBJ_INV, FALSE, MAG_MANUAL, NULL);
 
   spello(SPELL_ENERGY_DRAIN, "energy drain", 40, 25, 1, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE | MAG_MANUAL, NULL);
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE | MAG_MANUAL, 
+      "You feel less drained.");
 
   spello(SPELL_GROUP_ARMOR, "group armor", 50, 30, 2, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_GROUPS, NULL);
@@ -921,6 +976,9 @@ void mag_assign_spells(void) {
   spello(SPELL_SANCTUARY, "sanctuary", 110, 85, 5, POS_STANDING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The white aura around your body fades.");
 
+  spello(SPELL_SEARING_LIGHT, "searing light", 30, 15, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+
   spello(SPELL_SENSE_LIFE, "sense life", 20, 10, 2, POS_STANDING,
   TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS,
       "You feel less aware of your surroundings.");
@@ -969,5 +1027,13 @@ void mag_assign_spells(void) {
   skillo(SKILL_TRACK, "track");
   skillo(SKILL_WHIRLWIND, "whirlwind");
   skillo(SKILL_BANDAGE, "bandage");
+  skillo(SKILL_TRIP, "trip");
+  skillo(SKILL_DISARM, "disarm");
+  skillo(SKILL_GRAPPLE, "grapple");
+  skillo(SKILL_AUTOHYPNOSIS, "autohypnosis");
+  skillo(SKILL_PSICRAFT, "psicraft");
+  skillo(SKILL_USE_PSIONIC_DEVICE, "use psionic device");
+
+  assign_powers();
 }
 

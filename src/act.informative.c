@@ -30,6 +30,9 @@
 #include "asciimap.h"
 #include "quest.h"
 #include "d20.h"
+#include "feats.h"
+#include "psionics.h"
+#include "race.h"
 
 /* prototypes of local functions */
 /* do_diagnose utility functions */
@@ -962,14 +965,14 @@ static void score_combat(struct char_data *ch)
   score_part(parts, sizeof(parts), "base", char_base_attack(ch));
   score_part(parts, sizeof(parts), "Str", str);
   score_part(parts, sizeof(parts), "size", size);
-  score_part(parts, sizeof(parts), "other", GET_HITROLL(ch));
+  score_part(parts, sizeof(parts), "other", attack_bonus(ch) - char_base_attack(ch) - str - size);
   score_number(ch, "Attack", num, parts);
 
   score_ability(ch, ABIL_INT);
   *parts = '\0';
-  snprintf(num, sizeof(num), "%+d", str + GET_DAMROLL(ch));
+  snprintf(num, sizeof(num), "%+d", damage_bonus(ch));
   score_part(parts, sizeof(parts), "Str", str);
-  score_part(parts, sizeof(parts), "other", GET_DAMROLL(ch));
+  score_part(parts, sizeof(parts), "other", damage_bonus(ch) - str);
   score_number(ch, "Damage", num, parts);
 
   score_ability(ch, ABIL_WIS);
@@ -988,7 +991,7 @@ static void score_combat(struct char_data *ch)
   if (weapon && GET_OBJ_TYPE(weapon) == ITEM_WEAPON) {
     size_t len = strlen(parts);
     snprintf(parts + len, sizeof(parts) - len, ", critical %s",
-        crit_type_name(GET_OBJ_VAL(weapon, 0)));
+        crit_type_name(weapon_crit_type(ch, weapon)));
   }
   snprintf(num, sizeof(num), "%d", attacks_per_round(ch));
   send_to_char(ch, "%28s", "");
@@ -999,6 +1002,7 @@ ACMD(do_score)
 {
   struct time_info_data playing_time;
   char class_name[64], srd[32] = "";
+  int dr;
 
   if (IS_NPC(ch))
     return;
@@ -1008,15 +1012,16 @@ ACMD(do_score)
     snprintf(srd, sizeof(srd), " (SRD level %d)", effective_level(GET_LEVEL(ch)));
 
   send_to_char(ch, SCORE_RULE " %s %s\r\n", GET_NAME(ch), GET_TITLE(ch));
-  send_to_char(ch, " Level %d %s%s, %s, %d years old, alignment %d\r\n" SCORE_RULE,
-      GET_LEVEL(ch), class_name, srd, size_names[GET_SIZE(ch) - SIZE_FINE],
+  send_to_char(ch, " Level %d %s %s%s, %s, %d years old, alignment %d\r\n" SCORE_RULE,
+      GET_LEVEL(ch), race_name(ch), class_name, srd, size_names[GET_SIZE(ch) - SIZE_FINE],
       GET_AGE(ch), GET_ALIGNMENT(ch));
 
   score_combat(ch);
 
-  send_to_char(ch, SCORE_RULE " Hit points %s%d/%d%s   Mana %s%d/%d%s   Movement %s%d/%d%s\r\n",
+  send_to_char(ch, SCORE_RULE " Hit points %s%d/%d%s   Mana %s%d/%d%s   Power points %s%d/%d%s   Movement %s%d/%d%s\r\n",
       CCGRN(ch, C_NRM), GET_HIT(ch), GET_MAX_HIT(ch), CCNRM(ch, C_NRM),
       CCGRN(ch, C_NRM), GET_MANA(ch), GET_MAX_MANA(ch), CCNRM(ch, C_NRM),
+      CCGRN(ch, C_NRM), GET_PSP(ch), GET_MAX_PSP(ch), CCNRM(ch, C_NRM),
       CCGRN(ch, C_NRM), GET_MOVE(ch), GET_MAX_MOVE(ch), CCNRM(ch, C_NRM));
 
   send_to_char(ch, " Experience %d", GET_EXP(ch));
@@ -1097,6 +1102,14 @@ ACMD(do_score)
     send_to_char(ch, "You are floating.\r\n");
     break;
   }
+
+  if (PSI_FOCUS(ch))
+    send_to_char(ch, "You are psionically focused.\r\n");
+  if ((dr = damage_reduction(ch)) > 0)
+    send_to_char(ch, "You shrug off %d damage from every blow.\r\n", dr);
+  if (GET_LEVEL(ch) < LVL_IMMORT &&
+      (feats_unspent(ch) || powers_unspent(ch) || ability_raises_unspent(ch)))
+    send_to_char(ch, "You have feats, powers or ability points to choose: see 'train'.\r\n");
 
   if (GET_COND(ch, DRUNK) > 10)
     send_to_char(ch, "You are intoxicated.\r\n");
@@ -1539,9 +1552,9 @@ ACMD(do_who)
           CCNRM(ch, C_SPR), ((!(++num_can_see % 4)) ? "\r\n" : ""));
       } else {
         num_can_see++;
-        send_to_char(ch, "%s[%2d %s] %s%s%s%s",
+        send_to_char(ch, "%s[%2d %s %s] %s%s%s%s",
             (GET_LEVEL(tch) >= LVL_IMMORT ? CCYEL(ch, C_SPR) : ""),
-            GET_LEVEL(tch), CLASS_ABBR(tch),
+            GET_LEVEL(tch), race_abbrev(tch), CLASS_ABBR(tch),
             GET_NAME(tch), (*GET_TITLE(tch) ? " " : ""), GET_TITLE(tch),
             CCNRM(ch, C_SPR));
 
@@ -2740,7 +2753,7 @@ ACMD(do_whois)
                    (victim->player.title ? victim->player.title : ""), buf);
 
   sprinttype (victim->player.chclass, pc_class_types, buf, sizeof(buf));
-  send_to_char(ch, "Class: %s\r\n", buf);
+  send_to_char(ch, "Race: %s\r\nClass: %s\r\n", race_name(victim), buf);
 
   send_to_char(ch, "Level: %d\r\n", GET_LEVEL(victim));
 

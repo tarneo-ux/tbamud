@@ -175,6 +175,22 @@ int save_config(IDXTYPE nowhere) { (void)nowhere; return FALSE; }
 int save_quests(zone_rnum zone_num) { (void)zone_num; return FALSE; }
 int save_triggers(zone_rnum zrnum) { (void)zrnum; return FALSE; }
 
+/* What load_char() and save_char() call for characters with equipment, affects,
+ * quests and triggers. None of these characters have any. */
+struct index_data **trig_index = NULL;
+trig_rnum real_trigger(trig_vnum vnum) { (void)vnum; return NOTHING; }
+trig_data *read_trigger(int nr) { (void)nr; return NULL; }
+void add_trigger(struct script_data *sc, trig_data *t, int loc) { (void)sc; (void)t; (void)loc; }
+void read_saved_vars_ascii(FILE *file, struct char_data *ch, int count) { (void)file; (void)ch; (void)count; }
+void save_char_vars_ascii(FILE *file, struct char_data *ch) { (void)file; (void)ch; }
+void add_completed_quest(struct char_data *ch, qst_vnum vnum) { (void)ch; (void)vnum; }
+void affect_to_char(struct char_data *ch, struct affected_type *af) { (void)ch; (void)af; }
+void affect_remove(struct char_data *ch, struct affected_type *af) { (void)ch; (void)af; }
+void equip_char(struct char_data *ch, struct obj_data *obj, int pos) { (void)ch; (void)obj; (void)pos; }
+struct obj_data *unequip_char(struct char_data *ch, int pos) { (void)ch; (void)pos; return NULL; }
+char *fread_string(FILE *fl, const char *error) { (void)fl; (void)error; return NULL; }
+int level_exp(int chclass, int level) { (void)chclass; return 250 * level * (level - 1); }
+
 struct index_spec {
   long id;
   const char *name;
@@ -663,6 +679,128 @@ static void test_failed_install_preserves_existing_index_and_retries(void)
   assert_table_matches(updated_names, updated_ids, ARRAY_LEN(updated_names));
 }
 
+/* A player file for "alice", from the lines given. */
+static void write_player_file(const char *text)
+{
+  char filename[MAX_STRING_LENGTH];
+  FILE *fp;
+
+  TEST_ASSERT_TRUE(get_filename(filename, sizeof(filename), PLR_FILE, "alice"));
+  fp = fopen(filename, "w");
+  TEST_ASSERT_NOT_NULL(fp);
+  TEST_ASSERT_TRUE(fputs(text, fp) >= 0);
+  TEST_ASSERT_EQUAL_INT(0, fclose(fp));
+}
+
+static void load_alice(struct char_data *ch, struct player_special_data *player)
+{
+  memset(ch, 0, sizeof(*ch));
+  memset(player, 0, sizeof(*player));
+  ch->player_specials = player;
+  TEST_ASSERT_EQUAL_INT(0, load_char("alice", ch));
+}
+
+/* Before there were 50 mortal levels, 31 to 34 were the immortals. */
+static void test_old_immortals_stay_immortal(void)
+{
+  const struct index_spec spec = { 1, "alice", 34, 0, 1000 };
+  struct char_data ch;
+  struct player_special_data player;
+
+  load_specs(&spec, 1, FALSE);
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, player_table[0].level);
+
+  /* The index was saved, so reading it again changes nothing more. */
+  free_player_index();
+  build_player_index();
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, player_table[0].level);
+
+  write_player_file("Name: Alice\nLevl: 34\nInvs: 31\nWis : 25\nCon : 25\nExp : 7000000\n");
+  load_alice(&ch, &player);
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(LVL_IMMORT, GET_INVIS_LEV(&ch));
+  TEST_ASSERT_EQUAL_INT(RACE_HUMAN, GET_RACE(&ch));
+  free(ch.player.name);
+}
+
+static void test_old_mortals_keep_their_level_and_gain_power_points(void)
+{
+  const struct index_spec spec = { 1, "alice", 20, 0, 1000 };
+  struct char_data ch;
+  struct player_special_data player;
+
+  load_specs(&spec, 1, FALSE);
+  TEST_ASSERT_EQUAL_INT(20, player_table[0].level);
+
+  write_player_file("Name: Alice\nLevl: 20\nWis : 10\nCon : 10\nHit : 90/100\n");
+  load_alice(&ch, &player);
+  TEST_ASSERT_EQUAL_INT(20, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(100, GET_MAX_HIT(&ch));
+  TEST_ASSERT_EQUAL_INT(20 * psp_per_level(&ch), GET_MAX_PSP(&ch));
+  TEST_ASSERT_EQUAL_INT(GET_MAX_PSP(&ch), GET_PSP(&ch));
+  free(ch.player.name);
+}
+
+/* Level 32 is a mortal's level now, and must not be mistaken for an old one. */
+static void test_new_mortals_of_old_immortal_levels_are_left_alone(void)
+{
+  const struct index_spec spec = { 1, "alice", 10, 0, 1000 };
+  struct char_data ch;
+  struct player_special_data player;
+
+  load_specs(&spec, 1, FALSE);
+  write_player_file("Vers: 2\nName: Alice\nRace: 6\nLevl: 32\nPsp : 7/40\n"
+                    "AbRs: 2\nFeat:\n1 1\n22 3\n0 0\nExp : 250000\n");
+  player_table[0].level = 32;
+  save_player_index();
+  free_player_index();
+  build_player_index();
+  TEST_ASSERT_EQUAL_INT(32, player_table[0].level);
+
+  load_alice(&ch, &player);
+  TEST_ASSERT_EQUAL_INT(32, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(RACE_HALFLING, GET_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(7, GET_PSP(&ch));
+  TEST_ASSERT_EQUAL_INT(40, GET_MAX_PSP(&ch));
+  TEST_ASSERT_EQUAL_INT(2, GET_ABILITY_RAISES(&ch));
+  TEST_ASSERT_EQUAL_INT(1, GET_FEAT(&ch, FEAT_POWER_ATTACK));
+  TEST_ASSERT_EQUAL_INT(3, GET_FEAT(&ch, FEAT_TOUGHNESS));
+  TEST_ASSERT_EQUAL_INT(0, GET_FEAT(&ch, FEAT_DODGE));
+  free(ch.player.name);
+}
+
+/* What load_char() reads is what save_char() writes. */
+static void test_race_feats_and_power_points_are_saved(void)
+{
+  const struct index_spec spec = { 1, "alice", 10, 0, 1000 };
+  struct char_data ch;
+  struct player_special_data player;
+
+  load_specs(&spec, 1, FALSE);
+  write_player_file("Vers: 2\nName: Alice\nLevl: 10\n");
+  load_alice(&ch, &player);
+  GET_PFILEPOS(&ch) = 0;
+  GET_RACE(&ch) = RACE_GNOME;
+  GET_LEVEL(&ch) = 33;
+  GET_PSP(&ch) = 12;
+  GET_MAX_PSP(&ch) = 60;
+  GET_ABILITY_RAISES(&ch) = 3;
+  GET_FEAT(&ch, FEAT_DODGE) = 1;
+  GET_FEAT(&ch, FEAT_PSIONIC_TALENT) = 2;
+  save_char(&ch);
+  free(ch.player.name);
+
+  load_alice(&ch, &player);
+  TEST_ASSERT_EQUAL_INT(33, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(RACE_GNOME, GET_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(12, GET_PSP(&ch));
+  TEST_ASSERT_EQUAL_INT(60, GET_MAX_PSP(&ch));
+  TEST_ASSERT_EQUAL_INT(3, GET_ABILITY_RAISES(&ch));
+  TEST_ASSERT_EQUAL_INT(1, GET_FEAT(&ch, FEAT_DODGE));
+  TEST_ASSERT_EQUAL_INT(2, GET_FEAT(&ch, FEAT_PSIONIC_TALENT));
+  free(ch.player.name);
+}
+
 int main(void)
 {
   char cwd[4096], scratch[4096];
@@ -703,6 +841,10 @@ int main(void)
   RUN_TEST(test_failed_terminator_fflush_and_fclose_preserve_existing_index);
   RUN_TEST(test_failed_open_temp_preserves_existing_index);
   RUN_TEST(test_failed_install_preserves_existing_index_and_retries);
+  RUN_TEST(test_old_immortals_stay_immortal);
+  RUN_TEST(test_old_mortals_keep_their_level_and_gain_power_points);
+  RUN_TEST(test_new_mortals_of_old_immortal_levels_are_left_alone);
+  RUN_TEST(test_race_feats_and_power_points_are_saved);
   status = UNITY_END();
 
   if (test_rmdir("plrfiles/A-E") || test_rmdir("plrfiles") ||

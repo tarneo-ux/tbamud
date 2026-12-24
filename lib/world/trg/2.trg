@@ -41,7 +41,7 @@ c~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * Allow a magic user to cast fireshield, but only twice.
 if %cmd.mudcommand% == cast && fireshield /= %arg%
-  if %actor.class% == Wizard
+  if %actor.class% == Wizard || %actor.class% == Psion
     %echoaround% %actor% %self.shortdesc% that %actor.name% is wearing glows brightly for a moment.
     %send% %actor% Your %self.shortdesc% glows brightly for a moment.
     dg_cast 'armor' %actor%
@@ -300,7 +300,7 @@ Holiday Decorations by Interior Design - M218~
 decorate~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * A trigger to make decorating for holidays easier. Just say "decorate <holiday>"
-if %actor.level% > 31
+if %actor.level% > 51
   switch %speech.cdr%
     case christmas
       say decorating for Christmas, how fun

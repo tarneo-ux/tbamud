@@ -13,7 +13,7 @@ A expensive silk sash lies here waiting for you.~
 ~
 9 bkq 0 0 0 al 0 0 0 0 0 0 0
 2 0 0 0
-4 1000 0 18
+4 1000 0 30
 A
 19 2
 A
@@ -25,7 +25,7 @@ A stained shirt lies here folded nicely.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
-3 500 0 10
+3 500 0 16
 A
 12 5
 A
@@ -37,7 +37,7 @@ A shiny topaz ring was left here.~
 ~
 11 0 0 0 0 abo 0 0 0 0 0 0 0
 0 0 0 0
-1 500 0 12
+1 500 0 20
 A
 12 10
 A
@@ -49,7 +49,7 @@ A pair of shiny black shoes are on the ground.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 5 0 0 0
-5 12 0 11
+5 12 0 18
 E
 shoes shiny pair black~
    These shoes are perfectly spotless, meticulously kept clean by someone with a
@@ -70,7 +70,7 @@ A dusty lantern lies tipped over on the ground.~
 ~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
-6 10 0 17
+6 10 0 28
 A
 2 1
 A
@@ -82,7 +82,7 @@ A pair of gold sandals are buried under some dirt.~
 ~
 11 0 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 10
+2 10 0 16
 A
 14 15
 A
@@ -116,7 +116,7 @@ A small piece of jewelry is on the ground.~
 ~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-5 100 0 13
+5 100 0 21
 E
 locket golden~
    You try and try to prise this thing open, but it will not budge.
@@ -134,7 +134,7 @@ A pile of cloth is on the ground.~
 ~
 11 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-5 200 0 11
+5 200 0 18
 E
 sash cloth embroidered~
    Woven from the finest silk, this was obviously made for a woman of stature.
@@ -151,7 +151,7 @@ A dark pile of cloth is crumpled in the corner.~
 ~
 9 f 0 0 0 ak 0 0 0 0 0 0 0
 6 0 0 0
-5 10 0 15
+5 10 0 25
 A
 2 2
 A
@@ -165,7 +165,7 @@ A deadly stiletto stands upright between two stones.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 3 11
-1 50 0 20
+1 50 0 33
 A
 1 1
 A
@@ -177,7 +177,7 @@ It looks as if the floor has wrinkles.~
 ~
 9 bf 0 0 0 ak 0 0 0 0 0 0 0
 7 0 0 0
-10 1 0 15
+10 1 0 25
 E
 cape blending~
    This wonderful cape can camouflage you in almost any setting.

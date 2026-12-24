@@ -145,7 +145,7 @@ ASPELL(spell_summon)
   }
 
   if (MOB_FLAGGED(victim, MOB_NOSUMMON) ||
-      (IS_NPC(victim) && saving_throw(victim, SAVE_WILL, spell_save_dc(ch, level)))) {
+      (IS_NPC(victim) && saving_throw_vs(victim, SAVE_WILL, spell_save_dc(ch, level), SPELL_SUMMON))) {
     send_to_char(ch, "%s", SUMMON_FAIL);
     return;
   }
@@ -273,7 +273,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You fail - shouldn't be doing it anyway.\r\n");
   else if (circle_follow(victim, ch))
     send_to_char(ch, "Sorry, following in circles is not allowed.\r\n");
-  else if (saving_throw(victim, SAVE_WILL, spell_save_dc(ch, level)))
+  else if (saving_throw_vs(victim, SAVE_WILL, spell_save_dc(ch, level), SPELL_CHARM))
     send_to_char(ch, "Your victim resists!\r\n");
   else {
     if (victim->master)
@@ -377,7 +377,7 @@ ASPELL(spell_identify)
 	      age(victim)->day, age(victim)->hours);
     send_to_char(ch, "Height %d cm, Weight %d pounds\r\n", GET_HEIGHT(victim), GET_WEIGHT(victim));
     send_to_char(ch, "Level: %d, Hits: %d, Mana: %d\r\n", GET_LEVEL(victim), GET_HIT(victim), GET_MANA(victim));
-    send_to_char(ch, "AC: %d, Attack bonus: %+d, Damage bonus: %+d\r\n", compute_armor_class(victim), attack_bonus(victim), ability_mod(GET_STR(victim)) + GET_DAMROLL(victim));
+    send_to_char(ch, "AC: %d, Attack bonus: %+d, Damage bonus: %+d\r\n", compute_armor_class(victim), attack_bonus(victim), damage_bonus(victim));
     send_to_char(ch, "Str: %d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
 	GET_STR(victim), GET_INT(victim),
 	GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_CHA(victim));
@@ -405,10 +405,10 @@ ASPELL(spell_enchant_weapon)
   SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_MAGIC);
 
   obj->affected[0].location = APPLY_HITROLL;
-  obj->affected[0].modifier = 1 + (level >= 18);
+  obj->affected[0].modifier = 1 + (level >= 30);
 
   obj->affected[1].location = APPLY_DAMROLL;
-  obj->affected[1].modifier = 1 + (level >= 20);
+  obj->affected[1].modifier = 1 + (level >= 34);
 
   if (IS_GOOD(ch)) {
     SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_ANTI_EVIL);

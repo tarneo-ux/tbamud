@@ -108,7 +108,7 @@ A simple wooden lute has been left here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-3 25 0 11 0
+3 25 0 18 0
 A
 3 2
 #32513
@@ -149,7 +149,7 @@ the Great Tome of Adventures~
 A large tome rests face down on the ground.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-10 -1 -1 -1
+16 -1 -1 -1
 19 200 0 1 0
 #32518
 tether monkey throat small~
@@ -158,7 +158,7 @@ A small throat tether has been thrown to the ground.~
 ~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-3 20 0 11 0
+3 20 0 18 0
 A
 2 2
 #32519
@@ -168,7 +168,7 @@ A set of tiny symbols lie left on the ground.~
 ~
 12 0 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 10 0
+2 10 0 16 0
 A
 13 15
 #32520
@@ -177,7 +177,7 @@ a glowing fortune~
 A glowing fortune lies on the ground.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-25 3 -1 -1
+42 3 -1 -1
 5 100 0 1 0
 #32521
 moth eaten robes~
@@ -186,7 +186,7 @@ A set of moth-eaten robes lies left for trash here.~
 ~
 9 b 0 0 0 ak 0 0 0 0 0 0 0
 4 0 0 0
-6 27 0 21 0
+6 27 0 35 0
 A
 4 2
 A
@@ -198,7 +198,7 @@ A deck of tarot cards have been left here.~
 ~
 12 a 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-2 500 0 23 0
+2 500 0 38 0
 A
 19 1
 A
@@ -210,7 +210,7 @@ Some gypsy dancer's silks have been removed and left here.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 1 0 0 0
-1 80 0 13 0
+1 80 0 21 0
 #32524
 tambourine~
 a tambourine~
@@ -234,7 +234,7 @@ An odd-looking black purse has been dropped here.~
 ~
 15 0 0 0 0 al 0 0 0 0 0 0 0
 650 1 -1 0
-1 200 0 10 0
+1 200 0 16 0
 A
 2 2
 #32527
@@ -260,7 +260,7 @@ A travel-worn cape lies crunkled on the ground.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 3 0 0 0
-4 200 0 22 0
+4 200 0 36 0
 A
 18 2
 A
@@ -272,7 +272,7 @@ A claw attached to a leather strap has been left here.~
 ~
 9 0 0 0 0 ao 0 0 0 0 0 0 0
 2 0 0 0
-4 10 0 11 0
+4 10 0 18 0
 A
 4 1
 #32531
@@ -282,7 +282,7 @@ A pair of traveling shoes lie on the ground, dusty from the road.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-4 45 0 13 0
+4 45 0 21 0
 A
 5 2
 #32532
@@ -292,7 +292,7 @@ An odd-shaped piece lies on the ground, attached to a chain.~
 ~
 9 0 0 0 0 ac 0 0 0 0 0 0 0
 2 0 0 0
-4 400 0 15 0
+4 400 0 25 0
 A
 6 2
 #32533
@@ -302,7 +302,7 @@ A bamboo reed lies on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-2 40 0 13 0
+2 40 0 21 0
 A
 6 2
 #32534
@@ -312,7 +312,7 @@ A silk scarf lies rumpled on the ground.~
 ~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-15 2 0 11 0
+15 2 0 18 0
 A
 22 1
 #32535
@@ -322,7 +322,7 @@ A finely carved lute made from glossy wood lies here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-6 400 0 17 0
+6 400 0 28 0
 A
 18 2
 #32536
@@ -332,7 +332,7 @@ A costume cat's tail has been dropped to the ground.~
 ~
 11 0 0 0 0 alo 0 0 0 0 0 0 0
 0 0 0 0
-3 7 0 10 0
+3 7 0 16 0
 A
 17 1
 A
@@ -344,7 +344,7 @@ Some cat's whiskers have been left here.~
 ~
 11 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-1 8 0 13 0
+1 8 0 21 0
 A
 2 2
 #32538
@@ -354,7 +354,7 @@ A pair of soft gypsy boots lie unused on the ground.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 3 0 0 0
-5 18 0 14 0
+5 18 0 23 0
 A
 14 25
 #32539
@@ -380,7 +380,7 @@ A wooden mallet has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 7 7
-5 5 0 11 0
+5 5 0 18 0
 A
 3 1
 #32542
@@ -390,7 +390,7 @@ A pair of baggy pants has been tossed to the ground.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 2 0 0 0
-6 14 0 10 0
+6 14 0 16 0
 A
 2 1
 #32543
@@ -408,7 +408,7 @@ Some mime face paint has been smudged onto the floor.~
 ~
 11 0 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-1 7 0 12 0
+1 7 0 20 0
 A
 6 2
 #32545
@@ -418,7 +418,7 @@ A painter's many-colored pallet full of colorful paint is here.~
 ~
 15 b 0 0 0 ao 0 0 0 0 0 0 0
 250 0 -1 0
-3 25 0 20 0
+3 25 0 33 0
 A
 6 1
 A
@@ -430,7 +430,7 @@ A pair of finely-crafted shoes have been neatly placed here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 3 0 0 0
-4 35 0 26 0
+4 35 0 43 0
 A
 19 2
 A
@@ -442,7 +442,7 @@ A dainty kerchief lies on the ground.~
 ~
 12 o 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-2 30 0 11 0
+2 30 0 18 0
 A
 6 1
 #32548
@@ -452,7 +452,7 @@ A shining ring lies on the ground.~
 ~
 9 0 0 0 0 ab 0 0 0 0 0 0 0
 2 0 0 0
-3 300 0 12 0
+3 300 0 20 0
 A
 3 1
 #32549
@@ -462,7 +462,7 @@ A sharp-looking hawk dagger has been left here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 1 4 5 11
-5 150 0 22 0
+5 150 0 36 0
 A
 19 2
 A
@@ -474,7 +474,7 @@ A pair of well-worn elven boots lie on the ground.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 5 0 0 0
-8 135 0 19 0
+8 135 0 31 0
 A
 14 25
 #32551
@@ -492,7 +492,7 @@ A silly-looking joker's cap with bells at the ends lies here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 4 0 0 0
-4 20 0 15 0
+4 20 0 25 0
 A
 6 2
 #32553
@@ -512,7 +512,7 @@ A gypsy ring has been left here.~
 ~
 11 k 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-2 45 0 28 0
+2 45 0 47 0
 A
 19 2
 A
@@ -526,7 +526,7 @@ A gypsy thumb ring lies in the dirt.~
 ~
 9 0 0 0 0 ab 0 0 0 0 0 0 0
 2 0 0 0
-2 170 0 29 0
+2 170 0 48 0
 A
 18 1
 A
@@ -538,7 +538,7 @@ A curved broadsword has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 4 2 3
-11 75 0 7 0
+11 75 0 11 0
 #32557
 silver tunic~
 a silver tunic~

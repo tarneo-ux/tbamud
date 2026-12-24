@@ -391,7 +391,7 @@ a yellow potion of see invisible~
 A small yellow potion has carelessly been left here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-12 19 -1 -1
+20 19 -1 -1
 1 400 10 0 0
 E
 potion yellow~
@@ -403,7 +403,7 @@ a scroll of recall~
 A scroll has carelessly been left here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-12 42 -1 -1
+20 42 -1 -1
 4 200 10 0 0
 E
 scroll recall~
@@ -415,7 +415,7 @@ a gray wand of invisibility~
 A gray wand has carelessly been left here.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 29
+20 2 2 29
 2 400 10 0 0
 E
 wand gray~
@@ -431,7 +431,7 @@ a gnarled staff~
 A gnarled staff has carelessly been left here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-12 1 1 38
+20 1 1 38
 17 700 50 0 0
 E
 staff gnarled~
@@ -452,11 +452,50 @@ a metal staff~
 A metal staff has carelessly been left here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-10 8 8 15
+16 8 8 15
 7 850 30 0 0
 E
 staff metal~
    The staff is made of metals unknown to you.
+~
+#3056
+stone power blue vigor~
+a pale blue power stone~
+A pale blue stone lies here, humming faintly.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+10 74 -1 -1
+1 200 10 0 0
+E
+stone power blue vigor~
+   The stone is a lozenge of cloudy crystal, warm to the touch. A power is shut
+inside it: Vigor. Recite it as you would a scroll.
+~
+#3057
+stone power amber armor~
+an amber power stone~
+An amber stone lies here, humming faintly.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+10 75 -1 -1
+1 200 10 0 0
+E
+stone power amber armor~
+   The stone is as smooth as glass, and your hand slides off the air around it.
+A power is shut inside it: Inertial Armor. Recite it as you would a scroll.
+~
+#3058
+dorje crystal rod~
+a crystal dorje~
+A slender rod of crystal has been left here.~
+~
+3 g 0 0 0 ao 0 0 0 0 0 0 0
+10 20 20 73
+2 600 10 0 0
+E
+dorje crystal rod~
+   The rod is a single crystal no longer than your forearm. It holds a power,
+Crystal Shard. Hold it and use it on somebody you dislike.
 ~
 #3060
 raft~

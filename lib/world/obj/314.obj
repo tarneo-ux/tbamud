@@ -65,7 +65,7 @@ a blood-stained book~
 A blood-stained book rests comfortably here.~
 ~
 2 bg 0 0 0 ao 0 0 0 0 0 0 0
-25 33 4 17
+42 33 4 17
 11 10 0 1 0
 #31407
 body dead child~
@@ -113,7 +113,7 @@ An evil-looking dagger with a curved blade has been left here.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
 1 6 6 11
-9 300 0 22 0
+9 300 0 36 0
 A
 6 2
 A
@@ -133,7 +133,7 @@ A dark colored ring has been dropped here.~
 ~
 9 0 0 0 0 ab 0 0 0 0 0 0 0
 3 0 0 0
-4 100 0 26 0
+4 100 0 43 0
 A
 6 1
 A
@@ -153,7 +153,7 @@ A smear of blood is on the ground.~
 ~
 11 0 0 0 0 ai 0 0 0 0 0 0 0
 0 0 0 0
-1 1 0 24 0
+1 1 0 40 0
 A
 1 1
 A
@@ -191,7 +191,7 @@ A raggedy blanket is strecthed out on the floor.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-5 1 0 15 0
+5 1 0 25 0
 A
 19 3
 #31420
@@ -211,7 +211,7 @@ A horrid scar has been left here.~
 ~
 11 0 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-2 1 0 21 0
+2 1 0 35 0
 A
 13 10
 A
@@ -223,7 +223,7 @@ A black leather whip has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 5 4 2
-6 100 0 23 0
+6 100 0 38 0
 A
 19 1
 A
@@ -235,7 +235,7 @@ A crumpled note has been thrown down on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 30 0
+2 10 0 50 0
 E
 word~
    This note, originally given to Gunter by X'Raantra reads but one word.  That
@@ -252,7 +252,7 @@ An inlaid black sword lies here forgotten.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 3 3
-9 10 0 19 0
+9 10 0 31 0
 A
 2 2
 #31425
@@ -262,7 +262,7 @@ A blackened helm has been left here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
-10 10 0 17 0
+10 10 0 28 0
 A
 4 1
 #31426
@@ -272,7 +272,7 @@ A black cape has been left here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 5 0 0 0
-6 10 0 18 0
+6 10 0 30 0
 A
 19 3
 #31427
@@ -281,7 +281,7 @@ a vial of blood~
 A vial of blood has been left here.~
 ~
 10 a 0 0 0 ao 0 0 0 0 0 0 0
-10 7 39 22
+16 7 39 22
 1 10 0 1 0
 #31428
 dark red blood ring~
@@ -290,7 +290,7 @@ A dark red blood ring has been left here.~
 ~
 9 0 0 0 0 ab 0 0 0 0 0 0 0
 3 0 0 0
-5 100 0 23 0
+5 100 0 38 0
 A
 18 2
 #31429
@@ -300,5 +300,5 @@ A traveler's pack has been left here.~
 ~
 15 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-12 16 0 30 0
+12 16 0 50 0
 $~

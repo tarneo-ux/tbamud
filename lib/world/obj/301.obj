@@ -255,7 +255,7 @@ A dark, incredibly sharp blade lies on the ground here.~
 ~
 5 fgjl 0 0 0 an 0 0 0 0 0 0 0
 1 3 7 11
-10 500 0 5 0
+10 500 0 8 0
 E
 blade darkness~
    The blade has a dark aura surrounding it.  It seems to absorb any light that
@@ -813,7 +813,7 @@ a ledger~
 A large book with the word "Ledger" written on it has been forgotten here.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-25 38 4 -1
+42 38 4 -1
 10 200 0 0 0
 E
 ledger book~

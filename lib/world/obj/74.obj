@@ -413,7 +413,7 @@ a fizzing green potion~
 A bottle of fizzing green liquid has been set here carefully.~
 ~
 10 cg 0 0 0 a 0 0 0 0 0 0 0
-12 -1 -1 -1
+20 -1 -1 -1
 2 400 40 0
 E
 bottle fizzing green liquid potion~
@@ -427,7 +427,7 @@ a stone vial~
 A stone vial filled with a foul-smelling oil is here.~
 ~
 10 cg 0 0 0 a 0 0 0 0 0 0 0
-12 1 -1 -1
+20 1 -1 -1
 5 500 50 0
 E
 stone vial oil potion~
@@ -514,7 +514,7 @@ a black lace handkerchief~
 A lace handkerchief blows around on the breeze.~
 ~
 2 g 0 0 0 a 0 0 0 0 0 0 0
-12 35 -1 -1
+20 35 -1 -1
 1 250 30 0
 E
 lace black handkerchief~

@@ -54,7 +54,7 @@ if %actor.is_pc%
     wait 1 sec
     say may I suggest you visit the newbie zones under HELP AREAS by typing TELEPORT NEWBIE.
   end
-  if %actor.level% >= 30
+  if %actor.level% >= 50
     wait 1 sec
     bow %actor.name%
   end
@@ -520,7 +520,9 @@ dg_cast by level~
 0 k 10
 ~
 * By Rumble of The Builder Academy    tbamud.com 9091
-switch %actor.level%
+* These cases were laid out for thirty levels.
+eval spell_level (%actor.level% * 3 + 4) / 5
+switch %spell_level%
   case 1
     case 2
     case 3
@@ -600,7 +602,7 @@ Mage Guildguard - 173~
 * Check the direction the player must go to enter the guild.
 if %direction% == up
   * Stop them if they are not the appropriate class.
-  if %actor.class% != Wizard
+  if %actor.class% != Wizard && %actor.class% != Psion
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -924,7 +926,7 @@ Black Magi Spell - 144~
 0 k 10
 ~
 * By Rumble of The Builder Academy    tbamud.com 9091
-if %actor.level% > 10
+if %actor.level% > 16
   say you are a fool %actor.name%.
   dg_cast 'color spray' %actor%
 end
@@ -1371,7 +1373,7 @@ questpoints~
 * Make sure name matches a player, purge mobs or use 0.name if you have
 * troubles.
 * Usage: questpoints <player> <#>
-if !%actor.is_pc% || %actor.level% < 32
+if !%actor.is_pc% || %actor.level% < 52
   %send% %actor% Only human staff can use this.
 else
   set victim %arg.car%

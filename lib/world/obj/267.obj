@@ -70,7 +70,7 @@ a demon-faced talisman~
 A talisman with the face of a demon on it has been thrown to the ground.~
 ~
 4 aejlo 0 0 0 aco 0 0 0 0 0 0 0
-30 3 3 7
+50 3 3 7
 10 500 0 0 0
 E
 talisman demon-faced demon faced charming~
@@ -117,7 +117,7 @@ a screaming scroll~
 A scroll with the description of a man screaming at the top of his lungs has been left here.~
 ~
 2 gn 0 0 0 ao 0 0 0 0 0 0 0
-20 30 30 30
+33 30 30 30
 15 400 0 0 0
 E
 scroll fear~
@@ -373,7 +373,7 @@ A cat o' nine tails is on the ground here.~
 ~
 5 bdghijkn 0 0 0 an 0 0 0 0 0 0 0
 0 4 5 2
-20 920 0 20 0
+20 920 0 33 0
 A
 19 1
 #26726
@@ -454,8 +454,8 @@ a glowing red potion~
 A glowing red potion bubbles in a canister on the ground.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-15 2 17 33
-3 1000 0 30 0
+25 2 17 33
+3 1000 0 50 0
 E
 potion red glowing~
    It looks rather strange.  Somehow you get the feeling it might not be a good
@@ -467,7 +467,7 @@ a shining blue potion~
 A shining blue potion is in a canister on the ground.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-20 18 18 18
+33 18 18 18
 3 1000 0 0 0
 E
 potion blue shining~
@@ -479,7 +479,7 @@ a green potion~
 A green potion is in a canister on the ground.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-15 29 29 29
+25 29 29 29
 3 1000 0 0 0
 E
 potion green~
@@ -491,7 +491,7 @@ a purple potion of giant strength~
 A purple potion of giant strength.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-30 39 39 39
+50 39 39 39
 3 1000 0 0 0
 E
 potion purple~
@@ -504,7 +504,7 @@ A green cloak of wisdom is in a heap on the ground.~
 ~
 9 aghjl 0 0 0 ac 0 0 0 0 0 0 0
 3 0 0 0
-3 1000 0 30 0
+3 1000 0 50 0
 E
 cloak wisdom~
    It's of a silvery metal, and practically eminates magic.

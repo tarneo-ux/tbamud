@@ -5,7 +5,7 @@ Something very evil lies here haunting you.~
 ~
 9 dfhj 0 0 0 ab 0 0 0 0 0 0 0
 5 0 0 0
-1 564 0 20
+1 564 0 33
 A
 18 1
 A
@@ -131,7 +131,7 @@ A huge weapon lays here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 6 3
-5 909 0 30
+5 909 0 50
 E
 punisher~
    This weapon rocks butt!!!
@@ -156,7 +156,7 @@ a purple potion~
 A potion lays here.~
 ~
 10 f 0 0 0 a 0 0 0 0 0 0 0
-20 1 1 1
+33 1 1 1
 1 150 0 0
 #28315
 leather old belt~
@@ -308,7 +308,7 @@ a glowing wand~
 A wand is glowing here.~
 ~
 3 a 0 0 0 ao 0 0 0 0 0 0 0
-18 3 2 16
+30 3 2 16
 3 304 0 0
 #28330
 violet scroll~
@@ -316,7 +316,7 @@ a violet scroll~
 A violet scroll sits here, crumbled into a big ball.~
 ~
 2 df 0 0 0 ao 0 0 0 0 0 0 0
-10 1 33 17
+16 1 33 17
 1 123 0 0
 #28331
 dragon tail~

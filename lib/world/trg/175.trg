@@ -2,7 +2,7 @@
 All-Exit Guardian~
 0 q 100
 none~
-if %actor.is_pc% && %actor.level% < 30
+if %actor.is_pc% && %actor.level% < 50
   say Pass here %actor.name% not. Mistress see %actor.name% not! Begone!
   return 0
 else
@@ -15,7 +15,7 @@ Guardian Elemental~
 0 q 100
 none~
 if %direction% == north
-  if %actor.level%<30
+  if %actor.level%<50
     say You are not permitted to leave in that direction, %actor.name%. Trilless does not wish to see you.
     return 0
   else
@@ -155,7 +155,7 @@ Salamander's block~
 if %actor.vnum% == 17511
 return 1
 %echo% The Salamander bows respectfully before Carcophan, and allows him to pass unhindered.
-elseif %actor.level%<40
+elseif %actor.level%<55
 %send% %actor% The Salamander growls at you menacingly, and blocks your path.
 %echoaround% %actor% The Salamander growls at %actor.name% menacingly, and blocks %actor.himher%!
 return 0

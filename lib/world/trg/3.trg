@@ -208,7 +208,7 @@ return 0
 Obj Wear 12 - Staff of Sanctum~
 1 j 100
 ~
-if %actor.level% < 30
+if %actor.level% < 50
   return 0
   %send% %actor% The Staff of Sanctum whispers: I will not serve you!
   %echoaround% %actor% The Staff of Sanctum exclaims: 'I will not serve
@@ -413,8 +413,8 @@ Room Enter actor.level test for bug~
 2 g 100
 ~
 %echo% %actor.name%'s level is %actor.level%
-if %actor.level% > 30
-%echo% > 30
+if %actor.level% > 50
+%echo% > 50
 else
   %echo% < 30
 end

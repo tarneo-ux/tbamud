@@ -164,7 +164,7 @@ a pink potion~
 A pink potion stands here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-25 33 17 -1
+42 33 17 -1
 6 600 100 0
 #5020
 wand platinum~
@@ -172,7 +172,7 @@ a platinum wand~
 A platinum wand lies here.~
 ~
 3 b 0 0 0 ao 0 0 0 0 0 0 0
-30 10 10 32
+50 10 10 32
 50 190 10 0
 #5021
 bow golden~
@@ -188,7 +188,7 @@ an encrypted scroll~
 An encrypted scroll lies at your feet.~
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
-22 14 35 43
+36 14 35 43
 7 150 50 0
 #5023
 chest iron bound~

@@ -327,6 +327,7 @@ const char *connected_types[] = {
   "Message edit",
   "Protocol Detection",
   "Buying abilities",
+  "Select race",
   "\n"
 };
 
@@ -487,6 +488,8 @@ const char *apply_types[] = {
   "AC_ARMOR",
   "AC_SHIELD",
   "AC_NATURAL",
+  "MAXPSP",
+  "DAMAGE_REDUCTION",
   "\n"
 };
 

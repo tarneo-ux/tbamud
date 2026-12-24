@@ -19,7 +19,7 @@ A glowing robe is rumpled on the ground.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 8 0 0 0
-7 1 0 30 0
+7 1 0 50 0
 A
 3 2
 A
@@ -45,7 +45,7 @@ A beautiful gown has been left here.~
 ~
 9 b 0 0 0 ak 0 0 0 0 0 0 0
 8 0 0 0
-10 1 0 25 0
+10 1 0 42 0
 A
 13 25
 A
@@ -57,7 +57,7 @@ A strange trinket of some sort has been left here.~
 ~
 12 a 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 1 0 20 0
+10 1 0 33 0
 A
 17 1
 A
@@ -69,7 +69,7 @@ A glowing mask is on the ground here.~
 ~
 9 ahjo 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-15 1 0 30 0
+15 1 0 50 0
 A
 5 2
 #26406
@@ -79,7 +79,7 @@ A shimmering crown has been dropped here.~
 ~
 11 a 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-10 1 0 25 0
+10 1 0 42 0
 A
 17 2
 A
@@ -93,7 +93,7 @@ A molded fist made of an unknown material has been left here.~
 ~
 5 ajmop 0 0 0 an 0 0 0 0 0 0 0
 0 5 7 7
-8 1 0 30 0
+8 1 0 50 0
 A
 18 2
 A
@@ -107,7 +107,7 @@ A glowing song has been left here.~
 ~
 12 adejop 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-3 1 0 25 0
+3 1 0 42 0
 A
 3 2
 A
@@ -121,7 +121,7 @@ A wide amulet in the shape of a teardrop has been dropped here.~
 ~
 11 b 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-6 1 0 20 0
+6 1 0 33 0
 A
 20 1
 A
@@ -133,7 +133,7 @@ Some leather wraps have been dropped here.~
 ~
 9 hi 0 0 0 ai 0 0 0 0 0 0 0
 6 0 0 0
-8 1 0 20 0
+8 1 0 33 0
 A
 6 3
 A
@@ -145,7 +145,7 @@ A ring with a teardrop insignia has been left here.~
 ~
 11 ajmn 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-5 1 0 25 0
+5 1 0 42 0
 A
 18 2
 A
@@ -157,7 +157,7 @@ Some long strips of leather have been left here.~
 ~
 11 0 0 0 0 ah 0 0 0 0 0 0 0
 0 0 0 0
-2 550 0 20 0
+2 550 0 33 0
 A
 17 1
 A
@@ -169,7 +169,7 @@ A fine jacket has been left here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 10 0 0 0
-8 800 0 20 0
+8 800 0 33 0
 E
 buttons~
    The heavy buttons are engraved with small anchors.
@@ -192,7 +192,7 @@ Some soft, comfortable boots have been abandoned here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-4 1 0 25 0
+4 1 0 42 0
 E
 boots travelling~
    These boots are typical of travellers.  Lightweight and comfortable yet

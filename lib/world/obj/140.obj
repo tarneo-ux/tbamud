@@ -21,7 +21,7 @@ a red dragon orb~
 A glowing red ball floats in the air here.~
 ~
 3 aghjl 0 0 0 ao 0 0 0 0 0 0 0
-30 3 1 36
+50 3 1 36
 4 600 0 0
 E
 red dragon orb~
@@ -279,7 +279,7 @@ a scroll of recall~
 A scroll of recall has been dropped here.~
 ~
 2 g 0 0 0 a 0 0 0 0 0 0 0
-30 42 -1 -1
+50 42 -1 -1
 1 200 0 0
 #14017
 scroll seeing wyv~
@@ -287,7 +287,7 @@ a scroll of seeing~
 A magical scroll has been left here.~
 ~
 2 g 0 0 0 a 0 0 0 0 0 0 0
-30 19 44 50
+50 19 44 50
 1 800 0 0
 #14018
 water cup wyv water~
@@ -451,7 +451,7 @@ a scroll of remove curse~
 A scroll of great power is here.~
 ~
 2 gi 0 0 0 a 0 0 0 0 0 0 0
-30 35 -1 -1
+50 35 -1 -1
 1 300 0 0
 #14037
 potion healing wyv~
@@ -467,7 +467,7 @@ a wand of aid~
 A long thin wand lies here.~
 ~
 3 bgi 0 0 0 ao 0 0 0 0 0 0 0
-30 1 1 1
+50 1 1 1
 10 1000 0 0
 #14039
 staff wounding wyv~
@@ -475,7 +475,7 @@ a staff of wounding~
 A heavy black staff lies here in a corner.~
 ~
 4 abgi 0 0 0 ao 0 0 0 0 0 0 0
-30 6 6 27
+50 6 6 27
 2 600 0 0
 A
 12 10

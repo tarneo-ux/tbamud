@@ -157,9 +157,9 @@ int auto_pwipe = NO;
      but have never actually entered the game, so always wipe them.
    * Element 2, level 1, days 4: Players at level 1 are wiped if they haven't
      logged on in the past 4 days.
-   * Element 3, level 4, days 7: Players level 2 through 4 are wiped if they
+   * Element 3, level 5, days 7: Players level 2 through 5 are wiped if they
      haven't logged on in the past 7 days.
-   * Element 4, level 10, days 30: Players level 5-10 get 30 days.
+   * Element 4, level 15, days 30: Players level 6-15 get 30 days.
    * Element 5, level LVL_IMMORT - 1, days 60: All other mortals get 60 days.
    * Element 6, level LVL_IMPL, days 90: Immortals get 90 days.
    * Element 7: Because -2 is less than LVL_IMPL, this is assumed to be the end
@@ -168,8 +168,8 @@ struct pclean_criteria_data pclean_criteria[] = {
 /*	LEVEL		DAYS	*/
   {	0		,0	}, /* level 0 */
   {	1		,4	},
-  {	4		,7	},
-  {	10		,30	},
+  {	5		,7	},
+  {	15		,30	},
   {	LVL_IMMORT - 1	,60	}, /* highest mortal */
   {	LVL_IMPL	,90	}, /* all immortals */
   {	-1		,0	}  /* no more level checks */

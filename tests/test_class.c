@@ -1,7 +1,7 @@
 /**
  * @file test_class.c
  * Unit tests for pure functions in src/class.c:
- *   parse_class, backstab_mult, level_exp
+ *   parse_class, level_exp
  */
 
 #include "unity.h"
@@ -43,6 +43,12 @@ void test_parse_class_rogue(void)
     TEST_ASSERT_EQUAL_INT(CLASS_THIEF, parse_class('t'));
 }
 
+void test_parse_class_psion(void)
+{
+    TEST_ASSERT_EQUAL_INT(CLASS_PSION, parse_class('p'));
+    TEST_ASSERT_EQUAL_INT(CLASS_PSION, parse_class('P'));
+}
+
 void test_parse_class_uppercase(void)
 {
     TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('W'));
@@ -56,50 +62,6 @@ void test_parse_class_invalid(void)
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class('x'));
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class('?'));
     TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED, parse_class(' '));
-}
-
-/* =========================================================
- * backstab_mult
- * ========================================================= */
-
-void test_backstab_mult_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(2, backstab_mult(1));
-}
-
-void test_backstab_mult_level_7(void)
-{
-    TEST_ASSERT_EQUAL_INT(2, backstab_mult(7));
-}
-
-void test_backstab_mult_level_8(void)
-{
-    TEST_ASSERT_EQUAL_INT(3, backstab_mult(8));
-}
-
-void test_backstab_mult_level_13(void)
-{
-    TEST_ASSERT_EQUAL_INT(3, backstab_mult(13));
-}
-
-void test_backstab_mult_level_14(void)
-{
-    TEST_ASSERT_EQUAL_INT(4, backstab_mult(14));
-}
-
-void test_backstab_mult_level_20(void)
-{
-    TEST_ASSERT_EQUAL_INT(4, backstab_mult(20));
-}
-
-void test_backstab_mult_level_21(void)
-{
-    TEST_ASSERT_EQUAL_INT(5, backstab_mult(21));
-}
-
-void test_backstab_mult_immortal(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, backstab_mult(LVL_IMMORT));
 }
 
 /* =========================================================
@@ -155,7 +117,7 @@ void test_level_exp_invalid_level_returns_zero(void)
 
 void test_level_exp_immortal_level(void)
 {
-    TEST_ASSERT_EQUAL_INT(232500, level_exp(CLASS_MAGIC_USER, LVL_IMMORT));
+    TEST_ASSERT_EQUAL_INT(637500, level_exp(CLASS_MAGIC_USER, LVL_IMMORT));
 }
 
 /* =========================================================
@@ -171,19 +133,9 @@ int main(void)
     RUN_TEST(test_parse_class_cleric);
     RUN_TEST(test_parse_class_fighter);
     RUN_TEST(test_parse_class_rogue);
+    RUN_TEST(test_parse_class_psion);
     RUN_TEST(test_parse_class_uppercase);
     RUN_TEST(test_parse_class_invalid);
-
-
-    /* backstab_mult */
-    RUN_TEST(test_backstab_mult_level_1);
-    RUN_TEST(test_backstab_mult_level_7);
-    RUN_TEST(test_backstab_mult_level_8);
-    RUN_TEST(test_backstab_mult_level_13);
-    RUN_TEST(test_backstab_mult_level_14);
-    RUN_TEST(test_backstab_mult_level_20);
-    RUN_TEST(test_backstab_mult_level_21);
-    RUN_TEST(test_backstab_mult_immortal);
 
     /* level_exp */
     RUN_TEST(test_level_exp_magic_user_level_0);

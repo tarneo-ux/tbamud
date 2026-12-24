@@ -135,6 +135,7 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sbyte mod, char *ms
   case APPLY_SAVE_FORT:
   case APPLY_SAVE_REF:
   case APPLY_SAVE_WILL:
+  case APPLY_DR:
     break;
 
   /* Do Not Use. */
@@ -157,6 +158,10 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sbyte mod, char *ms
 
   case APPLY_MANA:
     GET_MAX_MANA(ch) += mod;
+    break;
+
+  case APPLY_PSP:
+    GET_MAX_PSP(ch) += mod;
     break;
 
   case APPLY_HIT:

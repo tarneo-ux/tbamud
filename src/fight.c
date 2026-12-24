@@ -24,6 +24,7 @@
 #include "class.h"
 #include "fight.h"
 #include "d20.h"
+#include "feats.h"
 #include "moblevel.h"
 #include "shop.h"
 #include "quest.h"
@@ -60,7 +61,7 @@ static struct char_data *next_combat_list = NULL;
 static struct shown_attack {
   struct char_data *ch, *victim;
   const struct attack_roll *roll;
-  char damage_dice[64];     /* "1d8+3" */
+  char damage_dice[128];    /* "1d8+3" */
   int rolled;               /* what the dice came to */
 } *shown_attack = NULL;
 
@@ -93,12 +94,70 @@ void appear(struct char_data *ch)
 	FALSE, ch, 0, 0, TO_ROOM);
 }
 
-/* The armor class ch is defending with right now. Someone asleep or worse has
- * no Dexterity bonus, and neither has someone caught before their fight has
- * begun. */
+/* Someone asleep or worse has no Dexterity bonus, and neither has someone who
+ * is stunned or was caught before their fight has begun. */
+static bool is_flat_footed(struct char_data *ch)
+{
+  if (!AWAKE(ch) || ch->char_specials.stunned > 0)
+    return TRUE;
+
+  return !FIGHTING(ch) && !has_feat(ch, FEAT_UNCANNY_DODGE);
+}
+
+/* The armor class ch is defending with right now. */
 int compute_armor_class(struct char_data *ch)
 {
-  return armor_class(ch, AWAKE(ch) && FIGHTING(ch) ? AC_NORMAL : AC_FLAT_FOOTED);
+  int ac = armor_class(ch, is_flat_footed(ch) ? AC_FLAT_FOOTED : AC_NORMAL);
+
+  if (AFF_FLAGGED(ch, AFF_BLIND) && has_feat(ch, FEAT_BLIND_FIGHT))
+    ac += 4;
+
+  return ac;
+}
+
+/* The same, for something that only has to touch ch: armor, a shield and a
+ * thick hide are no help. */
+int compute_touch_ac(struct char_data *ch)
+{
+  return compute_armor_class(ch) - ac_part(ch, AC_PART_ARMOR) -
+         ac_part(ch, AC_PART_SHIELD) - ac_part(ch, AC_PART_NATURAL);
+}
+
+/* Make a touch attack. Natural 20s and 1s decide it like any other. */
+bool touch_attack(struct char_data *ch, struct char_data *victim, int bonus)
+{
+  if (!AWAKE(victim))
+    return TRUE;
+
+  return attack_hits(roll_d20(), bonus, compute_touch_ac(victim));
+}
+
+/* A hostile act that does no damage still starts a fight. */
+void engage(struct char_data *ch, struct char_data *victim)
+{
+  if (ch == victim || DEAD(ch) || DEAD(victim) || IN_ROOM(ch) != IN_ROOM(victim) ||
+      !pk_allowed(ch, victim))
+    return;
+  if (AFF_FLAGGED(ch, AFF_INVISIBLE) || AFF_FLAGGED(ch, AFF_HIDE))
+    appear(ch);
+  if (!FIGHTING(ch) && GET_POS(ch) > POS_STUNNED)
+    set_fighting(ch, victim);
+  if (!FIGHTING(victim) && GET_POS(victim) > POS_SLEEPING) {
+    set_fighting(victim, ch);
+    if (MOB_FLAGGED(victim, MOB_MEMORY) && !IS_NPC(ch))
+      remember(victim, ch);
+  }
+}
+
+/* ch can do nothing for a number of rounds. */
+void stun_char(struct char_data *ch, int rounds)
+{
+  if (DEAD(ch) || rounds < 1)
+    return;
+
+  ch->char_specials.stunned = MAX(ch->char_specials.stunned, rounds);
+  if (!IS_NPC(ch))
+    WAIT_STATE(ch, MAX(GET_WAIT_STATE(ch), rounds * PULSE_VIOLENCE));
 }
 
 void update_pos(struct char_data *victim)
@@ -116,6 +175,8 @@ void update_pos(struct char_data *victim)
       GET_POS(victim) = POS_STUNNED;
     else if (GET_POS(victim) != POS_INCAP)
       GET_POS(victim) = POS_MORTALLYW;
+    if (!IS_NPC(victim))
+      PSI_FOCUS(victim) = FALSE;
     if (is_player_pet(victim))
       victim->mob_specials.fought_as_player_pet = TRUE;
   }
@@ -251,7 +312,10 @@ void stop_fighting(struct char_data *ch)
   FIGHTING(ch) = NULL;
   ch->char_specials.initiative_rolled = FALSE;
   ch->char_specials.action_used = FALSE;
-  ch->char_specials.reaction_used = FALSE;
+  ch->char_specials.reactions_used = 0;
+  ch->char_specials.quickened = FALSE;
+  ch->char_specials.cleaved = FALSE;
+  ch->char_specials.stunned = 0;
   if (GET_POS(ch) > POS_STUNNED)
     GET_POS(ch) = POS_STANDING;
   update_pos(ch);
@@ -607,6 +671,8 @@ static void show_roll(struct char_data *viewer, struct char_data *ch,
         roll->die + roll->bonus, roll->ac);
     if (!roll->hit)
       len += snprintf(buf + len, sizeof(buf) - len, "miss.");
+    else if (!roll->confirm && roll->critical)
+      len += snprintf(buf + len, sizeof(buf) - len, "critical hit!");
     else if (!roll->confirm)
       len += snprintf(buf + len, sizeof(buf) - len, "hit!");
     else
@@ -896,6 +962,14 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
     dam /= 2;
 
+  /* Rolling with the blow that would put a rogue down. */
+  if (IS_WEAPON(attacktype) && attacktype != TYPE_SUFFERING && dam >= GET_HIT(victim) &&
+      GET_POS(victim) >= POS_FIGHTING && has_feat(victim, FEAT_DEFENSIVE_ROLL) &&
+      saving_throw(victim, SAVE_REF, dam)) {
+    send_to_char(victim, "You roll with the blow!\r\n");
+    dam /= 2;
+  }
+
   /* A fresh wound starts someone who had stabilized bleeding again. */
   dam = MAX(dam, 0);
   old_pos = GET_POS(victim);
@@ -1092,6 +1166,8 @@ static int roll_damage(struct char_data *ch, struct obj_data *weapon, int bonus,
     num = GET_OBJ_VAL(weapon, 1);
     sides = GET_OBJ_VAL(weapon, 2);
   }
+  if (!weapon && has_feat(ch, FEAT_IMPROVED_UNARMED))
+    sides = 6;
   if (IS_NPC(ch) && (!weapon ||
       ch->mob_specials.damnodice * (ch->mob_specials.damsizedice + 1) >= num * (sides + 1))) {
     num = ch->mob_specials.damnodice;
@@ -1110,24 +1186,110 @@ static int roll_damage(struct char_data *ch, struct obj_data *weapon, int bonus,
   return MAX(1, total);
 }
 
+/* Can ch put a blade where it hurts? The victim must be looking the other way
+ * or unable to defend themselves. */
+static bool can_sneak_attack(struct char_data *ch, struct char_data *victim)
+{
+  if (!has_feat(ch, FEAT_SNEAK_ATTACK) || has_feat(victim, FEAT_IMPROVED_UNCANNY_DODGE))
+    return FALSE;
+  if (!CAN_SEE(ch, victim))
+    return FALSE;
+
+  /* Someone knocked off their feet is as open as someone taken by surprise. */
+  return FIGHTING(victim) != ch || GET_POS(victim) < POS_FIGHTING ||
+         victim->char_specials.stunned > 0;
+}
+
+/* Extra dice on a hit. They are not multiplied by a critical. */
+static int extra_dice(int num, const char *what, char *text, size_t size)
+{
+  size_t len = strlen(text);
+
+  snprintf(text + len, size - len, ", %s %dd6", what, num);
+  return dice(num, 6);
+}
+
+static void cripple(struct char_data *victim)
+{
+  struct affected_type af;
+
+  new_affect(&af);
+  af.spell = SKILL_BACKSTAB;
+  af.location = APPLY_STR;
+  af.modifier = -2;
+  af.duration = 4;
+  affect_join(victim, &af, FALSE, FALSE, TRUE, FALSE);
+  send_to_char(victim, "You feel your strength bleed away.\r\n");
+}
+
+static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
+
+/* The enemy ch was fighting has just dropped. Is there another in reach? */
+static void cleave(struct char_data *ch, int penalty)
+{
+  struct char_data *foe;
+
+  if (!has_feat(ch, FEAT_CLEAVE) || DEAD(ch) || GET_POS(ch) < POS_FIGHTING ||
+      (ch->char_specials.cleaved && !has_feat(ch, FEAT_GREAT_CLEAVE)))
+    return;
+
+  for (foe = world[IN_ROOM(ch)].people; foe; foe = foe->next_in_room)
+    if (FIGHTING(foe) == ch && !DEAD(foe) && GET_POS(foe) > POS_DEAD && CAN_SEE(ch, foe))
+      break;
+  if (!foe)
+    return;
+
+  ch->char_specials.cleaved = TRUE;
+  act("You cleave through into $N!", FALSE, ch, 0, foe, TO_CHAR);
+  act("$n cleaves through into $N!", TRUE, ch, 0, foe, TO_NOTVICT);
+  make_attack(ch, foe, TYPE_UNDEFINED, penalty);
+}
+
+/* Someone has just hit victim. Rogues in the same group may have been waiting
+ * for that. */
+static void take_advantage(struct char_data *ch, struct char_data *victim)
+{
+  struct char_data *rogue, *next;
+
+  if (!GROUP(ch))
+    return;
+
+  for (rogue = world[IN_ROOM(victim)].people; rogue; rogue = next) {
+    next = rogue->next_in_room;
+    if (rogue == ch || FIGHTING(rogue) != victim || GROUP(rogue) != GROUP(ch) ||
+        GET_POS(rogue) != POS_FIGHTING || !has_feat(rogue, FEAT_OPPORTUNIST) ||
+        rogue->char_specials.reactions_used >= attacks_of_opportunity(rogue))
+      continue;
+    rogue->char_specials.reactions_used++;
+    act("You take advantage of the opening!", FALSE, rogue, 0, victim, TO_CHAR);
+    make_attack(rogue, victim, TYPE_UNDEFINED, 0);
+    if (DEAD(victim) || IN_ROOM(rogue) != IN_ROOM(victim))
+      return;
+  }
+}
+
 /* One attack, start to finish. A penalty is for the later attacks in a round. */
 static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty)
 {
   struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
   struct attack_roll roll;
   struct shown_attack shown, *outer = shown_attack;
-  int w_type = TYPE_HIT, crit = CRIT_20_X2, bonus, dam = 0;
+  int w_type = TYPE_HIT, crit, bonus, ac, dam = 0, result;
+  bool sneak = FALSE;
 
   if (weapon && GET_OBJ_TYPE(weapon) != ITEM_WEAPON)
     weapon = NULL;
 
   if (weapon) {
     w_type = GET_OBJ_VAL(weapon, 3) + TYPE_HIT;
-    crit = GET_OBJ_VAL(weapon, 0);
   } else if (IS_NPC(ch) && ch->mob_specials.attack_type != 0)
     w_type = ch->mob_specials.attack_type + TYPE_HIT;
 
+  crit = weapon_crit_type(ch, weapon);
   bonus = attack_bonus(ch) - penalty;
+  if (AFF_FLAGGED(ch, AFF_BLIND) && has_feat(ch, FEAT_BLIND_FIGHT))
+    bonus += 4;
+  sneak = (type == SKILL_BACKSTAB || can_sneak_attack(ch, victim));
 
   if (!AWAKE(victim)) {
     /* The SRD's coup de grace: it cannot miss, and it is always a critical. */
@@ -1137,7 +1299,15 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
     /* On the ground is easier to hit. */
     if (GET_POS(victim) < POS_FIGHTING)
       bonus += 4;
-    roll_attack(&roll, bonus, compute_armor_class(victim), crit);
+    ac = compute_armor_class(victim);
+    if (spend_focus(ch, FOCUS_IMPACT)) {
+      send_to_char(ch, "You spend your focus, and strike as if armor were air.\r\n");
+      ac = compute_touch_ac(victim);
+    }
+    roll_attack(&roll, bonus, ac, crit);
+    /* A knife in the back finds something vital. */
+    if (type == SKILL_BACKSTAB && roll.hit)
+      roll.critical = TRUE;
   }
 
   shown.ch = ch;
@@ -1147,22 +1317,35 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   *shown.damage_dice = '\0';
 
   if (roll.hit) {
-    dam = roll_damage(ch, weapon, ability_mod(GET_STR(ch)) + GET_DAMROLL(ch),
+    dam = roll_damage(ch, weapon, damage_bonus(ch),
         roll.critical ? crit_multiplier(crit) : 1, shown.damage_dice, sizeof(shown.damage_dice));
 
-    if (type == SKILL_BACKSTAB) {
-      size_t len = strlen(shown.damage_dice);
-
-      dam *= backstab_mult(GET_LEVEL(ch));
-      snprintf(shown.damage_dice + len, sizeof(shown.damage_dice) - len, ", backstab x%d",
-          backstab_mult(GET_LEVEL(ch)));
-    }
+    if (sneak && has_feat(ch, FEAT_SNEAK_ATTACK))
+      dam += extra_dice(sneak_attack_dice(ch), "sneak attack", shown.damage_dice,
+          sizeof(shown.damage_dice));
+    if (has_feat(ch, FEAT_PSIONIC_WEAPON) && spend_focus(ch, FOCUS_WEAPON))
+      dam += extra_dice(has_feat(ch, FEAT_GREATER_PSIONIC_WEAPON) ? 4 : 2, "psionic weapon",
+          shown.damage_dice, sizeof(shown.damage_dice));
+    dam = MAX(1, dam - damage_reduction(victim));
     shown.rolled = dam;
   }
 
   shown_attack = &shown;
-  damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+  result = damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
   shown_attack = outer;
+
+  if (DEAD(ch))
+    return;
+  if (result < 0) {
+    cleave(ch, penalty);
+    return;
+  }
+  if (result > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim)) {
+    if (sneak && has_feat(ch, FEAT_CRIPPLING_STRIKE))
+      cripple(victim);
+    if (GET_POS(victim) > POS_DEAD)
+      take_advantage(ch, victim);
+  }
 }
 
 /* Can ch go on attacking victim? Any attack can kill either one, send a player
@@ -1221,13 +1404,14 @@ int provoke_attacks(struct char_data *ch)
   for (foe = world[room].people; foe; foe = next) {
     next = foe->next_in_room;
     if (FIGHTING(foe) != ch || GET_POS(foe) != POS_FIGHTING ||
-        foe->char_specials.reaction_used || !CAN_SEE(foe, ch) || (IS_NPC(foe) && GET_MOB_WAIT(foe) > 0))
+        foe->char_specials.reactions_used >= attacks_of_opportunity(foe) ||
+        foe->char_specials.stunned > 0 || !CAN_SEE(foe, ch) || (IS_NPC(foe) && GET_MOB_WAIT(foe) > 0))
       continue;
 
-    foe->char_specials.reaction_used = TRUE;
+    foe->char_specials.reactions_used++;
     act("$N seizes the opening!", FALSE, ch, 0, foe, TO_CHAR);
     act("You seize the opening!", FALSE, foe, 0, ch, TO_CHAR);
-    make_attack(foe, ch, TYPE_UNDEFINED, 0);
+    make_attack(foe, ch, TYPE_UNDEFINED, has_feat(ch, FEAT_MOBILITY) ? 4 : 0);
 
     if (DEAD(ch) || IN_ROOM(ch) != room || GET_POS(ch) <= POS_STUNNED)
       return (-1);
@@ -1267,7 +1451,8 @@ static void bleed(void)
     next = ch->next;
     if (GET_POS(ch) != POS_MORTALLYW || DEAD(ch) || IN_ROOM(ch) == NOWHERE || is_attacked(ch))
       continue;
-    if (roll_stabilize())
+    if (roll_stabilize() || has_feat(ch, FEAT_DIEHARD) ||
+        rand_number(1, 200) <= skill_chance(ch, SKILL_AUTOHYPNOSIS))
       stabilize(ch);
     else
       damage(ch, ch, 1, TYPE_SUFFERING);
@@ -1283,10 +1468,20 @@ void perform_violence(void)
 
   for (ch = combat_list; ch; ch = next_combat_list) {
     next_combat_list = ch->next_fighting;
-    ch->char_specials.reaction_used = FALSE;
+    ch->char_specials.reactions_used = 0;
+    ch->char_specials.quickened = FALSE;
+    ch->char_specials.cleaved = FALSE;
 
     if (FIGHTING(ch) == NULL || IN_ROOM(ch) != IN_ROOM(FIGHTING(ch))) {
       stop_fighting(ch);
+      continue;
+    }
+
+    if (ch->char_specials.stunned > 0) {
+      if (--ch->char_specials.stunned == 0) {
+        send_to_char(ch, "You can act again.\r\n");
+        act("$n recovers.", TRUE, ch, 0, 0, TO_ROOM);
+      }
       continue;
     }
 

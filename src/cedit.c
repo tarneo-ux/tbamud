@@ -360,6 +360,8 @@ int save_config( IDXTYPE nowhere )
               "pk_setting = %d\n\n", CONFIG_PK_SETTING);
   fprintf(fl, "* Is player thieving allowed on the mud?\n"
   	      "pt_setting = %d\n\n", CONFIG_PT_SETTING);
+  fprintf(fl, "* The highest mortal level when this file was written.\n"
+              "level_cap = %d\n\n", LVL_IMMORT - 1);
   fprintf(fl, "* What is the minimum level a player can shout/gossip/etc?\n"
               "level_can_shout = %d\n\n", CONFIG_LEVEL_CAN_SHOUT);
   fprintf(fl, "* How many movement points does shouting cost the player?\n"

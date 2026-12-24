@@ -24,10 +24,13 @@
 #include "quest.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
 #include "class.h"
+#include "feats.h"
+#include "psionics.h"
 
 #define LOAD_HIT	0
 #define LOAD_MANA	1
 #define LOAD_MOVE	2
+#define LOAD_PSP	3
 
 #define PT_PNAME(i) (player_table[(i)].name)
 #define PT_IDNUM(i) (player_table[(i)].id)
@@ -38,10 +41,36 @@
 /* local functions */
 static void load_affects(FILE *fl, struct char_data *ch);
 static void load_skills(FILE *fl, struct char_data *ch);
+static void load_feats(FILE *fl, struct char_data *ch);
+static void update_old_character(struct char_data *ch);
 static void load_quests(FILE *fl, struct char_data *ch);
 static void load_HMVS(struct char_data *ch, const char *line, int mode);
 static void write_aliases_ascii(FILE *file, struct char_data *ch);
 static void read_aliases_ascii(FILE *file, struct char_data *ch, int count);
+
+/* TRUE if the player file was written since there were 50 mortal levels. */
+static bool pfile_has_version(const char *name)
+{
+  char filename[MAX_INPUT_LENGTH], line[MAX_INPUT_LENGTH + 1];
+  bool found = FALSE;
+  FILE *fl;
+
+  if (!get_filename(filename, sizeof(filename), PLR_FILE, name) ||
+      !(fl = fopen(filename, "r")))
+    return FALSE;
+
+  while (!found && get_line(fl, line, sizeof(line)))
+    found = !strncmp(line, "Vers:", 5);
+  fclose(fl);
+
+  return found;
+}
+
+/* An immortal level from before there were 50 mortal levels, moved up. */
+static int shift_old_level(int level)
+{
+  return (level >= OLD_LVL_IMMORT) ? MIN(level + LVL_SHIFT, LVL_IMPL) : level;
+}
 
 /* New version to build player index for ASCII Player Files. Generate index
  * table for the player file. */
@@ -52,6 +81,7 @@ void build_player_index(void)
   char index_name[40], line[256], bits[WORLD_FLAG_FIELD + 1];
   char arg2[PLR_INDEX_NAME_FIELD + 1];
   long last;
+  bool shifted = FALSE;
 
   sprintf(index_name, "%s%s", LIB_PLRFILES, INDEX_FILE);
   if (!(plr_index = fopen(index_name, "r"))) {
@@ -93,11 +123,23 @@ void build_player_index(void)
     CREATE(player_table[i].name, char, strlen(arg2) + 1);
     strcpy(player_table[i].name, arg2);
     player_table[i].flags = asciiflag_conv(bits);
+    /* The index has no version of its own. Only the old immortal levels are in
+     * doubt, and there the player file says which scale it was written on. */
+    if (player_table[i].level >= OLD_LVL_IMMORT && player_table[i].level <= OLD_LVL_IMPL &&
+        !pfile_has_version(player_table[i].name)) {
+      player_table[i].level = shift_old_level(player_table[i].level);
+      shifted = TRUE;
+    }
     top_idnum = MAX(top_idnum, player_table[i].id);
   }
 
   fclose(plr_index);
   top_of_p_file = top_of_p_table = i - 1;
+
+  if (shifted) {
+    log("   Moved immortals in the player index up to levels %d to %d.", LVL_IMMORT, LVL_IMPL);
+    save_player_index();
+  }
 }
 
 /* Create a new entry in the in-memory index table for the player file. If the
@@ -281,6 +323,7 @@ int load_char(const char *name, struct char_data *ch)
   char f3[WORLD_FLAG_FIELD + 1], f4[WORLD_FLAG_FIELD + 1];
   trig_data *t = NULL;
   trig_rnum t_rnum = NOTHING;
+  int version = 0;
 
   if ((id = get_ptable_by_name(name)) < 0)
     return (-1);
@@ -296,6 +339,10 @@ int load_char(const char *name, struct char_data *ch)
     ch->affected = NULL;
     for (i = 1; i <= MAX_SKILLS; i++)
       GET_SKILL(ch, i) = 0;
+    for (i = 0; i <= MAX_FEATS; i++)
+      GET_FEAT(ch, i) = PFDEF_FEAT;
+    GET_ABILITY_RAISES(ch) = PFDEF_ABILITYRAISES;
+    GET_RACE(ch) = PFDEF_RACE;
     GET_SEX(ch) = PFDEF_SEX;
     GET_CLASS(ch) = PFDEF_CLASS;
     GET_LEVEL(ch) = PFDEF_LEVEL;
@@ -331,6 +378,8 @@ int load_char(const char *name, struct char_data *ch)
     GET_MAX_HIT(ch) = PFDEF_MAXHIT;
     GET_MANA(ch) = PFDEF_MANA;
     GET_MAX_MANA(ch) = PFDEF_MAXMANA;
+    GET_PSP(ch) = PFDEF_PSP;
+    GET_MAX_PSP(ch) = PFDEF_MAXPSP;
     GET_MOVE(ch) = PFDEF_MOVE;
     GET_MAX_MOVE(ch) = PFDEF_MAXMOVE;
     GET_OLC_ZONE(ch) = PFDEF_OLC;
@@ -358,7 +407,9 @@ int load_char(const char *name, struct char_data *ch)
 
       switch (*tag) {
       case 'A':
-        if (!strcmp(tag, "AcBn")) {
+        if (!strcmp(tag, "AbRs"))
+          GET_ABILITY_RAISES(ch) = atoi(line);
+        else if (!strcmp(tag, "AcBn")) {
           int parts[NUM_AC_PARTS] = { 0, 0, 0, 0 };
 
           sscanf(line, "%d %d %d %d", parts, parts + 1, parts + 2, parts + 3);
@@ -411,7 +462,8 @@ int load_char(const char *name, struct char_data *ch)
 	break;
 
       case 'F':
-	     if (!strcmp(tag, "Frez"))	GET_FREEZE_LEV(ch)	= atoi(line);
+	     if (!strcmp(tag, "Feat"))	load_feats(fl, ch);
+	else if (!strcmp(tag, "Frez"))	GET_FREEZE_LEV(ch)	= atoi(line);
 	break;
 
       case 'G':
@@ -481,6 +533,7 @@ int load_char(const char *name, struct char_data *ch)
 	else if (!strcmp(tag, "Plyd"))	ch->player.time.played	= atoi(line);
 	else if (!strcmp(tag, "PfIn"))	POOFIN(ch)		= strdup(line);
 	else if (!strcmp(tag, "PfOt"))	POOFOUT(ch)		= strdup(line);
+	else if (!strcmp(tag, "Psp "))	load_HMVS(ch, line, LOAD_PSP);
         else if (!strcmp(tag, "Pref")) {
           if (sscanf(line, FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT, f1, f2, f3, f4) == 4) {
             PRF_FLAGS(ch)[0] = asciiflag_conv(f1);
@@ -505,7 +558,14 @@ int load_char(const char *name, struct char_data *ch)
         break;
 
       case 'R':
-	     if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
+	     if (!strcmp(tag, "Race")) {
+	       GET_RACE(ch) = atoi(line);
+	       if (GET_RACE(ch) < 0 || GET_RACE(ch) >= NUM_RACES) {
+	         log("SYSERR: Unknown race %d in pfile %s", GET_RACE(ch), name);
+	         GET_RACE(ch) = PFDEF_RACE;
+	       }
+	     }
+	else if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
 	break;
 
       case 'S':
@@ -535,6 +595,7 @@ int load_char(const char *name, struct char_data *ch)
 
       case 'V':
 	     if (!strcmp(tag, "Vars"))	read_saved_vars_ascii(fl, ch, atoi(line));
+	else if (!strcmp(tag, "Vers"))	version			= atoi(line);
       break;
 
       case 'W':
@@ -551,6 +612,9 @@ int load_char(const char *name, struct char_data *ch)
       }
     }
   }
+
+  if (version < PFILE_VERSION)
+    update_old_character(ch);
 
   affect_total(ch);
 
@@ -726,6 +790,7 @@ void save_char(struct char_data * ch)
   ch->aff_abils = ch->real_abils;
   /* end char_to_store code */
 
+  fprintf(fl, "Vers: %d\n", PFILE_VERSION);
   if (GET_NAME(ch))				fprintf(fl, "Name: %s\n", GET_NAME(ch));
   if (GET_PASSWD(ch))				fprintf(fl, "Pass: %s\n", GET_PASSWD(ch));
   if (GET_TITLE(ch))				fprintf(fl, "Titl: %s\n", GET_TITLE(ch));
@@ -738,6 +803,7 @@ void save_char(struct char_data * ch)
   if (POOFOUT(ch))				fprintf(fl, "PfOt: %s\n", POOFOUT(ch));
   if (GET_SEX(ch)	     != PFDEF_SEX)	fprintf(fl, "Sex : %d\n", GET_SEX(ch));
   if (GET_CLASS(ch)	   != PFDEF_CLASS)	fprintf(fl, "Clas: %d\n", GET_CLASS(ch));
+  if (GET_RACE(ch)	   != PFDEF_RACE)	fprintf(fl, "Race: %d\n", GET_RACE(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));
 
   fprintf(fl, "Id  : %ld\n", GET_IDNUM(ch));
@@ -796,6 +862,8 @@ void save_char(struct char_data * ch)
   if (GET_MANA(ch)	   != PFDEF_MANA || GET_MAX_MANA(ch) != PFDEF_MAXMANA) fprintf(fl, "Mana: %d/%d\n", GET_MANA(ch), GET_MAX_MANA(ch));
   if (GET_MOVE(ch)	   != PFDEF_MOVE || GET_MAX_MOVE(ch) != PFDEF_MAXMOVE) fprintf(fl, "Move: %d/%d\n", GET_MOVE(ch), GET_MAX_MOVE(ch));
 
+  if (GET_PSP(ch)	   != PFDEF_PSP  || GET_MAX_PSP(ch)  != PFDEF_MAXPSP)  fprintf(fl, "Psp : %d/%d\n", GET_PSP(ch), GET_MAX_PSP(ch));
+
   if (GET_STR(ch)	   != PFDEF_STR)	fprintf(fl, "Str : %d\n", GET_STR(ch));
 
 
@@ -840,6 +908,19 @@ void save_char(struct char_data * ch)
      if (GET_SKILL(ch, i))
 	fprintf(fl, "%d %d\n", i, GET_SKILL(ch, i));
     }
+    fprintf(fl, "0 0\n");
+  }
+
+  /* Save feats, and the ability points already spent. */
+  if (GET_ABILITY_RAISES(ch) != PFDEF_ABILITYRAISES)
+    fprintf(fl, "AbRs: %d\n", GET_ABILITY_RAISES(ch));
+  for (i = 1; i < NUM_FEATS && !GET_FEAT(ch, i); i++)
+    ;
+  if (i < NUM_FEATS) {
+    fprintf(fl, "Feat:\n");
+    for (; i < NUM_FEATS; i++)
+      if (GET_FEAT(ch, i))
+        fprintf(fl, "%d %d\n", i, GET_FEAT(ch, i));
     fprintf(fl, "0 0\n");
   }
 
@@ -1100,6 +1181,41 @@ static void load_skills(FILE *fl, struct char_data *ch)
   } while (num != 0);
 }
 
+static void load_feats(FILE *fl, struct char_data *ch)
+{
+  int num, times;
+  char line[MAX_INPUT_LENGTH + 1];
+
+  /* As in load_skills: end of file has to end the loop too. */
+  while (get_line(fl, line, sizeof(line)) &&
+         sscanf(line, "%d %d", &num, &times) == 2 && num != 0) {
+    if (num > 0 && num < NUM_FEATS)
+      GET_FEAT(ch, num) = MAX(0, MIN(times, 100));
+    else
+      log("SYSERR: load_feats: feat %d out of range in %s's pfile", num,
+          GET_NAME(ch) ? GET_NAME(ch) : "a player");
+  }
+}
+
+/* A character saved before there were 50 mortal levels, races and power points.
+ * Mortals keep the level they earned; it is simply less far up the ladder.
+ * Immortals stay immortal. */
+static void update_old_character(struct char_data *ch)
+{
+  int psp;
+
+  GET_LEVEL(ch) = shift_old_level(GET_LEVEL(ch));
+  GET_INVIS_LEV(ch) = shift_old_level(GET_INVIS_LEV(ch));
+  GET_FREEZE_LEV(ch) = shift_old_level(GET_FREEZE_LEV(ch));
+
+  if (GET_LEVEL(ch) >= LVL_IMMORT)
+    GET_EXP(ch) = MAX(GET_EXP(ch), level_exp(GET_CLASS(ch), LVL_IMMORT));
+
+  ch->aff_abils = ch->real_abils;
+  psp = MIN(GET_LEVEL(ch), LVL_IMMORT - 1) * psp_per_level(ch);
+  GET_PSP(ch) = GET_MAX_PSP(ch) = MAX(GET_MAX_PSP(ch), psp);
+}
+
 void load_quests(FILE *fl, struct char_data *ch)
 {
   int num = NOTHING;
@@ -1140,6 +1256,10 @@ static void load_HMVS(struct char_data *ch, const char *line, int mode)
     GET_MAX_MOVE(ch) = num2;
     break;
 
+  case LOAD_PSP:
+    GET_PSP(ch) = num;
+    GET_MAX_PSP(ch) = num2;
+    break;
   }
 }
 

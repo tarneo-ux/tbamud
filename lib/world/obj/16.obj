@@ -113,7 +113,7 @@ Merlin's scroll~
 A scroll was left here.~
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
-12 44 -1 -1
+20 44 -1 -1
 1 500 100 0 0
 E
 merlins scroll~
@@ -126,7 +126,7 @@ Merlin's wand~
 A wand, glowing with power, lies here.~
 ~
 3 g 0 0 0 a 0 0 0 0 0 0 0
-12 3 3 6
+20 3 3 6
 3 15 1 0 0
 E
 merlins wand~
@@ -279,7 +279,7 @@ a rod of command~
 A rod of black, runed metal swallows light here.~
 ~
 3 gj 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 7
+20 2 2 7
 1 900 90 0 0
 E
 rod command~

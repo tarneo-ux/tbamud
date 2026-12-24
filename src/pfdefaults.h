@@ -49,6 +49,11 @@
 #define PFDEF_MAXMANA		0
 #define PFDEF_MOVE		0
 #define PFDEF_MAXMOVE		0
+#define PFDEF_PSP		0
+#define PFDEF_MAXPSP		0
+#define PFDEF_RACE		RACE_HUMAN
+#define PFDEF_FEAT		0
+#define PFDEF_ABILITYRAISES	0
 #define PFDEF_HUNGER		0
 #define PFDEF_THIRST		0
 #define PFDEF_DRUNK		0
@@ -61,5 +66,9 @@
 #define PFDEF_CURRQUEST         NOTHING
 #define PFDEF_LASTMOTD          0 
 #define PFDEF_LASTNEWS          0 
+
+/** Written at the top of every player file. Files from before there were 50
+ * mortal levels have no version at all. */
+#define PFILE_VERSION           2
 
 #endif /* _PFDEFAULTS_H_ */

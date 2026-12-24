@@ -18,7 +18,7 @@ A heavy iron hammer has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 5 3 7
-13 10 0 20 0
+13 10 0 33 0
 A
 1 2
 A
@@ -30,7 +30,7 @@ A steaming branding iron has been dropped here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 3 5 1
-7 10 0 16 0
+7 10 0 26 0
 A
 4 2
 #32403
@@ -57,7 +57,7 @@ A pot full of pitch for boiling is waiting for a war.~
 ~
 12 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 21 0
+0 0 0 35 0
 #32406
 ram battering~
 a battering ram~
@@ -81,7 +81,7 @@ A very ornate, proud sabre has been left here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 2 5 4 3
-7 10 0 24 0
+7 10 0 40 0
 A
 3 2
 #32409
@@ -91,7 +91,7 @@ A cavalry knife has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 7 11
-4 10 0 21 0
+4 10 0 35 0
 A
 19 2
 A
@@ -111,7 +111,7 @@ A set of lock picks have been left here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-6 10 0 21 0
+6 10 0 35 0
 A
 2 2
 #32412
@@ -121,7 +121,7 @@ A spyglass has been left here.~
 ~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-5 10 0 19 0
+5 10 0 31 0
 A
 5 2
 #32413
@@ -130,7 +130,7 @@ a first aid kit~
 A first aid kit has been left here.~
 ~
 3 b 0 0 0 ao 0 0 0 0 0 0 0
-20 3 3 15
+33 3 3 15
 5 10 0 1 0
 #32414
 kit medic~
@@ -138,7 +138,7 @@ a medic's kit~
 A medic's kit has been left here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-20 5 5 16
+33 5 5 16
 6 10 0 1 0
 #32415
 crutch~
@@ -147,7 +147,7 @@ A crutch has been left here.~
 ~
 11 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-4 10 0 10 0
+4 10 0 16 0
 A
 14 -20
 A
@@ -159,7 +159,7 @@ A shiny badge has been left here.~
 ~
 11 0 0 0 0 ad 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 10 0
+3 10 0 16 0
 A
 5 2
 #32417
@@ -179,7 +179,7 @@ A military issue duffel has been left here.~
 ~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 300 1 -1 0
-4 10 0 10 0
+4 10 0 16 0
 #32419
 medals slew~
 a slew of medals~
@@ -187,7 +187,7 @@ A slew of medals have been left here.~
 ~
 11 0 0 0 0 ad 0 0 0 0 0 0 0
 0 0 0 0
-5 10 0 24 0
+5 10 0 40 0
 A
 5 2
 A
@@ -199,7 +199,7 @@ A steel visor has been left here.~
 ~
 9 a 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
-4 10 0 20 0
+4 10 0 33 0
 A
 19 2
 A
@@ -211,7 +211,7 @@ A bellows pump has been left here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-13 10 0 15 0
+13 10 0 25 0
 A
 19 2
 #32423
@@ -221,7 +221,7 @@ A heavy bronze ring has been left here.~
 ~
 9 a 0 0 0 ab 0 0 0 0 0 0 0
 2 0 0 0
-8 10 0 20 0
+8 10 0 33 0
 A
 18 1
 A
@@ -233,7 +233,7 @@ A pitchfork has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 5 14
-6 10 0 14 0
+6 10 0 23 0
 #32425
 apron leather stained~
 a stained leather apron~

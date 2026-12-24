@@ -140,7 +140,7 @@ an oily black potion~
 A bottle of oily black liquid lies on its side.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-25 27 27 46
+42 27 27 46
 2 50 0 0 0
 #28718
 crown~
@@ -477,7 +477,7 @@ the healing draught~
 A small flask full of an aromatic, and alcoholic, fluid.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-5 16 16 16
+8 16 16 16
 10 550 0 0 0
 E
 flask~
@@ -491,7 +491,7 @@ the draught of sight~
 A small flask of clear, glimmering liquid.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-10 14 18 20
+16 14 18 20
 1 150 0 0 0
 #28755
 flask life elixir~
@@ -499,7 +499,7 @@ the elixir of life~
 A small flask of fragrant golden liquid.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-10 28 39 48
+16 28 39 48
 1 200 0 0 0
 #28756
 flask evil's bane potion~
@@ -507,7 +507,7 @@ the potion of evil's bane~
 A large vial of bubbling red fluid lies here, firmly capped.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-10 22 35 43
+16 22 35 43
 1 200 0 0 0
 #28757
 scroll~
@@ -515,7 +515,7 @@ a scroll of enchantment~
 A scroll labelled "To Augment Thy Craftsmanship" lies here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-30 24 3 -1
+50 24 3 -1
 1 1000 0 0 0
 #28758
 scroll~
@@ -523,7 +523,7 @@ a scroll of stormbringing~
 A scroll labelled "To Bring the Spring Rains" lies here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-30 11 -1 -1
+50 11 -1 -1
 1 500 0 0 0
 #28759
 scroll~
@@ -531,7 +531,7 @@ a scroll of battle-might~
 A scroll labelled "To Increase Thy Fighting Spirit" lies here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-30 1 3 39
+50 1 3 39
 1 150 0 0 0
 #28760
 scroll~

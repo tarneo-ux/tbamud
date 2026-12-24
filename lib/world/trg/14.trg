@@ -761,7 +761,7 @@ Obj Timer Example~
 Obj Get Example~
 1 g 100
 ~
-if (%actor.level% < 31)
+if (%actor.level% < 51)
   %transform% 1398
   return 0
 else
@@ -772,7 +772,7 @@ end
 Obj Drop Example~
 1 h 100
 ~
-if (%actor.level% < 31)
+if (%actor.level% < 51)
   return 0
 end
 ~
@@ -780,7 +780,7 @@ end
 Obj Give Example~
 1 0 100
 ~
-if (%actor.level% < 31)
+if (%actor.level% < 51)
   return 0
 end
 ~
