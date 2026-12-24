@@ -41,7 +41,7 @@ an old mop~
 A dirty, old mop lies here in a puddle of its own filth.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-5 5 5 7
+0 5 5 7
 3 1 1 0
 #8304
 rations iron~
@@ -107,7 +107,7 @@ a pirate's saber~
 A pirate has left his saber here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 3 10 3
+2 3 10 3
 3 500 10 0
 #8313
 eyepatch patch pirate~
@@ -181,7 +181,7 @@ a pirate's hook~
 A steel hook, often used to replace a hand, lies here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-3 1 10 8
+0 1 10 8
 2 100 10 0
 A
 6 -3

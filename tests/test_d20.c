@@ -11,6 +11,7 @@
 #include "utils.h"
 #include "spells.h"
 #include "d20.h"
+#include "moblevel.h"
 
 extern FILE *logfile;
 
@@ -210,8 +211,106 @@ static void test_attack_roll_naturals(void)
   TEST_ASSERT_FALSE(attack_hits(9, 4, 14));
 }
 
+static void test_critical_types_match_the_srd_weapons(void)
+{
+  TEST_ASSERT_EQUAL_INT(20, crit_threat(CRIT_20_X2));
+  TEST_ASSERT_EQUAL_INT(2, crit_multiplier(CRIT_20_X2));
+  TEST_ASSERT_EQUAL_INT(19, crit_threat(CRIT_19_X2));
+  TEST_ASSERT_EQUAL_INT(18, crit_threat(CRIT_18_X2));
+  TEST_ASSERT_EQUAL_INT(20, crit_threat(CRIT_20_X3));
+  TEST_ASSERT_EQUAL_INT(3, crit_multiplier(CRIT_20_X3));
+  TEST_ASSERT_EQUAL_INT(4, crit_multiplier(CRIT_20_X4));
+}
+
+/* Files from stock tbaMUD have leftover numbers in the same place. */
+static void test_unknown_critical_types_are_plain(void)
+{
+  TEST_ASSERT_EQUAL_INT(20, crit_threat(-10));
+  TEST_ASSERT_EQUAL_INT(2, crit_multiplier(-10));
+  TEST_ASSERT_EQUAL_INT(20, crit_threat(50));
+  TEST_ASSERT_EQUAL_INT(2, crit_multiplier(50));
+  TEST_ASSERT_EQUAL_STRING("20/x2", crit_type_name(NUM_CRIT_TYPES));
+}
+
+/* Only a hit that threatens rolls again, and only a second hit confirms. */
+static void test_a_critical_needs_a_threat_and_a_confirmation(void)
+{
+  struct attack_roll roll;
+  int i, criticals = 0, failed = 0;
+
+  for (i = 0; i < 20000; i++) {
+    roll_attack(&roll, 5, 16, CRIT_19_X2);
+    TEST_ASSERT_EQUAL(attack_hits(roll.die, 5, 16), roll.hit);
+    TEST_ASSERT_EQUAL(roll.die >= 19, roll.confirm > 0);
+    TEST_ASSERT_EQUAL(roll.confirm > 0 && attack_hits(roll.confirm, 5, 16), roll.critical);
+    criticals += roll.critical;
+    failed += roll.confirm && !roll.critical;
+  }
+  /* A tenth of the rolls threaten, and half of those confirm. */
+  TEST_ASSERT_INT_WITHIN(250, 1000, criticals);
+  TEST_ASSERT_INT_WITHIN(250, 1000, failed);
+}
+
+static void test_a_threat_that_misses_is_no_critical(void)
+{
+  struct attack_roll roll;
+  int i;
+
+  for (i = 0; i < 2000; i++) {
+    roll_attack(&roll, 0, 40, CRIT_18_X2);
+    TEST_ASSERT_EQUAL(roll.die == 20, roll.hit);
+    TEST_ASSERT_EQUAL(roll.die == 20, roll.confirm > 0);
+  }
+}
+
+static void test_extra_attacks_come_at_their_levels(void)
+{
+  TEST_ASSERT_EQUAL_INT(1, class_attacks(CLASS_WARRIOR, 14));
+  TEST_ASSERT_EQUAL_INT(2, class_attacks(CLASS_WARRIOR, 15));
+  TEST_ASSERT_EQUAL_INT(3, class_attacks(CLASS_WARRIOR, 28));
+  TEST_ASSERT_EQUAL_INT(4, class_attacks(CLASS_WARRIOR, 40));
+  TEST_ASSERT_EQUAL_INT(1, class_attacks(CLASS_CLERIC, 19));
+  TEST_ASSERT_EQUAL_INT(2, class_attacks(CLASS_CLERIC, 20));
+  TEST_ASSERT_EQUAL_INT(3, class_attacks(CLASS_THIEF, 38));
+  TEST_ASSERT_EQUAL_INT(1, class_attacks(CLASS_MAGIC_USER, 29));
+  TEST_ASSERT_EQUAL_INT(2, class_attacks(CLASS_MAGIC_USER, 30));
+}
+
+static void test_monsters_attack_once(void)
+{
+  GET_LEVEL(&ch) = 40;
+  TEST_ASSERT_EQUAL_INT(4, attacks_per_round(&ch));
+  SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+  TEST_ASSERT_EQUAL_INT(1, attacks_per_round(&ch));
+}
+
+static void test_monster_table_grows_with_level(void)
+{
+  int level;
+
+  for (level = 1; level <= MAX_MOB_LEVEL; level++) {
+    const struct mob_level_data *row = mob_level(level), *last = mob_level(level - 1);
+
+    TEST_ASSERT_EQUAL_INT(50 * level, row->exp);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(last->attack, row->attack);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(last->ac, row->ac);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(last->hp_dice * (last->hp_size + 1) + 2 * last->hp_add,
+        row->hp_dice * (row->hp_size + 1) + 2 * row->hp_add);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(last->dam_dice * (last->dam_size + 1) + 2 * last->dam_add,
+        row->dam_dice * (row->dam_size + 1) + 2 * row->dam_add);
+  }
+}
+
+static void test_monster_table_covers_every_level(void)
+{
+  TEST_ASSERT_EQUAL_PTR(mob_level(1), mob_level(0));
+  TEST_ASSERT_EQUAL_PTR(mob_level(1), mob_level(-5));
+  TEST_ASSERT_EQUAL_PTR(mob_level(MAX_MOB_LEVEL), mob_level(MAX_MOB_LEVEL + 1));
+}
+
 int main(void)
 {
+  circle_srandom(1);
   UNITY_BEGIN();
   RUN_TEST(test_ability_modifiers_round_down);
   RUN_TEST(test_fifty_levels_cover_the_srd_twenty);
@@ -227,5 +326,13 @@ int main(void)
   RUN_TEST(test_armor_pieces_add_a_little_to_the_suit);
   RUN_TEST(test_monster_total_leaves_the_rest_to_natural_armor);
   RUN_TEST(test_attack_roll_naturals);
+  RUN_TEST(test_critical_types_match_the_srd_weapons);
+  RUN_TEST(test_unknown_critical_types_are_plain);
+  RUN_TEST(test_a_critical_needs_a_threat_and_a_confirmation);
+  RUN_TEST(test_a_threat_that_misses_is_no_critical);
+  RUN_TEST(test_extra_attacks_come_at_their_levels);
+  RUN_TEST(test_monsters_attack_once);
+  RUN_TEST(test_monster_table_grows_with_level);
+  RUN_TEST(test_monster_table_covers_every_level);
   return UNITY_END();
 }

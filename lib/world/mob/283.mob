@@ -6,8 +6,8 @@ The dungeon ruler sits here in his chair.
    This guy looks mean!  You had better run while you still have time!
 ~
 63518 0 0 0 65628 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -4 -16 50d4+128 6d8+7
+300 2500
 8 8 1
 BareHandAttack: 3
 Str: 17
@@ -22,8 +22,8 @@ An old woman sits here waiting to attack you, the intruder.
 and blood marks got on those walls....  Or do you?
 ~
 63518 0 0 0 66652 0 0 0 -700 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -6 -14 48d4+123 5d8+14
+290 2400
 8 8 2
 BareHandAttack: 4
 Str: 9
@@ -40,8 +40,8 @@ A spooky ghost is floating in mid-air here.
 He reveals long, razor-sharp, 6 inch long claws and then takes a swipe at you!
 ~
 59468 0 0 0 589844 0 0 0 -800 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 1 -13 47d4+121 5d8+7
+280 2350
 8 8 0
 BareHandAttack: 8
 Str: 20
@@ -58,8 +58,8 @@ Darkness reigns over the entire room.
 How weird.  But when he hits you, it will HURT!!
 ~
 63502 0 0 0 65620 0 0 0 -300 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 3 -13 45d4+116 5d8+4
+270 2250
 8 8 0
 BareHandAttack: 1
 Str: 25
@@ -73,8 +73,8 @@ A harmless spider sits in his web here.
    This spider couldn't be dangerous....  But could it?
 ~
 30750 0 0 0 65556 0 0 0 -10 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 6 -7 33d4+86 4d8+3
+200 1650
 8 8 1
 Str: 18
 Dex: 15
@@ -88,8 +88,8 @@ A dragon is here waiting for you to move closer...
 comes in for the kill.  If I were you, I'd get out of here and fast!
 ~
 194590 0 0 0 65628 0 0 0 -400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 0
 BareHandAttack: 4
 Str: 18
@@ -106,8 +106,8 @@ A small box lays in the corner, torn somehow.
    It's a plain old box with nothing inside of it but dust.
 ~
 194590 0 0 0 66580 0 0 0 -500 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 Dex: 17
 Int: 3
@@ -121,8 +121,8 @@ A rock lays on the ground here.
    It's just a plain old rock.
 ~
 194714 0 0 0 1115152 0 0 0 -30 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #28308
@@ -133,8 +133,8 @@ A little spider sits here.
    It's a cute little spider.
 ~
 30924 0 0 0 590864 0 0 0 -4 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 #28309
@@ -146,8 +146,8 @@ A ghost is here, carrying his head with him.
 It's is a very bloody picture.  Sick.  Actually, it makes you want to puke.
 ~
 57502 0 0 0 590868 0 0 0 -50 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 0 -12 43d4+111 5d8+7
+260 2150
 8 8 0
 BareHandAttack: 1
 Str: 17
@@ -161,8 +161,8 @@ A large bat flies around up here.
    It's a bat!  Eeeeek!  Run!!
 ~
 59596 0 0 0 1115218 0 0 0 -50 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 -2 -10 38d4+98 4d8+13
+230 1900
 8 8 0
 BareHandAttack: 4
 Str: 7
@@ -176,8 +176,8 @@ A bat is flying around.
    It's a bat!  Eeeeek!!!  Run!!!!
 ~
 61644 0 0 0 590930 0 0 0 -20 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 -1 -8 36d4+93 4d8+11
+220 1800
 8 8 0
 BareHandAttack: 4
 Str: 6
@@ -192,8 +192,8 @@ A rat crawls around in a skull here.
 ground here.  It sits in the eye-hole and starts watching you now...
 ~
 63630 0 0 0 65552 0 0 0 -98 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 BareHandAttack: 4
 Str: 10
@@ -208,8 +208,8 @@ A rat is wandering around the entire area looking lost.
 Be on your guard at every moment.
 ~
 30924 0 0 0 524304 0 0 0 -200 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 4
 Dex: 14
@@ -222,8 +222,8 @@ A roach crawls around here.
    It's a bug!  Squash it!
 ~
 30920 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 5 0
 E
 #28315
@@ -234,8 +234,8 @@ A beetle crawls around here.
    Yuck!  A beetle!  How sick!
 ~
 30920 0 0 0 16 0 0 0 1 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 6 0
 E
 #28316
@@ -246,8 +246,8 @@ Someone is acting like an idiot.
    It's simple: he's LUNEY!!
 ~
 26700 0 0 0 0 0 0 0 20 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 0 -11 40d4+103 5d8+6
+240 2000
 6 6 1
 BareHandAttack: 6
 Str: 14
@@ -262,8 +262,8 @@ A very evil prisoner stands here plotting his revenge.
 this dungeon.  It looks like he's been in here for years!
 ~
 63502 0 0 0 1040 0 0 0 -320 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 2 -11 42d4+108 5d8+5
+250 2100
 8 8 1
 BareHandAttack: 9
 Str: 18
@@ -279,8 +279,8 @@ Someone who looks very sad is here.
 balls, and then starts screaming of how he's here for no reason.
 ~
 24586 0 0 0 1024 0 0 0 278 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -5 -11 40d4+103 5d8+11
+240 2000
 6 6 1
 Str: 4
 Dex: 7
@@ -295,8 +295,8 @@ makes him work all day long for nothing.  He has marks all over his body from a
 whip.
 ~
 30734 0 0 0 1026 0 0 0 180 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 6 6 1
 Dex: 6
 E
@@ -309,8 +309,8 @@ A wizard is wandering around here.
 keeps mumbling to himself, and he probably is very lost.
 ~
 30808 0 0 0 65620 0 0 0 -60 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -1 -13 45d4+116 5d8+8
+270 2250
 8 8 1
 BareHandAttack: 7
 Str: 17
@@ -324,8 +324,8 @@ A monster from your nightmares stands here.
    It's the boogie monster!  Run and hide under your bed!
 ~
 59422 0 0 0 65536 0 0 0 -400 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 0 -11 42d4+108 5d8+7
+250 2100
 8 8 0
 BareHandAttack: 6
 Str: 15
@@ -341,8 +341,8 @@ A crow stands here.
    There's nothing really special about this bird.
 ~
 30750 0 0 0 66580 0 0 0 -10 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -4 -11 42d4+108 5d8+11
+250 2100
 8 8 0
 Str: 6
 Dex: 3
@@ -355,8 +355,8 @@ The walls are strangely made of stone...
    It's just a wall made of hard stone...
 ~
 260126 0 0 0 65628 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 0 -16 50d4+128 6d8+3
+300 2500
 8 8 0
 BareHandAttack: 6
 Str: 25

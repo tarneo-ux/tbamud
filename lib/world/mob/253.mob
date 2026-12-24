@@ -7,8 +7,8 @@ An MoS Guard stands here, blocking your passage down the steps.
 himself.
 ~
 10 0 0 0 0 0 0 0 -200 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 BareHandAttack: 10
 E
@@ -25,8 +25,8 @@ Checkpoint Charley stands here, clipboard in hand, making sure no elves get in.
 position and he takes it WAY too seriously.
 ~
 10 0 0 0 0 0 0 0 -100 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 T 25306
@@ -41,8 +41,8 @@ An MoS soldier is here, looking at you in some confusion.
 "Um, hey," he says, "are you supposed to be here?  "
 ~
 200 0 0 0 0 0 0 0 -200 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 T 25309
@@ -55,8 +55,8 @@ The Master at Arms is here, working out with some steel weights.
 tree-trunk arms.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 7
 E
@@ -70,8 +70,8 @@ patch on his arm, it couldn't be more obvious.  You check his arm.  He isn't
 wearing one.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #25305
@@ -83,8 +83,8 @@ The MoS Lieutenant is here, reading a book on racial purity.
 moment of silence he says, "Hey.  Why are you in my room?  "
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #25306
@@ -95,8 +95,8 @@ The MoS Sergeant stands here, nothing to do.
    Pity this man seems like he might make a good stableman...
 ~
 10 0 0 0 0 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #25307
@@ -107,8 +107,8 @@ The MoS General is here, practicing his hate speeches.
    This guy seems just maybe a couple cards short of a full deck.
 ~
 10 0 0 0 0 0 0 0 -300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #25308
@@ -119,8 +119,8 @@ The Grand Knight stands here.
    Maybe you should consider running the other way...
 ~
 10 0 0 0 0 0 0 0 -400 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #25309
@@ -132,8 +132,8 @@ A guard in MoS uniform with the name 'Bob' stenciled across his chest waits here
 "all there".
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 T 25303
@@ -147,8 +147,8 @@ An MoS soldier is here, looking at you in some confusion.
 hey," he says, "are you sposed to be here?
 ~
 200 0 0 0 0 0 0 0 -200 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 T 25310

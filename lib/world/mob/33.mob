@@ -7,8 +7,8 @@ A farmer walks around, looking for something to do.
 the most boring people on earth.
 ~
 204 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #3301
@@ -20,8 +20,8 @@ A bored storekeeper waits for you to do something.
 something.  Whee.
 ~
 10 0 0 0 0 0 0 0 750 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #3302
@@ -33,8 +33,8 @@ A cowgirl stand here ready to defend her horses...
 be reckoned with...
 ~
 6154 0 0 0 1572880 0 0 0 750 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #3303
@@ -46,8 +46,8 @@ A horse does horsely things here.
 you want to give it a carrot.
 ~
 10 0 0 0 0 0 0 0 250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 BareHandAttack: 4
 E
@@ -60,8 +60,8 @@ A farmer's wife offers you some vegetables.
 She looks bored, though.
 ~
 10 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #3305
@@ -73,8 +73,8 @@ The Dragon Prince, Aglandiir, sits here looking at you curiously.
 letting people steal from his horde!
 ~
 256058 0 0 0 16 0 0 0 750 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 0 -16 50d4+128 6d8+3
+300 2500
 8 8 1
 BareHandAttack: 8
 Str: 25
@@ -91,8 +91,8 @@ A Cyclops is here, trying to judge range with no depth perception.
 is another matter.  He looks at you and growls as he misses again!
 ~
 75822 0 0 0 0 0 0 0 -500 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 13
 E
@@ -106,8 +106,8 @@ same tawny brown of her skin and hair.  Her blue eyes look at you appraisingly,
 seemingly to show great intelligence.  Her mouth twitches into a sneer...
 ~
 4106 0 0 0 0 0 0 0 -600 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #3308
@@ -121,8 +121,8 @@ and pectorals it appears.  An ornate scabbard slaps by his side, with the pommel
 of a silvered dagger sticking out...  A tiny weapon for such a large man!
 ~
 4106 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #3309
@@ -134,8 +134,8 @@ A receptionist offers you a room.
 power to him!
 ~
 10 0 0 0 0 0 0 0 400 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #3310
@@ -149,8 +149,8 @@ warmth.  His blue eyes dance with amusement as he notices your weapons, but he
 doesn't seem too terribly startled.
 ~
 10 0 0 0 0 0 0 0 750 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #3311
@@ -163,8 +163,8 @@ with hardness.  His stride is purposeful, his face weathered, his eyes cold and
 dark.  Others are standing out of his way as he walks on by.
 ~
 4172 0 0 0 0 0 0 0 500 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #3312
@@ -177,8 +177,8 @@ to get food, and to the bar for drinks.  He doesn't even spare you a glance as
 he passes by.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #3313
@@ -191,8 +191,8 @@ back to get food, and to the bar for drinks.  She doesn't even spare you a
 glance as she passes by.
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #3314
@@ -205,8 +205,8 @@ he slowly polishes a glass with an old bar rag.  The glass is completely clean,
 but he polishes it anyway.  Go figure.
 ~
 10 0 0 0 0 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #3315
@@ -219,8 +219,8 @@ bit of him is covered with grime, dust, dirt and decay.  His sword is polished
 and cleaned though...
 ~
 1740 0 0 0 0 0 0 0 -500 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #3316
@@ -233,8 +233,8 @@ keep these bandits in line enough to pull a good guard duty...  (boy is this guy
 DIRTY!!!  )
 ~
 1546 0 0 0 0 0 0 0 -500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #3317
@@ -247,8 +247,8 @@ chains around his ankles are tight, and you wonder if you should set him free,
 and if you even can.
 ~
 138 0 0 0 0 0 0 0 1000 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #3318
@@ -260,8 +260,8 @@ A farmer walks around, looking for something to do.
 the most boring people on earth.
 ~
 206 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #3319
@@ -274,8 +274,8 @@ with hardness.  His stride is purposeful, his face weathered, his eyes cold and
 dark.  Others are standing out of his way as he walks on by.
 ~
 4174 0 0 0 0 0 0 0 500 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 $

@@ -8,8 +8,8 @@ dark eyes, rather scrawny in demeanor, but a very wise lad trained from the
 north.
 ~
 256090 0 0 0 8448 0 0 0 550 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -5 -18 55d4+141 6d8+10
+340 2750
 8 8 1
 Str: 18
 Dex: 18
@@ -38,8 +38,8 @@ it protrudes from his narrow fleshy lips which he occasionally puffs while
 wiping down the bar.
 ~
 522266 0 0 0 0 0 0 0 220 E
-34 9 -10 7d6+340 5d5+5
-340 115600
+55 -5 -18 55d4+144 6d8+10
+340 2750
 8 8 1
 Str: 18
 Dex: 16
@@ -64,7 +64,7 @@ feet.  He looks like he is very formidable if you make him angry so best to
 watch it.
 ~
 522330 0 0 0 2424 0 0 0 0 E
-34 20 10 1d1+0 1d1+0
+55 1 -13 1d1+0 1d40+-5
 0 0
 8 8 1
 Str: 20
@@ -86,8 +86,8 @@ simple leather tunic and pants made of soft brown and helps in the Armory.  He
 has the same dark black hair, dark eyes and a thick beard.
 ~
 522330 0 0 0 2424 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 1
 Str: 20
 Dex: 17
@@ -112,8 +112,8 @@ gown adorned with flowers and hems sewn by her own hand and it fits the
 flattering curves she has.  Her shoes are black made of calf skin.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 2
 BareHandAttack: 13
 Str: 20
@@ -140,8 +140,8 @@ not too welcome here in Saint Brigid by the folk here but he is known for being
 a just and fair man when it comes to his skills to appraisal.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 1
 Str: 20
 Dex: 17
@@ -164,8 +164,8 @@ headband on his forehead.  He has brown hair, a burly face and he is really well
 built from head to toe.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 1
 Str: 20
 Dex: 17
@@ -193,8 +193,8 @@ orderly.  She wears a simple green and brown jumper with a brown tunic and
 boots.  For her age she still seems to shine brightly.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -2 -18 55d4+141 6d8+7
+340 2750
 8 8 2
 BareHandAttack: 13
 Str: 25
@@ -220,8 +220,8 @@ patterns and colors incorporated in Charity's gowns as she taught her the trade.
 Her shoes are brown leather.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 2
 BareHandAttack: 13
 Str: 20
@@ -248,8 +248,8 @@ anyone would want to know that she is a witch.  There is a tattoo on her left
 thigh.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 2
 BareHandAttack: 13
 Str: 20
@@ -275,8 +275,8 @@ a bit plump but still an eye catcher with her trim body, blond hair, blue eyes
 and fair complexion.
 ~
 57422 0 0 0 2424 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 9 -4 25d4+66 3d8+3
+150 1250
 8 8 2
 Str: 16
 Dex: 15
@@ -301,8 +301,8 @@ She has dark brown hair, brown eyes, a medium complexion and a trim body.
 Alisha is attractive but rather too much of a brain for this type of work.
 ~
 57422 0 0 0 2168 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-2500 10000
+16 14 1 16d4+43 2d8+1
+2500 800
 8 8 2
 Str: 16
 Dex: 12
@@ -326,8 +326,8 @@ almond brown eyes, and she is heavy set.  She has a round face with a medium
 complexion, and despite she is heavyset has a decent figure.
 ~
 57422 0 0 0 2168 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 15 3 11d4+31 2d6+1
+70 550
 4 4 2
 Str: 15
 Dex: 15
@@ -351,8 +351,8 @@ and torture and she has many scars on her back and legs where the torturer
 burned, broke, and mutilated her body.
 ~
 57422 0 0 0 2168 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 15 3 11d4+31 2d6+1
+70 550
 8 8 2
 Str: 15
 Dex: 15
@@ -376,8 +376,8 @@ it.  She is quite attractive, despite she is Wiccian, a large tattoo on the left
 butt cheek on her left side depicting a pentagram.
 ~
 57422 0 0 0 2168 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 15 3 11d4+31 2d6+1
+70 550
 8 8 2
 Str: 15
 Dex: 15
@@ -401,8 +401,8 @@ of a weakling when it comes to battle.  He is one of the many farmers of Saint
 Brigid who works the fields.
 ~
 72 0 0 0 0 0 0 0 0 E
-4 20 8 0d0+20 1d2+0
-20 400
+6 18 6 6d4+1 1d8+1
+20 75
 8 8 1
 Str: 12
 Dex: 15
@@ -422,8 +422,8 @@ her angelic face.  Her eyes are as blue as the sky, and her skin is a milky
 white.
 ~
 188506 0 0 0 16 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 16 4 9d4+26 1d10+2
+60 450
 8 8 2
 Str: 12
 Dex: 13
@@ -448,8 +448,8 @@ as he waits for Candy to acknowledge him and to start mutually satisfying each
 other.  He is not very handsome for a miner.
 ~
 254170 0 0 0 2096 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-750 2500
+8 17 5 8d4+23 1d10+0
+750 400
 8 8 1
 Str: 15
 Dex: 19
@@ -471,8 +471,8 @@ for fortune and glory and has may scars to show it.  He is tall and heavyset
 Inza.  /n with blond hair, a very light complexion and blue eyes.
 ~
 254170 0 0 0 2096 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-750 2500
+8 17 5 8d4+23 1d10+0
+750 400
 8 8 1
 Str: 15
 Dex: 19
@@ -495,8 +495,8 @@ He wears a tunic, a pair of pants and his belt he has a dagger sheath at his
 side made of leather.
 ~
 254170 0 0 0 2096 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-750 2500
+8 17 5 8d4+23 1d10+0
+750 400
 8 8 1
 Str: 15
 Dex: 19
@@ -518,8 +518,8 @@ head colored multiple colors, above his thinly black eyebrows on his almost
 oriental features.  He has a yellowish skin, dark brown eyes, and a plump body.
 ~
 254170 0 0 0 2096 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 Dex: 17
 Wis: 16
@@ -536,8 +536,8 @@ complected.  She has long brown hair, brown eyes and a narrow figure.  She wears
 a brown tunic top and a loose skirt, and what appears to be soft shoes.
 ~
 254042 0 0 0 120 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 2
 Str: 13
 Dex: 17
@@ -557,8 +557,8 @@ of a weakling when it comes to battle.  He is one of the many farmers of Saint
 Brigid who works the fields.
 ~
 188506 0 0 0 0 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 1
 Str: 12
 Dex: 15
@@ -577,8 +577,8 @@ black pair of knit pants and and a white top.  They play with a wooden toy on
 the floor oblivious to the carnage that is to come.
 ~
 254682 0 0 0 0 0 0 0 0 E
-3 20 8 0d0+20 1d2+0
-20 400
+4 20 6 4d4+5 1d6+-1
+20 89
 8 8 0
 Str: 14
 Dex: 13
@@ -599,8 +599,8 @@ wear when it comes for battle.  She is one of the many farmers of Saint Brigid
 who works the fields.
 ~
 72 0 0 0 0 0 0 0 0 E
-4 20 8 0d0+20 1d2+0
-20 400
+6 18 6 6d4+1 1d8+1
+20 75
 8 8 2
 Str: 12
 Dex: 15
@@ -621,8 +621,8 @@ as a soldier of the free town.  He is one of the citizens who has stepped up and
 volunteered to take the post to protect the village.
 ~
 254042 0 0 0 0 0 0 0 0 E
-10 18 4 2d2+100 1d2+1
-100 10000
+16 15 1 16d4+43 2d8+1
+100 800
 8 8 1
 Str: 17
 Dex: 13
@@ -646,8 +646,8 @@ in which she toils in the earth with her brawny arms and narrow frame.  She
 has long blond hair, blue eyes and a delicate, angelic appearance.
 ~
 72 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 13 0 15d4+41 2d8+2
+90 750
 8 8 2
 Str: 15
 Dex: 16
@@ -670,8 +670,8 @@ headband on his forehead.  He has brown hair, a burly face and he is really well
 built from head to toe.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -4 -18 55d4+141 6d8+9
+340 2750
 8 8 1
 Str: 20
 Dex: 17
@@ -697,8 +697,8 @@ under the apron she wears over it.  Molly holds a tray in her hand as she cycles
 through the adventurers who stand in the room.
 ~
 450648 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 18 4 9d4+26 1d10+0
+60 450
 8 8 2
 Str: 16
 Dex: 14
@@ -725,8 +725,8 @@ belt and no shoes.  In her hand she carries a tambourine in which to catch the
 coins given to her by the adventurers in the tavern.
 ~
 188504 0 0 0 0 0 0 0 1000 E
-8 18 8 0d0+20 1d2+1
-1500 1200
+13 13 4 1d33+0 2d6+3
+1500 122
 8 8 2
 Str: 12
 Dex: 15
@@ -745,8 +745,8 @@ The adventurer is male, short, with short hair, dwarf-like, with a beard and he
 snoozes on the floor in a drunken stupor with a glass mug still in hand.
 ~
 206 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 13 0 15d4+41 2d8+2
+90 750
 4 4 1
 Str: 15
 Dex: 16
@@ -770,8 +770,8 @@ eyes, wearing that of a thin, sheer gown as she waits for the next trick to
 come.
 ~
 254042 0 0 0 120 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 2
 Str: 13
 Dex: 17
@@ -791,8 +791,8 @@ the heavy armor she wears over it.  She has long brown hair, green eyes and a
 slender attractive, but muscular figure.
 ~
 254042 0 0 0 120 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 2
 Str: 13
 Dex: 17
@@ -811,8 +811,8 @@ sword at his side.  He is an adventurer seeking fortune and glory.  He has black
 hair, dark eyes and a lean muscular body.  He looks dangerous to be around.
 ~
 188506 0 0 0 0 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 1
 Str: 12
 Dex: 15
@@ -831,8 +831,8 @@ body.  Her face is made up still but her hair is a mess from all the activities 
 the last few hours.
 ~
 254042 0 0 0 120 0 0 0 0 E
-5 20 8 0d0+20 1d2+0
-20 400
+8 17 6 1d33+0 1d10+1
+20 64
 8 8 2
 Str: 13
 Dex: 17

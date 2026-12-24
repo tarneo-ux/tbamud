@@ -7,8 +7,8 @@ A red dragon is curled up here.
 toward you, breathing a small cloud of smoke.
 ~
 188474 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 8
 E
@@ -22,8 +22,8 @@ narrows his eyes and breathes a cloud of sulfur smoke into your face, making you
 cough and take a step backwards.
 ~
 42 0 0 0 48 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 0 -16 50d4+128 6d8+3
+300 2500
 8 8 1
 BareHandAttack: 8
 Str: 25
@@ -40,8 +40,8 @@ A dragon hatchling is lying here curled up into a ball
    It looks up at you and breathes a small tongue of flame.
 ~
 253982 0 0 0 56 0 0 0 -10 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 4
 E
@@ -53,8 +53,8 @@ A large, hulking troll is standing here.
    It looks big, and very hungry...
 ~
 253978 0 0 0 56 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #4204
@@ -65,8 +65,8 @@ A dragon is here, blocking your way
    He looks at you, and you see a dangerous glint in his eye...
 ~
 253978 0 0 0 120 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 BareHandAttack: 8
 E
@@ -79,8 +79,8 @@ An elf is here, mopping the floor.
 by the dragons long ago.
 ~
 256010 0 0 0 0 0 0 0 1000 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 2
 BareHandAttack: 7
 E
@@ -93,8 +93,8 @@ A green dragon is standing here!
 already seen you, so there is no good in running.
 ~
 254076 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 8
 E
@@ -108,8 +108,8 @@ narrows his eyes and breathes a cloud of sulfur smoke into your face, making you
 cough and take a step backwards.
 ~
 83982 0 0 0 16 0 0 0 -800 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 2 -12 43d4+111 5d8+5
+260 2150
 8 8 0
 Str: 20
 Dex: 20
@@ -125,8 +125,8 @@ Guldane's Income mob.
    I have not idea what this is for.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 3
 E
@@ -138,8 +138,8 @@ Guldane's Shopkeeper stands here
    He has only 2 items....
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 1
 E
 $

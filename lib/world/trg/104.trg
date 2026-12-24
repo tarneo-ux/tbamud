@@ -178,7 +178,7 @@ if %object.vnum% == 10429
   wait 2 s
   %echoaround% %actor% %self.name% hands the coins to %actor.name% , a small light emits from the coins.
   nop %actor.gold(150)%
-  nop %actor.exp(400)%
+  nop %actor.exp(20)%
   %send% %actor% You receive 150 gold coins and 400 experience.
   return 0
 else

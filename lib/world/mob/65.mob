@@ -7,8 +7,8 @@ A dwarven guard is here.
 like he hasn't bathed in over a month.
 ~
 6154 0 0 0 16 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 T 6501
@@ -20,8 +20,8 @@ A dwarven mining worker is here.
    He is very dirty, and looks extremely over-worked.
 ~
 6216 0 0 0 0 0 0 0 900 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #6502
@@ -32,8 +32,8 @@ A wraith is awaiting your first move here.
    A black, almost transparent wraith.
 ~
 188458 0 0 0 80 0 0 0 -900 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 6500
@@ -45,8 +45,8 @@ The Hide & Tooth storekeeper is standing here, waiting patiently.
    The storekeeper is very rotund, but looks in excellent condition.
 ~
 6154 0 0 0 16 0 0 0 1000 E
-33 15 -9 6d6+330 5d5+5
-330 108900
+55 -4 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #6504
@@ -57,8 +57,8 @@ Granite Head, the baker, is waiting for a customer here.
    Granite Head is covered with flour and grains.
 ~
 6154 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #6505
@@ -70,8 +70,8 @@ A giant lizard is foraging for food along the cavern floor here.
 He looks very powerful.
 ~
 72 0 0 0 16 0 0 0 100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #6506
@@ -83,8 +83,8 @@ A giant is wandering around the mountainside here.
 physical condition.
 ~
 2120 0 0 0 0 0 0 0 600 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #6507
@@ -95,8 +95,8 @@ A dwarven mineworker is here.
    The mineworker is very tired, and very dirty, and he has bulging muscles.
 ~
 2058 0 0 0 0 0 0 0 500 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #6508
@@ -108,8 +108,8 @@ A dwarven mine leader is here, supervising the work.
 also, to have gotten this job.
 ~
 2058 0 0 0 0 0 0 0 700 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #6509
@@ -120,8 +120,8 @@ The dwarven doctor is here, aiding the sick of his people.
    He is a very skilled healer, and extremely faithful to his god.
 ~
 2058 0 0 0 16 0 0 0 999 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 T 6500
@@ -134,8 +134,8 @@ A dwarven peon is awaiting help here.
 awaiting orders.
 ~
 4106 0 0 0 0 0 0 0 500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #6511
@@ -146,8 +146,8 @@ A dwarf is here.
    He is short and stout as their kind is famed to be.
 ~
 10 0 0 0 0 0 0 0 500 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #6514
@@ -158,8 +158,8 @@ A barrack guard is here, lounging around while off duty.
    This middle aged man seems lost without something to guard.
 ~
 4106 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #6516
@@ -170,8 +170,8 @@ A mazekeeper is here.
    He looks VERY tough.
 ~
 2090 0 0 0 16 0 0 0 -1000 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 T 6500
@@ -185,8 +185,8 @@ The scaly skin is a mottled brown, black, and gray that blends into the
 surrounding terrain.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 $

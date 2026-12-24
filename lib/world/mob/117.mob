@@ -8,8 +8,8 @@ visitor into the tower before they enter for security.  He is rather satisfied
 with his duties now and carries an arrogant smirk.
 ~
 12378 0 0 0 0 0 0 0 150 E
-15 15 1 3d3+150 2d2+2
-300 25000
+25 6 -4 25d4+66 3d8+6
+300 1389
 8 8 1
 E
 T 11703
@@ -24,8 +24,8 @@ for inspection.  He stands proud and tall for the safety of the people of Los
 Torres.
 ~
 12378 0 0 0 0 0 0 0 175 E
-15 15 1 3d3+150 2d2+2
-325 24000
+25 6 -4 25d4+66 3d8+6
+325 1333
 8 8 1
 E
 T 11704
@@ -39,8 +39,8 @@ not want to be bothered, she has many, many errands to run.  She looks in her
 purse, counts her money and checks for her ID cards.
 ~
 72 0 0 0 0 0 0 0 25 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #11703
@@ -54,8 +54,8 @@ to where he is.  He has been ordered by the government to kidnap any people who
 are planning to attack them.
 ~
 8316 0 0 0 0 0 0 0 -200 E
-13 16 2 2d2+130 2d2+2
-200 18000
+21 8 -2 21d4+56 3d6+6
+200 1118
 8 8 1
 E
 #11704
@@ -69,8 +69,8 @@ is very short. He is also a bit on the pudgy side as well, though he doesn't
 seem to care.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 11700
@@ -85,8 +85,8 @@ and purple stains on it.  She lazily will take her customer's orders and she
 seems to have an obsession with lace, due to the decor in the room.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 11706
@@ -101,8 +101,8 @@ a scar in his left cheek that looks like a slash from a weapon or a claw of
 sorts.
 ~
 16394 0 0 0 65536 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 4 8 1
 E
 T 11718
@@ -117,7 +117,7 @@ boots'.  He is wearing a black robe over what seems to be flowing black pants
 and a black shirt.
 ~
 74 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+200 4d5+4
+33 2 -7 33d4+86 4d8+26
 0 0
 8 8 1
 BareHandAttack: 13
@@ -135,8 +135,8 @@ She is mumbling to herself as she carefully watches to anyone opposing the
 government.
 ~
 2074 0 0 0 524288 0 0 0 -200 E
-14 16 1 3d2+140 2d4+2
-450 21000
+23 7 -3 23d4+62 3d8+12
+450 1232
 8 8 2
 E
 #11709
@@ -151,8 +151,8 @@ has long black hair that flies out from behind her veiled head.  She has a very
 tall and skinny figure and she stands with her hand on her hip.
 ~
 10266 0 0 0 80 0 0 0 -200 E
-17 15 0 3d3+170 2d2+2
-1000 29500
+28 5 -5 28d4+73 3d8+8
+1000 1429
 8 8 2
 E
 T 11714
@@ -167,8 +167,8 @@ face.  He has a stubbled beard growing from lack of grooming and he smells like
 a skunk in an exhaust pipe!
 ~
 72 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 4 8 1
 E
 T 11729
@@ -184,8 +184,8 @@ random people for a laugh, and makes lewd gestures at those who have
 disrespected him before.
 ~
 10 0 0 0 0 0 0 0 -50 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #11712
@@ -200,8 +200,8 @@ covered in dirt, though it is hard to tell through her bushy medium length hair.
 
 ~
 138 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 12500
+20 8 -2 20d4+53 3d6+6
+120 868
 8 8 2
 E
 T 11730
@@ -217,8 +217,8 @@ hair is blonde with a white streak of hair down the right.  His eyes are colored
 differently, one being brown and one being hazel.
 ~
 26 0 0 0 0 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #11714
@@ -231,8 +231,8 @@ interest instead of who she is supposed to represent.  She constantly sends off
 any messages of complaint to her, and is blatantly corrupt.
 ~
 10 0 0 0 0 0 0 0 -150 E
-14 16 1 2d2+140 2d2+2
-140 17500
+23 7 -3 23d4+61 3d8+5
+140 1027
 8 8 2
 E
 #11715
@@ -246,8 +246,8 @@ up five seconds ago and its rather irritating.  She seems like she would be
 easily persuaded to believe one way or the other even if its unjust.
 ~
 10250 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 11500
+18 10 -1 18d4+48 2d8+6
+110 855
 8 8 2
 BareHandAttack: 8
 E
@@ -263,8 +263,8 @@ as he meets with people.  He tends to favor those who agree with him, and maybe
 he's a bit irrational when it comes to those who don't...
 ~
 10266 0 0 0 0 0 0 0 -250 E
-18 14 0 3d3+180 3d3+3
-250 32400
+30 3 -6 30d4+78 4d6+9
+250 1500
 8 8 1
 BareHandAttack: 7
 E
@@ -280,8 +280,8 @@ from the council, though he looks like he could use some help.  Maybe you should
 say hello to him?
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 T 11721
@@ -296,8 +296,8 @@ stepping right in front of the path so that no one will go through.  He has a
 bald head and is also wearing a pair of black sunglasses.
 ~
 262170 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 BareHandAttack: 6
 E
@@ -316,8 +316,8 @@ bottom, so much that it totally covers her feet.  She has long blonde hair and
 sky blue colored eyes.  Her lips are the scarlet of her robe.
 ~
 188506 0 0 0 112 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 BareHandAttack: 8
 E
@@ -331,8 +331,8 @@ The artist paints another picture.
 disgust trying to think of ideas for his next masterpiece.
 ~
 10 0 0 0 0 0 0 0 50 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #11721
@@ -345,8 +345,8 @@ sheet of questions to ask the citizens of Los Torres.  The questions mainly deal
 with the government, though most people seem unwilling to answer them.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #11722
@@ -359,8 +359,8 @@ curly mustache.  He is wearing a big poofy hat that chefs normally wear and a
 big white apron that somehow manages to fit around his grandiose waist.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #11723
@@ -372,8 +372,8 @@ A crying man mopes on one of the pews about how he lost his wedding ring.
 repeatedly for some reason, making all the citizens nearby uncomfortable.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 T 11727
@@ -385,8 +385,8 @@ The Government Official Johanes works on his papers.
    He looks busy and self important.
 ~
 72 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #11725
@@ -399,8 +399,8 @@ She carries a bunch of towels in her hand and is busy doing the laundrywork to
 care about anything else.
 ~
 10 0 0 0 0 0 0 0 150 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #11726
@@ -414,8 +414,8 @@ currently practicing one of his forms right now with his eyes closed, thinking
 about what he is doing.
 ~
 10 0 0 0 64 0 0 0 100 E
-15 15 1 3d3+150 3d2+3
-150 23500
+25 6 -4 25d4+66 3d8+16
+150 1306
 8 8 1
 BareHandAttack: 13
 E
@@ -430,8 +430,8 @@ having dust in the room, as she keeps slapping them out of the air with a
 feather duster.
 ~
 10 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 E
 #11728
@@ -443,8 +443,8 @@ Little Alex is here running around in circles.
 circles now.  H is wearing blue overalls and a red striped T-shirt.
 ~
 14 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #11729
@@ -458,8 +458,8 @@ She has medium length brown hair and cat-shaped black glasses.  She is wearing
 a brown dress with pockets at the front.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 2
 E
 #11730
@@ -472,8 +472,8 @@ has a green dress on and she is aggravated by the mess that all of her students
 had made when they left.
 ~
 10 0 0 0 0 0 0 0 50 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 E
 #11731
@@ -486,8 +486,8 @@ T-shirt and blue jeans, and seems very cranky.  HE is unhappy that he has to
 clean up the messes that people make on the walls.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 BareHandAttack: 13
 E

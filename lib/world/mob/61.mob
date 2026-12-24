@@ -7,8 +7,8 @@ A vicious warg is here, snarling angrily at you.
 quickly from its long, white fangs.  It looks quite dangerous and very angry.
 ~
 104 0 0 0 0 0 0 0 -350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #6101
@@ -20,8 +20,8 @@ A ferocious warg is here, snarling angrily at you.
 quickly from its long, white fangs.  It looks quite dangerous and very angry.
 ~
 104 0 0 0 0 0 0 0 -350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #6102
@@ -32,8 +32,8 @@ A large, gray wolf is here, glaring hungrily at you.
    The large, gray wolf eyes you with interest while licking its lips.
 ~
 104 0 0 0 0 0 0 0 -150 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #6103
@@ -44,8 +44,8 @@ A large, black wolf is here, glaring hungrily at you.
    The large, black wolf eyes you with interest while licking its lips.
 ~
 104 0 0 0 0 0 0 0 -150 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #6110
@@ -58,8 +58,8 @@ Something about it makes you think that this is not a normal oak tree.  The
 enormous gray trunk shivers slightly, as if sighing deeply.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #6111
@@ -72,8 +72,8 @@ Something about it makes you think that this is not a normal oak tree.  The
 enormous gray trunk emits a deep, moaning sound.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 E
 #6112
@@ -87,8 +87,8 @@ the nicks in the horns on its head.  It smells as disgusting as only dragons do.
 
 ~
 90216 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 T 6101
@@ -102,8 +102,8 @@ has eight hairy legs that gives it a tremendous speed on almost any surface and
 sharp poisonous fangs to paralyze or kill its prey.
 ~
 74 0 0 0 16 0 0 0 -350 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 T 6102
@@ -117,8 +117,8 @@ huge, hairy legs that would give it a tremendous speed on almost any surface if
 it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
 ~
 2634 0 0 0 65616 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 T 6101
@@ -132,8 +132,8 @@ long tangled brown beard.  He wears ragged brown and green clothing and looks as
 if he is having great fun.
 ~
 2252 0 0 0 1638612 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 6101
@@ -146,8 +146,8 @@ The Elder druid is here.  He looks very upset about your presence in his home.
 know he would be a tough foe.
 ~
 778 0 0 0 80 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 T 6101
@@ -163,8 +163,8 @@ back is covered by a large, hooded cloak as black as her skin and in her broad
 silver belt hangs a long, slender sword in a silver scabbard.
 ~
 6154 0 0 0 524304 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 T 6101

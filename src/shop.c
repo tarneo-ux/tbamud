@@ -25,6 +25,7 @@
 #include "modify.h"
 #include "spells.h"  /* for skill_name() */
 #include "screen.h"
+#include "d20.h"
 
 /* Global variables definitions used externally */
 /* Constant list for printing out who we sell to */
@@ -1671,9 +1672,10 @@ bool shopping_identify(char *arg, struct char_data *ch, struct char_data *keeper
           send_to_char(ch, "Charges: %d/%d\r\n", GET_OBJ_VAL(obj, 2), GET_OBJ_VAL(obj, 1));
           break;
         case ITEM_WEAPON:
-            send_to_char(ch, "Damage Dice is '%dD%d' for an average per-round damage of %.1f.\r\n",
+            send_to_char(ch, "Damage Dice is '%dD%d' for an average damage of %.1f. Critical %s.\r\n",
                         GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2),
-                        ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1));
+                        ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1),
+                        crit_type_name(GET_OBJ_VAL(obj, 0)));
             break;
         case ITEM_ARMOR:
           if(GET_OBJ_VAL(obj,1) == 0)

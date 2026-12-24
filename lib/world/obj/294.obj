@@ -4,7 +4,7 @@ the Madman's Knife~
 A dangerous piece of cutlery sits here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 4 3 11
+1 4 3 11
 6 50 0 0
 E
 Knife madman madmans piece cutlery~
@@ -42,7 +42,7 @@ a Huge Meat Cleaver~
 A huge meat cleaver gathers rust here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 4 4 6
+1 4 4 6
 15 100 0 0
 E
 Cleaver knife meat meatcleaver~
@@ -213,7 +213,7 @@ a net~
 A fishing net is lying on the ground.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-0 2 4 3
+1 2 4 3
 10 1000 0 0
 E
 Net~
@@ -274,7 +274,7 @@ a long sword~
 A long sword gathers rust here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 12 600 0 0
 E
 Sword Long Longsword~

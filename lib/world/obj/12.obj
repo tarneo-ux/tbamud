@@ -221,7 +221,7 @@ a level 34 weapon~
 A level 34 weapon is used to test level restrictions.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-11 2 2 0
+0 2 2 0
 1 1 0 34 0
 #1266
 Black Staff of Immortality~
@@ -241,7 +241,7 @@ a switch from a willow tree~
 A magical switch from a willow tree has carelessly been discarded here.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-7 10 5 2
+0 10 5 2
 2 1000 0 0 0
 T 1270
 E

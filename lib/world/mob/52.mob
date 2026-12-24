@@ -8,8 +8,8 @@ atop the round body which can do anything from charm you to disintegrate you.
 Beholders are not known for their personality.
 ~
 92202 0 0 0 65552 0 0 0 -870 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 T 5201
@@ -23,8 +23,8 @@ body of a four-legged beast.  She licks her lips as she looks at you greedily.
 
 ~
 588 0 0 0 0 0 0 0 -1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 E
 T 5201
@@ -37,8 +37,8 @@ A strong chest lies in one corner of the room.
 front.
 ~
 196618 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #5203
@@ -52,8 +52,8 @@ simply that, bones...  No rags or anything else appears to be attached to them.
 
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #5204
@@ -65,8 +65,8 @@ The stone floor of this house has been ripped apart.
 destruction.
 ~
 196618 0 0 0 0 0 0 0 -140 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #5205
@@ -78,8 +78,8 @@ Some broken shards of pottery lie strewn about the floor.
 probably before the city fell.
 ~
 196618 0 0 0 0 0 0 0 200 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #5206
@@ -91,8 +91,8 @@ A few wooden planks lie stacked on a low shelf.
 someone has been here before you...
 ~
 196618 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #5207
@@ -103,8 +103,8 @@ A small horned lizard flicks his tongue and slithers away.
    A cute little lizard -- that is, if you like reptiles!
 ~
 138 0 0 0 0 0 0 0 300 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #5208
@@ -116,8 +116,8 @@ In the corner you see a large, stone golem faithfully standing watch.
 creature.  He stands here still guarding the city.
 ~
 256266 0 0 0 80 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #5209
@@ -130,8 +130,8 @@ body of a four-legged beast.  She licks her lips as she looks at you greedily.
 
 ~
 106 0 0 0 64 0 0 0 -500 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 T 5201

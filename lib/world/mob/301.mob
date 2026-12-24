@@ -7,8 +7,8 @@ The FREC stands here looking for violence.
 probably not something anyone should mess with.
 ~
 8 0 0 0 16 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #30101
@@ -20,8 +20,8 @@ The Boss is standing here looking somewhat bored.
 if it can cope with anything.
 ~
 12 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #30102
@@ -33,8 +33,8 @@ The Gael is here to help you.
 things off, the gael is extremely well dressed.
 ~
 140 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #30103
@@ -46,8 +46,8 @@ An Example Mob stands here, exampling.
 out yet.
 ~
 136 0 0 0 20 0 0 0 100 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #30104
@@ -59,8 +59,8 @@ A professor is standing here, glaring at you.
 and its spatial relationship to you.
 ~
 8 0 0 0 16 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #30105
@@ -72,8 +72,8 @@ Security is lurking in the area, watching for misbehavior.
 want to even be around these guys.
 ~
 40 0 0 0 16 0 0 0 -130 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #30106
@@ -85,8 +85,8 @@ Security is lurking in the area, watching for misbehavior.
 want to even be around these guys.
 ~
 40 0 0 0 16 0 0 0 -130 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #30107
@@ -98,8 +98,8 @@ Security is lurking in the area, watching for misbehavior.
 want to even be around these guys.
 ~
 40 0 0 0 16 0 0 0 -130 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #30108
@@ -112,8 +112,8 @@ everyday students of the university.  They are not much more than hired help.
 
 ~
 8 0 0 0 16 0 0 0 130 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #30109
@@ -126,8 +126,8 @@ everyday students of the university.  They are not much more than hired help.
 
 ~
 8 0 0 0 16 0 0 0 130 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #30110
@@ -140,8 +140,8 @@ everyday students of the university.  They are not much more than hired help.
 
 ~
 8 0 0 0 16 0 0 0 130 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #30111
@@ -153,8 +153,8 @@ The student is hurrying off to its next class.
 are classes, work, and other its.
 ~
 12 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #30112
@@ -167,8 +167,8 @@ are classes, work, and other students of the opposite sex (females, you think).
 
 ~
 12 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #30113
@@ -180,8 +180,8 @@ The student is scurrying off to her next class.
 has are classes, and work.
 ~
 12 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #30114
@@ -192,8 +192,8 @@ This frosh is standing here with a confused expression on its face.
    You are looking at the everyday run of the mill confused frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #30115
@@ -204,8 +204,8 @@ This frosh is standing here with a confused expression on his face.
    You are looking at the everyday run of the mill confused frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #30116
@@ -216,8 +216,8 @@ This frosh is standing here with a confused expression on her face.
    You are looking at the everyday run of the mill confused frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #30117
@@ -231,8 +231,8 @@ holding...  Hey!  Isn't that too many hands?  This guy is good (or maybe he
 isn't...  ).
 ~
 10 0 0 0 0 0 0 0 -350 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #30118
@@ -244,8 +244,8 @@ A Coke Machine hums quietly.
 quickly fouls up the order and delivers it with a large clanging noise.
 ~
 188426 0 0 0 16 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 E
 #30119
@@ -256,8 +256,8 @@ This frosh is lining up here.
    You are looking at the everyday run of the mill lining-up frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #30120
@@ -268,8 +268,8 @@ This frosh is lining up here.
    You are looking at the everyday run of the mill lining-up frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #30121
@@ -280,8 +280,8 @@ This frosh is lining up here with a confused expression on her face.
    You are looking at the everyday run of the mill confused frosh.
 ~
 136 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 #30122
@@ -293,8 +293,8 @@ The FREC waits here for violence to come to it.
 probably not something anyone should mess with.
 ~
 46 0 0 0 16 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #30123
@@ -305,8 +305,8 @@ A caf employee stands here ready to fill your order.
    As if you'd actually order anything.
 ~
 10 0 0 0 0 0 0 0 -100 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #30124
@@ -318,8 +318,8 @@ A rather large jock occupies the room.
 hunger...
 ~
 8 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 6 8 0
 E
 #30125
@@ -330,8 +330,8 @@ A mosher moshes here.  Oh it hit you!
    This mosher moshes with enthusiasm!
 ~
 42 0 0 0 16 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #30126
@@ -342,8 +342,8 @@ A mosher moshes here.  Oh he hit you!
    This mosher moshes with enthusiasm!
 ~
 42 0 0 0 16 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #30127
@@ -354,8 +354,8 @@ A mosher moshes here.  Oh she hit you!
    This mosher moshes with enthusiasm!
 ~
 42 0 0 0 16 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #30128
@@ -368,8 +368,8 @@ never seen one in your life...  Hmmmm.  On the side is emblazoned the word TP
 (must stand for Tabrach Post).
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #30129
@@ -381,8 +381,8 @@ A swarm of frgos circles above the building to the west.
 strange.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #30130
@@ -394,8 +394,8 @@ A student is snoozing here.
 
 ~
 12 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 4 4 0
 E
 #30131
@@ -406,8 +406,8 @@ A student is furiously taking notes here.
    This is just your average it university student.
 ~
 12 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 0
 E
 #30132
@@ -419,8 +419,8 @@ Chris is drooling here.
 of jeans and a purple beret.
 ~
 12 0 0 0 0 0 0 0 150 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #30133
@@ -433,8 +433,8 @@ adventurer are not afraid!  (unless you are less than 15th level ...  That is.
 
 ~
 40 0 0 0 20 0 0 0 -276 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #30134
@@ -445,8 +445,8 @@ Bennie Boo is playing The World of Xeen here.
    He seems to need help, any ideas?
 ~
 10 0 0 0 0 0 0 0 298 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 6 6 1
 E
 #30135
@@ -458,8 +458,8 @@ The Bubble Man is bubbling over.
 though.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #30136
@@ -472,8 +472,8 @@ That's odd.  Those darned elves ...  They should never have invented gene
 splicing...
 ~
 10 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 0
 E
 #30137
@@ -485,8 +485,8 @@ Alex is here fleshing out the Example Mob.
 because it hasn't been completely fleshed out yet.
 ~
 24 0 0 0 20 0 0 0 100 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #30138
@@ -497,8 +497,8 @@ Steve is working furiously at finishing the wld file so it can be put online.
    Steve is working hard and it looks like he should be finishing soon.
 ~
 24 0 0 0 20 0 0 0 100 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #30139
@@ -511,8 +511,8 @@ Looking at the sheet in his hand reveals that he is doing inventory.  No wonder
 he is so spaced out.
 ~
 188426 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #30140
@@ -523,8 +523,8 @@ Mr. Tuck is organizing shelves.
    He seems to be locating things like candy.
 ~
 188426 0 0 0 0 0 0 0 200 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #30141
@@ -535,8 +535,8 @@ Sue is looking after books here.
    Actually, there doesn't seem to be any books...  Hmmmmmm.
 ~
 188426 0 0 0 0 0 0 0 200 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #30142
@@ -548,8 +548,8 @@ The Bartender pours drinks several at a time to keep up with the rush.
 orders at the same time.  Maybe you should bother him later...
 ~
 188426 0 0 0 0 0 0 0 250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #30143
@@ -560,8 +560,8 @@ A drunk, babbling about something incessantly.
    The drunk person looks at you and slurs, 'Whatre you lookin' at, bozo?  '
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #30144
@@ -573,8 +573,8 @@ Chief FREC orders you around here.
 anyone proud...
 ~
 12 0 0 0 16 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #30145
@@ -586,8 +586,8 @@ A copy of Golden World lies here.
 with actual news that you didn't know already.
 ~
 8 0 0 0 1048576 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #30146
@@ -599,8 +599,8 @@ The clock ghost flits about randomly here.
 transparent though.
 ~
 14 0 0 0 20 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 #30147
@@ -611,8 +611,8 @@ An ethereal wraith-like shape is here.
    This ghostly creature is gray in color and has an amorphous shape.
 ~
 10 0 0 0 16 0 0 0 -400 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 E
 $

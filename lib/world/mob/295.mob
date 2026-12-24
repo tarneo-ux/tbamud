@@ -7,8 +7,8 @@ A nasty looking lion stands here!
 not really hungry!
 ~
 2168 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 9
 E
@@ -21,8 +21,8 @@ A gate guard stands here.
 can tell that you have stumbled on a rather uncivilized person!
 ~
 8234 0 0 0 16 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29502
@@ -35,8 +35,8 @@ difference.  This guy has bits of meat and blood all over him.  Guess where it
 came from!
 ~
 6186 0 0 0 0 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 11
 E
@@ -49,8 +49,8 @@ A happy cannibal stands here.
 from a sweet young girl who stumbled into the camp!
 ~
 2090 0 0 0 0 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29504
@@ -62,8 +62,8 @@ The next meal cowers on the floor.
 could put her out of her misery!
 ~
 138 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #29505
@@ -75,8 +75,8 @@ A cannibal woman looks at you lustfully!
 She looks worse than the male cannibal's do, and that is saying something!
 ~
 138 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 2
 E
 #29506
@@ -88,8 +88,8 @@ The cannibal chief looks very annoyed at your intrusion!
 meal.  Just hope that you don't end up as the next course!
 ~
 6186 0 0 0 0 0 0 0 -300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #29507
@@ -100,8 +100,8 @@ A greater climbing tree snake slithers here!
    This snake looks mean, no doubt about it.  Watch out for the fangs!
 ~
 6186 0 0 0 0 0 0 0 -50 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 4
 E
@@ -113,8 +113,8 @@ A small monkey plays with himself!
    Awwww how cute!  It's scratching it balls!  KILL IT!!!!!
 ~
 4300 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 BareHandAttack: 7
 E
@@ -127,8 +127,8 @@ A large ape stands here.
 
 ~
 40974 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 BareHandAttack: 6
 E
@@ -140,8 +140,8 @@ A female ape jumps about wildly!
    She looks the same as the large apes really.  Smelly dirty, and horrible.
 ~
 142 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 4
 E
@@ -153,8 +153,8 @@ The ape chief looks at you and roars!!
    Like the other apes, but bigger, meaner, and a whole lot smellier!
 ~
 192538 0 0 0 16 0 0 0 -20 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 BareHandAttack: 5
 E

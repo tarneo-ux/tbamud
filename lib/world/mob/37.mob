@@ -8,8 +8,8 @@ obvious because the rat is just about ready to sink those teeth into your warm
 human flesh.
 ~
 232 0 0 0 0 0 0 0 -150 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -22,8 +22,8 @@ A large rat is here, searching for food.
 fight back.
 ~
 232 0 0 0 0 0 0 0 100 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -36,8 +36,8 @@ A huge rat is here, growling as you get nearer. Careful - it bites!
 right into its belly, after it's killed you.  Better get out of here.
 ~
 4202 0 0 0 0 0 0 0 -350 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -52,8 +52,8 @@ This is the final proof.  As you study the rat closer you notice what looks like
 a small gleam of intelligence in its eyes.
 ~
 4174 0 0 0 0 0 0 0 -350 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 5 5 0
 BareHandAttack: 4
 E
@@ -65,8 +65,8 @@ A bat is hanging from the ceiling here.
    A small bat, getting a good days sleep.
 ~
 4330 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 4 4 0
 BareHandAttack: 4
 E
@@ -78,8 +78,8 @@ A bat is here, flying quickly about.
    A small bat, getting ready to go out of the cave, to get something to eat.
 ~
 4328 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -92,8 +92,8 @@ A huge bat is here, considering you for meal.
 gives you the creeps.
 ~
 4328 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -106,8 +106,8 @@ A huge bat is here. You see fresh blood on its face.
 tasted too.
 ~
 4202 0 0 0 0 0 0 0 -500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -120,8 +120,8 @@ A trout is swimming happily about here.
 looks healthy and fresh.
 ~
 106522 0 0 0 589952 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -134,8 +134,8 @@ A blind fish is here, all white.
 Your torch' presence has made it blind.
 ~
 106522 0 0 0 589954 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -148,8 +148,8 @@ A giant oyster sits on the bottom here.
 from seeing inside.
 ~
 254026 0 0 0 128 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 0
 BareHandAttack: 4
 E
@@ -163,8 +163,8 @@ kid..  They're small, furry and generate extreme amounts of small black pearls
 wherever they go...
 ~
 72 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -177,8 +177,8 @@ A small gray and black striped cat is waiting for a bird to catch..
 only bites and scratches so HALF your fingers are missing afterwards..
 ~
 72 0 0 0 524288 0 0 0 -50 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 8
 E
@@ -191,8 +191,8 @@ A small fox is here, prowling.
 matter..
 ~
 72 0 0 0 0 0 0 0 300 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E

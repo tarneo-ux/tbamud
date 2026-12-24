@@ -7,8 +7,8 @@ A strong dock worker loads and unloads heavy crates.
 from beneath.
 ~
 2120 0 0 0 0 0 0 0 300 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #32201
@@ -20,8 +20,8 @@ A man who's sole job it is to lug crates lugs a crate past you.
 it along with both arms as if it were nothing more than a trifle.
 ~
 2120 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #32202
@@ -33,8 +33,8 @@ A woman in a tight fitting body suit helps passengers on board their boats.
 She sniffs quietly and turns away.
 ~
 200 0 0 0 0 0 0 0 200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #32203
@@ -46,8 +46,8 @@ A sailor pushes past you, intent on finding the nearest brothel.
 will probably continue to do so, unless he finds another profession,.
 ~
 2120 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #32204
@@ -59,8 +59,8 @@ A boatman tips his hat to you as he passes.
 that his ship in good condition.
 ~
 72 0 0 0 0 0 0 0 800 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #32205
@@ -71,8 +71,8 @@ A passenger waits to board their ship.
    They tap their feet impatiently, frequently glancing at the sky.
 ~
 72 0 0 0 0 0 0 0 300 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #32206
@@ -86,8 +86,8 @@ looking up.  In the same motion, he raises a bottle of whiskey to his lips with
 his free hand.  The whiskey is also swagged without blinking.
 ~
 74 0 0 0 0 0 0 0 100 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #32207
@@ -99,8 +99,8 @@ A dolphin playfully splashes you with its tail.
 excitement in seeing you.
 ~
 73800 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 BareHandAttack: 10
 E
@@ -113,8 +113,8 @@ A seagull squawks past overhead, searching the water for dinner.
 might have to let a load go.
 ~
 196680 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #32209
@@ -126,8 +126,8 @@ A wealthy ship owner walks past, regarding you with disdain.
 vessels which dock here.
 ~
 76 0 0 0 0 0 0 0 100 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #32210
@@ -140,8 +140,8 @@ no ticket or luggage.  Assuming you are yet another vagrant from the dock area,
 he turns away in disgust.
 ~
 200 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 $

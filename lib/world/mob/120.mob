@@ -7,8 +7,8 @@ An adjudicator is watching the games intently.
 his body.  Although he is getting on in years, he remains healthy and fit.
 ~
 2058 0 0 0 0 0 0 0 100 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #12001
@@ -20,8 +20,8 @@ A scorekeeper has one eye on his stopwatch and the other on a clipboard.
 studying his clipboard.
 ~
 2058 0 0 0 0 0 0 0 100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #12003
@@ -32,8 +32,8 @@ A spectator is here watching the games.
    The spectator is filthy, half drunk and screaming his head off.
 ~
 10 0 0 0 0 0 0 0 -100 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 6 6 0
 E
 #12004
@@ -46,8 +46,8 @@ attitude.  While he is getting old and his hair and beard are streaked with
 gray, he is by no means an easy target.
 ~
 2186 0 0 0 16 0 0 0 500 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #12005
@@ -59,8 +59,8 @@ A slave stands here, wishing that she was free.
 Roman legions subjugated her land.
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #12006
@@ -72,8 +72,8 @@ There is a gladiator standing here.
 lives for combat.
 ~
 10 0 0 0 0 0 0 0 -250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #12007
@@ -85,8 +85,8 @@ There is a chariot driver here.
 around nothing but horses and speed.
 ~
 10 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #12008
@@ -98,8 +98,8 @@ There is a coach standing here, going over last minute strategy.
 up at you and gives you a glare that chills you to the bone.
 ~
 2058 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #12009
@@ -111,8 +111,8 @@ A healer is standing here.
 coat and using a stethoscope.
 ~
 2074 0 0 0 16 0 0 0 900 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 12001
@@ -126,8 +126,8 @@ has deep brown eyes and shoulder-length chestnut hair.  Her body is perfectly
 proportioned and she stands about 5' 5" tall.
 ~
 2186 0 0 0 16 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #12011
@@ -140,8 +140,8 @@ he enjoys the quiet life.  There is a long scar running from the edge of his
 mouth to his right ear, making it look like he is always smiling.
 ~
 2058 0 0 0 16 0 0 0 750 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #12012
@@ -152,8 +152,8 @@ A poor peddler is standing here, trying to support his meager existence.
    You see a small, dirty man who doesn't look very healthy.
 ~
 8394 0 0 0 0 0 0 0 250 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #12013
@@ -165,8 +165,8 @@ A page stands here, waiting to run an errand.
 a scholar about him.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #12014
@@ -177,8 +177,8 @@ The plaintiff stands here, pleading his case.
    He looks pitiful.  Absolutely pitiful.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #12015
@@ -190,8 +190,8 @@ A ticket master is here, looking at you expectantly.
 way so that he can sell tickets to people that actually want them.
 ~
 2058 0 0 0 0 0 0 0 100 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #12016
@@ -203,8 +203,8 @@ A stadium vendor is walking here, selling overpriced hotdogs and beer.
 like he has had just about enough of smart-mouthed spectators.
 ~
 254024 0 0 0 0 0 0 0 -150 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #12017
@@ -215,8 +215,8 @@ A citizen of Rome is standing here.
    It appears to be your ordinary citizen going about his business.
 ~
 2120 0 0 0 0 0 0 0 900 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #12018
@@ -227,8 +227,8 @@ A gateguard stands here, tending the gate.
    You see a strong, loyal public defender.
 ~
 2078 0 0 0 0 0 0 0 1000 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 T 12002
@@ -242,8 +242,8 @@ strong.  You have this vague feeling that his entertainment isn't going to be a
 very wholesome activity.
 ~
 2120 0 0 0 0 0 0 0 300 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #12020
@@ -255,8 +255,8 @@ Julius Caesar, the Emperor of Rome, is sitting here.
 foods and lived in the most opulent palace that Rome has ever known.
 ~
 2058 0 0 0 65552 0 0 0 990 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 T 12001
@@ -271,8 +271,8 @@ been trained to be suspicious of all but the most innocent visitors, and likely
 to take offense of anyone with less than pure intentions.
 ~
 3338 0 0 0 16 0 0 0 990 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 7 -6 30d4+78 4d6+5
+180 1500
 8 8 1
 BareHandAttack: 6
 Str: 18
@@ -288,8 +288,8 @@ A judge is standing here, reading a case.
 him now, later would probably be a better time.
 ~
 2058 0 0 0 0 0 0 0 990 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 6 6 1
 E
 #12023
@@ -301,8 +301,8 @@ The master scheduler is here, writing in an appointment book.
 ' He waits for a few seconds and then asks, 'Would you like one?  '
 ~
 2058 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #12024
@@ -313,8 +313,8 @@ A green ball of slime is hanging over you, oozing downward.
    There is a green 'ball' of slime oozing from the coating on the walls.
 ~
 196654 0 0 0 80 0 0 0 -500 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 BareHandAttack: 9
 Int: 3
@@ -328,8 +328,8 @@ Froboz the wizard is standing here, working on a new spell.
 defensive, is legendary.  He literally glows with a pink aura.
 ~
 26650 0 0 0 16 0 0 0 300 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 T 12001
@@ -342,8 +342,8 @@ Titus Andronicus is standing here, polishing a few swords.
 Watch out!
 ~
 26682 0 0 0 16 0 0 0 500 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 BareHandAttack: 3
 E
@@ -355,8 +355,8 @@ A senator is here, waiting for debate to begin.
    He seems to be quite bored and is playing with the edge of his toga.
 ~
 2058 0 0 0 0 0 0 0 350 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #12028
@@ -368,8 +368,8 @@ The bailiff stands here, keeping order in the courtroom.
 the judge has given someone permission to speak.
 ~
 2058 0 0 0 16 0 0 0 900 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #12029
@@ -380,8 +380,8 @@ The defendant stands here, pleading her case.
    She looks to be well organized and full of confidence.
 ~
 2058 0 0 0 0 0 0 0 200 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 2
 E
 #12030
@@ -394,8 +394,8 @@ transcend the plane of the physical, and could easily kill an unprepared mortal.
 
 ~
 256282 0 0 0 65552 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -2 -18 55d4+141 6d8+7
+340 2750
 8 8 1
 BareHandAttack: 10
 Str: 25
@@ -414,8 +414,8 @@ THE most beautiful.  She is very powerful and tough under that outer image of
 beauty.
 ~
 256026 0 0 0 65552 0 0 0 1000 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 1 -13 47d4+121 5d8+7
+280 2350
 5 5 2
 BareHandAttack: 12
 Str: 20
@@ -433,8 +433,8 @@ Mars, the God of War and State, is sitting down here.
 
 ~
 256026 0 0 0 65552 0 0 0 1000 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 3 -13 45d4+116 5d8+4
+270 2250
 6 6 1
 BareHandAttack: 7
 Str: 25
@@ -451,8 +451,8 @@ Mercury, the messenger of the Gods, is standing here.
    Mercury is a handsome, youthful God and wears a large grin on his face.
 ~
 256026 0 0 0 65552 0 0 0 1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 2 -12 43d4+111 5d8+5
+260 2150
 8 8 1
 BareHandAttack: 13
 Str: 20
@@ -470,8 +470,8 @@ he enjoys the quiet life.  There is a long scar running from the edge of his
 mouth to his right ear, making it look like he is always smiling.
 ~
 26634 0 0 0 16 0 0 0 650 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #12035
@@ -483,8 +483,8 @@ The executioner stands here, waiting to torture some sorry soul.
 has a very sadistic attitude and clearly loves his work.
 ~
 24622 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #12036
@@ -496,8 +496,8 @@ The baker looks at you calmly, wiping flour from his face with one hand.
 body.
 ~
 2058 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 #12037
@@ -509,8 +509,8 @@ A grocer stands at the counter, with a slightly impatient look on his face.
 
 ~
 2058 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 E
 $

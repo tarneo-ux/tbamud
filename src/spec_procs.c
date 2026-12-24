@@ -373,6 +373,7 @@ SPECIAL(thief)
 SPECIAL(magic_user)
 {
   struct char_data *vict;
+  int level;
 
   if (cmd || GET_POS(ch) != POS_FIGHTING)
     return (FALSE);
@@ -390,13 +391,16 @@ SPECIAL(magic_user)
   if (vict == NULL)
     return (TRUE);
 
-  if (GET_LEVEL(ch) > 13 && rand_number(0, 10) == 0)
+  /* The spells below were laid out for the thirty levels of stock tbaMUD. */
+  level = MAX(4, 1 + (GET_LEVEL(ch) - 1) * 29 / 49);
+
+  if (level > 13 && rand_number(0, 10) == 0)
     cast_spell(ch, vict, NULL, SPELL_POISON);
 
-  if (GET_LEVEL(ch) > 7 && rand_number(0, 8) == 0)
+  if (level > 7 && rand_number(0, 8) == 0)
     cast_spell(ch, vict, NULL, SPELL_BLINDNESS);
 
-  if (GET_LEVEL(ch) > 12 && rand_number(0, 12) == 0) {
+  if (level > 12 && rand_number(0, 12) == 0) {
     if (IS_EVIL(ch))
       cast_spell(ch, vict, NULL, SPELL_ENERGY_DRAIN);
     else if (IS_GOOD(ch))
@@ -406,7 +410,7 @@ SPECIAL(magic_user)
   if (rand_number(0, 4))
     return (TRUE);
 
-  switch (GET_LEVEL(ch)) {
+  switch (level) {
     case 4:
     case 5:
       cast_spell(ch, vict, NULL, SPELL_MAGIC_MISSILE);

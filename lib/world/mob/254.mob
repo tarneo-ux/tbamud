@@ -7,8 +7,8 @@ A man is here, going about whatever business Mordecai has set him to.
 street in any other town.
 ~
 76 0 0 0 0 0 0 0 -200 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #25401
@@ -20,8 +20,8 @@ A skinny woman stands here. She is pale, sickly and generally pathetic to see.
 the flimsy fabric of her grubby, raggedy dress.
 ~
 76 0 0 0 0 0 0 0 400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 2
 BareHandAttack: 8
 E
@@ -34,8 +34,8 @@ Caspan recognizes you as an intruder immediately and attacks!
 limb.
 ~
 231466 0 0 0 16 0 0 0 -600 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 BareHandAttack: 3
 E
@@ -48,8 +48,8 @@ Penelope stands here, looking beautiful as a Goddess.
 trick or two with the fellas.
 ~
 229386 0 0 0 0 0 0 0 600 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #25404
@@ -60,8 +60,8 @@ One of Mordecai's soldiers marches by, intent on his duties.
    Dressed in matching rags, these soldiers present a pitiful ragtag bunch.
 ~
 6154 0 0 0 0 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #25405
@@ -73,8 +73,8 @@ A poor twelve year old girl is here, offering herself to all men in the village.
 Certainly, her way of life has been ordered by Mordecai.
 ~
 72 0 0 0 524288 0 0 0 -50 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 E
 #25406
@@ -86,8 +86,8 @@ A child covered in nasty chankers trudges past.
 eyes, and smiles a toothless smile.
 ~
 200 0 0 0 524288 0 0 0 -50 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #25407
@@ -98,8 +98,8 @@ A pregnant woman sits here, eating a peanut butter and pickle sandwich.
    The woman looks at you with hope and asks, "Got any ice cream?!?  "
 ~
 10 0 0 0 0 0 0 0 500 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 6 6 2
 BareHandAttack: 10
 E
@@ -112,8 +112,8 @@ A three legged dog limps by you.
 at you and then continues limping along.
 ~
 72 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 BareHandAttack: 4
 E
@@ -126,8 +126,8 @@ A toothless hag lays here, smiling big, trying to look appealing.
 onto her back, spreads her legs and raises a suggestive eyebrow.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 6 6 2
 E
 #25410
@@ -138,8 +138,8 @@ Mordecai stand before you; proud, defiant... and dirty.
    Mordecai is a menacing figure.  A true Lord of Grubs.
 ~
 2110 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #25411
@@ -150,8 +150,8 @@ A chicken wanders by you, no concerns in life but to cluck.
    Sometimes you wonder if life would be better as a chicken.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #25412
@@ -163,8 +163,8 @@ A woman is here, squatting over a hole in the ground.
 You sense she is having a tough time with her business.
 ~
 2058 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 13
 E
@@ -178,8 +178,8 @@ criminal.  He's rooting through his purse inspecting his loot.  Perhaps some of
 it came from yours.
 ~
 204 0 0 0 524288 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #25414
@@ -190,8 +190,8 @@ A grouchy old man is here, complaining about the weather.
    What crawled up this guys arse?
 ~
 10312 0 0 0 0 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 $

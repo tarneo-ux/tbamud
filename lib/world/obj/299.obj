@@ -25,7 +25,7 @@ a long, curved knife~
 A long curved knife.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 3
+1 2 4 3
 2 350 0 0 0
 E
 knife long curved~
@@ -138,7 +138,7 @@ the rune sword~
 A strange sword lies here.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+1 2 8 3
 10 500 0 0 0
 E
 sword rune~
@@ -228,7 +228,7 @@ a giant halberd~
 A tremendously large halberd stained with blood rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 15 3
+3 2 15 3
 30 800 0 0 0
 E
 halberd giant~
@@ -247,7 +247,7 @@ the Holy Avenger~
 A beautiful sword glowing white is floating upright here.~
 ~
 5 akl 0 0 0 an 0 0 0 0 0 0 0
-0 2 10 3
+1 2 10 3
 10 800 0 0 0
 E
 avenger holy sword~

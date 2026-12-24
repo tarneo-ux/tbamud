@@ -8,8 +8,8 @@ Through to the next life, instead wreaking his vengeance on all those who cross
 the place where he himself perished.
 ~
 190506 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31901
@@ -21,8 +21,8 @@ A giant squid moves through the water at a lightning pace.
 decide to make a meal of you.
 ~
 104 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 #31902
@@ -34,8 +34,8 @@ An enormous dragon turtle glides across the surface of the sea, searching for fo
 you are here, but it is larger than a killer whale.  And stronger.
 ~
 76 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 E
 #31903
@@ -47,8 +47,8 @@ A pelican glides over the surface of the water, skimming for food.
 morsel to eat.
 ~
 72 0 0 0 0 0 0 0 100 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 BareHandAttack: 4
 E
@@ -61,8 +61,8 @@ A killer whale skims just under the surface of the water.
 - could it just be your imagination?!?
 ~
 65608 0 0 0 0 0 0 0 200 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 0
 BareHandAttack: 9
 E
@@ -75,8 +75,8 @@ A curved fin is visible swimming very near to you.
 a shark, it is probably best left alone.
 ~
 204872 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 BareHandAttack: 4
 E
@@ -89,8 +89,8 @@ The head of a sea elf pokes out of the water nearby.
 sea.
 ~
 2120 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 #31907
@@ -102,8 +102,8 @@ A small red crab bobs at the top of the water.
 seems like it might be looking at you, even smiling...
 ~
 72 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 #31908
@@ -114,8 +114,8 @@ A gooey mass of greenish yuck is floating on the surface.
    That damn stuff is alive!  Its a jellyfish!
 ~
 72 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 BareHandAttack: 1
 E
@@ -128,8 +128,8 @@ The dark colored head of a walrus is all that is visible from here.
 sees you and gives a bark.
 ~
 72 0 0 0 0 0 0 0 400 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 0
 E
 #31910
@@ -140,8 +140,8 @@ A seal gracefully leaps the waves as it happily plays on the surface.
    It barks and claps it fins as plays, noisily voicing its delight.
 ~
 72 0 0 0 0 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 5
 E
@@ -154,8 +154,8 @@ A merman gives a gasp as he realizes you've spotted him and dives under.
 sea.
 ~
 202 0 0 0 0 0 0 0 700 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #31912
@@ -167,8 +167,8 @@ A mermaid's eyes get very wide and afraid as she spots you.
 was.
 ~
 10 0 0 0 0 0 0 0 800 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 2
 E
 #31913
@@ -179,8 +179,8 @@ A water elemental swirls in with a rush of water and wind.
    It is in constant motion, churning and swirling with force and fury.
 ~
 239626 0 0 0 0 0 0 0 700 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 0
 E
 #31914
@@ -193,8 +193,8 @@ that they owned their section of the seas.  Indeed, many seafarers might not
 argue that.
 ~
 254490 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 0
 BareHandAttack: 12
 E

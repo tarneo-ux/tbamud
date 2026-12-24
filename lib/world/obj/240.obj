@@ -29,7 +29,7 @@ a battle axe~
 A large battle axe is stuck into the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 7 3 6
+3 7 3 6
 16 800 120 0 0
 E
 axe~
@@ -41,7 +41,7 @@ a double headed axe~
 A massive double headed axe is half buried in the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 4 6 3
+3 4 6 3
 18 850 135 0 0
 E
 axe~
@@ -66,7 +66,7 @@ a broad axe~
 A large axe was left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 4 5 6
+3 4 5 6
 8 300 0 0 0
 E
 axe~
@@ -78,7 +78,7 @@ a bardiche~
 A bardiche was negligently left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 7 4 10
+3 7 4 10
 7 525 52 0 0
 E
 bardiche~
@@ -91,7 +91,7 @@ a halberd~
 A halberd is rusting in the damp air.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-4 3 10 6
+3 3 10 6
 8 600 60 0 0
 E
 halberd~
@@ -103,7 +103,7 @@ a hatchet~
 A small hatchet has been abandoned by its owner.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 5 3 3
+3 5 3 3
 3 150 15 0 0
 E
 hatchet~
@@ -115,7 +115,7 @@ a polearm~
 A expertly crafted polearm is lying here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-4 5 5 10
+0 5 5 10
 13 465 47 0 0
 E
 polearm~
@@ -223,7 +223,7 @@ an oak quarterstaff~
 A large oak quarterstaff is perfectly straight and smooth without imperfection.~
 ~
 5 go 0 0 0 an 0 0 0 0 0 0 0
-4 3 7 7
+0 3 7 7
 5 125 12 0 0
 E
 oak quarterstaff~
@@ -308,7 +308,7 @@ a scourge~
 A wicked looking whip is coiled up neatly in a circle.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-7 4 5 2
+0 4 5 2
 8 500 0 0 0
 E
 scourge~

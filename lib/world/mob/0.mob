@@ -6,7 +6,7 @@ A mob required to be used for triggers. DO NOT DELETE.
 It looks unfinished.
 ~
 8 0 0 0 0 0 0 0 0 E
-0 20 10 1d1+0 1d1+0
+1 17 7 1d1+0 1d2+0
 0 0
 8 8 0
 E
@@ -19,8 +19,8 @@ Puff the Fractal Dragon is here, contemplating a higher reality.
 calculus that she seems to be made out of?
 ~
 516106 0 0 0 2128 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 BareHandAttack: 12
 E
@@ -36,8 +36,8 @@ are just starting their adventures.  Type 'heal' to see what services she
 offers.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #3
@@ -51,8 +51,8 @@ impossible.  But they will always be a challenge.  The questmaster looks at you
 and says, 'Help autoquest should show you all you need to know'.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 138
@@ -69,8 +69,8 @@ are just starting their adventures.  Type 'heal' to see what services she
 offers.  Type 'heal <spell>' to buy one of her spells.
 ~
 253962 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #5
@@ -86,8 +86,8 @@ he is also said to be a rather flamboyant character, probably accounting for his
 strain of terrier's notability and the name of our terrier today.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #6
@@ -102,8 +102,8 @@ occurred in the modern-day Fox Terrier because it has been preserved by working
 terrier enthusiasts in England for more than 100 years.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #7
@@ -120,8 +120,8 @@ since their beginning in the early 1800's, and their preservation as a working
 breed since.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #8
@@ -136,8 +136,8 @@ after his series started in 1994 that he now has his own line of children's
 books and plush toys.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #9
@@ -149,8 +149,8 @@ A sick looking dog gags on something in its mouth.
 very well.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 95
@@ -162,8 +162,8 @@ A boring old clone is standing here.
    This clone is nothing to look at.  No, really, it is quite boring.
 ~
 188426 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #11
@@ -175,8 +175,8 @@ A strange humanoid is here.  How odd, its flesh seems to be falling off!
 walking corpse!  It must be a zombie or something of the sort.
 ~
 188426 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 BareHandAttack: 7
 E
@@ -192,8 +192,8 @@ throughout the U.  S.  Currently Moose lives in Los Angeles with two of his
 sons, Enzo and Moosie.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #13
@@ -206,8 +206,8 @@ everyone and everything.  She is always around to help out those who have hit
 hard times and need a little boost.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 94
@@ -222,8 +222,8 @@ impossible. But they will always be a challenge. The questmaster looks at you
 and says, 'Are you up for a challenge? '
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 3
@@ -236,8 +236,8 @@ A quest mob wanders around aimlessly waiting to be slaughtered.
    This mobile's sole purpose is to be hunted down and killed.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 T 144
@@ -253,8 +253,8 @@ to die.  A crude pair of small wings are attached to his back and he seems to be
 trying to fly away.
 ~
 253962 0 0 0 0 0 0 0 0 E
-1 20 10 0d0+10 0d0+0
-10 100
+1 17 7 1d4+5 1d1+0
+10 50
 8 8 1
 E
 T 2
@@ -269,8 +269,8 @@ Sophroniscus, a sculptor, and Phaenarete, a midwife, he received the regular
 elementary education in literature.
 ~
 516106 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 196
@@ -288,8 +288,8 @@ that traditional values had lost their power in the lives of individuals.
 Nietzsche maintained that all human behavior is motivated by the will to power.
 ~
 516106 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #19
@@ -301,8 +301,8 @@ An amorphous shape is floating in the air.
 of a cloud-like humanoid.
 ~
 188426 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #20
@@ -314,8 +314,8 @@ An elemental is standing patiently here.
 patiently for something to occur.
 ~
 188426 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #21
@@ -327,8 +327,8 @@ Plato offers advice to any who are in need.
 influential thinkers in Western philosophy.
 ~
 516106 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 198
@@ -343,8 +343,8 @@ Plato and Socrates the distinction of being the most famous of ancient
 philosophers.
 ~
 516106 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 197
@@ -362,8 +362,8 @@ standards of social value, and provided the background for Chinese political
 theories and institutions.
 ~
 516106 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 186
@@ -377,8 +377,8 @@ local government and the miserable wages has corrupted most of the gateguards.
 A simple bribe of about 10 gold is all it takes to get past them.
 ~
 253962 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 4
@@ -394,8 +394,8 @@ The variable questmaster is waiting to set you.
 or not you have done his quest. This way you can only do this quest once.
 ~
 253962 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 192
@@ -411,8 +411,8 @@ white robe cinched about the waist with a white rope. It seems to have a
 strange power about it.
 ~
 253962 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 0
 E
 T 188
@@ -435,8 +435,8 @@ him unconscious and near death.  The torture stopped after that and they no
 longer attempted to use him.  He received the Medal of Honor for his actions.
 ~
 262154 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 187
@@ -452,8 +452,8 @@ rank of Major General.  He is most famous for his military treatise, Vom Kriege,
 translated into English as On War.
 ~
 262154 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 182
@@ -470,8 +470,8 @@ a cripple due to a bad knee. He was exiled along with other philosophers by the
 emperor Domitian sometime between 89 and 95.
 ~
 262154 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 T 181
@@ -485,8 +485,8 @@ and it has been rumored that many new recruits often end up missing. The few
 that do manage to come back are often damaged both physically and mentally.
 ~
 72 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 2
 E
 T 174
@@ -499,8 +499,8 @@ The prison commissar walks with his back straight and his nose held high.
 responsible for all interrogation and the propaganda it produces.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 173
@@ -515,8 +515,8 @@ show an intense hatred and a blankness of intelligence that seems to convey the
 truth about brawn without brains.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #33
@@ -529,8 +529,8 @@ words of wisdom to fellow travellers. He is decked out in his usual blue pants
 and food stained white t-shirt.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 T 178
@@ -545,8 +545,8 @@ Champion with a record of 65-5. He is also a renowned teacher in the martial
 arts and if you are lucky he may pass on some of his wisdom to you.
 ~
 253962 0 0 0 65552 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 T 175
@@ -560,8 +560,8 @@ spoon, and enjoys serving the builders who come here in their overalls after a
 hard day laying bricks and writing triggers.
 ~
 24586 0 0 0 0 0 0 0 10 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 SavingPara: 2
 SavingRod: 2
@@ -579,8 +579,8 @@ has made her a success at pushing useless products on uneducated buyers.  Only
 on a rare occasion does she sell anything useful.
 ~
 253962 0 0 0 2128 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 T 98
@@ -594,8 +594,8 @@ however, his day off, and he is using a water pipe that he picked up in
 Istanbul. It smells like he is smoking strawberries.
 ~
 256026 0 0 0 65616 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 $

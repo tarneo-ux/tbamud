@@ -9,8 +9,8 @@ and you see a small teal ornament hanging loosely from his right ear.  The
 trinket looks quite valuable.
 ~
 32968 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 BareHandAttack: 5
 E
@@ -23,8 +23,8 @@ Maree is here serving drinks.
 has that timeless look about her that lends a quiet, dignified beauty.
 ~
 188426 0 0 0 0 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31702
@@ -37,8 +37,8 @@ shirt and tidies his hair he turns his head from you, not acknowledging your
 presence there.
 ~
 200 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 BareHandAttack: 13
 E
@@ -51,8 +51,8 @@ The proprietor of the Inn is here, making sure everything is perfect.
 something is wrong or out of place.
 ~
 16394 0 0 0 0 0 0 0 200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31704
@@ -65,8 +65,8 @@ to beat at any moment.  Poor fella, he probably gets at least one good tongue
 lashing a day.
 ~
 138 0 0 0 0 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #31705
@@ -79,8 +79,8 @@ belong.  Her features are long and sad looking, as if she had no desire to be
 the mayor's wife.  She moves away quickly, trying to remain unseen.
 ~
 147656 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 2
 BareHandAttack: 3
 E
@@ -93,8 +93,8 @@ A strikingly beautiful woman stands at the wheel, taking bets.
 
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31707
@@ -106,8 +106,8 @@ Baagh is here, dealing the next the grueling round of war.
 speed.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31708
@@ -118,8 +118,8 @@ A blank-faced dealer is here, getting ready to take your money.
    This guy is the poster child for poker faces.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31709
@@ -131,8 +131,8 @@ A noble's wife is standing here.
 tries to be as far away from you as she can.
 ~
 200 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 2
 E
 #31710
@@ -145,8 +145,8 @@ barely hear him mumble, 'push, we got a winner, oh too bad, and every now and
 then an almost audible blackjack!  '
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31711
@@ -158,8 +158,8 @@ A stealthy burglar is attempting to hide himself in the shadows.
 see him.
 ~
 138 0 0 0 0 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31712
@@ -171,8 +171,8 @@ The Park Ranger is here, tending to the park.
 she knows her way around both forest and city.
 ~
 2186 0 0 0 0 0 0 0 600 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #31713
@@ -184,8 +184,8 @@ A little boy plays tag with a little girl, laughing and giggling as he runs.
 looks like he couldn't be any happier than he is now.
 ~
 72 0 0 0 0 0 0 0 400 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #31714
@@ -197,8 +197,8 @@ A little girl laughs as a boy tries in vain to catch her by the ponytails.
 Longstocking.
 ~
 72 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #31715
@@ -209,8 +209,8 @@ The matre de looks disdainfully at you.
    This man may have to get a bit snooty, better watch it.
 ~
 10 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #31716
@@ -222,8 +222,8 @@ A well dressed waiter is moving gracefully through the room, serving customers.
 falling down.
 ~
 10 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31717
@@ -235,8 +235,8 @@ A waitress moves through the room serving drinks.
 through the clientele dining here.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #31718
@@ -248,8 +248,8 @@ A receptionist sits behind an ornate mahogany desk, taking reservations for the 
 and times in ledger.
 ~
 16394 0 0 0 0 0 0 0 100 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 6 6 2
 E
 #31719
@@ -261,8 +261,8 @@ A woman is planting flowers here, pulling weeds here and there.
 happier anywhere else.
 ~
 10 0 0 0 0 0 0 0 1000 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 6 6 2
 E
 #31720
@@ -274,8 +274,8 @@ A man is here serving all the diners quietly, efficiently.
 emotion on his face.  His work seems to be his passion.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31721
@@ -287,8 +287,8 @@ A grave digger is resting under the shade of a tree, shovel on the ground next t
 him for a bit of a rest...?
 ~
 10 0 0 0 0 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 6 6 1
 E
 #31722
@@ -299,8 +299,8 @@ The hotel manager stands behind a large desk, ready to sell you a room.
    He smiles and asks how he can help you today.
 ~
 10 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31723
@@ -311,8 +311,8 @@ She stands smiling at you, waiting for you to take a room.
    Hmmmm....  Wonder if she is part of the price, too...
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 $

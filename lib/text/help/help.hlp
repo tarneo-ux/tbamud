@@ -1316,7 +1316,8 @@ See also: LIST, SELL, SHOPS, VALUE
 #0
 CADAVER UNDEAD CORPSE
 
-Corpses are bodies that no longer carry a soul. They are seen after a player
+Corpses are bodies that no longer carry a soul. Players leave none: they wake
+in the temple with everything they had. See DYING. They are seen after a player
 has made a kill, until the zone either resets, it decomposes, or someone
 sacrifices it. When a spell like Animate Dead is cast upon a corpse they may
 return to the living, but only in an undead form.
@@ -1927,7 +1928,7 @@ KILL                             - Initiate combat
 FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
-KICK BASH BACKSTAB               - Battle skills.
+KICK BASH BACKSTAB BANDAGE       - Battle skills.
 CAST                             - Used for spellcasting.
 #0
 COMMANDS MUDCOMMANDS MUD-COMMANDS
@@ -2207,12 +2208,10 @@ See also: TEXT-EDITOR
 #31
 DAMROLL ROLL DAMAGEROLL DAMAGE-ROLL 
 
-   A bonus added to your armor and weapons that allows your character to hit 
-things harder and with a stronger force.
-   A player at level fifteen with a Damroll +15 will do more damage to a 
-creature, than a level fifteen player would do with a Damroll of +10.
+   A bonus from magic and equipment that is added to the damage of every hit,
+along with your Strength modifier. A critical hit multiplies it too.
 
-See also: HITROLL, AC, STATS
+See also: HITROLL, CRITICAL-HITS, AC, STATS
 #0
 DARKNESS
 
@@ -2617,22 +2616,41 @@ choose the type of liquid it contains from the following list:
 
 See also: VALUES, ZEDIT-REMOVE
 #31
-DTS NEAR-DEATHTRAP XP FIGHTING HEALTH DIE DYING DEATHTRAPS DEATHS %DEATH% DEAD STUNNED INCAPACITATED DEATH-TRAPS TRIG-DEATH TRAPS TRIGEDIT-DEATH
+DYING DIE DEAD DEATHS STUNNED INCAPACITATED BLEEDING STABILIZE BANDAGE RESPAWN
 
-   A player will be in the following state at the listed hitpoints.
-Dead:             -11 (dead!) 
-Mortally Wounded: -6  (will die)
-Incapacitated:    -3  (will slowly die)
-Stunned:           0  (will recover)
+Usage: bandage <person>
+
+   What happens to you depends on your hit points:
+
+  1 or more   You can act.
+  0           Barely conscious. You can do nothing until you are healed.
+ -1 to -9     Dying. You lose a hit point every round, with a 10% chance each
+              time that the bleeding stops by itself.
+-10 or less   Dead.
+
+   Any healing stops the bleeding, and so does BANDAGE, which is a Heal check:
+a d20 plus your Wisdom modifier against 15. Everyone can try it, in a fight too.
+Those trained in the bandage skill also bring the patient back up to 0. Once the
+bleeding has stopped you recover slowly, and wake when you are above 0.
+
+   Monsters turn away from someone who falls if they have anyone else to fight.
+
+   When you die you wake in the temple with half your hit points. You keep all
+your equipment, gold and experience.
+
+See also: COMBAT, HEALING, FLEE, WIMPY
+#0
+DTS NEAR-DEATHTRAP HEALTH DEATHTRAPS %DEATH% DEATH-TRAPS TRIG-DEATH TRAPS TRIGEDIT-DEATH
 
 DEATHTRAPS
-   Rooms that will kill mortals on entry. All dropped items may be junked.
+   Rooms that will kill mortals on entry. They wake in the temple, and keep
+their equipment like after any other death.
 Since many people are not a fan of DT's I suggest a more painful and slow
 near death trap:
 
 Example: @RTSTAT 3008, 12000, 6100, 6300, 41004@n
  
-See also: TRIGEDIT-MOB-DEATH, ROOMFLAGS, GROUP, SCORE
+See also: DYING, TRIGEDIT-MOB-DEATH, ROOMFLAGS, GROUP, SCORE
 #31
 EARTHQUAKE
 
@@ -3310,10 +3328,10 @@ If you are in a fight and things are beginning to get a little uncomfortable
 - that is, IF there is a suitable exit nearby, and IF that exit doesn't simply
 bring you from the ashes to the fire... but then, who wants to live forever?
 
-If you are proficient in the retreat skill you might be able to make a more 
-controlled exit, and lose less of your experience points.
+Everyone who is fighting you gets a free attack at your back as you run. You no
+longer lose any experience.
 
-See also: WIMPY
+See also: ATTACKS-OF-OPPORTUNITY, WIMPY
 #0
 FLY
 
@@ -3917,7 +3935,7 @@ natural 1 always misses.
 level, plus your Strength modifier, a modifier for your size, and any hitroll
 from magic and equipment.
 
-See also: DAMROLL, ARMOR-CLASS, SCORE, STATS
+See also: COMBAT, CRITICAL-HITS, EXTRA-ATTACK, DAMROLL, ARMOR-CLASS, SCORE
 #0
 HOLYLIGHT LIGHTING LIGHTS TORCHES HOLY-LIGHTING 
 
@@ -4269,6 +4287,65 @@ rounds of 'Violence' -- so be sure that you do not need to flee!
 
 See also: BASH, RESCUE
 #0
+COMBAT ROUNDS INITIATIVE ROLLS FIGHTING ATTACKS-OF-OPPORTUNITY AOO FREE-ATTACK
+
+   A fight goes in rounds of 3 seconds. When it starts, everyone rolls a d20 and
+adds their Dexterity modifier, and acts in that order every round.
+
+   You attack by yourself every round. The dice are shown to those in the fight:
+
+You swing at the orc: d20 (17) + 5 = 22 vs AC 14, hit! 1d8+3 = 9 damage
+
+   TOGGLE ROLLS switches to the plain messages.
+
+special actions - Casting a spell, using a staff, wand, scroll or potion, bash,
+                  backstab and bandage take the place of your attacks that
+                  round. Kick and rescue do not.
+free attacks    - Fleeing gives everyone who is fighting you a free attack, and
+                  so does casting a spell in melee. Each fighter gets one a
+                  round.
+concentration   - If a free attack hurts you while you cast, roll a d20 plus
+                  your Constitution modifier and 3 plus two fifths of your
+                  level against 10 plus the damage. If you fail, you lose the
+                  spell and half of its mana.
+surprise        - Until you have joined a fight you are flat-footed, and your
+                  Dexterity does not add to your armor class.
+
+See also: HITROLL, ARMOR-CLASS, CRITICAL-HITS, EXTRA-ATTACK, DYING, FLEE
+#0
+CRITICAL-HITS CRITS CRITICALS THREAT-RANGE
+
+   When the die itself shows a high number, the hit may be critical. This is a
+threat, and a second roll with the same bonus must also hit to confirm it. A
+critical hit then does double damage or more. A miss on the second roll leaves
+you with a normal hit.
+
+   Both the numbers that threaten and the damage depend on the weapon:
+
+20, x2          - Maces, clubs, staves, whips, bare hands and most monsters
+19-20, x2       - Swords, daggers and knives
+18-20, x2       - Rapiers, scimitars, sabres and falchions
+20, x3          - Axes, spears, hammers, polearms and bows
+20, x4          - Picks and scythes
+
+   Your SCORE shows what you are wielding. Attacks on someone helpless always
+hit, and are always critical.
+
+See also: COMBAT, HITROLL, IDENTIFY
+#0
+EXTRA-ATTACK EXTRA-ATTACKS MULTIPLE-ATTACKS ITERATIVE-ATTACKS
+
+   Extra Attack is a feat you learn by yourself as you gain levels. Each adds
+an attack to your round, at 5 less than the one before it.
+
+Warriors            - Levels 15, 28 and 40
+Clerics, thieves    - Levels 20 and 38
+Magic users         - Level 30
+
+   SCORE shows the bonus of each of your attacks.
+
+See also: COMBAT, HITROLL
+#0
 KILL HIT FIGHT ATTACK SLAY BATTLES SMITE STRIKE CHOP VIOLENCE
 
 Usage: kill [target]
@@ -4281,7 +4358,7 @@ purge them. Since you start with no equipment or weapon you will not be able
 to inflict much damage. Learn to use the SET command to change your stats. You
 can take damage and die.
  
-See also: FLEE, WIMPY
+See also: COMBAT, FLEE, WIMPY
 #0
 KILLERS PLAYERKILLING PLAYERKILLERS PKILLERS PKILLING
 
@@ -4406,6 +4483,10 @@ Examples:
 @clevels       @n- shows all levels (1-30)
 @clevels 5     @n- shows 5 levels either side of your current level
 @clevels 10-20 @n- shows level 10 to level 20
+@n
+   Going from one level to the next takes 500 times your level, whatever your
+class. A monster is worth 50 times its own level, so that is ten monsters of
+your level. A group shares the experience of a kill.
 @n
 See Also: EXP TNL
 #0
@@ -4983,7 +5064,7 @@ should be one of the following numbers:
 #31
 MEDIT-EXPERIENCE MEDIT-XP MEDIT-ALIGNMENT
 
-(B) Exp Points:  [    115600]  (E) Alignment: [ 1000]
+(B) Exp Points:  [      1700]  (E) Alignment: [ 1000]
 
 Alignment
 A number from -1000 to 1000 representing the mobs initial alignment.
@@ -4996,12 +5077,9 @@ The alignment of a mobile is determined entirely by you, depending on
 the type of area you are creating. The alignment can be from -1000 
 (extremely evil) to +1000 (divinely good).
 
-   Experience is simply the number of experience points the mobile is born 
-with. This is not the exact number of experience points the player will get
-for killing the mob. A fraction of this experience is given for damaging and 
-killing a mob. This is limited by a max experience gain value and will also be
-split between members if grouped. Use the autoroll option if you are unsure of
-what to put here. 
+   Experience is what the player gets for killing the mob, or what a group gets
+to share. The standard is 50 times the level, and a level takes about ten kills.
+Use the autoroll option if you are unsure of what to put here. 
 
 See Also: MEDIT-MENU
 #31
@@ -5032,9 +5110,9 @@ Bare Hand Damage (xdy+z):
 bonus added both to BHD and weapon-inflicted damage, on top of the mob's
 Strength modifier. For example, with a Strength of 10 or 11
 a monster with a BHD of 1d4+10 will do between 11 and 14 hit points each 
-round without a weapon. If the monster picks up and wields a tiny stick 
+hit without a weapon. If the monster picks up and wields a tiny stick 
 which gives 1d2 damage, then the monster will do 1d2 + 10 points of damage 
-per round with the stick.
+per hit with the stick.
 
 See also: AUTOROLL
 #31
@@ -5077,25 +5155,32 @@ MEDIT-LEVEL MOB-STANDARDS MOB-LIMITS AUTOROLL AUTOGENERATE GENERATE MEDIT-STANDA
 (1) Level:       [  #]
 (2) Auto Set Stats (based on level)
 
-   The level of the monster, from 1 to 30. Instead of having to manually
-enter all the data below, you can simply enter the level and then select option
-2 to autoroll all other fields so they will be calculated for you. This is a 
-guideline for builders, not a set standard. Feel free to modify any of these 
-values. Keep it reasonable. The level of the mob is used in the consider 
-command, and when gaining experience. 
+   The level of the monster, from 1 to 50, or up to 55 for a boss. Instead of
+having to manually enter all the data below, you can simply enter the level and
+then select option 2 to autoroll all other fields so they will be calculated for
+you. This is a guideline for builders, not a set standard. Feel free to modify
+any of these values. Keep it reasonable. The top of the stats menu always shows
+the standard numbers for the level you entered, so that you can compare. 
 
-Here is our autoroll standard, entering mob level will calculate the following:
-      GET_LEVEL(OLC_MOB(d))   = LIMIT(i, 1, 30);
-      GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus         */
-      GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
-      GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
-      GET_MOB_BAB(OLC_MOB(d)) = mob_lev*2/5;         /* base attack bonus       */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-5             */
-      Armor class             = 10 + mob_lev*3/5;    /* AC 10 to 28             */
-      GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-5  */
-      GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
-      GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
-      GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
+Here are some of the standards. The table for all levels is in src/moblevel.c:
+
+  Level   Attack   AC   Hit points   Damage    Exp
+     1      +3    13         8      1d4        50
+     5      +4    14        28      1d6+2     250
+    10      +7    16        53      2d4+4     500
+    15      +9    19        78      2d8+4     750
+    20     +12    21       103      3d6+6    1000
+    25     +14    24       128      3d8+6    1250
+    30     +17    26       153      4d6+9    1500
+    35     +19    28       178      4d8+9    1750
+    40     +22    31       203      5d8+8    2000
+    45     +24    33       228      5d8+11   2250
+    50     +27    36       253      6d8+10   2500
+    55     +29    38       278      6d8+14   2750
+
+   One monster of your own level is an even fight for one player. Attack and
+armor class follow the d20 rules for a monster with a challenge rating of two
+fifths of its level.
 
 See also: STANDARDS
 #31
@@ -6198,7 +6283,11 @@ STAFF
    value 3: Spell number    @RHELP SPELLS@n 
 
 WEAPON 
-   value 0: Modifier to Hitroll 
+   value 0: Critical hits: @RHELP CRITICAL-HITS@n
+            0) 20, x2                1) 19-20, x2
+            2) 18-20, x2             3) 20, x3
+            4) 20, x4                5) 17-20, x2
+            6) 15-20, x2
    value 1: Number of damage dice
    value 2: Size of damage dice
    value 3: Enter weapon type:
@@ -10441,6 +10530,7 @@ Hit Pnt Display: OFF              Brief: OFF         Summonable: OFF
         AutoSac: ON          AutoAssist: ON             AutoMap: ON
      Pagelength: 32         Screenwidth: 80                 AFK: OFF
         Autokey: OFF           Autodoor: OFF              Color: on     
+          Rolls: ON 
 
 See also: DISPLAY, NOSHOUT, NOSUMM, NOTELL, QUEST, REPEAT, WIMP
 #0
@@ -10461,7 +10551,7 @@ Hit Pnt Display: OFF              Brief: OFF         Summonable: OFF
        NoGossip: OFF          NoAuction: OFF            NoGrats: OFF
        AutoLoot: ON            AutoGold: ON           AutoSplit: ON 
         AutoSac: ON          AutoAssist: ON                 AFK: OFF
-     Pagelength: 23               Color: off     
+     Pagelength: 23               Color: off              Rolls: ON 
 
 See also: DISPLAY, NOSHOUT, NOSUMM, NOTELL, QUEST, REPEAT, WIMP
 #0

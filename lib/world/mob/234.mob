@@ -7,8 +7,8 @@ Samantha smiles as you enter her shop.
 She is very pleased to see you.
 ~
 188442 0 0 0 65616 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #23401
@@ -19,8 +19,8 @@ The newbie training mob stands here mocking you.
    The newbie training mob looks very scrawny and sickly.
 ~
 10 0 0 0 80 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #23402
@@ -32,8 +32,8 @@ A newbie dummy mob is unsure what it is doing.
 got knocked to the ground.
 ~
 26 0 0 0 80 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #23403
@@ -46,8 +46,8 @@ small dagger which is jagged and chipped.  The clothes on this rat man are torn
 and a bit oversized.
 ~
 72 0 0 0 0 0 0 0 1 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 BareHandAttack: 11
 E
@@ -60,8 +60,8 @@ A badger is here hissing.
 to be unusually strong.
 ~
 72 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 BareHandAttack: 8
 E
@@ -74,8 +74,8 @@ A brownie is here trying to hide.
 does not have wings.  They are skilled with ranged items.
 ~
 72 0 0 0 524372 0 0 0 6 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 BareHandAttack: 1
 E
@@ -88,8 +88,8 @@ You see a bulette snooping around
 beetle.  It is armored with a very tough shell.
 ~
 72 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 BareHandAttack: 7
 E
@@ -102,8 +102,8 @@ An osquip snaps at you.
 It also looks like a large Rat.  The Osquip is the size of a small dog.
 ~
 72 0 0 0 16 0 0 0 -8 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -116,8 +116,8 @@ An urd is flying overhead
 Urds are three feet tall and have short ivory horns and red rimmed eyes.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 10
 E
@@ -130,8 +130,8 @@ A water weird is angered to see you.
 to be of a serpent type.  It's body blends into the water.
 ~
 10 0 0 0 80 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 BareHandAttack: 3
 E
@@ -144,8 +144,8 @@ The Armorer is watching you eagerly.
 have been in a battle or two.  He has a kind looking face.
 ~
 188426 0 0 0 80 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #23495
@@ -157,8 +157,8 @@ A brownie is here trying to hide.
 does not have wings.  They are skilled with ranged items.
 ~
 200 0 0 0 84 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 BareHandAttack: 1
 E

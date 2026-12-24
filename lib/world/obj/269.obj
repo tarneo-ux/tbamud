@@ -30,7 +30,7 @@ a chipped tomahawk~
 A strange little axe is here, abandoned on the ground.~
 ~
 5 bgj 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 10
+3 3 4 10
 5 500 0 0
 A
 1 1
@@ -42,7 +42,7 @@ a vicious spear~
 A vicious spear is struck into the earth here, daring you to take it.~
 ~
 5 bfjn 0 0 0 an 0 0 0 0 0 0 0
-0 4 4 11
+3 4 4 11
 10 700 0 0
 A
 2 -2
@@ -52,7 +52,7 @@ a black quartz dagger~
 A black dagger exists here, hovering about seven inches off the ground.~
 ~
 5 abdfgimnpq 0 0 0 an 0 0 0 0 0 0 0
-0 5 6 11
+1 5 6 11
 5 645 0 0
 E
 dagger stone quartz~

@@ -4,7 +4,7 @@ a goblin shortsword~
 An odd length looking sword lays here, too long for a dagger and not really a sword.~
 ~
 5 jm 0 0 0 an 0 0 0 0 0 0 0
-5 2 4 3
+1 2 4 3
 1 1 0 0
 #11501
 chainmail~
@@ -20,7 +20,7 @@ a stout handaxe~
 A handaxe of centaur craftsmanship lays here gleming in the sun.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 4 10
+3 2 4 10
 4 20 2 0
 #11503
 broad sword~
@@ -28,7 +28,7 @@ a copper broad sword~
 A copper broad sword of centaur make is stuck to the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-6 3 3 12
+1 3 3 12
 1 1 0 0
 #11504
 tarnished copper bracelet~
@@ -78,7 +78,7 @@ an intangible kris~
 There is nothing here as a weapon.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-5 3 3 11
+1 3 3 11
 5 200 20 0
 A
 12 -35
@@ -150,7 +150,7 @@ a goblin short spear~
 A short stick with a stone head on the end trys to pass as a spear is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-4 3 3 11
+3 3 3 11
 1 1 0 0
 #11516
 copper gauntlets~

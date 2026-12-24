@@ -6,8 +6,8 @@ A facehugger stage alien sees you and springs!
    A facehugger is trying to wrap it's tail around your throat!
 ~
 36968 0 0 0 524288 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 BareHandAttack: 8
 E
@@ -20,8 +20,8 @@ A slime drooling alien is here waiting for lunch!
 
 ~
 4200 0 0 0 524288 0 0 0 -1000 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 2 -13 47d4+121 5d8+6
+280 2350
 8 8 0
 BareHandAttack: 9
 Str: 22
@@ -36,8 +36,8 @@ The queen alien is here laying eggpods!
 
 ~
 129038 0 0 0 524352 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 0 -16 50d4+128 6d8+3
+300 2500
 6 6 2
 BareHandAttack: 9
 Str: 24
@@ -54,8 +54,8 @@ your size and already has a nice polished human skull hanging from his trophy
 belt.  It looks like you are next!
 ~
 96492 0 0 0 524372 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 2 -14 48d4+123 5d8+6
+290 2400
 8 8 1
 BareHandAttack: 8
 Str: 24
@@ -71,8 +71,8 @@ Captain Vance Marshal is here in his exoskeleton armor!
 you had survived as long as he has on this cursed space station!
 ~
 2222 0 0 0 80 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 2 -12 43d4+111 5d8+5
+260 2150
 8 8 1
 BareHandAttack: 13
 Str: 20
@@ -92,8 +92,8 @@ such speed on all fours that there is just no way you can out run it.  You must
 stand and fight this black monstrosity!
 ~
 2152 0 0 0 524368 0 0 0 -500 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 3 -13 45d4+116 5d8+4
+270 2250
 8 8 0
 BareHandAttack: 9
 Str: 24
@@ -112,8 +112,8 @@ about her...  Not to mention her weapons!  Man is she ever glad to see a
 smiling HUMAN face!
 ~
 2252 0 0 0 80 0 0 0 500 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 0 -13 47d4+121 5d8+8
+280 2350
 8 8 2
 Str: 18
 StrAdd: 100
@@ -130,8 +130,8 @@ have invaded his ship.  He will have to 'discuss' it with his crew-members after
 he finishes polishing your skull!
 ~
 6382 0 0 0 80 0 0 0 -1000 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 1 -14 48d4+123 5d8+7
+290 2400
 8 8 1
 Str: 23
 Dex: 23
@@ -146,8 +146,8 @@ species of alien aggressors.  How he has managed to stay alive this long is
 anyone's guess.  He must be extremely resourceful!
 ~
 2508 0 0 0 0 0 0 0 367 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 $

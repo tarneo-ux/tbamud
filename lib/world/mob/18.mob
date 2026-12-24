@@ -7,8 +7,8 @@ John Connor is giving orders here.
 to prove it.
 ~
 237834 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 BareHandAttack: 7
 E
@@ -21,8 +21,8 @@ A terminator is looking for a human to kill.
 eyes scan the area for anything living.
 ~
 72 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 0
 BareHandAttack: 9
 E
@@ -35,8 +35,8 @@ A flying hunter killer zooms past you, it's turbines whining.
 purpose of hunting down humans and killing them.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 12
 E
@@ -48,8 +48,8 @@ A huge metal tank rolls past, bones crunching under it's weight.
    Yet another machine made by machines to purge the world of humans.
 ~
 72 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 0
 BareHandAttack: 12
 E
@@ -61,8 +61,8 @@ A centurion runs past.
    This four legged gun pod is fast and deadly accurate.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 12
 E
@@ -75,8 +75,8 @@ A silverfish is trying to sneak up on you.
 hideouts and explodes, sending razor sharp shrapnel in all directions.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 10
 E
@@ -89,8 +89,8 @@ A T1000 is shapeshifting before you.
 the robots.
 ~
 237610 0 0 0 1114188 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 0
 BareHandAttack: 11
 E
@@ -102,8 +102,8 @@ A soldier of the resistance force is looking for a terminator to kill.
    Born in battle, it's all this soldier has ever known.
 ~
 72 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 0
 BareHandAttack: 7
 E
@@ -116,8 +116,8 @@ An autonomous terminator is guarding skynet.
 laboratories.
 ~
 10 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 0
 E
 #1819
@@ -130,8 +130,8 @@ the wounded, run messages, help with the equipment.  No one is free until the
 machines are destroyed.
 ~
 14 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 4
 E
@@ -144,8 +144,8 @@ An officer of the resistance force is leading his soldiers into battle.
 hopeless, lives are waster killing machines that can just be rebuilt.
 ~
 72 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 0
 BareHandAttack: 6
 E
@@ -157,8 +157,8 @@ A german shepherd sniffs your hand.
    The resistance uses this dog to detect terminators.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 4
 E
@@ -170,8 +170,8 @@ Kyle Reese is hiding from the terminators.
    If only he knew what the future held for him.
 ~
 2376 0 0 0 84 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 1
 BareHandAttack: 12
 E

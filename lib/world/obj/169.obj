@@ -12,7 +12,7 @@ a bluish shortsword~
 A bluish shortsword is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 0 1 0
+1 0 1 0
 1 10 0 0 0
 E
 gibberling shortsword~
@@ -197,7 +197,7 @@ a gibberling imperial sword~
 A great bluish imperial sword lies here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
-6 2 6 3
+1 2 6 3
 12 545 55 0 0
 E
 sword imperial~

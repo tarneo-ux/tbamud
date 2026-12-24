@@ -7,8 +7,8 @@ A grass snake is coiled up in the grass.
 with his yellow eyes, ready to attack.
 ~
 10 0 0 0 0 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 11
 E
@@ -21,8 +21,8 @@ A giant mosquito is here.
 It would be wise to not upset her.
 ~
 10 0 0 0 0 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 1
 E
@@ -35,8 +35,8 @@ A firefly is here.
 much larger than any average firefly would be.
 ~
 10 0 0 0 0 0 0 0 -225 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 4
 E
@@ -49,8 +49,8 @@ A bluebird flies past you and lands on a nearby branch.
 mistake to under estimate him.
 ~
 10 0 0 0 0 0 0 0 -225 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 8
 E
@@ -63,8 +63,8 @@ A large bear is standing here.
 shreds.  Maybe it would be wise to just leave him alone.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 9
 E
@@ -78,8 +78,8 @@ razor sharp and one of her ears has a small hole in it.  No doubt a battle scar.
 
 ~
 10 0 0 0 0 0 0 0 -200 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 4
 E
@@ -92,8 +92,8 @@ A cricket is sitting here.
 easily hide from her enemies in here.
 ~
 10 0 0 0 0 0 0 0 250 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 BareHandAttack: 1
 E
@@ -106,8 +106,8 @@ A cute little mouse is here.
 looks can be deceiving.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 BareHandAttack: 8
 E
@@ -121,8 +121,8 @@ rotted away.  The skin that is left is gray and holds a nasty odor.  Strangely
 enough, his teeth are in perfectly chiseled condition.
 ~
 10 0 0 0 0 0 0 0 -300 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 BareHandAttack: 13
 E
@@ -135,8 +135,8 @@ A mean looking ghoul is here.
 surreal.
 ~
 10 0 0 0 0 0 0 0 -200 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 5
 E
@@ -149,8 +149,8 @@ A skeleton stands before you.
 grinning teeth and large empty eyes seem to have a predatory gleam.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 9
 E
@@ -163,8 +163,8 @@ An enormous slug is here.
 look like it could do much to protect itself, but looks can be deceiving.
 ~
 10 0 0 0 0 0 0 0 -200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 BareHandAttack: 10
 E
@@ -177,8 +177,8 @@ A rat sniffs about for food.
 uncontrollably as it scuttles about searching for something to eat.
 ~
 10 0 0 0 0 0 0 0 -200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 BareHandAttack: 4
 E
@@ -191,8 +191,8 @@ A beautiful redbird is sitting on the side of the bridge.
 likely from previous battles.
 ~
 10 0 0 0 0 0 0 0 -200 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 11
 E
@@ -205,8 +205,8 @@ A muskrat is here.
 battle scars.  She hisses at any intruders, warning them to stay away.
 ~
 10 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 BareHandAttack: 11
 E
@@ -219,8 +219,8 @@ A slimy leech is here.
 watches for intruders very closely, ready to attack.
 ~
 10 0 0 0 0 0 0 0 -250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 4
 E
@@ -233,8 +233,8 @@ A bullfrog is sitting here.
 He is by far most bigger than most bullfrogs would ever naturally be.
 ~
 10 0 0 0 0 0 0 0 -300 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #441
@@ -247,8 +247,8 @@ Her claws are in bad need of clipping.  You notice she is missing a few
 feathers.
 ~
 10 0 0 0 0 0 0 0 -300 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 4
 E
@@ -261,8 +261,8 @@ A grasshopper hops from place to place.
 underestimate her.  She could be quite tough.
 ~
 10 0 0 0 0 0 0 0 200 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 9
 E
@@ -275,8 +275,8 @@ A small boy is here playing in the dirt.
 You can see a slight glowing aura within his eyes.
 ~
 10 0 0 0 0 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 6
 E
@@ -289,8 +289,8 @@ Jedidiah is standing here, waiting to help you.
 friendly.
 ~
 188426 0 0 0 80 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 BareHandAttack: 7
 E
@@ -303,8 +303,8 @@ A teenager is standing here.
 stranger.  She looks harmless enough, but you shouldn't anger her.
 ~
 10 0 0 0 0 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 BareHandAttack: 10
 E
@@ -317,8 +317,8 @@ Samuel the shopkeeper is here.
 looks very friendly.
 ~
 188426 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 BareHandAttack: 7
 E
@@ -331,8 +331,8 @@ A caterpillar is here.
 larger than a normal sized caterpillar.
 ~
 10 0 0 0 0 0 0 0 -200 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 4
 E
@@ -345,8 +345,8 @@ A rabbit is here.
 and clean.  It doesn't look like he's ever been dirty.
 ~
 10 0 0 0 0 0 0 0 -250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 4
 E
@@ -359,8 +359,8 @@ A raccoon is standing here.
 a low growl begins coming from within her.
 ~
 10 0 0 0 0 0 0 0 -300 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 2
 BareHandAttack: 8
 E
@@ -374,8 +374,8 @@ shouldn't have come here.  As he snarls at you, you see some blood dried to his
 teeth.
 ~
 10 0 0 0 0 0 0 0 -300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 10
 E
@@ -388,8 +388,8 @@ A ghost is floating around before you.
 You can hear a soft crying noise coming from within it.
 ~
 10 0 0 0 0 0 0 0 -300 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 BareHandAttack: 5
 E
@@ -402,8 +402,8 @@ Zachary the shopkeep is standing here.
 couldn't fight him alone.
 ~
 188426 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 BareHandAttack: 11
 E
@@ -416,8 +416,8 @@ A finch is here.
 excellent condition, but looks can be deceiving.
 ~
 10 0 0 0 0 0 0 0 200 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 2
 BareHandAttack: 4
 E
@@ -430,8 +430,8 @@ A wolf is standing here.
 and sneak past him he won't attack you.  But then again, maybe not.
 ~
 10 0 0 0 0 0 0 0 -350 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 8
 E

@@ -8,8 +8,8 @@ blue and silver.  He looks VERY strong, as he stands here, ready to help the
 innocent.
 ~
 26894 0 0 0 16 0 0 0 1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 T 7901
@@ -23,8 +23,8 @@ of your fingers, looking very nasty.  It seems to be quite occupied with all the
 chewed open foodstuffs lying about the room.
 ~
 42 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 0
 E
 #7902
@@ -36,8 +36,8 @@ The Cleaver is here eyeing you hungrily in anticipation of its next meal.
 arms ending in cleaver-like talons that will surely cut you to ribbons.
 ~
 256120 0 0 0 65552 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 $

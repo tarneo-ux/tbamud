@@ -7,8 +7,8 @@ A small intelligent looking mage is standing here.
 his way with magic.
 ~
 14 0 0 0 16 0 0 0 -100 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 T 4100
@@ -20,8 +20,8 @@ A large mean-looking troll is here.
    Well, it looks dangerous!
 ~
 46 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #4102
@@ -33,8 +33,8 @@ A large green snake is here, looks like a guardian for an evil force.
 coiled into a tight circle hissing at you.
 ~
 14 0 0 0 0 0 0 0 -700 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 4000
@@ -47,8 +47,8 @@ A thief is here, all dressed in black.
 gold too...
 ~
 76 0 0 0 1572880 0 0 0 -400 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 T 4101
@@ -60,8 +60,8 @@ A ugly orc is standing here.
    It is quite disgusting to look at.
 ~
 236 0 0 0 65552 0 0 0 -200 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #4105
@@ -72,8 +72,8 @@ A small harmless centipede is here.
    Well it doesn't seem to pay any attention to you.
 ~
 10 0 0 0 0 0 0 0 300 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #4106
@@ -84,8 +84,8 @@ A human warrior is here.  He has a evil grin in his face.
    He doesn't look friendly at all...
 ~
 108 0 0 0 0 0 0 0 -300 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #4107
@@ -96,8 +96,8 @@ A green kobold is here.
    It looks slimy..
 ~
 108 0 0 0 0 0 0 0 -100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

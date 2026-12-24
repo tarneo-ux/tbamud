@@ -254,6 +254,7 @@ const char *preference_bits[] = {
   "AUTODOOR",
   "ZONERESETS",
   "VERBOSE",
+  "NOROLLS",
   "\n"
 };
 

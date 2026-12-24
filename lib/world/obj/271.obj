@@ -75,7 +75,7 @@ a small black dagger~
 A tiny black dagger has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 20 0 0 0
 E
 dagger black~
@@ -116,7 +116,7 @@ a short sword~
 A short sword is lying on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 3
+1 1 4 3
 2 20 0 0 0
 E
 sword short~
@@ -155,7 +155,7 @@ the axe of severance~
 A bloody axe has been left here.~
 ~
 5 mn 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 0
+3 3 4 0
 10 1000 0 0 0
 E
 axe severance~
@@ -502,7 +502,7 @@ a sword of quartz hilt~
 A sword with a pale quartz hilt has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 3
+1 1 6 3
 8 550 0 0 0
 E
 sword quartz~
@@ -516,7 +516,7 @@ a mithril dagger~
 A dagger with a blade curved like a crescent is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+1 1 6 11
 3 535 0 0 0
 E
 dagger crescent mithril~
@@ -598,7 +598,7 @@ a silver broadsword~
 A silver, straight-edge sword has been left here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 3
+1 1 7 3
 10 770 0 0 0
 E
 sword broadsword silver~
@@ -654,7 +654,7 @@ a shattered dagger~
 Something that used to be a dagger has been abandoned here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 1 11
+1 1 1 11
 2 1 0 0 0
 E
 dagger shattered~
@@ -727,7 +727,7 @@ a meat cleaver~
 A large meat cleaver is stuck in the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 10
+1 1 6 10
 5 115 0 0 0
 E
 cleaver meat~
@@ -940,7 +940,7 @@ a gilded fencing sword~
 A beautiful gilded sword lies at your feet.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 4 2 3
+1 4 2 3
 7 850 0 0 0
 E
 sword gilded fencing~
@@ -971,7 +971,7 @@ a stone-hilted sword~
 A short sword with a hilt of finished stone has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 3
+1 1 6 3
 10 200 0 0 0
 E
 sword stone~
@@ -1088,7 +1088,7 @@ a sword of the Black Watch~
 A beautiful black sword emblazoned with a triskelion lies here.~
 ~
 5 fo 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 3
+1 2 5 3
 10 250 0 0 0
 E
 sword black watch~
@@ -1102,7 +1102,7 @@ an iron blade~
 A short iron blade has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 1
+1 1 4 1
 6 200 0 0 0
 E
 blade iron~

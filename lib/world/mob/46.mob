@@ -8,8 +8,8 @@ almost constantly, digging new tunnels, gathering food, and even protecting the
 hill from other bugs.
 ~
 72 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -23,8 +23,8 @@ the red ant colony.  This red soldier ant has been sent here to eliminate the
 existing residents.
 ~
 65612 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 1
 E
@@ -37,8 +37,8 @@ A green soldier ant is protecting the anthill.
 anthill.  They do no work, but will sacrifice themselves for the queen.
 ~
 10 0 0 0 0 0 0 0 3 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 11
 E
@@ -52,8 +52,8 @@ the queen from attack.  It is by far one of the largest ants in the entire
 anthill.
 ~
 4106 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -70,8 +70,8 @@ and it doesn't look like she could ever fit through any of the tunnels.  She
 guards over her newborn larvae.
 ~
 10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 BareHandAttack: 4
 E
@@ -88,8 +88,8 @@ is to ensure everything gets done and the queen keeps pumping out cute little
 larvae.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E

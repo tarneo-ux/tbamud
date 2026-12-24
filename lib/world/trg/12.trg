@@ -453,7 +453,7 @@ if %cmd% == go
     halt
   end
   if %arg%
-    eval dedu %nextlev%*105
+    eval dedu %nextlev%*5
     if %exx%>%dedu%
       nop %actor.exp(-%dedu%)%
       set dd %dedu%
@@ -511,7 +511,7 @@ if %cmd% == go
     if ([%py%][%px%]==%spec_prize%)
       set spec_prize
       global spec_prize
-      eval exo (%nextlev%*2000)
+      eval exo (%nextlev%*100)
       nop %actor.exp(%exo%)%
       eval points %points%+(%nextlev%*2)
       global points
@@ -541,7 +541,7 @@ if %cmd% == go
     if (%prz_ch.contains(p)%)
       eval points (%points%+%nextlev%)
       global points
-      eval exo (%nextlev%*950)
+      eval exo (%nextlev%*50)
       nop %actor.exp(%exo%)%
       set [%py%][%px%] @c.@n
       global [%py%][%px%]
@@ -673,7 +673,7 @@ if %cmd% == go
         eval pointinc %nextlev%*%random.10%
         eval points (%points%+%pointinc%)
         global points
-        eval exo %nextlev%*7000
+        eval exo %nextlev%*350
         nop %actor.exp(%exo%)%
         eval nextlev %nextlev%+1
         global nextlev

@@ -24,6 +24,7 @@
 #include "dg_olc.h"
 #include "fight.h"
 #include "modify.h"
+#include "d20.h"
 
 /* local functions */
 static void oedit_setup_new(struct descriptor_data *d);
@@ -432,6 +433,8 @@ static void oedit_disp_spells_menu(struct descriptor_data *d)
 /* Object value #1 */
 static void oedit_disp_val1_menu(struct descriptor_data *d)
 {
+  int i;
+
   OLC_MODE(d) = OEDIT_VALUE_1;
   switch (GET_OBJ_TYPE(OLC_OBJ(d))) {
   case ITEM_LIGHT:
@@ -445,8 +448,9 @@ static void oedit_disp_val1_menu(struct descriptor_data *d)
     write_to_output(d, "Spell level : ");
     break;
   case ITEM_WEAPON:
-    /* This doesn't seem to be used if I remember right. */
-    write_to_output(d, "Modifier to Hitroll : ");
+    for (i = 0; i < NUM_CRIT_TYPES; i++)
+      write_to_output(d, "%s%2d%s) %s\r\n", grn, i, nrm, crit_type_names[i]);
+    write_to_output(d, "Critical hits on, and multiply damage by : ");
     break;
   case ITEM_ARMOR:
     write_to_output(d, "Armor bonus (body armor and shields count in full) : ");
@@ -1117,7 +1121,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
       }
       break;
     case ITEM_WEAPON:
-      GET_OBJ_VAL(OLC_OBJ(d), 0) = MIN(MAX(atoi(arg), -50), 50);
+      GET_OBJ_VAL(OLC_OBJ(d), 0) = LIMIT(atoi(arg), 0, NUM_CRIT_TYPES - 1);
       break;
     case ITEM_CONTAINER:
       GET_OBJ_VAL(OLC_OBJ(d), 0) = LIMIT(atoi(arg), -1, MAX_CONTAINER_SIZE);

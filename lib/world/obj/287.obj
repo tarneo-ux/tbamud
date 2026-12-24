@@ -268,7 +268,7 @@ a claymore~
 A claymore lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 12 3
+1 1 12 3
 10 1000 0 0 0
 #28731
 claymore sword~
@@ -276,7 +276,7 @@ the claymore of MacLeod~
 A beautiful claymore with an engraved hilt lies here.~
 ~
 5 agikmno 0 0 0 an 0 0 0 0 0 0 0
-0 2 12 3
+1 2 12 3
 10 1000 0 0 0
 E
 hilt claymore sword engravings~
@@ -294,7 +294,7 @@ a long spear~
 A fifteen-foot spear is hung on the wall here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 11
+3 2 6 11
 3 300 0 0 0
 #28733
 hand axe~
@@ -302,7 +302,7 @@ a hand axe~
 A hand axe lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 3
+3 1 7 3
 3 10 0 0 0
 #28734
 axe~
@@ -310,7 +310,7 @@ a battle axe~
 A battle axe lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 9 3
+3 1 9 3
 8 90 0 0 0
 #28735
 dirk knife~
@@ -318,7 +318,7 @@ a dirk~
 A long, single-edged knife lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 15 0 0 0
 #28736
 quarterstaff staff~
@@ -334,7 +334,7 @@ a broadsword~
 A broadsword lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 3
+1 2 4 3
 4 800 0 0 0
 #28738
 chain mail shirt~
@@ -453,7 +453,7 @@ a short bow~
 A short bow lies here unstrung, its string wrapt round its stave.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+3 1 6 11
 5 150 0 0 0
 #28751
 breastplate plate leather~
@@ -591,7 +591,7 @@ a goblin knife~
 A jagged black knife with a goblin-head carved on its hilt lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 5 14
+1 1 5 14
 1 50 0 0 0
 E
 hilt~
@@ -603,7 +603,7 @@ a goblin scimitar~
 A blackened scimitar engraved with evil runes lies here.~
 ~
 5 ghjn 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 3
+2 1 7 3
 4 200 0 0 0
 A
 18 1
@@ -625,7 +625,7 @@ a goblin's shortbow~
 A shortbow of ogre horn backed with sinew lies here.~
 ~
 5 ghj 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+3 1 6 11
 6 600 0 0 0
 A
 19 1
@@ -635,7 +635,7 @@ a goblin's spear~
 A short spear with a broad blade lies here.~
 ~
 5 ghjn 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 14
+3 1 8 14
 3 100 0 0 0
 A
 18 1
@@ -647,7 +647,7 @@ a poleaxe~
 A jagged, black, rune-carved poleaxe is stuck into the ground.~
 ~
 5 ghjn 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 3
+3 2 4 3
 10 120 0 0 0
 A
 18 1
@@ -671,7 +671,7 @@ the elven hunting bow~
 An elvish bow of aurodiea wood lies here.~
 ~
 5 gikl 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 11
+3 1 8 11
 4 220 0 0 0
 A
 18 2
@@ -683,7 +683,7 @@ a fine broadsword named "Krat"~
 A finely crafted broadsword must have been plundered from Lonoya.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 3
+1 2 5 3
 7 1000 0 0 0
 E
 broadsword sword~
@@ -755,7 +755,7 @@ an orcish scimitar~
 A horrible jagged scimitar of orcish make is stuck into the ground.~
 ~
 5 bdeghjlnop 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 11
+2 2 4 11
 5 1000 0 0 0
 A
 1 -4
@@ -801,7 +801,7 @@ a small pick~
 A mining pick lies here, discarded.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 9
+4 1 6 9
 8 100 0 0 0
 #28784
 pick orcish~
@@ -809,7 +809,7 @@ an orcish pick~
 A mining pick lies here, discarded.~
 ~
 5 hjn 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 12
+4 1 6 12
 8 1000 0 0 0
 A
 19 4

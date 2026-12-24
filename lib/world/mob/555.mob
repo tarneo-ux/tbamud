@@ -7,8 +7,8 @@ You hear buzzing, and see a swarm of insects flying at you.
 hundreds of annoying insects.
 ~
 104 0 0 0 131072 0 0 0 -10 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 BareHandAttack: 1
 E
@@ -21,8 +21,8 @@ A black furry bat flies into your face.
 creature usually travels in flocks, so WATCH OUT.
 ~
 42 0 0 0 131072 0 0 0 -10 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 BareHandAttack: 8
 E
@@ -37,8 +37,8 @@ wrinkles on his face you can see his proud dignity and begin to sense that he
 was once a warrior.
 ~
 72 0 0 0 0 0 0 0 500 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #55503
@@ -50,8 +50,8 @@ A smiling young girl is here.
 of her culture to be humble.  She jumps rope and looks up at you expectantly.
 ~
 200 0 0 0 0 0 0 0 1000 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #55504
@@ -63,8 +63,8 @@ A sheep peacefully eats grass.
 white fleece.
 ~
 138 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 BareHandAttack: 4
 E
@@ -79,8 +79,8 @@ helped rebuild Magincia.  She still is a great warrior and an able guardian of
 New Magincia.
 ~
 76 0 0 0 32 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 SavingPara: 1
 SavingRod: 1
@@ -98,8 +98,8 @@ a great problem in the Library because they eat and shred the books.  This rat
 seems to be rabid, so beware its teeth.
 ~
 104 0 0 0 0 0 0 0 -50 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 BareHandAttack: 4
 SavingPara: 1
@@ -117,8 +117,8 @@ A giant spider sits on its web.
 scrolls, and other scraps.  Its glistening teeth drip with poison.
 ~
 46 0 0 0 0 0 0 0 -50 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 BareHandAttack: 4
 SavingPara: 1
@@ -137,8 +137,8 @@ the library to peruse the ancient tomes of knowledge.  He glances at you, and
 returns to his study.
 ~
 72 0 0 0 32 0 0 0 500 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 SavingPara: 1
 SavingRod: 1
@@ -155,8 +155,8 @@ Nystul the Librarian sits at his desk, writing some scrolls.
 of Truth.  His head is bowed over a book, but power radiates from him.
 ~
 10 0 0 0 256 0 0 0 1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 3 -7 33d4+86 4d8+6
+200 1650
 8 8 1
 Str: 13
 Dex: 13
@@ -180,8 +180,8 @@ magical punch during his Enlightenment.  She seems serene in her total devotion
 to the virtue of Honesty.
 ~
 72 0 0 0 256 0 0 0 1000 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 2
 SavingPara: 2
 SavingRod: 2
@@ -198,8 +198,8 @@ An ugly green mass sits on the ground in a puddle.
 friends.  As you look at it you wonder how these things reproduce.
 ~
 232 0 0 0 0 0 0 0 -100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 9
 SavingPara: 1
@@ -217,8 +217,8 @@ The snake strikes.
 beer and the distinctive taste of human.
 ~
 232 0 0 0 0 0 0 0 -100 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 BareHandAttack: 1
 SavingPara: 2
@@ -237,8 +237,8 @@ meaningless and he gives out irrelevant clues, his sleek body and his much
 practiced jaw muscles can be very dangerous.
 ~
 10 0 0 0 0 0 0 0 500 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 BareHandAttack: 6
 SavingPara: 3
@@ -258,8 +258,8 @@ A bard sits here, strumming his mandolin.
 Compassion, but in his spare time he sings and dances.
 ~
 10 0 0 0 0 0 0 0 500 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 SavingPara: 2
 SavingRod: 2
@@ -276,8 +276,8 @@ A beggar is here with his hand out.
 out guv, give him a few coins.
 ~
 72 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 SavingPara: 2
 SavingRod: 2
@@ -297,8 +297,8 @@ Anyway, in the spirit of the virtue Compassion that he embodies, he holds out a
 bottle for you.
 ~
 10 0 0 0 256 0 0 0 1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 SavingPara: 3
 SavingRod: 3
@@ -317,8 +317,8 @@ He seems to hold his dinner in his hands, and when he dances, the bells on his
 hat jingle merrily.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -342,8 +342,8 @@ ardent believer in Compassion, and a responsible citizen, he knows the value of
 a good party.
 ~
 72 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 SavingPara: 2
 SavingRod: 2
@@ -362,8 +362,8 @@ kindly eyes seem to emit pure Compassion, and as she wanders, she helps the
 drunks up and leads them out the door.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 2
 Str: 16
 Dex: 16
@@ -386,8 +386,8 @@ A mutated ape carries a spear.
 scratches its armpits.  It travels in herds and is a coward.
 ~
 232 0 0 0 0 0 0 0 -100 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 BareHandAttack: 3
 SavingPara: 2
@@ -405,8 +405,8 @@ A stony troll swings his club.
 then you, his meaty arms swing a club at you.
 ~
 104 0 0 0 0 0 0 0 -100 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 BareHandAttack: 9
 SavingPara: 3
@@ -424,8 +424,8 @@ A blue ball of light soars over to you and winks.
 peaceful, but will defend itself.
 ~
 76 0 0 0 256 0 0 0 500 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 SavingPara: 3
 SavingRod: 3
@@ -444,8 +444,8 @@ Justice, and enlightened in the ways of judging others.  Through his communion
 with nature, he has gained power.
 ~
 72 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 SavingPara: 3
 SavingRod: 3
@@ -463,8 +463,8 @@ her hand and stares into the flame.  She is one with the flame.  When she looks
 at you, her hard eyes only judge, seeking Justice.
 ~
 10 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 SavingPara: 3
 SavingRod: 3
@@ -484,8 +484,8 @@ purveyor of Justice sends criminals to jail everyday, sometimes with his bare
 hands.
 ~
 10 0 0 0 256 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -509,8 +509,8 @@ the Avatar.  The Avatar's mentor in Justice, she has gone to the woods to drive
 life into a corner.
 ~
 72 0 0 0 320 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 2
 SavingPara: 4
 SavingRod: 4
@@ -527,8 +527,8 @@ The Prisoner grips the bars with his dirty hands.
 done to him.  You glimpse light shining off something in his hands.
 ~
 10 0 0 0 1572864 0 0 0 -100 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 SavingPara: 2
 SavingRod: 2
@@ -545,8 +545,8 @@ The Prisoner is big and grins evilly at you.
 took many guards and druids to restrain this beast.
 ~
 42 0 0 0 0 0 0 0 -100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 SavingPara: 3
 SavingRod: 3
@@ -564,8 +564,8 @@ this city employs and houses many people.  This citizen of the city of Justice
 strolls the street, sure of his Virtue.
 ~
 200 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 SavingPara: 3
 SavingRod: 3
@@ -583,8 +583,8 @@ Compassion, he has heard and sympathized with many people who have gone to him
 for advice.  His advice to you is to kick back and enjoy a drink.
 ~
 74 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 SavingPara: 2
 SavingRod: 2
@@ -601,8 +601,8 @@ The owner of the pub walks around, talking to her customers.
 eat.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 2
 SavingPara: 3
 SavingRod: 3
@@ -619,8 +619,8 @@ The ettin scratches its heads and attacks.
 the intelligence.  But, in fact, it has only half.
 ~
 104 0 0 0 0 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 9
 SavingPara: 3
@@ -639,8 +639,8 @@ It does not seem like these things could hurt you, but your money pouch seems
 much lighter.
 ~
 204 0 0 0 1572864 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 0
 BareHandAttack: 8
 SavingPara: 3
@@ -659,8 +659,8 @@ reaches for you, you know it does.  In any case these creatures are strong and
 endurable.
 ~
 104 0 0 0 0 0 0 0 -100 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 4 -6 31d4+81 4d6+9
+190 1550
 8 8 0
 BareHandAttack: 9
 Str: 12
@@ -685,8 +685,8 @@ the Avatar's success, there are few ways to show Valor.  One of the more
 dangerous is to descend into the pits of hell and clean them out.
 ~
 72 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 4 -6 30d4+78 4d6+8
+180 1500
 8 8 2
 Str: 12
 Dex: 12
@@ -709,8 +709,8 @@ Geoffrey the Fighter leads this campaign.
 shoulders make you look like a mouse.  He epitomizes Valor.
 ~
 72 0 0 0 256 0 0 0 1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 3 -7 33d4+86 4d8+6
+200 1650
 8 8 1
 Str: 13
 Dex: 13
@@ -734,8 +734,8 @@ HOPE that you are never on the receiving end of his immense sword.  This is The
 Lord of Serpent Hold, courage itself solidified into a human form.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -758,8 +758,8 @@ A treasure chest is here, overflowing with gold.
 adventurer, of the Mimic.
 ~
 104 0 0 0 0 0 0 0 -500 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 3 -8 35d4+91 4d8+7
+210 1750
 8 8 0
 Str: 14
 Dex: 14
@@ -783,8 +783,8 @@ coming out of the main.  The eyeballs draw you in, making you forget who you
 are....
 ~
 104 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 3 -8 35d4+91 4d8+7
+210 1750
 8 8 0
 Str: 14
 Dex: 14
@@ -808,8 +808,8 @@ his great Sacrifice to his craft has led to his incredible strength and
 weaponskill.  This is not one you wish to fight.
 ~
 72 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 3 -8 36d4+93 4d8+7
+220 1800
 8 8 1
 Str: 14
 Dex: 14
@@ -835,8 +835,8 @@ she does.  She is the Keeper of Oral History, as well as a prominent
 weaponsmith.
 ~
 10 0 0 0 256 0 0 0 1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 1 -11 40d4+103 5d8+5
+240 2000
 8 8 2
 Str: 16
 Dex: 16
@@ -860,8 +860,8 @@ pure Love come from her body.  Her love for you almost knocks you down.  You
 cannot hurt this one.
 ~
 72 0 0 0 256 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 2
 Str: 18
 Dex: 18
@@ -884,8 +884,8 @@ A tentacle reaches out of the sand and latches onto your leg.
 No one is really sure what the Sandtrap looks like but it is a dangerous foe.
 ~
 236 0 0 0 1572864 0 0 0 -100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 4 -6 30d4+78 4d6+8
+180 1500
 8 8 0
 BareHandAttack: 2
 Str: 12
@@ -910,8 +910,8 @@ Only this one doesn't have a dorky color attached to it.  And doesn't talk about
 annoying C terms.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 3 -7 33d4+86 4d8+6
+200 1650
 8 8 0
 BareHandAttack: 8
 Str: 13
@@ -937,8 +937,8 @@ shiny sword serves to remind you that he is among Britannia's most powerful
 battalion.
 ~
 72 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 3 -7 33d4+86 4d8+6
+200 1650
 8 8 1
 Str: 13
 Dex: 13
@@ -962,8 +962,8 @@ Destiny.  He is a symbol of Honor.  He is right now trying to figure out a plan
 of attack to get the dragon.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -987,8 +987,8 @@ disadvantage its tentacles and magical powers more then make up for any
 disadvantage.
 ~
 42 0 0 0 0 0 0 0 -100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 4 -6 30d4+78 4d6+8
+180 1500
 8 8 0
 BareHandAttack: 2
 Str: 12
@@ -1013,8 +1013,8 @@ and their combat tactics.  He is red with wings, very strong and his aura is
 overpowering.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 BareHandAttack: 8
 Str: 16
@@ -1038,8 +1038,8 @@ The spirit of a peaceful man floats around here.
 some responsibility.
 ~
 72 0 0 0 0 0 0 0 100 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -1062,8 +1062,8 @@ This ghost was an evil man in a past life.
 to you.
 ~
 104 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -1087,8 +1087,8 @@ rusty shield and sword.  In fact the only thing completely clean on it are its
 white teeth, perhaps from its nightly meals of flesh and bone.
 ~
 104 0 0 0 0 0 0 0 -100 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 2 -10 38d4+98 4d8+9
+230 1900
 8 8 0
 Str: 15
 Dex: 15
@@ -1112,8 +1112,8 @@ beast can use all magics, is strong and hardy.  Right now he seems to be busy...
 Killing you.
 ~
 104 0 0 0 0 0 0 0 -500 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 2 -10 38d4+98 4d8+9
+230 1900
 8 8 1
 BareHandAttack: 8
 Str: 15
@@ -1137,8 +1137,8 @@ A mourner bows her head over the grave.
 expressing poignant Spirituality.  This gives her strength to persevere.
 ~
 72 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 2 -10 38d4+98 4d8+9
+230 1900
 8 8 2
 Str: 15
 Dex: 15
@@ -1162,8 +1162,8 @@ Enlightened smile on his face confirms that he indeed is one with the spirit of
 Spirituality.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -1188,8 +1188,8 @@ yourself to him.  But as all godly powers must be, he is truly and totally
 neutral.
 ~
 10 0 0 0 256 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1213,8 +1213,8 @@ latest, and some people say greatest, of the Avatar's enemies.  And now you have
 the joy of meeting him.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1239,8 +1239,8 @@ Avatar that eventually was destroyed, during this era he still is corrupt and
 VERY, VERY dangerous.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1264,8 +1264,8 @@ then his parents, he is also more dangerous.  He was the last of the Triad that
 the Avatar destroyed.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1290,8 +1290,8 @@ eventually proved to be their mistress.  Without the Avatar the world would
 still be under her complete power.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 2
 Str: 18
 Dex: 18
@@ -1315,8 +1315,8 @@ later to be known as the Avatar, was to face.  Mondain has killed his father to
 gain the power of the dark gem that he wielded.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1339,8 +1339,8 @@ Sentri stoically stands here, protecting his Lord and castle.
 British.  In seeing this done he is completely armored and wields a heavy blade.
 ~
 10 0 0 0 0 0 0 0 750 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 1 -11 42d4+108 5d8+6
+250 2100
 8 8 1
 Str: 16
 Dex: 16
@@ -1365,8 +1365,8 @@ that he has a full set of mantras, probably stolen from their rightful owners.
 He is protected though by the power of his god.
 ~
 76 0 0 0 256 0 0 0 -750 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 Str: 18
 Dex: 18
@@ -1391,8 +1391,8 @@ from it.  He has mastered Compassion, Humility, Justice, Spirituality, Honesty,
 Sacrifice, Valor, and Honor.  He truly is an inspiration to those who know him.
 ~
 10 0 0 0 256 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -4 -17 53d4+136 6d8+8
+320 2650
 8 8 1
 Str: 18
 Dex: 18
@@ -1416,8 +1416,8 @@ true leadership.  His charisma is almost tangible.  On him you see the three
 crown jewels.  These hold power both figuratively and literally.
 ~
 10 0 0 0 256 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -4 -17 53d4+136 6d8+8
+320 2650
 8 8 1
 Str: 18
 Dex: 18
@@ -1439,8 +1439,8 @@ The shark smells blood.
    This fish can sense blood in the water and comes to kill you.
 ~
 104 0 0 0 128 0 0 0 -100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 3 -8 35d4+91 4d8+7
+210 1750
 8 8 1
 Str: 14
 Dex: 14
@@ -1463,8 +1463,8 @@ The peaceful seahorse swims here.
 pleases you.
 ~
 72 0 0 0 128 0 0 0 100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 3 -8 35d4+91 4d8+7
+210 1750
 8 0 1
 BareHandAttack: 4
 Str: 14
@@ -1488,8 +1488,8 @@ The squid's tentacles reach for you.
 fear as it grabs for you.
 ~
 104 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 3 -8 35d4+91 4d8+7
+210 1750
 8 8 0
 BareHandAttack: 2
 Str: 14
@@ -1512,8 +1512,8 @@ The Armorer stands here.
    The Armorer sells...  Armor.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -4 -17 53d4+136 6d8+8
+320 2650
 8 8 1
 Str: 18
 Dex: 18
@@ -1535,8 +1535,8 @@ The Weaponseller stands here.
    The Weaponseller sells...  Weapons.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -4 -17 53d4+136 6d8+8
+320 2650
 8 8 1
 Str: 18
 Dex: 18
@@ -1558,8 +1558,8 @@ The Boatseller stands here.
    The Boatseller sells...  Boats.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -4 -17 53d4+136 6d8+8
+320 2650
 8 8 1
 Str: 18
 Dex: 18

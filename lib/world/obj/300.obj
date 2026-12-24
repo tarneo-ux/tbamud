@@ -4,7 +4,7 @@ a falchion~
 A strange looking sword lies discarded here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 3
+2 2 6 3
 5 900 0 0 0
 E
 falchion sword~
@@ -186,7 +186,7 @@ a throwing knife~
 A well balanced throwing knife lies on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 3
+1 1 4 3
 1 10 0 0 0
 E
 knife throwing~
@@ -212,7 +212,7 @@ a guisarme~
 A long, sharp polearm has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+3 2 8 3
 16 150 0 0 0
 E
 guisarme polearm~
@@ -295,7 +295,7 @@ a rusty dagger~
 An old and rusty dagger has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 2 3
+1 2 2 3
 1 2 0 0 0
 E
 dagger rusty~

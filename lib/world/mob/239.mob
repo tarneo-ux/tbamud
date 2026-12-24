@@ -7,8 +7,8 @@ A red coral snake squirms among the rocks here.
 looking for something to eat, it may even try to eat you.
 ~
 72 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 4
 E
@@ -21,8 +21,8 @@ A diamond-back rattle snake is coiled up ready to strike.
 strike at anything that moves or tries to step on it.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 4
 E
@@ -35,8 +35,8 @@ A brown scorpion crawls around the rocks stalking its prey.
 it's sharp stinger and suck its life force dry.
 ~
 72 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 1
 E
@@ -49,8 +49,8 @@ A red scorpion quivers its poisoned stinger at you.
 stinger at you with confidence of victory.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 1
 E
@@ -63,8 +63,8 @@ A black scorpion is sharpening its vicious stinger here.
 armor and sharpening its deadly stinger.
 ~
 8392 0 0 0 524292 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 1
 E
@@ -77,8 +77,8 @@ A red spider is building a trap in the desert floor.
 hopes of catching some food for her new born babies.
 ~
 72 0 0 0 0 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 0
 BareHandAttack: 4
 E
@@ -91,8 +91,8 @@ A hairy black spider crawls amongst the rocks of slate.
 upon.  It looks famished and would probably eat anything, even you.
 ~
 72 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 4
 E
@@ -105,8 +105,8 @@ A weary travelling bugbear is limping aimlessly about the desert.
 about the desert.  He seems lost and confused.
 ~
 75996 0 0 0 524304 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 BareHandAttack: 11
 E
@@ -119,8 +119,8 @@ A twirling sand storm spins about picking up dust along its path.
 around in a fearful vortex.
 ~
 28892 0 0 0 20 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 10
 E
@@ -134,8 +134,8 @@ and at this point would even take the blood of any animal that it happens to
 wander into because its throat is so dry and parched.
 ~
 6348 0 0 0 0 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 0
 BareHandAttack: 11
 E
@@ -148,8 +148,8 @@ A hairy cave dweller is hiding behind a rock waiting to ambush you.
 He is hungry and would do almost anything for some food.
 ~
 72 0 0 0 16 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 7
 E
@@ -163,8 +163,8 @@ feet is roaming around the mountain top looking for something to eat, maybe
 it's gonna be you?
 ~
 86108 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 7
 E
@@ -181,8 +181,8 @@ Sentinel has a stern countenance and wields a stone hammer and finely crafted
 shield.
 ~
 125022 0 0 0 80 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 BareHandAttack: 5
 E
@@ -195,8 +195,8 @@ The pitch black of the dark surrounds you.
 engulfs you in a total pitch black sea of nothing, leaving you all alone.
 ~
 84060 0 0 0 524372 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 12
 E
@@ -209,8 +209,8 @@ A hawk with sharp talons is on a limb here.
 you.
 ~
 2136 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 8
 E
@@ -223,8 +223,8 @@ A brown eagle has sharp claws of steel.
 it's prey, and a 15 macra wingspan.
 ~
 2140 0 0 0 524304 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 8
 E
@@ -237,8 +237,8 @@ A red-chested cardinal flies around gathering pinion nuts.
 of the tree.  It is too busy to notice you.
 ~
 204 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #23917
@@ -251,8 +251,8 @@ The fingers of the hand of the tree grasping deep into the earth with the grip
 of a giant.
 ~
 245854 0 0 0 84 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 BareHandAttack: 13
 E
@@ -269,8 +269,8 @@ well but the owner still keeps her on because she does such a good job and
 works for nothing.
 ~
 122906 0 0 0 80 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 2
 BareHandAttack: 1
 E
@@ -284,8 +284,8 @@ is running around the shrubs and trees gathering fruit and nuts for its young.
 
 ~
 143564 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 4
 E
@@ -299,8 +299,8 @@ other cultures.  He is unhappy with his position in the Matriarch society of the
 Drow and could probably easily be angered into a fight.
 ~
 192584 0 0 0 80 0 0 0 -500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 5
 E
@@ -314,8 +314,8 @@ is a young drow matriarch with potential to be a drow priestess some day in her
 future.
 ~
 245976 0 0 0 1048660 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 7
 E
@@ -328,8 +328,8 @@ An enormous cyclops guardian is protecting the entrance.
 is about 350 stonga, very large muscles, one eye, and a bald head.
 ~
 182298 0 0 0 73816 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 BareHandAttack: 7
 E
@@ -343,8 +343,8 @@ sanctum.  The life of a drow guard is usually short and honorable.  They would
 gladly sacrifice their lives to defend the colony.
 ~
 188488 0 0 0 80 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 0
 E
 T 23907
@@ -359,8 +359,8 @@ and you can see the evil forces that dwell within her dark soul through these
 windows of her mind.
 ~
 254552 0 0 0 84 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 BareHandAttack: 8
 E
@@ -375,8 +375,8 @@ rank within the Matriarch society.  He would gladly die defending the inner
 sanctum of the drow chapel.
 ~
 254044 0 0 0 524368 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 BareHandAttack: 5
 E
@@ -392,8 +392,8 @@ evil wizard in search of a slave type race that he could use in fighting his
 battle and building his fortress.
 ~
 184396 0 0 0 20 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 8
 E
@@ -407,8 +407,8 @@ and there is no retirement in the goblin society, they work till they die.
 This one looks like he won't have to work too much longer.
 ~
 153672 0 0 0 64 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 0
 BareHandAttack: 8
 E
@@ -423,8 +423,8 @@ They are not known for their weapons or armor.  They defend their lands out of
 necessity rather than desire.
 ~
 98392 0 0 0 0 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 0
 BareHandAttack: 8
 E
@@ -438,8 +438,8 @@ anymore.  He has a wrinkled brow, long scraggly gray beard, bent back, weak and
 frail arms and legs, and is smoking his pipe.
 ~
 247898 0 0 0 8400 0 0 0 1000 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 BareHandAttack: 10
 E
@@ -454,8 +454,8 @@ He is forced to mine adamite along with all the other slaves that have been
 captured by the drow.
 ~
 10 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #23931
@@ -469,8 +469,8 @@ his fellow dwarves.  Until then he will be forced to work in the slave labor
 camps of the drow.
 ~
 10 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #23932
@@ -484,8 +484,8 @@ whipped, and humiliated by the drow guards.  He is weak and has lost hope of
 rescue by his friends.
 ~
 74 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #23933
@@ -499,8 +499,8 @@ roaming the surface of the world out in the open and free, with fresh air and
 green grass.
 ~
 90186 0 0 0 80 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 $

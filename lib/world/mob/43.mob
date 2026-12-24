@@ -8,8 +8,8 @@ toward the large body of water to the east probably waiting for food to come
 from the females.
 ~
 76 0 0 0 0 0 0 0 -135 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 6 -3 23d4+61 3d8+6
+140 1150
 8 8 1
 BareHandAttack: 3
 Str: 8
@@ -27,8 +27,8 @@ human.  It is very fluffy with down to keep it warm.  The little penguins
 parents are never too far away from it if ever.
 ~
 76 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 3 -3 23d4+61 3d8+9
+140 1150
 8 8 1
 BareHandAttack: 8
 Str: 3
@@ -47,8 +47,8 @@ seen.  On his head sits a crown of ice and in his hand a scepter of great power.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 6 -6 30d4+78 4d6+6
+180 1500
 6 8 1
 Str: 16
 Int: 13
@@ -64,8 +64,8 @@ here with a blank stare.  He seems to be looking at absolutely nothing but you
 feel his eyes looking you over.  Should you be here?
 ~
 10 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 6 -6 30d4+78 4d6+6
+180 1500
 8 8 1
 BareHandAttack: 10
 Str: 17
@@ -82,8 +82,8 @@ An orphaned penguin stands here, lonely.
 It's cute little eyes and fluffy self...  Snap out of it!  Muahahahaha!
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 6 -3 23d4+61 3d8+6
+140 1150
 8 8 2
 BareHandAttack: 8
 Str: 9
@@ -99,8 +99,8 @@ The penguin caretaker stands here, watching her adopted children.
 up.  That has not got to be fun.
 ~
 26 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 3
 Dex: 15
@@ -116,8 +116,8 @@ The penguin caretaker is standing here, keeping a watchful eye out.
 exhausted.
 ~
 26 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 9 -3 23d4+61 3d8+3
+140 1150
 8 8 1
 BareHandAttack: 3
 Str: 14
@@ -134,8 +134,8 @@ A walrus is here, flopping around.
 tucks are at least a foot and a half long and the shiniest white.
 ~
 72 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 5 -6 30d4+78 4d6+7
+180 1500
 8 8 0
 Str: 14
 Int: 7
@@ -152,8 +152,8 @@ kinds hanging from the walls.  He turns toward you as you enter, ready to serve.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 4301
@@ -167,8 +167,8 @@ long, thin sheet of metal with a point at one end.  She is sweating bullets as
 you freeze your bum off outside.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 T 4302
@@ -182,8 +182,8 @@ eyes pierce your soul though you cannot see her except for those eyes.  She
 stands as you enter trying to help as much as possible.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 T 4303
@@ -196,8 +196,8 @@ The butcher is here hacking away at another piece of meat.
 bones.  He looks very fierce with that large butchers knife in his hand.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 3
 E

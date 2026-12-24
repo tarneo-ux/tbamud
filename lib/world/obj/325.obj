@@ -379,7 +379,7 @@ a wooden mallet~
 A wooden mallet has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 2 7 7
+0 2 7 7
 5 5 0 11 0
 A
 3 1
@@ -399,7 +399,7 @@ a shoeing hammer~
 Someone dropped a shoeing hammer here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 3 7
+3 2 3 7
 3 3 0 1 0
 #32544
 mime face paint~
@@ -461,7 +461,7 @@ a hawk dagger~
 A sharp-looking hawk dagger has been left here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-2 4 5 11
+1 4 5 11
 5 150 0 22 0
 A
 19 2

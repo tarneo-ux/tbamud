@@ -9,8 +9,8 @@ think that perhaps looks can be deceiving and that you might not want to mess
 with him.
 ~
 182344 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 BareHandAttack: 9
 E
@@ -23,8 +23,8 @@ A commoner is here searching for goods.
 well...  Plain.
 ~
 72 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #31502
@@ -36,8 +36,8 @@ A street rat is here, begging for food.
 a few coins just to go away.
 ~
 72 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #31503
@@ -49,8 +49,8 @@ A peddler tries to do business with you.
 large.
 ~
 72 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 BareHandAttack: 13
 E
@@ -62,8 +62,8 @@ A guardsman patrols the streets and shops of McGintey Cove.
    He looks to be a kind, jovial man.  But I wouldn't test it.
 ~
 72 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31505
@@ -74,8 +74,8 @@ A toll booth worker is here, taking your fare for crossing into the city.
    She notices you looking and smiles at you.
 ~
 72 0 0 0 0 0 0 0 300 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 2
 E
 #31506
@@ -87,8 +87,8 @@ Jon the barkeep is here serving dinner and drinks.
 at this inn, serving drinks and making everyone's food.
 ~
 253978 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31507
@@ -99,8 +99,8 @@ The receptionist waits patiently for you to decide on a room.
    Such a bright and cheery lady, she beams a happy smile at you.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 6 6 2
 E
 #31508
@@ -112,8 +112,8 @@ Cindii the Info Lady sits behind the desk, smiling happily.
 assistance.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 6 6 2
 E
 #31509
@@ -124,8 +124,8 @@ Samuel himself is here, pouring the drinks and getting rich.
    Samuel looks like he may have poured a few extra tonight.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31510
@@ -136,8 +136,8 @@ A postal worker is here, ready to send or get your mail.
    Be careful.  No sudden moves.  You know how these guys get....
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31511
@@ -148,8 +148,8 @@ Juan the potion pusher is here, trying sell you some potions.
    He's got that money-hungry glint in his eyes.  Watch your wallet.
 ~
 188426 0 0 0 0 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31512
@@ -160,8 +160,8 @@ Alandra the jewelry maker is here, working on some pieces.
    She almost didn't notice you come in, so focused on her craft was she.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31513
@@ -173,8 +173,8 @@ The armorer waits patiently to help you.
 spite of his reputation.
 ~
 188426 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31514
@@ -186,8 +186,8 @@ Shellee waits here, hoping to find good homes for her little friends.
 bit upstairs.  Yes, she is blonde.
 ~
 16394 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31515
@@ -199,8 +199,8 @@ Jak the weaponsmith is here, currently taking a break.
 weaponry.
 ~
 188426 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31516
@@ -211,8 +211,8 @@ A clerk is here, waiting to take your money.
    Poor guy looks a little bored - must be the only job available in town.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31517
@@ -224,8 +224,8 @@ Pauletra the pottery woman stands next to her cart, selling her goods.
 place.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #31518
@@ -236,8 +236,8 @@ Herb stands here.  Know what he's selling?
    Kind of makes you wonder if Herb was always his name, doesn't it?
 ~
 188426 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31519
@@ -248,8 +248,8 @@ Bones stands here, selling his exotic jewelry.
    Bones has all kinds of strange bone-made jewelry hanging from his body.
 ~
 188426 0 0 0 0 0 0 0 100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #31520
@@ -260,8 +260,8 @@ Farah has a nice little booth set up to display her wares.
    Although tired, she looks very happy.
 ~
 188426 0 0 0 0 0 0 0 500 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 2
 E
 #31521
@@ -272,8 +272,8 @@ A farmer stands next to cart selling fresh vegetables.
    Just a normal, average, every day country bumpkin.
 ~
 188426 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #31522
@@ -285,8 +285,8 @@ A man is here selling candles.
 
 ~
 188426 0 0 0 0 0 0 0 300 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 1
 E
 #31523
@@ -298,8 +298,8 @@ A fisherman sells good quality fish fresh from the sea.
 know, he's a fisherman, and...  Forget it.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31524
@@ -311,8 +311,8 @@ A glass blower is here, her items carefully stacked on portable wooden shelf.
 everywhere.
 ~
 188426 0 0 0 0 0 0 0 200 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 2
 E
 #31525
@@ -323,8 +323,8 @@ A carpenter is here, selling his woodwork.
    Big, strong with hands as big as sledgehammers.
 ~
 188426 0 0 0 0 0 0 0 400 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #31526
@@ -336,8 +336,8 @@ Darva, the cape maker, is here with his many fine threads for sale.
 it must be a special one.
 ~
 188426 0 0 0 0 0 0 0 -500 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #31527
@@ -348,8 +348,8 @@ A robed man with the power to heal stands here, hands folded before him.
    This cleric looks quite at peace with himself, tranquil even.
 ~
 10 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31528
@@ -360,8 +360,8 @@ The Leatherman stands next to his cart, his many leather goods for sale.
    Clad all in leather, this guy looks like he could be friend or foe.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31529
@@ -373,8 +373,8 @@ Shantar sits under an umbrella, relaxing as she sells an assortment of rings.
 comfort and ease.
 ~
 188426 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 6 6 2
 E
 #31530
@@ -387,8 +387,8 @@ makes him look a bit sinister, you know - cool.  I think that was his intended
 effect there.
 ~
 188426 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31531
@@ -400,8 +400,8 @@ A blacksmith sells assorted daggers here.
 where he is forced to remain in one spot.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31532
@@ -412,8 +412,8 @@ A man is here selling various burlap goods.
    This huge guy seems quite comfortable relaxing and selling his goods.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31533
@@ -424,8 +424,8 @@ A woman is here selling scarves.
    She has a whole lot of scarves, a whole lot.  Buy one.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #31534
@@ -436,8 +436,8 @@ A man is here with stacks and stacks of hats, all of them for sale.
    The is wearing like ten hats on his own head.  What a goof.
 ~
 188426 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31535
@@ -449,8 +449,8 @@ An elven vendor is here offering an assortment of drinking vessels.
 time.  His mistrust of most everyone is quite apparent.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31536
@@ -462,8 +462,8 @@ A baker stands proudly next to her fine baked goods.
 pride on her face.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 2
 E
 #31537
@@ -475,8 +475,8 @@ A very large man stands next to his display case.
 something.
 ~
 188426 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31538
@@ -487,8 +487,8 @@ A dwarven smith stands here selling helms.
    This stocky little guy has arms that look like miniature tree trunks.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31539
@@ -500,8 +500,8 @@ Shalaylia sits peacefully, selling rolling papers to any who are in need.
 bit sleepy.  Her eyelids droop and she has this sloppy grin on her face.
 ~
 188426 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 6 6 2
 E
 #31540
@@ -513,8 +513,8 @@ Sazaindin the mage rests comfortably here, ready to brew you a potion.
 huddled into this far corner of the bazaar.
 ~
 188426 0 0 0 0 0 0 0 -200 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #31541
@@ -525,8 +525,8 @@ The lease manager is here, ready to take your application.
    She smiles prettily at you and thanks you for stopping by.
 ~
 72 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31542
@@ -537,8 +537,8 @@ The jeweler stands behind the counter waiting to help you.
    Tall, thin, and wiry.
 ~
 188426 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31543
@@ -551,8 +551,8 @@ They seem eager to get your business, and take care of whatever wounds you may
 have.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31544
@@ -565,8 +565,8 @@ leather apron she's wearing is caked in soot, and doesn't appear to be in a
 good mood, so you should better hurry up with whatever you want.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 2
 E
 #31545
@@ -577,8 +577,8 @@ Randon stands ready to sell you a scroll or two.
    He looks like a nice young man.  A man who never cheats his customers.
 ~
 188426 0 0 0 0 0 0 0 800 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31546
@@ -590,8 +590,8 @@ Curley hustles about the room, tending to his customers in a very timely fashion
 ever wanted out of life.
 ~
 188426 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31547
@@ -603,8 +603,8 @@ Tephe, the water guy, sits on a stool behind a counter, twiddling his fingers.
 something to liven up his day.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 6 6 1
 E
 #31548
@@ -616,8 +616,8 @@ A man sits at a desk patiently sewing a pair of leather gauntlets.
 back to his sewing.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 6 6 1
 E
 #31549
@@ -629,8 +629,8 @@ A merchant stands here trying to persuade you to buy his goods.
 almost gotten you to buy several of his items more than a few times.
 ~
 72 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #31550
@@ -641,8 +641,8 @@ A local youth walks by, looking for something.
    They seem eager to find something to spend their money on.
 ~
 72 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #31551
@@ -654,8 +654,8 @@ A gull flits about, pecking the ground for dropped food.
 before...  Ooops...  It just shit on your boots.
 ~
 76 0 0 0 0 0 0 0 0 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 BareHandAttack: 8
 E
@@ -667,8 +667,8 @@ An albatross rests on a nearby post.
    A large, white bird rests its wings from a long flight.
 ~
 76 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 5 5 0
 BareHandAttack: 8
 E
@@ -681,8 +681,8 @@ You see McHale, the patrol lieutenant, out of the corner of your eye.
 except that he is avoiding being seen.
 ~
 104520 0 0 0 0 0 0 0 -350 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 BareHandAttack: 14
 E
@@ -697,8 +697,8 @@ smiles and you can see chunks of her last "victim" in her teeth, you turn away
 quickly in disgust.
 ~
 170056 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 BareHandAttack: 14
 E
@@ -711,8 +711,8 @@ A young deputy is here.
 entire lives.
 ~
 4296 0 0 0 0 0 0 0 50 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 BareHandAttack: 1
 E
@@ -725,8 +725,8 @@ A fearless wildcat is waiting here patiently.
 something to happen.
 ~
 72 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 BareHandAttack: 4
 E
@@ -739,8 +739,8 @@ A hawk waits faithfully for an order to be given.
 with it, it may decide to peck your eyes out!
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -755,8 +755,8 @@ making the rent payment, so they rely heavily on the business from this shop to
 support most of their payment.
 ~
 16394 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #31559
@@ -769,8 +769,8 @@ Headquarters in a snap - just type NEWBIE and you will be instantly
 transported.  '
 ~
 16394 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 2
 E
 #31560
@@ -782,8 +782,8 @@ The city banker waits impatiently behind the counter.
 help you.
 ~
 16458 0 0 0 0 0 0 0 -300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 $

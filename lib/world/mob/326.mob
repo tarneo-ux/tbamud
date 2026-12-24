@@ -7,8 +7,8 @@ A footman trudges past you, looking worn and tired.
 with a canteen is the guy in the front - must be one of the rank things.  '
 ~
 4172 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 7
 E
@@ -21,8 +21,8 @@ A footman marches along steadily with the rest his troop.
 complaint.  Must be what the army would call 'Gung Ho'.
 ~
 72 0 0 0 0 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #32602
@@ -35,8 +35,8 @@ hopping from one foot to the other, watching his fellow footmen, trying to get
 in synch - but to no avail.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #32603
@@ -48,8 +48,8 @@ A cavalry soldier walks his horse along the road, giving the steed a rest.
 he has attained within the Army's Ranks.
 ~
 72 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #32604
@@ -62,8 +62,8 @@ walks with a slow, deliberate gait that suggests readiness and watchfulness.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #32605
@@ -75,8 +75,8 @@ A guard stands at rigid attention, eyes boring down on you as if reading your in
 clothing may pass without authorization forms from a higher power.
 ~
 69722 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #32606
@@ -89,8 +89,8 @@ invaders from launching surprise attacks upon the camp.  You are now considered
 a breach of security.
 ~
 122 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #32607
@@ -103,8 +103,8 @@ he is watching, he does not notice that you have entered into his small space.
 
 ~
 74 0 0 0 0 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #32608
@@ -116,8 +116,8 @@ The lookout is here, fast asleep against the trunk of the tree.
 is so camouflaged by his face paint and attire.
 ~
 74 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 4 4 1
 E
 #32609
@@ -129,8 +129,8 @@ A logger is here, pounding away at a tree.
 make friends with this one...
 ~
 456 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #32610
@@ -142,8 +142,8 @@ A logger is here taking a break from the chopping, leaning on his axe.
 strength.
 ~
 4186 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #32611
@@ -155,8 +155,8 @@ A logger is propped up against a stump, snoring away.
 axes, then this man has my respect and admiration!
 ~
 456 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 4 4 1
 E
 #32612
@@ -168,8 +168,8 @@ The logging chief is here barking orders at the top of his lungs.
 competition with a dozen axes pounding at trees?  This guy is special...
 ~
 456 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #32613
@@ -183,8 +183,8 @@ face.  She does not seem to notice or care that you have entered into her area
 and crying for her loss.
 ~
 254042 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 6 6 0
 E
 #32614
@@ -196,8 +196,8 @@ A soldier jogs past you, getting a bit of exercise.
 A real trooper.  No pun intended.
 ~
 4168 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #32615
@@ -209,8 +209,8 @@ A soldier marches past you, intent on his rhythm.
 
 ~
 4168 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #32616
@@ -221,8 +221,8 @@ A wagon driver stands beside his wagon, mopping his face and forehead from the h
    He glances up with a small smile and a wave.
 ~
 6218 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #32617
@@ -234,8 +234,8 @@ A little squirrel runs across your path.
 its nose at you.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #32618
@@ -246,8 +246,8 @@ A small bird hops about on the forest floor, looking for worms or bits of seed.
    It shies away from your approach, but doesn't take to flight - yet.
 ~
 72 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #32619
@@ -259,8 +259,8 @@ A little rabbit sprints across the path just ahead of you.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #32620
@@ -273,8 +273,8 @@ sides, lending him an air of hostility and savagery.  He looks mean to the
 core.
 ~
 4168 0 0 0 0 0 0 0 -100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 $

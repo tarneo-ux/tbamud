@@ -110,7 +110,7 @@ a flail~
 A flail lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 2 4 0
+0 2 4 0
 6 625 0 0 0
 #23213
 warhammer~
@@ -118,7 +118,7 @@ a warhammer~
 A warhammer rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 1 5 7
+3 1 5 7
 6 50 0 0 0
 #23214
 Club~
@@ -126,7 +126,7 @@ a club~
 A club is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-1 1 3 0
+0 1 3 0
 3 12 0 0 0
 #23215
 Long sword~

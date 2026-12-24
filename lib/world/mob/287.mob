@@ -9,8 +9,8 @@ wearing a huge Scotch sword at his side.  He is also drinking from a huge bottle
 of Scotch whiskey, probably not the single-malt variety.
 ~
 190682 0 0 0 524400 0 0 0 200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -3 -16 50d4+128 6d8+6
+300 2500
 8 8 1
 BareHandAttack: 13
 Str: 18
@@ -26,8 +26,8 @@ ought to avoid him, because the good priest fought for King Korbor before he
 took holy orders, and still carries a sturdy club.
 ~
 10456 0 0 0 8200 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #28702
@@ -39,8 +39,8 @@ Zeb Rykalp, sheriff of Ofingia, watches you closely.
 the Midgaarders, and is ever-vigilant for evil.
 ~
 10588 0 0 0 8 0 0 0 700 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #28703
@@ -53,8 +53,8 @@ two in him Dorig would be invincible.  At least, he would think himself
 invincible.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28704
@@ -66,8 +66,8 @@ Joel Kreb, the village carpenter, rests with an axe close at hand.
 is intended for wood, but for flesh and bone, particularly of goblin-kind.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28705
@@ -80,8 +80,8 @@ money, which would be wonderful, if only his customers didn't so often find
 their pockets lighter after leaving his store, though they bought nothing.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28706
@@ -95,8 +95,8 @@ surprise.  He is a powerful wizard, having practiced such great spells as
 mind that one.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28707
@@ -108,8 +108,8 @@ A retired elven ranger works here as a leatherworker.
 alike!  You ought to be scared, too, you shrimp.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28708
@@ -123,8 +123,8 @@ She has bashed more goblins with her rolling pin than Jewish rye has caraway
 seeds.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28709
@@ -138,8 +138,8 @@ peacetime.  You can see Sara's long spear hung on the wall where she can
 instantly reach it.
 ~
 190494 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #28710
@@ -150,8 +150,8 @@ Passing guards raise their visors in salute to Sir Kelek, their captain.
    He did not reach this rank by staying close by the Newbie Zone.
 ~
 14618 0 0 0 0 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #28711
@@ -163,8 +163,8 @@ Clad in bright mail and girt with a sword, King Korbor goes to war.
 drive off the goblins which threaten his realm.
 ~
 14618 0 0 0 0 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #28712
@@ -175,8 +175,8 @@ A small boy sneaks silently through the shadows.
    Guard your money!  It is that dratted Tim!
 ~
 34908 0 0 0 0 0 0 0 100 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 T 28700
@@ -188,8 +188,8 @@ Sir Mischa guards his town from evil creatures.
    This knight could easily kill Curley GreenLeaf.
 ~
 6472 0 0 0 0 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #28714
@@ -200,8 +200,8 @@ A guard of Ofintinia patrolls his town.
    A sturdy guardsman, loyal to King Korbor.
 ~
 6472 0 0 0 0 0 0 0 400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #28715
@@ -212,8 +212,8 @@ An Ofintine guard watches the gate.
    A sturdy guardsman, ever vigilant for evil.
 ~
 6410 0 0 0 0 0 0 0 400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #28716
@@ -224,8 +224,8 @@ An Ofintine volunteer patrolls his town.
    He has taken up arms to fight the goblins.
 ~
 4168 0 0 0 0 0 0 0 400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #28717
@@ -236,8 +236,8 @@ A citizen of Ofinitine looks fierce and determined.
    She has taken up arms to fight the goblins.
 ~
 4168 0 0 0 0 0 0 0 400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #28718
@@ -248,8 +248,8 @@ A man of Ofingia stands here.
    He won't desert his town for a million goblins, all waving axes.
 ~
 72 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28719
@@ -260,8 +260,8 @@ An Lonoyan woman walks through town.
    Though the goblins poured in through every gate, she would stay here.
 ~
 72 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 E
 #28720
@@ -272,8 +272,8 @@ A small boy runs around shouting at unseen foes.
    He is ready for the goblins when they come!
 ~
 200 0 0 0 0 0 0 0 300 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #28721
@@ -284,8 +284,8 @@ A Lonoyan girl stands here.
    You are sure she has killed many trolls and more goblins.
 ~
 200 0 0 0 0 0 0 0 300 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #28722
@@ -296,8 +296,8 @@ A huge dog runs about, tongue lolling out of his mouth in a silly way.
    A big goofy retriever, with a rough, coarse black coat.
 ~
 4296 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 BareHandAttack: 4
 E
@@ -309,8 +309,8 @@ You cringe in fear when a small black dog growls menacingly.
    Reilly's miniature schnauzer looks tougher than a small dragon.
 ~
 4296 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #28724
@@ -323,8 +323,8 @@ recognition, changing to anger.  Perhaps you left his gate open on the way here.
 
 ~
 200 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28725
@@ -336,8 +336,8 @@ A drunken Dwarf rests here, singing loud enough to wake the dead.
 must have had enough to stun a giant.
 ~
 200 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28726
@@ -349,8 +349,8 @@ A fine fat gentlehobbit swaggers around, whistling merrily.
 visitor from the Shire.
 ~
 200 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28727
@@ -362,8 +362,8 @@ A lovely Lonoyan woman serves mead to Reilly's customers.
 dagger ready for anyone who gets `fresh'.
 ~
 200 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 E
 #28728
@@ -378,8 +378,8 @@ so busy.  The old man really hates adventurers who don't clean up after
 themselves.
 ~
 200 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28729
@@ -391,8 +391,8 @@ A forest goblin roams Lonoya, arguing with himself.
 talking and see you.  Goblins hate strangers, especially if they are armed.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #28730
@@ -403,8 +403,8 @@ A goblin raider prowls Lonoya, looking for travellers to rob.
    Stumpy-short but thick, green-skinned and great-headed.  Ugly, ain't he?
 ~
 6248 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28731
@@ -415,8 +415,8 @@ A goblin crouches in ambush here.
    Another goblin, another battle, another notch in your newbie dagger.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28732
@@ -427,8 +427,8 @@ A goblin stands watch here.
    Goblins, it seems, are not trusty watchmen.  You'd expect no more.
 ~
 6250 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 4 8 1
 E
 #28733
@@ -441,8 +441,8 @@ any forty-five-foot reptile can.  Perhaps this serpent lives off the carcasses
 of those killed by these goblins.
 ~
 76 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28734
@@ -453,8 +453,8 @@ A stone-gnome is far from home.
    He is wandering, as you are, through these tunnels to find an exit.
 ~
 2268 0 0 0 589824 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28735
@@ -465,8 +465,8 @@ A goblin stands here alert, vigilant for intruders.
    No one will pass by him unnoticed.
 ~
 6250 0 0 0 0 0 0 0 -350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28736
@@ -477,8 +477,8 @@ A green-skinned goblin warrior stands here, clutching a bloody scimitar.
    He looks tougher than the average goblin.
 ~
 6248 0 0 0 0 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #28737
@@ -489,8 +489,8 @@ A goblin warrior glares at you, angry at having been awakened.
    He looks tougher than the average goblin.
 ~
 6248 0 0 0 0 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 4 8 1
 E
 #28738
@@ -503,8 +503,8 @@ doesn't seem to mind it, however, and in any case this fellow is a dangerous foe
 for any knight.
 ~
 6248 0 0 0 0 0 0 0 -400 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #28739
@@ -517,8 +517,8 @@ ugly as a toad.  He is larger than any goblin you have seen, in fact; maybe
 Toadstool is orcish or half-orcish.
 ~
 6248 0 0 0 0 0 0 0 -500 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #28740
@@ -529,8 +529,8 @@ A goblin gnaws a bone here.
    That bone looks very tasty, but he probably won't share it.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #28741
@@ -544,8 +544,8 @@ of you, and wonders what flavor you'd add to his concoction.  Oops!  Should have
 stayed still, you idiot.
 ~
 46 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28742
@@ -558,8 +558,8 @@ No, I doubt it.  Besides, there is something queer about that cask.  Did it just
 move?
 ~
 196618 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #28743
@@ -571,8 +571,8 @@ A cabinet marked `Magical Items Only' stands in the corner.
 Common Speech.  Perhaps it's a trap.
 ~
 196618 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 0
 E
 #28744
@@ -583,8 +583,8 @@ A strange hybrid of stone and centipede prowls the caves.
    Half-crawler, half-concrete; it could only be the legendary Cementipede!
 ~
 73944 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 BareHandAttack: 8
 E
@@ -596,8 +596,8 @@ A drunken goblin staggers around.
    You don't want to THINK about what he's been drinking.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #28746
@@ -610,8 +610,8 @@ You only know that the white fangs it now shows as it sees you approaching look
 very sharp.
 ~
 104 0 0 0 0 0 0 0 -350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 0
 E
 #28747
@@ -622,8 +622,8 @@ A peculiar green mold looks at you from the wall.
    Looks at you?  Molds don't usually have EYES!  But this one does.
 ~
 196682 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 4 -2 20d4+53 3d6+10
+120 1000
 8 8 0
 BareHandAttack: 1
 Str: 3
@@ -639,8 +639,8 @@ An Orc guards the caves here.
    He is not as large as the usual Orc, probably half a goblin.
 ~
 6250 0 0 0 0 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 4 8 1
 E
 #28749
@@ -651,8 +651,8 @@ A goblin miner chips away at the mountains' stony innards.
    He doesn't seem to be in the best of spirits.  It's been a long day.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28750
@@ -663,8 +663,8 @@ The invisible stalker is, fortunately, not after you.
    You can't see him.
 ~
 239704 0 0 0 590076 0 0 0 -1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 0
 BareHandAttack: 10
 E
@@ -676,8 +676,8 @@ A kobold slave hauls rubble for the goblins.
    He is always looking for a way to escape.
 ~
 76 0 0 0 0 0 0 0 -100 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #28752
@@ -688,8 +688,8 @@ A goblin miner rests here, out of his master's sight.
    He is not too tired to kill you with that big nasty pick.
 ~
 6250 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 5 5 1
 E
 #28753
@@ -700,8 +700,8 @@ A great boulder nearly blocks the tunnel.
    Where did that thing come from?  It didn't just MOVE, did it?  Hmmm...
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #28754
@@ -713,8 +713,8 @@ A goblin slave driver supervises the miners and cracks his whip!
 tunnels.
 ~
 6252 0 0 0 0 0 0 0 -800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 BareHandAttack: 2
 E
@@ -727,8 +727,8 @@ An Ofintine works as a goblin slave, with no hope of escape.
 mines.
 ~
 72 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #28756
@@ -740,8 +740,8 @@ An Ofintine works as a goblin slave, with no hope of escape.
 mines.
 ~
 72 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 E
 #28757
@@ -752,8 +752,8 @@ Wielding two great hammers, the goblin smith toils at his forge.
    His knotted, iron-hard muscles attest to long hours at the anvil.
 ~
 6250 0 0 0 0 0 0 0 -800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #28758
@@ -765,8 +765,8 @@ A goblin pumps the great forge-bellows here.
 goblins' iron furnace white-hot.
 ~
 6248 0 0 0 0 0 0 0 -250 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #28759
@@ -777,8 +777,8 @@ A kobold shuffles quickly about, carrying iron ore and lime.
    He avoids the whip nimbly as he feeds the roaring furnace.
 ~
 76 0 0 0 0 0 0 0 -100 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 #28760
@@ -790,8 +790,8 @@ A hill giant `encourages' the slaves with a huge flint-studded whip.
 you stay much longer.  Like any evil giant, he loves causing pain.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28761
@@ -802,8 +802,8 @@ A glowing iron pig cools in the sand, away from the others.
    This iron pig seems to be chuckling softly.  Odd.
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #28762
@@ -814,8 +814,8 @@ A large ogre trudges about, pushing boulders that must weigh tons.
    He looks very strong.
 ~
 6346 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28763
@@ -827,8 +827,8 @@ An Elven hunter stalks goblins here.
 is doing a good job of it, so why not let him continue?
 ~
 2392 0 0 0 1048688 0 0 0 1000 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 4 8 1
 E
 #28764
@@ -840,8 +840,8 @@ A large red dragon stands here, angry that you disturbed his rest.
 
 ~
 90218 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 4 8 0
 E
 #28765
@@ -852,8 +852,8 @@ A huge troll of the Olog-Hai stands guard here.
    Oh dear!  Time to leave the way you came in!
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 15 -2 20d4+53 3d6+-1
+120 1000
 8 8 1
 BareHandAttack: 13
 Str: 24
@@ -870,8 +870,8 @@ very much.  Well, they do like elves dead.  In fact, they like almost any meat.
 You probably look like a tasty meal.
 ~
 108 0 0 0 0 0 0 0 -800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #28767
@@ -883,8 +883,8 @@ A section of stone wall has many treasures embedded in it.
 treasures within their magical masonry.
 ~
 253978 0 0 0 16 0 0 0 -750 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+55 -9 -18 55d4+141 6d8+14
+330 2750
 8 8 0
 E
 #28768
@@ -895,8 +895,8 @@ A fine iron-bound chest would catch any cabinetmaker's eye.
    The chest was truly the work of a master carpenter.
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 E
 #28769
@@ -907,8 +907,8 @@ Moragd the Goblin stands here.
    Moragd is a great goblin warrior, son of Gorgh the Knob-headed.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28770
@@ -920,8 +920,8 @@ Gorgh the Knob-Headed stands here.
 world.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28771
@@ -932,8 +932,8 @@ Khos the Greatnosed stands here.
    Khos, Gorgh, and Moragd are the three best soldiers of the Great Goblin.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #28772
@@ -944,8 +944,8 @@ A goblin warrior stands here.
    Ugly, slime-green, and bull-strong.
 ~
 6248 0 0 0 0 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #28773
@@ -958,8 +958,8 @@ Grunting Boar the other day with Pippin.  Anyway, the Great Goblin has hired him
 as a bodyguard.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 BareHandAttack: 10
 E
@@ -973,8 +973,8 @@ weapon shop the other day?  Anyway, the Great Goblin has hired this renowned
 giant to guard his person.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 7 -10 38d4+98 4d8+4
+230 1900
 8 8 1
 BareHandAttack: 13
 Str: 25
@@ -990,8 +990,8 @@ Tarus the Swordpupil guards the Great Goblin.
 human is one of the Great Goblin's bodyguards.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #28776
@@ -1004,8 +1004,8 @@ it.  This goblin is quite strong, and quite ugly, and has quite a few guards
 around him.  Kill him, and King Korbor will repay you handsomely.
 ~
 6254 0 0 0 0 0 0 0 -990 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 $

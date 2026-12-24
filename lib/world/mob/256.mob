@@ -7,8 +7,8 @@ A maid walks around, looking for something to clean.
 job well.
 ~
 204 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 6 6 2
 E
 T 25604
@@ -21,8 +21,8 @@ A firetender is here keeping the water warm for you.
 probably working to help support his family.  What a great little fella.
 ~
 10 0 0 0 0 0 0 0 750 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 T 25601
@@ -37,8 +37,8 @@ A young female firetender is here keeping the water warm for guests' baths.
 probably working so that her poverty stricken family can eat this season.
 ~
 10 0 0 0 0 0 0 0 750 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 6 6 1
 E
 T 25600
@@ -54,8 +54,8 @@ dawdling service, at least not since the lady Penelope was taken by Mordecai.
 "
 ~
 200 0 0 0 0 0 0 0 250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 25605
@@ -68,8 +68,8 @@ One of the Lord's guests stands here importantly.
 for a transvestite.
 ~
 192584 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 T 25606
@@ -82,8 +82,8 @@ One of the Lord's cooks stands here preparing for the next meal.
    Dressed all in white, this woman seems covered head to toe in flour.
 ~
 10 0 0 0 0 0 0 0 350 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 T 25608
@@ -100,8 +100,8 @@ An annoying little kid runs past you, nearly knocking you over.
 guests.
 ~
 72 0 0 0 0 0 0 0 500 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #25607
@@ -113,8 +113,8 @@ Here you find the Lord of the Keep, weeping silently, knees drawn up against his
 enough to speak to you.
 ~
 223258 0 0 0 16 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #25608
@@ -125,8 +125,8 @@ A member of Lord's Guard stands here, ready to fight for his Lord.
    This man, showing no expression at all, could easily be made of stone.
 ~
 4106 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #25609
@@ -138,8 +138,8 @@ The Commander of the Lord's Guard stands here at attention.
 
 ~
 4106 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #25610
@@ -151,8 +151,8 @@ A gardener smiles up at you as you enter.
 nature and Mother Earth.
 ~
 10 0 0 0 0 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 6 6 1
 E
 #25611
@@ -163,8 +163,8 @@ A stablehand waits patiently for your mount.
    Although a young lad, he still seems very competent.
 ~
 10 0 0 0 0 0 0 0 500 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #25612
@@ -176,8 +176,8 @@ A waiter stands nearby, waiting to serve.
 to get you a drink or snack.
 ~
 188426 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #25613
@@ -189,8 +189,8 @@ A blacksmith works here, intent on his anvil.
 sweat.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #25650
@@ -202,8 +202,8 @@ A servant sneaks by you, head down, seeming to want to be un-noticed.
 guilty.
 ~
 216 0 0 0 1572864 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 $

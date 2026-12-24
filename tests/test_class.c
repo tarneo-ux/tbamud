@@ -118,7 +118,17 @@ void test_level_exp_magic_user_level_1(void)
 
 void test_level_exp_magic_user_level_2(void)
 {
-    TEST_ASSERT_EQUAL_INT(2500, level_exp(CLASS_MAGIC_USER, 2));
+    TEST_ASSERT_EQUAL_INT(500, level_exp(CLASS_MAGIC_USER, 2));
+}
+
+void test_level_exp_costs_500_times_the_level_for_every_class(void)
+{
+    int chclass, level;
+
+    for (chclass = 0; chclass < NUM_CLASSES; chclass++)
+        for (level = 2; level < LVL_IMMORT; level++)
+            TEST_ASSERT_EQUAL_INT(500 * level,
+                level_exp(chclass, level + 1) - level_exp(chclass, level));
 }
 
 void test_level_exp_cleric_level_1(void)
@@ -145,8 +155,7 @@ void test_level_exp_invalid_level_returns_zero(void)
 
 void test_level_exp_immortal_level(void)
 {
-    /* LVL_IMMORT for mage → 8000000 */
-    TEST_ASSERT_EQUAL_INT(8000000, level_exp(CLASS_MAGIC_USER, LVL_IMMORT));
+    TEST_ASSERT_EQUAL_INT(232500, level_exp(CLASS_MAGIC_USER, LVL_IMMORT));
 }
 
 /* =========================================================
@@ -180,6 +189,7 @@ int main(void)
     RUN_TEST(test_level_exp_magic_user_level_0);
     RUN_TEST(test_level_exp_magic_user_level_1);
     RUN_TEST(test_level_exp_magic_user_level_2);
+    RUN_TEST(test_level_exp_costs_500_times_the_level_for_every_class);
     RUN_TEST(test_level_exp_cleric_level_1);
     RUN_TEST(test_level_exp_thief_level_1);
     RUN_TEST(test_level_exp_warrior_level_1);

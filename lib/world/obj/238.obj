@@ -60,7 +60,7 @@ a short bow~
 A emerald covered bow lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 5 5 12
+3 5 5 12
 14 1000 0 0 0
 A
 2 -1
@@ -124,7 +124,7 @@ a swordfish's nose~
 A large sword made from the nose of a swordfish lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-5 5 10 11
+0 5 10 11
 20 1000 0 0 0
 A
 14 -20
@@ -366,7 +366,7 @@ a large crystal claw~
 A dragon claw is lying here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-8 10 5 8
+0 10 5 8
 20 1000 0 0 0
 #23899
 head~

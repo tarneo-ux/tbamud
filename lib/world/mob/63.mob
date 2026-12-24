@@ -7,8 +7,8 @@ The young spider is ballooning by you.
 as of late.
 ~
 76 0 0 0 16 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #6302
@@ -19,8 +19,8 @@ Yevaud, the Usurper of Midgaard is here, grinning evilly at you.
    Old, scaly, but still with a lot of bite in him left.
 ~
 3598 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 T 6301
@@ -32,8 +32,8 @@ The wolf spider is here, licking its bloody fangs.
    The wolf spider is hairy, very hairy.
 ~
 42 0 0 0 0 0 0 0 -300 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 2
 E
 #6304
@@ -45,8 +45,8 @@ The orc is stuck in the web and he can't get out.
 all he can do is glare at you while he's stuck in this web.
 ~
 10 0 0 0 0 0 0 0 -400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 6 6 1
 E
 #6305
@@ -57,8 +57,8 @@ The queen wasp is here, thinking how tasty you look.
    You notice a glazed look in her eyes.
 ~
 42 0 0 0 0 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 #6306
@@ -69,8 +69,8 @@ A drone spider walks around doing its master's bidding.
    An ordinary drone spider.
 ~
 76 0 0 0 0 0 0 0 -200 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 0
 E
 #6307
@@ -82,8 +82,8 @@ An ethereal spider strides here, traveling to different worlds.
 without a magical weapon.
 ~
 76 0 0 0 524492 0 0 0 300 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 2
 E
 #6308
@@ -96,8 +96,8 @@ serves the spider Empress, Arachnos, though whether it is by choice or because
 he was beguiled, you are not fully certain.
 ~
 2124 0 0 0 0 0 0 0 -50 E
-11 17 3 2d2+110 1d2+1
-110 12100
+18 10 -1 18d4+48 2d8+6
+110 900
 8 8 1
 E
 #6309
@@ -109,8 +109,8 @@ A quasit blinks in and out, grinning at you.
 a magical treasure!
 ~
 204 0 0 0 524372 0 0 0 -300 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 6301
@@ -122,8 +122,8 @@ The bird spider snaps its powerful jaws.
    The Bird Spider has very powerful jaws.
 ~
 42 0 0 0 16 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 #6311
@@ -135,8 +135,8 @@ The hermit sits here and warns, 'Go back before it is too late!'
 
 ~
 2062 0 0 0 16 0 0 0 750 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #6312
@@ -148,8 +148,8 @@ The Donjonkeeper eyes you and wonders how pure your soul is.
 be allowed to remain here safely.
 ~
 2318 0 0 0 16 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 T 6301
@@ -161,8 +161,8 @@ The guardian is obviously not doing his job.
    He looks like a lazy bum who sleeps half the time.
 ~
 104 0 0 0 524304 0 0 0 250 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 4 4 1
 E
 #6314
@@ -175,8 +175,8 @@ being one of her many slaves.  She does not possess the venomous fangs of normal
 spiders, but then, as you realize, she does not need them.
 ~
 92686 0 0 0 65616 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 T 6301
@@ -192,8 +192,8 @@ will never give up here fight against evil, though, and will continue her work
 in whatever manner presents itself.
 ~
 26894 0 0 0 16 0 0 0 1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 T 6301
@@ -205,8 +205,8 @@ A wyrmkin with no teeth plays here.
    It is a rather small dragon, and you almost feel sad about killing it.
 ~
 10 0 0 0 16 0 0 0 50 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #6317
@@ -218,8 +218,8 @@ A wyrmkin that has grown a bit stares at you inquisitively.
 though there is a first time for everything...
 ~
 10 0 0 0 16 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #6318
@@ -230,8 +230,8 @@ Mahatma, that silly thief, is here, stealing everything.
    This professional thief has constructed a trap to catch unwary travellers.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 T 6300

@@ -7,8 +7,8 @@ A decomposing guard is still standing watch here.
 He looks Dead!
 ~
 6154 0 0 0 0 0 0 0 -750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 3
 E
@@ -22,8 +22,8 @@ out in the sun and has shriveled up.  His black armor sits loosely over the
 remains of this undead monsters body.
 ~
 2124 0 0 0 80 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 3
 E
@@ -35,8 +35,8 @@ A zombie servants rotten head almost falls off as he bows before you.
    This dead servant was brought back to life.  You wonder why!
 ~
 188488 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 13
 E
@@ -49,8 +49,8 @@ A zombie maid picks up after all the zombies.
 soulless husk of a human being.
 ~
 188488 0 0 0 0 0 0 0 -750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 5
 E
@@ -65,8 +65,8 @@ greatness at one time.  The downfall of his empire seems to weep in his sunken
 eyes.
 ~
 72 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 6
 E
@@ -79,8 +79,8 @@ A smelly zombie brushes up against you seductively.
 oozing green puss don't do much to help this lady now.
 ~
 72 0 0 0 0 0 0 0 -750 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 8
 E
@@ -93,8 +93,8 @@ A pile of human bones is lying here.
 actually alive and looks ready to attack.
 ~
 10 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 5
 E
@@ -106,8 +106,8 @@ An undead corpse walks past you.
    This corpse just stood up and walked past you.  How unnerving.
 ~
 72 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 13
 E
@@ -120,8 +120,8 @@ A zombie head maid is supervising the cleaning of the tower.
 with an air of authority that is expected to be respected and followed.
 ~
 10 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 8
 E
@@ -134,8 +134,8 @@ A blistered zombie is smoldering from the heat.
 clothing remains, what does is slowly smoldering into ash.
 ~
 10 0 0 0 0 0 0 0 -750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 13
 E
@@ -148,8 +148,8 @@ A zombie stands here negligent to the heat.
 is none too appealing and makes your eyes burn.
 ~
 10 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 7
 E
@@ -162,8 +162,8 @@ A zombie has caught on fire here.
 hair and flesh to make you gag.  It seems oblivious to the world.
 ~
 10 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 10
 E
@@ -177,8 +177,8 @@ impossible to tell for sure.  It looks very hostile.  Claws and teeth protrude
 from the fungus covered beast.
 ~
 2110 0 0 0 1048660 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 10
 E
@@ -192,8 +192,8 @@ disturbing him.  He wears a black cape that fails to conceal his broad
 shoulders.  He looks to be much more than just your average vampire.
 ~
 237630 0 0 0 1048656 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 4
 E
@@ -206,8 +206,8 @@ A damsel in distress sings so beautifully.
 sirens you've heard of.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 8
 E
@@ -220,8 +220,8 @@ A prisoner is standing here, looking hopeless.
 become of him.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 13
 E
@@ -234,8 +234,8 @@ An inquisitor is here, applying her trade to the prisoners.
 black leather and various tools of her trade hang about her.
 ~
 2570 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 8
 E
@@ -248,8 +248,8 @@ The head inquisitor is supervising the interrogations.
 you and smiles seductively.  Yet another prisoner in her eyes.
 ~
 42 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 7
 E
@@ -263,8 +263,8 @@ intricate gestures while mumbling incomprehensible words.  He suddenly notices
 you, and loses his concentration.
 ~
 172074 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 12
 E
@@ -277,8 +277,8 @@ A zombie stumbles past you.
 with maggots.
 ~
 72 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 13
 E
@@ -290,8 +290,8 @@ A zombie covered in mold is lying on the floor.
    This zombie has been lying on the ground too long and has gotten moldy.
 ~
 72 0 0 0 0 0 0 0 -750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 10
 E
@@ -305,8 +305,8 @@ fade in and out of existence, you can't tell if it's real or just your
 imagination.
 ~
 2632 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 6
 E
@@ -318,8 +318,8 @@ A shade is slowly fading in and out of existence.
    It looks unreal, and definitely undead.
 ~
 42 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 9
 E
@@ -332,8 +332,8 @@ A zombie with icicles hanging on it shuffles by.
 moves even slower than normal.
 ~
 72 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 BareHandAttack: 6
 E
@@ -347,8 +347,8 @@ rulership has left him with a smug arrogance in which he expects everything and
 everyone to obey his every command.
 ~
 2090 0 0 0 80 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 11
 E
@@ -360,8 +360,8 @@ A zombie queen sniffs in disdain at you.
    Once beautiful, she is now just another one of the rotting undead.
 ~
 170026 0 0 0 0 0 0 0 30 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 8
 E
@@ -374,8 +374,8 @@ A dungeon guard stands his watch vigilantly.
 over his armor with two crossed thunderbolts emblazoned on it.
 ~
 2124 0 0 0 80 0 0 0 750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 6
 E
@@ -389,8 +389,8 @@ degree angle, back straight, closed hands against the seam of her trousers.
 She doesn't move an inch.
 ~
 6154 0 0 0 80 0 0 0 750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 10
 E
@@ -403,8 +403,8 @@ The dungeon master is here protecting the cell to the south.
 crossed lightning bolts engraved on the handle.
 ~
 239626 0 0 0 80 0 0 0 750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 BareHandAttack: 14
 E
@@ -417,8 +417,8 @@ The princess is sitting in a corner, cowering in fear.
 on life, will you save her?
 ~
 202 0 0 0 0 0 0 0 750 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 BareHandAttack: 8
 E
@@ -432,8 +432,8 @@ The Lord of the Undead ignores your pitiful existence.
 escapes confinement from his warded cell.
 ~
 30 0 0 0 80 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 5
 E

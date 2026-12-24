@@ -351,7 +351,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_BLINDNESS:
-    if (MOB_FLAGGED(victim, MOB_NOBLIND) || GET_LEVEL(victim) >= LVL_IMMORT || saving_throw(victim, savetype, spell_save_dc(ch, level))) {
+    if (MOB_FLAGGED(victim, MOB_NOBLIND) || (!IS_NPC(victim) && GET_LEVEL(victim) >= LVL_IMMORT) || saving_throw(victim, savetype, spell_save_dc(ch, level))) {
       send_to_char(ch, "You fail.\r\n");
       return;
     }
@@ -823,8 +823,11 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing);
   GET_MOVE(victim) = MIN(GET_MAX_MOVE(victim), GET_MOVE(victim) + move);
   update_pos(victim);
-  if (healing > 0)
+  /* Any healing at all stops the bleeding. */
+  if (healing > 0) {
+    stabilize(victim);
     check_rescue_on_recovery(ch, victim, old_position);
+  }
 }
 
 void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,

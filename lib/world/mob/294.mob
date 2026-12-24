@@ -9,8 +9,8 @@ of his knife in his hands.  A tiny voice in your head says very clearly,
 'Uh-oh.  ' You feel chilled...  Distant.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29401
@@ -21,8 +21,8 @@ A rat scurries near the wall.
    Its black, furry, and seems to have a serious problem with fleas.
 ~
 200 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #29402
@@ -35,8 +35,8 @@ rough and scarred from frequent accidents with needles and leather-knives...
 A hazard of the trade.
 ~
 188426 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29403
@@ -50,8 +50,8 @@ your scrutiny and slowly examines you.  You squirm under her penetrating gaze.
 
 ~
 188426 0 0 0 0 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 E
 #29404
@@ -65,8 +65,8 @@ thing.  His hair seems greasy and useless on his balding pate.  He sneers at
 you and motions for you to take a number.
 ~
 10 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29405
@@ -79,8 +79,8 @@ he reads.  He puts his book down with a sigh as you come in.  Sakifan says,
 'May I help you?  '
 ~
 10 0 0 0 0 0 0 0 750 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29406
@@ -92,8 +92,8 @@ The Brewermaster oversees the work and marks upon a clipboard.
 you like to chip in with the work?  Pays well...  '
 ~
 10 0 0 0 0 0 0 0 600 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29407
@@ -107,8 +107,8 @@ temple to the north!  He examines it again, and then slaps it down onto a sheaf
 of similar papers on his desk.
 ~
 10 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29408
@@ -121,8 +121,8 @@ survived the holocaust with only a few minor bruises to show for it.  You're
 not sure if you want to mess with him or not.
 ~
 188426 0 0 0 0 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 1
 E
 #29409
@@ -135,8 +135,8 @@ here.  He grins snaggle-toothedly at you and tries to sell you an anchor.  You
 don't think you need it.
 ~
 188426 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29410
@@ -148,8 +148,8 @@ The Landlord asks you how long you'll be staying.
 Payment in advance.
 ~
 10 0 0 0 0 0 0 0 -500 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29411
@@ -162,8 +162,8 @@ mines or fields.  He has devoted his life to ensuring the protection of others.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29412
@@ -174,8 +174,8 @@ A Brewery Worker rolls a barrel right on by you.
    He waves at you and keeps going on by...
 ~
 10 0 0 0 0 0 0 0 200 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #29413
@@ -187,8 +187,8 @@ A Boarder sighs and tromps back to his room.
 XXXX.
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #29414
@@ -202,8 +202,8 @@ get away from you?  Why would he...  Oh.  You've still got your weapon out.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #29415
@@ -217,8 +217,8 @@ get away from you?  Why would she...  Oh.  You've still got your weapon out.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #29416
@@ -231,8 +231,8 @@ training.  You don't think he would have gotten so successful by letting just
 anyone knock over his operation here.
 ~
 10 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #29417
@@ -243,8 +243,8 @@ An Old Woman sits here, remembering better times...
    Looking closer, you see that she isn't remembering; she's asleep!
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 4 4 2
 E
 #29418
@@ -256,8 +256,8 @@ A young boy plays quietly here.
 sickly.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 6 6 1
 E
 #29419
@@ -270,8 +270,8 @@ with all those marauding bands of adventurers out there...  You never know!
 
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #29420
@@ -283,8 +283,8 @@ An utter slob of a man is curled up in his chair.
 got to you.
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 4 4 1
 E
 #29421
@@ -295,8 +295,8 @@ An Old Man stares at the checkerboard intently.
    He's playing checkers.  Leave him alone!
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 6 6 1
 E
 #29422
@@ -308,8 +308,8 @@ A man sits in his bachelor pad, just hanging out.
 That's life...
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 6 6 1
 E
 $

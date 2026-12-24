@@ -4,7 +4,7 @@ the devil rod~
 The mysterious devil rod lies on the floor.~
 ~
 5 gj 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 3
+1 2 5 3
 6 160 80 0
 E
 devil rod~
@@ -168,7 +168,7 @@ a short sword~
 A short sword is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 3 3
+1 2 3 3
 4 100 300 0
 E
 short sword~

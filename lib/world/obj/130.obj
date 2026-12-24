@@ -34,7 +34,7 @@ Detta's Bow~
 Intricate lettering spelling the name Detta is carved on to the shaft of this bow.~
 ~
 5 bg 0 0 0 an 0 0 0 l 0 0 0
-0 1 1 5
+3 1 1 5
 8 666 0 0 0
 T 13005
 A
@@ -148,7 +148,7 @@ a tendril of the wispy mist~
 A tendril of the mist taken solid form awaits your touch.~
 ~
 5 jmn 0 0 0 an 0 0 0 0 0 0 0
-4 5 6 2
+0 5 6 2
 1 2000 0 15 0
 E
 mist whip tendril~

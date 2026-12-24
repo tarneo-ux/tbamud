@@ -37,6 +37,35 @@
 #define AC_TOUCH        1  /**< No armor, shield or natural armor */
 #define AC_FLAT_FOOTED  2  /**< No Dexterity bonus; a penalty still applies */
 
+/** Critical hit profiles, kept in value 0 of a weapon. The SRD's weapons use
+ * only the first five; the last two are the first three made keen. */
+#define CRIT_20_X2      0  /**< Mace, unarmed strike and most others */
+#define CRIT_19_X2      1  /**< Dagger, longsword, crossbow */
+#define CRIT_18_X2      2  /**< Rapier, scimitar */
+#define CRIT_20_X3      3  /**< Axe, spear, longbow, warhammer */
+#define CRIT_20_X4      4  /**< Pick, scythe */
+#define CRIT_17_X2      5
+#define CRIT_15_X2      6
+#define NUM_CRIT_TYPES  7
+
+/** Each extra attack in a round is at this much less than the one before. */
+#define ITERATIVE_PENALTY  5
+
+/** Hit points at which a character is dead rather than dying. */
+#define DEATH_HP  -10
+
+/** The dice of one attack: the roll, what it needed, and the confirmation. */
+struct attack_roll
+{
+  int bonus;     /**< Added to both rolls */
+  int ac;        /**< The armor class to beat */
+  int die;       /**< The attack roll, or 0 against someone helpless */
+  int confirm;   /**< The roll to confirm a critical, or 0 if no threat */
+  bool hit;
+  bool critical; /**< Threatened and confirmed */
+};
+
+extern const char *crit_type_names[];
 extern const char *ability_names[];
 extern const char *ability_abbrevs[];
 extern const char *save_names[];
@@ -50,6 +79,10 @@ int base_save_bonus(int chclass, int save, int level);
 int hit_die(int chclass);
 int size_modifier(int size);
 int point_buy_cost(int score);
+int crit_threat(int crit_type);
+int crit_multiplier(int crit_type);
+const char *crit_type_name(int crit_type);
+int class_attacks(int chclass, int level);
 
 /* Ability scores as a group. */
 sbyte *ability_score(struct char_ability_data *abils, int which);
@@ -66,10 +99,16 @@ int attack_bonus(struct char_data *ch);
 int char_base_save(struct char_data *ch, int save);
 int save_bonus(struct char_data *ch, int save);
 int spell_save_dc(struct char_data *ch, int level);
+int attacks_per_round(struct char_data *ch);
 
 /* Dice. */
 int roll_d20(void);
 bool attack_hits(int roll, int bonus, int ac);
+void roll_attack(struct attack_roll *roll, int bonus, int ac, int crit_type);
 bool saving_throw(struct char_data *ch, int save, int dc);
+int roll_initiative(struct char_data *ch);
+bool concentration_check(struct char_data *ch, int damage);
+bool heal_check(struct char_data *ch);
+bool roll_stabilize(void);
 
 #endif /* _D20_H_ */

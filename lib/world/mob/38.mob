@@ -10,8 +10,8 @@ its large, ugly talons.  It stops clawing just enough to see you and bare its
 hideous teeth in a screeching hiss.
 ~
 14 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 2
 E
@@ -27,8 +27,8 @@ odor.  The corpse seems to be human, but the head has been horribly bashed in.
 
 ~
 26 0 0 0 65536 0 0 0 -100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 T 3804
@@ -43,8 +43,8 @@ through the small pricks of hair.  It has a bald, gray head with a long, white
 tail.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 $

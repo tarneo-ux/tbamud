@@ -271,7 +271,7 @@ a long ashwood staff~
 A long, knobby staff lies here.~
 ~
 5 p 0 0 0 an 0 0 0 0 0 0 0
-4 2 2 7
+0 2 2 7
 5 100 10 0
 E
 long knobby ashwood staff~
@@ -331,7 +331,7 @@ a sinuous leather whip~
 There is a leather whip lying here, unclaimed.~
 ~
 5 bj 0 0 0 an 0 0 0 0 0 0 0
-7 1 5 10
+0 1 5 10
 5 150 15 0
 E
 sinuous leather whip~
@@ -455,7 +455,7 @@ Lord Mycea's bluesteel warhammer~
 A wicked-looking warhammer has been left here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-2 3 2 6
+3 3 2 6
 15 900 100 0
 E
 blue steel bluesteel warhammer hammer~

@@ -8,8 +8,8 @@ man, knowing things you couldn't even guess at.  You wonder how he could have
 all that knowledge and not want power.
 ~
 10 0 0 0 0 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 6 6 1
 E
 #29201
@@ -21,8 +21,8 @@ The Sentinel Beast's eyes glow chaotically as it attacks!
 multi-colored glowing eyes, the horns, the six inch long claws...
 ~
 42 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #29202
@@ -36,8 +36,8 @@ are no small matter, however; she is still one of the best mages in the city.
 
 ~
 10 0 0 0 0 0 0 0 700 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 2
 E
 #29203
@@ -49,8 +49,8 @@ The Bookstore Owner looks up from a paperback as you come in.
 fingers twitch and his eyes dart, you wonder if he really is what he appears...
 ~
 253962 0 0 0 80 0 0 0 -500 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 T 29201
@@ -63,8 +63,8 @@ The Thieves' Guildmaster, Seobagn, watches you with narrowed eyes.
 practised ease.  You wonder if its your coin.
 ~
 10 0 0 0 0 0 0 0 -800 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #29205
@@ -76,8 +76,8 @@ The Bartender pours drinks several at a time to keep up with the rush.
 orders at the same time.  Maybe you should bother him later...
 ~
 188426 0 0 0 0 0 0 0 250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #29206
@@ -90,8 +90,8 @@ with the thirsty populace.  'What do you want?  ' she asks while pulling out an
 order pad.
 ~
 138 0 0 0 0 0 0 0 100 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #29207
@@ -102,8 +102,8 @@ A drunk person is here, babbling about something incessantly.
    The drunk person looks at you and slurs, 'Whatre you lookin' at, bozo?  '
 ~
 10 0 0 0 0 0 0 0 0 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #29208
@@ -114,8 +114,8 @@ A lucky gambler is here, striking it rich!
    The lucky gambler looks at you and snickers.  Poor Boy!
 ~
 14 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #29209
@@ -127,8 +127,8 @@ The dealer sets out a new hand for all to play.
 doesn't seem to care one way or another.
 ~
 10 0 0 0 0 0 0 0 200 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #29210
@@ -140,8 +140,8 @@ Ben counts his money, ignoring you completely.
 His eyes light up while he counts his money--a man possessed by his greed.
 ~
 138 0 0 0 0 0 0 0 -785 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 6 6 1
 E
 #29211
@@ -153,8 +153,8 @@ The shopkeeper smiles at you as you enter her store.
 her establishment and invites you to browse as long as you wish.
 ~
 188426 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 2
 E
 #29212
@@ -167,8 +167,8 @@ down, hoping to at least break even.  It doesn't even look like he's got a
 chance.
 ~
 14 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 1
 E
 #29213
@@ -181,8 +181,8 @@ but he seems anxious to tell you.  The more he talks, the more your attention
 wanders until you're ready to go.
 ~
 138 0 0 0 0 0 0 0 350 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #29214
@@ -194,8 +194,8 @@ The receptionist smiles and offers you a room.
 reason why Kell is so successful.  Myrama is truly marvelous!
 ~
 10 0 0 0 0 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #29215
@@ -208,8 +208,8 @@ when it comes to plants.  You've no doubt this woman is an expert in her field.
 
 ~
 188426 0 0 0 0 0 0 0 500 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 2
 E
 #29216
@@ -221,8 +221,8 @@ The lawyer is here, ready to lie his tongue out.
 has got to be one of the most loathsome mobs in the whole mud!
 ~
 138 0 0 0 0 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #29217
@@ -236,8 +236,8 @@ at hiding them, is he?  ).  Obviously, this man is here more to protect the
 mayor than to do office work.
 ~
 10 0 0 0 0 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 6 6 1
 E
 #29218
@@ -250,8 +250,8 @@ practice.  He sits you down, offers you a drink, and asks what he can do for
 you.
 ~
 10 0 0 0 0 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #29219
@@ -264,8 +264,8 @@ armor, a little part of your brain start screaming about how you'd be crazy to
 mess with them.
 ~
 10 0 0 0 16 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 1
 E
 #29220
@@ -277,8 +277,8 @@ The council member looks quite upset as you interrupt them!
 
 ~
 138 0 0 0 0 0 0 0 350 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29221
@@ -290,8 +290,8 @@ The jailer reads his newspaper while sitting in his chair.
 Really!
 ~
 10 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 6 6 1
 E
 #29222
@@ -303,8 +303,8 @@ A prisoner here has given up all hopes of escape.
 gasps and looks dejected again.
 ~
 10 0 0 0 0 0 0 0 -500 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 6 6 1
 E
 #29223
@@ -316,8 +316,8 @@ A innguard is here, ready to fight off some marauding hordes.
 at a moments notice.
 ~
 10 0 0 0 0 0 0 0 600 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #29224
@@ -329,8 +329,8 @@ Jenk is here, ready to sell you anything!
 He's corrupt, greedy, and you're kind of man!
 ~
 188426 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #29225
@@ -342,8 +342,8 @@ The black marketeer is here ready to sell you anything you want.
 need...  Now what is it that you need?
 ~
 10 0 0 0 0 0 0 0 -750 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #29226
@@ -356,8 +356,8 @@ life.  He now devotes his life to XXXX, hoping to one day ascend to
 immortality.
 ~
 254090 0 0 0 80 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 T 29200
@@ -370,8 +370,8 @@ The High Priest is here, glowing with the benevolence of AO.
 glows with the same light as his soul.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #29228
@@ -383,8 +383,8 @@ The recruiting sergeant tries to make you sign his forms.
 the same.  ARGH!!!  Resist!  Resist!!
 ~
 253962 0 0 0 80 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
-230 52900
+38 0 -10 38d4+98 4d8+11
+230 1900
 8 8 0
 E
 T 29202
@@ -397,8 +397,8 @@ The Captain of the Guard salutes you with his epee.
 you...  Shall we have a go at it?
 ~
 10 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #29230
@@ -410,8 +410,8 @@ A beggar sits here, waiting for handouts.
 shiny clenched in his hand...  What is he hiding?
 ~
 200 0 0 0 0 0 0 0 900 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 6 6 1
 E
 #29231
@@ -423,8 +423,8 @@ A citizen is here, waiting in line.
 you'll butt in line.
 ~
 10 0 0 0 0 0 0 0 100 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #29232
@@ -436,8 +436,8 @@ A citizen of Kerofk is here, going about his business.
 has too much to do.
 ~
 72 0 0 0 0 0 0 0 100 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #29233
@@ -448,8 +448,8 @@ A militia guard is here keeping the peace.
    The militia guardsman looks very well trained, for a citizen.
 ~
 72 0 0 0 0 0 0 0 500 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 1
 E
 #29234
@@ -462,8 +462,8 @@ that stick straight up and wears an electric blue robe to hide the rest of his
 features.
 ~
 72 0 0 0 16 0 0 0 700 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #29235
@@ -475,8 +475,8 @@ The gateguard is here, guarding the gate.
 guard guard guard guard guard guard.  ' (looks like he got the right job!  )
 ~
 10 0 0 0 0 0 0 0 400 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29236
@@ -488,8 +488,8 @@ A bright shining light here nearly blinds you!
 That wasn't too bright now, was it?
 ~
 42 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #29237
@@ -500,8 +500,8 @@ Some guardian wisps here attack!
    The wisp is made up of clammy, misty air, and a bad attitude.
 ~
 42 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #29238
@@ -513,8 +513,8 @@ The orb glows with a pure white light.
 object of your quest!
 ~
 10 0 0 0 16 0 0 0 1000 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 0
 E
 #29239
@@ -526,8 +526,8 @@ The liche that was MouseRider curses you horribly!
 power and achieved it, making him immortal.  Will you be able to stop him?
 ~
 10 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #29240
@@ -539,8 +539,8 @@ The storm demons attack on the Liche's order!
 are twisted things not of nature.  They attack!
 ~
 42 0 0 0 16 0 0 0 -900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #29241
@@ -552,8 +552,8 @@ Tiersten looks at you with angry eyes and bared fangs!
 And a demonologist to boot!  He growls incoherently at you as he attacks!
 ~
 10 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #29242
@@ -565,8 +565,8 @@ A mist-like being stabs at you with a tendril!
 you!
 ~
 42 0 0 0 1048596 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 E
 #29243
@@ -578,8 +578,8 @@ Sosivia stands here, lost in daydreams.
 She is a beautiful woman that you wish you could take away from all this.
 ~
 26 0 0 0 0 0 0 0 1000 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 8 8 2
 E
 #29244
@@ -592,8 +592,8 @@ of the household as far as you can tell, and leeches onto the power with a
 death-grip.  What a horrible woman!
 ~
 14 0 0 0 0 0 0 0 -600 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 2
 E
 #29245
@@ -605,8 +605,8 @@ Talbot spars with his brother Korino here.
 beats his brother's sword back to take a vicious swipe...
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29246
@@ -618,8 +618,8 @@ Korino spars with his brother Talbot here.
 blow and ripostes around...
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 8 8 1
 E
 #29247
@@ -631,8 +631,8 @@ Bungle Fleecem, esquire, looks at you expectantly.
 attitude.  He doesn't quite succeed; he IS a lawyer, after all.
 ~
 138 0 0 0 0 0 0 0 -600 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 6 6 1
 E
 #29248
@@ -644,8 +644,8 @@ A gravedigger works away the night shift here.
 dismisses you easily.  He doesn't seem to care one whit about you.
 ~
 16394 0 0 0 0 0 0 0 200 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #29249
@@ -657,8 +657,8 @@ A citizen of Kerofk is here, going about her business.
 has far too much to do.
 ~
 72 0 0 0 0 0 0 0 100 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #29250
@@ -671,8 +671,8 @@ about this magnificent beast.  Red within red eyes, with tiny pupils of black
 in the center.
 ~
 42 0 0 0 80 0 0 0 -500 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 0
 E
 #29251
@@ -684,8 +684,8 @@ A goblin launches into a frenzied attack!
 creature...
 ~
 42 0 0 0 80 0 0 0 -600 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #29252
@@ -696,8 +696,8 @@ The farmer sells her lackluster with all the excitement it warrants.
    She looks wearied, but keeps hanging in there!
 ~
 188426 0 0 0 0 0 0 0 200 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 E
 #29253
@@ -708,8 +708,8 @@ A receptionist stands in front of you, waiting to help you.
    She looks at you happily, and pushes a ledger at you.
 ~
 10 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 E
 #29254
@@ -721,8 +721,8 @@ The Bartender pours drinks several at a time to keep up with the rush.
 orders at the same time.  Maybe you should bother him later...
 ~
 188426 0 0 0 0 0 0 0 250 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 $

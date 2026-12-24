@@ -43,7 +43,7 @@ static int has_boat(struct char_data *ch)
   struct obj_data *obj;
   int i;
 
-  if (GET_LEVEL(ch) > LVL_IMMORT)
+  if (!IS_NPC(ch) && GET_LEVEL(ch) > LVL_IMMORT)
     return (1);
 
   if (AFF_FLAGGED(ch, AFF_WATERWALK) || AFF_FLAGGED(ch, AFF_FLYING))
@@ -70,7 +70,7 @@ static int has_flight(struct char_data *ch)
   struct obj_data *obj;
   int i;
 
-  if (GET_LEVEL(ch) > LVL_IMMORT)
+  if (!IS_NPC(ch) && GET_LEVEL(ch) > LVL_IMMORT)
     return (1);
 
   if (AFF_FLAGGED(ch, AFF_FLYING))
@@ -95,7 +95,7 @@ static int has_scuba(struct char_data *ch)
   struct obj_data *obj;
   int i;
 
-  if (GET_LEVEL(ch) > LVL_IMMORT)
+  if (!IS_NPC(ch) && GET_LEVEL(ch) > LVL_IMMORT)
     return (1);
 
   if (AFF_FLAGGED(ch, AFF_SCUBA))
@@ -228,7 +228,7 @@ int do_simple_move(struct char_data *ch, int dir, int need_specials_check)
     send_to_char(ch, "A mysterious barrier forces you back! That area is off-limits.\r\n");
     return (0);
   }
-  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_NOIMMORT) && (GET_LEVEL(ch) >= LVL_IMMORT) && (GET_LEVEL(ch) < LVL_GRGOD)) {
+  if (ZONE_FLAGGED(GET_ROOM_ZONE(going_to), ZONE_NOIMMORT) && !IS_NPC(ch) && (GET_LEVEL(ch) >= LVL_IMMORT) && (GET_LEVEL(ch) < LVL_GRGOD)) {
     send_to_char(ch, "A mysterious barrier forces you back! That area is off-limits.\r\n");
     return (0);
   }
@@ -321,11 +321,14 @@ static int enter_room(struct char_data *ch, room_rnum was_in, room_rnum going_to
     look_at_room(ch, 0);
 
   /* ... and Kill the player if the room is a death trap. */
-  if (ROOM_FLAGGED(going_to, ROOM_DEATH) && GET_LEVEL(ch) < LVL_IMMORT)
+  if (ROOM_FLAGGED(going_to, ROOM_DEATH) && (IS_NPC(ch) || GET_LEVEL(ch) < LVL_IMMORT))
   {
     mudlog(BRF, LVL_IMMORT, TRUE, "%s hit death trap #%d (%s)", GET_NAME(ch), GET_ROOM_VNUM(going_to), world[going_to].name);
-    death_cry(ch);
-    extract_char(ch);
+    if (IS_NPC(ch)) {
+      death_cry(ch);
+      extract_char(ch);
+    } else
+      die(ch, NULL);
     return (0);
   }
 
@@ -362,7 +365,7 @@ int perform_move(struct char_data *ch, int dir, int need_specials_check)
     send_to_char(ch, "Alas, you cannot go that way...\r\n");
   else if ((!EXIT(ch, dir) && !buildwalk(ch, dir)) || EXIT(ch, dir)->to_room == NOWHERE)
     send_to_char(ch, "Alas, you cannot go that way...\r\n");
-  else if (EXIT_FLAGGED(EXIT(ch, dir), EX_CLOSED) && (GET_LEVEL(ch) < LVL_IMMORT || (!IS_NPC(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE)))) {
+  else if (EXIT_FLAGGED(EXIT(ch, dir), EX_CLOSED) && (IS_NPC(ch) || GET_LEVEL(ch) < LVL_IMMORT || !PRF_FLAGGED(ch, PRF_NOHASSLE))) {
     if (EXIT(ch, dir)->keyword)
       send_to_char(ch, "The %s seems to be closed.\r\n", fname(EXIT(ch, dir)->keyword));
     else
@@ -680,7 +683,7 @@ ACMD(do_gen_door)
       send_to_char(ch, "It is locked, and you do not have the key!\r\n");
     }
     else if (!(DOOR_IS_UNLOCKED(ch, obj, door)) && IS_SET(flags_door[subcmd], NEED_UNLOCKED) &&
-             (GET_LEVEL(ch) < LVL_IMMORT || (!IS_NPC(ch) && !PRF_FLAGGED(ch, PRF_NOHASSLE))))
+             (IS_NPC(ch) || GET_LEVEL(ch) < LVL_IMMORT || !PRF_FLAGGED(ch, PRF_NOHASSLE)))
       send_to_char(ch, "It seems to be locked.\r\n");
     else if (!has_key(ch, keynum) && (GET_LEVEL(ch) < LVL_GOD) && ((subcmd == SCMD_LOCK) || (subcmd == SCMD_UNLOCK)))
       send_to_char(ch, "You don't seem to have the proper key.\r\n");

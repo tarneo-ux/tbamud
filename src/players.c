@@ -23,6 +23,7 @@
 #include "dg_scripts.h" /* To enable saving of player variables to disk */
 #include "quest.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
+#include "class.h"
 
 #define LOAD_HIT	0
 #define LOAD_MANA	1
@@ -552,6 +553,12 @@ int load_char(const char *name, struct char_data *ch)
   }
 
   affect_total(ch);
+
+  /* Characters from before the 3.5 experience table have far more than their
+   * level is worth now, and would jump levels on their next kill. */
+  if (GET_LEVEL(ch) > 0 && GET_LEVEL(ch) < LVL_IMMORT - 1 &&
+      GET_EXP(ch) >= level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1))
+    GET_EXP(ch) = level_exp(GET_CLASS(ch), GET_LEVEL(ch));
 
   /* initialization for imms */
   if (GET_LEVEL(ch) >= LVL_IMMORT) {

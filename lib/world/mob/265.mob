@@ -6,8 +6,8 @@ A pelican is here, taking a break in the sun.
    Looks like every other pelican you've seen....
 ~
 200 0 0 0 128 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 0
 BareHandAttack: 4
 E
@@ -19,8 +19,8 @@ A sea otter is here, basking in the warmth of the sun.
    Cute little guy, even though he looks a bit slimy.
 ~
 204 0 0 0 128 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 6 8 0
 BareHandAttack: 4
 E
@@ -32,8 +32,8 @@ A seagull pokes about, looking for scraps.
    Dirty little bird, you wish you had a wrist-rocket (more fun).
 ~
 200 0 0 0 128 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 0
 BareHandAttack: 4
 E
@@ -47,8 +47,8 @@ The Lighthouse Keeper is here, looking unsure of what he should do about you bei
 hand....  "
 ~
 202 0 0 0 0 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #26504
@@ -60,8 +60,8 @@ A strange looking.. thing(?) is standing here, no expression on it's face at all
 that it is just a bit of both.
 ~
 74 0 0 0 0 0 0 0 800 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 0
 E
 #26505
@@ -73,8 +73,8 @@ A woman lies here on her cot, bruised, naked, and bleeding.
 she is now so covered in dirt and grime, it is hard to tell.
 ~
 74 0 0 0 0 0 0 0 800 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 5 8 2
 E
 #26506
@@ -86,8 +86,8 @@ A naked man stands, boasting a HUGE set of knockers.
 sure you want to know.
 ~
 74 0 0 0 0 0 0 0 800 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 E
 #26507
@@ -98,8 +98,8 @@ The Perfect Companion lies stretched out on the bed, waiting to give pleasure.
    It is not describable, simply not describable.
 ~
 74 0 0 0 0 0 0 0 900 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 6 6 0
 E
 #26508
@@ -111,8 +111,8 @@ The Lighthouse Keeper's wife is here, sewing and humming a happy song.
 the urge.
 ~
 74 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 6 8 2
 E
 #26509
@@ -124,8 +124,8 @@ Max, the Lighthouse Keeper's dog rests before the fire.
 house-dog.
 ~
 4170 0 0 0 0 0 0 0 900 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 BareHandAttack: 4
 E
@@ -138,8 +138,8 @@ The Lighthouse Keeper's Daughter is here, playing house.
 she still seems quite content with her dolls.  What a nice girl!
 ~
 74 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 6 8 2
 E
 #26511
@@ -152,8 +152,8 @@ His disciples bring him any food he needs, and they say he never sleeps - just
 fishes.
 ~
 74 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #26512
@@ -164,8 +164,8 @@ A fisherman sits here, trying to imitate Takker as best he can.
    Man this guy smells bad!
 ~
 74 0 0 0 0 0 0 0 900 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 6 6 1
 E
 #26513
@@ -176,8 +176,8 @@ With a tremendous blast of force, the Kracken lunges up from the water!
    This creature is larger than a city block and older than the Gods themselves.
 ~
 254058 0 0 0 1638512 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 0
 BareHandAttack: 9
 E

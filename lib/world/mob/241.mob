@@ -7,8 +7,8 @@ Lieutenant Commander Geordi LaForge appears to be very busy.
 special VISOR that lets him see things.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -1 -13 47d4+121 5d8+9
+280 2350
 8 8 1
 Str: 16
 Dex: 16
@@ -25,8 +25,8 @@ Lieutenant Commander Data is here, trying to be more human.
 Starfleet.  He possesses super-human strength, and is extremely tough.
 ~
 260184 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 0 -14 48d4+123 5d8+8
+290 2400
 8 8 1
 BareHandAttack: 6
 Str: 20
@@ -45,8 +45,8 @@ Lieutenant Worf is here, patrolling and generally keeping everything secure.
 of the Enterprise, and he's plenty strong.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -1 -14 48d4+123 5d8+9
+290 2400
 8 8 1
 BareHandAttack: 7
 Str: 19
@@ -65,8 +65,8 @@ son.  Her husband was killed years ago in an accident on another starship which
 was also commanded by Captain Picard.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 0 -12 43d4+111 5d8+7
+260 2150
 8 8 2
 BareHandAttack: 3
 Str: 16
@@ -84,8 +84,8 @@ Counselor Deanna Troi walks past with a knowing smile on her face.
 means that she can read people's minds.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -1 -13 45d4+116 5d8+8
+270 2250
 8 8 2
 BareHandAttack: 1
 Str: 16
@@ -103,8 +103,8 @@ Commander William Riker is here, looking for someone to impress.
 keeping the crew in line.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -1 -14 48d4+123 5d8+9
+290 2400
 8 8 1
 BareHandAttack: 13
 Str: 18
@@ -124,8 +124,8 @@ flagship, the Enterprise.  He's very smart, and very wise.  Don't mess with
 him!
 ~
 260184 0 0 0 65552 0 0 0 350 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 0 -16 50d4+128 6d8+3
+300 2500
 8 8 1
 BareHandAttack: 9
 Str: 25
@@ -145,8 +145,8 @@ experienced many things, but now she's decided to work on the Enterprise as a
 bartender.
 ~
 211018 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 0 -12 43d4+111 5d8+7
+260 2150
 8 8 2
 BareHandAttack: 11
 Str: 16
@@ -165,8 +165,8 @@ make sure everyone arrives (and leaves) in one piece, instead of trillions of
 atoms.
 ~
 211018 0 0 0 65552 0 0 0 350 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -1 -13 47d4+121 5d8+9
+280 2350
 8 8 1
 BareHandAttack: 11
 Str: 16
@@ -185,8 +185,8 @@ Ensign on the bridge.  He got this position only because Captain Picard feels
 guilty about killing his father.
 ~
 211144 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -2 -12 43d4+111 5d8+9
+260 2150
 8 8 1
 BareHandAttack: 4
 Str: 13
@@ -204,8 +204,8 @@ Livingston the fish is here, swimming about in his tank.
 he's expensive to FEED and keep alive.
 ~
 14410 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -3 -13 45d4+116 5d8+10
+270 2250
 8 8 1
 BareHandAttack: 4
 Str: 13
@@ -223,8 +223,8 @@ Spot, Data's pet cat, is sitting washing himself happily.
 human, so he thinks that having a pet might help him achieve his goal.
 ~
 14410 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -3 -13 45d4+116 5d8+10
+270 2250
 8 8 1
 BareHandAttack: 4
 Str: 13
@@ -243,8 +243,8 @@ jobs the higher ups won't even consider doing, and get yelled at all the time.
 
 ~
 211016 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -1 -12 43d4+111 5d8+8
+260 2150
 8 8 1
 BareHandAttack: 10
 Str: 14
@@ -263,8 +263,8 @@ Klingon, so Alexander is 3/4 Klingon.  He's quite small, but since he's a
 Klingon he's very strong.
 ~
 211016 0 0 0 65552 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -1 -12 43d4+111 5d8+8
+260 2150
 8 8 1
 BareHandAttack: 10
 Str: 14
@@ -282,8 +282,8 @@ Drooling everywhere is a slightly dangerous-looking alien.
 green eyes and rows of sharp teeth protruding from his dog-like mouth.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-0 41000
+33 2 -7 33d4+86 4d8+7
+0 1691
 8 8 1
 E
 #24115
@@ -296,8 +296,8 @@ reach from the two at the sides of his head, down his spine and to the tip of
 his devil-like tail.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #24116
@@ -310,8 +310,8 @@ forehead scales and his devious-looking eyes.  He is fully armored and appears
 to be quite skilled with his batleth.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #24117
@@ -323,8 +323,8 @@ A small gray mouse carefully explores the office.
 She peers around with large black eyes and constantly twitches her nose.
 ~
 10 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 T 24130
@@ -343,8 +343,8 @@ re-activated by pressing a switch up behind it's left shoulder-blade.
 <press switch>
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 T 24131
@@ -361,8 +361,8 @@ cover, silvery mechanical parts and micro-chips can be seen.  It has been
 re-activated and is ready to accept vocal command programming.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 T 24132

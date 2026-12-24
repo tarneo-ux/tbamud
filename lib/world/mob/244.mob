@@ -8,8 +8,8 @@ his brother Joe sits on the other side of the door.  Fred doesn't look too
 friendly.
 ~
 231498 0 0 0 16 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -4 -16 50d4+128 6d8+7
+300 2500
 8 8 1
 BareHandAttack: 13
 Str: 16
@@ -27,8 +27,8 @@ his brother Fred sits on the other side of the door.  Joe doesn't look too
 friendly.
 ~
 231498 0 0 0 16 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -4 -16 50d4+128 6d8+7
+300 2500
 8 8 1
 BareHandAttack: 13
 Str: 16

@@ -7,8 +7,8 @@ A chimpanzee is standing here.
 
 ~
 200 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 E
 #25101
@@ -20,8 +20,8 @@ A chimpanzee is standing here.
 
 ~
 200 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #25102
@@ -33,8 +33,8 @@ A regal looking Orangutan is standing here.
 intelligent.
 ~
 200 0 0 0 0 0 0 0 -350 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 4 -6 31d4+81 4d6+9
+190 1550
 8 8 1
 BareHandAttack: 5
 Str: 12
@@ -51,8 +51,8 @@ A savage Gorilla soldier is here, looking for something to kill.
 Don't mess with them!
 ~
 72 0 0 0 0 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 3 -7 33d4+86 4d8+6
+200 1650
 8 8 1
 BareHandAttack: 12
 Str: 12
@@ -69,8 +69,8 @@ A Gorilla Hunter is here, looking for something to kill.
 for the ape scientists to use in experiments.
 ~
 72 0 0 0 0 0 0 0 -500 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 2 -8 35d4+91 4d8+8
+210 1750
 8 8 1
 BareHandAttack: 12
 Str: 12
@@ -86,8 +86,8 @@ A small Ape Child is standing here.
    Ape children are stupid and weak.  Perfect for killing!
 ~
 200 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #25106
@@ -99,8 +99,8 @@ A wild human is here, eyeing you nervously.
 by the apes.
 ~
 76 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #25107
@@ -112,8 +112,8 @@ A caged human is here, eyeing you nervously.
 by apes.  Captivity has made these humans weaker than the wild ones.
 ~
 10 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #25108
@@ -125,8 +125,8 @@ Ursus, the Gorilla Captain, is glaring at you.
 strong.  Picking a fight with him would surely result in death!
 ~
 141384 0 0 0 0 0 0 0 -500 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 4 -8 36d4+93 4d8+6
+220 1800
 8 8 1
 BareHandAttack: 6
 Str: 17
@@ -143,8 +143,8 @@ Dr. Zaius, the ruler of Ape Village, is standing here.
 dominated by man, but he doesn't like to share information.
 ~
 8392 0 0 0 0 0 0 0 -200 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 4 -8 35d4+91 4d8+6
+210 1750
 8 8 1
 BareHandAttack: 7
 Str: 16
@@ -161,8 +161,8 @@ Cornelius the chimpanzee is standing here.
 other apes.
 ~
 8264 0 0 0 0 0 0 0 200 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 4 -7 33d4+86 4d8+5
+200 1650
 8 8 1
 BareHandAttack: 7
 Str: 15
@@ -180,8 +180,8 @@ speak.  Although she doesn't know it, she performs evil operations with Dr.
 Zaius.
 ~
 8202 0 0 0 0 0 0 0 200 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 5 -6 31d4+81 4d6+8
+190 1550
 8 8 2
 BareHandAttack: 8
 Str: 15
@@ -199,8 +199,8 @@ past.  For some reason, they have developed an intelligence and are able to
 move around.  Beware!
 ~
 76 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 2 -8 36d4+93 4d8+8
+220 1800
 8 8 1
 BareHandAttack: 5
 Str: 12
@@ -218,8 +218,8 @@ hairy apes touching one of mankind's last relics.  He's an avid steroid user,
 so he's pretty tough.
 ~
 34830 0 0 0 0 0 0 0 -600 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 3 -8 36d4+93 4d8+7
+220 1800
 8 8 1
 BareHandAttack: 9
 Str: 15
@@ -235,8 +235,8 @@ An ape shopkeeper is here, staring at you.
    This ape likes to buy and sell stuff.  He has a very short temper.
 ~
 141322 0 0 0 16 0 0 0 -300 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 $

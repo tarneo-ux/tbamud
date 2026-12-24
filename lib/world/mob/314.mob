@@ -8,8 +8,8 @@ curved dagger held high to his God.  He sporadically mumbles words, garbled
 phrases or prayers which may or may not have meaning.
 ~
 4106 0 0 0 0 0 0 0 -200 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+55 -9 -18 55d4+141 6d8+14
+340 2750
 8 8 1
 E
 #31401
@@ -22,8 +22,8 @@ jerkin.  He never seems to lose sight of the blade which is raised high by
 X'Raantra in anticipation of the next kill.
 ~
 10 0 0 0 0 0 0 0 -500 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #31402
@@ -35,8 +35,8 @@ A man is slouched against the wall, badly bleeding and broken.
 obviously must have as he is trying to speak to you.
 ~
 10 0 0 0 0 0 0 0 200 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 1 1 1
 E
 #31403
@@ -48,8 +48,8 @@ An elf is curled up at the fountain's base, retching and vomiting terribly.
 you to help him, somehow help him.
 ~
 10 0 0 0 0 0 0 0 500 E
-15 15 1 3d3+150 2d2+2
-150 22500
+25 6 -4 25d4+66 3d8+6
+150 1250
 6 6 1
 E
 #31404
@@ -61,8 +61,8 @@ A woman walks with a very deliberate gait across the courtyard.
 afraid of prying eyes.  It is certainly a gesture of fear or discomfort.
 ~
 2120 0 0 0 0 0 0 0 -200 E
-16 15 0 3d3+160 2d2+2
-160 25600
+26 6 -5 26d4+68 3d8+7
+160 1300
 8 8 2
 E
 #31405
@@ -74,8 +74,8 @@ A man lies on the floor, stretched out on a raggedy blanket.
 talk about the smell.
 ~
 10 0 0 0 0 0 0 0 -200 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #31406
@@ -87,8 +87,8 @@ A terrified child lies huddled in a corner, squinting against your light.
 bruises.  He couldn't be much more than ten or eleven years old.
 ~
 74 0 0 0 0 0 0 0 400 E
-12 16 2 2d2+120 2d2+2
-120 14400
+20 8 -2 20d4+53 3d6+6
+120 1000
 6 6 1
 E
 #31407
@@ -101,8 +101,8 @@ son's body, stroking the blood matted hair back from the cold, lifeless ears.
 
 ~
 10 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #31408
@@ -113,8 +113,8 @@ A rat scurries past, its feet clicking on the stone floor.
    It looks very much like your every day typical disgusting rat.
 ~
 72 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 0
 E
 #31409
@@ -127,8 +127,8 @@ task which has raised him in the ranks of X'Raantra's Chosen, is to go out and
 Select the next of the Chosen.  It is quite an honor.
 ~
 88 0 0 0 0 0 0 0 -700 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+52 -7 -16 52d4+133 6d8+11
+310 2600
 8 8 1
 E
 #31410
@@ -140,8 +140,8 @@ A man stands near the doorway, a hideous sneer on his face.
 and uncrosses his arms, readying his whip.
 ~
 42 0 0 0 0 0 0 0 -900 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 1
 E
 #31411
@@ -154,8 +154,8 @@ glance.  He is covered in dirt and grime and has a few pussing welts on his
 face and hands.
 ~
 10 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #31412
@@ -168,8 +168,8 @@ words that mean nothing.  They are the words of one who is delusioned beyond
 regainment of full mental faculties.
 ~
 72 0 0 0 0 0 0 0 -300 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 E
 #31413
@@ -181,8 +181,8 @@ One of X'Raantra's Believers hides in the shadows.
 
 ~
 10 0 0 0 0 0 0 0 -500 E
-24 12 -4 4d4+240 4d4+4
-240 57600
+40 -2 -11 40d4+103 5d8+8
+240 2000
 8 8 2
 E
 #31414
@@ -194,8 +194,8 @@ A bat dive bombs you, coming inches from your head!
 matter, just aim for the blackish-brown blur.
 ~
 104 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
-130 16900
+21 8 -2 21d4+56 3d6+6
+130 1050
 8 8 0
 BareHandAttack: 4
 E
@@ -208,8 +208,8 @@ A small, hairy spider moves across the ground before you.
 it is a spider, nonetheless, and is disgusting and wrong.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 4
 E
@@ -223,8 +223,8 @@ drool running from the left corner of his mouth.  His eyes hold a faraway,
 dazed look in them.
 ~
 72 0 0 0 0 0 0 0 -600 E
-21 13 -2 4d4+210 3d3+3
-210 44100
+35 1 -8 35d4+91 4d8+9
+210 1750
 8 8 1
 E
 #31417
@@ -235,8 +235,8 @@ A man in warrior's traveling garb lies upon the floor, looking very surprised to
    Looks like he was catching a nap where he thought he might be safe.
 ~
 14 0 0 0 0 0 0 0 400 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+53 -8 -17 53d4+136 6d8+12
+320 2650
 8 8 1
 E
 #31418
@@ -248,8 +248,8 @@ A humanoid is hunched over the corpse, hands and face dripping with blood.
 you.  It goes back to its feast without another glance.
 ~
 10 0 0 0 0 0 0 0 -800 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 0
 BareHandAttack: 8
 E
@@ -262,8 +262,8 @@ A Believer stands menacingly over the boy, a look of glee on his face.
 reason for living.  Indeed, it may be from the look of the boy's back.
 ~
 10 0 0 0 0 0 0 0 -900 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31420
@@ -275,8 +275,8 @@ A screeching boy is thrown face down over a desk, his shirt torn off, blood ever
 across the boy's back are many and deep.
 ~
 10 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 $

@@ -186,7 +186,7 @@ a heraldry sword~
 A sword marked with the insignia of a noble house is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 3 3
+1 2 3 3
 10 800 0 0
 E
 sword heraldry~
@@ -199,7 +199,7 @@ a mithril dagger~
 A shining mithril dagger lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 5 8 11
+1 5 8 11
 1 500 0 0
 E
 dagger mithril~
@@ -363,7 +363,7 @@ a thin fencing foil~
 A gallant rapier of silver is lying here.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
-0 6 3 3
+1 6 3 3
 10 100 0 0
 E
 foil fencing rapier~

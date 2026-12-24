@@ -190,7 +190,7 @@ a dagger~
 A dagger with a long thin blade is here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 10 0 0 0
 #321
 sword small~
@@ -198,7 +198,7 @@ a small sword~
 A small sword lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+1 1 6 11
 3 60 0 0 0
 E
 inscription~
@@ -214,7 +214,7 @@ a long sword~
 A long sword has been left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 8 600 0 0 0
 #323
 club wooden~
@@ -230,7 +230,7 @@ a warhammer~
 A medium sized warhammer is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 5 7
+3 1 5 7
 6 50 0 0 0
 #325
 flail large~

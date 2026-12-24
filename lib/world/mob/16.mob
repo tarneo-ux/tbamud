@@ -6,8 +6,8 @@ A dirty serf shuffles along here.
    The serf is in rags, he smells, and you actually think you can see lice on him.
 ~
 72 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 BareHandAttack: 8
 E
@@ -20,8 +20,8 @@ A squire is on an errand from his lord.
 clothes and aspires to some day earning the right to be knighted.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 11
 E
@@ -34,8 +34,8 @@ Sir Benlad slaps you with his gauntlet and challenges you!
 normal weaponry.  He bears a huge battle axe.
 ~
 65608 0 0 0 80 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 9
 E
@@ -47,8 +47,8 @@ Sir Galahad, paragon of chivalry, bastard of Lancelot & Elane, stands here.
    Sir Galahad is dressed all in white armor and walks with pride.
 ~
 65608 0 0 0 80 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 12
 E
@@ -62,8 +62,8 @@ many colors.  He anxiously awaits an opportunity to help a damsel in distress.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 13
 E
@@ -76,8 +76,8 @@ Sir Garlon, the invisible knight, is waiting here.
 power by the witch of the fens for the furtherment of evil.
 ~
 72 0 0 0 84 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 11 -3 23d4+61 3d8+1
+140 1150
 8 8 1
 BareHandAttack: 9
 Str: 18
@@ -94,8 +94,8 @@ Sir Gawaine, the strong, is on a mission of vengeance!
 wears his famous horned helm.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 6
 E
@@ -109,8 +109,8 @@ earth colored robe and bears a twisted staff.  His flowing white beard offsets
 his rosy cheeks and sparkling blue eyes.
 ~
 65546 0 0 0 80 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 7
 E
@@ -124,8 +124,8 @@ Beast for generations and asks if you have seen it.  Pellinore is just past
 middle age, though he is still a stout fighter.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 13
 E
@@ -138,8 +138,8 @@ Sir Tristram smirks at you.
 Lancelot in his skill of arms.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 10
 E
@@ -152,8 +152,8 @@ An boy in golden armor gives you an elfin laugh and strikes with his spear!
 and his unholy spear.
 ~
 41032 0 0 0 1572944 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 11
 E
@@ -167,8 +167,8 @@ white cape and carries a spiked ball and chain.  He hefts his weapon and grins
 at you.
 ~
 2120 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 5
 E
@@ -182,8 +182,8 @@ his hands while juggling a set of knives.  You get the impression that he could
 handle himself well in a fight.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 12
 E
@@ -196,8 +196,8 @@ A knight with a wolf helm cackles with glee!
 a man, and his eyes dart left and right.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 7
 E
@@ -211,8 +211,8 @@ stocky man.  His ruby armor is shimmering in the sunlight, and he wears the
 silken red favor of Galenvine on his sleeve.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #1615
@@ -225,8 +225,8 @@ adorn him in the form of chains, and a rather heavy looking purse.  He seems
 intent on going somewhere.
 ~
 76 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -239,8 +239,8 @@ A brightly clothed merchant hawks his goods to you!
 
 ~
 76 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 10
 E
@@ -252,8 +252,8 @@ A servant is rushing by.
    The servant has a plate of hot food that looks delicious.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -269,8 +269,8 @@ items.  However his hold has slipped a few times, enabling the demon to give out
 a few artifacts to encourage the downfall of Camelot.
 ~
 72 0 0 0 8 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 0
 BareHandAttack: 8
 E
@@ -283,8 +283,8 @@ Iron Jack, the armorer of Camelot, is here.
 arms.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 6
 E
@@ -297,8 +297,8 @@ Persante of Inde is here, marshalling the troops of Camelot.
 is mounted on a fine charger, and is waving his blue pennant.
 ~
 65608 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 12
 E
@@ -311,8 +311,8 @@ Dodinas le Savage is here, holding a wicked looking sword!
 challenge him.  He is mounted atop his famed steed, Rue.
 ~
 65608 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 3
 E
@@ -325,8 +325,8 @@ Lionel, the knight, staggers past.
 is going to fall.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #1623
@@ -338,8 +338,8 @@ Gaheris, Gawaine's brother, is here.
 looking for someone to take it out on.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 10
 E
@@ -352,8 +352,8 @@ A crow cocks its head sideways, staring at you inquiringly.
 intelligence.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 8
 E
@@ -366,8 +366,8 @@ A toad is hopping around on the floor.
 large.
 ~
 10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 E
 #1626
@@ -379,8 +379,8 @@ A cat rubs up against your leg, shedding half its fur on you.
 dangerous.  It is the largest cat you have ever seen.
 ~
 10 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 8
 E
@@ -393,8 +393,8 @@ Master Bleise is here paging through some books.
 up when you enter.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #1628
@@ -405,8 +405,8 @@ A fat cook is walking around with a spoons tasting all the food.
    She must weigh over 200 pounds.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 8
 E
@@ -418,8 +418,8 @@ A guard is standing a sharp watch.
    He seems to be suspicious of everyone.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 6
 E
@@ -431,8 +431,8 @@ An archer is dying here.
    He looks like he'll die any minute now.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 12
 E
@@ -444,8 +444,8 @@ An infantryman is dying here.
    He looks to be almost dead.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 7
 E
@@ -458,8 +458,8 @@ A knight is slowly bleeding to death.
 he'll last much longer.
 ~
 2058 0 0 0 80 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 BareHandAttack: 13
 E
@@ -472,8 +472,8 @@ A wolf is chewing on something.  It looks like... someone's arm!
 hungry.
 ~
 65608 0 0 0 524304 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 BareHandAttack: 4
 E
@@ -485,8 +485,8 @@ A long necked, lion pawed, spotted creature is here gnawing on a femur.
    It looks hungry!
 ~
 106728 0 0 0 524308 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 4
 E
@@ -499,8 +499,8 @@ A damsel in distress is here, screaming for help!
 tied with her hands behind her back.  Her courtly gown is soiled and tattered.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 4
 E

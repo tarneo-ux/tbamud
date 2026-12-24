@@ -11,8 +11,8 @@ as you look at him as if to ask what you want from him, better not waist his
 time.
 ~
 26714 0 0 0 120 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 BareHandAttack: 8
 E
@@ -26,8 +26,8 @@ up sand and dust as it goes.  There looks to be a human face within the tiny
 storm.
 ~
 65612 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 0
 BareHandAttack: 12
 E
@@ -41,8 +41,8 @@ hide under.  Looks like you wouldn't want it to get a good hold of you with
 those pincers.
 ~
 2136 0 0 0 64 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 9
 E
@@ -57,8 +57,8 @@ create this thing.  The fiendish face of the monster grins demonically at you.
 
 ~
 10312 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 10
 E
@@ -75,8 +75,8 @@ long if it is sleeping..  You might be able to get passed it.  What a guardian!
 
 ~
 18526 0 0 0 120 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 BareHandAttack: 4
 E
@@ -89,8 +89,8 @@ A working class wyvern walks these streets without fear.
 you and dismisses you as soon as it does.  How pathetic you are.
 ~
 2124 0 0 0 0 0 0 0 -200 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 8
 E
@@ -104,8 +104,8 @@ so young that its scales are still shiny from birth.  The baby wyvern looks back
 at you with curiosity, who is this strange being?
 ~
 2252 0 0 0 0 0 0 0 -100 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 8
 E
@@ -120,8 +120,8 @@ dull red scales glint faintly in the light and his footsteps echo heavily over
 the voices of those of his lighter brethren.  A deadly opponent.
 ~
 59480 0 0 0 8256 0 0 0 -250 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 4
 E
@@ -137,8 +137,8 @@ possible danger to her.  A forked tung flickers in and out of her mouth tasting
 the air.
 ~
 22618 0 0 0 72 0 0 0 -350 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 BareHandAttack: 8
 E
@@ -153,8 +153,8 @@ Though he says nothing the 15 foot long reptile conveys a feeling of great
 arrogance and disdain.  He must be very important.
 ~
 26700 0 0 0 8248 0 0 0 -400 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 BareHandAttack: 4
 E
@@ -170,8 +170,8 @@ folded across his back.  His eyes pass serenely over you and the rest of the
 room.  You represent no threat to such a creature.
 ~
 256090 0 0 0 8312 0 0 0 -500 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 8
 E
@@ -185,8 +185,8 @@ at you carefully to make sure you don't try to walk off with anything from his
 shop.
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 12
 E
@@ -200,8 +200,8 @@ other.  He watches you with interest.  Wonder if he's hungry or looking for
 business?
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 2
 BareHandAttack: 8
 E
@@ -214,8 +214,8 @@ A wyvern is here checking over his goods.
 There is a shrewd look in his eye.  Looks like he drives a hard bargain.
 ~
 190686 0 0 0 8440 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 8
 E
@@ -228,8 +228,8 @@ A huge wyvern is here sharpening his claws.
 back.  It's a good thing he's selling weapons and not using them...  On you.
 ~
 256094 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 3
 E
@@ -242,8 +242,8 @@ A wyvern is here tanning some hides.
 Wonder if she wants your hide too?
 ~
 256078 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 2
 BareHandAttack: 4
 E
@@ -256,8 +256,8 @@ A big wyvern is here selling his home cooked meals.
 other hand maybe he's had a few too many of his customers.
 ~
 190686 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 8
 E
@@ -271,8 +271,8 @@ that a smile on his face?  Or is he just thinking of how much he can charge you?
 
 ~
 190670 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
-220 48400
+36 1 -8 36d4+93 4d8+9
+220 1800
 8 8 1
 BareHandAttack: 4
 E

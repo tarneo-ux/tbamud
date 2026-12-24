@@ -349,8 +349,9 @@ ASPELL(spell_identify)
 		GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 1) == 1 ? "" : "s", GET_OBJ_VAL(obj, 2));
       break;
     case ITEM_WEAPON:
-      send_to_char(ch, "Damage Dice is '%dD%d' for an average per-round damage of %.1f.\r\n",
-		GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2), ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1));
+      send_to_char(ch, "Damage Dice is '%dD%d' for an average damage of %.1f. Critical %s.\r\n",
+		GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2), ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1),
+		crit_type_name(GET_OBJ_VAL(obj, 0)));
       break;
     case ITEM_ARMOR:
       send_to_char(ch, "Armor bonus is %+d\r\n", GET_OBJ_VAL(obj, 0));

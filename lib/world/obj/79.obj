@@ -73,7 +73,7 @@ a plain dagger~
 A long black, but very plain, dagger rests here.~
 ~
 5 dfhn 0 0 0 an 0 0 0 0 0 0 0
-0 5 3 11
+1 5 3 11
 3 650 150 0
 A
 18 -3
@@ -118,7 +118,7 @@ a huge bastard sword~
 There is a huge bastard sword here.~
 ~
 5 gklmn 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+1 2 8 3
 18 170 80 0
 E
 bastard sword~
@@ -161,7 +161,7 @@ a two-handed sword~
 On the floor rests a enormous two-handed sword.~
 ~
 5 gjkm 0 0 0 an 0 0 0 0 0 0 0
-0 3 6 3
+1 3 6 3
 22 350 350 0
 E
 two-handed sword~

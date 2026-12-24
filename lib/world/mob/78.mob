@@ -7,8 +7,8 @@ An elven lass stands here, humming to herself.
 quietly to herself.
 ~
 200 0 0 0 0 0 0 0 900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #7802
@@ -20,8 +20,8 @@ The baker Stamnell stands here smiling.
 of flour in it, but he doesn't seem to mind.
 ~
 147466 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 1
 E
 #7803
@@ -33,8 +33,8 @@ Vhispera stands here busily counting her stock.
 plain to look at but she smiles at you warmly.
 ~
 147466 0 0 0 0 0 0 0 700 E
-14 16 1 2d2+140 2d2+2
-140 19600
+23 7 -3 23d4+61 3d8+5
+140 1150
 8 8 2
 E
 #7804
@@ -47,8 +47,8 @@ lies messily on his head and he has clothes that looks like they have seen
 better days.
 ~
 200 0 0 0 0 0 0 0 750 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 13
 E
@@ -64,8 +64,8 @@ guard off hand, but the small patch sewn on his right arm sleeve denotes his
 profession.  His eyes are darting about on constant watch for trouble.
 ~
 6216 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 7
 E
@@ -79,8 +79,8 @@ entertain.  His ratty clothes shed dust with every movement as he goes about his
 way.
 ~
 8264 0 0 0 0 0 0 0 600 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 7
 E
@@ -93,8 +93,8 @@ An elven gardner stands here, grumbling to himself.
 his way.
 ~
 84040 0 0 0 0 0 0 0 900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 13
 E
@@ -106,8 +106,8 @@ A human servant stands here.
    She looks just like you would expect a servant to look like.
 ~
 164040 0 0 0 0 0 0 0 200 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 2
 E
 #7809
@@ -119,8 +119,8 @@ A husky hunter stands here, bragging of his last kill.
 blood from his constant hunting.
 ~
 254024 0 0 0 0 0 0 0 -100 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 BareHandAttack: 7
 E
@@ -133,8 +133,8 @@ The elven healer hurries about.
 Maybe she will have enough time to teach you.
 ~
 81992 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 $

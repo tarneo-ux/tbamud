@@ -8,8 +8,8 @@ song for any to hear.  Now and again it appears to lean and breathe deeply the
 scents of the nearby blossoms.
 ~
 188430 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 1
 E
@@ -24,8 +24,8 @@ you look on, he wanders around, digging holes in the carefully maintained lawn.
 
 ~
 16526 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 16 6 4d4+12 1d6+2
+30 200
 8 8 1
 BareHandAttack: 13
 Str: 8
@@ -45,8 +45,8 @@ you watch, she trots around the path, uprooting flowers violently from the
 ground.
 ~
 16398 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 4
 E
@@ -62,8 +62,8 @@ but intent on his job nonetheless.  His russet hair is in a bit of a disarray
 and his fingers are stained with iron polish.
 ~
 16398 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 7
 E
@@ -79,8 +79,8 @@ with grave-dirt and sweat, testimony to the amount of work required to avoid
 honest labor.
 ~
 16526 0 0 0 524288 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 19 6 4d4+12 1d6+-1
+30 200
 8 8 1
 BareHandAttack: 13
 Str: 15
@@ -99,8 +99,8 @@ redstone grave marker.  His arms flail about wildly as he screams and shouts at
 the unhearing tomb.
 ~
 16394 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 T 7405
@@ -114,8 +114,8 @@ stress and sadness.  Tears slide slowly down her cheeks as she cries selflessly
 for the loss of her poor, sweet child.
 ~
 16394 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 T 7406
@@ -129,8 +129,8 @@ or polishing marble statues.  His face is set and he keeps his attention to his
 duties, ignoring the passing mourners.
 ~
 76 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 13
 E
@@ -144,8 +144,8 @@ woman looks briefly over at a couple empty plots and sinks deep into thought.
 In time, she turns and moves on in search of another plot.
 ~
 16584 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 BareHandAttack: 8
 E
@@ -161,8 +161,8 @@ responsibility he takes very seriously.  With a loud bark, he scares a young man
 off the soft grass.
 ~
 16398 0 0 0 80 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 BareHandAttack: 7
 E
@@ -177,8 +177,8 @@ owl is fairly sedate and unconcerned with its surroundings.  A thin leather
 thong is wrapped around one leg, apparently for carrying messages.
 ~
 81930 0 0 0 65536 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 5 5 0
 BareHandAttack: 8
 E
@@ -193,8 +193,8 @@ nearby.  While you look on, she pokes at the pigeons roosting on the crypt here
 with a long, ashwood staff.
 ~
 16394 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 T 7411
@@ -209,8 +209,8 @@ to be here to grieve a friend or family member.  His eyes dart back and forth as
 he lurks here, watching everyone.
 ~
 14 0 0 0 1572864 0 0 0 -250 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 18 6 4d4+12 1d6+0
+30 200
 8 8 1
 Str: 12
 Dex: 17
@@ -228,8 +228,8 @@ moving about as no corpse was meant to do and it is covered in huge, weeping
 wounds and crisp, blackened skin.  Even its armor is seared and burned.
 ~
 188426 0 0 0 1024 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 21 6 4d4+12 1d6+-3
+30 200
 8 8 0
 BareHandAttack: 8
 Str: 18
@@ -248,8 +248,8 @@ society and much loved by the people of the realm.  Now, however, the shade
 seems more a forgotten past than legend made to live again.
 ~
 81946 0 0 0 1024 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #7415
@@ -262,8 +262,8 @@ rags of the great Lord Mycea.  Rather than eyes, twin orbs of glowing greenish
 light rest inside the sockets of his skull.
 ~
 188426 0 0 0 1024 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #7416
@@ -277,8 +277,8 @@ thoroughly dead, the ghost is having some time adjusting to its new
 circumstances.
 ~
 123146 0 0 0 8192 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 BareHandAttack: 4
 E
@@ -291,8 +291,8 @@ A mourner, dressed all in black, wanders around consumed by grief.
 turns away before you can get a really good look.
 ~
 204 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 T 7417

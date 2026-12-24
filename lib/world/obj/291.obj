@@ -65,7 +65,7 @@ the Horseman's scimitar~
 A night black scimitar.~
 ~
 5 bgn 0 0 0 an 0 0 0 0 0 0 0
-0 8 5 3
+2 8 5 3
 10 250 0 20
 E
 black horseman scimitar~
@@ -223,7 +223,7 @@ the Key of A Sharp~
 The Key of A sharp is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 15 3
+1 3 15 3
 20 100 0 0
 #29132
 key B~

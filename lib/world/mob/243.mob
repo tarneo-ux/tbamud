@@ -7,8 +7,8 @@ A cold frost demon is staring at you.
 their enemies to death.  Be careful!
 ~
 135244 0 0 0 0 0 0 0 -800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 14 1 16d4+43 2d8+1
+100 800
 8 8 1
 BareHandAttack: 5
 Str: 16
@@ -26,8 +26,8 @@ skeleton's spine has been arched over, one of his arms is missing, and part of
 another skull has grown out of his shoulder.  Scary!
 ~
 204 0 0 0 0 0 0 0 -400 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 14 3 11d4+31 2d6+2
+70 550
 8 8 1
 BareHandAttack: 6
 Str: 12
@@ -45,8 +45,8 @@ a cat, and is only about one foot tall.  It looks quite weak.  This can't be
 real, can it?
 ~
 182286 0 0 0 0 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 15 1 16d4+43 2d8+0
+100 800
 8 8 1
 BareHandAttack: 8
 Str: 18
@@ -64,8 +64,8 @@ zooms down the hill.  Skiers like this often get into fights with the
 snowboarders.
 ~
 200 0 0 0 0 0 0 0 0 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 15 1 13d4+36 2d6+1
+80 650
 8 8 1
 BareHandAttack: 7
 Str: 16
@@ -82,8 +82,8 @@ A scuzzy looking snowboarder is standing here, smoking pot.
 they can have an easy place to sell drugs.
 ~
 200 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 14 0 15d4+41 2d8+1
+90 750
 8 8 1
 BareHandAttack: 7
 Str: 16
@@ -101,8 +101,8 @@ and beards, and they're fairly fat too.  Your typical grandmother character.
 
 ~
 188554 0 0 0 0 0 0 0 350 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 16 0 15d4+41 2d8+-1
+90 750
 8 8 1
 Str: 20
 Dex: 20
@@ -118,8 +118,8 @@ An annoying ski salesman is ready to sell you something.
 pair of skis, he's blabbing on his cell phone with another customer.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #24307
@@ -132,8 +132,8 @@ guys are supposed to be close relatives of another legendary species, bigfoot.
 
 ~
 256046 0 0 0 0 0 0 0 0 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 14 0 15d4+41 2d8+1
+90 750
 8 8 1
 BareHandAttack: 7
 Str: 17
@@ -151,8 +151,8 @@ spend their days skiing on the hill.  They get paid for it too!  Man, what a
 hard life.
 ~
 239642 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 $

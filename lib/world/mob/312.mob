@@ -12,8 +12,8 @@ prosecuted, and so he set about protecting them and their awful home as best he
 could.
 ~
 6232 0 0 0 65536 0 0 0 800 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+50 -7 -16 50d4+128 6d8+10
+300 2500
 8 8 1
 E
 #31201
@@ -26,8 +26,8 @@ down at his hands, you see that two of his fingers are missing.  This man is a
 leper!
 ~
 10 0 0 0 0 0 0 0 700 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #31202
@@ -39,8 +39,8 @@ A wild old hermit begins screaming "GET OUT OF MY TREE!!!" as soon as you enter.
 affect from his leprosy.
 ~
 42 0 0 0 0 0 0 0 100 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #31203
@@ -53,8 +53,8 @@ appears to be sizing you up in proportion to a dinner plate does not give much
 time for admiration, though.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 2
 E
 #31204
@@ -67,8 +67,8 @@ he is going.  In fact - it doesn't even appear that he looks straight ahead, so
 mechanical is his gait.
 ~
 8264 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 #31205
@@ -81,8 +81,8 @@ swathed from head to toe in wet bandages which soak up most of the festering
 wounds all over her body.
 ~
 72 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 2
 E
 #31206
@@ -94,8 +94,8 @@ A terribly diseased man stands at the fence to the pen, gripping the rail.
 with the occasional spittle dripping down his chin.
 ~
 10 0 0 0 0 0 0 0 200 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 8 8 1
 E
 #31207
@@ -107,8 +107,8 @@ An awfully disfigured woman walks through the camp, head down.
 wanders this small area in hopelessness.
 ~
 72 0 0 0 0 0 0 0 300 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 2
 E
 #31208
@@ -120,8 +120,8 @@ Tomm Walker strides about the community, encouraging faith in the Gods.
 find absolution and be heals through divine power.
 ~
 72 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 1
 E
 #31209
@@ -133,8 +133,8 @@ A dying leper lies amid stained sheets and cloths, gasping his last breathes.
 it is a wonder why he has not been thrown to the Sternal Flame as of yet.
 ~
 10 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31210
@@ -146,8 +146,8 @@ A boa constrictor lazily unwinds from a tree branch, eyeing you thoughtfully.
 now.  It might be a good idea to sort of back up - real slow-like.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #31211
@@ -159,8 +159,8 @@ A wild boar snorts a couple of times and then lowers its tusks.
 thumb for wild boars...
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #31212
@@ -173,8 +173,8 @@ Most of their extremities are numbed or missing, making it easy to receive a
 wound without noticing it.
 ~
 72 0 0 0 0 0 0 0 200 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 #31213
@@ -188,8 +188,8 @@ garden is the area's main source and backup for foodstuffs when the Lord of
 Jareth runs into snags or delays in sending shipments.
 ~
 10 0 0 0 0 0 0 0 400 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+48 -5 -14 48d4+123 5d8+13
+290 2400
 8 8 2
 E
 #31215
@@ -201,8 +201,8 @@ A horribly scarred man kneels at the altar, praying feverishly.
 position of prayer and supplication.
 ~
 10 0 0 0 0 0 0 0 500 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+45 -4 -13 45d4+116 5d8+11
+270 2250
 5 5 1
 E
 #31216
@@ -215,8 +215,8 @@ itself, but the fact that he is a leper with pussy pustules all over his body
 is enough to make even the most stalwart of men retch in agony.
 ~
 104 0 0 0 131072 0 0 0 -200 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 1
 E
 #31217
@@ -228,8 +228,8 @@ A pathetic excise for a chicken clucks about half-heartedly.
 filth.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+42 -2 -11 42d4+108 5d8+9
+250 2100
 8 8 0
 E
 #31218
@@ -241,8 +241,8 @@ Dalgon walks about the village trying his best to remain productive for the comm
 only age can bring.  He is twenty-two.
 ~
 72 0 0 0 0 0 0 0 600 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+43 -3 -12 43d4+111 5d8+10
+260 2150
 8 8 1
 E
 #31219
@@ -254,8 +254,8 @@ A tall gangly man ambles through the area.
 respected by none.
 ~
 76 0 0 0 0 0 0 0 700 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+47 -4 -13 47d4+121 5d8+12
+280 2350
 8 8 1
 E
 $

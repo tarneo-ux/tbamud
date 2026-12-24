@@ -6,8 +6,8 @@ Goethe is here, staring blindly into space.
    Goethe exudes an aura of verbosity.
 ~
 188426 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 6 6 1
 E
 #27501
@@ -19,8 +19,8 @@ Harry the Hare Krishna is busy burning incense and singing.
 if he is a Hare Krishna.
 ~
 188426 0 0 0 0 0 0 0 900 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27502
@@ -33,8 +33,8 @@ unusual magic items.  When he looks at you, he doesn't seem to be completely
 there.
 ~
 188426 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27503
@@ -46,8 +46,8 @@ A policeman is here, walking his beat.
 one more respectable and honest than the on-duty policeman.
 ~
 2120 0 0 0 0 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27504
@@ -60,8 +60,8 @@ tends to look the other way.  He seems to be more interested in filling his
 belly with doughnuts than in protecting the city.
 ~
 2248 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27505
@@ -73,8 +73,8 @@ A mugger is thinking about taking your money or your life.
 Your money.  He'll do anything to get it too.
 ~
 76 0 0 0 0 0 0 0 -350 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #27506
@@ -86,8 +86,8 @@ A tourist is here, taking in the sights.
 caught in their line of sight.
 ~
 72 0 0 0 0 0 0 0 500 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 E
 #27507
@@ -99,8 +99,8 @@ Norm is drinking another beer.
 jolly fellow.
 ~
 26 0 0 0 0 0 0 0 800 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 6 6 1
 E
 #27508
@@ -112,8 +112,8 @@ Cliff is rattling off useless trivia.
 with reality and tends to be annoying--even to his friends.
 ~
 158 0 0 0 0 0 0 0 1000 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27509
@@ -124,8 +124,8 @@ Carla is waiting on tables.
    Carla splashes a drink in your face.
 ~
 76 0 0 0 0 0 0 0 -800 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 2
 E
 #27510
@@ -137,8 +137,8 @@ Woody is waiting to serve you a drink.
 city yet.
 ~
 188426 0 0 0 0 0 0 0 1000 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27511
@@ -151,8 +151,8 @@ helping the community.  Not a man to be trifled with, the Mayor is reputed to
 have ties with the mob kingpin -- Lucifer.
 ~
 72 0 0 0 0 0 0 0 -900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27512
@@ -164,8 +164,8 @@ Rebecca Howe is hurrying about making sure Cheers is in order.
 sexual frustrations and from attempting to keep Cheers in order.
 ~
 72 0 0 0 0 0 0 0 900 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 2
 E
 #27513
@@ -177,8 +177,8 @@ Sam is here, hitting on the women.
 the ladies, but often finds himself in sticky situations.
 ~
 72 0 0 0 0 0 0 0 900 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27514
@@ -190,8 +190,8 @@ Frasier is here psychoanalyzing patrons in the bar.
 people with their problems while creating his own.
 ~
 72 0 0 0 0 0 0 0 900 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27515
@@ -203,8 +203,8 @@ Lilith is sitting at the bar, keeping a watchful eye on Frasier.
 crazy, sexual goddess on the inside.
 ~
 74 0 0 0 0 0 0 0 900 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 6 6 2
 E
 #27516
@@ -216,8 +216,8 @@ Paul is here, drinking a beer.
 Cliff.
 ~
 88 0 0 0 0 0 0 0 800 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27517
@@ -229,8 +229,8 @@ An alley cat is looking for food.
 for food.
 ~
 138 0 0 0 0 0 0 0 0 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #27518
@@ -241,8 +241,8 @@ Pee Wee is doing something you would rather not like to know.
    Pee Wee is the owner of this peep show, so you'd better not piss him off.
 ~
 14 0 0 0 0 0 0 0 -500 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 6 6 1
 E
 #27519
@@ -254,8 +254,8 @@ A punk is here, deciding what color to spray paint your back.
 bucks.
 ~
 76 0 0 0 1048576 0 0 0 -400 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27520
@@ -266,8 +266,8 @@ A skinhead is here, looking for a punk to kill.
    Skinheads are mean and nasty...  Better not stare too long.
 ~
 76 0 0 0 0 0 0 0 -500 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #27521
@@ -278,8 +278,8 @@ A prostitute is soliciting you.
    When you look at her she says, 'Hey baby, wanna party?  '
 ~
 10 0 0 0 0 0 0 0 0 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 2
 E
 #27522
@@ -290,8 +290,8 @@ Jonathan Hill is here, welcoming his costumers.
    This is the evil bald-headed guy who runs Melville's.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27523
@@ -302,8 +302,8 @@ The Bishop is here, looking for a crime to solve.
    Da Da Deah (sorry for the bad sound effects)!  It's the Bishop!
 ~
 88 0 0 0 0 0 0 0 1000 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27524
@@ -315,8 +315,8 @@ A dockworker is busy moving crates.
 make you think twice about attacking him.
 ~
 76 0 0 0 0 0 0 0 500 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27525
@@ -328,8 +328,8 @@ A prostitute is here, looking for customers.
 you first laid eyes on, but is really just a female impersonator.
 ~
 76 0 0 0 0 0 0 0 -350 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27526
@@ -343,8 +343,8 @@ A pimp is busy counting his money to see if his women have been cheating him.
         but all my cash!
 ~
 76 0 0 0 0 0 0 0 -700 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27527
@@ -356,8 +356,8 @@ A Raiders' lineman is here hunting for the ball.
 outstanding abilities.
 ~
 76 0 0 0 0 0 0 0 -700 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27528
@@ -369,8 +369,8 @@ A Warriors' lineman is here hunting for the ball.
 outstanding abilities.
 ~
 76 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27529
@@ -382,8 +382,8 @@ A Raiders' receiver is here running a pattern.
 powerful.
 ~
 76 0 0 0 0 0 0 0 -700 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27530
@@ -395,8 +395,8 @@ A Warriors' receiver is here running a pattern.
 powerful.
 ~
 76 0 0 0 0 0 0 0 700 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27531
@@ -409,8 +409,8 @@ However, he is also very large and powerful, so be careful when tangling with
 him.
 ~
 76 0 0 0 0 0 0 0 -700 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27532
@@ -423,8 +423,8 @@ However, he is also very large and powerful, so be careful when tangling with
 him.
 ~
 76 0 0 0 0 0 0 0 700 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27533
@@ -436,8 +436,8 @@ A Raiders' thrower, attempting a pass.
 for an arm.  He can also hold his own when hitting with the big boys.
 ~
 76 0 0 0 0 0 0 0 -700 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27534
@@ -449,8 +449,8 @@ A Warriors' thrower, attempting a pass.
 for an arm.  He can also hold his own when hitting with the big boys.
 ~
 76 0 0 0 0 0 0 0 700 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27535
@@ -462,8 +462,8 @@ A fierce Raiders' blitzer, waiting to tear someone limb from limb.
 player on the bloodbowl field.
 ~
 14 0 0 0 0 0 0 0 -800 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27536
@@ -475,8 +475,8 @@ A fierce Warriors' blitzer, waiting to tear someone limb from limb.
 player on the bloodbowl field.
 ~
 76 0 0 0 0 0 0 0 800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27537
@@ -487,8 +487,8 @@ A loyal fan is here enjoying the game.
    Your average sports fan, who attends a game now and then.
 ~
 72 0 0 0 0 0 0 0 1000 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 1
 E
 #27538
@@ -499,8 +499,8 @@ A child is here, wandering around.
    Awww, how cute!!!
 ~
 72 0 0 0 0 0 0 0 1000 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27539
@@ -511,8 +511,8 @@ A vendor is here peddling his goods.
    A merchant with a variety of goods, with nothing you particularly need.
 ~
 76 0 0 0 0 0 0 0 700 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27540
@@ -523,8 +523,8 @@ A construction worker is here on his break.
    A strong, dirty, harsh-talking construction worker.
 ~
 10 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27541
@@ -535,8 +535,8 @@ A drunk, rowdy fan is here, making an ass of himself.
    Sit down, sit down, sit down, sit down -- sit down you're rocking the boat.
 ~
 72 0 0 0 0 0 0 0 -400 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27542
@@ -547,8 +547,8 @@ A Security Guard is here, attempting to maintain order.
    Not as efficient as a police officer, but then not as expensive either.
 ~
 10 0 0 0 0 0 0 0 800 E
-8 18 5 1d1+80 1d2+1
-80 6400
+13 12 1 13d4+36 2d6+4
+80 650
 8 8 1
 E
 #27544
@@ -561,8 +561,8 @@ fires in his day than he's actually extinguished.  Just another sad example of
 nepotism in today's world!
 ~
 76 0 0 0 16 0 0 0 350 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27545
@@ -575,8 +575,8 @@ somewhere, so they wound up here.  Obviously, it is a very cushy job because
 there are no real fires in New Sparta.
 ~
 72 0 0 0 0 0 0 0 500 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27546
@@ -588,8 +588,8 @@ A whore is looking for customers.
 why she is always busy with punks and skinheads.
 ~
 10 0 0 0 0 0 0 0 -400 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 5 5 2
 E
 #27547
@@ -601,8 +601,8 @@ A minor throat is busy doing homework.
 will do anything for a good grade or to keep a good man down.
 ~
 76 0 0 0 1048576 0 0 0 -1000 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27548
@@ -614,8 +614,8 @@ A throat is here, looking for someone's notes to steal.
 desperate for a good grade.
 ~
 76 0 0 0 1048592 0 0 0 -1000 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27549
@@ -627,8 +627,8 @@ A major throat is busy hiding all the science reference books.
 dignity.
 ~
 76 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #27550
@@ -640,8 +640,8 @@ A senior throat is burning all the useful books.
 slavery for a good grade.
 ~
 76 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #27551
@@ -653,8 +653,8 @@ The master throat is here, trying to break into the school records.
 morals or self dignity.  Watch out, its' eyeing your stuff right now!
 ~
 14 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 0
 E
 #27552
@@ -669,8 +669,8 @@ not always matched by their brains (unfortunately for them, but lucky for YOU!!
 hours.
 ~
 154 0 0 0 0 0 0 0 1000 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 2
 E
 #27553
@@ -684,8 +684,8 @@ daydream and notice that she is frowning at you, as she does not appreciate
 people undressing her with their eyes.
 ~
 10 0 0 0 0 0 0 0 1000 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #27554
@@ -699,8 +699,8 @@ have to do his job without the services of Batman.  Unfortunately for you, he
 actually looks up to the job now!  Looks like he has finally gotten a clue.
 ~
 2058 0 0 0 144 0 0 0 1000 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 6 6 1
 E
 #27555
@@ -711,8 +711,8 @@ The Warden is here guarding the jail.
    A staunch proponent of the death penalty, and the keeper of the jail key.
 ~
 10 0 0 0 0 0 0 0 1000 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27556
@@ -724,8 +724,8 @@ A maid is here cleaning up after the guests.
 mankind as slobs.
 ~
 14 0 0 0 0 0 0 0 900 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 2
 E
 #27557
@@ -737,8 +737,8 @@ Esprit is behind bars, where he belongs.
 indefinite sentence.  May this be a lesson to you all.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27558
@@ -750,8 +750,8 @@ A cashier is busy filing her nails.
 somewhere else, but needs the money for tuition.
 ~
 188426 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27559
@@ -764,8 +764,8 @@ tends to look the other way.  He seems to be more interested in filling his
 belly with doughnuts than in protecting the city.
 ~
 2250 0 0 0 0 0 0 0 0 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 6 6 1
 E
 #27560
@@ -778,8 +778,8 @@ tends to look the other way.  He seems to be more interested in filling his
 belly with beer than in protecting the city.
 ~
 2250 0 0 0 0 0 0 0 0 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 6 6 1
 E
 #27561
@@ -791,8 +791,8 @@ A shoplifter is busy stuffing things into her pockets.
 kleptomaniac.
 ~
 14 0 0 0 0 0 0 0 -350 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #27562
@@ -804,8 +804,8 @@ A fisherman is waiting to serve you.
 like one.
 ~
 188426 0 0 0 0 0 0 0 900 E
-6 18 6 1d1+60 1d2+1
-60 3600
+9 15 4 9d4+26 1d10+3
+60 450
 8 8 1
 E
 #27563
@@ -816,8 +816,8 @@ An arms dealer is cleaning his guns.
    Like most arms dealers, he has got greased back hair and a slimy moustache.
 ~
 188426 0 0 0 0 0 0 0 350 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27564
@@ -829,8 +829,8 @@ Raghuram the 7-11 Manager is here.
 incomprehensible accent.
 ~
 188426 0 0 0 0 0 0 0 900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27565
@@ -843,8 +843,8 @@ definitely no duck to mess with.  You instinctively retch in reaction to
 looking at this horrible thing!
 ~
 220 0 0 0 16 0 0 0 1000 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27566
@@ -856,8 +856,8 @@ A bleached blonde bimbo is bouncing around.
 feel the blood rush from your head to another part of your anatomy.
 ~
 10 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #27567
@@ -869,8 +869,8 @@ A stripper is here, undressing for your entertainment.
 makes you believe that there is a God!  (and he likes big butts too)
 ~
 10 0 0 0 0 0 0 0 100 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 2
 E
 #27568
@@ -883,8 +883,8 @@ He is here to guard the Mage's Guild and his superior knowledge of offensive as
 well as defensive spells make him a deadly opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27500
@@ -899,8 +899,8 @@ attacks and his religious devotion combined with his superior skill makes him a
 deadly opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27501
@@ -915,8 +915,8 @@ to use them combined with his extraordinary stealth makes him a deadly
 opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27502
@@ -931,8 +931,8 @@ extreme skill combined with his experience in warfare makes him a deadly
 opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 T 27503
@@ -946,8 +946,8 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing,
 and you notice that she is surrounded by a blue shimmering aura.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27573
@@ -959,8 +959,8 @@ The Clerics' Guildmaster is standing here.
 a peaceful, loving look.  You notice that he is surrounded by a white aura.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27574
@@ -973,8 +973,8 @@ the way of the true thief.  She is to be dressed in poor clothing, having the
 appearance of a beggar.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27575
@@ -987,8 +987,8 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27576
@@ -999,8 +999,8 @@ A retired Captain stands here, selling boats.
    This Captain has eaten more sharks than you have killed peas.
 ~
 188426 0 0 0 0 0 0 0 900 E
-9 17 4 1d1+90 1d2+1
-90 8100
+15 11 0 15d4+41 2d8+4
+90 750
 8 8 1
 E
 #27577
@@ -1012,8 +1012,8 @@ An Armorer stands here displaying his shiny new (and previously owned) armor.
 you have ever seen.
 ~
 188426 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 1
 E
 #27578
@@ -1025,8 +1025,8 @@ A receptionist stands in front of you, looking quite bored.
 enough to put up with any crap from mud players with attitudes.
 ~
 10 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
-100 10000
+16 11 1 16d4+43 2d8+4
+100 800
 8 8 2
 E
 #27579
@@ -1037,8 +1037,8 @@ A waiter is going around from one place to another.
    A tired looking waiter.
 ~
 188426 0 0 0 0 0 0 0 900 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27580
@@ -1050,8 +1050,8 @@ A waiter is going around from one place to another.
 peaceful life as a waiter.
 ~
 10 0 0 0 0 0 0 0 600 E
-5 19 7 1d1+50 1d2+0
-50 2500
+8 15 5 8d4+23 1d10+2
+50 400
 8 8 1
 E
 #27581
@@ -1062,8 +1062,8 @@ A waiter is going around from one place to another.
    This waiter seems to have reach contact with God.
 ~
 10 0 0 0 0 0 0 0 600 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27582
@@ -1074,8 +1074,8 @@ A waiter is going around from one place to another.
    This waiter knows where all his customers has their money.
 ~
 10 0 0 0 0 0 0 0 600 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 1
 E
 #27583
@@ -1087,8 +1087,8 @@ A waiter is going around from one place to another.
 few firebreathers.
 ~
 10 0 0 0 0 0 0 0 600 E
-7 18 5 1d1+70 1d2+1
-70 4900
+11 13 3 11d4+31 2d6+3
+70 550
 8 8 1
 E
 #27584
@@ -1099,8 +1099,8 @@ A janitor is walking around, cleaning up.
    What is there to say?  He is cleaning stuff up.  Wow.  What a thrill.
 ~
 2120 0 0 0 0 0 0 0 900 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 1
 E
 #27585
@@ -1112,8 +1112,8 @@ A beastly fido is here.
 hanging around its teeth.
 ~
 200 0 0 0 0 0 0 0 -200 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27586
@@ -1124,8 +1124,8 @@ A singing, happy drunk.
    A drunk who seems to be too happy, and to carry too much money.
 ~
 72 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 1
 E
 #27587
@@ -1136,8 +1136,8 @@ A small loyal kitten is here.
    The kitten looks like a cute, little, fierce fighter.
 ~
 14 0 0 0 0 0 0 0 400 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27588
@@ -1148,8 +1148,8 @@ A small loyal puppy is here.
    The puppy looks like a cute, little, fierce fighter.
 ~
 14 0 0 0 0 0 0 0 400 E
-1 20 9 0d0+10 1d2+0
-10 100
+1 17 6 1d4+5 1d4+0
+10 50
 8 8 0
 E
 #27589
@@ -1160,8 +1160,8 @@ A small, quick, loyal beagle is here.
    The beagle looks like a fierce fighter.
 ~
 14 0 0 0 0 0 0 0 400 E
-2 20 8 0d0+20 1d2+0
-20 400
+3 17 6 3d4+10 1d4+2
+20 150
 8 8 0
 E
 #27590
@@ -1172,8 +1172,8 @@ A large, loyal rottweiler is here.
    The rottweiler looks like a strong, fierce fighter.
 ~
 14 0 0 0 0 0 0 0 400 E
-3 19 8 0d0+30 1d2+0
-30 900
+4 17 6 4d4+12 1d6+1
+30 200
 8 8 0
 E
 #27591
@@ -1184,8 +1184,8 @@ A large, trained wolf is here.
    The wolf looks like a strong, fearless fighter.
 ~
 14 0 0 0 0 0 0 0 0 E
-4 19 7 0d0+40 1d2+0
-40 1600
+6 16 5 6d4+17 1d8+2
+40 300
 8 8 0
 E
 $

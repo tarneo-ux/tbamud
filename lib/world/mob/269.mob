@@ -7,8 +7,8 @@ A small rodent with armored scales slowly crosses the path.
 much damage, but would still be difficult to kill.
 ~
 6348 0 0 0 524288 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 E
 #26901
@@ -19,8 +19,8 @@ An oversized, hairy spider scuttles away.
    The tarantula loves its privacy, and hopes you will soon leave.
 ~
 137304 0 0 0 16 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #26902
@@ -33,8 +33,8 @@ position over time!  Sharp spines stick out dangerously, threatening to prick
 you.
 ~
 172104 0 0 0 327752 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #26903
@@ -46,8 +46,8 @@ A thin, mangy beast lurks about here.
 is full of brambles.  You don't think you should pet it.
 ~
 6364 0 0 0 524288 0 0 0 -200 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 1
 E
 #26904
@@ -59,8 +59,8 @@ A lemming pauses here, looking for a cliff to leap off.
 just waiting to follow a crowd.
 ~
 4168 0 0 0 0 0 0 0 200 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 8 8 1
 BareHandAttack: 4
 Int: 3
@@ -76,8 +76,8 @@ A razorback boar stands here, looking angry as hell.
 surely bring him to a spastic frenzy!
 ~
 38988 0 0 0 64 0 0 0 100 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 5 -6 31d4+81 4d6+8
+190 1550
 8 8 1
 BareHandAttack: 10
 Str: 15
@@ -92,8 +92,8 @@ A rattler is coiled up here, trying to be invisible.
 victims usually bet attacked because they step on it.
 ~
 74 0 0 0 1048580 0 0 0 -400 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 6 5 0
 E
 #26907
@@ -105,8 +105,8 @@ An Indian scout sneaks about here, glaring at you with suspicious eyes.
 something.
 ~
 6364 0 0 0 524368 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #26908
@@ -119,8 +119,8 @@ obviously very displeased with your presence, and wants to kill you for your
 knowledge of where he lives.
 ~
 2074 0 0 0 1026 0 0 0 -300 E
-19 14 -1 3d3+190 3d3+3
-190 36100
+31 3 -6 31d4+81 4d6+10
+190 1550
 8 8 1
 E
 #26909
@@ -133,8 +133,8 @@ sun for hours on end.  He eats cactus thorns for breakfast, and sleeps on
 rocks.  You wish you were this tough.
 ~
 14362 0 0 0 8288 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 2 -7 33d4+86 4d8+7
+200 1650
 8 8 1
 E
 #26910
@@ -146,8 +146,8 @@ The Indian ruler of the south is here, smoking a strange weed.
 would just as soon kill you as look at you.
 ~
 22554 0 0 0 8308 0 0 0 1000 E
-20 14 -2 4d4+200 3d3+3
-200 40000
+33 6 -7 33d4+86 4d8+3
+200 1650
 5 5 1
 Str: 18
 StrAdd: 100
@@ -164,8 +164,8 @@ The Giant condor peers off into the south...
 You really shouldn't kill it, it might be illegal.
 ~
 137304 0 0 0 128 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
-180 32400
+30 3 -6 30d4+78 4d6+9
+180 1500
 8 8 2
 E
 #26912
@@ -176,8 +176,8 @@ A spiky-looking horny toad is here, taking an afternoon nap.
    This little beast would be very frightening if it were larger.
 ~
 200 0 0 0 0 0 0 0 1000 E
-17 15 0 3d3+170 2d2+2
-170 28900
+28 5 -5 28d4+73 3d8+8
+170 1400
 5 5 2
 E
 $

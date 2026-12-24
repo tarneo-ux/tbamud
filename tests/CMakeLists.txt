@@ -80,6 +80,7 @@ add_mud_test(test_random
 add_mud_test(test_d20
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/moblevel.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_d20.c
 )
@@ -273,6 +274,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_exp_gain
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/lists.c
         ${MUD_SRCDIR}/limits.c
@@ -366,6 +368,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/lists.c
         ${MUD_SRCDIR}/handler.c
@@ -461,6 +464,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/lists.c

@@ -4,7 +4,7 @@ a curved scimitar~
 An old rusted sword that barely looks usable is lying here.~
 ~
 5 mn 0 0 0 an 0 0 0 0 0 0 0
-6 3 5 3
+2 3 5 3
 4 300 30 20 0
 E
 scimitar sword~
@@ -98,7 +98,7 @@ a stiletto~
 A finely crafted stiletto is lying on the ground.~
 ~
 5 an 0 0 0 ano 0 0 0 0 0 0 0
-5 4 2 11
+1 4 2 11
 5 500 55 21 0
 E
 stiletto~
@@ -128,7 +128,7 @@ a zombie sword~
 An old sword was left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-3 2 8 14
+1 2 8 14
 4 300 30 12 0
 E
 sword~
@@ -189,7 +189,7 @@ a masters sword~
 A finely crafted sword with lightning bolts engraved on the handle lies here.~
 ~
 5 kmn 0 0 0 an 0 0 0 0 0 0 0
-6 3 9 3
+1 3 9 3
 10 900 300 30 0
 E
 masters sword~
