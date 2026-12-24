@@ -44,7 +44,12 @@ Eliminate deprecation warnings for the older, less secure functions */
 #undef CIRCLE_UNIX
 
 /* Define if the system is capable of using crypt() to encrypt.  */
+#ifdef HAVE_BUNDLED_CRYPT	/* set by CMakeLists.txt, see src/win32 */
+#define CIRCLE_CRYPT 1
+#define NEED_CRYPT_PROTO 1
+#else
 #undef CIRCLE_CRYPT
+#endif
 
 /* Define if we don't have proper support for the system's crypt().  */
 #undef HAVE_UNSAFE_CRYPT
@@ -195,9 +200,6 @@ Eliminate deprecation warnings for the older, less secure functions */
 
 /* Check for a prototype to close. */
 #undef NEED_CLOSE_PROTO
-
-/* Check for a prototype to crypt. */
-#undef NEED_CRYPT_PROTO
 
 /* Check for a prototype to fclose. */
 #undef NEED_FCLOSE_PROTO

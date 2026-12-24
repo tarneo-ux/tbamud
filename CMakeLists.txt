@@ -14,6 +14,10 @@ include(CheckCSourceCompiles)
 # Output paths
 set(BIN_OUTPUT_DIR ${CMAKE_SOURCE_DIR}/bin)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${BIN_OUTPUT_DIR})
+# Visual Studio adds a Debug/ or Release/ directory unless told otherwise.
+foreach(_config DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${_config} ${BIN_OUTPUT_DIR})
+endforeach()
 
 # Include source and build paths
 include_directories(src ${CMAKE_BINARY_DIR})
@@ -69,6 +73,31 @@ if(CLANG_TIDY_EXE AND STATIC_ANALYSIS)
 else()
     message(WARNING "clang-tidy not found. Static analysis disabled.")
 endif()
+
+if (MSVC)
+    # ========== Windows (Visual Studio) ==========
+    # The checks in the other branch ask about POSIX headers and functions.
+    # src/conf.h.msvs already holds the answers for Visual Studio.
+    configure_file(${CMAKE_SOURCE_DIR}/src/conf.h.msvs ${CMAKE_BINARY_DIR}/conf.h COPYONLY)
+
+    # FD_SETSIZE has to be set before winsock.h is read, whose default of 64
+    # would cap the number of connected players.
+    add_compile_definitions(
+        _CRT_SECURE_NO_WARNINGS
+        _WINSOCK_DEPRECATED_NO_WARNINGS
+        WIN32_LEAN_AND_MEAN
+        FD_SETSIZE=1024
+        HAVE_BUNDLED_CRYPT
+    )
+
+    # Windows has no crypt(), and without one passwords are stored as plain
+    # text.  The bundled one writes the same hashes as Linux, so player files
+    # can move between the two.
+    add_library(tbacrypt STATIC src/win32/crypt.c src/win32/crypt_des.c)
+    set(CRYPT_LIBRARY tbacrypt)
+
+    list(APPEND EXTRA_LIBS ${CRYPT_LIBRARY} ws2_32)
+else()
 
 # ========== Header checks ==========
 check_include_file("fcntl.h" HAVE_FCNTL_H)
@@ -418,6 +447,14 @@ configure_file(
 
 
 
+endif() # MSVC
+
+# A conf.h made by ./configure or copied by hand in src/ is found before the
+# one generated here.
+if (EXISTS ${CMAKE_SOURCE_DIR}/src/conf.h)
+    message(WARNING "src/conf.h overrides the conf.h that CMake generates. Delete it unless you put it there on purpose.")
+endif()
+
 # ========== Source-filer ==========
 file(GLOB SRC_FILES src/*.c)
 
@@ -425,9 +462,21 @@ file(GLOB SRC_FILES src/*.c)
 add_executable(circle ${SRC_FILES})
 target_link_libraries(circle ${EXTRA_LIBS})
 
+# In the generated Visual Studio solution, F5 starts the game from the
+# directory that holds lib/.
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT circle)
+set_target_properties(circle PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
 add_subdirectory(src/util)
-enable_testing()
-add_subdirectory(tests)
+
+# The tests replace parts of the game with weak symbols, which Visual Studio
+# does not have, so they build with GCC and Clang only.
+if (NOT MSVC)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 if (MEMORY_DEBUG)
     message(STATUS "MEMORY_DEBUG is activated, setting up zmalloc")

@@ -1,0 +1,59 @@
+name: Windows and Fedora
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows (Visual Studio 2022)
+            os: windows-2022
+            generator: -G "Visual Studio 17 2022" -A x64
+          - name: Fedora
+            os: ubuntu-latest
+            container: fedora:latest
+
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: install tools
+      if: matrix.container
+      run: dnf install -y gcc make cmake libxcrypt-devel
+    - name: configure
+      run: cmake -B build -S . ${{ matrix.generator }}
+    - name: build
+      run: cmake --build build --config Release --parallel
+    - name: unit tests
+      if: matrix.container
+      run: ctest --test-dir build --output-on-failure
+    - name: start the game and connect to it
+      run: |
+        bin/circle 4000 > boot.log 2>&1 &
+        for i in $(seq 60); do
+          grep -q "Entering game loop" boot.log && break
+          sleep 1
+        done
+        cat boot.log
+        exec 3<>/dev/tcp/127.0.0.1/4000
+        while IFS= read -r -t 15 -d '?' text <&3; do
+          case "$text" in *"By what name do you wish to be known"*) echo "Login prompt received."; exit 0;; esac
+        done
+        echo "No login prompt."
+        exit 1
