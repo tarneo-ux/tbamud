@@ -456,7 +456,8 @@ if (EXISTS ${CMAKE_SOURCE_DIR}/src/conf.h)
 endif()
 
 # ========== Source-filer ==========
-file(GLOB SRC_FILES src/*.c)
+# CONFIGURE_DEPENDS makes every build look for added or removed source files.
+file(GLOB SRC_FILES CONFIGURE_DEPENDS src/*.c)
 
 # ========== Bygg kjørbar ==========
 add_executable(circle ${SRC_FILES})
