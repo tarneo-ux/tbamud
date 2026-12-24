@@ -4262,6 +4262,13 @@ ACMD(do_copyover)
   char buf[100], buf2[100];
   int file_ok = TRUE;
 
+#ifdef CIRCLE_WINDOWS
+  /* execl() starts a second process here, which cannot take over the open
+   * connections: the game would exit and drop everyone. */
+  send_to_char(ch, "Copyover is not available on Windows. Use shutdown and start the game again.\r\n");
+  return;
+#endif
+
   initiator = ch->desc;
 
   /*
@@ -4385,7 +4392,9 @@ ACMD(do_copyover)
   }
 
   /* Close reserve and other always-open files and release other resources */
+#ifndef CIRCLE_WINDOWS
   execl(EXE_FILE, "circle", buf2, buf, (char *) NULL);
+#endif
 
   /* Failed - successful exec will not return */
   perror("do_copyover: execl");
