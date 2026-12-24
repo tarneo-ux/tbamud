@@ -26,6 +26,7 @@
 #include "quest.h"
 #include "act.h"
 #include "genobj.h"
+#include "d20.h"
 
 /* Utility functions */
 
@@ -638,7 +639,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "cha")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+              int max = ABILITY_MAX;
               c->real_abils.cha += addition;
               if (c->real_abils.cha > max) c->real_abils.cha = max;
               if (c->real_abils.cha < 3) c->real_abils.cha = 3;
@@ -661,7 +662,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "con")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+              int max = ABILITY_MAX;
               c->real_abils.con += addition;
               if (c->real_abils.con > max) c->real_abils.con = max;
               if (c->real_abils.con < 3) c->real_abils.con = 3;
@@ -680,7 +681,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
             } else if (!str_cmp(field, "dex")) {
               if (subfield && *subfield) {
                 int addition = atoi(subfield);
-                int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+                int max = ABILITY_MAX;
                 c->real_abils.dex += addition;
                 if (c->real_abils.dex > max) c->real_abils.dex = max;
                 if (c->real_abils.dex < 3) c->real_abils.dex = 3;
@@ -805,7 +806,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "int")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+              int max = ABILITY_MAX;
               c->real_abils.intel += addition;
               if (c->real_abils.intel > max) c->real_abils.intel = max;
               if (c->real_abils.intel < 3) c->real_abils.intel = 3;
@@ -1007,40 +1008,20 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           }
           break;
         case 's':
-          if (!str_cmp(field, "saving_breath")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_BREATH) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_BREATH));
+          if (!str_cmp(field, "save_fort")) {
+            if (subfield && *subfield)
+              GET_SAVE(c, SAVE_FORT) += atoi(subfield);
+            snprintf(str, slen, "%d", save_bonus(c, SAVE_FORT));
           }
-          else if (!str_cmp(field, "saving_para")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_PARA) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_PARA));
+          else if (!str_cmp(field, "save_ref")) {
+            if (subfield && *subfield)
+              GET_SAVE(c, SAVE_REF) += atoi(subfield);
+            snprintf(str, slen, "%d", save_bonus(c, SAVE_REF));
           }
-          else if (!str_cmp(field, "saving_petri")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_PETRI) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_PETRI));
-          }
-          else if (!str_cmp(field, "saving_rod")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_ROD) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_ROD));
-          }
-          else if (!str_cmp(field, "saving_spell")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_SPELL) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_SPELL));
+          else if (!str_cmp(field, "save_will")) {
+            if (subfield && *subfield)
+              GET_SAVE(c, SAVE_WILL) += atoi(subfield);
+            snprintf(str, slen, "%d", save_bonus(c, SAVE_WILL));
           }
           else if (!str_cmp(field, "sex"))
             snprintf(str, slen, "%s", genders[(int)GET_SEX(c)]);
@@ -1064,25 +1045,13 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "str")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+              int max = ABILITY_MAX;
               c->real_abils.str += addition;
               if (c->real_abils.str > max) c->real_abils.str = max;
               if (c->real_abils.str < 3) c->real_abils.str = 3;
               affect_total(c);
             }
             snprintf(str, slen, "%d", GET_STR(c));
-          }
-          else if (!str_cmp(field, "stradd")) {
-            if (GET_STR(c) >= 18) {
-              if (subfield && *subfield) {
-                int addition = atoi(subfield);
-                c->real_abils.str_add += addition;
-                if (c->real_abils.str_add > 100) c->real_abils.str_add = 100;
-                if (c->real_abils.str_add < 0) c->real_abils.str_add = 0;
-                affect_total(c);
-              }
-              snprintf(str, slen, "%d", GET_ADD(c));
-            }
           }
           break;
         case 't':
@@ -1138,7 +1107,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "wis")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
+              int max = ABILITY_MAX;
               c->real_abils.wis += addition;
               if (c->real_abils.wis > max) c->real_abils.wis = max;
               if (c->real_abils.wis < 3) c->real_abils.wis = 3;

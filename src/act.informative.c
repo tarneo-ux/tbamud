@@ -29,6 +29,7 @@
 #include "modify.h"
 #include "asciimap.h"
 #include "quest.h"
+#include "d20.h"
 
 /* prototypes of local functions */
 /* do_diagnose utility functions */
@@ -883,42 +884,138 @@ ACMD(do_gold)
     send_to_char(ch, "You have %d gold coins.\r\n", GET_GOLD(ch));
 }
 
+#define SCORE_RULE \
+"------------------------------------------------------------------------------\r\n"
+
+/* Add ", name +n" to a breakdown on the score sheet, unless n is nothing. */
+static void score_part(char *buf, size_t size, const char *name, int n)
+{
+  size_t len = strlen(buf);
+
+  if (n)
+    snprintf(buf + len, size - len, "%s%s %+d", len ? ", " : "", name, n);
+}
+
+/* The left half of a line on the score sheet: an ability score, its modifier,
+ * and the score without items and spells where they change it. */
+static void score_ability(struct char_data *ch, int which)
+{
+  int score = *ability_score(&ch->aff_abils, which);
+  int real = *ability_score(&ch->real_abils, which);
+  char base[16] = "";
+
+  if (score != real)
+    snprintf(base, sizeof(base), "(%d)", real);
+
+  send_to_char(ch, " %-13s%s%3d%s %+3d %-6s", ability_names[which],
+      CCCYN(ch, C_NRM), score, CCNRM(ch, C_NRM), ability_mod(score), base);
+}
+
+/* The right half: a number and what went into it. */
+static void score_number(struct char_data *ch, const char *name, const char *num,
+    const char *parts)
+{
+  send_to_char(ch, "%-12s%s%4s%s  %s\r\n", name, CCCYN(ch, C_NRM), num,
+      CCNRM(ch, C_NRM), parts);
+}
+
+static void score_save(struct char_data *ch, int save, const char *ability, int score)
+{
+  int base = char_base_save(ch, save), mod = ability_mod(score);
+  int total = save_bonus(ch, save);
+  char num[16], parts[MAX_INPUT_LENGTH] = "";
+
+  snprintf(num, sizeof(num), "%+d", total);
+  score_part(parts, sizeof(parts), "base", base);
+  score_part(parts, sizeof(parts), ability, mod);
+  score_part(parts, sizeof(parts), "other", total - base - mod);
+  score_number(ch, save_names[save], num, parts);
+}
+
+/* Abilities, armor class, attack and saves, side by side. */
+static void score_combat(struct char_data *ch)
+{
+  int str = ability_mod(GET_STR(ch)), size = size_modifier(GET_SIZE(ch));
+  int total = armor_class(ch, AC_NORMAL);
+  char num[16], parts[MAX_INPUT_LENGTH];
+
+  score_ability(ch, ABIL_STR);
+  snprintf(num, sizeof(num), "%d", total);
+  snprintf(parts, sizeof(parts), "touch %d, flat-footed %d",
+      armor_class(ch, AC_TOUCH), armor_class(ch, AC_FLAT_FOOTED));
+  score_number(ch, "Armor class", num, parts);
+
+  score_ability(ch, ABIL_DEX);
+  strcpy(parts, "10");	/* strcpy: OK */
+  score_part(parts, sizeof(parts), "armor", ac_part(ch, AC_PART_ARMOR));
+  score_part(parts, sizeof(parts), "shield", ac_part(ch, AC_PART_SHIELD));
+  score_part(parts, sizeof(parts), "Dex", ability_mod(GET_DEX(ch)));
+  score_part(parts, sizeof(parts), "size", size);
+  score_part(parts, sizeof(parts), "natural", ac_part(ch, AC_PART_NATURAL));
+  score_part(parts, sizeof(parts), "deflect", ac_part(ch, AC_PART_DEFLECTION));
+  send_to_char(ch, "  %s\r\n", parts);
+
+  score_ability(ch, ABIL_CON);
+  *parts = '\0';
+  snprintf(num, sizeof(num), "%+d", attack_bonus(ch));
+  score_part(parts, sizeof(parts), "base", char_base_attack(ch));
+  score_part(parts, sizeof(parts), "Str", str);
+  score_part(parts, sizeof(parts), "size", size);
+  score_part(parts, sizeof(parts), "other", GET_HITROLL(ch));
+  score_number(ch, "Attack", num, parts);
+
+  score_ability(ch, ABIL_INT);
+  *parts = '\0';
+  snprintf(num, sizeof(num), "%+d", str + GET_DAMROLL(ch));
+  score_part(parts, sizeof(parts), "Str", str);
+  score_part(parts, sizeof(parts), "other", GET_DAMROLL(ch));
+  score_number(ch, "Damage", num, parts);
+
+  score_ability(ch, ABIL_WIS);
+  score_save(ch, SAVE_FORT, "Con", GET_CON(ch));
+  score_ability(ch, ABIL_CHA);
+  score_save(ch, SAVE_REF, "Dex", GET_DEX(ch));
+  send_to_char(ch, "%28s", "");
+  score_save(ch, SAVE_WILL, "Wis", GET_WIS(ch));
+}
+
 ACMD(do_score)
 {
   struct time_info_data playing_time;
+  char class_name[64], srd[32] = "";
 
   if (IS_NPC(ch))
     return;
 
-  send_to_char(ch, "You are %d years old.", GET_AGE(ch));
+  sprinttype(GET_CLASS(ch), pc_class_types, class_name, sizeof(class_name));
+  if (GET_LEVEL(ch) < LVL_IMMORT && effective_level(GET_LEVEL(ch)) != GET_LEVEL(ch))
+    snprintf(srd, sizeof(srd), " (SRD level %d)", effective_level(GET_LEVEL(ch)));
+
+  send_to_char(ch, SCORE_RULE " %s %s\r\n", GET_NAME(ch), GET_TITLE(ch));
+  send_to_char(ch, " Level %d %s%s, %s, %d years old, alignment %d\r\n" SCORE_RULE,
+      GET_LEVEL(ch), class_name, srd, size_names[GET_SIZE(ch) - SIZE_FINE],
+      GET_AGE(ch), GET_ALIGNMENT(ch));
+
+  score_combat(ch);
+
+  send_to_char(ch, SCORE_RULE " Hit points %s%d/%d%s   Mana %s%d/%d%s   Movement %s%d/%d%s\r\n",
+      CCGRN(ch, C_NRM), GET_HIT(ch), GET_MAX_HIT(ch), CCNRM(ch, C_NRM),
+      CCGRN(ch, C_NRM), GET_MANA(ch), GET_MAX_MANA(ch), CCNRM(ch, C_NRM),
+      CCGRN(ch, C_NRM), GET_MOVE(ch), GET_MAX_MOVE(ch), CCNRM(ch, C_NRM));
+
+  send_to_char(ch, " Experience %d", GET_EXP(ch));
+  if (GET_LEVEL(ch) < LVL_IMMORT)
+    send_to_char(ch, " (%d to next level)",
+        level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1) - GET_EXP(ch));
+  send_to_char(ch, "   Gold %d   Practices %d\r\n", GET_GOLD(ch), GET_PRACTICES(ch));
+
+  send_to_char(ch, " Quest points %d   Quests completed %d\r\n" SCORE_RULE,
+      GET_QUESTPOINTS(ch), GET_NUM_QUESTS(ch));
 
   if (age(ch)->month == 0 && age(ch)->day == 0)
-    send_to_char(ch, "  It's your birthday today.\r\n");
-  else
-    send_to_char(ch, "\r\n");
+    send_to_char(ch, "It's your birthday today.\r\n");
 
-  send_to_char(ch, "You have %d(%d) hit, %d(%d) mana and %d(%d) movement points.\r\n",
-      GET_HIT(ch), GET_MAX_HIT(ch), GET_MANA(ch), GET_MAX_MANA(ch),
-      GET_MOVE(ch), GET_MAX_MOVE(ch));
-
-  send_to_char(ch, "Your armor class is %d/10, and your alignment is %d.\r\n",
-      compute_armor_class(ch), GET_ALIGNMENT(ch));
-
-  send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
-      GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));
-
-  if (GET_LEVEL(ch) < LVL_IMMORT)
-    send_to_char(ch, "You need %d exp to reach your next level.\r\n",
-    level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1) - GET_EXP(ch));
-
-  send_to_char(ch, "You have earned %d quest points.\r\n", GET_QUESTPOINTS(ch));
-  send_to_char(ch, "You have completed %d quest%s, ",
-       GET_NUM_QUESTS(ch),
-       GET_NUM_QUESTS(ch) == 1 ? "" : "s");
-  if (GET_QUEST(ch) == NOTHING)
-    send_to_char(ch, "and you are not on a quest at the moment.\r\n");
-  else
-  {
+  if (GET_QUEST(ch) != NOTHING) {
     qst_rnum rnum = real_quest(GET_QUEST(ch));
 
     /* GET_QUEST() holding something is not the same as it still resolving.
@@ -931,9 +1028,9 @@ ACMD(do_score)
      * clear the stale vnum the next time one of them is used, and score
      * reports state, it does not repair it. */
     if (rnum == NOTHING)
-      send_to_char(ch, "and your current quest no longer exists");
+      send_to_char(ch, "Your current quest no longer exists");
     else
-      send_to_char(ch, "and your current quest is: %s", QST_NAME(rnum));
+      send_to_char(ch, "Your current quest is: %s", QST_NAME(rnum));
 
     if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_SHOWVNUMS))
         send_to_char(ch, " [%d]\r\n", GET_QUEST(ch));
@@ -946,9 +1043,6 @@ ACMD(do_score)
   send_to_char(ch, "You have been playing for %d day%s and %d hour%s.\r\n",
      playing_time.day, playing_time.day == 1 ? "" : "s",
      playing_time.hours, playing_time.hours == 1 ? "" : "s");
-
-  send_to_char(ch, "This ranks you as %s %s (level %d).\r\n",
-      GET_NAME(ch), GET_TITLE(ch), GET_LEVEL(ch));
 
   switch (GET_POS(ch)) {
   case POS_DEAD:

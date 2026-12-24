@@ -30,7 +30,7 @@ leg legmodules pants modules~
 A
 14 -50
 A
-20 -2
+20 1
 #27302
 ACEMFG boots magnetic~
 some ACEMFG~
@@ -55,7 +55,7 @@ An ACEUB is hanging here~
 40 1 -1 0
 5 350 0 0
 A
-17 2
+17 -1
 #27304
 ACES sleeves~
 a pair of advanced combat exoskeleton sleeves (ACES)~
@@ -89,7 +89,7 @@ An ACPEH is laying laying here! ~
 A
 3 2
 A
-24 -2
+22 1
 #27307
 ACEGP gravpack gravity pack~
 an advanced combat exoskeleton gravity pack (ACEGP)~

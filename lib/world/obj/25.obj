@@ -345,7 +345,7 @@ An intricately carved key has been left here.~
 0 0 0 0
 1 1 0 0 0
 A
-24 -1
+22 1
 #2539
 pile coins~
 a pile of coins is here~
@@ -363,9 +363,9 @@ A travel worn cloak has carelessly been left here.~
 0 0 0 0
 5 200 25 0 0
 A
-17 -5
+17 1
 A
-24 -2
+22 1
 #2541
 chameleon poncho cloth~
 a chameleon poncho~
@@ -377,7 +377,7 @@ Some multicolored cloth is on the ground here~
 A
 2 2
 A
-17 -3
+17 1
 #2542
 boots worn~
 a pair of old boots~
@@ -467,7 +467,7 @@ A bound scroll is here blowing in the breeze.~
 16 1 2 34
 3 950 300 0 0
 A
-17 -6
+17 2
 #2552
 tube cylinder~
 a long cylindrical tube~
@@ -509,7 +509,7 @@ A silver stirring spoon has been left here.~
 0 0 0 0
 1 565 90 0 0
 A
-24 -1
+22 1
 #2557
 potion blue~
 a blue potion~
@@ -631,9 +631,9 @@ A dark cowl is here.~
 0 0 0 0
 5 120 40 0 0
 A
-17 -8
+17 2
 A
-24 -2
+22 1
 #2571
 wand ashen~
 an ashen wand~
@@ -659,9 +659,9 @@ A pile of gray cloth has been left here.~
 50 0 -1 0
 8 500 75 0 0
 A
-17 -9
+17 2
 A
-24 -2
+22 1
 #2574
 bracelet silver~
 a glinting silver bracelet~
@@ -671,7 +671,7 @@ A glinting hoop of silvery metal is here.~
 0 0 0 0
 5 500 50 0 0
 A
-17 -5
+17 1
 #2575
 cloak gray~
 a long gray cloak~
@@ -681,9 +681,9 @@ A pile of gray cloth has been left here.~
 0 0 0 0
 7 120 12 0 0
 A
-17 -10
+17 2
 A
-24 -2
+22 1
 #2576
 staff~
 an iron shod staff~
@@ -703,7 +703,7 @@ A small clear cube is sitting here.~
 0 0 0 0
 5 500 100 0 0
 A
-17 -5
+17 1
 #2578
 robe black~
 a black robe~
@@ -713,9 +713,9 @@ A pile of black cloth is on the ground here.~
 50 0 -1 0
 8 500 75 0 0
 A
-17 -9
+17 2
 A
-24 -2
+22 1
 #2579
 bracelet onyx~
 an onyx bracelet~
@@ -735,9 +735,9 @@ A pile of black cloth is on the ground here.~
 0 0 0 0
 8 900 95 0 0
 A
-17 -10
+17 2
 A
-24 -2
+22 1
 #2581
 shard black obsidian~
 a sharp shard of obsidian~
@@ -757,9 +757,9 @@ A pile of white cloth is on the ground here.~
 50 0 -1 0
 7 750 75 0 0
 A
-17 -9
+17 2
 A
-24 -2
+22 1
 #2583
 bracelet white gold~
 a white gold bracelet~
@@ -779,9 +779,9 @@ A pile of white cloth is on the ground here.~
 0 0 0 0
 7 900 150 0 0
 A
-17 -10
+17 2
 A
-24 -2
+22 1
 #2585
 ivory dagger~
 an ivory hilted dagger~
@@ -803,7 +803,7 @@ A small spiked collar is here.~
 0 0 0 0
 9 100 50 0 0
 A
-17 -2
+17 1
 A
 19 3
 #2587
@@ -815,9 +815,9 @@ A multi-colored pile of cloth is here.~
 100 0 -1 0
 8 250 55 0 0
 A
-17 -10
+17 2
 A
-24 -2
+22 1
 #2588
 emerald ring~
 a small emerald ring~
@@ -837,7 +837,7 @@ A beautifully crafted hoop of emerald is here.~
 0 0 0 0
 5 300 35 0 0
 A
-17 -5
+17 1
 A
 3 1
 #2590
@@ -849,9 +849,9 @@ A large clear crystal cube is here.~
 0 0 0 0
 6 200 20 0 0
 A
-17 -10
+17 2
 A
-24 -2
+22 1
 #2591
 ebony kris~
 the ebony kris~
@@ -880,7 +880,7 @@ green scale shirt~
 A
 2 3
 A
-17 -5
+17 1
 #2593
 key gray metal~
 a gray key~

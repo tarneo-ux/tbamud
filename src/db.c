@@ -16,6 +16,7 @@
 #include "comm.h"
 #include "handler.h"
 #include "spells.h"
+#include "d20.h"
 #include "mail.h"
 #include "interpreter.h"
 #include "house.h"
@@ -1721,8 +1722,11 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   }
 
   GET_LEVEL(mob_proto + i) = t[0];
-  GET_HITROLL(mob_proto + i) = 20 - t[1];
-  GET_AC(mob_proto + i) = 10 * t[2];
+  /* The file keeps the CircleMUD columns, THAC0 and an armor class that counts
+   * down, so that stock zones load as they are. Twenty less either one is the
+   * 3.5 number. parse_mobile() turns this total into armor class parts. */
+  GET_MOB_BAB(mob_proto + i) = 20 - t[1];
+  GET_AC_BASE(mob_proto + i, AC_PART_NATURAL) = 20 - t[2];
 
   /* max hit = 0 is a flag that H, M, V is xdy+z */
   GET_MAX_HIT(mob_proto + i) = 0;
@@ -1772,8 +1776,7 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   GET_WEIGHT(mob_proto + i) = 200;
   GET_HEIGHT(mob_proto + i) = 198;
 
-  /* These are now save applies; base save numbers for MOBs are now from the
-   * warrior save table. */
+  /* Bonuses on top of the base saves, which MOBs take from the fighter table. */
   for (j = 0; j < NUM_OF_SAVING_THROWS; j++)
     GET_SAVE(mob_proto + i, j) = 0;
 }
@@ -1803,63 +1806,91 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
   }
 
   CASE("Str") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.str = num_arg;
   }
 
+  /* Exceptional strength has no 3.5 equivalent. */
   CASE("StrAdd") {
-    RANGE(0, 100);
-    mob_proto[i].real_abils.str_add = num_arg;
   }
 
   CASE("Int") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.intel = num_arg;
   }
 
   CASE("Wis") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.wis = num_arg;
   }
 
   CASE("Dex") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.dex = num_arg;
   }
 
   CASE("Con") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.con = num_arg;
   }
 
   CASE("Cha") {
-    RANGE(3, 25);
+    RANGE(ABILITY_MIN, ABILITY_MAX);
     mob_proto[i].real_abils.cha = num_arg;
   }
 
-  CASE("SavingPara") {
+  CASE("SaveFort") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVE_FORT) = num_arg;
+  }
+
+  CASE("SaveRef") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVE_REF) = num_arg;
+  }
+
+  CASE("SaveWill") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVE_WILL) = num_arg;
+  }
+
+  CASE("Size") {
+    RANGE(SIZE_FINE, SIZE_COLOSSAL);
+    GET_SIZE(mob_proto + i) = num_arg;
+  }
+
+  /* How much of the armor class on the first line is armor, shield or
+   * deflection. The rest is natural armor. */
+  CASE("ArmorBonus") {
     RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PARA] = num_arg;
+    GET_AC_BASE(mob_proto + i, AC_PART_ARMOR) = num_arg;
+  }
+
+  CASE("ShieldBonus") {
+    RANGE(0, 100);
+    GET_AC_BASE(mob_proto + i, AC_PART_SHIELD) = num_arg;
+  }
+
+  CASE("DeflectionBonus") {
+    RANGE(0, 100);
+    GET_AC_BASE(mob_proto + i, AC_PART_DEFLECTION) = num_arg;
+  }
+
+  /* CircleMUD's five percentage saves. Zones that have them still load, but
+   * the numbers mean nothing on a d20. */
+  CASE("SavingPara") {
   }
 
   CASE("SavingRod") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_ROD] = num_arg;
   }
 
   CASE("SavingPetri") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PETRI] = num_arg;
   }
 
   CASE("SavingBreath") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_BREATH] = num_arg;
   }
 
   CASE("SavingSpell") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_SPELL] = num_arg;
   }
 
   if (!matched) {
@@ -2093,6 +2124,10 @@ void parse_mobile(FILE *mob_f, int nr)
 
   for (j = 0; j < NUM_WEARS; j++)
     mob_proto[i].equipment[j] = NULL;
+
+  /* Natural armor has held the total from the file until now. */
+  j = GET_AC_BASE(mob_proto + i, AC_PART_NATURAL);
+  set_total_ac(mob_proto + i, j);
 
   mob_proto[i].nr = i;
   mob_proto[i].desc = NULL;
@@ -3787,7 +3822,6 @@ void clear_char(struct char_data *ch)
   ch->mob_specials.default_pos = POS_STANDING;
   ch->events = NULL;
   
-  GET_AC(ch) = 100;		/* Basic Armor */
   if (ch->points.max_mana < 100)
     ch->points.max_mana = 100;
 }
@@ -3840,8 +3874,6 @@ void init_char(struct char_data *ch)
   ch->player.time.logon = time(0);
   ch->player.time.played = 0;
 
-  GET_AC(ch) = 100;
-
   /* Bias the height and weight of the character depending on what gender
    * they have chosen. While it is possible to have a tall, heavy female it's
    * not as likely as a male. Height is in centimeters. Weight is in pounds.
@@ -3869,16 +3901,14 @@ void init_char(struct char_data *ch)
   for (i = 0; i < AF_ARRAY_MAX; i++)
     AFF_FLAGS(ch)[i] = 0;
 
-  for (i = 0; i < 5; i++)
+  for (i = 0; i < NUM_OF_SAVING_THROWS; i++)
     GET_SAVE(ch, i) = 0;
 
-  ch->real_abils.intel = 25;
-  ch->real_abils.wis = 25;
-  ch->real_abils.dex = 25;
-  ch->real_abils.str = 25;
-  ch->real_abils.str_add = 100;
-  ch->real_abils.con = 25;
-  ch->real_abils.cha = 25;
+  /* Everyone else has bought theirs already. */
+  if (GET_LEVEL(ch) == LVL_IMPL)
+    for (i = 0; i < NUM_ABILITIES; i++)
+      *ability_score(&ch->real_abils, i) = 25;
+  ch->aff_abils = ch->real_abils;
 
   for (i = 0; i < 3; i++)
     GET_COND(ch, i) = (GET_LEVEL(ch) == LVL_IMPL ? -1 : 24);

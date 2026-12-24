@@ -15,6 +15,7 @@
 #include "comm.h"
 #include "db.h"
 #include "handler.h"
+#include "d20.h"
 #include "screen.h"
 #include "interpreter.h"
 #include "spells.h"
@@ -32,7 +33,6 @@
 static int extractions_pending = 0;
 
 /* local file scope functions */
-static int apply_ac(struct char_data *ch, int eq_pos);
 static void update_object(struct obj_data *obj, int use);
 static void affect_modify_ar(struct char_data * ch, byte loc, sbyte mod, int bitv[], bool add);
 
@@ -119,23 +119,22 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sbyte mod, char *ms
   case APPLY_NONE:
     break;
 
+  /* Typed bonuses do not stack, so they cannot be kept as a running total.
+   * affect_total() works the ability scores out, and d20.c the armor class
+   * and saving throws. */
   case APPLY_STR:
-    GET_STR(ch) += mod;
-    break;
   case APPLY_DEX:
-    GET_DEX(ch) += mod;
-    break;
   case APPLY_INT:
-    GET_INT(ch) += mod;
-    break;
   case APPLY_WIS:
-    GET_WIS(ch) += mod;
-    break;
   case APPLY_CON:
-    GET_CON(ch) += mod;
-    break;
   case APPLY_CHA:
-    GET_CHA(ch) += mod;
+  case APPLY_AC:
+  case APPLY_AC_ARMOR:
+  case APPLY_AC_SHIELD:
+  case APPLY_AC_NATURAL:
+  case APPLY_SAVE_FORT:
+  case APPLY_SAVE_REF:
+  case APPLY_SAVE_WILL:
     break;
 
   /* Do Not Use. */
@@ -174,36 +173,12 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sbyte mod, char *ms
   case APPLY_EXP:
     break;
 
-  case APPLY_AC:
-    GET_AC(ch) += mod;
-    break;
-
   case APPLY_HITROLL:
     GET_HITROLL(ch) += mod;
     break;
 
   case APPLY_DAMROLL:
     GET_DAMROLL(ch) += mod;
-    break;
-
-  case APPLY_SAVING_PARA:
-    GET_SAVE(ch, SAVING_PARA) += mod;
-    break;
-
-  case APPLY_SAVING_ROD:
-    GET_SAVE(ch, SAVING_ROD) += mod;
-    break;
-
-  case APPLY_SAVING_PETRI:
-    GET_SAVE(ch, SAVING_PETRI) += mod;
-    break;
-
-  case APPLY_SAVING_BREATH:
-    GET_SAVE(ch, SAVING_BREATH) += mod;
-    break;
-
-  case APPLY_SAVING_SPELL:
-    GET_SAVE(ch, SAVING_SPELL) += mod;
     break;
 
   default:
@@ -293,6 +268,12 @@ static void affect_modify_ar(struct char_data * ch, byte loc, sbyte mod, int bit
   aff_apply_modify(ch, loc, mod, "affect_modify_ar");
 }
 
+/* An ability score with what is worn and cast added to it. */
+static int modified_ability(struct char_data *ch, int score, int location)
+{
+  return MAX(0, MIN(ABILITY_MAX, score + typed_bonus(ch, location)));
+}
+
 /* This updates a character by subtracting everything he is affected by
  * restoring original abilities, and then affecting all again. */
 void affect_total(struct char_data *ch)
@@ -324,25 +305,12 @@ void affect_total(struct char_data *ch)
   for (af = ch->affected; af; af = af->next)
     affect_modify_ar(ch, af->location, af->modifier, af->bitvector, TRUE);
 
-  /* Make certain values are between 0..25, not < 0 and not > 25! */
-  i = (IS_NPC(ch) || GET_LEVEL(ch) >= LVL_GRGOD) ? 25 : 18;
-
-  GET_DEX(ch) = MAX(0, MIN(GET_DEX(ch), i));
-  GET_INT(ch) = MAX(0, MIN(GET_INT(ch), i));
-  GET_WIS(ch) = MAX(0, MIN(GET_WIS(ch), i));
-  GET_CON(ch) = MAX(0, MIN(GET_CON(ch), i));
-  GET_CHA(ch) = MAX(0, MIN(GET_CHA(ch), i));
-  GET_STR(ch) = MAX(0, GET_STR(ch));
-
-  if (IS_NPC(ch) || GET_LEVEL(ch) >= LVL_GRGOD) {
-    GET_STR(ch) = MIN(GET_STR(ch), i);
-  } else {
-    if (GET_STR(ch) > 18) {
-      i = GET_ADD(ch) + ((GET_STR(ch) - 18) * 10);
-      GET_ADD(ch) = MIN(i, 100);
-      GET_STR(ch) = 18;
-    }
-  }
+  GET_STR(ch) = modified_ability(ch, GET_STR(ch), APPLY_STR);
+  GET_DEX(ch) = modified_ability(ch, GET_DEX(ch), APPLY_DEX);
+  GET_CON(ch) = modified_ability(ch, GET_CON(ch), APPLY_CON);
+  GET_INT(ch) = modified_ability(ch, GET_INT(ch), APPLY_INT);
+  GET_WIS(ch) = modified_ability(ch, GET_WIS(ch), APPLY_WIS);
+  GET_CHA(ch) = modified_ability(ch, GET_CHA(ch), APPLY_CHA);
 }
 
 /* Insert an affect_type in a char_data structure. Automatically sets
@@ -548,38 +516,6 @@ void obj_from_char(struct obj_data *object)
   object->next_content = NULL;
 }
 
-/* Return the effect of a piece of armor in position eq_pos */
-static int apply_ac(struct char_data *ch, int eq_pos)
-{
-  int factor;
-
-  if (GET_EQ(ch, eq_pos) == NULL) {
-    core_dump();
-    return (0);
-  }
-
-  if (!(GET_OBJ_TYPE(GET_EQ(ch, eq_pos)) == ITEM_ARMOR))
-    return (0);
-
-  switch (eq_pos) {
-
-  case WEAR_BODY:
-    factor = 3;
-    break;			/* 30% */
-  case WEAR_HEAD:
-    factor = 2;
-    break;			/* 20% */
-  case WEAR_LEGS:
-    factor = 2;
-    break;			/* 20% */
-  default:
-    factor = 1;
-    break;			/* all others 10% */
-  }
-
-  return (factor * GET_OBJ_VAL(GET_EQ(ch, eq_pos), 0));
-}
-
 int invalid_align(struct char_data *ch, struct obj_data *obj)
 {
   if (OBJ_FLAGGED(obj, ITEM_ANTI_EVIL) && IS_EVIL(ch))
@@ -625,9 +561,6 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   obj->worn_by = ch;
   obj->worn_on = pos;
 
-  if (GET_OBJ_TYPE(obj) == ITEM_ARMOR)
-    GET_AC(ch) -= apply_ac(ch, pos);
-
   if (IN_ROOM(ch) != NOWHERE) {
     if (pos == WEAR_LIGHT && GET_OBJ_TYPE(obj) == ITEM_LIGHT)
       if (GET_OBJ_VAL(obj, 2))	/* if light is ON */
@@ -656,9 +589,6 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
   obj = GET_EQ(ch, pos);
   obj->worn_by = NULL;
   obj->worn_on = -1;
-
-  if (GET_OBJ_TYPE(obj) == ITEM_ARMOR)
-    GET_AC(ch) += apply_ac(ch, pos);
 
   if (IN_ROOM(ch) != NOWHERE) {
     if (pos == WEAR_LIGHT && GET_OBJ_TYPE(obj) == ITEM_LIGHT)

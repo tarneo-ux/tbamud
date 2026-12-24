@@ -1746,9 +1746,9 @@ if %cmd.mudcommand% == look || %cmd.mudcommand% == examine
     end
     if %actor.class% == Cleric
       set class healer
-    elseif %actor.class% == Warrior
+    elseif %actor.class% == Fighter
       set class fighter
-    elseif %actor.class% == Thief
+    elseif %actor.class% == Rogue
       set class sneaker
     else
       set class caster

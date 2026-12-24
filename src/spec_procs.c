@@ -103,7 +103,7 @@ static const char *prac_types[] = {
  * actually give them. */
 int practice_gain_percent(struct char_data *ch)
 {
-  return MIN(MAXGAIN(ch), MAX(MINGAIN(ch), int_app[GET_INT(ch)].learn));
+  return MIN(MAXGAIN(ch), MAX(MINGAIN(ch), learn_rate(GET_INT(ch))));
 }
 
 void list_skills(struct char_data *ch)

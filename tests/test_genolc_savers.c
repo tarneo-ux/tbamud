@@ -53,6 +53,8 @@ obj_rnum real_object(obj_vnum vnum) { return vnum >= 3000 && vnum <= 3001 ? vnum
 mob_rnum real_mobile(mob_vnum vnum) { return vnum >= 3000 && vnum <= 3001 ? vnum - 3000 : NOBODY; }
 trig_rnum real_trigger(trig_vnum vnum) { (void)vnum; return NOTHING; }
 zone_rnum real_zone(zone_vnum vnum) { return vnum == 30 ? 0 : NOWHERE; }
+int MIN(int a, int b) { return a < b ? a : b; }
+int MAX(int a, int b) { return a > b ? a : b; }
 void basic_mud_log(const char *format, ...) { (void)format; }
 void mudlog(int type, int level, int file, const char *format, ...)
 { (void)type; (void)level; (void)file; (void)format; }

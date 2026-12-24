@@ -15,7 +15,7 @@ A strip of silk has been dropped here.~
 0 0 0 0
 2 10 0 1
 A
-17 -2
+17 1
 #31605
 bandanna red~
 a large red bandanna~
@@ -25,7 +25,7 @@ A red bandanna has been left here.~
 0 0 0 0
 2 7 0 1
 A
-17 -1
+17 1
 #31606
 bandana~
 a blue bandanna~
@@ -35,7 +35,7 @@ A blue bandanna has been left here.~
 0 0 0 0
 2 5 0 1
 A
-17 -2
+17 1
 #31607
 sack burlap~
 a burlap sack~
@@ -77,7 +77,7 @@ Someone dropped their shades here.~
 0 0 0 0
 3 15 0 1
 A
-17 -1
+17 1
 #31612
 glasses read~
 a pair of reading glasses~
@@ -99,7 +99,7 @@ An emerald ring has been left here.~
 A
 18 1
 A
-17 -2
+17 1
 #31614
 band golden ring~
 a golden band~
@@ -197,7 +197,7 @@ moons and stars all over it, but hey, anything for some mana!
 A
 12 5
 A
-20 -2
+20 1
 #31624
 sword short encrypted~
 an encrypted short sword~
@@ -691,7 +691,7 @@ amulet sacred~
 deceiving.
 ~
 A
-17 -3
+17 1
 A
 4 2
 #31657

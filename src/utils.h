@@ -524,8 +524,6 @@ do                                                              \
 
 /** Current strength of ch. */
 #define GET_STR(ch)     ((ch)->aff_abils.str)
-/** Current strength modifer of ch. */
-#define GET_ADD(ch)     ((ch)->aff_abils.str_add)
 /** Current dexterity of ch. */
 #define GET_DEX(ch)     ((ch)->aff_abils.dex)
 /** Current intelligence of ch. */
@@ -539,8 +537,11 @@ do                                                              \
 
 /** Experience points of ch. */
 #define GET_EXP(ch)	  ((ch)->points.exp)
-/** Armor class of ch. */
-#define GET_AC(ch)        ((ch)->points.armor)
+/** One of the character's own armor class bonuses, by AC_PART_ type. For the
+ * armor class itself see armor_class() in d20.c. */
+#define GET_AC_BASE(ch, part) ((ch)->points.ac_base[(part)])
+/** Size category, one of the SIZE_ defines. */
+#define GET_SIZE(ch)      ((ch)->points.size)
 /** Current hit points (health) of ch. */
 #define GET_HIT(ch)	  ((ch)->points.hit)
 /** Maximum hit points of ch. */
@@ -661,6 +662,8 @@ do                                                              \
 #define GET_MOB_VNUM(mob)	(IS_MOB(mob) ? \
 				 mob_index[GET_MOB_RNUM(mob)].vnum : NOBODY)
 
+/** Return the base attack bonus of a mob, as its file gives it. */
+#define GET_MOB_BAB(ch)		((ch)->mob_specials.base_attack)
 /** Return the default position of ch. */
 #define GET_DEFAULT_POS(ch)	((ch)->mob_specials.default_pos)
 /** Return the memory of ch. */
@@ -668,17 +671,10 @@ do                                                              \
 /** Return the affect bitarray ch was created with. NPCs only. */
 #define GET_INNATE_AFF(ch)	((ch)->mob_specials.innate_aff)
 
-/** Return the equivalent strength of ch if ch has level 18 strength. */
-#define STRENGTH_APPLY_INDEX(ch) \
-        ( ((GET_ADD(ch) ==0) || (GET_STR(ch) != 18)) ? GET_STR(ch) :\
-          (GET_ADD(ch) <= 50) ? 26 :( \
-          (GET_ADD(ch) <= 75) ? 27 :( \
-          (GET_ADD(ch) <= 90) ? 28 :( \
-          (GET_ADD(ch) <= 99) ? 29 :  30 ) ) )                   \
-        )
-
+/** The SRD's maximum heavy load, from d20.c. */
+int max_load(int strength);
 /** Return how much weight ch can carry. */
-#define CAN_CARRY_W(ch) (str_app[STRENGTH_APPLY_INDEX(ch)].carry_w)
+#define CAN_CARRY_W(ch) (max_load(GET_STR(ch)))
 /** Return how many items ch can carry. */
 #define CAN_CARRY_N(ch) (5 + (GET_DEX(ch) >> 1) + (GET_LEVEL(ch) >> 1))
 /** Return whether or not ch is awake. */

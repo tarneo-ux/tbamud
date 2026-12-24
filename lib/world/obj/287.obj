@@ -161,7 +161,7 @@ A
 A
 18 1
 A
-24 -2
+22 1
 #28719
 whisky bottle scotch whisky~
 a bottle~
@@ -365,7 +365,7 @@ A
 A
 18 2
 A
-24 -2
+22 1
 #28741
 cloak cloth red~
 a red cloak~
@@ -423,7 +423,7 @@ A many-pocketed robe lies here.~
 1000 0 -1 0
 2 1000 0 0 0
 A
-17 -5
+17 1
 #28748
 robe~
 a white robe~
@@ -664,7 +664,7 @@ A hauberk of mithril rings lies here.~
 A
 13 20
 A
-24 -2
+22 1
 #28770
 elven bow~
 the elven hunting bow~
@@ -702,7 +702,7 @@ Some sturdy but ugly platemail has been painted over red. Doesn't help.~
 10 0 0 0
 50 1000 0 0 0
 A
-17 -10
+17 2
 #28773
 mace huge black~
 a huge black mace~

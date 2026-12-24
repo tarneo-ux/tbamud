@@ -329,6 +329,7 @@
 #define CON_IBTEDIT      30 /**< OLC mode - idea/bug/typo edit */
 #define CON_MSGEDIT      31 /**< OLC mode - message editor */
 #define CON_GET_PROTOCOL 32 /**< Used at log-in while attempting to get protocols > */
+#define CON_QABILS       33 /**< Buy ability scores */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
@@ -448,19 +449,39 @@
 #define APPLY_MOVE             14	/**< Apply to max move points	*/
 #define APPLY_GOLD             15	/**< Reserved			*/
 #define APPLY_EXP              16	/**< Reserved			*/
-#define APPLY_AC               17	/**< Apply to Armor Class		*/
+#define APPLY_AC               17	/**< Apply to AC: deflection bonus	*/
 #define APPLY_HITROLL          18	/**< Apply to hitroll		*/
 #define APPLY_DAMROLL          19	/**< Apply to damage roll		*/
-#define APPLY_SAVING_PARA      20	/**< Apply to save throw: paralysis	*/
-#define APPLY_SAVING_ROD       21	/**< Apply to save throw: rods	*/
-#define APPLY_SAVING_PETRI     22	/**< Apply to save throw: petrif	*/
-#define APPLY_SAVING_BREATH    23	/**< Apply to save throw: breath	*/
-#define APPLY_SAVING_SPELL     24	/**< Apply to save throw: spells	*/
+#define APPLY_SAVE_FORT        20	/**< Apply to Fortitude saves	*/
+#define APPLY_SAVE_REF         21	/**< Apply to Reflex saves	*/
+#define APPLY_SAVE_WILL        22	/**< Apply to Will saves		*/
+#define APPLY_AC_ARMOR         23	/**< Apply to AC: armor bonus	*/
+#define APPLY_AC_SHIELD        24	/**< Apply to AC: shield bonus	*/
+#define APPLY_AC_NATURAL       25	/**< Apply to AC: natural armor	*/
 /** Total number of applies */
-#define NUM_APPLIES   25
+#define NUM_APPLIES   26
 
-/* Equals the total number of SAVING_* defines in spells.h */
-#define NUM_OF_SAVING_THROWS  5
+/* Typed parts of armor class, beyond the 10 everyone has, size and Dexterity */
+#define AC_PART_ARMOR       0
+#define AC_PART_SHIELD      1
+#define AC_PART_NATURAL     2
+#define AC_PART_DEFLECTION  3
+#define NUM_AC_PARTS        4
+
+/* Size categories. Medium is 0, so that it is what a character has unless told
+ * otherwise. Names are in d20.c. */
+#define SIZE_FINE        (-4)
+#define SIZE_DIMINUTIVE  (-3)
+#define SIZE_TINY        (-2)
+#define SIZE_SMALL       (-1)
+#define SIZE_MEDIUM        0
+#define SIZE_LARGE         1
+#define SIZE_HUGE          2
+#define SIZE_GARGANTUAN    3
+#define SIZE_COLOSSAL      4
+
+/* Equals the total number of SAVE_* defines in spells.h */
+#define NUM_OF_SAVING_THROWS  3
 
 /* Container flags - value[1] */
 #define CONT_CLOSEABLE      (1 << 0)	/**< Container can be closed	*/
@@ -883,7 +904,6 @@ struct char_player_data
 struct char_ability_data
 {
   sbyte str;     /**< Strength.  */
-  sbyte str_add; /**< Strength multiplier if str = 18. Usually from 0 to 100 */
   sbyte intel;   /**< Intelligence */
   sbyte wis;     /**< Wisdom */
   sbyte dex;     /**< Dexterity */
@@ -901,12 +921,11 @@ struct char_point_data
   sh_int move;     /**< Current move point, or stamina, level */
   sh_int max_move; /**< Max move point, or stamina, level */
 
-  /** Current armor class. Internal use goes from -100 (totally armored) to
-   * 100 (totally naked). Externally expressed as -10 (totally armored) to
-   * 10 (totally naked). Currently follows the old and decrepit Advanced
-   * Dungeons and Dragons method of dealing with character defense, or
-   * Armor class. */
-  sh_int armor;
+  /** The character's own armor class bonuses, by AC_PART_ type. What is worn
+   * or cast is not in here: d20.c works that out when armor class is asked
+   * for. */
+  sh_int ac_base[NUM_AC_PARTS];
+  sbyte size;      /**< SIZE_ category; 0 is Medium */
   int gold;        /**< Current gold carried on character */
   int bank_gold;   /**< Gold the char has in a bank account	*/
   int exp;         /**< The experience points, or value, of the character. */
@@ -923,7 +942,7 @@ struct char_special_data_saved
   long idnum;            /**< PC's idnum; -1 for mobiles. */
   int act[PM_ARRAY_MAX]; /**< act flags for NPC's; player flag for PC's */
   int affected_by[AF_ARRAY_MAX]; /**< Bitvector for spells/skills affected by */
-  sh_int apply_saving_throw[5];  /**< Saving throw (Bonuses)		*/
+  sh_int apply_saving_throw[NUM_OF_SAVING_THROWS]; /**< Own saving throw bonuses */
 };
 
 /** Special playing constants shared by PCs and NPCs which aren't in pfile */
@@ -996,6 +1015,7 @@ struct mob_special_data
   byte default_pos;   /**< Default position (standing, sleeping, etc.) */
   byte damnodice;     /**< The number of dice to roll for damage */
   byte damsizedice;   /**< The size of each die rolled for damage. */
+  sbyte base_attack;  /**< Base attack bonus, from the mob file */
   bool fought_as_player_pet;  /**< Was a player's pet in this fight. Cleared once conscious and out of combat. */
   bool died_as_player_pet;    /**< Retains pet status until deferred extraction. */
   int innate_aff[AF_ARRAY_MAX]; /**< AFF flags this mob was created with */
@@ -1189,33 +1209,10 @@ struct social_messg
   char *others_obj_found; /**< Social performed on object, display to others */
 };
 
-/** Describes bonuses, or negatives, applied to thieves skills. In practice
- * this list is tied to the character's dexterity attribute. */
-struct dex_skill_type
-{
-  sh_int p_pocket; /**< Alters the success rate of pick pockets */
-  sh_int p_locks;  /**< Alters the success of pick locks */
-  sh_int traps;    /**< Historically alters the success of trap finding. */
-  sh_int sneak;    /**< Alters the success of sneaking without being detected */
-  sh_int hide;     /**< Alters the success of hiding out of sight */
-};
-
-/** Describes the bonuses applied for a specific value of a character's
- * strength attribute. */
-struct dex_app_type
-{
-  sh_int reaction; /**< Historically affects reaction savings throws. */
-  sh_int miss_att; /**< Historically affects missile attacks */
-  sh_int defensive; /**< Alters character's inherent armor class */
-};
-
 /** Describes the bonuses applied for a specific value of a character's
  * strength attribute. */
 struct str_app_type
 {
-  sh_int tohit; /**< To Hit (THAC0) Bonus/Penalty        */
-  sh_int todam; /**< Damage Bonus/Penalty                */
-  sh_int carry_w; /**< Maximum weight that can be carrried */
   sh_int wield_w; /**< Maximum weight that can be wielded  */
 };
 
@@ -1231,13 +1228,6 @@ struct wis_app_type
 struct int_app_type
 {
   byte learn; /**< how many % a player learns a spell/skill */
-};
-
-/** Describes the bonuses applied for a specific value of a
- * character's constitution attribute. */
-struct con_app_type
-{
-  sh_int hitp; /**< Added to a character's new MAXHP at each new level. */
 };
 
 /** Stores, and used to deliver, the current weather information

@@ -905,7 +905,6 @@ say you are a: %actor.himher%
 say you have %actor.inventory% in your inventory.
 say you know the skill backstab %actor.skill(backstab)%
 say your str is %actor.str%
-say your stradd is %actor.stradd%
 say your vnum is %actor.vnum%
 say your wis is %actor.wis%
 say your weight is %actor.weight%
@@ -2482,14 +2481,12 @@ dg_affect %actor% char_height 1 1
 dg_affect %actor% maxmana 1 1
 dg_affect %actor% maxhit 1 1
 dg_affect %actor% maxmove 1 1
-dg_affect %actor% armor 1 1
+dg_affect %actor% ac_deflection 1 1
 dg_affect %actor% hitroll 1 1
 dg_affect %actor% damroll 1 1
-dg_affect %actor% saving_para 1 1
-dg_affect %actor% saving_rod 1 1
-dg_affect %actor% saving_petri 1 1
-dg_affect %actor% saving_breath 1 1
-dg_affect %actor% saving_spell 1 1
+dg_affect %actor% save_fort 1 1
+dg_affect %actor% save_ref 1 1
+dg_affect %actor% save_will 1 1
 dg_affect %actor% blind on 1
 dg_affect %actor% invis on 1
 dg_affect %actor% det-align on 1

@@ -37,6 +37,7 @@
 #include "prefedit.h"
 #include "ibt.h"
 #include "mud_event.h"
+#include "d20.h"
 
 /* local (file scope) functions */
 static int perform_dupe_check(struct descriptor_data *d);
@@ -1273,7 +1274,7 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
     /* Do the player names match? */
     if (!str_cmp(GET_NAME(k->character), GET_NAME(d->character))) {
       /* Check the other character is still in creation? */
-      if ((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) {
+      if (((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) || STATE(k) == CON_QABILS) {
         /* Boot the older one; keep k->character attached so close_socket frees it */
         k->original = NULL;
         write_to_output(k, "\r\nMultiple login detected -- disconnecting.\r\n");
@@ -1399,6 +1400,107 @@ EVENTFUNC(get_protocols)
   write_to_output(d, "%s", GREETINGS);
   STATE(d) = CON_GET_NAME;
   return 0;
+}
+
+/* ----- Buying ability scores during character creation ----- */
+
+static void show_point_buy(struct descriptor_data *d)
+{
+  struct char_ability_data *abils = &d->character->real_abils;
+  int i, score;
+
+  write_to_output(d, "\r\nYour abilities, bought from %d points:\r\n\r\n", POINT_BUY_TOTAL);
+  for (i = 0; i < NUM_ABILITIES; i++) {
+    score = *ability_score(abils, i);
+    write_to_output(d, "  %-13s %2d  (%+d)   cost %2d\r\n", ability_names[i], score,
+        ability_mod(score), point_buy_cost(score));
+  }
+  write_to_output(d,
+      "\r\n  Score  8  9 10 11 12 13 14 15 16 17 18\r\n"
+      "  Cost   0  1  2  3  4  5  6  8 10 13 16\r\n\r\n"
+      "Points left: %d\r\n"
+      "Type an ability and a score, such as 'str 16'. 'suggest' fills in a good\r\n"
+      "spread for your class, 'reset' starts again and 'done' accepts.\r\n"
+      "Abilities: ", POINT_BUY_TOTAL - point_buy_spent(abils));
+}
+
+/* One line of input. TRUE once the player has accepted their scores. */
+static bool parse_point_buy(struct descriptor_data *d, char *arg)
+{
+  struct char_ability_data *abils = &d->character->real_abils;
+  struct char_ability_data trial = *abils;
+  char word[MAX_INPUT_LENGTH], number[MAX_INPUT_LENGTH];
+  int i, left;
+
+  two_arguments(arg, word, number);
+
+  if (!*word) {
+    show_point_buy(d);
+    return FALSE;
+  }
+
+  for (i = 0; i < NUM_ABILITIES; i++)
+    if (strlen(word) >= 3 && is_abbrev(word, ability_names[i]))
+      break;
+
+  if (i < NUM_ABILITIES) {
+    if (!is_number(number) || point_buy_cost(atoi(number)) < 0) {
+      write_to_output(d, "Scores run from %d to %d.\r\nAbilities: ", POINT_BUY_MIN, POINT_BUY_MAX);
+      return FALSE;
+    }
+    *ability_score(&trial, i) = atoi(number);
+    left = POINT_BUY_TOTAL - point_buy_spent(&trial);
+    if (left < 0) {
+      write_to_output(d, "That is %d point%s more than you have.\r\nAbilities: ",
+          -left, left == -1 ? "" : "s");
+      return FALSE;
+    }
+    *abils = trial;
+  } else if (is_abbrev(word, "suggest"))
+    default_abilities(GET_CLASS(d->character), abils);
+  else if (is_abbrev(word, "reset")) {
+    for (i = 0; i < NUM_ABILITIES; i++)
+      *ability_score(abils, i) = POINT_BUY_MIN;
+  } else if (is_abbrev(word, "done")) {
+    left = POINT_BUY_TOTAL - point_buy_spent(abils);
+    if (left == 0)
+      return TRUE;
+    write_to_output(d, "You still have %d point%s to spend.\r\nAbilities: ",
+        left, left == 1 ? "" : "s");
+    return FALSE;
+  } else {
+    write_to_output(d, "Type an ability and a score, 'suggest', 'reset' or 'done'.\r\nAbilities: ");
+    return FALSE;
+  }
+
+  show_point_buy(d);
+  return FALSE;
+}
+
+/* Every question has been answered: make the character and show the motd. */
+static void finish_new_character(struct descriptor_data *d)
+{
+  if (d->olc) {
+    free(d->olc);
+    d->olc = NULL;
+  }
+  if (GET_PFILEPOS(d->character) < 0)
+    GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
+  /* Now GET_NAME() will work properly. */
+  init_char(d->character);
+  save_char(d->character);
+  save_player_index();
+  write_to_output(d, "%s\r\n*** PRESS RETURN: ", motd);
+  STATE(d) = CON_RMOTD;
+  /* make sure the last log is updated correctly. */
+  GET_PREF(d->character)= rand_number(1, 128000);
+  GET_HOST(d->character)= strdup(d->host);
+
+  mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
+
+  /* Add to the list of 'recent' players (since last reboot) */
+  if (AddRecentPlayer(GET_NAME(d->character), d->host, TRUE, FALSE) == FALSE)
+    mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "Failure to AddRecentPlayer (returned FALSE).");
 }
 
 /* deal with newcomers and other non-playing sockets */
@@ -1707,29 +1809,21 @@ void nanny(struct descriptor_data *d, char *arg)
       GET_CLASS(d->character) = load_result;
     }
 
-      if (d->olc) {
-        free(d->olc);
-        d->olc = NULL;
-      }
-      if (GET_PFILEPOS(d->character) < 0)
-      GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
-    /* Now GET_NAME() will work properly. */
-    init_char(d->character);
-    save_char(d->character);
-    save_player_index();
-    write_to_output(d, "%s\r\n*** PRESS RETURN: ", motd);
-    STATE(d) = CON_RMOTD;
-    /* make sure the last log is updated correctly. */
-    GET_PREF(d->character)= rand_number(1, 128000);
-    GET_HOST(d->character)= strdup(d->host);
-
-    mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
-
-    /* Add to the list of 'recent' players (since last reboot) */
-    if (AddRecentPlayer(GET_NAME(d->character), d->host, TRUE, FALSE) == FALSE)
-    {
-      mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "Failure to AddRecentPlayer (returned FALSE).");
+    /* The first character on a new MUD is its implementor, who is not a level
+     * 1 anything and is given top scores instead. */
+    if (top_of_p_table < 0) {
+      finish_new_character(d);
+      break;
     }
+    for (load_result = 0; load_result < NUM_ABILITIES; load_result++)
+      *ability_score(&d->character->real_abils, load_result) = POINT_BUY_MIN;
+    show_point_buy(d);
+    STATE(d) = CON_QABILS;
+    break;
+
+  case CON_QABILS:
+    if (parse_point_buy(d, arg))
+      finish_new_character(d);
     break;
 
   case CON_RMOTD:		/* read CR after printing motd   */

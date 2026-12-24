@@ -27,7 +27,6 @@
 #define LOAD_HIT	0
 #define LOAD_MANA	1
 #define LOAD_MOVE	2
-#define LOAD_STRENGTH	3
 
 #define PT_PNAME(i) (player_table[(i)].name)
 #define PT_IDNUM(i) (player_table[(i)].id)
@@ -318,9 +317,10 @@ int load_char(const char *name, struct char_data *ch)
     GET_EXP(ch) = PFDEF_EXP;
     GET_HITROLL(ch) = PFDEF_HITROLL;
     GET_DAMROLL(ch) = PFDEF_DAMROLL;
-    GET_AC(ch) = PFDEF_AC;
+    for (i = 0; i < NUM_AC_PARTS; i++)
+      GET_AC_BASE(ch, i) = PFDEF_AC;
+    GET_SIZE(ch) = PFDEF_SIZE;
     ch->real_abils.str = PFDEF_STR;
-    ch->real_abils.str_add = PFDEF_STRADD;
     ch->real_abils.dex = PFDEF_DEX;
     ch->real_abils.intel = PFDEF_INT;
     ch->real_abils.wis = PFDEF_WIS;
@@ -357,7 +357,13 @@ int load_char(const char *name, struct char_data *ch)
 
       switch (*tag) {
       case 'A':
-        if (!strcmp(tag, "Ac  "))	GET_AC(ch)		= atoi(line);
+        if (!strcmp(tag, "AcBn")) {
+          int parts[NUM_AC_PARTS] = { 0, 0, 0, 0 };
+
+          sscanf(line, "%d %d %d %d", parts, parts + 1, parts + 2, parts + 3);
+          for (i = 0; i < NUM_AC_PARTS; i++)
+            GET_AC_BASE(ch, i) = parts[i];
+        }
 	else if (!strcmp(tag, "Act ")) {
          if (sscanf(line, FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT, f1, f2, f3, f4) == 4) {
           PLR_FLAGS(ch)[0] = asciiflag_conv(f1);
@@ -503,18 +509,18 @@ int load_char(const char *name, struct char_data *ch)
 
       case 'S':
 	     if (!strcmp(tag, "Sex "))	GET_SEX(ch)		= atoi(line);
+	else if (!strcmp(tag, "Size"))	GET_SIZE(ch)		= atoi(line);
+	else if (!strcmp(tag, "SvFo"))	GET_SAVE(ch, SAVE_FORT)	= atoi(line);
+	else if (!strcmp(tag, "SvRe"))	GET_SAVE(ch, SAVE_REF)	= atoi(line);
+	else if (!strcmp(tag, "SvWi"))	GET_SAVE(ch, SAVE_WILL)	= atoi(line);
   else if (!strcmp(tag, "ScrW"))  GET_SCREEN_WIDTH(ch) = atoi(line);
 	else if (!strcmp(tag, "Skil"))	load_skills(fl, ch);
-	else if (!strcmp(tag, "Str "))	load_HMVS(ch, line, LOAD_STRENGTH);
+	/* Older files have a second number, exceptional strength. */
+	else if (!strcmp(tag, "Str "))	ch->real_abils.str	= atoi(line);
 	break;
 
       case 'T':
 	     if (!strcmp(tag, "Thir"))	GET_COND(ch, THIRST)	= atoi(line);
-	else if (!strcmp(tag, "Thr1"))	GET_SAVE(ch, 0)		= atoi(line);
-	else if (!strcmp(tag, "Thr2"))	GET_SAVE(ch, 1)		= atoi(line);
-	else if (!strcmp(tag, "Thr3"))	GET_SAVE(ch, 2)		= atoi(line);
-	else if (!strcmp(tag, "Thr4"))	GET_SAVE(ch, 3)		= atoi(line);
-	else if (!strcmp(tag, "Thr5"))	GET_SAVE(ch, 4)		= atoi(line);
 	else if (!strcmp(tag, "Titl"))	GET_TITLE(ch)		= strdup(line);
         else if (!strcmp(tag, "Trig") && CONFIG_SCRIPT_PLAYERS) {
           if ((t_rnum = real_trigger(atoi(line))) != NOTHING) {
@@ -761,11 +767,11 @@ void save_char(struct char_data * ch)
   sprintascii(bits4, PRF_FLAGS(ch)[3]);
   fprintf(fl, "Pref: %s %s %s %s\n", bits, bits2, bits3, bits4);
 
- if (GET_SAVE(ch, 0)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr1: %d\n", GET_SAVE(ch, 0));
-  if (GET_SAVE(ch, 1)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr2: %d\n", GET_SAVE(ch, 1));
-  if (GET_SAVE(ch, 2)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr3: %d\n", GET_SAVE(ch, 2));
-  if (GET_SAVE(ch, 3)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr4: %d\n", GET_SAVE(ch, 3));
-  if (GET_SAVE(ch, 4)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr5: %d\n", GET_SAVE(ch, 4));
+
+  if (GET_SAVE(ch, SAVE_FORT) != PFDEF_SAVETHROW)	fprintf(fl, "SvFo: %d\n", GET_SAVE(ch, SAVE_FORT));
+  if (GET_SAVE(ch, SAVE_REF)  != PFDEF_SAVETHROW)	fprintf(fl, "SvRe: %d\n", GET_SAVE(ch, SAVE_REF));
+  if (GET_SAVE(ch, SAVE_WILL) != PFDEF_SAVETHROW)	fprintf(fl, "SvWi: %d\n", GET_SAVE(ch, SAVE_WILL));
+  if (GET_SIZE(ch)	   != PFDEF_SIZE)	fprintf(fl, "Size: %d\n", GET_SIZE(ch));
 
   if (GET_WIMP_LEV(ch)	   != PFDEF_WIMPLEV)	fprintf(fl, "Wimp: %d\n", GET_WIMP_LEV(ch));
   if (GET_FREEZE_LEV(ch)   != PFDEF_FREEZELEV)	fprintf(fl, "Frez: %d\n", GET_FREEZE_LEV(ch));
@@ -783,7 +789,7 @@ void save_char(struct char_data * ch)
   if (GET_MANA(ch)	   != PFDEF_MANA || GET_MAX_MANA(ch) != PFDEF_MAXMANA) fprintf(fl, "Mana: %d/%d\n", GET_MANA(ch), GET_MAX_MANA(ch));
   if (GET_MOVE(ch)	   != PFDEF_MOVE || GET_MAX_MOVE(ch) != PFDEF_MAXMOVE) fprintf(fl, "Move: %d/%d\n", GET_MOVE(ch), GET_MAX_MOVE(ch));
 
-  if (GET_STR(ch)	   != PFDEF_STR  || GET_ADD(ch)      != PFDEF_STRADD)  fprintf(fl, "Str : %d/%d\n", GET_STR(ch),  GET_ADD(ch));
+  if (GET_STR(ch)	   != PFDEF_STR)	fprintf(fl, "Str : %d\n", GET_STR(ch));
 
 
   if (GET_INT(ch)	   != PFDEF_INT)	fprintf(fl, "Int : %d\n", GET_INT(ch));
@@ -792,7 +798,11 @@ void save_char(struct char_data * ch)
   if (GET_CON(ch)	   != PFDEF_CON)	fprintf(fl, "Con : %d\n", GET_CON(ch));
   if (GET_CHA(ch)	   != PFDEF_CHA)	fprintf(fl, "Cha : %d\n", GET_CHA(ch));
 
-  if (GET_AC(ch)	   != PFDEF_AC)		fprintf(fl, "Ac  : %d\n", GET_AC(ch));
+  if (GET_AC_BASE(ch, AC_PART_ARMOR) || GET_AC_BASE(ch, AC_PART_SHIELD) ||
+      GET_AC_BASE(ch, AC_PART_NATURAL) || GET_AC_BASE(ch, AC_PART_DEFLECTION))
+    fprintf(fl, "AcBn: %d %d %d %d\n",
+            GET_AC_BASE(ch, AC_PART_ARMOR), GET_AC_BASE(ch, AC_PART_SHIELD),
+            GET_AC_BASE(ch, AC_PART_NATURAL), GET_AC_BASE(ch, AC_PART_DEFLECTION));
   if (GET_GOLD(ch)	   != PFDEF_GOLD)	fprintf(fl, "Gold: %d\n", GET_GOLD(ch));
   if (GET_BANK_GOLD(ch)	   != PFDEF_BANK)	fprintf(fl, "Bank: %d\n", GET_BANK_GOLD(ch));
   if (GET_EXP(ch)	   != PFDEF_EXP)	fprintf(fl, "Exp : %d\n", GET_EXP(ch));
@@ -1123,10 +1133,6 @@ static void load_HMVS(struct char_data *ch, const char *line, int mode)
     GET_MAX_MOVE(ch) = num2;
     break;
 
-  case LOAD_STRENGTH:
-    ch->real_abils.str = num;
-    ch->real_abils.str_add = num2;
-    break;
   }
 }
 

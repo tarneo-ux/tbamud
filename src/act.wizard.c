@@ -35,6 +35,7 @@
 #include "ban.h"
 #include "protocol.h" /* for ReportBugFlush */
 #include "screen.h"
+#include "d20.h"
 
 /* local utility functions with file scope */
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg);
@@ -800,8 +801,8 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 
     send_to_char(ch, "Played: [%dh %dm], Age: [%d], STL[%d]/per[%d]/NSTL[%d]",
             k->player.time.played / 3600, (k->player.time.played % 3600) / 60,
-            age(k)->year, GET_PRACTICES(k), int_app[GET_INT(k)].learn,
-	    wis_app[GET_WIS(k)].bonus);
+            age(k)->year, GET_PRACTICES(k), learn_rate(GET_INT(k)),
+	    wisdom_practices(GET_WIS(k)));
     /* Display OLC zone for immorts. */
     if (GET_LEVEL(k) >= LVL_BUILDER) {
       if (GET_OLC_ZONE(k)==AEDIT_PERMISSION)
@@ -817,9 +818,9 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
     }
     send_to_char(ch, "\r\n");
   }
-  send_to_char(ch, "Str: [%s%d/%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
+  send_to_char(ch, "Str: [%s%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
 	  "Dex: [%s%d%s]  Con: [%s%d%s]  Cha: [%s%d%s]\r\n",
-	  CCCYN(ch, C_NRM), GET_STR(k), GET_ADD(k), CCNRM(ch, C_NRM),
+	  CCCYN(ch, C_NRM), GET_STR(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_INT(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_WIS(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_DEX(k), CCNRM(ch, C_NRM),
@@ -839,10 +840,17 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
                       CCCYN(ch, C_NRM), CCYEL(ch, C_NRM), GET_SCREEN_WIDTH(k), CCNRM(ch, C_NRM),
                       CCYEL(ch, C_NRM), GET_PAGE_LENGTH(k), CCCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
-  send_to_char(ch, "AC: [%d%+d/10], Hitroll: [%2d], Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
-	  GET_AC(k), dex_app[GET_DEX(k)].defensive, k->points.hitroll,
-	  k->points.damroll, GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
-	  GET_SAVE(k, 3), GET_SAVE(k, 4));
+  send_to_char(ch, "AC: [%d] (touch %d, flat-footed %d): 10, armor %+d, shield %+d, Dex %+d, size %+d, natural %+d, deflection %+d\r\n",
+	  armor_class(k, AC_NORMAL), armor_class(k, AC_TOUCH), armor_class(k, AC_FLAT_FOOTED),
+	  ac_part(k, AC_PART_ARMOR), ac_part(k, AC_PART_SHIELD), ability_mod(GET_DEX(k)),
+	  size_modifier(GET_SIZE(k)), ac_part(k, AC_PART_NATURAL), ac_part(k, AC_PART_DEFLECTION));
+  send_to_char(ch, "Attack: [%+d] (BAB %+d, Str %+d, size %+d, hitroll %+d), Damage: [%+d] (Str %+d, damroll %+d)\r\n",
+	  attack_bonus(k), char_base_attack(k), ability_mod(GET_STR(k)),
+	  size_modifier(GET_SIZE(k)), GET_HITROLL(k),
+	  ability_mod(GET_STR(k)) + GET_DAMROLL(k), ability_mod(GET_STR(k)), GET_DAMROLL(k));
+  send_to_char(ch, "Saves: Fort [%+d], Ref [%+d], Will [%+d], Size: [%s]\r\n",
+	  save_bonus(k, SAVE_FORT), save_bonus(k, SAVE_REF), save_bonus(k, SAVE_WILL),
+	  size_names[GET_SIZE(k) - SIZE_FINE]);
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
   send_to_char(ch, "Pos: %s, Fighting: %s", buf, FIGHTING(k) ? GET_NAME(FIGHTING(k)) : "Nobody");
@@ -1610,7 +1618,6 @@ ACMD(do_restore)
           SET_SKILL(vict, i, 100);
 
       if (GET_LEVEL(vict) >= LVL_GRGOD) {
-	vict->real_abils.str_add = 100;
 	vict->real_abils.intel = 25;
 	vict->real_abils.wis = 25;
 	vict->real_abils.dex = 25;
@@ -2385,10 +2392,11 @@ ACMD(do_wizutil)
     switch (subcmd) {
     case SCMD_REROLL:
       send_to_char(ch, "Rerolled...\r\n");
-      roll_real_abils(vict);
+      default_abilities(GET_CLASS(vict), &vict->real_abils);
+      affect_total(vict);
       log("(GC) %s has rerolled %s.", GET_NAME(ch), GET_NAME(vict));
-      send_to_char(ch, "New stats: Str %d/%d, Int %d, Wis %d, Dex %d, Con %d, Cha %d\r\n",
-	      GET_STR(vict), GET_ADD(vict), GET_INT(vict), GET_WIS(vict),
+      send_to_char(ch, "New stats: Str %d, Int %d, Wis %d, Dex %d, Con %d, Cha %d\r\n",
+	      GET_STR(vict), GET_INT(vict), GET_WIS(vict),
 	      GET_DEX(vict), GET_CON(vict), GET_CHA(vict));
       break;
     case SCMD_PARDON:
@@ -2568,7 +2576,7 @@ ACMD(do_show)
     { "shops",		LVL_IMMORT },
     { "houses",		LVL_IMMORT },
     { "snoop",		LVL_IMMORT },			/* 10 */
-    { "thaco",      LVL_IMMORT },
+    { "bab",        LVL_IMMORT },
     { "exp",        LVL_IMMORT },
     { "colour",     LVL_IMMORT },
     { "\n", 0 }
@@ -2823,16 +2831,16 @@ ACMD(do_show)
       send_to_char(ch, "No one is currently snooping.\r\n");
     break;
 
-  /* show thaco */
+  /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "LvL - Mu Cl Th Wa\r\n----------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "Base attack bonus\r\nLvL - Wi  Cl  Ro  Fi\r\n--------------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d\r\n", j, 
-				thaco(CLASS_MAGIC_USER, j),
-				thaco(CLASS_CLERIC, j),
-				thaco(CLASS_THIEF, j),
-				thaco(CLASS_WARRIOR, j));
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %+-3d %+-3d %+-3d %+-3d\r\n", j,
+				base_attack_bonus(CLASS_MAGIC_USER, j),
+				base_attack_bonus(CLASS_CLERIC, j),
+				base_attack_bonus(CLASS_THIEF, j),
+				base_attack_bonus(CLASS_WARRIOR, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -2843,7 +2851,7 @@ ACMD(do_show)
 
   /* show experience tables */
   case 12:
-    len = strlcpy(buf, "LvL - Mu     Cl     Th     Wa\r\n--------------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "LvL - Wi     Cl     Ro     Fi\r\n--------------------------\r\n", sizeof(buf));
 
     for (i = 1; i < LVL_IMMORT; i++) { 
       nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-6d %-6d %-6d %-6d\r\n", i,  
@@ -2953,7 +2961,7 @@ static struct set_struct {
    { "showvnums",  LVL_BUILDER,  PC, BINARY },
    { "siteok",   LVL_GOD,  PC,   BINARY },
    { "str",		LVL_BUILDER, 	BOTH, 	NUMBER },
-   { "stradd",		LVL_BUILDER, 	BOTH, 	NUMBER },
+   { "size",		LVL_BUILDER, 	BOTH, 	MISC },
    { "thief",		LVL_GOD, 	PC, 	BINARY }, /* 50 */
    { "thirst",		LVL_BUILDER, 	BOTH, 	MISC },
    { "title",		LVL_GOD, 	PC, 	MISC   },
@@ -3007,7 +3015,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
   }
   switch (mode) {
     case 0: /* ac */
-      vict->points.armor = RANGE(-100, 100);
+      set_total_ac(vict, RANGE(0, 100));
       affect_total(vict);
       break;
     case 1: /* afk */
@@ -3034,10 +3042,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), PRF_BRIEF);
       break;
     case 6:  /* cha */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.cha = value;
       affect_total(vict);
       break;
@@ -3053,10 +3058,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), (PRF_COLOR_2));
       break;
     case 9: /* con */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.con = value;
       affect_total(vict);
       break;
@@ -3068,10 +3070,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_DELETED);
       break;
     case 12: /* dex */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.dex = value;
       affect_total(vict);
       break;
@@ -3129,10 +3128,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
        }
        break;
    case 21: /* int */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.intel = value;
       affect_total(vict);
       break;
@@ -3312,18 +3308,19 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_SITEOK);
       break;
     case 48: /* str */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.str = value;
-      vict->real_abils.str_add = 0;
       affect_total(vict);
       break;
-    case 49: /* stradd */
-      vict->real_abils.str_add = RANGE(0, 100);
-      if (value > 0)
-        vict->real_abils.str = 18;
+    case 49: /* size */
+      for (i = 0; i <= SIZE_COLOSSAL - SIZE_FINE; i++)
+        if (is_abbrev(val_arg, size_names[i]))
+          break;
+      if (!*val_arg || i > SIZE_COLOSSAL - SIZE_FINE) {
+        send_to_char(ch, "Must be fine, diminutive, tiny, small, medium, large, huge, gargantuan or colossal.\r\n");
+        return (0);
+      }
+      GET_SIZE(vict) = i + SIZE_FINE;
       affect_total(vict);
       break;
     case 50: /* thief */
@@ -3354,10 +3351,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       affect_total(vict);
       break;
     case 55: /* wis */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
+      RANGE(ABILITY_MIN, ABILITY_MAX);
       vict->real_abils.wis = value;
       affect_total(vict);
       break;
@@ -3643,14 +3637,15 @@ static struct zcheck_affs {
   {APPLY_MOVE,       -50,  50, "movement"},
   {APPLY_GOLD,         0,   0, "gold"},
   {APPLY_EXP,          0,   0, "experience"},
-  {APPLY_AC,         -10,  10, "magical AC"},
+  {APPLY_AC,          -5,   5, "deflection bonus to AC"},
   {APPLY_HITROLL,      0, -99, "hitroll"},       /* Handled seperately below */
   {APPLY_DAMROLL,      0, -99, "damroll"},       /* Handled seperately below */
-  {APPLY_SAVING_PARA, -2,   2, "saving throw (paralysis)"},
-  {APPLY_SAVING_ROD,  -2,   2, "saving throw (rod)"},
-  {APPLY_SAVING_PETRI,-2,   2, "saving throw (death)"},
-  {APPLY_SAVING_BREATH,-2,  2, "saving throw (breath)"},
-  {APPLY_SAVING_SPELL,-2,   2, "saving throw (spell)"}
+  {APPLY_SAVE_FORT,   -5,   5, "Fortitude saves"},
+  {APPLY_SAVE_REF,    -5,   5, "Reflex saves"},
+  {APPLY_SAVE_WILL,   -5,   5, "Will saves"},
+  {APPLY_AC_ARMOR,    -5,  13, "armor bonus to AC"},
+  {APPLY_AC_SHIELD,   -5,   9, "shield bonus to AC"},
+  {APPLY_AC_NATURAL,  -5,   5, "natural armor bonus to AC"}
 };
 
 /* These are ABS() values. */
@@ -3727,10 +3722,10 @@ ACMD (do_zcheck)
                           "- Damroll of %d is too high (limit: %d)\r\n",
                           GET_DAMROLL(mob), MAX_DAMROLL_ALLOWED);
 
-        if (GET_HITROLL(mob)>MAX_HITROLL_ALLOWED && (found=1))
+        if (GET_MOB_BAB(mob)>MAX_HITROLL_ALLOWED && (found=1))
           len += snprintf(buf + len, sizeof(buf) - len,
-                          "- Hitroll of %d is too high (limit: %d)\r\n",
-                          GET_HITROLL(mob), MAX_HITROLL_ALLOWED);
+                          "- Base attack bonus of %d is too high (limit: %d)\r\n",
+                          GET_MOB_BAB(mob), MAX_HITROLL_ALLOWED);
 
         /* avg. dam including damroll per round of combat */
         avg_dam = (((mob->mob_specials.damsizedice / 2.0) * mob->mob_specials.damnodice)+GET_DAMROLL(mob));

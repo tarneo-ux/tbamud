@@ -639,7 +639,7 @@ if %actor.canbeseen% && %actor.is_pc%
   %echo% CONSTITUTION:    %actor.con%
   %echo% DEXTERITY:       %actor.dex%
   %echo% INTELLIGENCE:    %actor.int%
-  %echo% STRENGTH/STRADD: %actor.str%/%actor.stradd%
+  %echo% STRENGTH:        %actor.str%
   %echo% WISDOM:          %actor.wis%
   %echo% ALIAS:           %actor.alias%
   %echo% ALIGN:           %actor.align%
@@ -675,11 +675,9 @@ if %actor.canbeseen% && %actor.is_pc%
   %echo% PRACTICES:       %actor.prac%
   %echo% QUESTPOINTS:     %actor.questpoints%
   %echo% ROOM:            %actor.room%
-  %echo% SAVING_PARA:     %actor.saving_para%
-  %echo% SAVING_ROD:      %actor.saving_rod%
-  %echo% SAVING_PETRI:    %actor.saving_petri%
-  %echo% SAVING_BREATH:   %actor.saving_breath%
-  %echo% SAVING_SPELL:    %actor.saving_spell%
+  %echo% SAVE_FORT:       %actor.save_fort%
+  %echo% SAVE_REF:        %actor.save_ref%
+  %echo% SAVE_WILL:       %actor.save_will%
   %echo% SEX:             %actor.sex%
   %echo% SKILL BACKSTAB:  %actor.skill(backstab)%
   %echo% THIRST:          %actor.thirst%
@@ -1882,7 +1880,7 @@ if %actor.is_pc%
     say you are not below level 10.
   end
   * Check class not equal to warrior.
-  if %actor.class% != warrior
+  if %actor.class% != Fighter
     say you are not a warrior.
   else
     say you are a warrior.

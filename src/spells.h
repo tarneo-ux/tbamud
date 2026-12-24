@@ -149,11 +149,9 @@
 /* new attack types can be added here - up to TYPE_SUFFERING */
 #define TYPE_SUFFERING		     399
 
-#define SAVING_PARA   0
-#define SAVING_ROD    1
-#define SAVING_PETRI  2
-#define SAVING_BREATH 3
-#define SAVING_SPELL  4
+#define SAVE_FORT  0
+#define SAVE_REF   1
+#define SAVE_WILL  2
 
 /***
  **Possible Targets:
@@ -276,7 +274,7 @@ void init_spell_levels(void);
 const char *skill_name(int num);
 
 /* From magic.c */
-int mag_savingthrow(struct char_data *ch, int type, int modifier);
+int spell_save_type(int spellnum);
 void affect_update(void);
 
 /* from spell_parser.c */

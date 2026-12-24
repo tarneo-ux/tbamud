@@ -7,7 +7,7 @@ A vest made of iron rings lies heaped on the floor.~
 6 0 0 0
 50 800 40 0
 A
-17 -1
+17 1
 #5201
 helm iron~
 an iron helm~
@@ -93,9 +93,9 @@ A small, but sturdy, iron shield has been left here.~
 5 0 0 0
 5 500 1000 0
 A
-23 -2
+21 1
 A
-24 -2
+22 1
 #5210
 potion black~
 a black potion~
@@ -215,7 +215,7 @@ A beautiful dark green cloak has been dropped here by someone.~
 A
 13 8
 A
-17 -5
+17 1
 #5224
 seal ebony~
 an engraved ebony seal~
@@ -325,7 +325,7 @@ A beautiful pale lavender stone lies here.~
 0 0 0 0
 10 530 60 0
 A
-24 -2
+22 1
 #5237
 stone lavender green~
 a lavender and green stone~
@@ -335,7 +335,7 @@ A stunning lavender and green stone rests on the ground.~
 0 0 0 0
 10 470 60 0
 A
-24 -2
+22 1
 #5238
 stone rose dusty~
 a dusty rose stone~
@@ -345,7 +345,7 @@ A stone is here, sort of a dusty rose color and very pretty.~
 0 0 0 0
 10 980 60 0
 A
-17 -1
+17 1
 #5239
 stone gray dull~
 a dull gray stone~
@@ -393,7 +393,7 @@ An odd clear stone lies at your feet.~
 0 0 0 0
 10 890 100 0
 A
-17 -3
+17 1
 #5244
 stone iridescent~
 an iridescent stone~
