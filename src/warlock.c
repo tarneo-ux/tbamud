@@ -343,7 +343,9 @@ void use_gift(int level, struct char_data *ch, struct char_data *victim, int num
     break;
 
   case GIFT_UNRAVEL:
-    dispel_affects(ch, victim, level, 0);
+    /* Dispel magic counts no more than ten SRD levels. This counts them all, or
+     * it could do nothing for a high-level warlock. */
+    dispel_affects(ch, victim, level, MAX(0, effective_level(level) - 10));
     break;
   }
 }
