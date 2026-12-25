@@ -1222,3 +1222,33 @@ $n's light sears $N!
 Your light washes over $N without effect.
 $n's light washes over you without effect.
 $n's light washes over $N without effect.
+* fire breath 158
+M
+158
+$N burns to a cinder in your fire!
+You burn to a cinder in $n's fire!
+$N burns to a cinder in $n's fire!
+Your fire washes over $N without effect.
+$n's fire washes over you without effect.
+$n's fire washes over $N without effect.
+Your fire burns $N!
+$n's fire burns you!
+$n's fire burns $N!
+Your fire washes over $N without effect.
+$n's fire washes over you without effect.
+$n's fire washes over $N without effect.
+* daylight 159
+M
+159
+$N withers in your daylight, and is gone.
+You wither in $n's daylight.
+$N withers in $n's daylight, and is gone.
+Your daylight does nothing to $N.
+$n's daylight does nothing to you.
+$n's daylight does nothing to $N.
+Your daylight burns $N!
+$n's daylight burns you!
+$n's daylight burns $N!
+Your daylight does nothing to $N.
+$n's daylight does nothing to you.
+$n's daylight does nothing to $N.

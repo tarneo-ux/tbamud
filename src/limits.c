@@ -23,6 +23,7 @@
 #include "screen.h"
 #include "mud_event.h"
 #include "feats.h"
+#include "race.h"
 
 /* local file scope function prototypes */
 static int graf(int grafage, int p0, int p1, int p2, int p3, int p4, int p5, int p6);
@@ -342,6 +343,12 @@ void gain_condition(struct char_data *ch, int condition, int value)
 
   if (IS_NPC(ch) || GET_COND(ch, condition) == -1)	/* No change */
     return;
+
+  /* Blood is all a vampire needs. */
+  if (condition != DRUNK && is_race(ch, RACE_VAMPIRE)) {
+    GET_COND(ch, condition) = 24;
+    return;
+  }
 
   intoxicated = (GET_COND(ch, DRUNK) > 0);
 

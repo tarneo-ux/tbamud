@@ -318,8 +318,10 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_ENERGY_DRAIN:
-    num = meta_apply_dice(meta, 1, 4, 0);
-    negative_levels(victim, num, 12);
+    /* The undead have no life to lose. */
+    num = is_race(victim, RACE_VAMPIRE) ? 0 : meta_apply_dice(meta, 1, 4, 0);
+    if (num)
+      negative_levels(victim, num, 12);
     dam = 5 * num;
     save = FALSE;
     break;
@@ -607,7 +609,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_POISON:
-    if (has_feat(victim, FEAT_DIAMOND_BODY) || saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
+    if (immune_to_poison(victim) || saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }

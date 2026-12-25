@@ -167,8 +167,13 @@
 #define RACE_HALF_ELF     4
 #define RACE_HALF_ORC     5
 #define RACE_HALFLING     6
+/* Only for those who remort: */
+#define RACE_AASIMAR      7
+#define RACE_VAMPIRE      8
+#define RACE_HALF_DRAGON  9
+#define RACE_HALF_TROLL  10
 /** Total number of PC races */
-#define NUM_RACES         7
+#define NUM_RACES        11
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -997,6 +1002,7 @@ struct char_special_data
   byte reactions_used;    /**< Attacks of opportunity made this round */
   bool quickened;         /**< Has cast or manifested without an action this round */
   bool cleaved;           /**< Has used this round's Cleave */
+  byte burned;           /**< Rounds before a half-troll regenerates again */
   byte stunned;           /**< Rounds still to be lost to a stunning effect */
   byte strike;            /**< STRIKE_xxx: what the next attack is to be */
 

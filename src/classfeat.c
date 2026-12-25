@@ -6,6 +6,9 @@
 *  what level, is in feats.c. Those that work without being asked are     *
 *  where the rule they change is: most are in d20.c.                      *
 *                                                                         *
+*  The dragon's breath and the daylight of two remort races are here      *
+*  too, because they are limited in the same way.                         *
+*                                                                         *
 *  All rights reserved.  See license for complete information.            *
 **************************************************************************/
 
@@ -24,6 +27,7 @@
 #include "d20.h"
 #include "feats.h"
 #include "psionics.h"
+#include "race.h"
 #include "classfeat.h"
 
 const char *creature_kind_names[] = {
@@ -103,11 +107,20 @@ int name_kind(const char *namelist)
 
 int creature_kind(struct char_data *ch)
 {
-  return IS_NPC(ch) ? name_kind(ch->player.name) : KIND_HUMANOID;
+  if (IS_NPC(ch))
+    return name_kind(ch->player.name);
+
+  switch (GET_RACE(ch)) {
+  case RACE_AASIMAR:     return KIND_OUTSIDER;
+  case RACE_VAMPIRE:     return KIND_UNDEAD;
+  case RACE_HALF_DRAGON: return KIND_DRAGON;
+  case RACE_HALF_TROLL:  return KIND_GIANT;
+  default:               return KIND_HUMANOID;
+  }
 }
 
 /* Things without a body that can be hurt in the right place. */
-static bool has_vitals(struct char_data *ch)
+bool has_vitals(struct char_data *ch)
 {
   int kind = creature_kind(ch);
 
@@ -148,6 +161,10 @@ int ability_uses(struct char_data *ch, int ability)
     return has_feat(ch, FEAT_LAY_ON_HANDS);
   case SKILL_TURN_UNDEAD:
     return has_feat(ch, FEAT_TURN_UNDEAD) ? MAX(1, 3 + ability_mod(GET_CHA(ch))) : 0;
+  case SKILL_BREATHE_FIRE:
+    return is_race(ch, RACE_HALF_DRAGON) ? 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 20 : 0;
+  case SKILL_DAYLIGHT:
+    return is_race(ch, RACE_AASIMAR) ? 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 20 : 0;
   default:
     return 0;
   }
@@ -200,7 +217,8 @@ static bool can_use_ability(struct char_data *ch, int ability)
     send_to_char(ch, "You have no idea how.\r\n");
     return FALSE;
   }
-  if (paladin_fallen(ch)) {
+  /* What someone was born with stays with them. */
+  if (paladin_fallen(ch) && ability != SKILL_BREATHE_FIRE && ability != SKILL_DAYLIGHT) {
     send_to_char(ch, "You reach for the light, and nothing answers. You have strayed too far from good.\r\n");
     return FALSE;
   }
@@ -495,4 +513,64 @@ ACMD(do_turn)
   end_rescue_action();
   if (!turned)
     send_to_char(ch, "It is not enough. They come on.\r\n");
+}
+
+/* ------------------------------------------------------------------------
+ * What a half-dragon and an aasimar can do to a whole room
+ * ------------------------------------------------------------------------ */
+
+/* Would daylight burn victim? */
+static bool fears_daylight(struct char_data *victim)
+{
+  return IS_EVIL(victim) || creature_kind(victim) == KIND_UNDEAD;
+}
+
+/* firebreath, or daylight */
+ACMD(do_burst)
+{
+  struct char_data *foe, *next;
+  bool fire = (subcmd == SCMD_BREATHE);
+  int ability = fire ? SKILL_BREATHE_FIRE : SKILL_DAYLIGHT, e, dc, dam;
+
+  if (IS_NPC(ch) || !can_use_ability(ch, ability))
+    return;
+  if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL)) {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+
+  for (foe = world[IN_ROOM(ch)].people; foe; foe = foe->next_in_room)
+    if (area_target(ch, foe) && !MOB_FLAGGED(foe, MOB_NOKILL) && (fire || fears_daylight(foe)))
+      break;
+  if (!foe) {
+    send_to_char(ch, fire ? "There is nobody here to burn.\r\n" :
+        "There is nothing here that daylight would hurt.\r\n");
+    return;
+  }
+
+  spend_ability(ch, ability);
+  use_action(ch);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  if (fire) {
+    send_to_char(ch, "You draw a deep breath, and let out fire!\r\n");
+    act("$n draws a deep breath, and lets out fire!", FALSE, ch, 0, 0, TO_ROOM);
+  } else {
+    send_to_char(ch, "You raise your hand, and it is noon!\r\n");
+    act("$n raises a hand, and it is noon!", FALSE, ch, 0, 0, TO_ROOM);
+  }
+
+  e = effective_level(GET_LEVEL(ch));
+  dc = 10 + e / 2 + ability_mod(fire ? GET_CON(ch) : GET_CHA(ch));
+  dam = dice(1 + e, fire ? 6 : 8);
+
+  begin_rescue_action();
+  for (foe = world[IN_ROOM(ch)].people; foe; foe = next) {
+    next = foe->next_in_room;
+    if (!area_target(ch, foe) || MOB_FLAGGED(foe, MOB_NOKILL) || (!fire && !fears_daylight(foe)))
+      continue;
+    damage(ch, foe, save_for_damage(foe, dam, SAVE_REF, dc, ability, TRUE), ability);
+    if (DEAD(ch))
+      break;
+  }
+  end_rescue_action();
 }

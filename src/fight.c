@@ -26,6 +26,7 @@
 #include "d20.h"
 #include "feats.h"
 #include "classfeat.h"
+#include "race.h"
 #include "warlock.h"
 #include "moblevel.h"
 #include "shop.h"
@@ -977,6 +978,14 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(ch, AFF_INVISIBLE) || AFF_FLAGGED(ch, AFF_HIDE))
     appear(ch);
 
+  /* Some races shrug off fire and the like, and others dread it. */
+  dam = race_energy_damage(victim, dam, attacktype);
+  if (dam > 0 && race_regeneration(victim) && stops_regeneration(attacktype)) {
+    if (!victim->char_specials.burned)
+      send_to_char(victim, "It sears you, and your wounds stop closing!\r\n");
+    victim->char_specials.burned = BURNED_ROUNDS;
+  }
+
   /* Cut damage in half if victim has sanct, to a minimum 1 */
   if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
     dam /= 2;
@@ -1328,7 +1337,7 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   struct obj_data *weapon = GET_EQ(ch, off_hand ? WEAR_HOLD : WEAR_WIELD);
   struct attack_roll roll;
   struct shown_attack shown, *outer = shown_attack;
-  int w_type = TYPE_HIT, crit, bonus, ac, dam = 0, result, strike, dam_bonus;
+  int w_type = TYPE_HIT, crit, bonus, ac, dam = 0, result, strike, dam_bonus, blood = 0;
   bool sneak = FALSE;
 
   if (weapon && GET_OBJ_TYPE(weapon) != ITEM_WEAPON)
@@ -1398,6 +1407,8 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
     shown.rolled = dam;
     if (shown.defense == SKILL_PARRY)
       dam = MAX(1, dam / 2);
+    if (has_vitals(victim))
+      blood = race_blood_drain(ch);
   }
 
   shown_attack = &shown;
@@ -1408,6 +1419,10 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
 
   if (DEAD(ch))
     return;
+  if (blood && result != 0 && GET_HIT(ch) < GET_MAX_HIT(ch)) {
+    GET_HIT(ch) = MIN(GET_MAX_HIT(ch), GET_HIT(ch) + blood);
+    send_to_char(ch, "Blood warms you, and mends you a little.\r\n");
+  }
   if (result < 0) {
     cleave(ch, penalty);
     return;
@@ -1538,12 +1553,29 @@ static void bleed(void)
   }
 }
 
+/* Half-trolls heal as they go, in a fight or out of one. It does nothing for
+ * someone who is already down. */
+static void regenerate(void)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    if (IS_NPC(ch) || DEAD(ch))
+      continue;
+    if (ch->char_specials.burned > 0)
+      ch->char_specials.burned--;
+    else if (GET_HIT(ch) > 0 && GET_HIT(ch) < GET_MAX_HIT(ch))
+      GET_HIT(ch) = MIN(GET_MAX_HIT(ch), GET_HIT(ch) + race_regeneration(ch));
+  }
+}
+
 /* control the fights going on.  Called every PULSE_VIOLENCE from comm.c. */
 void perform_violence(void)
 {
   struct char_data *ch, *tch;
 
   bleed();
+  regenerate();
 
   for (ch = combat_list; ch; ch = next_combat_list) {
     next_combat_list = ch->next_fighting;
