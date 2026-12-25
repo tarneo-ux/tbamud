@@ -142,6 +142,10 @@
  * fight.c. */
 #define SKILL_PARRY                 156
 #define SKILL_EVADE                 157
+
+/* What two of the remort races can do. Nobody practices these either. */
+#define SKILL_BREATHE_FIRE          158
+#define SKILL_DAYLIGHT              159
 /** The last skill that can be practiced */
 #define LAST_SKILL                  157
 

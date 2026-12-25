@@ -31,6 +31,10 @@
 #define STRIKE_STUN   2
 #define STRIKE_PALM   3
 
+/* do_burst() */
+#define SCMD_BREATHE  0
+#define SCMD_DAYLIGHT 1
+
 /* do_strike() */
 #define SCMD_SMITE    STRIKE_SMITE
 #define SCMD_STUN     STRIKE_STUN
@@ -44,6 +48,7 @@ extern const char *creature_kind_names[];
 
 int name_kind(const char *namelist);
 int creature_kind(struct char_data *ch);
+bool has_vitals(struct char_data *ch);
 int favored_enemy_damage(struct char_data *ch, struct char_data *victim);
 
 int ability_uses(struct char_data *ch, int ability);
@@ -60,5 +65,6 @@ ACMD(do_lay);
 ACMD(do_turn);
 ACMD(do_wholeness);
 ACMD(do_step);
+ACMD(do_burst);
 
 #endif /* _CLASSFEAT_H_ */

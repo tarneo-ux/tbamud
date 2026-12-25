@@ -33,6 +33,7 @@
 #include "feats.h"
 #include "psionics.h"
 #include "race.h"
+#include "classfeat.h"
 
 /* prototypes of local functions */
 /* do_diagnose utility functions */
@@ -1117,6 +1118,18 @@ ACMD(do_score)
     send_to_char(ch, "You are psionically focused.\r\n");
   if ((dr = damage_reduction(ch)) > 0)
     send_to_char(ch, "You shrug off %d damage from every blow.\r\n", dr);
+  if (sun_penalty(ch))
+    send_to_char(ch, "The sun weighs on you, and blood has no savor.\r\n");
+  if (ch->char_specials.burned > 0 && race_regeneration(ch))
+    send_to_char(ch, "Your burns keep your wounds from closing.\r\n");
+  if (ability_uses(ch, SKILL_BREATHE_FIRE))
+    send_to_char(ch, "You can breathe fire %d more time%s for now.\r\n",
+        ability_uses_left(ch, SKILL_BREATHE_FIRE),
+        ability_uses_left(ch, SKILL_BREATHE_FIRE) == 1 ? "" : "s");
+  if (ability_uses(ch, SKILL_DAYLIGHT))
+    send_to_char(ch, "You can call daylight %d more time%s for now.\r\n",
+        ability_uses_left(ch, SKILL_DAYLIGHT),
+        ability_uses_left(ch, SKILL_DAYLIGHT) == 1 ? "" : "s");
   if (GET_LEVEL(ch) < LVL_IMMORT &&
       (feats_unspent(ch) || powers_unspent(ch) || ability_raises_unspent(ch)))
     send_to_char(ch, "You have feats, powers or ability points to choose: see 'train'.\r\n");

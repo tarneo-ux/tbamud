@@ -18,6 +18,7 @@
 #include "db.h"
 #include "spells.h"
 #include "feats.h"
+#include "race.h"
 #include "constants.h"
 #include "dg_scripts.h"
 #include "oasis.h"
@@ -978,7 +979,7 @@ ACMD(do_drink)
     send_to_char(ch, "Oops, it tasted rather strange!\r\n");
     act("$n chokes and utters some strange sounds.", TRUE, ch, 0, 0, TO_ROOM);
 
-    if (has_feat(ch, FEAT_DIAMOND_BODY))
+    if (immune_to_poison(ch))
       send_to_char(ch, "It does you no harm.\r\n");
     else {
       new_affect(&af);
@@ -1058,7 +1059,7 @@ ACMD(do_eat)
     send_to_char(ch, "Oops, that tasted rather strange!\r\n");
     act("$n coughs and utters some strange sounds.", FALSE, ch, 0, 0, TO_ROOM);
 
-    if (has_feat(ch, FEAT_DIAMOND_BODY))
+    if (immune_to_poison(ch))
       send_to_char(ch, "It does you no harm.\r\n");
     else {
       new_affect(&af);

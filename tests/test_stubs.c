@@ -369,6 +369,7 @@ STUB_ACMD(do_gifts)
 STUB_ACMD(do_invoke)
 STUB_ACMD(do_lay)
 STUB_ACMD(do_step)
+STUB_ACMD(do_burst)
 STUB_ACMD(do_strike)
 STUB_ACMD(do_turn)
 STUB_ACMD(do_wholeness)
@@ -726,6 +727,9 @@ int take_strike(struct char_data *ch, struct char_data *victim, bool off_hand)
 __attribute__((weak))
 void land_strike(struct char_data *ch, struct char_data *victim, int strike)
 { (void)ch; (void)victim; (void)strike; }
+
+__attribute__((weak))
+bool has_vitals(struct char_data *ch) { (void)ch; return TRUE; }
 
 __attribute__((weak))
 int favored_enemy_damage(struct char_data *ch, struct char_data *victim)

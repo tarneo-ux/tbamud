@@ -102,6 +102,102 @@ static void test_racial_saves_and_sleep(void)
   TEST_ASSERT_TRUE(race_resists_sleep(&ch));
 }
 
+static void test_new_players_are_offered_seven_races(void)
+{
+  char first[MAX_STRING_LENGTH], again[MAX_STRING_LENGTH];
+  int i;
+
+  race_menu(first, sizeof(first), FALSE);
+  race_menu(again, sizeof(again), TRUE);
+  for (i = 0; i < NUM_RACES; i++) {
+    TEST_ASSERT_EQUAL_INT(i > RACE_HALFLING, is_remort_race(i));
+    TEST_ASSERT_EQUAL_INT(i <= RACE_HALFLING, strstr(first, race_table[i].name) != NULL);
+    TEST_ASSERT_NOT_NULL(strstr(again, race_table[i].name));
+    /* Each fits on a line of the menu. */
+    TEST_ASSERT_LESS_OR_EQUAL_INT(79 - 18, strlen(race_table[i].summary));
+  }
+  TEST_ASSERT_FALSE(is_remort_race(RACE_UNDEFINED));
+  TEST_ASSERT_FALSE(is_remort_race(NUM_RACES));
+}
+
+static void test_races_and_energy(void)
+{
+  become(CLASS_MONK, 1, RACE_AASIMAR);
+  TEST_ASSERT_EQUAL_INT(15, race_energy_damage(&ch, 20, SPELL_LIGHTNING_BOLT));
+  TEST_ASSERT_EQUAL_INT(0, race_energy_damage(&ch, 3, SPELL_CHILL_TOUCH));
+  TEST_ASSERT_EQUAL_INT(20, race_energy_damage(&ch, 20, SPELL_FIREBALL));
+  GET_LEVEL(&ch) = 25;
+  TEST_ASSERT_EQUAL_INT(10, race_energy_damage(&ch, 20, POWER_BREATH_OF_THE_DRAGON));
+
+  become(CLASS_MONK, 1, RACE_VAMPIRE);
+  TEST_ASSERT_EQUAL_INT(15, race_energy_damage(&ch, 20, SPELL_CHILL_TOUCH));
+  TEST_ASSERT_EQUAL_INT(30, race_energy_damage(&ch, 20, SPELL_SEARING_LIGHT));
+
+  become(CLASS_MONK, 1, RACE_HALF_DRAGON);
+  TEST_ASSERT_EQUAL_INT(0, race_energy_damage(&ch, 20, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(20, race_energy_damage(&ch, 20, SPELL_LIGHTNING_BOLT));
+
+  become(CLASS_MONK, 1, RACE_HALF_TROLL);
+  TEST_ASSERT_EQUAL_INT(30, race_energy_damage(&ch, 20, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(20, race_energy_damage(&ch, 20, TYPE_SLASH));
+  TEST_ASSERT_TRUE(stops_regeneration(POWER_BREATH_OF_THE_DRAGON));
+  TEST_ASSERT_FALSE(stops_regeneration(SPELL_CHILL_TOUCH));
+
+  become(CLASS_MONK, 1, RACE_HUMAN);
+  TEST_ASSERT_EQUAL_INT(20, race_energy_damage(&ch, 20, SPELL_FIREBALL));
+}
+
+static void test_remort_races_grow_with_level(void)
+{
+  become(CLASS_MONK, 1, RACE_HALF_TROLL);
+  TEST_ASSERT_EQUAL_INT(1, race_regeneration(&ch));
+  TEST_ASSERT_EQUAL_INT(11, armor_class(&ch, AC_NORMAL));
+  TEST_ASSERT_EQUAL_INT(10, armor_class(&ch, AC_TOUCH));
+  GET_LEVEL(&ch) = 50;
+  TEST_ASSERT_EQUAL_INT(6, race_regeneration(&ch));
+  TEST_ASSERT_EQUAL_INT(3, race_natural_armor(&ch));
+  GET_RACE(&ch) = RACE_HALF_DRAGON;
+  TEST_ASSERT_EQUAL_INT(4, race_natural_armor(&ch));
+  TEST_ASSERT_EQUAL_INT(0, race_regeneration(&ch));
+  GET_RACE(&ch) = RACE_DWARF;
+  TEST_ASSERT_EQUAL_INT(0, race_natural_armor(&ch));
+}
+
+static void test_a_vampire_and_the_sun(void)
+{
+  struct room_data room;
+
+  memset(&room, 0, sizeof(room));
+  world = &room;
+  top_of_world = 0;
+  IN_ROOM(&ch) = 0;
+  become(CLASS_MONK, 50, RACE_VAMPIRE);
+  TEST_ASSERT_TRUE(immune_to_poison(&ch));
+
+  weather_info.sunlight = SUN_DARK;
+  weather_info.sky = SKY_CLOUDLESS;
+  TEST_ASSERT_EQUAL_INT(0, sun_penalty(&ch));
+  TEST_ASSERT_EQUAL_INT(4, race_blood_drain(&ch));
+
+  weather_info.sunlight = SUN_LIGHT;
+  TEST_ASSERT_EQUAL_INT(2, sun_penalty(&ch));
+  TEST_ASSERT_EQUAL_INT(0, race_blood_drain(&ch));
+  TEST_ASSERT_EQUAL_INT(-2, race_save_bonus(&ch, SAVE_FORT, 0));
+  GET_RACE(&ch) = RACE_HUMAN;
+  TEST_ASSERT_EQUAL_INT(0, sun_penalty(&ch));
+  GET_RACE(&ch) = RACE_VAMPIRE;
+
+  weather_info.sky = SKY_RAINING;
+  TEST_ASSERT_EQUAL_INT(0, sun_penalty(&ch));
+  weather_info.sky = SKY_CLOUDLESS;
+  SET_BIT_AR(ROOM_FLAGS(0), ROOM_INDOORS);
+  TEST_ASSERT_EQUAL_INT(0, sun_penalty(&ch));
+
+  world = NULL;
+  IN_ROOM(&ch) = NOWHERE;
+  weather_info.sunlight = SUN_DARK;
+}
+
 /* ----- feats ----- */
 
 static void test_the_feat_table_is_in_order(void)
@@ -334,6 +430,10 @@ int main(void)
   RUN_TEST(test_every_race_has_its_own_letter_and_name);
   RUN_TEST(test_changing_race_moves_the_adjustments);
   RUN_TEST(test_racial_saves_and_sleep);
+  RUN_TEST(test_new_players_are_offered_seven_races);
+  RUN_TEST(test_races_and_energy);
+  RUN_TEST(test_remort_races_grow_with_level);
+  RUN_TEST(test_a_vampire_and_the_sun);
 
   RUN_TEST(test_the_feat_table_is_in_order);
   RUN_TEST(test_feats_are_found_by_abbreviation);

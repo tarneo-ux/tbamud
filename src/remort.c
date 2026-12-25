@@ -341,7 +341,8 @@ static void show_warning(struct char_data *ch)
   send_to_char(ch,
       "\r\nYou have gone as far as a mortal can. You can stop here, and stay as you\r\n"
       "are, or REMORT: begin again at level 1 in a stronger class that new players\r\n"
-      "cannot choose.\r\n\r\n"
+      "cannot choose. You can also be an aasimar, a vampire, a half-dragon or a\r\n"
+      "half-troll. 'help remort races' tells you about them.\r\n\r\n"
       "\tRYou keep only your name.\tn You lose, for good:\r\n\r\n"
       "  - everything you wear and carry, and all your gold, bank included\r\n"
       "  - your house, if you have one, and everything in it\r\n"
@@ -419,7 +420,7 @@ void remort_parse(struct descriptor_data *d, char *arg)
       return;
     }
     choice->sex = (UPPER(*arg) == 'M') ? SEX_MALE : SEX_FEMALE;
-    race_menu(menu, sizeof(menu));
+    race_menu(menu, sizeof(menu), TRUE);
     write_to_output(d, "%s", menu);
     choice->step = STEP_RACE;
     return;

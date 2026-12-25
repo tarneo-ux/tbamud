@@ -135,6 +135,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "date"     , "da"      , POS_DEAD    , do_date     , LVL_IMMORT, SCMD_DATE },
   { "dc"       , "dc"      , POS_DEAD    , do_dc       , LVL_GOD, 0 },
+  { "daylight" , "dayl"    , POS_FIGHTING, do_burst    , 1, SCMD_DAYLIGHT },
   { "deposit"  , "depo"    , POS_STANDING, do_not_here , 1, 0 },
   { "detach"   , "detach"  , POS_DEAD    , do_detach   , LVL_BUILDER, 0 },
   { "diagnose" , "diag"    , POS_RESTING , do_diagnose , 0, 0 },
@@ -160,6 +161,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "force"    , "force"   , POS_SLEEPING, do_force    , LVL_GOD, 0 },
   { "feats"    , "fea"     , POS_DEAD    , do_feats    , 0, 0 },
   { "fill"     , "fil"     , POS_STANDING, do_pour     , 0, SCMD_FILL },
+  { "firebreath", "fireb"  , POS_FIGHTING, do_burst    , 1, SCMD_BREATHE },
   { "file"     , "file"    , POS_SLEEPING, do_file     , LVL_GOD, 0 },
   { "flee"     , "fl"      , POS_FIGHTING, do_flee     , 1, 0 },
   { "follow"   , "fol"     , POS_RESTING , do_follow   , 0, 0 },
@@ -1444,11 +1446,11 @@ void show_point_buy(struct descriptor_data *d, struct char_ability_data *abils, 
   int i, score, final;
 
   write_to_output(d, "\r\nYour abilities, bought from %d points:\r\n\r\n"
-      "  Ability        Buy  Cost  %-8s  Total\r\n", POINT_BUY_TOTAL, race->name);
+      "  Ability        Buy  Cost  %-11s  Total\r\n", POINT_BUY_TOTAL, race->name);
   for (i = 0; i < NUM_ABILITIES; i++) {
     score = *ability_score(abils, i);
     final = score + race->ability[i];
-    write_to_output(d, "  %-13s  %3d  %4d  %+8d  %5d (%+d)\r\n", ability_names[i], score,
+    write_to_output(d, "  %-13s  %3d  %4d  %+11d  %5d (%+d)\r\n", ability_names[i], score,
         point_buy_cost(score), race->ability[i], final, ability_mod(final));
   }
   write_to_output(d,
@@ -1835,7 +1837,7 @@ void nanny(struct descriptor_data *d, char *arg)
       return;
     }
 
-    race_menu(menu, sizeof(menu));
+    race_menu(menu, sizeof(menu), FALSE);
     write_to_output(d, "%s", menu);
     STATE(d) = CON_QRACE;
     break;
@@ -1844,6 +1846,11 @@ void nanny(struct descriptor_data *d, char *arg)
     load_result = parse_race(arg);
     if (load_result == RACE_UNDEFINED) {
       write_to_output(d, "\r\nThat's not a race.\r\nRace: ");
+      return;
+    }
+    if (is_remort_race(load_result)) {
+      write_to_output(d, "\r\nOnly someone who has reached level %d and remorts can be that.\r\nRace: ",
+          REMORT_LEVEL);
       return;
     }
     GET_RACE(d->character) = load_result;

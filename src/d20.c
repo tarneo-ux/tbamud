@@ -349,7 +349,7 @@ int ac_part(struct char_data *ch, int part)
     return unstacked(own, typed_bonus(ch, APPLY_AC_SHIELD));
   case AC_PART_NATURAL:
     /* An enhancement to natural armor does stack with the hide it is on. */
-    return own + typed_bonus(ch, APPLY_AC_NATURAL);
+    return own + race_natural_armor(ch) + typed_bonus(ch, APPLY_AC_NATURAL);
   default:
     return unstacked(own, typed_bonus(ch, APPLY_AC));
   }
@@ -540,7 +540,7 @@ int attack_bonus(struct char_data *ch)
     if (wielded_weapon(ch) || IS_MONK(ch))
       bonus = has_feat(ch, FEAT_WEAPON_FOCUS) + has_feat(ch, FEAT_GREATER_WEAPON_FOCUS);
     bonus += quarry_bonus(ch);
-    bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch);
+    bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch) + sun_penalty(ch);
   }
 
   return char_base_attack(ch) + ability + bonus +

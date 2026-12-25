@@ -8342,7 +8342,54 @@ HALFLING  Dex +2, Str -2. Small. +1 to every save. Better at sneaking and hiding
    Being small gives +1 to attack rolls and armor class and helps you hide, but
 makes it harder to trip, bash, disarm and grapple.
 
-See also: CLASSES, STATS, SKILLS, FEATS
+   Those who remort can also be an aasimar, a vampire, a half-dragon or a
+half-troll. See REMORT-RACES.
+
+See also: REMORT-RACES, CLASSES, STATS, SKILLS, FEATS
+#0
+"REMORT RACES" REMORT-RACES AASIMAR AASIMARS VAMPIRE VAMPIRES HALF-DRAGON HALF-DRAGONS HALF-TROLL HALF-TROLLS FIREBREATH DAYLIGHT
+
+   Only someone who remorts can choose these races. Each goes with any of the
+classes that remorting offers, and all of them see in the dark.
+
+@cAASIMAR@n      Wis +2, Cha +2. There is something of heaven in the family.
+             Takes 5 less damage from acid, cold and lightning, and 10 less from
+             level 25.
+             DAYLIGHT burns every evil or undead enemy in the room.
+
+@cVAMPIRE@n      Str +2, Dex +2, Cha +2, Con -2. Dead, and none the worse for it.
+             Each blow you land on something with blood in it heals you by 1, and
+             by 1 more every fifteenth level. Your skin gives 1 armor class, 2 at
+             level 25 and 3 at level 50.
+             Never hungry or thirsty. Cannot be poisoned, drained of life or put
+             to sleep. +2 to saves against enchantments. Takes 5 less damage from
+             cold and lightning, and 10 less from level 25. Better at sneaking
+             and hiding.
+             The sun does not kill you, but outdoors by day you have -2 to
+             attack rolls and saves, and blood does not heal you. Rain and storms
+             hide the sun. Searing light and daylight hurt you half as much again.
+
+@cHALF-DRAGON@n  Str +2, Con +2, Cha +2. Fire runs in the blood.
+             Fire does not hurt you, and you cannot be put to sleep. Your scales
+             give 2 armor class, 3 at level 25 and 4 at level 50.
+             FIREBREATH burns every enemy in the room.
+
+@cHALF-TROLL@n   Str +4, Con +2, Int -2, Cha -2. Big, green and hard to kill.
+             Your wounds close by 1 hit point every round, and by 1 more every
+             tenth level, in a fight or out of one, until you fall. Your hide
+             gives 1 armor class, 2 at level 25 and 3 at level 50.
+             Fire and acid hurt you half as much again, and stop your wounds from
+             closing for a few rounds.
+
+Usage: firebreath
+       daylight
+
+   Both do more damage as you gain levels, and a Reflex save halves it. They reach
+every enemy in the room, even those who are not fighting you, but not your group.
+You can use them once, twice from level 20 and three times from level 40, and it
+all comes back within 8 game hours. SCORE says how many uses you have left.
+
+See also: REMORT, RACES
 #0
 RECRUITING ADVERTISING ADVERTISEMENTS ADVERTIZING ADVERTIZEMENTS
 
@@ -8676,7 +8723,8 @@ Usage: remort
    Level 50 is as far as a mortal can go. You can stay there as you are, or
 remort: begin again at level 1 as a psion, monk, paladin, ranger or warlock.
 These classes are clearly stronger than the four a new player can choose, and
-there is no other way into them.
+there is no other way into them. Four races are only for those who remort, too:
+aasimar, vampire, half-dragon and half-troll. You can also be any other race.
 
    You keep only your name. Everything you wear and carry is lost for good, and so
 are your gold and your bank account, your house and all that is in it, and your
@@ -8691,7 +8739,7 @@ you will be and typed your name.
    Each time you remort you can choose a legacy, up to three. You can remort as
 often as you reach level 50.
 
-See also: LEGACIES, CLASSES, LEVELS
+See also: LEGACIES, REMORT-RACES, CLASSES, LEVELS
 #0
 LEGACIES LEGACY ARCANE-LEGACY DIVINE-LEGACY WILD-LEGACY SHADOW-LEGACY WAYFARERS-LEGACY LIVING-LEGACY WAR-LEGACY ENERGY-LEGACY OPEN-MIND-LEGACY
 

@@ -780,7 +780,7 @@ static void test_race_feats_and_power_points_are_saved(void)
   write_player_file("Vers: 2\nName: Alice\nLevl: 10\n");
   load_alice(&ch, &player);
   GET_PFILEPOS(&ch) = 0;
-  GET_RACE(&ch) = RACE_GNOME;
+  GET_RACE(&ch) = RACE_HALF_TROLL;
   GET_LEVEL(&ch) = 33;
   GET_PSP(&ch) = 12;
   GET_MAX_PSP(&ch) = 60;
@@ -794,7 +794,7 @@ static void test_race_feats_and_power_points_are_saved(void)
 
   load_alice(&ch, &player);
   TEST_ASSERT_EQUAL_INT(33, GET_LEVEL(&ch));
-  TEST_ASSERT_EQUAL_INT(RACE_GNOME, GET_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(RACE_HALF_TROLL, GET_RACE(&ch));
   TEST_ASSERT_EQUAL_INT(12, GET_PSP(&ch));
   TEST_ASSERT_EQUAL_INT(60, GET_MAX_PSP(&ch));
   TEST_ASSERT_EQUAL_INT(3, GET_ABILITY_RAISES(&ch));

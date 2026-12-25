@@ -1077,6 +1077,8 @@ void mag_assign_spells(void) {
   class_ability(SKILL_ABUNDANT_STEP, "abundant step");
   class_ability(SKILL_LAY_ON_HANDS, "lay on hands");
   class_ability(SKILL_TURN_UNDEAD, "turn undead");
+  class_ability(SKILL_BREATHE_FIRE, "fire breath");
+  class_ability(SKILL_DAYLIGHT, "daylight");
 
   assign_powers();
   assign_gifts();
