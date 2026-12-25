@@ -24,7 +24,7 @@
 /* unless you change this, Puff casts all your dg spells */
 #define DG_CASTER_PROXY 1
 /* spells cast by objects and rooms use this level */
-#define DG_SPELL_LEVEL  25
+#define DG_SPELL_LEVEL  41
 
 /* Define this if you don't want wear/remove triggers to fire when a player
  * is saved. */

@@ -59,7 +59,7 @@ A dark-looking dagger has been dropped here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 1 3 4 11
-9 25 0 9
+9 25 0 15
 #31610
 dagger ruby~
 a ruby-hilted dagger~
@@ -67,7 +67,7 @@ An exquisitely crafted dagger has been left here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 1 3 3 11
-7 56 0 5
+7 56 0 8
 #31611
 shades~
 a pair of dark-tinted shades~
@@ -95,7 +95,7 @@ An emerald ring has been left here.~
 ~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-3 34 0 12
+3 34 0 20
 A
 18 1
 A
@@ -171,7 +171,7 @@ A glowing staff lays here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 3 8 12
-6 233 0 25
+6 233 0 42
 E
 staff magi glowing~
    Strange signs and sigils cover most of it's length - this must be a fearsome
@@ -188,7 +188,7 @@ A runed hat lies on the ground.~
 ~
 9 b 0 0 0 ae 0 0 0 0 0 0 0
 4 0 0 0
-6 555 0 5
+6 555 0 8
 E
 hat mage's runed~
    It looks quite ridiculous the way it points at the top and has all those
@@ -205,7 +205,7 @@ A small glowing sword has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 4 3 3
-10 342 0 13
+10 342 0 21
 E
 sword short encrypted~
    Up and down the lengths of it's blade are strange sigils and signs.  They
@@ -218,7 +218,7 @@ A glowing dagger has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 3 3
-6 386 0 20
+6 386 0 33
 E
 dagger glowing~
    It seems to be a plain enough dagger, however the glow which radiates it's
@@ -233,7 +233,7 @@ A crumpled pile of cloth lies here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 7 0 0 0
-11 222 0 17
+11 222 0 28
 E
 robe magi~
    You sense something strange about this pile of cloth - almost like energy.
@@ -247,7 +247,7 @@ A length of cloth lies here.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 4 0 0 0
-6 177 0 12
+6 177 0 20
 E
 sash magician~
    This wide, purple belt made of velvet feels so soft, so smooth and SO
@@ -262,7 +262,7 @@ A vellum scroll has been left here.~
 It glows with its own bright light, almost as if it were alive.
 ~
 2 a 0 0 0 ao 0 0 0 0 0 0 0
-5 1 16 19
+8 1 16 19
 7 145 0 0
 #31629
 scroll frayed~
@@ -271,7 +271,7 @@ A frayed scroll has been dropped here.~
 Its edges seem almost as if they might crumble with the slightest touch.
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-5 26 -1 -1
+8 26 -1 -1
 9 177 0 0
 #31630
 scroll bound tightly~
@@ -280,7 +280,7 @@ A tightly bound scroll has been dropped here.~
 A thin piece of string secures this scroll, keeping it tightly bound.
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-5 -1 -1 -1
+8 -1 -1 -1
 8 123 0 0
 #31631
 boots sneaking~
@@ -289,7 +289,7 @@ A pair of sneaking boots have been left here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-10 455 0 15
+10 455 0 25
 E
 boots sneaking~
    They appear to be made of the softest leather, leather that would almost seem
@@ -305,7 +305,7 @@ A shadowy cloak has been dropped here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 5 0 0 0
-11 565 0 10
+11 565 0 16
 E
 cloak shadows~
    It appears that it would cover its wearer completely, obscuring identity and
@@ -318,7 +318,7 @@ A dark hood has been left here.~
 ~
 9 0 0 0 0 ace 0 0 0 0 0 0 0
 3 0 0 0
-7 777 0 15
+7 777 0 25
 E
 hooden hidden identity~
    This hood looks menacing even without being worn by anyone.  It appears to
@@ -331,7 +331,7 @@ A pair of thieven gloves have been left here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 4 0 0 0
-4 644 0 10
+4 644 0 16
 E
 gloves snatching~
    These gloves, made from a soft, supple leather with the finger tips cut out
@@ -346,7 +346,7 @@ A darkened face plate lies discarded on the ground.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-6 375 0 10
+6 375 0 16
 E
 face plate darkened~
    It appears that when worn, this plate would conceal not only the identity of
@@ -362,7 +362,7 @@ A strange dirk with a curving blade has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 7 11
-8 877 0 10
+8 877 0 16
 E
 dirk snake blade~
    The workmanship on this is superb, its carftsman obviously someone who's life
@@ -377,7 +377,7 @@ A glowing short sword has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 5 11
-12 267 0 30
+12 267 0 50
 E
 sword short glowing~
    Up and down its entire length, this small sword, almost small enough to be
@@ -407,7 +407,7 @@ A small sword with a wolf's head pommel has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 5 14
-11 460 0 10
+11 460 0 16
 E
 sword short blade warrior's companion~
    This is the blade that no warrior should be without...  At least that is the
@@ -424,7 +424,7 @@ A huge sword made of blazing gold has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 8 3
-14 800 0 25
+14 800 0 42
 E
 deathbringer sword~
    Strange that a sword could be made of gold and still maintain an edge - it
@@ -441,7 +441,7 @@ A huge bastard sword lies on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 8 14
-18 400 0 25
+18 400 0 42
 E
 sword bastard~
    It would take a being of great strength to wield this mighty blade - a being
@@ -460,7 +460,7 @@ A pair of brass knuckles have been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 5 5 7
-7 210 0 30
+7 210 0 50
 E
 knuckles brass~
    They appear big enough to fit the hand of an ogre, but when you try them on
@@ -479,7 +479,7 @@ A black bola has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 7 5
-12 460 0 10
+12 460 0 16
 E
 bola~
    Just looking at this fine piece of weapontry makes you want to go thump
@@ -494,7 +494,7 @@ A very huge and very nasty looking club has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 5 8 9
-25 750 0 25
+25 750 0 42
 E
 club death~
    Shot through with metal spikes at the end and heavy as an ogre weapon, this
@@ -514,7 +514,7 @@ A huge helm with two bull horns on top has been left here.~
 ~
 9 a 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
-13 477 0 10
+13 477 0 16
 E
 helm horns~
    The two horns curve up menacingly, allowing the wearer to use this helm as a
@@ -529,7 +529,7 @@ A glowing agate shield has been discarded here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 9 0 0 0
-8 400 0 10
+8 400 0 16
 E
 shield agate glowing~
    The power emenating from this huge piece of agate carved into a shield is so
@@ -546,7 +546,7 @@ A blackstone buckler has been left on the ground.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 10 0 0 0
-12 650 0 20
+12 650 0 33
 E
 buckler stone blackstone~
    It appears to be in fine shape - a formidable guard against attack.
@@ -560,7 +560,7 @@ A chest plate bearing the crest of an eagle has been left here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-10 450 0 10
+10 450 0 16
 E
 plate chest crested eagle~
    The insignia of the eagle is bold and bright, making your heart soar and your
@@ -575,7 +575,7 @@ A set of arm guards have been left here.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 7 0 0 0
-7 650 0 15
+7 650 0 25
 E
 arm guard spiked~
    They look like any other set of arm guards you have seen in the past - well,
@@ -592,7 +592,7 @@ A pair of gauntlets lie on the ground.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
-9 777 0 20
+9 777 0 33
 E
 diamond-chip gauntlets chip~
    These gauntlets are made from a sturdy metal and leather combination, with
@@ -610,7 +610,7 @@ other book you ever have held.
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
 1 1 3 22
-7 389 0 10
+7 389 0 16
 #31652
 mace~
 a glowing mace~
@@ -618,7 +618,7 @@ A mace infused with the power of a God has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 7 5
-8 300 0 10
+8 300 0 16
 E
 mace~
    It gently glows, inviting you to pick it up, find some poor innocent slob,
@@ -638,7 +638,7 @@ Someone in their haste has dropped their sceptre.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 5 8 6
-12 321 0 25
+12 321 0 42
 E
 sceptre holy~
    It is rumored that every one of Krolar's Holy Sceptres made was forged with a
@@ -657,7 +657,7 @@ A whip glowing with energy lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 5 3 2
-5 997 0 20
+5 997 0 33
 E
 whip power~
    Suffused with some unknown God's power, this whip has all the power of a whip
@@ -684,7 +684,7 @@ A small clear stone on a chain has been left here.~
 ~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-5 567 0 10
+5 567 0 16
 E
 amulet sacred~
    You see nothing all that special about the amulet, however looks can be
@@ -701,7 +701,7 @@ A small wristlet has been left here.~
 ~
 11 0 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-5 340 0 10
+5 340 0 16
 E
 wristlet glory~
    It looks almost too small to be worn at all, but opun trying it on, you see
@@ -716,7 +716,7 @@ A small holy, red ring has been left here.~
 ~
 11 0 0 0 0 aim 0 0 0 0 0 0 0
 0 0 0 0
-3 200 0 14
+3 200 0 23
 E
 ring krolar holy~
    Red stone inset in a black band - wow, this thing is cool!
@@ -732,7 +732,7 @@ A yellow robe has been dropped here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 10 0 0 0
-9 699 0 10
+9 699 0 16
 E
 robe yellow~
    It looks to be in decent enough shape.
@@ -744,7 +744,7 @@ A bright robe lies crumpled in a corner.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 8 0 0 0
-9 900 0 20
+9 900 0 33
 E
 robe bright~
    It is made from some sort of material that makes the color just seem to jump
@@ -761,7 +761,7 @@ A beautiful white robe has been left here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 7 0 0 0
-9 235 0 20
+9 235 0 33
 E
 robe white~
    An exquisite robe of the finest fabric.  One of the finest pieces of cloth
@@ -780,7 +780,7 @@ A gray shield of the Deathknight has been left here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 9 0 0 0
-12 766 0 20
+12 766 0 33
 E
 shield rose~
    The black rose is symbolic of the hatred for all others, the desire to kill
@@ -799,7 +799,7 @@ Someone left their black onyx body armor here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 9 0 0 0
-22 890 0 25
+22 890 0 42
 E
 armor body black onyx~
    It is not a gleaming black color that this armor exhibits, but a dull, flat
@@ -818,7 +818,7 @@ Some Deathknight left their cape laying here.~
 ~
 9 q 0 0 0 ak 0 0 0 0 0 0 0
 6 0 0 0
-8 666 0 20
+8 666 0 33
 E
 cape rose black~
    The Black Rose, the traditional symbol of the Deathknight, proudly adorns the
@@ -835,7 +835,7 @@ A Deathknight has left their sword here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 5 3 3
-9 600 0 20
+9 600 0 33
 E
 sword rose black~
    The pommel is in the shape of a wilted black rose, the thorns on the stem
@@ -852,7 +852,7 @@ A mean-looking mace with nails studding its length has been dropped here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 2 7 7
-10 300 0 10
+10 300 0 16
 E
 mace nail studded~
    This mean looking weapon looks as if it could do more damage than a bastard

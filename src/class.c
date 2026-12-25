@@ -26,6 +26,9 @@
 #include "d20.h"
 #include "handler.h"
 #include "comm.h"
+#include "feats.h"
+#include "psionics.h"
+#include "race.h"
 
 /* Names first */
 const char *class_abbrevs[] = {
@@ -33,6 +36,7 @@ const char *class_abbrevs[] = {
   "Cl",
   "Ro",
   "Fi",
+  "Ps",
   "\n"
 };
 
@@ -41,6 +45,7 @@ const char *pc_class_types[] = {
   "Cleric",
   "Rogue",
   "Fighter",
+  "Psion",
   "\n"
 };
 
@@ -51,7 +56,8 @@ const char *class_menu =
 "  [\t(C\t)]leric\r\n"
 "  [\t(R\t)]ogue\r\n"
 "  [\t(F\t)]ighter\r\n"
-"  [\t(W\t)]izard\r\n";
+"  [\t(W\t)]izard\r\n"
+"  [\t(P\t)]sion\r\n";
 
 /* The code to interpret a class letter -- used in interpreter.c when a new
  * character is selecting a class and by 'set class' in act.wizard.c. The old
@@ -67,6 +73,7 @@ int parse_class(char arg)
   case 'f': return CLASS_WARRIOR;
   case 'r':
   case 't': return CLASS_THIEF;
+  case 'p': return CLASS_PSION;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -131,11 +138,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR */
-  { 95,		95,	85,	80	},	/* learned level */
-  { 100,	100,	12,	12	},	/* max per practice */
-  { 25,		25,	0,	0	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	PSI */
+  { 95,		95,	85,	80,	85	},	/* learned level */
+  { 100,	100,	12,	12,	12	},	/* max per practice */
+  { 25,		25,	0,	0,	0	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SKILL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -153,6 +160,8 @@ struct guild_info_type guild_info[] = {
  { CLASS_CLERIC,        3004,    NORTH   },
  { CLASS_THIEF,         3027,    EAST   },
  { CLASS_WARRIOR,       3021,    EAST   },
+/* Psions study in the wizards' guild. */
+ { CLASS_PSION,         3017,    SOUTH   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -164,20 +173,29 @@ struct guild_info_type guild_info[] = {
 /* Some initializations for characters, including initial skills */
 void do_start(struct char_data *ch)
 {
+  int i;
+
   GET_LEVEL(ch) = 1;
   GET_EXP(ch) = 1;
 
   set_title(ch, NULL);
   /* Scores are bought at creation. Anyone who got here without buying any has
-   * a spread that suits the class. */
-  if (point_buy_spent(&ch->real_abils) == 0)
+   * a spread that suits the class. Starting over also gives back what came
+   * with levels: feats, powers and ability points. */
+  if (point_buy_spent(&ch->real_abils) == 0) {
     default_abilities(GET_CLASS(ch), &ch->real_abils);
+    apply_race(ch, GET_RACE(ch), 1);
+  }
+  for (i = 0; i <= MAX_FEATS; i++)
+    GET_FEAT(ch, i) = 0;
+  GET_ABILITY_RAISES(ch) = 0;
   ch->aff_abils = ch->real_abils;
   affect_total(ch);
 
   GET_MAX_HIT(ch)  = 0;
   GET_MAX_MANA(ch) = 100;
   GET_MAX_MOVE(ch) = 82;
+  GET_MAX_PSP(ch) = 0;
 
   switch (GET_CLASS(ch)) {
 
@@ -198,12 +216,19 @@ void do_start(struct char_data *ch)
 
   case CLASS_WARRIOR:
     break;
+
+  case CLASS_PSION:
+    SET_SKILL(ch, SKILL_AUTOHYPNOSIS, 10);
+    SET_SKILL(ch, SKILL_PSICRAFT, 10);
+    SET_SKILL(ch, SKILL_USE_PSIONIC_DEVICE, 10);
+    break;
   }
 
   advance_level(ch);
 
   GET_HIT(ch) = GET_MAX_HIT(ch);
   GET_MANA(ch) = GET_MAX_MANA(ch);
+  GET_PSP(ch) = GET_MAX_PSP(ch);
   GET_MOVE(ch) = GET_MAX_MOVE(ch);
 
   GET_COND(ch, THIRST) = 24;
@@ -221,10 +246,29 @@ void do_start(struct char_data *ch)
  * what levelling will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
-  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
-    return MAX(2, wisdom_practices(GET_WIS(ch)));
+  /* The SRD's human learns a little more of everything. */
+  int extra = (GET_RACE(ch) == RACE_HUMAN && GET_LEVEL(ch) % 2 == 1) ? 1 : 0;
 
-  return MIN(2, MAX(1, wisdom_practices(GET_WIS(ch))));
+  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+    return MAX(2, wisdom_practices(GET_WIS(ch))) + extra;
+
+  return MIN(2, MAX(1, wisdom_practices(GET_WIS(ch)))) + extra;
+}
+
+/* Say what ch has to spend at a guildmaster, if anything. */
+void show_unspent(struct char_data *ch)
+{
+  int feats = feats_unspent(ch), raises = ability_raises_unspent(ch), powers = powers_unspent(ch);
+
+  if (feats)
+    send_to_char(ch, "You can choose %d feat%s: see 'feats'.\r\n", feats, feats == 1 ? "" : "s");
+  if (powers)
+    send_to_char(ch, "You can learn %d psionic power%s.\r\n", powers, powers == 1 ? "" : "s");
+  if (raises)
+    send_to_char(ch, "You can raise %s abilit%s by a point.\r\n",
+        raises == 1 ? "one" : "your", raises == 1 ? "y" : "ies");
+  if (feats || powers || raises)
+    send_to_char(ch, "Visit your guildmaster and type 'train'.\r\n");
 }
 
 /* This function controls the change to maxmove, maxmana, and maxhp for each
@@ -262,6 +306,11 @@ void advance_level(struct char_data *ch)
     add_mana = 0;
     add_move = rand_number(1, 3);
     break;
+
+  case CLASS_PSION:
+    add_mana = 0;
+    add_move = rand_number(0, 2);
+    break;
   }
 
   ch->points.max_hit += MAX(1, add_hp);
@@ -269,12 +318,15 @@ void advance_level(struct char_data *ch)
 
   if (GET_LEVEL(ch) > 1)
     ch->points.max_mana += add_mana;
+  GET_MAX_PSP(ch) += psp_per_level(ch);
 
   GET_PRACTICES(ch) += practices_per_level(ch);
 
   i = class_attacks(GET_CLASS(ch), GET_LEVEL(ch));
   if (GET_LEVEL(ch) > 1 && i > class_attacks(GET_CLASS(ch), GET_LEVEL(ch) - 1))
     send_to_char(ch, "You gain the Extra Attack feat! You now attack %d times a round.\r\n", i);
+  if (GET_LEVEL(ch) > 1 && GET_LEVEL(ch) < LVL_IMMORT)
+    show_unspent(ch);
 
   if (GET_LEVEL(ch) >= LVL_IMMORT) {
     for (i = 0; i < 3; i++)
@@ -286,31 +338,12 @@ void advance_level(struct char_data *ch)
   save_char(ch);
 }
 
-/* This simply calculates the backstab multiplier based on a character's level.
- * This used to be an array, but was changed to be a function so that it would
- * be easier to add more levels to your MUD.  This doesn't really create a big
- * performance hit because it's not used very often. */
-int backstab_mult(int level)
-{
-  if (level <= 7)
-    return 2;	  /* level 1 - 7 */
-  else if (level <= 13)
-    return 3;	  /* level 8 - 13 */
-  else if (level <= 20)
-    return 4;	  /* level 14 - 20 */
-  else if (level <= 28)
-    return 5;	  /* level 21 - 28 */
-  else if (level < LVL_IMMORT)
-    return 6;	  /* all remaining mortal levels */
-  else
-    return 20;	  /* immortals */
-}
-
 /* invalid_class is used by handler.c to determine if a piece of equipment is
  * usable by a particular class, based on the ITEM_ANTI_{class} bitvectors. */
 int invalid_class(struct char_data *ch, struct obj_data *obj)
 {
-  if (OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) && IS_MAGIC_USER(ch))
+  /* What is too heavy or too crude for a wizard is no better for a psion. */
+  if (OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) && (IS_MAGIC_USER(ch) || IS_PSION(ch)))
     return TRUE;
 
   if (OBJ_FLAGGED(obj, ITEM_ANTI_CLERIC) && IS_CLERIC(ch))
@@ -327,84 +360,99 @@ int invalid_class(struct char_data *ch, struct obj_data *obj)
 
 /* SPELLS AND SKILLS.  This area defines which spells are assigned to which
  * classes, and the minimum level the character must be to use the spell or
- * skill. */
+ * skill. Those from stock tbaMUD, which had 30 mortal levels, are spread over
+ * all 50. Psionic powers have a table of their own in psionics.c. */
 void init_spell_levels(void)
 {
   /* MAGES */
   spell_level(SPELL_MAGIC_MISSILE, CLASS_MAGIC_USER, 1);
-  spell_level(SPELL_DETECT_INVIS, CLASS_MAGIC_USER, 2);
-  spell_level(SPELL_DETECT_MAGIC, CLASS_MAGIC_USER, 2);
-  spell_level(SPELL_CHILL_TOUCH, CLASS_MAGIC_USER, 3);
-  spell_level(SPELL_INFRAVISION, CLASS_MAGIC_USER, 3);
-  spell_level(SPELL_INVISIBLE, CLASS_MAGIC_USER, 4);
-  spell_level(SPELL_ARMOR, CLASS_MAGIC_USER, 4);
-  spell_level(SPELL_BURNING_HANDS, CLASS_MAGIC_USER, 5);
-  spell_level(SPELL_LOCATE_OBJECT, CLASS_MAGIC_USER, 6);
-  spell_level(SPELL_STRENGTH, CLASS_MAGIC_USER, 6);
-  spell_level(SPELL_SHOCKING_GRASP, CLASS_MAGIC_USER, 7);
-  spell_level(SPELL_SLEEP, CLASS_MAGIC_USER, 8);
-  spell_level(SPELL_LIGHTNING_BOLT, CLASS_MAGIC_USER, 9);
-  spell_level(SPELL_BLINDNESS, CLASS_MAGIC_USER, 9);
-  spell_level(SPELL_DETECT_POISON, CLASS_MAGIC_USER, 10);
-  spell_level(SPELL_COLOR_SPRAY, CLASS_MAGIC_USER, 11);
-  spell_level(SPELL_ENERGY_DRAIN, CLASS_MAGIC_USER, 13);
-  spell_level(SPELL_CURSE, CLASS_MAGIC_USER, 14);
-  spell_level(SPELL_POISON, CLASS_MAGIC_USER, 14);
-  spell_level(SPELL_FIREBALL, CLASS_MAGIC_USER, 15);
-  spell_level(SPELL_CHARM, CLASS_MAGIC_USER, 16);
-  spell_level(SPELL_IDENTIFY, CLASS_MAGIC_USER, 20);
-  spell_level(SPELL_FLY, CLASS_MAGIC_USER, 22);
-  spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 26);
-  spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 30);
+  spell_level(SPELL_DETECT_INVIS, CLASS_MAGIC_USER, 3);
+  spell_level(SPELL_DETECT_MAGIC, CLASS_MAGIC_USER, 3);
+  spell_level(SPELL_CHILL_TOUCH, CLASS_MAGIC_USER, 4);
+  spell_level(SPELL_INFRAVISION, CLASS_MAGIC_USER, 4);
+  spell_level(SPELL_INVISIBLE, CLASS_MAGIC_USER, 6);
+  spell_level(SPELL_ARMOR, CLASS_MAGIC_USER, 6);
+  spell_level(SPELL_BURNING_HANDS, CLASS_MAGIC_USER, 8);
+  spell_level(SPELL_LOCATE_OBJECT, CLASS_MAGIC_USER, 9);
+  spell_level(SPELL_STRENGTH, CLASS_MAGIC_USER, 9);
+  spell_level(SPELL_SHOCKING_GRASP, CLASS_MAGIC_USER, 11);
+  spell_level(SPELL_SLEEP, CLASS_MAGIC_USER, 13);
+  spell_level(SPELL_LIGHTNING_BOLT, CLASS_MAGIC_USER, 15);
+  spell_level(SPELL_BLINDNESS, CLASS_MAGIC_USER, 15);
+  spell_level(SPELL_DETECT_POISON, CLASS_MAGIC_USER, 16);
+  spell_level(SPELL_COLOR_SPRAY, CLASS_MAGIC_USER, 18);
+  spell_level(SPELL_ENERGY_DRAIN, CLASS_MAGIC_USER, 21);
+  spell_level(SPELL_CURSE, CLASS_MAGIC_USER, 23);
+  spell_level(SPELL_POISON, CLASS_MAGIC_USER, 23);
+  spell_level(SPELL_FIREBALL, CLASS_MAGIC_USER, 25);
+  spell_level(SPELL_CHARM, CLASS_MAGIC_USER, 26);
+  spell_level(SPELL_IDENTIFY, CLASS_MAGIC_USER, 33);
+  spell_level(SPELL_FLY, CLASS_MAGIC_USER, 36);
+  spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 43);
+  spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 50);
+  spell_level(SPELL_DISPEL_MAGIC, CLASS_MAGIC_USER, 13);
 
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
   spell_level(SPELL_ARMOR, CLASS_CLERIC, 1);
-  spell_level(SPELL_CREATE_FOOD, CLASS_CLERIC, 2);
-  spell_level(SPELL_CREATE_WATER, CLASS_CLERIC, 2);
-  spell_level(SPELL_DETECT_POISON, CLASS_CLERIC, 3);
-  spell_level(SPELL_DETECT_ALIGN, CLASS_CLERIC, 4);
-  spell_level(SPELL_CURE_BLIND, CLASS_CLERIC, 4);
-  spell_level(SPELL_BLESS, CLASS_CLERIC, 5);
-  spell_level(SPELL_DETECT_INVIS, CLASS_CLERIC, 6);
-  spell_level(SPELL_BLINDNESS, CLASS_CLERIC, 6);
-  spell_level(SPELL_INFRAVISION, CLASS_CLERIC, 7);
-  spell_level(SPELL_PROT_FROM_EVIL, CLASS_CLERIC, 8);
-  spell_level(SPELL_POISON, CLASS_CLERIC, 8);
-  spell_level(SPELL_GROUP_ARMOR, CLASS_CLERIC, 9);
-  spell_level(SPELL_CURE_CRITIC, CLASS_CLERIC, 9);
-  spell_level(SPELL_SUMMON, CLASS_CLERIC, 10);
-  spell_level(SPELL_REMOVE_POISON, CLASS_CLERIC, 10);
-  spell_level(SPELL_IDENTIFY, CLASS_CLERIC, 11);
-  spell_level(SPELL_WORD_OF_RECALL, CLASS_CLERIC, 12);
-  spell_level(SPELL_DARKNESS, CLASS_CLERIC, 12);
-  spell_level(SPELL_EARTHQUAKE, CLASS_CLERIC, 12);
-  spell_level(SPELL_DISPEL_EVIL, CLASS_CLERIC, 14);
-  spell_level(SPELL_DISPEL_GOOD, CLASS_CLERIC, 14);
-  spell_level(SPELL_SANCTUARY, CLASS_CLERIC, 15);
-  spell_level(SPELL_CALL_LIGHTNING, CLASS_CLERIC, 15);
-  spell_level(SPELL_HEAL, CLASS_CLERIC, 16);
-  spell_level(SPELL_CONTROL_WEATHER, CLASS_CLERIC, 17);
-  spell_level(SPELL_SENSE_LIFE, CLASS_CLERIC, 18);
-  spell_level(SPELL_HARM, CLASS_CLERIC, 19);
-  spell_level(SPELL_GROUP_HEAL, CLASS_CLERIC, 22);
-  spell_level(SPELL_REMOVE_CURSE, CLASS_CLERIC, 26);
+  spell_level(SPELL_CREATE_FOOD, CLASS_CLERIC, 3);
+  spell_level(SPELL_CREATE_WATER, CLASS_CLERIC, 3);
+  spell_level(SPELL_DETECT_POISON, CLASS_CLERIC, 4);
+  spell_level(SPELL_DETECT_ALIGN, CLASS_CLERIC, 6);
+  spell_level(SPELL_CURE_BLIND, CLASS_CLERIC, 6);
+  spell_level(SPELL_BLESS, CLASS_CLERIC, 8);
+  spell_level(SPELL_DETECT_INVIS, CLASS_CLERIC, 9);
+  spell_level(SPELL_BLINDNESS, CLASS_CLERIC, 9);
+  spell_level(SPELL_STRENGTH, CLASS_CLERIC, 9);
+  spell_level(SPELL_INFRAVISION, CLASS_CLERIC, 11);
+  spell_level(SPELL_PROT_FROM_EVIL, CLASS_CLERIC, 13);
+  spell_level(SPELL_POISON, CLASS_CLERIC, 13);
+  spell_level(SPELL_SEARING_LIGHT, CLASS_CLERIC, 13);
+  spell_level(SPELL_GROUP_ARMOR, CLASS_CLERIC, 15);
+  spell_level(SPELL_CURE_CRITIC, CLASS_CLERIC, 15);
+  spell_level(SPELL_SUMMON, CLASS_CLERIC, 16);
+  spell_level(SPELL_REMOVE_POISON, CLASS_CLERIC, 16);
+  spell_level(SPELL_IDENTIFY, CLASS_CLERIC, 18);
+  spell_level(SPELL_WORD_OF_RECALL, CLASS_CLERIC, 20);
+  spell_level(SPELL_DARKNESS, CLASS_CLERIC, 20);
+  spell_level(SPELL_EARTHQUAKE, CLASS_CLERIC, 20);
+  spell_level(SPELL_DISPEL_EVIL, CLASS_CLERIC, 23);
+  spell_level(SPELL_DISPEL_GOOD, CLASS_CLERIC, 23);
+  spell_level(SPELL_SANCTUARY, CLASS_CLERIC, 25);
+  spell_level(SPELL_CALL_LIGHTNING, CLASS_CLERIC, 25);
+  spell_level(SPELL_HEAL, CLASS_CLERIC, 26);
+  spell_level(SPELL_CONTROL_WEATHER, CLASS_CLERIC, 28);
+  spell_level(SPELL_SENSE_LIFE, CLASS_CLERIC, 30);
+  spell_level(SPELL_HARM, CLASS_CLERIC, 31);
+  spell_level(SPELL_GROUP_HEAL, CLASS_CLERIC, 36);
+  spell_level(SPELL_REMOVE_CURSE, CLASS_CLERIC, 43);
+  spell_level(SPELL_DISPEL_MAGIC, CLASS_CLERIC, 13);
 
   /* THIEVES */
   spell_level(SKILL_SNEAK, CLASS_THIEF, 1);
-  spell_level(SKILL_PICK_LOCK, CLASS_THIEF, 2);
-  spell_level(SKILL_BACKSTAB, CLASS_THIEF, 3);
-  spell_level(SKILL_STEAL, CLASS_THIEF, 4);
-  spell_level(SKILL_HIDE, CLASS_THIEF, 5);
-  spell_level(SKILL_TRACK, CLASS_THIEF, 6);
+  spell_level(SKILL_PICK_LOCK, CLASS_THIEF, 3);
+  spell_level(SKILL_BACKSTAB, CLASS_THIEF, 4);
+  spell_level(SKILL_STEAL, CLASS_THIEF, 6);
+  spell_level(SKILL_HIDE, CLASS_THIEF, 8);
+  spell_level(SKILL_TRACK, CLASS_THIEF, 9);
+  spell_level(SKILL_TRIP, CLASS_THIEF, 10);
+  spell_level(SKILL_DISARM, CLASS_THIEF, 18);
 
   /* WARRIORS */
   spell_level(SKILL_KICK, CLASS_WARRIOR, 1);
-  spell_level(SKILL_RESCUE, CLASS_WARRIOR, 3);
-  spell_level(SKILL_BANDAGE, CLASS_WARRIOR, 7);
-  spell_level(SKILL_TRACK, CLASS_WARRIOR, 9);
-  spell_level(SKILL_BASH, CLASS_WARRIOR, 12);
-  spell_level(SKILL_WHIRLWIND, CLASS_WARRIOR, 16);
+  spell_level(SKILL_RESCUE, CLASS_WARRIOR, 4);
+  spell_level(SKILL_TRIP, CLASS_WARRIOR, 8);
+  spell_level(SKILL_BANDAGE, CLASS_WARRIOR, 11);
+  spell_level(SKILL_TRACK, CLASS_WARRIOR, 15);
+  spell_level(SKILL_DISARM, CLASS_WARRIOR, 15);
+  spell_level(SKILL_BASH, CLASS_WARRIOR, 20);
+  spell_level(SKILL_GRAPPLE, CLASS_WARRIOR, 22);
+  spell_level(SKILL_WHIRLWIND, CLASS_WARRIOR, 26);
+
+  /* PSIONS */
+  spell_level(SKILL_AUTOHYPNOSIS, CLASS_PSION, 1);
+  spell_level(SKILL_PSICRAFT, CLASS_PSION, 1);
+  spell_level(SKILL_USE_PSIONIC_DEVICE, CLASS_PSION, 1);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -433,6 +481,53 @@ int level_exp(int chclass, int level)
   return 250 * level * (level - 1);
 }
 
+/* Titles from level 21 on, for the classes and levels stock tbaMUD had none
+ * for. One lasts three levels, and is the same for everyone. */
+static const char *late_title(int chclass, int level)
+{
+  static const char *titles[NUM_CLASSES][10] = {
+    { "the Warden of Wards", "the Shaper of Storms", "the Reader of Stars",
+      "the Binder of Names", "the Keeper of Secrets", "the Weaver of Worlds",
+      "the Master of the Arcane", "the Lore Master", "the Grand Magus", "the Archmage" },
+    { "the Shepherd", "the Keeper of the Flame", "the Confessor", "the Miracle Worker",
+      "the Voice of the Temple", "the Hand of the Gods", "the Oracle", "the Prophet",
+      "the Saint", "the High Priest" },
+    { "the Shadow", "the Spy", "the Phantom", "the Nightblade", "the Unseen",
+      "the Whisper", "the Ghost", "the Guildmaster", "the Shadow Lord", "the Master Thief" },
+    { "the Banneret", "the Captain", "the Commander", "the Weapon Master",
+      "the Conqueror", "the Lord of Battle", "the General", "the Marshal",
+      "the Warlord", "the Champion of Champions" },
+    { "the Dream Walker", "the Mind Bender", "the Ectoplasmist", "the Far Hand",
+      "the Thought Eater", "the Mind Lord", "the Seer Beyond", "the Transcendent",
+      "the Master of Minds", "the Pure Thought" },
+  };
+
+  if (chclass < 0 || chclass >= NUM_CLASSES || level < 21 || level >= LVL_IMMORT)
+    return NULL;
+
+  return titles[chclass][(level - 21) / 3];
+}
+
+/* Psions have the same titles whatever their sex. */
+static const char *psion_title(int level)
+{
+  static const char *titles[] = {
+    "the Untested", "the Sensitive", "the Listener", "the Dowser", "the Medium",
+    "the Focused", "the Thinker", "the Mind Reader", "the Adept of the Mind",
+    "the Empath", "the Telepath", "the Clairsentient", "the Shaper", "the Kineticist",
+    "the Nomad", "the Egoist", "the Savant", "the Mentalist", "the Visionary",
+    "the Psion"
+  };
+
+  switch (level) {
+  case LVL_IMMORT: return "the Immortal Mind";
+  case LVL_GOD:    return "the Avatar of Thought";
+  case LVL_GRGOD:  return "the God Mind";
+  default:
+    return level <= 20 ? titles[level - 1] : late_title(CLASS_PSION, level);
+  }
+}
+
 /* Default titles of male characters. */
 const char *title_male(int chclass, int level)
 {
@@ -440,6 +535,10 @@ const char *title_male(int chclass, int level)
     return "the Man";
   if (level == LVL_IMPL)
     return "the Implementor";
+  if (chclass == CLASS_PSION)
+    return psion_title(level);
+  if (level >= 21 && level < LVL_IMMORT && chclass >= 0 && chclass < NUM_CLASSES)
+    return late_title(chclass, level);
 
   switch (chclass) {
 
@@ -465,16 +564,6 @@ const char *title_male(int chclass, int level)
       case 18: return "the Wizard";
       case 19: return "the Warlock";
       case 20: return "the Sorcerer";
-      case 21: return "the Necromancer";
-      case 22: return "the Thaumaturge";
-      case 23: return "the Student of the Occult";
-      case 24: return "the Disciple of the Uncanny";
-      case 25: return "the Minor Elemental";
-      case 26: return "the Greater Elemental";
-      case 27: return "the Crafter of Magics";
-      case 28: return "the Shaman";
-      case 29: return "the Keeper of Talismans";
-      case 30: return "the Archmage";
       case LVL_IMMORT: return "the Immortal Warlock";
       case LVL_GOD: return "the Avatar of Magic";
       case LVL_GRGOD: return "the God of Magic";
@@ -503,7 +592,6 @@ const char *title_male(int chclass, int level)
       case 18: return "the Bishop";
       case 19: return "the Arch Bishop";
       case 20: return "the Patriarch";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Cardinal";
       case LVL_GOD: return "the Inquisitor";
       case LVL_GRGOD: return "the God of Good and Evil";
@@ -532,7 +620,6 @@ const char *title_male(int chclass, int level)
       case 18: return "the Killer";
       case 19: return "the Brigand";
       case 20: return "the Cut-Throat";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Assassin";
       case LVL_GOD: return "the Demi God of Thieves";
       case LVL_GRGOD: return "the God of Thieves and Tradesmen";
@@ -561,7 +648,6 @@ const char *title_male(int chclass, int level)
       case 18: return "the Dragoon";
       case 19: return "the Cavalier";
       case 20: return "the Knight";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Warlord";
       case LVL_GOD: return "the Extirpator";
       case LVL_GRGOD: return "the God of War";
@@ -580,6 +666,10 @@ const char *title_female(int chclass, int level)
     return "the Woman";
   if (level == LVL_IMPL)
     return "the Implementress";
+  if (chclass == CLASS_PSION)
+    return psion_title(level);
+  if (level >= 21 && level < LVL_IMMORT && chclass >= 0 && chclass < NUM_CLASSES)
+    return late_title(chclass, level);
 
   switch (chclass) {
 
@@ -605,16 +695,6 @@ const char *title_female(int chclass, int level)
       case 18: return "the Wizard";
       case 19: return "the War Witch";
       case 20: return "the Sorceress";
-      case 21: return "the Necromancress";
-      case 22: return "the Thaumaturgess";
-      case 23: return "the Student of the Occult";
-      case 24: return "the Disciple of the Uncanny";
-      case 25: return "the Minor Elementress";
-      case 26: return "the Greater Elementress";
-      case 27: return "the Crafter of Magics";
-      case 28: return "Shaman";
-      case 29: return "the Keeper of Talismans";
-      case 30: return "Archwitch";
       case LVL_IMMORT: return "the Immortal Enchantress";
       case LVL_GOD: return "the Empress of Magic";
       case LVL_GRGOD: return "the Goddess of Magic";
@@ -643,7 +723,6 @@ const char *title_female(int chclass, int level)
       case 18: return "the Bishop";
       case 19: return "the Arch Lady of the Church";
       case 20: return "the Matriarch";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Priestess";
       case LVL_GOD: return "the Inquisitress";
       case LVL_GRGOD: return "the Goddess of Good and Evil";
@@ -672,7 +751,6 @@ const char *title_female(int chclass, int level)
       case 18: return "the Murderess";
       case 19: return "the Brigand";
       case 20: return "the Cut-Throat";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Assassin";
       case LVL_GOD: return "the Demi Goddess of Thieves";
       case LVL_GRGOD: return "the Goddess of Thieves and Tradesmen";
@@ -701,7 +779,6 @@ const char *title_female(int chclass, int level)
       case 18: return "the Lady Dragoon";
       case 19: return "the Cavalier";
       case 20: return "the Lady Knight";
-      /* no one ever thought up these titles 21-30 */
       case LVL_IMMORT: return "the Immortal Lady of War";
       case LVL_GOD: return "the Queen of Destruction";
       case LVL_GRGOD: return "the Goddess of War";

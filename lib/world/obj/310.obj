@@ -87,7 +87,7 @@ a sapling~
 A green stick lies here.~
 ~
 3 ab 0 0 0 ao 0 0 0 0 0 0 0
-15 1 1 3
+25 1 1 3
 3 123 0 0
 E
 sapling wand~
@@ -183,7 +183,7 @@ a bloodied claw~
 A severed claw lies on the ground here, making a puddle.~
 ~
 4 abj 0 0 0 aho 0 0 0 0 0 0 0
-15 5 5 33
+25 5 5 33
 5 1000 0 0
 E
 claw bloodied~
@@ -198,7 +198,7 @@ Armbands of pure mist lie hoover here.~
 ~
 9 abj 0 0 0 ai 0 0 0 0 0 0 0
 10 0 0 0
-5 1000 0 10
+5 1000 0 16
 E
 mist arm armbands~
    They are fascinating..  All mist...  Cool.
@@ -241,7 +241,7 @@ Scrytin's Shield~
 The dark shield of Scrytin rests here.~
 ~
 4 abj 0 0 0 ajo 0 0 0 0 0 0 0
-15 3 3 27
+25 3 3 27
 10 500 0 0
 E
 shield scrytin~
@@ -258,7 +258,7 @@ The legendary visor of Graye rests here.~
 ~
 9 abk 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
-8 800 0 20
+8 800 0 33
 E
 visor graye~
    It is finely crafted and old.
@@ -271,7 +271,7 @@ Graye's Breastplate~
 The legendary breastplate of Graye rests here.~
 ~
 4 abk 0 0 0 ado 0 0 0 0 0 0 0
-15 3 3 28
+25 3 3 28
 10 1000 0 0
 E
 breastplate plate graye~

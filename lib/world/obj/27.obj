@@ -18,7 +18,7 @@ A glistening black axe is lying here.~
 ~
 5 agj 0 0 0 an 0 0 0 0 0 0 0
 3 2 6 3
-5 100 0 5 0
+5 100 0 8 0
 E
 blackened axe black glistening~
    This incredibly sharp axe looks to be made of some normal metal which has
@@ -83,7 +83,7 @@ a bottle of fairy tears~
 A miniature corked bottle lies here.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-10 48 43 35
+16 48 43 35
 5 1000 0 0 0
 E
 miniature corked bottle fairy tears~
@@ -194,7 +194,7 @@ A dark visored helmet is lying here.~
 ~
 9 gj 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 8 0
 E
 dark visored helmet~
    This dark helmet glimmers various shades of blue and green when turned in
@@ -208,7 +208,7 @@ An irridescent breastplate is lying here.~
 ~
 9 gj 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 8 0
 E
 irridescent breastplate plate~
    This breastplate is a deep inky black that shimmers irridescent green and
@@ -222,7 +222,7 @@ A pair of ink-black boots stand here.~
 ~
 9 gj 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 8 0
 E
 ink black boots ink-black~
    These thigh-high boots are plated and jointed at the knee, allowing for
@@ -284,7 +284,7 @@ a bottle of Griffin's Tears~
 A bottle of clear liquid lies here.~
 ~
 10 gkq 0 0 0 ao 0 0 0 0 0 0 0
-12 28 28 1
+20 28 28 1
 2 100 0 0 0
 E
 Griffin's Tears clear liquid small bottle~
@@ -342,7 +342,7 @@ A small doll lies crumpled on the ground.~
 ~
 8 ciq 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-3 1 0 3 0
+3 1 0 4 0
 T 2729
 E
 small doll~
@@ -1242,7 +1242,7 @@ A Goethite staff lies here, topped with flickering fire.~
 $n caresses the flame of $s staff, unleashing its full fury upon you.
 ~
 4 cdgq 0 0 0 ao 0 0 0 0 0 0 0
-18 20 20 26
+30 20 20 26
 2 1 2 0 0
 E
 Goethite staff flame fire~
@@ -1267,7 +1267,7 @@ a Goethite staff alight with flame~
 A Goethite staff lies here, topped with flickering fire.~
 ~
 4 0 0 0 0 a 0 0 0 0 0 0 0
-18 5 5 26
+30 5 5 26
 2 2 0 0 0
 T 2789
 T 2793

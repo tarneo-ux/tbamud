@@ -5,7 +5,7 @@ A brown fur cape is piled on the floor here.~
 ~
 9 0 0 0 0 ac 0 0 0 0 0 0 0
 5 0 0 0
-4 200 0 5 0
+4 200 0 8 0
 E
 brown fur cape~
    It is a rather coarse brown cape.
@@ -146,7 +146,7 @@ a WABAT bible~
 A strange book is collecting dust on the floor.~
 ~
 4 ab 0 0 0 ao 0 0 0 0 0 0 0
-10 10 10 4
+16 10 10 4
 10 1 0 0 0
 E
 wabat bible~
@@ -208,7 +208,7 @@ A pair of brown fur leggings lie on the ground here.~
 ~
 9 ab 0 0 0 af 0 0 0 0 0 0 0
 4 0 0 0
-5 250 0 10 0
+5 250 0 16 0
 E
 leggings leg brown fur~
    They seem to have been stripped off of a Bull.
@@ -224,7 +224,7 @@ A twisted piece of horn has been dropped here.~
 ~
 9 ab 0 0 0 am 0 0 0 0 0 0 0
 5 0 0 0
-2 1000 0 10 0
+2 1000 0 16 0
 E
 bracelet horn twisted~
    It is a highly polished piece of horn, might fit on your wrist.

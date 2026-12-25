@@ -833,7 +833,12 @@ static void test_a_bashed_pet_stays_stunned_until_it_recovers(void)
   IN_ROOM(weapon) = NOWHERE;
   GET_OBJ_TYPE(weapon) = ITEM_WEAPON;
   equip_char(owner, weapon, WEAR_WIELD);
+  /* Sure to land unless the attack roll is a 1, which this seed's is not. */
   SET_SKILL(owner, SKILL_BASH, 101);
+  owner->real_abils.str = owner->aff_abils.str = 10;
+  GET_SIZE(owner) = SIZE_COLOSSAL;
+  GET_HITROLL(owner) = 40;
+  circle_srandom(3);
   do_bash(owner, target, 0, 0);
   TEST_ASSERT_EQUAL_PTR(weapon, unequip_char(owner, WEAR_WIELD));
 
@@ -867,6 +872,8 @@ static struct char_data *earthquake_target(mob_rnum nr, int hit_points)
 
   mob->player.name = mob->player.short_descr = nr == CAPTIVE ? "captive" : "guard";
   GET_HIT(mob) = GET_MAX_HIT(mob) = hit_points;
+  /* No jumping clear, so that an earthquake kills the weak outright. */
+  GET_SAVE(mob, SAVE_REF) = -50;
   return mob;
 }
 
@@ -1056,6 +1063,7 @@ static void test_bandaging_a_captive_left_dying_finishes_the_rescue(void)
 
   /* The roll is rand_number(1, 101), so 101 never fails. */
   SET_SKILL(holder, SKILL_BANDAGE, 101);
+  holder->aff_abils.wis = 10;
   give_quest(holder, Q_RESCUE);
   holder_sees_death(holder, guard);
   assert_not_rescued(holder);
@@ -1113,6 +1121,7 @@ static void test_bandaging_a_dying_pet_finishes_nothing(void)
 
   new_mob(CAPTIVE, CELL);
   SET_SKILL(holder, SKILL_BANDAGE, 101);
+  holder->aff_abils.wis = 10;
   give_quest(holder, Q_RESCUE);
   do_bandage(holder, arg, 0, 0);
   TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(pet));

@@ -354,6 +354,19 @@ void zedit_parse(struct descriptor_data *d, char *arg) { (void)d; (void)arg; }
   __attribute__((weak)) ACMD(name) { (void)ch; (void)argument; (void)cmd; (void)subcmd; }
 
 STUB_ACMD(do_action)
+STUB_ACMD(do_concentrate)
+STUB_ACMD(do_disarm)
+STUB_ACMD(do_expertise)
+STUB_ACMD(do_feats)
+STUB_ACMD(do_focus)
+STUB_ACMD(do_grapple)
+STUB_ACMD(do_manifest)
+STUB_ACMD(do_metamagic)
+STUB_ACMD(do_powerattack)
+STUB_ACMD(do_powers)
+STUB_ACMD(do_skills)
+STUB_ACMD(do_train)
+STUB_ACMD(do_trip)
 STUB_ACMD(do_advance)
 STUB_ACMD(do_areas)
 STUB_ACMD(do_assist)
@@ -643,3 +656,35 @@ int format_script(struct descriptor_data *d) { (void)d; return 0; }
 __attribute__((weak))
 void half_chop(char *string, char *arg1, char *arg2)
 { (void)string; if (arg1) *arg1 = 0; if (arg2) *arg2 = 0; }
+
+/* =========================================================
+ * Stubs needed when code that knows about psionics, or about feats that work
+ * on spells, is in the build without psionics.c, magic.c or act.other.c
+ * ========================================================= */
+
+__attribute__((weak))
+int psp_per_level(struct char_data *ch) { (void)ch; return 0; }
+
+__attribute__((weak))
+int powers_unspent(struct char_data *ch) { (void)ch; return 0; }
+
+__attribute__((weak))
+void manifest_power(int level, struct char_data *ch, struct char_data *victim, int num)
+{ (void)level; (void)ch; (void)victim; (void)num; }
+
+__attribute__((weak))
+bool power_device(struct char_data *ch, struct obj_data *obj, int num)
+{ (void)ch; (void)obj; (void)num; return FALSE; }
+
+__attribute__((weak))
+void splash_damage(int level, struct char_data *ch, struct char_data *victim,
+                   int spellnum, int savetype)
+{ (void)level; (void)ch; (void)victim; (void)spellnum; (void)savetype; }
+
+__attribute__((weak))
+bool slips_past(struct char_data *ch, struct char_data *watcher, int skill)
+{ (void)ch; (void)watcher; (void)skill; return TRUE; }
+
+__attribute__((weak))
+bool dispel_affects(struct char_data *ch, struct char_data *victim, int level, int bonus)
+{ (void)ch; (void)victim; (void)level; (void)bonus; return FALSE; }

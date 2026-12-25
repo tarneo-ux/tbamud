@@ -13,7 +13,7 @@ A strange, silver flail has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 6 8 10
-7 560 0 25 0
+7 560 0 42 0
 A
 19 5
 A
@@ -27,7 +27,7 @@ A brilliant white shroud of cloth has been dropped here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 4 0 0 0
-6 10 0 23 0
+6 10 0 38 0
 A
 18 3
 A
@@ -41,7 +41,7 @@ A white bead bracelet has been left here.~
 ~
 11 0 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-5 10 0 20 0
+5 10 0 33 0
 A
 22 1
 A
@@ -55,7 +55,7 @@ An earring in the shape of a pewter cross has been left here.~
 ~
 11 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 21 0
+2 10 0 35 0
 A
 19 4
 A
@@ -69,7 +69,7 @@ A pile of thin white fabric lies upon the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 3 0 0 0
-3 10 0 24 0
+3 10 0 40 0
 A
 13 30
 A
@@ -81,7 +81,7 @@ A silver ring lies upon the ground.~
 ~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 21 0
+2 10 0 35 0
 A
 17 1
 A
@@ -95,7 +95,7 @@ Some scholar's sandals lie upon the ground.~
 ~
 11 0 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
-5 10 0 27 0
+5 10 0 45 0
 A
 17 1
 A
@@ -108,7 +108,7 @@ the Book of Warding~
 A glowing book lies upon the ground.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-30 3 1 24
+50 3 1 24
 4 10 0 0 0
 #30809
 paper wadded piece~
@@ -125,7 +125,7 @@ A diamond ring~
 ~
 11 0 0 0 0 abo 0 0 0 0 0 0 0
 0 0 0 0
-2 10 0 12 0
+2 10 0 20 0
 A
 17 1
 A
@@ -139,7 +139,7 @@ A two-handed maul has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 8 8 9
-9 10 0 21 0
+9 10 0 35 0
 A
 19 4
 A
@@ -151,7 +151,7 @@ A silver face shield has been left here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-4 10 0 24 0
+4 10 0 40 0
 A
 19 3
 A
@@ -165,7 +165,7 @@ A set of scuffed thigh plates have been tossed aside.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 8 0 0 0
-7 10 0 17 0
+7 10 0 28 0
 A
 19 4
 A
@@ -179,7 +179,7 @@ A tarnished weapons belt has been dropped here.~
 ~
 15 0 0 0 0 alo 0 0 0 0 0 0 0
 150 0 -1 0
-4 10 0 23 0
+4 10 0 38 0
 A
 17 1
 A
@@ -193,7 +193,7 @@ A white beaded waist tie has been left here.~
 ~
 11 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 21 0
+3 10 0 35 0
 A
 17 1
 A
@@ -206,7 +206,7 @@ a refreshing potion~
 A potion lies upon the ground, untouched.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 1 17 35
+16 1 17 35
 2 103 0 1 0
 #30817
 potion curing~
@@ -214,7 +214,7 @@ a potion of curing~
 A potion lies upon the ground, untouched.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 3 39 18
+16 3 39 18
 2 184 0 1 0
 #30818
 pork roast platter potatoes~

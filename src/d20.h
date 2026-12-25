@@ -38,7 +38,7 @@
 #define AC_FLAT_FOOTED  2  /**< No Dexterity bonus; a penalty still applies */
 
 /** Critical hit profiles, kept in value 0 of a weapon. The SRD's weapons use
- * only the first five; the last two are the first three made keen. */
+ * only the first five; the rest are those made keen. */
 #define CRIT_20_X2      0  /**< Mace, unarmed strike and most others */
 #define CRIT_19_X2      1  /**< Dagger, longsword, crossbow */
 #define CRIT_18_X2      2  /**< Rapier, scimitar */
@@ -46,7 +46,9 @@
 #define CRIT_20_X4      4  /**< Pick, scythe */
 #define CRIT_17_X2      5
 #define CRIT_15_X2      6
-#define NUM_CRIT_TYPES  7
+#define CRIT_19_X3      7  /**< An axe or a spear, made keen */
+#define CRIT_19_X4      8  /**< A pick, made keen */
+#define NUM_CRIT_TYPES  9
 
 /** Each extra attack in a round is at this much less than the one before. */
 #define ITERATIVE_PENALTY  5
@@ -96,8 +98,13 @@ int armor_class(struct char_data *ch, int which);
 void set_total_ac(struct char_data *ch, int total);
 int char_base_attack(struct char_data *ch);
 int attack_bonus(struct char_data *ch);
+int damage_bonus(struct char_data *ch);
+bool has_light_weapon(struct char_data *ch);
+int weapon_crit_type(struct char_data *ch, struct obj_data *weapon);
 int char_base_save(struct char_data *ch, int save);
 int save_bonus(struct char_data *ch, int save);
+int save_bonus_vs(struct char_data *ch, int save, int spellnum);
+int damage_reduction(struct char_data *ch);
 int spell_save_dc(struct char_data *ch, int level);
 int attacks_per_round(struct char_data *ch);
 
@@ -106,8 +113,10 @@ int roll_d20(void);
 bool attack_hits(int roll, int bonus, int ac);
 void roll_attack(struct attack_roll *roll, int bonus, int ac, int crit_type);
 bool saving_throw(struct char_data *ch, int save, int dc);
+bool saving_throw_vs(struct char_data *ch, int save, int dc, int spellnum);
 int roll_initiative(struct char_data *ch);
-bool concentration_check(struct char_data *ch, int damage);
+int concentration_bonus(struct char_data *ch);
+bool concentration_check(struct char_data *ch, int damage, int bonus);
 bool heal_check(struct char_data *ch);
 bool roll_stabilize(void);
 

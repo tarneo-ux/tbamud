@@ -30,6 +30,7 @@
 #include "quest.h"
 #include "modify.h"
 #include "d20.h"
+#include "feats.h"
 
 /* Local defined utility functions */
 /* do_group utility functions */
@@ -99,10 +100,26 @@ ACMD(do_not_here)
   send_to_char(ch, "Sorry, but you cannot do that here!\r\n");
 }
 
+/* How much harder a watchful character is to fool, in percent. */
+static int notice_bonus(struct char_data *ch)
+{
+  return 5 * ability_mod(GET_WIS(ch)) + (has_feat(ch, FEAT_ALERTNESS) ? 10 : 0);
+}
+
+/* Does ch go unnoticed by one other person? Monsters that sneak always have. */
+bool slips_past(struct char_data *ch, struct char_data *watcher, int skill)
+{
+  if (IS_NPC(ch) || !AWAKE(watcher) || !CAN_SEE(watcher, ch))
+    return TRUE;
+
+  /* A roll of 5 or less gets past anyone, and over 95 past no one. */
+  return rand_number(1, 100) <=
+         MAX(5, MIN(95, skill_chance(ch, skill) - notice_bonus(watcher)));
+}
+
 ACMD(do_sneak)
 {
   struct affected_type af;
-  byte percent;
 
   if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_SNEAK)) {
     send_to_char(ch, "You have no idea how to do that.\r\n");
@@ -112,11 +129,8 @@ ACMD(do_sneak)
   if (AFF_FLAGGED(ch, AFF_SNEAK))
     affect_from_char(ch, SKILL_SNEAK);
 
-  percent = rand_number(1, 101);	/* 101% is a complete failure */
-
-  if (percent > GET_SKILL(ch, SKILL_SNEAK) + 5 * ability_mod(GET_DEX(ch)))
-    return;
-
+  /* Whether anyone notices is settled for each of them, with every step: see
+   * slips_past(). */
   new_affect(&af);
   af.spell = SKILL_SNEAK;
   af.duration = GET_LEVEL(ch);
@@ -126,7 +140,7 @@ ACMD(do_sneak)
 
 ACMD(do_hide)
 {
-  byte percent;
+  struct char_data *watcher;
 
   if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_HIDE)) {
     send_to_char(ch, "You have no idea how to do that.\r\n");
@@ -138,9 +152,11 @@ ACMD(do_hide)
   if (AFF_FLAGGED(ch, AFF_HIDE))
     REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
 
-  percent = rand_number(1, 101);	/* 101% is a complete failure */
-
-  if (percent > GET_SKILL(ch, SKILL_HIDE) + 5 * ability_mod(GET_DEX(ch)))
+  /* One pair of sharp eyes is enough to spoil it. */
+  for (watcher = world[IN_ROOM(ch)].people; watcher; watcher = watcher->next_in_room)
+    if (watcher != ch && !slips_past(ch, watcher, SKILL_HIDE))
+      return;
+  if (rand_number(1, 101) > skill_chance(ch, SKILL_HIDE))
     return;
 
   SET_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
@@ -183,7 +199,9 @@ ACMD(do_steal)
   }
 
   /* 101% is a complete failure */
-  percent = rand_number(1, 101) - 5 * ability_mod(GET_DEX(ch));
+  percent = rand_number(1, 101);
+  if (AWAKE(vict))
+    percent += notice_bonus(vict);
 
   if (GET_POS(vict) < POS_SLEEPING)
     percent = -1;		/* ALWAYS SUCCESS, unless heavy object. */
@@ -228,7 +246,7 @@ ACMD(do_steal)
 
       percent += GET_OBJ_WEIGHT(obj);	/* Make heavy harder */
 
-      if (percent > GET_SKILL(ch, SKILL_STEAL)) {
+      if (percent > skill_chance(ch, SKILL_STEAL)) {
 	ohoh = TRUE;
 	send_to_char(ch, "Oops..\r\n");
   
@@ -256,7 +274,7 @@ ACMD(do_steal)
       }
     }
   } else {			/* Steal some coins */
-    if (AWAKE(vict) && (percent > GET_SKILL(ch, SKILL_STEAL))) {
+    if (AWAKE(vict) && (percent > skill_chance(ch, SKILL_STEAL))) {
       ohoh = TRUE;
         /* Player got caught and stealing is limited via cedit */
       if ( (pcsteal) && (!PLR_FLAGGED(ch, PLR_THIEF))) {
@@ -342,11 +360,12 @@ static void print_group(struct char_data *ch)
   send_to_char(ch, "Your group consists of:\r\n");
 
   while ((k = (struct char_data *) simple_list(ch->group->members)) != NULL)
-    send_to_char(ch, "%-*s: %s[%4d/%-4d]H [%4d/%-4d]M [%4d/%-4d]V%s\r\n",
+    send_to_char(ch, "%-*s: %s[%4d/%-4d]H [%4d/%-4d]M [%4d/%-4d]P [%4d/%-4d]V%s\r\n",
 	    count_color_chars(GET_NAME(k))+22, GET_NAME(k), 
 	    GROUP_LEADER(GROUP(ch)) == k ? CBGRN(ch, C_NRM) : CCGRN(ch, C_NRM),
 	    GET_HIT(k), GET_MAX_HIT(k),
 	    GET_MANA(k), GET_MAX_MANA(k),
+	    GET_PSP(k), GET_MAX_PSP(k),
 	    GET_MOVE(k), GET_MAX_MOVE(k),
 	    CCNRM(ch, C_NRM));
 }
@@ -500,10 +519,11 @@ ACMD(do_report)
     return;
   }
 
-  send_to_group(NULL, group, "%s reports: %d/%dH, %d/%dM, %d/%dV\r\n",
+  send_to_group(NULL, group, "%s reports: %d/%dH, %d/%dM, %d/%dP, %d/%dV\r\n",
 	  GET_NAME(ch),
 	  GET_HIT(ch), GET_MAX_HIT(ch),
 	  GET_MANA(ch), GET_MAX_MANA(ch),
+	  GET_PSP(ch), GET_MAX_PSP(ch),
 	  GET_MOVE(ch), GET_MAX_MOVE(ch));
 }
 

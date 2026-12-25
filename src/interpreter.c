@@ -38,6 +38,9 @@
 #include "ibt.h"
 #include "mud_event.h"
 #include "d20.h"
+#include "psionics.h"
+#include "race.h"
+#include "train.h"
 
 /* local (file scope) functions */
 static int perform_dupe_check(struct descriptor_data *d);
@@ -120,6 +123,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "close"    , "cl"      , POS_SITTING , do_gen_door , 0, SCMD_CLOSE },
   { "clear"    , "cle"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
   { "cls"      , "cls"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
+  { "concentrate", "conce" , POS_RESTING , do_concentrate, 0, 0 },
   { "consider" , "con"     , POS_RESTING , do_consider , 0, 0 },
   { "commands" , "com"     , POS_DEAD    , do_commands , 0, SCMD_COMMANDS },
   { "compact"  , "comp"    , POS_DEAD    , do_gen_tog  , 0, SCMD_COMPACT },
@@ -132,6 +136,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "detach"   , "detach"  , POS_DEAD    , do_detach   , LVL_BUILDER, 0 },
   { "diagnose" , "diag"    , POS_RESTING , do_diagnose , 0, 0 },
   { "dig"      , "dig"     , POS_DEAD    , do_dig      , LVL_BUILDER, 0 },
+  { "disarm"   , "disar"   , POS_FIGHTING, do_disarm   , 1, 0 },
   { "display"  , "disp"    , POS_DEAD    , do_display  , 0, 0 },
   { "donate"   , "don"     , POS_RESTING , do_drop     , 0, SCMD_DONATE },
   { "drink"    , "dri"     , POS_RESTING , do_drink    , 0, SCMD_DRINK },
@@ -145,9 +150,12 @@ cpp_extern const struct command_info cmd_info[] = {
   { "equipment", "eq"      , POS_SLEEPING, do_equipment, 0, 0 },
   { "exits"    , "ex"      , POS_RESTING , do_exits    , 0, 0 },
   { "examine"  , "exa"     , POS_SITTING , do_examine  , 0, 0 },
+  { "expertise", "expe"    , POS_DEAD    , do_expertise, 0, 0 },
   { "export"   , "export"  , POS_DEAD    , do_export_zone, LVL_IMPL, 0 },
 
+  { "focus"    , "foc"     , POS_DEAD    , do_focus    , 0, 0 },
   { "force"    , "force"   , POS_SLEEPING, do_force    , LVL_GOD, 0 },
+  { "feats"    , "fea"     , POS_DEAD    , do_feats    , 0, 0 },
   { "fill"     , "fil"     , POS_STANDING, do_pour     , 0, SCMD_FILL },
   { "file"     , "file"    , POS_SLEEPING, do_file     , LVL_GOD, 0 },
   { "flee"     , "fl"      , POS_FIGHTING, do_flee     , 1, 0 },
@@ -165,6 +173,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "grab"     , "grab"    , POS_RESTING , do_grab     , 0, 0 },
   { "grats"    , "grat"    , POS_SLEEPING, do_gen_comm , 0, SCMD_GRATZ },
   { "gsay"     , "gsay"    , POS_SLEEPING, do_gsay     , 0, 0 },
+  { "grapple"  , "grapp"   , POS_FIGHTING, do_grapple  , 1, 0 },
   { "gtell"    , "gt"      , POS_SLEEPING, do_gsay     , 0, 0 },
 
   { "help"     , "h"       , POS_DEAD    , do_help     , 0, 0 },
@@ -206,8 +215,11 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "motd"     , "motd"    , POS_DEAD    , do_gen_ps   , 0, SCMD_MOTD },
   { "mail"     , "mail"    , POS_STANDING, do_not_here , 1, 0 },
+  { "manifest" , "man"     , POS_SITTING , do_manifest , 1, 0 },
   { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
   { "medit"    , "med"     , POS_DEAD    , do_oasis_medit, LVL_BUILDER, 0 },
+  { "metamagic", "metam"   , POS_DEAD    , do_metamagic, 0, SCMD_METAMAGIC },
+  { "metapsionic", "metap" , POS_DEAD    , do_metamagic, 0, SCMD_METAPSIONIC },
   { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
   { "mcopy"    , "mcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_MEDIT },
   { "msgedit"  , "msgedit" , POS_DEAD    , do_msgedit,   LVL_GOD, 0 },
@@ -243,6 +255,8 @@ cpp_extern const struct command_info cmd_info[] = {
   { "plist"    , "plist"   , POS_DEAD    , do_plist    , LVL_GOD, 0 },
   { "policy"   , "pol"     , POS_DEAD    , do_gen_ps   , 0, SCMD_POLICIES },
   { "pour"     , "pour"    , POS_STANDING, do_pour     , 0, SCMD_POUR },
+  { "powers"   , "pow"     , POS_DEAD    , do_powers   , 0, 0 },
+  { "powerattack", "powera", POS_DEAD    , do_powerattack, 0, 0 },
   { "prompt"   , "pro"     , POS_DEAD    , do_display  , 0, 0 },
   { "prefedit" , "pre"     , POS_DEAD    , do_oasis_prefedit , 0, 0 },
   { "purge"    , "purge"   , POS_DEAD    , do_purge    , LVL_BUILDER, 0 },
@@ -294,6 +308,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "shutdown" , "shutdown", POS_DEAD    , do_shutdown , LVL_IMPL, SCMD_SHUTDOWN },
   { "sip"      , "sip"     , POS_RESTING , do_drink    , 0, SCMD_SIP },
   { "skillset" , "skillset", POS_SLEEPING, do_skillset , LVL_GRGOD, 0 },
+  { "skills"   , "ski"     , POS_DEAD    , do_skills   , 0, 0 },
   { "sleep"    , "sl"      , POS_SLEEPING, do_sleep    , 0, 0 },
   { "slist"    , "slist"   , POS_SLEEPING, do_oasis_list, LVL_BUILDER, SCMD_OASIS_SLIST },
   { "sneak"    , "sneak"   , POS_STANDING, do_sneak    , 1, 0 },
@@ -315,7 +330,9 @@ cpp_extern const struct command_info cmd_info[] = {
   { "time"     , "time"    , POS_DEAD    , do_time     , 0, 0 },
   { "toggle"   , "toggle"  , POS_DEAD    , do_toggle   , 0, 0 },
   { "track"    , "track"   , POS_STANDING, do_track    , 0, 0 },
+  { "train"    , "trai"    , POS_RESTING , do_train    , 1, 0 },
   { "transfer" , "transfer", POS_SLEEPING, do_trans    , LVL_GOD, 0 },
+  { "trip"     , "tri"     , POS_FIGHTING, do_trip     , 1, 0 },
   { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
   { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
   { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
@@ -1274,7 +1291,8 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
     /* Do the player names match? */
     if (!str_cmp(GET_NAME(k->character), GET_NAME(d->character))) {
       /* Check the other character is still in creation? */
-      if (((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) || STATE(k) == CON_QABILS) {
+      if (((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) || STATE(k) == CON_QABILS ||
+          STATE(k) == CON_QRACE) {
         /* Boot the older one; keep k->character attached so close_socket frees it */
         k->original = NULL;
         write_to_output(k, "\r\nMultiple login detected -- disconnecting.\r\n");
@@ -1407,13 +1425,16 @@ EVENTFUNC(get_protocols)
 static void show_point_buy(struct descriptor_data *d)
 {
   struct char_ability_data *abils = &d->character->real_abils;
-  int i, score;
+  const struct race_info *race = &race_table[(int) GET_RACE(d->character)];
+  int i, score, final;
 
-  write_to_output(d, "\r\nYour abilities, bought from %d points:\r\n\r\n", POINT_BUY_TOTAL);
+  write_to_output(d, "\r\nYour abilities, bought from %d points:\r\n\r\n"
+      "  Ability        Buy  Cost  %-8s  Total\r\n", POINT_BUY_TOTAL, race->name);
   for (i = 0; i < NUM_ABILITIES; i++) {
     score = *ability_score(abils, i);
-    write_to_output(d, "  %-13s %2d  (%+d)   cost %2d\r\n", ability_names[i], score,
-        ability_mod(score), point_buy_cost(score));
+    final = score + race->ability[i];
+    write_to_output(d, "  %-13s  %3d  %4d  %+8d  %5d (%+d)\r\n", ability_names[i], score,
+        point_buy_cost(score), race->ability[i], final, ability_mod(final));
   }
   write_to_output(d,
       "\r\n  Score  8  9 10 11 12 13 14 15 16 17 18\r\n"
@@ -1487,6 +1508,8 @@ static void finish_new_character(struct descriptor_data *d)
   if (GET_PFILEPOS(d->character) < 0)
     GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
   /* Now GET_NAME() will work properly. */
+  apply_race(d->character, GET_RACE(d->character), 1);
+  GET_SIZE(d->character) = race_table[(int) GET_RACE(d->character)].size;
   init_char(d->character);
   save_char(d->character);
   save_player_index();
@@ -1507,6 +1530,7 @@ static void finish_new_character(struct descriptor_data *d)
 void nanny(struct descriptor_data *d, char *arg)
 {
   int load_result;	/* Overloaded variable */
+  char menu[MAX_STRING_LENGTH];
   int player_i;
 
   /* OasisOLC states */
@@ -1795,6 +1819,19 @@ void nanny(struct descriptor_data *d, char *arg)
 		"What IS your sex? ");
       return;
     }
+
+    race_menu(menu, sizeof(menu));
+    write_to_output(d, "%s", menu);
+    STATE(d) = CON_QRACE;
+    break;
+
+  case CON_QRACE:
+    load_result = parse_race(arg);
+    if (load_result == RACE_UNDEFINED) {
+      write_to_output(d, "\r\nThat's not a race.\r\nRace: ");
+      return;
+    }
+    GET_RACE(d->character) = load_result;
 
     write_to_output(d, "%s\r\nClass: ", class_menu);
     STATE(d) = CON_QCLASS;

@@ -1568,7 +1568,7 @@ test~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * This is a speech trig @RHELP TRIGEDIT ROOM SPEECH@n, say 'test' to activate.
 * There is much confusion about the difference between set and eval. So this is
-* the simplest way I can think of to explain it (assume %actor.level% = 34):
+* the simplest way I can think of to explain it (assume %actor.level% = 54):
 *
 * Set stores the variable and will not process it until called.
 * In the example below %set_variable% will contain '34 + 1'
@@ -2234,7 +2234,7 @@ end
 Obj Drop Example~
 1 h 100
 ~
-if %actor.level% < 31
+if %actor.level% < 51
   %send% %actor% You fail to drop %self.shortdesc%.
   return 0
 else

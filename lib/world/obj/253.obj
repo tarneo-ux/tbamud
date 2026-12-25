@@ -5,7 +5,7 @@ A steel suit of MoS is laying here on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
-11 450 0 10 0
+11 450 0 16 0
 E
 armor suit steal~
    Polished to a high sheen, this suit of steel completely encases the upper
@@ -37,7 +37,7 @@ An MoS shield has been left here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 8 0 0 0
-5 12 0 10 0
+5 12 0 16 0
 E
 shield steel~
    This shield bears the sigil of the Militant Order of the Sword two swords,

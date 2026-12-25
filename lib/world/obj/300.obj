@@ -41,7 +41,7 @@ a tonic of comfrey root~
 A tonic of comfrey root has been discarded here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-15 39 39 33
+25 39 39 33
 1 600 0 0 0
 E
 tonic root comfrey~
@@ -53,7 +53,7 @@ an elixir of Adder's Tongue~
 An elixir of Adder's Tongue lies here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-15 44 21 -1
+25 44 21 -1
 1 600 0 0 0
 E
 elixir tongue adder~
@@ -106,7 +106,7 @@ the Bloodstone~
 A large, dull red stone awaits, invitingly, to be picked up.~
 ~
 4 bgj 0 0 0 ao 0 0 0 0 0 0 0
-13 7 7 25
+21 7 7 25
 8 300 0 0 0
 E
 bloodstone stone red~
@@ -308,7 +308,7 @@ a puce potion~
 A small vial has been forgotten here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-25 19 33 -1
+42 19 33 -1
 2 35 0 0 0
 E
 vial potion puce~

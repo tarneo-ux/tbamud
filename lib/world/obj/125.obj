@@ -22,7 +22,7 @@ a golden moki bird feather~
 A golden moki bird feather is here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 10 10 -1
+20 10 10 -1
 1 1 0 0
 T 12500
 #12503
@@ -103,7 +103,7 @@ a golden moki bird feather~
 A golden moki bird feather is here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 10 10 -1
+20 10 10 -1
 1 1000 0 0
 T 12500
 #12521
@@ -170,7 +170,7 @@ a scroll of recall~
 A fine looking scroll lies on the grouns here.~
 ~
 2 g 0 0 0 a 0 0 0 0 0 0 0
-12 42 -1 -1
+20 42 -1 -1
 1 150 14 0
 #12599
 oaken boots~

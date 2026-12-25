@@ -3856,6 +3856,8 @@ void init_char(struct char_data *ch)
     GET_MAX_HIT(ch) = 500;
     GET_MAX_MANA(ch) = 100;
     GET_MAX_MOVE(ch) = 82;
+    GET_MAX_PSP(ch) = 100;
+    GET_PSP(ch) = GET_MAX_PSP(ch);
     GET_HIT(ch) = GET_MAX_HIT(ch);
     GET_MANA(ch) = GET_MAX_MANA(ch);
     GET_MOVE(ch) = GET_MAX_MOVE(ch);
@@ -4388,6 +4390,7 @@ void load_config( void )
   char line[READ_SIZE - 2]; // to make sure there's room for readding \r\n
   char tag[MAX_INPUT_LENGTH];
   int  num;
+  int  level_cap = 0;   /* The cap the file was written under, if it says. */
   char buf[MAX_INPUT_LENGTH];
 
   load_default_config();
@@ -4500,6 +4503,8 @@ void load_config( void )
       case 'l':
         if (!str_cmp(tag, "level_can_shout"))
           CONFIG_LEVEL_CAN_SHOUT = num;
+        else if (!str_cmp(tag, "level_cap"))
+          level_cap = num;
         else if (!str_cmp(tag, "load_into_inventory"))
           CONFIG_LOAD_INVENTORY = num;
         else if (!str_cmp(tag, "logname")) {
@@ -4636,4 +4641,12 @@ void load_config( void )
   }
 
   fclose(fl);
+
+  /* A file from before there were 50 mortal levels does not name the cap. */
+  if (level_cap == 0) {
+    if (CONFIG_IDLE_MAX_LEVEL >= OLD_LVL_IMMORT)
+      CONFIG_IDLE_MAX_LEVEL += LVL_SHIFT;
+    if (CONFIG_MIN_WIZLIST_LEV >= OLD_LVL_IMMORT)
+      CONFIG_MIN_WIZLIST_LEV += LVL_SHIFT;
+  }
 }

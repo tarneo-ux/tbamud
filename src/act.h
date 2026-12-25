@@ -186,6 +186,9 @@ ACMD(do_order);
 ACMD(do_rescue);
 ACMD(do_whirlwind);
 ACMD(do_bandage);
+ACMD(do_trip);
+ACMD(do_disarm);
+ACMD(do_grapple);
 
 /*****************************************************************************
  * Begin Functions and defines for act.other.c
@@ -247,6 +250,7 @@ ACMD(do_practice);
 ACMD(do_report);
 ACMD(do_save);
 ACMD(do_sneak);
+bool slips_past(struct char_data *ch, struct char_data *watcher, int skill);
 ACMD(do_split);
 ACMD(do_steal);
 ACMD(do_title);

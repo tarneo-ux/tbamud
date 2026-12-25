@@ -27,6 +27,7 @@
 #include "act.h"
 #include "genobj.h"
 #include "d20.h"
+#include "race.h"
 
 /* Utility functions */
 
@@ -901,6 +902,13 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
             }
             snprintf(str, slen, "%d", GET_MAX_MOVE(c));
           }
+          else if (!str_cmp(field, "maxpsp")) {
+            if (subfield && *subfield) {
+              int addition = atoi(subfield);
+              GET_MAX_PSP(c) = MAX(GET_MAX_PSP(c) + addition, 0);
+            }
+            snprintf(str, slen, "%d", GET_MAX_PSP(c));
+          }
           else if (!str_cmp(field, "move")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
@@ -936,7 +944,14 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
         case 'p':
           /* Thanks to Christian Ejlertsen for this idea
              And to Ken Ray for speeding the implementation up :)*/
-          if (!str_cmp(field, "pos")) {
+          if (!str_cmp(field, "psp")) {
+            if (subfield && *subfield) {
+              int addition = atoi(subfield);
+              GET_PSP(c) = MAX(0, GET_PSP(c) + addition);
+            }
+            snprintf(str, slen, "%d", GET_PSP(c));
+          }
+          else if (!str_cmp(field, "pos")) {
             if (subfield && *subfield) {
               for (i = POS_SLEEPING; i <= POS_STANDING; i++) {
                 /* allows : Sleeping, Resting, Sitting, Fighting, Standing */
@@ -997,7 +1012,9 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
              }
           break;
         case 'r':
-          if (!str_cmp(field, "room")) {  /* in NOWHERE, return the void */
+          if (!str_cmp(field, "race"))
+            snprintf(str, slen, "%s", IS_NPC(c) ? "" : race_name(c));
+          else if (!str_cmp(field, "room")) {  /* in NOWHERE, return the void */
 /* see note in dg_scripts.h */
 #ifdef ACTOR_ROOM_IS_UID
             snprintf(str, slen, "%c%ld",UID_CHAR,

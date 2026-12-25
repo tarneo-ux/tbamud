@@ -73,7 +73,7 @@ A long sword shines on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 12 3
-8 347 0 5 0
+8 347 0 8 0
 #10405
 broze armor~
 bronze armor~
@@ -81,7 +81,7 @@ Bronze aromor glimmers in the light.~
 ~
 9 0 0 0 0 adf 0 0 0 0 0 0 0
 4 0 0 0
-15 362 0 4 0
+15 362 0 6 0
 #10406
 bronze helm~
 a bronze helm~
@@ -89,7 +89,7 @@ A bronze helm is on the ground.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 9 0 0 0
-5 346 0 4 0
+5 346 0 6 0
 #10407
 leather boots~
 a pair of leather boots~
@@ -97,7 +97,7 @@ A pair of boots are strewn about here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-3 150 0 2 0
+3 150 0 3 0
 #10408
 metal gloves~
 a pair of metal gloves~
@@ -105,7 +105,7 @@ A pair of metal gloves lie here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
-5 124 0 2 0
+5 124 0 3 0
 #10409
 wooden shield~
 a wooden shield~
@@ -113,7 +113,7 @@ A wooden shield is on the ground here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 7 0 0 0
-3 4 0 3 0
+3 4 0 4 0
 #10410
 town map~
 a town map~
@@ -213,7 +213,7 @@ A short sword shimmers from the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
-5 312 0 2 0
+5 312 0 3 0
 #10416
 dagger~
 a dagger~
@@ -221,7 +221,7 @@ A dagger is stuck in the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 5 3
-2 224 0 2 0
+2 224 0 3 0
 #10417
 silver dagger~
 a silver dagger~
@@ -229,7 +229,7 @@ A silver dagger lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 13 3
-2 352 0 2 0
+2 352 0 3 0
 #10418
 diamond encrusted long sword~
 a diamond encrusted long sword~
@@ -237,7 +237,7 @@ A diamond encrusted long sword shimmers from the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 12 3
-8 647 0 4 0
+8 647 0 6 0
 #10419
 spear~
 a spear~
@@ -245,7 +245,7 @@ A spear has benn oddly placed here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 3 1 8 14
-3 274 0 2 0
+3 274 0 3 0
 #10420
 war hammer~
 a war hammer~
@@ -253,7 +253,7 @@ A war hammer lies on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 14 7
-14 289 0 3 0
+14 289 0 4 0
 #10421
 diamond encrusted armor~
 diamond encrusted armor~
@@ -261,7 +261,7 @@ Diamond encrusted armor lies on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-10 624 0 5 0
+10 624 0 8 0
 #10422
 diamond encrusted leggings~
 a pair of diamond encrusted leggings~
@@ -269,7 +269,7 @@ A pair of diamond encrusted leggings lies on the ground here.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 10 0 0 0
-8 675 0 4 0
+8 675 0 6 0
 #10423
 diamond gloves~
 a pair of diamond gloves~
@@ -277,7 +277,7 @@ A pair of diamond gloves have been left here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 10 0 0 0
-5 657 0 4 0
+5 657 0 6 0
 #10424
 diamond helm~
 a diamond helm~
@@ -285,7 +285,7 @@ A diamond helm has been placed here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 9 0 0 0
-4 681 0 4 0
+4 681 0 6 0
 #10425
 siamond shield~
 a diamond shield~
@@ -293,7 +293,7 @@ A diamond shield lies on the ground.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 10 0 0 0
-7 661 0 4 0
+7 661 0 6 0
 #10426
 silver boots~
 a pair of silve boots~
@@ -336,7 +336,7 @@ A maze map (not for mortals)~
 ~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
-1 1 0 30 0
+1 1 0 50 0
 E
 map maze~
 @r-------------------------------------------------------
@@ -368,7 +368,7 @@ Infra armor sits here~
 ~
 9 ag 0 0 0 ad 0 0 0 o 0 0 0
 10 0 0 0
-16 892 0 7 0
+16 892 0 11 0
 T 10413
 E
 Infa armor~
@@ -542,7 +542,7 @@ A pair of spy glasses lies here.~
 ~
 12 0 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-1 1000 0 10 0
+1 1000 0 16 0
 T 10417
 #10434
 Infra Armor~
@@ -551,7 +551,7 @@ Infra armor sits here~
 ~
 9 ag 0 0 0 ad 0 0 0 o 0 0 0
 10 0 0 0
-16 892 0 7 0
+16 892 0 11 0
 A
 1 3
 A

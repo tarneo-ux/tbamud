@@ -5,7 +5,7 @@ Some armor made of silver chain mesh lies here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-30 700 0 30 0
+30 700 0 50 0
 E
 armor~
    It look well-used and well worn by its previous owner.  The mesh is turned
@@ -21,7 +21,7 @@ A golden locket lies here.~
 ~
 9 agk 0 0 0 ac 0 0 0 0 0 0 0
 5 0 0 0
-6 450 0 20 0
+6 450 0 33 0
 E
 text~
    To my darling daughter Penelope for her 16th birthday.  Much love, Arnold -
@@ -42,7 +42,7 @@ A fishtail dagger lays here.~
 ~
 5 amn 0 0 0 an 0 0 0 0 0 0 0
 1 2 7 11
-12 10 0 10 0
+12 10 0 16 0
 A
 1 1
 A
@@ -54,7 +54,7 @@ Some armor made from leather scraps is here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
-18 10 0 5 0
+18 10 0 8 0
 #25409
 peanut butter pickle sandwich~
 a peanut butter and pickle sandwich~
@@ -70,7 +70,7 @@ Mordecai's Robe lies here.~
 ~
 9 ij 0 0 0 ak 0 0 0 0 0 0 0
 10 0 0 0
-20 850 0 20 0
+20 850 0 33 0
 E
 robe~
    It is a long, black robe with a flowing cape.  It is jet black with a thin
@@ -140,6 +140,6 @@ a corn cob~
 A cob, stipped of its corn is here.~
 ~
 4 q 0 0 0 a 0 0 0 0 0 0 0
-4 1 1 17
+6 1 1 17
 1 1 0 1 0
 $~

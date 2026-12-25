@@ -150,8 +150,21 @@
 #define CLASS_CLERIC      1    /**< PC Class Cleric */
 #define CLASS_THIEF       2    /**< PC Class Thief */
 #define CLASS_WARRIOR     3    /**< PC Class Warrior */
+#define CLASS_PSION       4    /**< PC Class Psion */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  4
+#define NUM_CLASSES	  5
+
+/* PC races. Monsters have none. The table is in race.c. */
+#define RACE_UNDEFINED  (-1)
+#define RACE_HUMAN        0
+#define RACE_DWARF        1
+#define RACE_ELF          2
+#define RACE_GNOME        3
+#define RACE_HALF_ELF     4
+#define RACE_HALF_ORC     5
+#define RACE_HALFLING     6
+/** Total number of PC races */
+#define NUM_RACES         7
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -331,6 +344,7 @@
 #define CON_MSGEDIT      31 /**< OLC mode - message editor */
 #define CON_GET_PROTOCOL 32 /**< Used at log-in while attempting to get protocols > */
 #define CON_QABILS       33 /**< Buy ability scores */
+#define CON_QRACE        34 /**< Choose character race */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
@@ -459,8 +473,10 @@
 #define APPLY_AC_ARMOR         23	/**< Apply to AC: armor bonus	*/
 #define APPLY_AC_SHIELD        24	/**< Apply to AC: shield bonus	*/
 #define APPLY_AC_NATURAL       25	/**< Apply to AC: natural armor	*/
+#define APPLY_PSP              26	/**< Apply to max power points	*/
+#define APPLY_DR               27	/**< Apply to damage reduction	*/
 /** Total number of applies */
-#define NUM_APPLIES   26
+#define NUM_APPLIES   28
 
 /* Typed parts of armor class, beyond the 10 everyone has, size and Dexterity */
 #define AC_PART_ARMOR       0
@@ -553,10 +569,16 @@
  * LVL_IMPL should always be the HIGHEST possible immortal level, and
  * LVL_IMMORT should always be the LOWEST immortal level.  The number of
  * mortal levels will always be LVL_IMMORT - 1. */
-#define LVL_IMPL    34  /**< Level of Implementors */
-#define LVL_GRGOD   33  /**< Level of Greater Gods */
-#define LVL_GOD     32  /**< Level of Gods */
-#define LVL_IMMORT	31  /**< Level of Immortals */
+#define LVL_IMPL    54  /**< Level of Implementors */
+#define LVL_GRGOD   53  /**< Level of Greater Gods */
+#define LVL_GOD     52  /**< Level of Gods */
+#define LVL_IMMORT	51  /**< Level of Immortals */
+
+/** Before there were 50 mortal levels there were 30, and the immortal levels
+ * were 31 to 34. Anything saved then moves up by LVL_SHIFT when it is read. */
+#define OLD_LVL_IMMORT  31
+#define OLD_LVL_IMPL    34
+#define LVL_SHIFT       (LVL_IMMORT - OLD_LVL_IMMORT)
 
 /** Minimum level to build and to run the saveall command */
 #define LVL_BUILDER	LVL_IMMORT
@@ -620,13 +642,15 @@
 #define MAX_STRING_LENGTH     49152  /**< Max length of string, as defined */
 #define MAX_INPUT_LENGTH      512    /**< Max length per *line* of input */
 #define MAX_RAW_INPUT_LENGTH  (12 * 1024) /**< Max size of *raw* input */
-#define MAX_MESSAGES          60     /**< Max Different attack message types */
+#define MAX_MESSAGES          120    /**< Max Different attack message types */
 #define MAX_NAME_LENGTH       20     /**< Max PC/NPC name length */
 #define MAX_PWD_LENGTH        30     /**< Max PC password length */
 #define MAX_TITLE_LENGTH      80     /**< Max PC title length */
 #define HOST_LENGTH           40     /**< Max hostname resolution length */
 #define PLR_DESC_LENGTH       4096   /**< Max length for PC description */
 #define MAX_SKILLS            200    /**< Max number of skills/spells */
+/** The most feats feats.c can hold; the numbers are saved in player files. */
+#define MAX_FEATS            127
 #define MAX_AFFECT            32     /**< Max number of player affections */
 #define MAX_OBJ_AFFECT        6      /**< Max object affects */
 #define MAX_NOTE_LENGTH       4000   /**< Max length of text on a note obj */
@@ -895,6 +919,7 @@ struct char_player_data
   byte sex;                      /**< PC / NPC sex */
   byte chclass;                  /**< PC / NPC class */
   byte level;                    /**< PC / NPC level */
+  byte race;                     /**< PC race, RACE_xxx */
   struct time_data time;         /**< PC AGE in days */
   ubyte weight;                  /**< PC / NPC weight */
   ubyte height;                  /**< PC / NPC height */
@@ -918,6 +943,8 @@ struct char_point_data
 {
   sh_int mana;     /**< Current mana level  */
   sh_int max_mana; /**< Max mana level */
+  sh_int psp;      /**< Current power points */
+  sh_int max_psp;  /**< Max power points */
   sh_int hit;      /**< Curent hit point, or health, level */
   sh_int max_hit;  /**< Max hit point, or health, level */
   sh_int move;     /**< Current move point, or stamina, level */
@@ -962,7 +989,10 @@ struct char_special_data
   bool initiative_rolled; /**< Is initiative below for the present fight? */
   sh_int initiative;      /**< Highest acts first in a round */
   bool action_used;       /**< A spell or special attack replaces this round's attacks */
-  bool reaction_used;     /**< Has made this round's attack of opportunity */
+  byte reactions_used;    /**< Attacks of opportunity made this round */
+  bool quickened;         /**< Has cast or manifested without an action this round */
+  bool cleaved;           /**< Has used this round's Cleave */
+  byte stunned;           /**< Rounds still to be lost to a stunning effect */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -974,7 +1004,9 @@ struct char_special_data
 /** Data only needed by PCs, and needs to be saved to disk. */
 struct player_special_data_saved
 {
-  byte skills[MAX_SKILLS+1]; /**< Character skills. */
+  byte skills[MAX_SKILLS+1]; /**< Character skills, spells and powers. */
+  byte feats[MAX_FEATS+1]; /**< Times each feat was chosen. Class feats are not here. */
+  byte ability_raises;    /**< Ability points taken for levels gained */
   int wimp_level;         /**< Below this # of hit points, flee! */
   byte freeze_level;      /**< Level of god who froze char, if any */
   sh_int invis_level;     /**< level of invisibility */
@@ -1012,6 +1044,13 @@ struct player_special_data
   int last_olc_mode;     /**< ? Currently Unused ? */
   char *host;            /**< Resolved hostname, or ip, for player. */
   int buildwalk_sector;  /**< Default sector type for buildwalk */
+
+  /* How this character is fighting. None of it is saved. */
+  byte power_attack;     /**< Attack bonus given up for damage */
+  byte expertise;        /**< Attack bonus given up for armor class */
+  byte metamagic;        /**< META_xxx to use on spells and powers */
+  bool psi_focus;        /**< Is psionically focused */
+  byte focus_use;        /**< FOCUS_xxx: what to spend the focus on */
 };
 
 /** Special data used by NPCs, not PCs */

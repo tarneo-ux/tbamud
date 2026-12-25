@@ -5,7 +5,7 @@ A pair of rabbit skin gloves.~
 ~
 9 0 0 0 0 aho 0 0 0 0 0 0 0
 2 0 0 0
-6 250 0 10 0
+6 250 0 16 0
 E
 rabbit skin gloves glove~
    The gloves are very furry.  They are made from the skin and fur of a
@@ -19,7 +19,7 @@ A pair of rabbit skin boots.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-8 400 0 10 0
+8 400 0 16 0
 E
 rabbit skin boots boot~
    The boots are very well made, and look like they would protect you well.
@@ -46,7 +46,7 @@ A rawhide whip~
 ~
 5 b 0 0 0 ano 0 0 0 0 0 0 0
 0 2 3 2
-7 300 0 10 0
+7 300 0 16 0
 E
 rawhide whip~
    The weapon looks rather strong and would defend you well in battle.  The
@@ -86,7 +86,7 @@ A suit of wooden armor~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-11 300 0 10 0
+11 300 0 16 0
 E
 Wooden armor~
    The armor is quite solid, giving you the best protection available.  A
@@ -99,7 +99,7 @@ A wooden warhelm~
 ~
 9 0 0 0 0 a 0 0 0 0 0 0 0
 3 0 0 0
-8 550 0 10 0
+8 550 0 16 0
 E
 wooden wood warhelm helmet~
    The helmet is quite solid and would protect you quite well in battle.  You
@@ -112,7 +112,7 @@ An onyx pebble is lying on the ground.~
 ~
 8 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 300 0 10 0
+1 300 0 16 0
 E
 onyx pebble rock~
    The black pebble shines as you look at it.  You feel that it must contain

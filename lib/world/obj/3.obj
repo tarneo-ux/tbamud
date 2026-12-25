@@ -447,7 +447,7 @@ a yellow potion of see invisible~
 A small yellow potion has carelessly been left here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-12 19 -1 -1
+20 19 -1 -1
 1 900 0 0 0
 E
 potion yellow~
@@ -459,7 +459,7 @@ a scroll of recall~
 A scroll has carelessly been left here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-12 42 -1 -1
+20 42 -1 -1
 4 200 0 0 0
 E
 scroll recall~
@@ -471,7 +471,7 @@ a gray wand of invisibility~
 A gray wand has carelessly been left here.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 29
+20 2 2 29
 2 400 0 0 0
 E
 wand gray~
@@ -489,7 +489,7 @@ a gnarled staff~
 A gnarled staff has carelessly been left here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-12 1 1 38
+20 1 1 38
 17 700 0 0 0
 E
 staff gnarled~
@@ -510,7 +510,7 @@ a metal staff~
 A metal staff has carelessly been left here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-10 2 2 15
+16 2 2 15
 7 850 0 0 0
 T 303
 E

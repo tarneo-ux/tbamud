@@ -64,7 +64,7 @@ a pawn's potion~
 A tiny vial lies on the ground here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 3 4 14
+16 3 4 14
 1 100 0 0
 #30506
 scroll~
@@ -72,7 +72,7 @@ a rook's scroll~
 A yellowed scroll has been left on the ground here.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-10 29 -1 -1
+16 29 -1 -1
 1 100 0 0
 #30507
 lance~
@@ -88,7 +88,7 @@ a bishop's staff~
 A polished staff lies on the ground here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-10 3 3 4
+16 3 3 4
 3 100 0 0
 #30509
 skin~
@@ -96,7 +96,7 @@ a silvery skin~
 A silvery skin lies on the ground here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-10 3 3 21
+16 3 3 21
 3 100 0 0
 #30510
 shield~
@@ -112,7 +112,7 @@ a diamond potion~
 A potion with a diamond scratched in it is here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 35 -1 -1
+16 35 -1 -1
 1 100 0 0
 #30512
 potion heart~
@@ -120,7 +120,7 @@ a heart potion~
 A potion with a heart scratched in it is here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 39 -1 -1
+16 39 -1 -1
 1 100 0 0
 #30513
 potion club~
@@ -128,7 +128,7 @@ a club potion~
 A potion with a club scratched in it is here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 -1 -1 -1
+16 -1 -1 -1
 1 100 0 0
 #30514
 potion spade~
@@ -136,7 +136,7 @@ a spade potion~
 A potion with a spade scratched in it is here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 -1 -1 -1
+16 -1 -1 -1
 1 100 0 0
 #30515
 cap dunce~

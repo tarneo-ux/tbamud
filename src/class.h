@@ -14,7 +14,6 @@
 #define _CLASS_H_
 
 /* Functions available through class.c */
-int backstab_mult(int level);
 void do_start(struct char_data *ch);
 /* find_class_bitvector(): the bit a letter naming no class contributes.  No
  * real class uses it, so a bad letter matches nobody. */
@@ -25,6 +24,7 @@ int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
 int parse_class(char arg);
 int practices_per_level(struct char_data *ch);
+void show_unspent(struct char_data *ch);
 const char *title_female(int chclass, int level);
 const char *title_male(int chclass, int level);
 

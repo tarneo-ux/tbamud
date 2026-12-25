@@ -230,7 +230,7 @@ a red and white staff~
 A red and white staff is leaning against the wall here~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-20 3 3 28
+33 3 3 28
 8 550 50 0 0
 #2526
 staff burnt~
@@ -238,7 +238,7 @@ a burnt staff~
 A burnt staff is leaning against the wall here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-20 4 4 4
+33 4 4 4
 6 900 60 0 0
 #2527
 rod black~
@@ -246,7 +246,7 @@ a black rod~
 A black rod has been left here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-20 3 3 22
+33 3 3 22
 4 800 200 0 0
 #2528
 stick wooden wand~
@@ -254,7 +254,7 @@ a wooden stick~
 A wooden stick is here~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-20 10 10 3
+33 10 10 3
 4 600 60 0 0
 #2529
 wand metal~
@@ -262,7 +262,7 @@ a metal wand~
 A metal wand is here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-20 20 4 25
+33 20 4 25
 5 800 350 0 0
 #2530
 cauldron black~
@@ -456,7 +456,7 @@ a scroll~
 A scroll is here.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-21 4 17 38
+35 4 17 38
 5 300 100 0 0
 #2551
 scroll bound~
@@ -464,7 +464,7 @@ a bound scroll~
 A bound scroll is here blowing in the breeze.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-16 1 2 34
+26 1 2 34
 3 950 300 0 0
 A
 17 2
@@ -482,7 +482,7 @@ an old scroll~
 An old scroll has been left here.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
-10 12 -1 -1
+16 12 -1 -1
 2 500 100 0 0
 #2554
 scroll blue~
@@ -490,7 +490,7 @@ a scroll written on blue paper~
 A blue scroll has been left here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-24 24 -1 -1
+40 24 -1 -1
 5 200 150 0 0
 #2555
 pouch leather~
@@ -516,7 +516,7 @@ a blue potion~
 A blue potion is here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-24 27 27 27
+40 27 27 27
 2 900 50 0 0
 #2558
 potion red~
@@ -524,7 +524,7 @@ a bright red potion~
 A bright red potion is here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-15 15 -1 -1
+25 15 -1 -1
 2 150 50 0 0
 #2559
 potion green~
@@ -532,7 +532,7 @@ a green potion~
 A green potion is here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-20 4 2 14
+33 4 2 14
 2 150 15 0 0
 #2560
 potion effervescent~
@@ -540,7 +540,7 @@ an effervescent potion~
 An effervescent potion is bubbling away here~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-16 18 19 20
+26 18 19 20
 2 1000 150 0 0
 E
 potion effervescent~
@@ -552,7 +552,7 @@ a milky white potion~
 A milky white potion is here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-14 42 -1 -1
+23 42 -1 -1
 2 750 50 0 0
 #2562
 staff black~
@@ -560,7 +560,7 @@ a black staff~
 A black staff is leaning against the wall here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-18 2 2 2
+30 2 2 2
 5 500 50 0 0
 #2563
 flute golden~
@@ -568,7 +568,7 @@ a golden flute~
 A golden flute has been left here.~
 ~
 4 fg 0 0 0 ao 0 0 0 0 0 0 0
-22 1 1 7
+36 1 1 7
 4 150 50 0 0
 A
 3 -5
@@ -578,7 +578,7 @@ a small figurine~
 A small figurine in the shape of a humanoid is standing here.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-21 10 10 32
+35 10 10 32
 4 600 65 0 0
 #2565
 belt holster~
@@ -594,7 +594,7 @@ a blackened wand~
 A blackened wand is here.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-17 5 1 26
+28 5 1 26
 4 250 50 0 0
 #2567
 chisel runed~
@@ -620,7 +620,7 @@ some sparkling dust~
 Some sparkling dust is in a pile here.~
 ~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
-20 1 1 38
+33 1 1 38
 2 1000 150 0 0
 #2570
 cowl dark~
@@ -640,7 +640,7 @@ an ashen wand~
 An ashen wand is here~
 ~
 3 j 0 0 0 ao 0 0 0 0 0 0 0
-20 4 4 5
+33 4 4 5
 4 200 60 0 0
 #2572
 club spiked~

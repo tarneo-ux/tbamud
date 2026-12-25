@@ -4,7 +4,7 @@ the feather of a Phoenix~
 A red feather lies here.~
 ~
 2 0 0 0 0 ae 0 0 0 0 0 0 0
-30 26 -1 -1
+50 26 -1 -1
 1 300 0 0 0
 A
 17 1
@@ -85,7 +85,7 @@ A dark green cloak lies here.~
 ~
 1 gk 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
-9 1000 0 30 0
+9 1000 0 50 0
 A
 5 2
 A

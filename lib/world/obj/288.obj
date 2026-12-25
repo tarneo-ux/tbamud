@@ -44,7 +44,7 @@ an ugly skull of Draco~
 A massive skull of a dead Draco lies here.~
 ~
 4 bgh 0 0 0 ao 0 0 0 0 0 0 0
-15 5 5 44
+25 5 5 44
 20 1000 0 0 0
 #28806
 fleece aries~
@@ -189,7 +189,7 @@ the Arrow of Sagittarius~
 The Arrow of Sagittarius lies here.~
 ~
 3 agk 0 0 0 ao 0 0 0 0 0 0 0
-10 10 10 30
+16 10 10 30
 7 500 0 0 0
 E
 arrow~
@@ -234,7 +234,7 @@ the Ancient Vessel of Aquarius~
 A vessel of the Zodiac lies here.~
 ~
 4 agk 0 0 0 ao 0 0 0 0 0 0 0
-10 5 5 43
+16 5 5 43
 12 1000 0 0 0
 E
 vessel~

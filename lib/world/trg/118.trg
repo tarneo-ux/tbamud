@@ -1768,9 +1768,9 @@ if %cmd.mudcommand% == look || %cmd.mudcommand% == examine
     else
       set int uncertain
     end
-    if %actor.level% < 10
+    if %actor.level% < 16
       set level an inexperienced
-    elseif %actor.level% > 20
+    elseif %actor.level% > 33
       set level a very experienced
     else
       set level a experienced

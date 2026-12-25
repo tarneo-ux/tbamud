@@ -22,6 +22,7 @@
 #include "fight.h"
 #include "screen.h"
 #include "mud_event.h"
+#include "feats.h"
 
 /* local file scope function prototypes */
 static int graf(int grafage, int p0, int p1, int p2, int p3, int p4, int p5, int p6);
@@ -98,6 +99,39 @@ int mana_gain(struct char_data *ch)
   return (gain);
 }
 
+/* Power point gain pr. game hour. Everyone has a few power points, and psions
+ * get theirs back as fast as casters do mana. */
+int psp_gain(struct char_data *ch)
+{
+  int gain;
+
+  if (IS_NPC(ch))
+    return 0;
+
+  gain = graf(age(ch)->year, 4, 8, 12, 16, 12, 10, 8);
+
+  switch (GET_POS(ch)) {
+  case POS_SLEEPING:
+    gain *= 2;
+    break;
+  case POS_RESTING:
+    gain += gain / 2;
+    break;
+  case POS_SITTING:
+    gain += gain / 4;
+    break;
+  }
+
+  gain = IS_PSION(ch) ? gain * 2 : gain / 2;
+
+  if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
+    gain /= 4;
+  if (AFF_FLAGGED(ch, AFF_POISON))
+    gain /= 4;
+
+  return gain;
+}
+
 /* Hitpoint gain pr. game hour */
 int hit_gain(struct char_data *ch)
 {
@@ -126,7 +160,7 @@ int hit_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_PSION(ch))
       gain /= 2;	/* Ouch. */
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
@@ -164,6 +198,9 @@ int move_gain(struct char_data *ch)
       gain += (gain / 8);	/* Divide by 8 */
       break;
     }
+
+    if (has_feat(ch, FEAT_ENDURANCE))
+      gain += gain / 2;
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;
@@ -376,6 +413,12 @@ static void check_idling(struct char_data *ch)
   }
 }
 
+/* Autohypnosis can shut out some of the pain of a poison. */
+static bool resists_with_mind(struct char_data *ch)
+{
+  return !IS_NPC(ch) && rand_number(1, 101) <= skill_chance(ch, SKILL_AUTOHYPNOSIS);
+}
+
 /* Update PCs, NPCs, and objects */
 void point_update(void)
 {
@@ -391,12 +434,19 @@ void point_update(void)
     gain_condition(i, DRUNK, -1);
     gain_condition(i, THIRST, -1);
 
+    /* A stunning effect that no fight has worn off by now has worn off. */
+    if (!FIGHTING(i))
+      i->char_specials.stunned = 0;
+
     if (GET_POS(i) >= POS_STUNNED) {
       GET_HIT(i) = MIN(GET_HIT(i) + hit_gain(i), GET_MAX_HIT(i));
       GET_MANA(i) = MIN(GET_MANA(i) + mana_gain(i), GET_MAX_MANA(i));
       GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
+      if (!IS_NPC(i))
+        GET_PSP(i) = MIN(GET_PSP(i) + psp_gain(i), GET_MAX_PSP(i));
       if (AFF_FLAGGED(i, AFF_POISON))
-	if (damage(i, i, 2, SPELL_POISON) == -1)
+	if (damage(i, i, has_feat(i, FEAT_ENDURANCE) || resists_with_mind(i) ? 1 : 2,
+	    SPELL_POISON) == -1)
 	  continue;	/* Oops, they died. -gg 6/24/98 */
       if (GET_POS(i) <= POS_STUNNED)
 	update_pos(i);

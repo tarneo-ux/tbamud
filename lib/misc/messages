@@ -175,6 +175,22 @@ Your magic missile makes $N roar with laughter.
 You can't help laughing as $n sends a magic missile at you.
 $N starts to roar with laughter as $n sends a magic missile at $M.
 
+* searing light 56
+M
+56
+Your ray of light burns through $N, who falls dead!
+A ray of light from $n burns through you, and all goes dark...
+$n's ray of light burns through $N, who falls dead!
+Your ray of light shoots past $N.
+A blinding ray of light from $n shoots past you!
+$n's ray of light shoots past $N.
+Your ray of light sears $N!
+A ray of light from $n sears you!
+$n's ray of light sears $N!
+Your ray of light fades before it reaches $N.
+A ray of light from $n fades before it reaches you.
+$n's ray of light fades before it reaches $N.
+
 * shocking grasp 37
 M
 37
@@ -861,4 +877,303 @@ $N is hit by $n's lightning breath.
 $N is immortal and immune to lightning breath.
 $n tries to breath lightning upon you.
 $n tries to breath lightning upon $N.
-
+* mind thrust 71
+M
+71
+Your thought spears through $N's mind, and it goes out like a candle.
+$n's thought spears through your mind, and everything goes dark.
+$N clutches $S head and drops dead under $n's stare.
+You thrust your mind at $N, who shuts you out.
+You feel $n's mind thrust at yours, and shut it out.
+$n stares at $N, and nothing happens.
+You thrust your mind into $N's thoughts!
+$n thrusts a blade of thought into your mind!
+$N clutches $S head under $n's stare!
+$N is beyond the reach of your mind thrust.
+$n's mind thrust slides off you.
+$N ignores $n's mind thrust.
+* energy ray 72
+M
+72
+Your energy ray burns $N dead!
+$n's energy ray burns you dead!
+$n's energy ray burns $N dead!
+Your energy ray goes wide of $N.
+$n's energy ray goes wide of you.
+$n's energy ray goes wide of $N.
+Your energy ray burns $N!
+$n's energy ray burns you!
+$n's energy ray burns $N!
+$N is beyond the reach of your energy ray.
+$n's energy ray slides off you.
+$N ignores $n's energy ray.
+* crystal shard 73
+M
+73
+Your crystal shard pierces $N dead!
+$n's crystal shard pierces you dead!
+$n's crystal shard pierces $N dead!
+Your crystal shard goes wide of $N.
+$n's crystal shard goes wide of you.
+$n's crystal shard goes wide of $N.
+Your crystal shard pierces $N!
+$n's crystal shard pierces you!
+$n's crystal shard pierces $N!
+$N is beyond the reach of your crystal shard.
+$n's crystal shard slides off you.
+$N ignores $n's crystal shard.
+* energy missile 84
+M
+84
+Your energy missile burns $N dead!
+$n's energy missile burns you dead!
+$n's energy missile burns $N dead!
+Your energy missile goes wide of $N.
+$n's energy missile goes wide of you.
+$n's energy missile goes wide of $N.
+Your energy missile burns $N!
+$n's energy missile burns you!
+$n's energy missile burns $N!
+$N is beyond the reach of your energy missile.
+$n's energy missile slides off you.
+$N ignores $n's energy missile.
+* energy push 85
+M
+85
+Your wave of energy slams the life out of $N!
+$n's wave of energy slams the life out of you!
+$n's wave of energy slams the life out of $N!
+Your wave of energy breaks around $N.
+$n's wave of energy breaks around you.
+$n's wave of energy breaks around $N.
+Your wave of energy slams into $N!
+$n's wave of energy slams into you!
+$n's wave of energy slams into $N!
+$N is beyond the reach of your wave of energy.
+$n's wave of energy slides off you.
+$N ignores $n's wave of energy.
+* concussion blast 87
+M
+87
+Your concussion blast batters $N to death!
+$n's concussion blast batters you to death!
+$n's concussion blast batters $N to death!
+Your concussion blast misses $N.
+$n's concussion blast misses you.
+$n's concussion blast misses $N.
+Your concussion blast batters $N!
+$n's concussion blast batters you!
+$n's concussion blast batters $N!
+$N is beyond the reach of your concussion blast.
+$n's concussion blast slides off you.
+$N ignores $n's concussion blast.
+* energy bolt 92
+M
+92
+Your energy bolt sears $N to death!
+$n's energy bolt sears you to death!
+$n's energy bolt sears $N to death!
+Your energy bolt misses $N.
+$n's energy bolt misses you.
+$n's energy bolt misses $N.
+Your energy bolt sears $N!
+$n's energy bolt sears you!
+$n's energy bolt sears $N!
+$N is beyond the reach of your energy bolt.
+$n's energy bolt slides off you.
+$N ignores $n's energy bolt.
+* energy current 102
+M
+102
+Your arc of energy sears $N to death!
+$n's arc of energy sears you to death!
+$n's arc of energy sears $N to death!
+Your arc of energy misses $N.
+$n's arc of energy misses you.
+$n's arc of energy misses $N.
+Your arc of energy sears $N!
+$n's arc of energy sears you!
+$n's arc of energy sears $N!
+$N is beyond the reach of your arc of energy.
+$n's arc of energy slides off you.
+$N ignores $n's arc of energy.
+* swarm of crystals 89
+M
+89
+$N dies in your swarm of crystals!
+You die in $n's swarm of crystals!
+$N dies in $n's swarm of crystals!
+$N comes through your swarm of crystals unhurt.
+You come through $n's swarm of crystals unhurt.
+$N comes through $n's swarm of crystals unhurt.
+$N is slashed by your swarm of crystals!
+You are slashed by $n's swarm of crystals!
+$N is slashed by $n's swarm of crystals!
+$N is beyond the reach of your swarm of crystals.
+$n's swarm of crystals slides off you.
+$N ignores $n's swarm of crystals.
+* energy burst 93
+M
+93
+$N dies in your burst of energy!
+You die in $n's burst of energy!
+$N dies in $n's burst of energy!
+$N comes through your burst of energy unhurt.
+You come through $n's burst of energy unhurt.
+$N comes through $n's burst of energy unhurt.
+$N is burned by your burst of energy!
+You are burned by $n's burst of energy!
+$N is burned by $n's burst of energy!
+$N is beyond the reach of your burst of energy.
+$n's burst of energy slides off you.
+$N ignores $n's burst of energy.
+* energy ball 97
+M
+97
+$N dies in your ball of energy!
+You die in $n's ball of energy!
+$N dies in $n's ball of energy!
+$N comes through your ball of energy unhurt.
+You come through $n's ball of energy unhurt.
+$N comes through $n's ball of energy unhurt.
+$N is burned by your ball of energy!
+You are burned by $n's ball of energy!
+$N is burned by $n's ball of energy!
+$N is beyond the reach of your ball of energy.
+$n's ball of energy slides off you.
+$N ignores $n's ball of energy.
+* mindwipe 98
+M
+98
+You wipe away the last of $N's mind, and the body follows.
+$n wipes away the last of your mind.
+$N's face goes blank, and $E falls dead.
+$N holds on to $S memories.
+You feel $n picking at your memories, and hold on to them.
+$N shakes $S head at $n.
+You strip away part of what $N knows!
+$n strips away part of what you know!
+$N's face goes blank for a moment as $n stares at $M.
+$N is beyond the reach of your mindwipe.
+$n's mindwipe slides off you.
+$N ignores $n's mindwipe.
+* psychic crush 103
+M
+103
+You close your mind around $N's, and crush it!
+$n closes $s mind around yours, and crushes it!
+$N crumples to the ground, crushed by nothing you can see.
+$N's mind slips out of your grasp.
+Your mind slips out of $n's grasp.
+$N shrugs off something you cannot see.
+You squeeze $N's mind!
+$n squeezes your mind until you see nothing but light!
+$N staggers under $n's stare!
+$N is beyond the reach of your psychic crush.
+$n's psychic crush slides off you.
+$N ignores $n's psychic crush.
+* disintegrate 106
+M
+106
+Your green ray touches $N, and $E is gone.
+$n's green ray touches you, and there is nothing left to feel it.
+$n's green ray touches $N, and $E is gone.
+Your green ray goes wide of $N.
+$n's green ray goes wide of you.
+$n's green ray goes wide of $N.
+Your green ray eats into $N!
+$n's green ray eats into you!
+$n's green ray eats into $N!
+$N is beyond the reach of your green ray.
+$n's green ray slides off you.
+$N ignores $n's green ray.
+* breath of the black dragon 107
+M
+107
+$N dies in your breath of acid!
+You die in $n's breath of acid!
+$N dies in $n's breath of acid!
+$N comes through your breath of acid unhurt.
+You come through $n's breath of acid unhurt.
+$N comes through $n's breath of acid unhurt.
+$N is burned by your breath of acid!
+You are burned by $n's breath of acid!
+$N is burned by $n's breath of acid!
+$N is beyond the reach of your breath of acid.
+$n's breath of acid slides off you.
+$N ignores $n's breath of acid.
+* energy wave 108
+M
+108
+$N dies in your wave of energy!
+You die in $n's wave of energy!
+$N dies in $n's wave of energy!
+$N comes through your wave of energy unhurt.
+You come through $n's wave of energy unhurt.
+$N comes through $n's wave of energy unhurt.
+$N is engulfed by your wave of energy!
+You are engulfed by $n's wave of energy!
+$N is engulfed by $n's wave of energy!
+$N is beyond the reach of your wave of energy.
+$n's wave of energy slides off you.
+$N ignores $n's wave of energy.
+* ultrablast 109
+M
+109
+$N dies in your psychic shriek!
+You die in $n's psychic shriek!
+$N dies in $n's psychic shriek!
+$N comes through your psychic shriek unhurt.
+You come through $n's psychic shriek unhurt.
+$N comes through $n's psychic shriek unhurt.
+$N is battered by your psychic shriek!
+You are battered by $n's psychic shriek!
+$N is battered by $n's psychic shriek!
+$N is beyond the reach of your psychic shriek.
+$n's psychic shriek slides off you.
+$N ignores $n's psychic shriek.
+* tornado blast 112
+M
+112
+The whirlwind you raise dashes $N to pieces!
+The whirlwind $n raises dashes you to pieces!
+The whirlwind $n raises dashes $N to pieces!
+$N stands fast in your whirlwind.
+You stand fast in $n's whirlwind.
+$N stands fast in $n's whirlwind.
+Your whirlwind flings $N about like a doll!
+$n's whirlwind flings you about like a doll!
+$n's whirlwind flings $N about like a doll!
+$N is beyond the reach of your whirlwind.
+$n's whirlwind slides off you.
+$N ignores $n's whirlwind.
+* assimilate 113
+M
+113
+Your touch takes all that $N is, and leaves nothing.
+$n's touch takes all that you are, and leaves nothing.
+$n's touch takes all that $N is, and leaves nothing.
+You reach for $N, who pulls away.
+$n reaches for you, and you pull away.
+$n reaches for $N, who pulls away.
+Your touch draws the substance out of $N!
+$n's touch draws the substance out of you!
+$n's touch draws the substance out of $N!
+$N is beyond the reach of your touch.
+$n's touch slides off you.
+$N ignores $n's touch.
+* grapple 144
+M
+144
+You squeeze the last breath out of $N!
+$n squeezes the last breath out of you!
+$n squeezes the last breath out of $N!
+$N slips out of your grip.
+You slip out of $n's grip.
+$N slips out of $n's grip.
+You get $N in a hold, and squeeze!
+$n gets you in a hold, and squeezes!
+$n gets $N in a hold, and squeezes!
+$N is beyond the reach of your grip.
+$n's grip slides off you.
+$N ignores $n's grip.

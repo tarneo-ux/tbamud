@@ -9,8 +9,11 @@
 #include "sysdep.h"
 #include "structs.h"
 #include "utils.h"
+#include "db.h"
 #include "spells.h"
 #include "d20.h"
+#include "feats.h"
+#include "race.h"
 
 const char *ability_names[] = {
   "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom",
@@ -32,6 +35,7 @@ const char *size_names[] = {
 /* In the order of the CRIT_ defines. */
 const char *crit_type_names[] = {
   "20/x2", "19-20/x2", "18-20/x2", "20/x3", "20/x4", "17-20/x2", "15-20/x2",
+  "19-20/x3", "19-20/x4",
   "\n"
 };
 
@@ -88,6 +92,7 @@ int base_save_bonus(int chclass, int save, int level)
     good = (save == SAVE_FORT || save == SAVE_WILL);
     break;
   case CLASS_MAGIC_USER:
+  case CLASS_PSION:
     good = (save == SAVE_WILL);
     break;
   }
@@ -148,14 +153,14 @@ int point_buy_cost(int score)
 /* The lowest natural roll that threatens a critical hit. */
 int crit_threat(int crit_type)
 {
-  static const int threat[NUM_CRIT_TYPES] = { 20, 19, 18, 20, 20, 17, 15 };
+  static const int threat[NUM_CRIT_TYPES] = { 20, 19, 18, 20, 20, 17, 15, 19, 19 };
 
   return (crit_type < 0 || crit_type >= NUM_CRIT_TYPES) ? 20 : threat[crit_type];
 }
 
 int crit_multiplier(int crit_type)
 {
-  static const int mult[NUM_CRIT_TYPES] = { 2, 2, 2, 3, 4, 2, 2 };
+  static const int mult[NUM_CRIT_TYPES] = { 2, 2, 2, 3, 4, 2, 2, 3, 4 };
 
   return (crit_type < 0 || crit_type >= NUM_CRIT_TYPES) ? 2 : mult[crit_type];
 }
@@ -211,6 +216,7 @@ void default_abilities(int chclass, struct char_ability_data *abils)
   static const sbyte wizard[]       = {   8, 14, 14, 16, 11,  8 };
   static const sbyte cleric[]       = {  13,  8, 14,  8, 16, 12 };
   static const sbyte rogue[]        = {  12, 16, 14, 13,  8,  8 };
+  static const sbyte psion[]        = {   8, 11, 14, 16, 14,  8 };
   static const sbyte fighter[]      = {  16, 13, 14, 10, 10,  8 };
   const sbyte *spread;
   int i;
@@ -219,6 +225,7 @@ void default_abilities(int chclass, struct char_ability_data *abils)
   case CLASS_MAGIC_USER: spread = wizard;  break;
   case CLASS_CLERIC:     spread = cleric;  break;
   case CLASS_THIEF:      spread = rogue;   break;
+  case CLASS_PSION:      spread = psion;   break;
   default:               spread = fighter; break;
   }
 
@@ -318,6 +325,18 @@ int ac_part(struct char_data *ch, int part)
   }
 }
 
+/* What feats add to armor class. The SRD's dodge bonuses go with the Dexterity
+ * bonus: they are lost to someone caught flat-footed, and stack. */
+static int dodge_bonus(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return 0;
+
+  return (has_feat(ch, FEAT_DODGE) && FIGHTING(ch) ? 1 : 0) +
+         (has_feat(ch, FEAT_PSIONIC_DODGE) && PSI_FOCUS(ch) ? 1 : 0) +
+         GET_EXPERTISE(ch);
+}
+
 int armor_class(struct char_data *ch, int which)
 {
   int dex = ability_mod(GET_DEX(ch));
@@ -327,7 +346,10 @@ int armor_class(struct char_data *ch, int which)
     ac += ac_part(ch, AC_PART_ARMOR) + ac_part(ch, AC_PART_SHIELD) +
           ac_part(ch, AC_PART_NATURAL);
 
-  return ac + (which == AC_FLAT_FOOTED ? MIN(0, dex) : dex);
+  if (which == AC_FLAT_FOOTED)
+    return ac + MIN(0, dex);
+
+  return ac + dex + dodge_bonus(ch);
 }
 
 /* Give a monster a total armor class. Natural armor is whatever the other
@@ -346,10 +368,76 @@ int char_base_attack(struct char_data *ch)
   return base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
 }
 
+/* The weapon ch is holding, or NULL for bare hands. */
+static struct obj_data *wielded_weapon(struct char_data *ch)
+{
+  struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
+
+  return (weapon && GET_OBJ_TYPE(weapon) == ITEM_WEAPON) ? weapon : NULL;
+}
+
+/* The stock world does not say which weapons are light, so weight decides. The
+ * SRD's rapier can be finessed too, and is the heaviest here. */
+bool has_light_weapon(struct char_data *ch)
+{
+  struct obj_data *weapon = wielded_weapon(ch);
+
+  return !weapon || GET_OBJ_WEIGHT(weapon) <= 5;
+}
+
 int attack_bonus(struct char_data *ch)
 {
-  return char_base_attack(ch) + ability_mod(GET_STR(ch)) +
+  int ability = ability_mod(GET_STR(ch)), bonus = 0;
+
+  if (!IS_NPC(ch)) {
+    if (has_feat(ch, FEAT_WEAPON_FINESSE) && has_light_weapon(ch))
+      ability = MAX(ability, ability_mod(GET_DEX(ch)));
+    if (wielded_weapon(ch))
+      bonus = has_feat(ch, FEAT_WEAPON_FOCUS) + has_feat(ch, FEAT_GREATER_WEAPON_FOCUS);
+    bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch);
+  }
+
+  return char_base_attack(ch) + ability + bonus +
          size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch);
+}
+
+/* Added to the dice of every hit, and multiplied by a critical. */
+int damage_bonus(struct char_data *ch)
+{
+  int bonus = ability_mod(GET_STR(ch)) + GET_DAMROLL(ch);
+
+  if (!IS_NPC(ch)) {
+    if (wielded_weapon(ch))
+      bonus += 2 * (has_feat(ch, FEAT_WEAPON_SPEC) + has_feat(ch, FEAT_GREATER_WEAPON_SPEC));
+    bonus += GET_POWER_ATTACK(ch);
+  }
+
+  return bonus;
+}
+
+/* The critical profile ch fights with. Improved Critical doubles the range of
+ * rolls that threaten; a weapon that is keen already gains nothing. */
+int weapon_crit_type(struct char_data *ch, struct obj_data *weapon)
+{
+  int crit = weapon ? GET_OBJ_VAL(weapon, 0) : CRIT_20_X2;
+
+  if (!has_feat(ch, FEAT_IMPROVED_CRITICAL))
+    return crit;
+
+  switch (crit) {
+  case CRIT_20_X2: return CRIT_19_X2;
+  case CRIT_19_X2: return CRIT_17_X2;
+  case CRIT_18_X2: return CRIT_15_X2;
+  case CRIT_20_X3: return CRIT_19_X3;
+  case CRIT_20_X4: return CRIT_19_X4;
+  default:         return crit;
+  }
+}
+
+/* Taken off every blow from a weapon, claw or fist. */
+int damage_reduction(struct char_data *ch)
+{
+  return MAX(0, typed_bonus(ch, APPLY_DR));
 }
 
 /* Monsters have no class of their own yet, and save as fighters. */
@@ -359,27 +447,38 @@ int char_base_save(struct char_data *ch, int save)
                          GET_LEVEL(ch));
 }
 
-int save_bonus(struct char_data *ch, int save)
+/* A saving throw against a particular spell or power, or 0 for any other
+ * danger. */
+int save_bonus_vs(struct char_data *ch, int save, int spellnum)
 {
-  int ability, location;
+  int ability, location, feat;
 
   switch (save) {
   case SAVE_FORT:
     ability = GET_CON(ch);
     location = APPLY_SAVE_FORT;
+    feat = FEAT_GREAT_FORTITUDE;
     break;
   case SAVE_REF:
     ability = GET_DEX(ch);
     location = APPLY_SAVE_REF;
+    feat = FEAT_LIGHTNING_REFLEXES;
     break;
   default:
     ability = GET_WIS(ch);
     location = APPLY_SAVE_WILL;
+    feat = FEAT_IRON_WILL;
     break;
   }
 
   return char_base_save(ch, save) + ability_mod(ability) + GET_SAVE(ch, save) +
-         typed_bonus(ch, location);
+         typed_bonus(ch, location) + 2 * has_feat(ch, feat) +
+         race_save_bonus(ch, save, spellnum);
+}
+
+int save_bonus(struct char_data *ch, int save)
+{
+  return save_bonus_vs(ch, save, 0);
 }
 
 /* Spells have no SRD spell level yet, so their DC is the SRD's general one for
@@ -388,7 +487,8 @@ int spell_save_dc(struct char_data *ch, int level)
 {
   int ability = (!IS_NPC(ch) && IS_CLERIC(ch)) ? GET_WIS(ch) : GET_INT(ch);
 
-  return 10 + effective_level(level) / 2 + ability_mod(ability);
+  return 10 + effective_level(level) / 2 + ability_mod(ability) +
+         has_feat(ch, FEAT_SPELL_FOCUS) + has_feat(ch, FEAT_GREATER_SPELL_FOCUS);
 }
 
 /* Monsters have no class, and their damage already allows for one attack. */
@@ -430,8 +530,7 @@ void roll_attack(struct attack_roll *roll, int bonus, int ac, int crit_type)
   }
 }
 
-/* TRUE if ch makes the save. Naturals decide it here too. */
-bool saving_throw(struct char_data *ch, int save, int dc)
+static bool roll_save(int bonus, int dc)
 {
   int roll = roll_d20();
 
@@ -440,26 +539,50 @@ bool saving_throw(struct char_data *ch, int save, int dc)
   if (roll == 1)
     return FALSE;
 
-  return (roll + save_bonus(ch, save) >= dc);
+  return (roll + bonus >= dc);
+}
+
+/* TRUE if ch makes the save. Naturals decide it here too. */
+bool saving_throw_vs(struct char_data *ch, int save, int dc, int spellnum)
+{
+  int bonus = save_bonus_vs(ch, save, spellnum);
+
+  if (roll_save(bonus, dc))
+    return TRUE;
+
+  /* A mind that slips out of a spell gets one more try. */
+  return save == SAVE_WILL && has_feat(ch, FEAT_SLIPPERY_MIND) && roll_save(bonus, dc);
+}
+
+bool saving_throw(struct char_data *ch, int save, int dc)
+{
+  return saving_throw_vs(ch, save, dc, 0);
 }
 
 int roll_initiative(struct char_data *ch)
 {
-  return roll_d20() + ability_mod(GET_DEX(ch));
+  return roll_d20() + ability_mod(GET_DEX(ch)) +
+         (has_feat(ch, FEAT_IMPROVED_INITIATIVE) ? 4 : 0);
 }
 
-/* TRUE if ch keeps hold of a spell after taking damage while casting it. The
- * SRD skill has a rank for each level, plus 3. */
-bool concentration_check(struct char_data *ch, int damage)
+/* The SRD skill, with a rank for each level and three more. */
+int concentration_bonus(struct char_data *ch)
 {
-  return roll_d20() + effective_level(GET_LEVEL(ch)) + 3 +
-         ability_mod(GET_CON(ch)) >= 10 + damage;
+  return effective_level(GET_LEVEL(ch)) + 3 + ability_mod(GET_CON(ch));
+}
+
+/* TRUE if ch keeps hold of a spell or power after taking damage in the middle
+ * of it. The bonus is from a feat for one or the other. */
+bool concentration_check(struct char_data *ch, int damage, int bonus)
+{
+  return roll_d20() + concentration_bonus(ch) + bonus >= 10 + damage;
 }
 
 /* First aid by someone with no training: an untrained Heal check, DC 15. */
 bool heal_check(struct char_data *ch)
 {
-  return roll_d20() + ability_mod(GET_WIS(ch)) >= 15;
+  return roll_d20() + ability_mod(GET_WIS(ch)) +
+         (has_feat(ch, FEAT_SELF_SUFFICIENT) ? 2 : 0) >= 15;
 }
 
 /* The one in ten chance that someone dying stops bleeding by themselves. */

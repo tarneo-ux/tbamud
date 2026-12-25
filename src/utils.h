@@ -150,6 +150,7 @@ int	perform_move(struct char_data *ch, int dir, int following);
 
 /* in limits.c */
 int	mana_gain(struct char_data *ch);
+int	psp_gain(struct char_data *ch);
 int	hit_gain(struct char_data *ch);
 int	move_gain(struct char_data *ch);
 void	set_title(struct char_data *ch, char *title);
@@ -515,6 +516,8 @@ do                                                              \
 
 /** Class of ch. */
 #define GET_CLASS(ch)   ((ch)->player.chclass)
+/** Race of ch. Only players have one. */
+#define GET_RACE(ch)    ((ch)->player.race)
 /** Height of ch. */
 #define GET_HEIGHT(ch)	((ch)->player.height)
 /** Weight of ch. */
@@ -552,6 +555,10 @@ do                                                              \
 #define GET_MAX_MOVE(ch)  ((ch)->points.max_move)
 /** Current mana points (magic) of ch. */
 #define GET_MANA(ch)	  ((ch)->points.mana)
+/** Current power points of ch. */
+#define GET_PSP(ch)	  ((ch)->points.psp)
+/** Maximum power points of ch. */
+#define GET_MAX_PSP(ch)	  ((ch)->points.max_psp)
 /** Maximum mana points (magic) of ch. */
 #define GET_MAX_MANA(ch)  ((ch)->points.max_mana)
 /** Gold on ch. */
@@ -648,6 +655,19 @@ do                                                              \
 /** Copy the current skill level i of ch to pct. */
 #define SET_SKILL(ch, i, pct)	do { CHECK_PLAYER_SPECIAL((ch), (ch)->player_specials->saved.skills[i]) = pct; } while(0)
 
+/** How many times ch chose feat i. has_feat() is what to ask in rules code. */
+#define GET_FEAT(ch, i)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.feats[i]))
+/** Ability points ch has taken for levels gained. */
+#define GET_ABILITY_RAISES(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.ability_raises))
+/** Attack bonus ch is trading for damage, and for armor class. */
+#define GET_POWER_ATTACK(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->power_attack))
+#define GET_EXPERTISE(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->expertise))
+/** Which metamagic or metapsionic feat ch has readied. */
+#define GET_METAMAGIC(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->metamagic))
+/** Is ch psionically focused, and what is the focus for? */
+#define PSI_FOCUS(ch)		CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->psi_focus))
+#define GET_FOCUS_USE(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->focus_use))
+
 /** The player's default sector type when buildwalking */
 #define GET_BUILDWALK_SECTOR(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->buildwalk_sector))
 
@@ -671,6 +691,8 @@ do                                                              \
 /** Return the affect bitarray ch was created with. NPCs only. */
 #define GET_INNATE_AFF(ch)	((ch)->mob_specials.innate_aff)
 
+/** Darkvision, or low-light vision outdoors, from race.c. */
+bool race_sees_in_dark(const struct char_data *ch);
 /** The SRD's maximum heavy load, from d20.c. */
 int max_load(int strength);
 /** Return how much weight ch can carry. */
@@ -681,7 +703,8 @@ int max_load(int strength);
 #define AWAKE(ch) (GET_POS(ch) > POS_SLEEPING)
 /** Defines if ch can see in general in the dark. */
 #define CAN_SEE_IN_DARK(ch) \
-   (AFF_FLAGGED(ch, AFF_INFRAVISION) || (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_HOLYLIGHT)))
+   (AFF_FLAGGED(ch, AFF_INFRAVISION) || race_sees_in_dark(ch) || \
+    (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_HOLYLIGHT)))
 
 /** Defines if ch is good. */
 #define IS_GOOD(ch)    (GET_ALIGNMENT(ch) >= 350)
@@ -796,6 +819,7 @@ int max_load(int strength);
 /** Defines if there is enough light for sub to see in. */
 #define LIGHT_OK(sub)	(!AFF_FLAGGED(sub, AFF_BLIND) && \
    (IS_LIGHT(IN_ROOM(sub)) || AFF_FLAGGED((sub), AFF_INFRAVISION) || \
+   race_sees_in_dark(sub) || \
    GET_LEVEL(sub) >= LVL_IMMORT))
 
 /** Defines if sub character can see the invisible obj character. */
@@ -897,6 +921,10 @@ int max_load(int strength);
 /** 1 if ch is warrior class, 0 if not. */
 #define IS_WARRIOR(ch)		(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_WARRIOR))
+
+/** 1 if ch is psion class, 0 if not. */
+#define IS_PSION(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_PSION))
 
 /** Defines if ch is outdoors or not. */
 #define OUTSIDE(ch) (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))

@@ -22,6 +22,8 @@
 #include "mud_event.h"
 #include "quest.h"
 #include "d20.h"
+#include "feats.h"
+#include "race.h"
 
 ACMD(do_assist)
 {
@@ -169,7 +171,7 @@ ACMD(do_backstab)
   }
 
   percent = rand_number(1, 101);	/* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_BACKSTAB);
+  prob = skill_chance(ch, SKILL_BACKSTAB);
 
   if (AWAKE(vict) && (percent > prob))
     damage(ch, vict, 0, SKILL_BACKSTAB);
@@ -269,52 +271,120 @@ ACMD(do_flee)
   send_to_char(ch, "PANIC!  You couldn't escape!\r\n");
 }
 
-ACMD(do_bash)
+/* Who a combat maneuver is aimed at, or NULL with the reason sent to ch. */
+static struct char_data *maneuver_target(struct char_data *ch, char *argument, int skill,
+                                         const char *verb)
 {
   char arg[MAX_INPUT_LENGTH];
   struct char_data *vict;
-  int percent, prob;
 
-  one_argument(argument, arg);
-
-  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_BASH)) {
+  if (IS_NPC(ch) || !GET_SKILL(ch, skill)) {
     send_to_char(ch, "You have no idea how.\r\n");
-    return;
+    return NULL;
   }
   if (ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL)) {
     send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
-    return;
+    return NULL;
   }
+
+  one_argument(argument, arg);
+  vict = *arg ? get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM) : NULL;
+  if (!vict && !*arg && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char(ch, "%s who?\r\n", verb);
+    return NULL;
+  }
+  if (vict == ch) {
+    send_to_char(ch, "Aren't we funny today...\r\n");
+    return NULL;
+  }
+  if (MOB_FLAGGED(vict, MOB_NOKILL)) {
+    send_to_char(ch, "This mob is protected.\r\n");
+    return NULL;
+  }
+  if (!pk_allowed(ch, vict)) {
+    send_to_char(ch, "Player killing is not permitted.\r\n");
+    return NULL;
+  }
+
+  return vict;
+}
+
+/* The SRD's opposed check. A tie goes to whoever is better at it. */
+static bool wins_opposed(int mine, int theirs)
+{
+  int a = roll_d20() + mine, b = roll_d20() + theirs;
+
+  return a > b || (a == b && mine >= theirs);
+}
+
+/* Four for every size over Medium, and against every size under. */
+static int size_leverage(struct char_data *ch)
+{
+  return 4 * GET_SIZE(ch);
+}
+
+/* Knocking someone over is Strength against Strength or Dexterity, whichever
+ * keeps them standing better. */
+static bool knocks_down(struct char_data *ch, struct char_data *vict, int bonus)
+{
+  if (!AWAKE(vict))
+    return TRUE;
+
+  return wins_opposed(ability_mod(GET_STR(ch)) + size_leverage(ch) + bonus,
+      MAX(ability_mod(GET_STR(vict)), ability_mod(GET_DEX(vict))) + size_leverage(vict) +
+      race_stability(vict));
+}
+
+/* The parts every maneuver shares: skill, the opening it gives, and a hand or a
+ * weapon laid on the target. TRUE if all that is left is the opposed check. */
+static bool begins_maneuver(struct char_data *ch, struct char_data *vict, int skill, int feat)
+{
+  use_action(ch);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+
+  if (rand_number(1, 101) > skill_chance(ch, skill)) {
+    act("You fumble it, and $N gets out of the way.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n lunges at you clumsily.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n lunges at $N clumsily.", FALSE, ch, 0, vict, TO_NOTVICT);
+    engage(ch, vict);
+    return FALSE;
+  }
+  /* The untrained leave themselves open. */
+  if (!has_feat(ch, feat) &&
+      (provoke_attacks(ch) < 0 || DEAD(vict) || IN_ROOM(ch) != IN_ROOM(vict)))
+    return FALSE;
+  if (!touch_attack(ch, vict, attack_bonus(ch))) {
+    act("You cannot lay a hand on $N.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n grabs at you, and misses.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n grabs at $N, and misses.", FALSE, ch, 0, vict, TO_NOTVICT);
+    engage(ch, vict);
+    return FALSE;
+  }
+
+  return TRUE;
+}
+
+/* Bash is a trip with a shoulder behind it: it hurts a little, and whoever
+ * gets it wrong goes down themselves. */
+ACMD(do_bash)
+{
+  struct char_data *vict = maneuver_target(ch, argument, SKILL_BASH, "Bash");
+
+  if (!vict)
+    return;
   if (!GET_EQ(ch, WEAR_WIELD)) {
     send_to_char(ch, "You need to wield a weapon to make it a success.\r\n");
     return;
   }
-  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char(ch, "Bash who?\r\n");
-      return;
-    }
-  }
-  if (vict == ch) {
-    send_to_char(ch, "Aren't we funny today...\r\n");
-    return;
-  }
-  if (MOB_FLAGGED(vict, MOB_NOKILL)) {
-    send_to_char(ch, "This mob is protected.\r\n");
-    return;
-  }
 
-  percent = rand_number(1, 101);	/* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_BASH);
-
-  if (MOB_FLAGGED(vict, MOB_NOBASH))
-    percent = 101;
-
-  if (percent > prob) {
+  if (MOB_FLAGGED(vict, MOB_NOBASH) || rand_number(1, 101) > skill_chance(ch, SKILL_BASH) ||
+      !touch_attack(ch, vict, attack_bonus(ch)) ||
+      !knocks_down(ch, vict, has_feat(ch, FEAT_IMPROVED_BASH) ? 4 : 0)) {
     damage(ch, vict, 0, SKILL_BASH);
-    GET_POS(ch) = POS_SITTING;
+    if (!DEAD(ch) && GET_POS(ch) > POS_STUNNED)
+      GET_POS(ch) = POS_SITTING;
   } else {
     /*
      * If we bash a player and they wimp out, they will move to the previous
@@ -322,7 +392,7 @@ ACMD(do_bash)
      * first to make sure they don't flee, then we can't bash them!  So now
      * we only set them sitting if they didn't flee. -gg 9/21/98
      */
-    if (damage(ch, vict, 1, SKILL_BASH) > 0) {	/* -1 = dead, 0 = miss */
+    if (damage(ch, vict, MAX(1, 1 + ability_mod(GET_STR(ch))), SKILL_BASH) > 0) {	/* -1 = dead, 0 = miss */
       WAIT_STATE(vict, PULSE_VIOLENCE);
       if (IN_ROOM(ch) == IN_ROOM(vict) && GET_POS(vict) > POS_STUNNED)
         GET_POS(vict) = POS_SITTING;
@@ -330,6 +400,108 @@ ACMD(do_bash)
   }
   use_action(ch);
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+}
+
+ACMD(do_trip)
+{
+  struct char_data *vict = maneuver_target(ch, argument, SKILL_TRIP, "Trip");
+
+  if (!vict)
+    return;
+  if (GET_POS(vict) < POS_FIGHTING) {
+    act("$N is down already.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (AFF_FLAGGED(vict, AFF_FLYING) || MOB_FLAGGED(vict, MOB_NOBASH)) {
+    act("There is no way to trip $N.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (!begins_maneuver(ch, vict, SKILL_TRIP, FEAT_IMPROVED_TRIP))
+    return;
+
+  if (!knocks_down(ch, vict, has_feat(ch, FEAT_IMPROVED_TRIP) ? 4 : 0)) {
+    act("You pull at $N's legs, but $E keeps $S feet.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n pulls at your legs, but you keep your feet.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n tries to trip $N, who stays standing.", FALSE, ch, 0, vict, TO_NOTVICT);
+    engage(ch, vict);
+    return;
+  }
+
+  act("You sweep $N's legs away, and $E goes down!", FALSE, ch, 0, vict, TO_CHAR);
+  act("$n sweeps your legs away, and you go down!", FALSE, ch, 0, vict, TO_VICT);
+  act("$n sweeps $N's legs away.", FALSE, ch, 0, vict, TO_NOTVICT);
+  engage(ch, vict);
+  GET_POS(vict) = POS_SITTING;
+  WAIT_STATE(vict, PULSE_VIOLENCE);
+  if (has_feat(ch, FEAT_IMPROVED_TRIP))
+    hit(ch, vict, TYPE_UNDEFINED);
+}
+
+ACMD(do_disarm)
+{
+  struct char_data *vict = maneuver_target(ch, argument, SKILL_DISARM, "Disarm");
+  struct obj_data *weapon;
+
+  if (!vict)
+    return;
+  if (!(weapon = GET_EQ(vict, WEAR_WIELD)) || !CAN_SEE_OBJ(ch, weapon)) {
+    act("$N is not wielding anything.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (OBJ_FLAGGED(weapon, ITEM_NODROP)) {
+    act("$p will not leave $N's hand.", FALSE, ch, weapon, vict, TO_CHAR);
+    return;
+  }
+  if (!begins_maneuver(ch, vict, SKILL_DISARM, FEAT_IMPROVED_DISARM))
+    return;
+
+  /* The defender's opening may have been the end of the weapon too. */
+  if (GET_EQ(vict, WEAR_WIELD) != weapon)
+    return;
+  if (AWAKE(vict) && !wins_opposed(attack_bonus(ch) + size_leverage(ch) +
+      (has_feat(ch, FEAT_IMPROVED_DISARM) ? 4 : 0), attack_bonus(vict) + size_leverage(vict))) {
+    act("You strike at $p, but $N holds on.", FALSE, ch, weapon, vict, TO_CHAR);
+    act("$n strikes at $p, but you hold on.", FALSE, ch, weapon, vict, TO_VICT);
+    act("$n tries to disarm $N, who holds on.", FALSE, ch, weapon, vict, TO_NOTVICT);
+    engage(ch, vict);
+    return;
+  }
+
+  act("You send $p flying from $N's hand!", FALSE, ch, weapon, vict, TO_CHAR);
+  act("$n sends $p flying from your hand!", FALSE, ch, weapon, vict, TO_VICT);
+  act("$n sends $p flying from $N's hand!", FALSE, ch, weapon, vict, TO_NOTVICT);
+  obj_to_room(unequip_char(vict, WEAR_WIELD), IN_ROOM(vict));
+  engage(ch, vict);
+}
+
+/* A hold: it hurts, and the one held can do nothing for a round. */
+ACMD(do_grapple)
+{
+  struct char_data *vict = maneuver_target(ch, argument, SKILL_GRAPPLE, "Grapple");
+  int hurt;
+
+  if (!vict)
+    return;
+  if (MOB_FLAGGED(vict, MOB_NOBASH)) {
+    act("There is nothing on $N to hold.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (!begins_maneuver(ch, vict, SKILL_GRAPPLE, FEAT_IMPROVED_GRAPPLE))
+    return;
+
+  if (AWAKE(vict) && !wins_opposed(char_base_attack(ch) + ability_mod(GET_STR(ch)) + size_leverage(ch) +
+      (has_feat(ch, FEAT_IMPROVED_GRAPPLE) ? 4 : 0),
+      char_base_attack(vict) + ability_mod(GET_STR(vict)) + size_leverage(vict))) {
+    act("$N twists out of your grip.", FALSE, ch, 0, vict, TO_CHAR);
+    act("You twist out of $n's grip.", FALSE, ch, 0, vict, TO_VICT);
+    act("$N twists out of $n's grip.", FALSE, ch, 0, vict, TO_NOTVICT);
+    engage(ch, vict);
+    return;
+  }
+
+  hurt = MAX(1, dice(1, has_feat(ch, FEAT_IMPROVED_UNARMED) ? 6 : 3) + ability_mod(GET_STR(ch)));
+  if (damage(ch, vict, hurt, SKILL_GRAPPLE) > 0 && !DEAD(vict) && IN_ROOM(ch) == IN_ROOM(vict))
+    stun_char(vict, 1);
 }
 
 ACMD(do_rescue)
@@ -373,7 +545,7 @@ ACMD(do_rescue)
     return;
   }
   percent = rand_number(1, 101);	/* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_RESCUE);
+  prob = skill_chance(ch, SKILL_RESCUE);
 
   if (percent > prob) {
     send_to_char(ch, "You fail the rescue!\r\n");
@@ -457,7 +629,7 @@ EVENTFUNC(event_whirlwind)
   /* The "return" of the event function is the time until the event is called
    * again. If we return 0, then the event is freed and removed from the list, but
    * any other numerical response will be the delay until the next call */
-  if (GET_SKILL(ch, SKILL_WHIRLWIND) < rand_number(1, 101)) {
+  if (skill_chance(ch, SKILL_WHIRLWIND) < rand_number(1, 101)) {
     send_to_char(ch, "You stop spinning.\r\n");
     return 0;
   } else
@@ -533,12 +705,12 @@ ACMD(do_kick)
   }
   /* 101% is a complete failure */
   percent = ((compute_armor_class(vict) - 10) * 2) + rand_number(1, 101);
-  prob = GET_SKILL(ch, SKILL_KICK);
+  prob = skill_chance(ch, SKILL_KICK);
 
   if (percent > prob) {
     damage(ch, vict, 0, SKILL_KICK);
   } else
-    damage(ch, vict, GET_LEVEL(ch) / 2, SKILL_KICK);
+    damage(ch, vict, MAX(1, GET_LEVEL(ch) / 2 + ability_mod(GET_STR(ch))), SKILL_KICK);
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
 }
@@ -587,7 +759,7 @@ ACMD(do_bandage)
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 
   percent = rand_number(1, 101);        /* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_BANDAGE);
+  prob = skill_chance(ch, SKILL_BANDAGE);
 
   if (percent > prob) {
     act("Your attempt to bandage fails.", FALSE, ch, 0, 0, TO_CHAR);

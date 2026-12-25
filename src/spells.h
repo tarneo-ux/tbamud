@@ -12,8 +12,9 @@
 #ifndef _SPELLS_H_
 #define _SPELLS_H_
 
-#define DEFAULT_STAFF_LVL	12
-#define DEFAULT_WAND_LVL	12
+/* On the 50-level scale, like every level kept in an object. */
+#define DEFAULT_STAFF_LVL	20
+#define DEFAULT_WAND_LVL	20
 
 #define CAST_UNDEFINED	(-1)
 #define CAST_SPELL	0
@@ -93,8 +94,13 @@
 #define SPELL_IDENTIFY               52 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_FLY                    53 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_DARKNESS               54
+#define SPELL_DISPEL_MAGIC           55
+#define SPELL_SEARING_LIGHT          56
 /** Total Number of defined spells */
-#define NUM_SPELLS                   54
+#define NUM_SPELLS                   56
+
+/* Psionic powers are numbered with the spells, from FIRST_POWER. They are
+ * listed in psionics.h. */
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -111,6 +117,14 @@
 #define SKILL_STEAL                 139 /* Reserved Skill[] DO NOT CHANGE */
 #define SKILL_TRACK                 140 /* Reserved Skill[] DO NOT CHANGE */
 #define SKILL_BANDAGE               141 /* Reserved Skill[] DO NOT CHANGE */
+#define SKILL_TRIP                  142
+#define SKILL_DISARM                143
+#define SKILL_GRAPPLE               144
+#define SKILL_AUTOHYPNOSIS          145
+#define SKILL_PSICRAFT              146
+#define SKILL_USE_PSIONIC_DEVICE    147
+/** The last skill in use */
+#define LAST_SKILL                  147
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -274,15 +288,24 @@ void init_spell_levels(void);
 const char *skill_name(int num);
 
 /* From magic.c */
+bool dispel_affects(struct char_data *ch, struct char_data *victim, int level, int bonus);
+int spell_meta(struct char_data *ch);
+void splash_damage(int level, struct char_data *ch, struct char_data *victim, int spellnum, int savetype);
+bool area_target(struct char_data *ch, struct char_data *tch);
+int save_for_damage(struct char_data *victim, int dam, int save, int dc, int spellnum, bool half);
 int spell_save_type(int spellnum);
 void affect_update(void);
 
 /* from spell_parser.c */
 ACMD(do_cast);
+bool casting_disrupted(struct char_data *ch, struct char_data *tch, int bonus, bool power);
+bool find_magic_target(struct char_data *ch, int spellnum, char *t, struct char_data **tch,
+    struct obj_data **tobj, const char *what);
 void unused_spell(int spl);
 void mag_assign_spells(void);
 
 /* Global variables */
+extern int casting_meta;
 extern struct spell_info_type spell_info[];
 extern char cast_arg2[];
 extern const char *unused_spellname;

@@ -285,7 +285,7 @@ an ebony vial~
 A dark glass jar lies here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 29 -1 -1
+20 29 -1 -1
 2 300 30 0 0
 #10632
 blue waters~
@@ -293,7 +293,7 @@ a jar of blue waters~
 An empty looking jar lays here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 51 -1 -1
+20 51 -1 -1
 4 180 20 0 0
 #10633
 bright yellow gel jar~
@@ -301,7 +301,7 @@ a jar containing bright yellow gel~
 A jar glowing in bright yellow sits here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 44 -1 -1
+20 44 -1 -1
 5 160 16 0 0
 #10634
 cherry tube~
@@ -309,7 +309,7 @@ a cherry colored tube~
 A long cherry colored test tube lays here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 21 -1 -1
+20 21 -1 -1
 4 170 17 0 0
 #10635
 ring suncas authority~
@@ -349,7 +349,7 @@ a null gravity potion~
 A small jar is here floating in the middle of the room.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 53 -1 -1
+20 53 -1 -1
 1 500 50 0 0
 #10640
 banks~

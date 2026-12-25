@@ -101,7 +101,7 @@ a Leaf-green potion~
 A green potion is standing on the ground.~
 ~
 10 gk 0 0 0 ao 0 0 0 0 0 0 0
-30 25 28 15
+50 25 28 15
 1 900 50 0 0
 #24810
 oak branch staff~
@@ -109,7 +109,7 @@ an oak branch staff~
 A long, gray branch rests heavily on the ground. ~
 ~
 4 gk 0 0 0 ao 0 0 0 0 0 0 0
-30 15 5 42
+50 15 5 42
 2 500 20 0 0
 #24811
 potion ocean blue~
@@ -117,7 +117,7 @@ an Ocean-blue potion~
 An ocean-blue potion is resting on the ground.~
 ~
 10 gk 0 0 0 ao 0 0 0 0 0 0 0
-30 3 1 36
+50 3 1 36
 2 900 50 0 0
 #24812
 flute mithril~
@@ -125,7 +125,7 @@ a Mithril flute~
 A glittring flute has carelessly been dropped here.~
 ~
 3 gk 0 0 0 ao 0 0 0 0 0 0 0
-26 4 4 34
+43 4 4 34
 2 1000 40 0 0
 #24813
 bag green small~

@@ -188,8 +188,8 @@ int parseadminlevel(FILE *plr_file, int level) {
 	if (fromFile != NULL)
 		return atoi(fromFile);
 
-	if (level >= 30)
-		return level-30;
+	if (level >= 50)
+		return level-50;
 	else
 		return 0;
 }

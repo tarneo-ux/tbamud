@@ -24,6 +24,8 @@
 #include "mud_event.h"
 #include "quest.h"
 #include "d20.h"
+#include "feats.h"
+#include "race.h"
 
 
 /* local file scope function prototypes */
@@ -188,60 +190,91 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0,
 }
 
 
+/* The metamagic on a spell: a player's own while it is being cast, and never a
+ * monster's. */
+int spell_meta(struct char_data *ch)
+{
+  return IS_NPC(ch) ? META_NONE : casting_meta;
+}
+
+/* What is left of dam for victim after a saving throw. A save halves it or
+ * stops it altogether, and a rogue may do better than that. */
+int save_for_damage(struct char_data *victim, int dam, int save, int dc, int spellnum, bool half)
+{
+  bool evades = (save == SAVE_REF && half && AWAKE(victim));
+
+  if (saving_throw_vs(victim, save, dc, spellnum)) {
+    if (!half || (evades && has_feat(victim, FEAT_EVASION)))
+      return 0;
+    return dam / 2;
+  }
+
+  return (evades && has_feat(victim, FEAT_IMPROVED_EVASION)) ? dam / 2 : dam;
+}
+
+/* Negative levels: each takes 1 from attacks and saving throws until it wears
+ * off. The 5 hit points it is also worth are ordinary damage. */
+static void negative_levels(struct char_data *victim, int count, int duration)
+{
+  static const int where[] = { APPLY_HITROLL, APPLY_SAVE_FORT, APPLY_SAVE_REF, APPLY_SAVE_WILL };
+  struct affected_type af;
+  size_t i;
+
+  for (i = 0; i < sizeof(where) / sizeof(*where); i++) {
+    new_affect(&af);
+    af.spell = SPELL_ENERGY_DRAIN;
+    af.location = where[i];
+    af.modifier = -count;
+    af.duration = duration;
+    affect_join(victim, &af, FALSE, FALSE, TRUE, FALSE);
+  }
+  send_to_char(victim, "You feel your life drain away.\r\n");
+}
+
 /* Every spell that does damage comes through here.  This calculates the amount
  * of damage, adds in any modifiers, determines what the saves are, tests for
- * save and calls damage(). -1 = dead, otherwise the amount of damage done. */
+ * save and calls damage(). -1 = dead, otherwise the amount of damage done.
+ *
+ * The dice are the SRD's, by the caster's SRD level. Which spells allow a save
+ * is the SRD's too: savetype is only used by those that do. */
 int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 		     int spellnum, int savetype)
 {
-  int dam = 0;
+  int dam = 0, e = effective_level(level), meta, num, i;
+  bool save = TRUE;
 
   if (victim == NULL || ch == NULL)
     return (0);
+  meta = spell_meta(ch);
 
   switch (spellnum) {
     /* Mostly mages */
   case SPELL_MAGIC_MISSILE:
+    /* Another missile every second level. They never miss. The SRD starts with
+     * one, but its wizards do not fight their first dozen monsters alone. */
+    num = MIN(5, 1 + (e + 1) / 2);
+    dam = meta_apply_dice(meta, num, 4, num);
+    save = FALSE;
+    break;
   case SPELL_CHILL_TOUCH:	/* chill touch also has an affect */
-    if (IS_MAGIC_USER(ch))
-      dam = dice(1, 8) + 1;
-    else
-      dam = dice(1, 6) + 1;
+    dam = meta_apply_dice(meta, MIN(5, 1 + (e + 1) / 2), 6, 0);
+    save = FALSE;
     break;
   case SPELL_BURNING_HANDS:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(3, 8) + 3;
-    else
-      dam = dice(3, 6) + 3;
+    dam = meta_apply_dice(meta, MIN(5, e + 2), 4, 0);
     break;
   case SPELL_SHOCKING_GRASP:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(5, 8) + 5;
-    else
-      dam = dice(5, 6) + 5;
+    dam = meta_apply_dice(meta, MIN(5, e + 1), 6, 0);
+    save = FALSE;
     break;
   case SPELL_LIGHTNING_BOLT:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(7, 8) + 7;
-    else
-      dam = dice(7, 6) + 7;
-    break;
-  case SPELL_COLOR_SPRAY:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(9, 8) + 9;
-    else
-      dam = dice(9, 6) + 9;
-    break;
   case SPELL_FIREBALL:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(11, 8) + 11;
-    else
-      dam = dice(11, 6) + 11;
+    dam = meta_apply_dice(meta, MIN(10, e), 6, 0);
     break;
 
     /* Mostly clerics */
   case SPELL_DISPEL_EVIL:
-    dam = dice(6, 8) + 6;
+    dam = meta_apply_dice(meta, MAX(1, MIN(5, e / 2)), 8, 0);
     if (IS_EVIL(ch)) {
       victim = ch;
       dam = GET_HIT(ch) - 1;
@@ -251,7 +284,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     }
     break;
   case SPELL_DISPEL_GOOD:
-    dam = dice(6, 8) + 6;
+    dam = meta_apply_dice(meta, MAX(1, MIN(5, e / 2)), 8, 0);
     if (IS_GOOD(ch)) {
       victim = ch;
       dam = GET_HIT(ch) - 1;
@@ -261,38 +294,135 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     }
     break;
 
+  case SPELL_SEARING_LIGHT:
+    /* A ranged touch, so armor is no help against it. */
+    if (touch_attack(ch, victim, char_base_attack(ch) + ability_mod(GET_DEX(ch)) +
+        size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch)))
+      dam = meta_apply_dice(meta, MAX(1, MIN(5, e / 2)), 8, 0);
+    save = FALSE;
+    break;
 
   case SPELL_CALL_LIGHTNING:
-    dam = dice(7, 8) + 7;
+    /* The SRD's bolts come one a round, and more with level. Here they come
+     * at once, and are stronger under a stormy sky. */
+    for (i = 0; i < 1 + e / 4; i++)
+      dam += meta_apply_dice(meta, 3,
+          (OUTSIDE(ch) && weather_info.sky >= SKY_RAINING) ? 10 : 6, 0);
     break;
 
   case SPELL_HARM:
-    dam = dice(8, 8) + 8;
+    dam = MIN(150, 10 * e);
+    dam = save_for_damage(victim, dam, savetype, spell_save_dc(ch, level), spellnum, TRUE);
+    /* Harm alone never kills. */
+    dam = MAX(0, MIN(dam, GET_HIT(victim) - 1));
+    save = FALSE;
     break;
 
   case SPELL_ENERGY_DRAIN:
-    if (GET_LEVEL(victim) <= 2)
-      dam = 100;
-    else
-      dam = dice(1, 10);
+    num = meta_apply_dice(meta, 1, 4, 0);
+    negative_levels(victim, num, 12);
+    dam = 5 * num;
+    save = FALSE;
     break;
 
     /* Area spells */
   case SPELL_EARTHQUAKE:
-    dam = dice(2, 8) + level;
+    dam = meta_apply_dice(meta, MIN(8, e), 6, 0);
     break;
 
   } /* switch(spellnum) */
 
-
-  /* divide damage by two if victim makes his saving throw */
-  if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
-    dam /= 2;
+  if (save)
+    dam = save_for_damage(victim, dam, savetype, spell_save_dc(ch, level), spellnum, TRUE);
 
   /* and finally, inflict the damage */
   return (damage(ch, victim, dam, spellnum));
 }
 
+/* Is tch someone that a spell filling the room from ch would strike? */
+bool area_target(struct char_data *ch, struct char_data *tch)
+{
+  if (tch == ch || DEAD(tch))
+    return FALSE;
+  if (!IS_NPC(tch) && GET_LEVEL(tch) >= LVL_IMMORT)
+    return FALSE;
+  /* If no pk on this mud, other players are safe. */
+  if ((CONFIG_PK_SETTING == CONFIG_PK_OFF) && !IS_NPC(ch) && !IS_NPC(tch))
+    return FALSE;
+  /* So are pets, and the rest of the group. */
+  if (!IS_NPC(ch) && IS_NPC(tch) && AFF_FLAGGED(tch, AFF_CHARM))
+    return FALSE;
+  if (!IS_NPC(tch) && GROUP(tch) && GROUP(ch) == GROUP(tch))
+    return FALSE;
+
+  return TRUE;
+}
+
+/* A fireball or a bolt of lightning does not stop at the one it was aimed at.
+ * Anyone else fighting the caster or the caster's group is caught in it. */
+void splash_damage(int level, struct char_data *ch, struct char_data *victim, int spellnum, int savetype)
+{
+  struct char_data *tch, *next, *foe;
+
+  if (IS_NPC(ch) || (spellnum != SPELL_FIREBALL && spellnum != SPELL_LIGHTNING_BOLT &&
+      spellnum != SPELL_BURNING_HANDS))
+    return;
+
+  for (tch = world[IN_ROOM(ch)].people; tch; tch = next) {
+    next = tch->next_in_room;
+    foe = FIGHTING(tch);
+    if (tch == victim || !area_target(ch, tch) || !foe ||
+        (foe != ch && !(GROUP(ch) && GROUP(foe) == GROUP(ch))))
+      continue;
+    mag_damage(level, ch, tch, spellnum, savetype);
+    if (DEAD(ch))
+      return;
+  }
+}
+
+/* Spells and powers that no one would put on a friend. */
+static bool is_harmful(int spellnum)
+{
+  return spell_info[spellnum].violent || spellnum == SPELL_BLINDNESS || spellnum == SPELL_POISON;
+}
+
+/* Try to end the spells and powers on victim: whatever harms ch, their group or
+ * their pets, and whatever helps anyone else. TRUE if anything ended. Nobody
+ * remembers who cast a spell, so it resists as if victim had. */
+bool dispel_affects(struct char_data *ch, struct char_data *victim, int level, int bonus)
+{
+  struct affected_type *af;
+  bool friendly, found = FALSE;
+  int spells[MAX_AFFECT], count = 0, i;
+
+  if (!victim)
+    return FALSE;
+  friendly = (victim == ch || victim->master == ch ||
+              (GROUP(ch) && GROUP(victim) == GROUP(ch)));
+
+  for (af = victim->affected; af && count < MAX_AFFECT; af = af->next) {
+    if (af->spell < 1 || af->spell > MAX_SPELLS || is_harmful(af->spell) != friendly)
+      continue;
+    for (i = 0; i < count && spells[i] != af->spell; i++);
+    if (i == count)
+      spells[count++] = af->spell;
+  }
+
+  for (i = 0; i < count; i++) {
+    if (roll_d20() + MIN(10, effective_level(level)) + bonus < 11 + effective_level(GET_LEVEL(victim)))
+      continue;
+    found = TRUE;
+    if (spell_info[spells[i]].wear_off_msg)
+      send_to_char(victim, "%s\r\n", spell_info[spells[i]].wear_off_msg);
+    if (victim != ch)
+      send_to_char(ch, "You end the %s on %s.\r\n", skill_name(spells[i]), PERS(victim, ch));
+    affect_from_char(victim, spells[i]);
+  }
+  if (!found)
+    send_to_char(ch, "%s", CONFIG_NOEFFECT);
+
+  return found;
+}
 
 /* Every spell that does an affect comes through here.  This determines the
  * effect, whether it is added or replacement, whether it is legal or not, etc.
@@ -305,7 +435,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   struct affected_type af[MAX_SPELL_AFFECTS];
   bool accum_affect = FALSE, accum_duration = FALSE;
   const char *to_vict = NULL, *to_room = NULL;
-  int i, j;
+  int i, j, e = effective_level(level);
 
 
   if (victim == NULL || ch == NULL)
@@ -320,7 +450,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_CHILL_TOUCH:
     af[0].location = APPLY_STR;
-    if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
+    if (saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum))
       af[0].duration = 1;
     else
       af[0].duration = 4;
@@ -331,7 +461,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_ARMOR:
     af[0].location = APPLY_AC;
-    af[0].modifier = 2;
+    /* The SRD's shield of faith. */
+    af[0].modifier = MIN(5, 2 + e / 6);
     af[0].duration = 24;
     accum_duration = TRUE;
     to_vict = "You feel someone protecting you.";
@@ -339,7 +470,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_BLESS:
     af[0].location = APPLY_HITROLL;
-    af[0].modifier = 2;
+    af[0].modifier = 1;
     af[0].duration = 6;
 
     af[1].location = APPLY_SAVE_WILL;
@@ -351,7 +482,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_BLINDNESS:
-    if (MOB_FLAGGED(victim, MOB_NOBLIND) || (!IS_NPC(victim) && GET_LEVEL(victim) >= LVL_IMMORT) || saving_throw(victim, savetype, spell_save_dc(ch, level))) {
+    if (MOB_FLAGGED(victim, MOB_NOBLIND) || (!IS_NPC(victim) && GET_LEVEL(victim) >= LVL_IMMORT) || saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
       send_to_char(ch, "You fail.\r\n");
       return;
     }
@@ -370,24 +501,49 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You have been blinded!";
     break;
 
+  case SPELL_COLOR_SPRAY:
+    /* The weaker the mind, the longer it is dazzled. */
+    if (MOB_FLAGGED(victim, MOB_NOBLIND) ||
+        saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
+      act("$N looks away in time.", FALSE, ch, 0, victim, TO_CHAR);
+      return;
+    }
+    if (effective_level(GET_LEVEL(victim)) <= 4) {
+      af[0].location = APPLY_HITROLL;
+      af[0].modifier = -4;
+      af[0].duration = 1;
+      SET_BIT_AR(af[0].bitvector, AFF_BLIND);
+      af[1].location = APPLY_AC;
+      af[1].modifier = -4;
+      af[1].duration = 1;
+      SET_BIT_AR(af[1].bitvector, AFF_BLIND);
+    }
+    stun_char(victim, effective_level(GET_LEVEL(victim)) <= 2 ? dice(2, 4) :
+        effective_level(GET_LEVEL(victim)) <= 4 ? dice(1, 4) : 1);
+    accum_duration = TRUE;
+    to_vict = "A burst of colors sends you reeling!";
+    to_room = "$n reels, dazzled by a burst of colors.";
+    break;
+
   case SPELL_CURSE:
-    if (saving_throw(victim, savetype, spell_save_dc(ch, level))) {
+    if (saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }
 
     af[0].location = APPLY_HITROLL;
     af[0].duration = 1 + (GET_LEVEL(ch) / 2);
-    af[0].modifier = -1;
+    af[0].modifier = -4;
     SET_BIT_AR(af[0].bitvector, AFF_CURSE);
 
-    af[1].location = APPLY_DAMROLL;
-    af[1].duration = 1 + (GET_LEVEL(ch) / 2);
-    af[1].modifier = -1;
-    SET_BIT_AR(af[1].bitvector, AFF_CURSE);
+    for (i = SAVE_FORT; i <= SAVE_WILL; i++) {
+      af[1 + i].location = APPLY_SAVE_FORT + i;
+      af[1 + i].duration = 1 + (GET_LEVEL(ch) / 2);
+      af[1 + i].modifier = -4;
+      SET_BIT_AR(af[1 + i].bitvector, AFF_CURSE);
+    }
 
     accum_duration = TRUE;
-    accum_affect = TRUE;
     to_room = "$n briefly glows red!";
     to_vict = "You feel very uncomfortable.";
     break;
@@ -442,7 +598,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_POISON:
-    if (saving_throw(victim, savetype, spell_save_dc(ch, level))) {
+    if (saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }
@@ -457,7 +613,15 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_PROT_FROM_EVIL:
     af[0].duration = 24;
+    af[0].location = APPLY_AC;
+    af[0].modifier = 2;
     SET_BIT_AR(af[0].bitvector, AFF_PROTECT_EVIL);
+    for (i = SAVE_FORT; i <= SAVE_WILL; i++) {
+      af[1 + i].duration = 24;
+      af[1 + i].location = APPLY_SAVE_FORT + i;
+      af[1 + i].modifier = 2;
+      SET_BIT_AR(af[1 + i].bitvector, AFF_PROTECT_EVIL);
+    }
     accum_duration = TRUE;
     to_vict = "You feel invulnerable!";
     break;
@@ -474,9 +638,11 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_SLEEP:
     if ((CONFIG_PK_SETTING == CONFIG_PK_OFF) && !IS_NPC(ch) && !IS_NPC(victim))
       return;
-    if (MOB_FLAGGED(victim, MOB_NOSLEEP))
+    if (MOB_FLAGGED(victim, MOB_NOSLEEP) || race_resists_sleep(victim)) {
+      act("$N does not even yawn.", FALSE, ch, 0, victim, TO_CHAR);
       return;
-    if (saving_throw(victim, savetype, spell_save_dc(ch, level)))
+    }
+    if (saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum))
       return;
 
     af[0].duration = 4 + (GET_LEVEL(ch) / 4);
@@ -492,7 +658,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_STRENGTH:
     af[0].location = APPLY_STR;
     af[0].duration = (GET_LEVEL(ch) / 2) + 4;
-    af[0].modifier = 1 + (level > 18);
+    af[0].modifier = 4;
     accum_duration = TRUE;
     to_vict = "You feel stronger!";
     break;
@@ -511,6 +677,10 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel webbing between your toes.";
     break;
   }
+
+  if (spell_meta(ch) == META_EXTEND)
+    for (i = 0; i < MAX_SPELL_AFFECTS; i++)
+      af[i].duration *= 2;
 
   /* If this is a mob that has this affect set in its mob file, do not perform
    * the affect.  This prevents people from un-sancting mobs by sancting them
@@ -626,6 +796,10 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     to_char = "You gesture and the earth begins to shake all around you!";
     to_room ="$n gracefully gestures and the earth begins to shake violently!";
     break;
+  case SPELL_COLOR_SPRAY:
+    to_char = "Colors burst from your open hand!";
+    to_room = "Colors burst from $n's open hand!";
+    break;
   }
 
   begin_rescue_action();
@@ -638,26 +812,20 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch) {
     next_tch = tch->next_in_room;
 
-    /* The skips: 1: the caster
-     *            2: immortals
-     *            3: if no pk on this mud, skips over all players
-     *            4: pets (charmed NPCs)
-     *            5: other players in the same group (if the spell is 'violent') 
-     *            6: Flying people if earthquake is the spell                         */
-    if (tch == ch)
+    if (!area_target(ch, tch))
       continue;
-    if (!IS_NPC(tch) && GET_LEVEL(tch) >= LVL_IMMORT)
+    if ((spellnum == SPELL_EARTHQUAKE) && AFF_FLAGGED(tch, AFF_FLYING))
       continue;
-    if ((CONFIG_PK_SETTING == CONFIG_PK_OFF) && !IS_NPC(ch) && !IS_NPC(tch))
+    if (spellnum == SPELL_COLOR_SPRAY) {
+      if (IS_NPC(ch) && FIGHTING(ch) != tch && FIGHTING(tch) != ch)
+        continue;
+      if (!FIGHTING(tch) && AWAKE(tch) && pk_allowed(ch, tch))
+        set_fighting(tch, ch);
+      mag_affects(level, ch, tch, spellnum, savetype);
       continue;
-    if (!IS_NPC(ch) && IS_NPC(tch) && AFF_FLAGGED(tch, AFF_CHARM))
-      continue;
-    if (!IS_NPC(tch) && spell_info[spellnum].violent && GROUP(tch) && GROUP(ch) && GROUP(ch) == GROUP(tch))
-      continue;
-	if ((spellnum == SPELL_EARTHQUAKE) && AFF_FLAGGED(tch, AFF_FLYING))
-	  continue;
+    }
     /* Doesn't matter if they die here so we don't check. -gg 6/24/98 */
-    mag_damage(level, ch, tch, spellnum, 1);
+    mag_damage(level, ch, tch, spellnum, savetype);
   }
   end_rescue_action();
 }
@@ -800,27 +968,28 @@ void mag_summons(int level, struct char_data *ch, struct obj_data *obj,
 void mag_points(int level, struct char_data *ch, struct char_data *victim,
 		     int spellnum, int savetype)
 {
-  int healing = 0, move = 0, old_position;
+  int healing = 0, move = 0, old_position, e = effective_level(level);
+  int meta = ch ? spell_meta(ch) : META_NONE;
 
   if (victim == NULL)
     return;
 
   switch (spellnum) {
   case SPELL_CURE_LIGHT:
-    healing = dice(1, 8) + 1 + (level / 4);
+    healing = meta_apply_dice(meta, 1, 8, MIN(5, e));
     send_to_char(victim, "You feel better.\r\n");
     break;
   case SPELL_CURE_CRITIC:
-    healing = dice(3, 8) + 3 + (level / 4);
+    healing = meta_apply_dice(meta, 4, 8, MIN(20, e));
     send_to_char(victim, "You feel a lot better!\r\n");
     break;
   case SPELL_HEAL:
-    healing = 100 + dice(3, 8);
+    healing = MIN(150, 10 * e);
     send_to_char(victim, "A warm feeling floods your body.\r\n");
     break;
   }
   old_position = GET_POS(victim);
-  GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing);
+  GET_HIT(victim) = MAX(GET_HIT(victim), MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing));
   GET_MOVE(victim) = MIN(GET_MAX_MOVE(victim), GET_MOVE(victim) + move);
   update_pos(victim);
   /* Any healing at all stops the bleeding. */

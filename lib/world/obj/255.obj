@@ -38,7 +38,7 @@ A shark-toothed necklace has been left here.~
 ~
 9 aj 0 0 0 ac 0 0 0 0 0 0 0
 5 0 0 0
-1 500 0 20
+1 500 0 33
 E
 sword blazing~
    The edge of the blade is lined with writing, religious verse apparently, in a
@@ -53,7 +53,7 @@ An eyepatch has been left here.~
 ~
 11 b 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 12
+1 10 0 20
 A
 19 2
 A
@@ -65,7 +65,7 @@ A ghostly dagger has been left here.~
 ~
 5 fmn 0 0 0 an 0 0 0 0 0 0 0
 1 2 8 11
-5 651 0 25
+5 651 0 42
 A
 19 3
 #25505
@@ -75,7 +75,7 @@ The Captain's rapier has been left here.~
 ~
 5 bmn 0 0 0 an 0 0 0 0 0 0 0
 2 4 8 14
-5 900 0 16
+5 900 0 26
 A
 1 1
 A

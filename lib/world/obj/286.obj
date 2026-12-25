@@ -109,8 +109,8 @@ rivet gun~
 A rivet gun loaded with hot rivets lies here.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-4 3 3 30
-7 20 0 15 0
+6 3 3 30
+7 20 0 25 0
 #28613
 circular saw~
 circular saw~
@@ -125,7 +125,7 @@ box of matches~
 A box of matches lies here ready to light something.~
 ~
 4 a 0 0 0 a 0 0 0 0 0 0 0
-4 3 3 26
+6 3 3 26
 2 20 0 0 0
 #28615
 bloody black talon~
@@ -141,7 +141,7 @@ jar of blood~
 A dark jar of blood lies here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-30 17 46 20
+50 17 46 20
 1 20 0 0 0
 #28617
 hell hound teeth~
@@ -157,8 +157,8 @@ icy bottle~
 An icy bottle sits here sits on the floor.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-30 22 15 15
-1 20 0 10 0
+50 22 15 15
+1 20 0 16 0
 #28619
 ice spear~
 ice spear~
@@ -215,7 +215,7 @@ unholy symbol~
 A sinistar looking symbol of evil lies here smoldering.~
 ~
 3 0 0 0 0 ac 0 0 0 0 0 0 0
-30 1 1 42
+50 1 1 42
 2 20 0 0 0
 #28626
 unholy robe pile cloth~
@@ -257,7 +257,7 @@ prenuptial agreement~
 A prenuptial agreement lies here.~
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
-30 29 42 16
+50 29 42 16
 1 20 0 0 0
 #28631
 ionic torque wrench~
@@ -283,7 +283,7 @@ figurine of a winged horse~
 You see a small figurine of a winged horse on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 3 3 42
+50 3 3 42
 3 20 0 0 0
 A
 14 25
@@ -293,7 +293,7 @@ figurine of a nightmare~
 You see a small figurine of a dark horse on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 3 3 17
+50 3 3 17
 3 20 0 0 0
 A
 14 30
@@ -303,7 +303,7 @@ figurine of a black dragon~
 You see a small figurine of a black dragon on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-10 1 1 32
+16 1 1 32
 3 20 0 0 0
 #28636
 figurine red dragon~
@@ -311,7 +311,7 @@ a figurine of a red dragon~
 You see a small figurine of a red dragon on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 1 1 37
+50 1 1 37
 3 20 0 0 0
 A
 14 35
@@ -321,7 +321,7 @@ figurine of a white dragon~
 You see a small figurine of a white dragon on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 1 1 16
+50 1 1 16
 3 20 0 0 0
 A
 14 35
@@ -331,7 +331,7 @@ figurine of a green dragon~
 You see a small figurine of a green dragon on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 1 1 30
+50 1 1 30
 3 20 0 0 0
 A
 14 35
@@ -341,7 +341,7 @@ figurine of a blue dragon~
 You see a small figurine of a blue dragon on the ground.~
 ~
 3 0 0 0 0 a 0 0 0 0 0 0 0
-30 1 1 6
+50 1 1 6
 3 20 0 0 0
 A
 14 35
@@ -351,7 +351,7 @@ geiger counter~
 You see a geiger counter here.~
 ~
 3 a 0 0 0 a 0 0 0 0 0 0 0
-10 1 1 31
+16 1 1 31
 2 20 0 0 0
 #28641
 photon displacement matrix~

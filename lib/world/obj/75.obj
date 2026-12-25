@@ -85,7 +85,7 @@ a long stick~
 A long stick is lying here twitching.~
 ~
 3 ag 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 6
+20 2 2 6
 1 250 25 0 0
 E
 stick wand ~
@@ -497,7 +497,7 @@ a vial of black powder~
 A vial of black powder is lying here.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-12 16 -1 -1
+20 16 -1 -1
 5 750 75 0 0
 E
 vial powder black~
@@ -711,7 +711,7 @@ an old scroll~
 An old scroll is lying here.~
 ~
 2 ag 0 0 0 a 0 0 0 0 0 0 0
-12 42 -1 -1
+20 42 -1 -1
 1 750 1 0 0
 E
 old scroll~

@@ -1238,6 +1238,11 @@ static char *make_prompt(struct descriptor_data *d)
         if (count >= 0)
           len += count;
       }
+      if (IS_PSION(ch) && GET_PSP(ch) << 2 < GET_MAX_PSP(ch) && len < sizeof(prompt)) {
+        count = snprintf(prompt + len, sizeof(prompt) - len, "%dP ", GET_PSP(ch));
+        if (count >= 0)
+          len += count;
+      }
       if (GET_MOVE(ch) << 2 < GET_MAX_MOVE(ch) && len < sizeof(prompt)) {
         count = snprintf(prompt + len, sizeof(prompt) - len, "%dV ", GET_MOVE(ch));
         if (count >= 0)
@@ -1251,7 +1256,11 @@ static char *make_prompt(struct descriptor_data *d)
       }
 
       if (PRF_FLAGGED(d->character, PRF_DISPMANA) && len < sizeof(prompt)) {
-        count = snprintf(prompt + len, sizeof(prompt) - len, "%dM ", GET_MANA(d->character));
+        /* What a psion spends is power points. */
+        if (IS_PSION(d->character))
+          count = snprintf(prompt + len, sizeof(prompt) - len, "%dP ", GET_PSP(d->character));
+        else
+          count = snprintf(prompt + len, sizeof(prompt) - len, "%dM ", GET_MANA(d->character));
         if (count >= 0)
           len += count;
       }

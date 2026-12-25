@@ -51,7 +51,7 @@ a vial of dragon's blood~
 A small vial filled with a red fluid lies in the dust here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-7 39 39 39
+11 39 39 39
 5 480 21 0 0
 #6406
 amulet~
@@ -69,7 +69,7 @@ a tent pole~
 A tent pole has been tossed away here.~
 ~
 3 ag 0 0 0 ao 0 0 0 0 0 0 0
-25 5 5 38
+42 5 5 38
 10 250 50 0 0
 #6408
 bag powder wealth~
@@ -93,7 +93,7 @@ the Book of Chaos~
 A book with a title written in moving letters rests here.~
 ~
 3 abgh 0 0 0 ao 0 0 0 0 0 0 0
-20 1 1 26
+33 1 1 26
 25 1000 250 0 0
 #6411
 book elder~
@@ -101,7 +101,7 @@ the Book of the Elder~
 A gray-bound book lies here.~
 ~
 3 abg 0 0 0 ao 0 0 0 0 0 0 0
-30 1 1 28
+50 1 1 28
 25 300 50 0 0
 #6412
 lens occluded~
@@ -121,7 +121,7 @@ a leaf of mevais~
 A small black leaf of a mevais plant lies here, well preserved.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-30 27 33 4
+50 27 33 4
 1 1 1 0 0
 E
 mevais herb leaf~
@@ -133,7 +133,7 @@ a bottle of peska~
 There is a bottle of a milky fluid here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-30 28 3 1
+50 28 3 1
 12 150 30 0 0
 E
 bottle peska~

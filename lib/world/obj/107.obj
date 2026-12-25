@@ -258,7 +258,7 @@ a spikey twig~
 A spikey twig lays on the ground waiting for you to step on.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 19
+20 2 2 19
 3 150 15 0
 E
 spikey twig~
@@ -271,7 +271,7 @@ a water soaked branch~
 A greeny moss covered piece of wood lays here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 18
+20 2 2 18
 1 1000 100 0
 E
 water soaked branch moss wood greeny~
@@ -284,7 +284,7 @@ a blue and green algae covered stick~
 A green and blue stick covered in algae lays here on the ground.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 21
+20 2 2 21
 1 550 55 0
 E
 algae green blue stick~
@@ -297,7 +297,7 @@ a red and yellow algae covered stick~
 A red and yellow algae covered stick lays here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 39
+20 2 2 39
 1 175 17 0
 E
 red yellow algae stick~
@@ -309,7 +309,7 @@ a blue and brown algae covered stick~
 A blue and brown algae covered stick lays here on the ground.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 42
+20 2 2 42
 1 250 25 0
 E
 blue brown algae stick~
@@ -321,7 +321,7 @@ a brown and maroon algae covered stick~
 A brown and marron algae covered stick lays here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 51
+20 2 2 51
 1 180 18 0
 E
 brown maroon algae stick~
@@ -333,7 +333,7 @@ a slimy green moss covered twig~
 A slimy green moss covered twig lays here on the ground.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 -1
+20 2 2 -1
 1 500 50 0
 E
 slimy green moss covered twig~
@@ -345,7 +345,7 @@ a dead olive twig~
 A twig taken from a dead olive tree lays here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 43
+20 2 2 43
 1 1000 100 0
 E
 dead olive twig~
@@ -358,7 +358,7 @@ a rotting white bark~
 A piece of bark ripped from a tree has been left here rotting.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 -1
+20 2 2 -1
 1 120 12 0
 E
 rotting white bark~
@@ -371,7 +371,7 @@ a water damaged tree bark~
 A tree bark soaked too long in water has been left here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 20
+20 2 2 20
 1 750 75 0
 E
 water damaged tree bark~
@@ -383,7 +383,7 @@ a dried up penis of a deer~
 A dried up animal's groin lays here smelling really bad.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 35
+20 2 2 35
 1 600 60 0
 E
 dried up deer's penis~
@@ -395,7 +395,7 @@ a freshly cut rhino's horn~
 A rhino's horn lays here on the ground.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 29
+20 2 2 29
 1 160 16 0
 E
 rhino horn~
@@ -408,7 +408,7 @@ a nun's nipple~
 A very disgusting nipple has been ripped off some poor woman and sits here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 -1
+20 2 2 -1
 1 900 90 0
 E
 nun's nipple~
@@ -420,7 +420,7 @@ a good knight's testicle~
 A pair of very small testicles sits here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 50
+20 2 2 50
 1 120 12 0
 E
 good knight testicle~
@@ -433,7 +433,7 @@ a mind altering smelling bag~
 A bag sits here on the ground smelling very tempting.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-12 2 2 -1
+20 2 2 -1
 1 200 20 0
 E
 mind altering smelling bag~

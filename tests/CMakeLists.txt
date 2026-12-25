@@ -60,6 +60,8 @@ endmacro()
 add_mud_test(test_utils
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_utils.c
 )
@@ -71,6 +73,8 @@ add_mud_test(test_random
     ${MUD_SRCDIR}/random.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_random.c
 )
 
@@ -80,6 +84,8 @@ add_mud_test(test_random
 add_mud_test(test_d20
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/moblevel.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_d20.c
@@ -92,6 +98,8 @@ add_mud_test(test_interpreter
     ${MUD_SRCDIR}/interpreter.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_interpreter.c
 )
@@ -111,6 +119,8 @@ add_mud_test(test_class
     ${MUD_SRCDIR}/class.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_class.c
 )
@@ -129,6 +139,8 @@ add_mud_test(test_lists
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_lists.c
 )
@@ -141,6 +153,8 @@ add_mud_test(test_handler
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_handler.c
 )
@@ -154,6 +168,8 @@ add_mud_test(test_mud_event
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_mud_event.c
 )
@@ -163,6 +179,8 @@ add_mud_test(test_obj_walk
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_obj_walk.c
 )
@@ -177,6 +195,8 @@ add_mud_test(test_handler_prefix
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_handler_prefix.c
 )
@@ -191,6 +211,8 @@ add_mud_test(test_improved_edit
     ${MUD_SRCDIR}/improved-edit.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/d20.c
+    ${MUD_SRCDIR}/race.c
+    ${MUD_SRCDIR}/feats.c
     ${MUD_SRCDIR}/random.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_improved_edit.c
 )
@@ -222,6 +244,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_shop
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/handler.c
         ${MUD_SRCDIR}/lists.c
@@ -243,6 +267,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_areas
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/act.informative.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_areas.c
@@ -258,6 +284,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_display
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/act.other.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_display.c
@@ -274,6 +302,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_exp_gain
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/lists.c
@@ -292,6 +322,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_advance
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/class.c
@@ -310,6 +342,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
     add_mud_test(test_dg_detach
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/dg_handler.c
         ${MUD_SRCDIR}/dg_scripts.c
@@ -329,6 +363,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/lists.c
         ${MUD_SRCDIR}/handler.c
@@ -368,6 +404,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/lists.c
@@ -402,6 +440,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${CMAKE_CURRENT_SOURCE_DIR}/test_genolc_savers.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/genmob.c
         ${MUD_SRCDIR}/genobj.c
         ${MUD_SRCDIR}/genwld.c
@@ -440,6 +480,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/lists.c
@@ -464,6 +506,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/moblevel.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
@@ -499,6 +543,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/redit.c
         ${MUD_SRCDIR}/genwld.c
@@ -521,6 +567,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${STUBS_SRC}
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/lists.c
@@ -548,6 +596,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         add_mud_test(test_trigger_save
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/dg_olc.c
             ${MUD_SRCDIR}/genolc.c
@@ -563,6 +613,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         add_mud_test(test_house_save
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/house.c
             ${MUD_SRCDIR}/genolc.c
@@ -585,6 +637,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         add_mud_test(test_mail
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/genolc.c
             ${CMAKE_CURRENT_SOURCE_DIR}/test_mail.c
@@ -601,6 +655,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         add_mud_test(test_boards
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/genolc.c
             ${CMAKE_CURRENT_SOURCE_DIR}/test_boards.c
@@ -617,6 +673,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         add_mud_test(test_objsave
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/genolc.c
             ${CMAKE_CURRENT_SOURCE_DIR}/test_objsave.c
@@ -628,11 +686,32 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
             set_property(TARGET test_objsave APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
         endif()
 
+        # test_feats.c covers race.c, feats.c and the rules in psionics.c, with
+        # section GC to discard the rest of psionics.c.
+        add_mud_test(test_feats
+            ${MUD_SRCDIR}/utils.c
+            ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
+            ${MUD_SRCDIR}/random.c
+            ${MUD_SRCDIR}/constants.c
+            ${MUD_SRCDIR}/psionics.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/test_feats.c
+        )
+        target_compile_options(test_feats PRIVATE -ffunction-sections -fdata-sections)
+        if(APPLE)
+            set_property(TARGET test_feats APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+        else()
+            set_property(TARGET test_feats APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+        endif()
+
         # test_players.c includes players.c to wrap write/flush/close/install calls,
         # with section GC to discard unrelated genolc/players code.
         add_mud_test(test_players
             ${MUD_SRCDIR}/utils.c
             ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/genolc.c
             ${CMAKE_CURRENT_SOURCE_DIR}/test_players.c

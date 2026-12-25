@@ -81,7 +81,7 @@ a gibberling wand of power~
 A bejeweled, gnarled, stick is lying here.~
 ~
 3 b 0 0 0 an 0 0 0 0 0 0 0
-12 5 5 -1
+20 5 5 -1
 2 10 1 0 0
 E
 gibberling shaman's wand~
@@ -245,7 +245,7 @@ a gib potion~
 A gibberling potion is lying here.~
 ~
 10 0 0 0 0 a 0 0 0 0 0 0 0
-12 28 -1 -1
+20 28 -1 -1
 1 1 0 0 0
 E
 potion~

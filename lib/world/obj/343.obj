@@ -274,7 +274,7 @@ blink yellow and it sits on long spidery looking legs.
 ~
 16 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-200 2000 0 31 0
+200 2000 0 51 0
 #34318
 couch~
 a plush couch~
@@ -348,7 +348,7 @@ A yellow construction hardhat is here on the desk.~
 ~
 9 0 0 0 0 aeo 0 0 0 0 0 0 0
 -20 0 0 0
-5 100 0 31 0
+5 100 0 51 0
 E
 hardhat construction~
 The helmet is yellow, made off plastic and it has a logo
@@ -377,7 +377,7 @@ Section(s) A-B (coming soon C)
 ~
 16 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 31 0
+0 0 0 51 0
 #34325
 neck guard~
 a titanium neckguard~
@@ -402,7 +402,7 @@ A builders smock is here in a heap.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 -40 0 0 0
-20 200 0 31 0
+20 200 0 51 0
 E
 smock~
    The smock is blue and white with the logo of TBA on the back of it.  It has
@@ -419,7 +419,7 @@ Protetive elbow guards are here hanging from the straps~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 -10 0 0 0
-5 20 0 31 0
+5 20 0 51 0
 E
 elbow guards~
    The elbow guards are soft and white and slip on the arms for protection of
@@ -436,7 +436,7 @@ A pair of Levi (tm) 501 jeans is here in a heap.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 -20 0 0 0
-5 50 0 31 0
+5 50 0 51 0
 E
 jeans~
    The levis are stone washed blue jeans and they are trimmed in the ypical
@@ -473,7 +473,7 @@ Rebock's Hightop Sneakers are sitting here as a pair.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 -5 0 0 0
-5 20 0 31 0
+5 20 0 51 0
 E
 sneakers~
    The sneakers are white and blue and they are hightops for what appears to be
@@ -490,7 +490,7 @@ An official TBAMUD Labcoat hangs here from a hook.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 -20 0 0 0
-3 20 0 31 0
+3 20 0 51 0
 E
 Labcoat~
    The coat is white and trimmed and blue and on the back of it is the TBAMUD
@@ -523,7 +523,7 @@ WOW! A real gold and silver Rolex Watch is laying here!~
 ~
 9 0 0 0 0 am 0 0 0 defgs 0 0 0
 -5 0 0 0
-1 1 0 31 0
+1 1 0 51 0
 E
 watch rolex~
    The watch is really fancy, showing time in three different countries can go
@@ -540,7 +540,7 @@ A decorative gold chain~
 ~
 9 0 0 0 0 am 0 0 0 0 0 0 0
 -5 0 0 0
-1 1 0 31 0
+1 1 0 51 0
 E
 gold chain~
    The chain is linked gold and it twinkles in the light.
@@ -558,7 +558,7 @@ A TBAMUD Builder's Hammer is here laying head down.~
 ~
 5 0 0 0 0 an 0 0 0 i 0 0 0
 3 6 6 5
-17 500 0 31 0
+17 500 0 51 0
 E
 hammer~
    The hammer is very small, like the size of a 20 lb sledgehammer but it has
@@ -575,7 +575,7 @@ A TBA Builder's Ring is here laying in the dust.~
 ~
 9 0 0 0 0 ab 0 0 0 hno 0 0 0
 -10 0 0 0
-5 300 0 31 0
+5 300 0 51 0
 E
 ring class~
    The ring is a gold signet with a silver center and it has the TBAMUD Logo in
@@ -592,7 +592,7 @@ A pleasted 503 Levi (tm) skirt is here in a heap.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 -10 0 0 0
-5 10 0 31 0
+5 10 0 51 0
 E
 skirt~
    The skirt is a typical stone washed blue with the orange thread and on the
@@ -610,7 +610,7 @@ A powerful titanium shield sits tipped against the wall.~
 ~
 9 0 0 0 0 aj 0 0 0 ino 0 0 0
 -10 0 0 0
-20 35000 0 31 0
+20 35000 0 51 0
 E
 shield~
    The titanium shield is blue and has the seal of TBA MUD rampant on the front
@@ -653,7 +653,7 @@ a purple tablet~
 A purple tablet is here blinking and chirping. ~
 ~
 3 0 0 0 0 an 0 0 0 0 0 0 0
-10 500 20 30
+16 500 20 30
 10 200 0 0 0
 E
 tablet purple~
@@ -767,7 +767,7 @@ A guardian statue of Rumble is here next to a pedistal.~
 ~
 12 abi 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
-0 0 0 31 0
+0 0 0 51 0
 E
 pedistal~
    The pedistal is made of rounded carved marble and it has unique designs,
@@ -789,7 +789,7 @@ A guardian statue of Opie is here.~
 ~
 12 abg 0 0 0 0 0 0 0 tu 0 0 0
 0 0 0 0
-0 0 0 31 0
+0 0 0 51 0
 E
 nametag~
    The nametag reads Opie the Cunning and that is carved at the base of the
@@ -810,7 +810,7 @@ A guardian statue of Welcor is here.~
 ~
 12 ab 0 0 0 0 0 0 0 ior 0 0 0
 0 0 0 0
-0 0 0 31 0
+0 0 0 51 0
 E
 nametag~
    The nametag reads Welcor the Bishop and that is carved at the base of the

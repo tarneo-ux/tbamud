@@ -69,7 +69,7 @@ To run the server all you need to do is follow these five simple steps:
 5) To connect to it, use a telnet or MUD client and connect to localhost, port
    4000.  If you don't have one, use the one supplied with Geek Gadgets:
    'telnet localhost 4000'. The first person to log in will be made an
-   implementor (level 34) with all powers.
+   implementor (level 54) with all powers.
 
 You may want to read the README.UNIX file since most what is written in it also
 complies to the Amiga Geek Gadgets environment.

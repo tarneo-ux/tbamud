@@ -132,7 +132,7 @@ a crystal potion~
 A crystalline potion sits here.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-13 3 -1 -1
+21 3 -1 -1
 2 200 0 0
 E
 potion crystal~
@@ -144,7 +144,7 @@ a twisted staff~
 A corkscrew wooden staff lies here discarded.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
-13 10 10 10
+21 10 10 10
 10 400 0 0
 E
 staff twisted~
@@ -310,7 +310,7 @@ a white potion~
 A misty-white potion sits here.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-20 19 -1 -1
+33 19 -1 -1
 1 700 0 0
 E
 potion white~
@@ -323,7 +323,7 @@ a bubbling potion~
 Bubbles rise and pop from a potion on the ground.~
 ~
 10 g 0 0 0 a 0 0 0 0 0 0 0
-20 19 20 -1
+33 19 20 -1
 1 210 0 0
 E
 potion bubbling~
@@ -336,7 +336,7 @@ a silver wand~
 A silvery wand rests here.~
 ~
 3 fg 0 0 0 ao 0 0 0 0 0 0 0
-25 1 1 29
+42 1 1 29
 4 300 0 0
 E
 wand silver silvery~

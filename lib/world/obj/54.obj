@@ -552,7 +552,7 @@ a glowing blue vial~
 A glowing blue vial lies here.~
 ~
 10 ag 0 0 0 ao 0 0 0 0 0 0 0
-12 1 3 -1
+20 1 3 -1
 1 800 15 0 0
 E
 vial glowing blue~
@@ -565,7 +565,7 @@ a deep-green potion~
 A deep-green potion lies here.~
 ~
 10 ag 0 0 0 ao 0 0 0 0 0 0 0
-10 15 35 -1
+16 15 35 -1
 1 500 15 0 0
 E
 potion green~
@@ -578,7 +578,7 @@ a crystal clear potion~
 A crystal clear potion lies here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
-10 50 51 35
+16 50 51 35
 1 300 15 0 0
 E
 potion crystal clear~
@@ -591,7 +591,7 @@ an off-white potion~
 An off-white potion lies here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-15 14 16 -1
+25 14 16 -1
 1 800 15 0 0
 E
 potion white~
@@ -604,7 +604,7 @@ a dark blue potion~
 A dark blue potion lies here.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
-10 35 14 -1
+16 35 14 -1
 1 400 15 0 0
 E
 potion dark blue~
@@ -640,7 +640,7 @@ a scroll of recall~
 A scroll of recall lies here.~
 ~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
-12 42 -1 -1
+20 42 -1 -1
 4 200 25 0 0
 #5479
 wand gray silver~
@@ -648,7 +648,7 @@ a gray-silver wand~
 A gray-silver wand lies here.~
 ~
 3 gnop 0 0 0 ao 0 0 0 0 0 0 0
-15 1 1 6
+25 1 1 6
 1 1000 15 0 0
 E
 wand gray silver~
@@ -672,7 +672,7 @@ an oak wand~
 A wand of oak lies here.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-5 1 1 32
+8 1 1 32
 1 500 15 0 0
 #5482
 wand pink~
@@ -680,7 +680,7 @@ a pink wand~
 A pink wand lies here~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-3 1 1 38
+4 1 1 38
 1 500 15 0 0
 #5483
 shears sewing~

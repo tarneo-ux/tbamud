@@ -72,7 +72,7 @@ Object Wear or Wield Example~
 * test trigger
 %echo% actor : %actor%
 wait 10
-if %actor.level% < 34
+if %actor.level% < 54
    %send% %actor% The sword whispers: I will not serve you!
    wait 2
    %echoaround% %actor% The sword exclaims: 'I will not serve those without honor.'

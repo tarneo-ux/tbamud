@@ -17,7 +17,9 @@ end
 Magic User - 15032~
 0 k 10
 ~
-switch %actor.level%
+* These cases were laid out for thirty levels.
+eval spell_level (%actor.level% * 3 + 4) / 5
+switch %spell_level%
   case 1
   case 2
   case 3

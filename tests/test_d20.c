@@ -16,6 +16,7 @@
 extern FILE *logfile;
 
 static struct char_data ch;
+static struct player_special_data player;
 static struct obj_data body, shield, helm, ring, cloak;
 
 static void wear(struct obj_data *obj, int pos, int type, int value)
@@ -35,6 +36,8 @@ void setUp(void)
 {
   logfile = stderr;
   memset(&ch, 0, sizeof(ch));
+  memset(&player, 0, sizeof(player));
+  ch.player_specials = &player;
   memset(&body, 0, sizeof(body));
   memset(&shield, 0, sizeof(shield));
   memset(&helm, 0, sizeof(helm));

@@ -50,7 +50,7 @@ a picture of emily~
 A tattered and faded picture lays on the floor here.~
 ~
 2 0 0 0 0 a 0 0 0 l 0 0 0
-12 1 -1 -1
+20 1 -1 -1
 2 2 0 0
 E
 picture emily tattered faded~
@@ -123,7 +123,7 @@ a journal of the bandit~
 A bandit's journal lays open on the ground here.~
 ~
 2 ch 0 0 0 a 0 0 0 0 0 0 0
-12 2 -1 -1
+20 2 -1 -1
 5 50 5 0
 E
 journal bandit~

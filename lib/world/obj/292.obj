@@ -4,7 +4,7 @@ a white glove~
 There is a small white glove on the ground here.~
 ~
 3 g 0 0 0 aho 0 0 0 0 0 0 0
-30 25 20 1
+50 25 20 1
 1 525 12 0 0
 E
 white glove~
@@ -26,7 +26,7 @@ the book of dragons~
 There is a book here with a scaled cover.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
-18 3 3 26
+30 3 3 26
 10 1000 200 0 0
 E
 book dragons~
@@ -121,7 +121,7 @@ a travel brochure~
 There is a travel brochure here, inviting you to see the sights.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-8 1 1 2
+13 1 1 2
 1 100 10 0 0
 E
 brochure~
@@ -220,7 +220,7 @@ a dusk of basil~
 You see a small dusk of an herb here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-9 1 1 3
+15 1 1 3
 1 500 50 0 0
 #29219
 fern seed~
@@ -228,7 +228,7 @@ a fern seed~
 You see a very tiny seed here.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-4 1 1 29
+6 1 1 29
 1 300 0 0 0
 #29220
 clump hemlock~
@@ -236,7 +236,7 @@ a clump of hemlock~
 There is a clump of hemlock lying on the ground.~
 ~
 3 a 0 0 0 ao 0 0 0 0 0 0 0
-5 1 1 4
+8 1 1 4
 1 400 35 0 0
 #29221
 leaf betony~
@@ -244,7 +244,7 @@ a betony leaf~
 A small bright green leaf lies on the ground.~
 ~
 3 0 0 0 0 ao 0 0 0 0 0 0 0
-7 1 1 38
+11 1 1 38
 1 750 75 0 0
 #29222
 crown elder berries~
@@ -380,7 +380,7 @@ a painting~
 A painting of the goddess of healing hangs here.~
 ~
 3 gk 0 0 0 ao 0 0 0 0 0 0 0
-10 5 5 15
+16 5 5 15
 15 150 30 0 0
 E
 painting art arla~
