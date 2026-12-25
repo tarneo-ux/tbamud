@@ -1382,7 +1382,8 @@ int enter_player_game (struct descriptor_data *d)
   character_list = d->character;
   char_to_room(d->character, load_room);
   load_result = Crash_load(d->character);
-  
+  learn_defenses(d->character);
+
   /* Save the character and their object file */
   save_char(d->character);
   Crash_crashsave(d->character);
