@@ -28,6 +28,7 @@
 #include "modify.h"
 #include "oasis.h"
 #include "prefedit.h"
+#include "remort.h"
 
 /* local file scope variables */
 static int extractions_pending = 0;
@@ -998,6 +999,8 @@ void close_descriptor_editors(struct descriptor_data *d)
     string_abort(d);
   if (IS_IN_OLC(d))
     cleanup_olc(d, STATE(d) == CON_CEDIT ? CLEANUP_CONFIG : CLEANUP_ALL);
+  if (STATE(d) == CON_REMORT)
+    remort_cancel(d);
   clear_pager(d);
 }
 

@@ -28,6 +28,7 @@
 #include "modify.h"
 #include "psionics.h"
 #include "warlock.h"
+#include "remort.h"
 
 
 /* locally defined functions of local (file) scope */
@@ -131,6 +132,7 @@ void list_skills(struct char_data *ch)
       len += ret;
     }
   }
+  list_legacy_magic(ch, buf2, sizeof(buf2), &len);
   if (len >= sizeof(buf2))
     strcpy(buf2 + sizeof(buf2) - strlen(overflow) - 1, overflow); /* strcpy: OK */
 
@@ -175,6 +177,11 @@ SPECIAL(guild)
   }
   if (IS_GIFT(skill_num)) {
     send_to_char(ch, "Gifts are not practiced. Type 'train gifts' to see those you can learn.\r\n");
+    return (TRUE);
+  }
+  if (skill_num > 0 && legacy_level(ch, skill_num) < LVL_IMMORT &&
+      GET_LEVEL(ch) < spell_info[skill_num].min_level[(int) GET_CLASS(ch)]) {
+    send_to_char(ch, "What a legacy gives you needs no practice.\r\n");
     return (TRUE);
   }
   if (skill_num < 1 ||

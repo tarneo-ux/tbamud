@@ -1833,13 +1833,17 @@ FIGHTER   d10      full         Fortitude              weapons and combat feats
 ROGUE     d6       3/4          Reflex                 stealth and sneak attacks
 CLERIC    d8       3/4          Fortitude and Will     healing and protection
 WIZARD    d4       1/2          Will                   spells that hurt
-PSION     d4       1/2          Will                   psionic powers
-MONK      d8       3/4          All three              bare hands and no armor
+
+   These are a little stronger. Only someone who has been to level 50 and begun
+again can choose them. See REMORT.
+
+PSION     d6       1/2          Will                   psionic powers
+MONK      d10      full         All three              bare hands and no armor
 PALADIN   d10      full         Fortitude              smiting evil, and healing
-RANGER    d8       full         Fortitude and Reflex   two weapons and chosen enemies
+RANGER    d10      full         Fortitude and Reflex   two weapons and chosen enemies
 WARLOCK   d6       3/4          Will                   witchfire that never runs out
 
-See also: RACES, FEATS, SKILLS, SPELLS, POWERS, LEVELS
+See also: REMORT, RACES, FEATS, SKILLS, SPELLS, POWERS, LEVELS
 
 #0
 MONK MONKS FLURRY FLURRY-OF-BLOWS
@@ -1847,7 +1851,7 @@ MONK MONKS FLURRY FLURRY-OF-BLOWS
 Monks make weapons of their hands and armor of their calm. They fight best with
 nothing in either hand and nothing heavier than clothes on their back.
 
-Hit die d8, base attack 3/4, all three saves good. Wisdom is their ability, and
+Hit die d10, base attack full, all three saves good. Wisdom is their ability, and
 Strength and Dexterity help.
 
 Skills available to monks: kick, sneak, trip, hide, grapple, disarm
@@ -1857,11 +1861,13 @@ Monks learn these feats by themselves:
 Improved unarmed strike  - Bare hands do 1d6, growing to 2d10 at level 50.
 Flurry of blows          - An extra attack each round with bare hands and no
                            armor, and two from level 28.
-Unarmored grace          - Wisdom adds to armor class without armor or shield.
+Unarmored grace          - Wisdom adds to armor class without armor or shield,
+                           and 1 more every fifth level.
 Stunning fist            - See STUN.
 Combat reflexes, evasion - Level 5.
 Still mind               - Level 8. +2 to resist charms and sleep.
 Fast movement            - Level 8. Moving costs less.
+Ki strike                - Level 10. Wisdom adds to the damage of bare hands.
 Improved trip            - Level 15.
 Wholeness of body        - Level 18. See WHOLENESS.
 Improved evasion         - Level 23.
@@ -1871,13 +1877,13 @@ Diamond soul             - Level 33. Spells often slide off you.
 Quivering palm           - Level 38. See PALM.
 Perfect self             - Level 50. Every blow does you 10 less damage.
 
-See also: CLASSES, STUN, PALM, WHOLENESS, STEP, SKILLS, FEATS
+See also: CLASSES, REMORT, STUN, PALM, WHOLENESS, STEP, SKILLS, FEATS
 #0
-PALADIN PALADINS DIVINE-GRACE
+PALADIN PALADINS DIVINE-GRACE HOLY-STRIKE
 
 Paladins fight for what is good, and good lends them its strength. They must
 stay good. A paladin whose alignment falls below good keeps their skill at arms
-but loses their spells, SMITE, LAY and TURN until they have earned it back.
+but loses their spells, holy strike, SMITE, LAY and TURN until they have earned it back.
 Killing evil creatures raises alignment.
 
 Hit die d10, base attack full, good save Fortitude. Strength and Charisma are
@@ -1891,17 +1897,19 @@ Smite evil       - See SMITE.
 Divine grace     - Level 5. Charisma adds to every saving throw.
 Lay on hands     - Level 5. See LAY.
 Turn undead      - Level 10. See TURN.
+Holy strike      - Level 10. Your weapon does 1d6 more damage to anyone evil, 2d6
+                   from level 28 and 3d6 from level 45.
 
 From level 10 they cast a few spells as well. See SPELLS.
 
-See also: CLASSES, SMITE, LAY, TURN, SPELLS, ALIGNMENT
+See also: CLASSES, REMORT, SMITE, LAY, TURN, SPELLS, ALIGNMENT
 #0
-RANGER RANGERS
+RANGER RANGERS QUARRY
 
 Rangers hunt. They know their enemies, strike with a weapon in each hand, and
 borrow a little magic from the wild.
 
-Hit die d8, base attack full, good saves Fortitude and Reflex. Strength and
+Hit die d10, base attack full, good saves Fortitude and Reflex. Strength and
 Dexterity are their abilities, and Wisdom gives their spells.
 
 Skills available to rangers: track, kick, sneak, hide, bandage, disarm
@@ -1914,6 +1922,8 @@ Rangers learn these feats by themselves:
 
 Two-weapon fighting           - Level 5. See TWO-WEAPON.
 Endurance                     - Level 8.
+Quarry                        - Level 13. You hit everyone better and harder: 1
+                                more to both, 2 from level 25 and 3 at level 50.
 Improved two-weapon fighting  - Level 15.
 Evasion                       - Level 23.
 Greater two-weapon fighting   - Level 28.
@@ -1922,7 +1932,7 @@ The two-weapon feats that come with the class do not work in heavy armor, which
 is any with an armor value above 4. From level 10 rangers cast a few spells. See
 SPELLS.
 
-See also: CLASSES, TWO-WEAPON, FEATS, SPELLS, TRACK
+See also: CLASSES, REMORT, TWO-WEAPON, FEATS, SPELLS, TRACK
 #0
 WARLOCK WARLOCKS PATRONS-WARD
 
@@ -1937,11 +1947,12 @@ Skills available to warlocks: use psionic device, hide, sneak
 
 Witchfire     - Level 1. See WITCHFIRE.
 Gifts         - One at level 1, and another every fifth level. See GIFTS.
-Patron's ward - Level 10. Every blow does you a little less damage.
+Patron's ward - Level 10. Every blow does you 1 less damage, growing to 8 less
+                by level 48.
 
    Start with TRAIN GIFTS at a guildmaster.
 
-See also: CLASSES, WITCHFIRE, GIFTS, TRAIN
+See also: CLASSES, REMORT, WITCHFIRE, GIFTS, TRAIN
 #0
 WITCHFIRE
 
@@ -1977,7 +1988,8 @@ learn now. You get one at level 1 and another every fifth level.
 
 @cFrom level 28@n
    Blinding fire    Witchfire that also blinds.
-   Spreading fire   Witchfire on every enemy near you. Reflex halves.
+   Spreading fire   A thinner fire on every enemy near you. Reflex
+                    halves.
    Unravel          Ends spells and powers.
    Shadow step      Step out of a fight, and through closed doors.
 
@@ -3618,6 +3630,8 @@ Psions    - Psionic feats at levels 1, 13, 25, 38 and 50
 Rogues    - Special abilities or any feat at levels 25, 33, 40 and 48
 Rangers   - Favored enemies at levels 1, 13, 25, 38 and 50
 
+   Those who have remorted can also choose legacies. See LEGACIES.
+
 @cCombat@n
    power attack, cleave, great cleave, combat expertise, dodge, mobility,
    spring attack, combat reflexes, improved initiative, weapon focus, greater
@@ -4885,7 +4899,7 @@ Examples:
 class. A monster is worth 50 times its own level, so that is ten monsters of
 your level. A group shares the experience of a kill.
 
-   Mortals go up to level 50. With each level you gain hit points, mana, power
+   Mortals go up to level 50, and can REMORT there. With each level you gain hit points, mana, power
 points and practices. Along the way come:
 
 @cAttack and saves    @n- grow with two fifths of your level
@@ -6283,9 +6297,9 @@ is 4-20 points damage.
    The question often comes up as to what damage a weapon should inflict. I 
 will attempt to explain. To understand damage you first need to know hitpoints.
 The hit points a player gains come from the hit die of their class: d10 for
-fighters and paladins, d8 for clerics, monks and rangers, d6 for rogues and
-warlocks, and d4 for wizards and psions, plus their Constitution modifier. A weapon in the hands of a strong or skilled player does
-much more than its own dice, so stay close to the damage of the ordinary weapons:
+fighters, paladins, monks and rangers, d8 for clerics, d6 for rogues, warlocks
+and psions, and d4 for wizards, plus their Constitution modifier. A weapon in the
+hands of a strong or skilled player does much more than its own dice, so stay close to the damage of the ordinary weapons:
 1d4 for a dagger, 1d8 for a long sword, 2d6 for a two-handed sword. See
 SPELLS-STOCK for what spells do at each level.
 
@@ -7470,22 +7484,24 @@ Feats, powers and ability points are not practiced. See TRAIN.
 
 See also: SPELLS, SKILLS, LEVELS, TRAIN
 #0
-PSION PSIONS PSIONICS PSIONICIST
+PSION PSIONS PSIONICS PSIONICIST OVERCHANNEL
 
 Psions change the world with their minds alone. They cast no spells. They learn
 psionic powers, and pay for them with power points instead of mana.
 
-Hit die d4, base attack 1/2, good save Will. Intelligence is their ability, and
+Hit die d6, base attack 1/2, good save Will. Intelligence is their ability, and
 makes their powers harder to resist. Wisdom and Constitution give power points.
 
 Psions choose a psionic feat at levels 1, 13, 25, 38 and 50, besides the feats
-that everyone gets.
+that everyone gets. From level 30 they overchannel: they can put 1 more power
+point into one power than others of their level could, 2 more from level 38 and 3
+more from level 45.
 
    Start with TRAIN POWERS at a guildmaster, and MANIFEST what you learn.
 
 Skills available to psions: autohypnosis, psicraft, use psionic device
 
-See also: POWERS, POWER-POINTS, MANIFEST, CONCENTRATE, TRAIN, SKILLS
+See also: REMORT, POWERS, POWER-POINTS, MANIFEST, CONCENTRATE, TRAIN, SKILLS
 #0
 PRAISE REVIEWS RATINGS
 
@@ -8630,6 +8646,66 @@ Examples: @RTSTAT 199, 190-192, 23612-23614@n
 
 See also: RDELETE, VDELETE, TRIG-SET, CONTEXT
 #51
+REMORT REMORTS REMORTING
+
+Usage: remort
+       remort begin
+
+   Level 50 is as far as a mortal can go. You can stay there as you are, or
+remort: begin again at level 1 as a psion, monk, paladin, ranger or warlock.
+These classes are a little stronger than the four a new player can choose, and
+there is no other way into them.
+
+   You keep only your name. Everything you wear and carry is lost for good, and so
+are your gold, your bank account, levels, race, abilities, skills, spells, feats,
+quest points and finished quests. You choose a sex, a race, a class and ability
+scores again. Your password, settings, aliases, mail and house stay.
+
+   REMORT tells you all this, and REMORT BEGIN asks the questions. Type CANCEL to
+any of them to stay as you are. Nothing is lost until you have seen the character
+you will be and typed your name.
+
+   Each time you remort you can choose a legacy, up to three. You can remort as
+often as you reach level 50.
+
+See also: LEGACIES, CLASSES, LEVELS
+#0
+LEGACIES LEGACY ARCANE-LEGACY DIVINE-LEGACY WILD-LEGACY SHADOW-LEGACY WAYFARERS-LEGACY LIVING-LEGACY WAR-LEGACY ENERGY-LEGACY OPEN-MIND-LEGACY
+
+   A legacy is a feat that only someone who has remorted can choose. It gives
+spells or psionic powers to anyone, whatever their class.
+
+@cSpells, used with CAST@n
+   Arcane legacy       magic missile, armor at level 12, dispel magic at 26,
+                       lightning bolt at 30
+   Divine legacy       cure light, bless at level 16, cure critic at 30, remove
+                       poison at 32
+   Wild legacy         infravision, waterwalk at level 10, barkskin at 20, call
+                       lightning at 36
+   Shadow legacy       detect invisibility, invisibility at level 12, sleep at
+                       26, blindness at 30
+   Wayfarer's legacy   create food, create water, word of recall at level 15, fly
+                       at 35
+
+@cPowers, used with MANIFEST@n
+   Living legacy       vigor, biofeedback at level 16, body adjustment at 26
+   War legacy          offensive precognition, defensive precognition at level 10,
+                       demoralize at 20
+   Energy legacy       energy ray, energy missile at level 16, energy bolt at 26
+   Open mind legacy    entangling ectoplasm, sustenance at level 16, touchsight
+                       at 26, dimension door at 36, psionic teleport at 46
+
+   Each time you remort gives you one legacy, up to three. If you want more, choose
+them with the feats that everyone gets. Choose with TRAIN at a guildmaster, such
+as TRAIN ARCANE LEGACY. They are optional: a legacy you do not choose is kept for
+later, but cannot be spent on another feat.
+
+   What a legacy gives needs no practice. It costs mana or power points as usual,
+and works as if you had half your level, unless your class is good at that kind of
+magic anyway.
+
+See also: REMORT, FEATS, SPELLS, POWERS, CAST, MANIFEST
+#0
 REMOVE
 
 Usage: remove <item>
@@ -9883,7 +9959,8 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 ---------------------------------------------------------
 
    Psions learn powers instead, and warlocks learn gifts. See @RHELP POWERS@n and
-@RHELP GIFTS@n. Fighters, rogues and monks cast nothing.
+@RHELP GIFTS@n. Fighters, rogues and monks cast nothing. Someone who has remorted
+can have a few spells whatever their class. See @RHELP LEGACIES@n.
 
    Spells cost mana, and grow stronger with your level. The difficulty to
 resist them comes from your Intelligence, or Wisdom for a cleric, a paladin or a
@@ -12336,7 +12413,7 @@ Tutorial Example Quest Offer - M14  --> Trigger 1 attached to mob 14.
 No Recall - R10                      --> Trigger 1201 attached to room 10.
 
 #51
-TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC IMC
+TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC IMC
 
    Not implemented.
    Translation engine: http://babelfish.yahoo.com/

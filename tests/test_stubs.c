@@ -735,3 +735,44 @@ int similar_class(int chclass) { return chclass; }
 
 __attribute__((weak))
 void affect_to_char(struct char_data *ch, struct affected_type *af) { (void)ch; (void)af; }
+
+/* ------------------------------------------------------------------ */
+/*
+ * The same for code that asks about remorting, without remort.c
+ */
+
+__attribute__((weak))
+int legacies_earned(struct char_data *ch) { (void)ch; return 0; }
+
+__attribute__((weak))
+int magic_known(struct char_data *ch, int num) { (void)ch; (void)num; return 0; }
+
+__attribute__((weak))
+int magic_min_level(struct char_data *ch, int num) { (void)ch; (void)num; return 1; }
+
+__attribute__((weak))
+int magic_caster_level(struct char_data *ch, int num) { (void)num; return GET_LEVEL(ch); }
+
+__attribute__((weak))
+void list_legacy_magic(struct char_data *ch, char *buf, size_t size, size_t *len)
+{ (void)ch; (void)buf; (void)size; (void)len; }
+
+__attribute__((weak))
+int legacy_level(struct char_data *ch, int num) { (void)ch; (void)num; return LVL_IMPL + 1; }
+
+__attribute__((weak)) const char *remort_class_menu = "";
+
+__attribute__((weak))
+bool is_remort_class(int chclass) { (void)chclass; return FALSE; }
+
+__attribute__((weak))
+ACMD(do_remort) { (void)ch; (void)argument; (void)cmd; (void)subcmd; }
+
+__attribute__((weak))
+void remort_parse(struct descriptor_data *d, char *arg) { (void)d; (void)arg; }
+
+__attribute__((weak))
+void remort_cancel(struct descriptor_data *d) { (void)d; }
+
+__attribute__((weak))
+void roll_build(struct char_data *ch) { (void)ch; }

@@ -42,6 +42,7 @@
 #include "classfeat.h"
 #include "warlock.h"
 #include "race.h"
+#include "remort.h"
 #include "train.h"
 
 /* local (file scope) functions */
@@ -284,6 +285,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "receive"  , "rece"    , POS_STANDING, do_not_here , 1, 0 },
   { "recent"   , "recent"  , POS_DEAD    , do_recent   , LVL_IMMORT, 0 },
   { "remove"   , "rem"     , POS_RESTING , do_remove   , 0, 0 },
+  { "remort"   , "remort"  , POS_DEAD    , do_remort   , 0, 0 },
   { "rent"     , "rent"    , POS_STANDING, do_not_here , 1, 0 },
   { "report"   , "repo"    , POS_RESTING , do_report   , 0, 0 },
   { "reroll"   , "rero"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_REROLL },
@@ -1434,10 +1436,10 @@ EVENTFUNC(get_protocols)
 
 /* ----- Buying ability scores during character creation ----- */
 
-static void show_point_buy(struct descriptor_data *d)
+/* Remorting asks the same questions, so abils need not be the character's own. */
+void show_point_buy(struct descriptor_data *d, struct char_ability_data *abils, int which_race)
 {
-  struct char_ability_data *abils = &d->character->real_abils;
-  const struct race_info *race = &race_table[(int) GET_RACE(d->character)];
+  const struct race_info *race = &race_table[which_race];
   int i, score, final;
 
   write_to_output(d, "\r\nYour abilities, bought from %d points:\r\n\r\n"
@@ -1458,9 +1460,9 @@ static void show_point_buy(struct descriptor_data *d)
 }
 
 /* One line of input. TRUE once the player has accepted their scores. */
-static bool parse_point_buy(struct descriptor_data *d, char *arg)
+bool parse_point_buy(struct descriptor_data *d, char *arg, struct char_ability_data *abils,
+                     int race, int chclass)
 {
-  struct char_ability_data *abils = &d->character->real_abils;
   struct char_ability_data trial = *abils;
   char word[MAX_INPUT_LENGTH], number[MAX_INPUT_LENGTH];
   int i, left;
@@ -1468,7 +1470,7 @@ static bool parse_point_buy(struct descriptor_data *d, char *arg)
   two_arguments(arg, word, number);
 
   if (!*word) {
-    show_point_buy(d);
+    show_point_buy(d, abils, race);
     return FALSE;
   }
 
@@ -1490,7 +1492,7 @@ static bool parse_point_buy(struct descriptor_data *d, char *arg)
     }
     *abils = trial;
   } else if (is_abbrev(word, "suggest"))
-    default_abilities(GET_CLASS(d->character), abils);
+    default_abilities(chclass, abils);
   else if (is_abbrev(word, "reset")) {
     for (i = 0; i < NUM_ABILITIES; i++)
       *ability_score(abils, i) = POINT_BUY_MIN;
@@ -1506,7 +1508,7 @@ static bool parse_point_buy(struct descriptor_data *d, char *arg)
     return FALSE;
   }
 
-  show_point_buy(d);
+  show_point_buy(d, abils, race);
   return FALSE;
 }
 
@@ -1854,6 +1856,10 @@ void nanny(struct descriptor_data *d, char *arg)
     if (load_result == CLASS_UNDEFINED) {
       write_to_output(d, "\r\nThat's not a class.\r\nClass: ");
       return;
+    } else if (is_remort_class(load_result)) {
+      write_to_output(d, "\r\nOnly someone who has reached level %d and remorts can be that.\r\nClass: ",
+          REMORT_LEVEL);
+      return;
     } else {
       GET_CLASS(d->character) = load_result;
     }
@@ -1866,13 +1872,18 @@ void nanny(struct descriptor_data *d, char *arg)
     }
     for (load_result = 0; load_result < NUM_ABILITIES; load_result++)
       *ability_score(&d->character->real_abils, load_result) = POINT_BUY_MIN;
-    show_point_buy(d);
+    show_point_buy(d, &d->character->real_abils, GET_RACE(d->character));
     STATE(d) = CON_QABILS;
     break;
 
   case CON_QABILS:
-    if (parse_point_buy(d, arg))
+    if (parse_point_buy(d, arg, &d->character->real_abils, GET_RACE(d->character),
+        GET_CLASS(d->character)))
       finish_new_character(d);
+    break;
+
+  case CON_REMORT:
+    remort_parse(d, arg);
     break;
 
   case CON_RMOTD:		/* read CR after printing motd   */

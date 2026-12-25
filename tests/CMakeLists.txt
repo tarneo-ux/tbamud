@@ -726,6 +726,28 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
             set_property(TARGET test_newclasses APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
         endif()
 
+        # test_remort.c covers the classes and legacies of remort.c.
+        add_mud_test(test_remort
+            ${MUD_SRCDIR}/utils.c
+            ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
+            ${MUD_SRCDIR}/random.c
+            ${MUD_SRCDIR}/constants.c
+            ${MUD_SRCDIR}/class.c
+            ${MUD_SRCDIR}/psionics.c
+            ${MUD_SRCDIR}/spell_parser.c
+            ${MUD_SRCDIR}/warlock.c
+            ${MUD_SRCDIR}/remort.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/test_remort.c
+        )
+        target_compile_options(test_remort PRIVATE -ffunction-sections -fdata-sections)
+        if(APPLE)
+            set_property(TARGET test_remort APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+        else()
+            set_property(TARGET test_remort APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+        endif()
+
         # test_players.c includes players.c to wrap write/flush/close/install calls,
         # with section GC to discard unrelated genolc/players code.
         add_mud_test(test_players

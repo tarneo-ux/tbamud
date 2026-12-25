@@ -127,6 +127,7 @@ int char_base_save(struct char_data *ch, int save);
 int save_bonus(struct char_data *ch, int save);
 int save_bonus_vs(struct char_data *ch, int save, int spellnum);
 int damage_reduction(struct char_data *ch);
+int casting_ability_mod(struct char_data *ch);
 int spell_save_dc(struct char_data *ch, int level);
 int attacks_per_round(struct char_data *ch);
 

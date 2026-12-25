@@ -3837,6 +3837,21 @@ void clear_object(struct obj_data *obj)
   obj->worn_on = -1;
 }
 
+void roll_build(struct char_data *ch)
+{
+  /* Bias the height and weight of the character depending on what gender
+   * they have chosen. While it is possible to have a tall, heavy female it's
+   * not as likely as a male. Height is in centimeters. Weight is in pounds.
+   * The only place they're ever printed (in stock code) is SPELL_IDENTIFY. */
+  if (GET_SEX(ch) == SEX_MALE) {
+    GET_WEIGHT(ch) = rand_number(120, 180);
+    GET_HEIGHT(ch) = rand_number(160, 200); /* 5'4" - 6'8" */
+  } else {
+    GET_WEIGHT(ch) = rand_number(100, 160);
+    GET_HEIGHT(ch) = rand_number(150, 180); /* 5'0" - 6'0" */
+  }
+}
+
 /* Called during character creation after picking character class (and then
  * never again for that character). */
 void init_char(struct char_data *ch)
@@ -3876,17 +3891,7 @@ void init_char(struct char_data *ch)
   ch->player.time.logon = time(0);
   ch->player.time.played = 0;
 
-  /* Bias the height and weight of the character depending on what gender
-   * they have chosen. While it is possible to have a tall, heavy female it's
-   * not as likely as a male. Height is in centimeters. Weight is in pounds.
-   * The only place they're ever printed (in stock code) is SPELL_IDENTIFY. */
-  if (GET_SEX(ch) == SEX_MALE) {
-    GET_WEIGHT(ch) = rand_number(120, 180);
-    GET_HEIGHT(ch) = rand_number(160, 200); /* 5'4" - 6'8" */
-  } else {
-    GET_WEIGHT(ch) = rand_number(100, 160);
-    GET_HEIGHT(ch) = rand_number(150, 180); /* 5'0" - 6'0" */
-  }
+  roll_build(ch);
 
   if ((i = get_ptable_by_name(GET_NAME(ch))) != -1)
     player_table[i].id = GET_IDNUM(ch) = ++top_idnum;

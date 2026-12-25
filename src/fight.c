@@ -1350,6 +1350,9 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
     if (sneak && has_feat(ch, FEAT_SNEAK_ATTACK))
       dam += extra_dice(sneak_attack_dice(ch), "sneak attack", shown.damage_dice,
           sizeof(shown.damage_dice));
+    if (IS_EVIL(victim) && holy_strike_dice(ch))
+      dam += extra_dice(holy_strike_dice(ch), "holy strike", shown.damage_dice,
+          sizeof(shown.damage_dice));
     if (has_feat(ch, FEAT_PSIONIC_WEAPON) && spend_focus(ch, FOCUS_WEAPON))
       dam += extra_dice(has_feat(ch, FEAT_GREATER_PSIONIC_WEAPON) ? 4 : 2, "psionic weapon",
           shown.damage_dice, sizeof(shown.damage_dice));

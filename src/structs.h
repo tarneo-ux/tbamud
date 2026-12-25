@@ -349,6 +349,7 @@
 #define CON_GET_PROTOCOL 32 /**< Used at log-in while attempting to get protocols > */
 #define CON_QABILS       33 /**< Buy ability scores */
 #define CON_QRACE        34 /**< Choose character race */
+#define CON_REMORT       35 /**< In the game, choosing what to remort as */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
@@ -1012,6 +1013,7 @@ struct player_special_data_saved
   byte skills[MAX_SKILLS+1]; /**< Character skills, spells and powers. */
   byte feats[MAX_FEATS+1]; /**< Times each feat was chosen. Class feats are not here. */
   byte ability_raises;    /**< Ability points taken for levels gained */
+  byte remorts;           /**< Times begun again at level 1 */
   int wimp_level;         /**< Below this # of hit points, flee! */
   byte freeze_level;      /**< Level of god who froze char, if any */
   sh_int invis_level;     /**< level of invisibility */
@@ -1188,6 +1190,7 @@ struct descriptor_data
   struct descriptor_data *snoop_by; /**< And who is snooping this char	*/
   struct descriptor_data *next;     /**< link to next descriptor		*/
   struct oasis_olc_data *olc;       /**< OLC info */
+  struct remort_choice *remort;     /**< Choices made so far in CON_REMORT */
   zone_vnum zdelete_zone;   /**< zone zdelete reported, awaiting confirmation */
   int zdelete_armed;        /**< and whether that report is still standing */
   protocol_t *pProtocol;    /**< Kavir plugin */

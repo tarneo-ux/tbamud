@@ -27,6 +27,7 @@
 #include "feats.h"
 #include "race.h"
 #include "psionics.h"
+#include "remort.h"
 
 #define VICT   (TAR_CHAR_ROOM | TAR_FIGHT_VICT)
 #define SELF_ONLY  (TAR_CHAR_ROOM | TAR_SELF_ONLY)
@@ -191,6 +192,15 @@ int power_min_level(int level)
   return level <= 1 ? 1 : (power_cost(level) * 5 + 1) / 2;
 }
 
+/* The most points ch can put into a power: one for each SRD level, and a few
+ * more for a psion who has learned to overchannel. */
+int power_limit(struct char_data *ch, int num)
+{
+  int e = effective_level(magic_caster_level(ch, num));
+
+  return e + (has_feat(ch, FEAT_OVERCHANNEL) ? (e - 9) / 3 : 0);
+}
+
 /* How many powers a psion may know, from the SRD's table. */
 int powers_earned(struct char_data *ch)
 {
@@ -229,11 +239,12 @@ int psp_per_level(struct char_data *ch)
 }
 
 /* The SRD's 10 + power level + Intelligence, and one more for every 2 points
- * put into a power that does damage. Anyone but a psion is using an object,
- * which knows only as much as it must. */
+ * put into a power that does damage. Someone who has a power from a legacy uses
+ * whatever ability their own magic does. An object knows only as much as it
+ * must. */
 int powers_save_dc(struct char_data *ch, const struct power_info *power, int points)
 {
-  int ability = IS_PSION(ch) ? ability_mod(GET_INT(ch)) : power->level / 2;
+  int ability = (IS_PSION(ch) || manifesting.points > 0) ? casting_ability_mod(ch) : power->level / 2;
 
   return 10 + power->level + ability + manifesting.dc_bonus +
          MAX(0, points - power_cost(power->level)) / 2;
@@ -786,11 +797,11 @@ ACMD(do_manifest)
   extra = take_augment(rest);
 
   for (num = FIRST_POWER; num <= LAST_POWER; num++)
-    if (GET_SKILL(ch, num) && !str_cmp(name, power_table[num - FIRST_POWER].name))
+    if (magic_known(ch, num) && !str_cmp(name, power_table[num - FIRST_POWER].name))
       break;
   if (num > LAST_POWER)
     for (num = FIRST_POWER; num <= LAST_POWER; num++)
-      if (GET_SKILL(ch, num) && *name && is_abbrev(name, power_table[num - FIRST_POWER].name))
+      if (magic_known(ch, num) && *name && is_abbrev(name, power_table[num - FIRST_POWER].name))
         break;
   if (num > LAST_POWER) {
     num = find_skill_num(name);
@@ -821,7 +832,7 @@ ACMD(do_manifest)
   }
 
   /* No power can use more points than its manifester has levels. */
-  limit = effective_level(GET_LEVEL(ch));
+  limit = power_limit(ch, num);
   cost = power_cost(power->level);
   if (extra && !power->aug_cost) {
     send_to_char(ch, "More power points would not make that any stronger.\r\n");
@@ -892,7 +903,7 @@ ACMD(do_manifest)
   while (times-- > 0) {
     if (DEAD(ch) || (tch && (DEAD(tch) || IN_ROOM(tch) != IN_ROOM(ch))))
       break;
-    if (call_magic(ch, tch, tobj, num, GET_LEVEL(ch), CAST_SPELL) <= 0)
+    if (call_magic(ch, tch, tobj, num, magic_caster_level(ch, num), CAST_SPELL) <= 0)
       break;
   }
   end_rescue_action();
@@ -982,7 +993,7 @@ ACMD(do_powers)
   const struct power_info *power;
   char buf[MAX_STRING_LENGTH];
   size_t len = 0;
-  int i, limit, num;
+  int i, num, limit = 0;
 
   if (IS_NPC(ch))
     return;
@@ -1000,19 +1011,22 @@ ACMD(do_powers)
     return;
   }
 
-  limit = effective_level(GET_LEVEL(ch));
-  len += snprintf(buf + len, sizeof(buf) - len,
-      "You have %d of %d power points, and can put %d into one power.%s\r\n",
-      GET_PSP(ch), GET_MAX_PSP(ch), limit, PSI_FOCUS(ch) ? " You are focused." : "");
-  if (powers_known(ch) == 0)
+  for (num = FIRST_POWER; num <= LAST_POWER; num++)
+    if (magic_known(ch, num))
+      limit = MAX(limit, power_limit(ch, num));
+
+  len += snprintf(buf + len, sizeof(buf) - len, "You have %d of %d power points", GET_PSP(ch), GET_MAX_PSP(ch));
+  if (limit)
+    len += snprintf(buf + len, sizeof(buf) - len, ", and can put %d into one power", limit);
+  len += snprintf(buf + len, sizeof(buf) - len, ".%s\r\n", PSI_FOCUS(ch) ? " You are focused." : "");
+  for (i = 0; i < NUM_POWERS && len < sizeof(buf); i++) {
+    power = &power_table[i];
+    if (magic_known(ch, power->num))
+      len += snprintf(buf + len, sizeof(buf) - len, "%2d pp  %-26s %s\r\n",
+          power_cost(power->level), power->name, power->summary);
+  }
+  if (!limit)
     len += snprintf(buf + len, sizeof(buf) - len, "You know no powers.\r\n");
-  else
-    for (i = 0; i < NUM_POWERS && len < sizeof(buf); i++) {
-      power = &power_table[i];
-      if (GET_SKILL(ch, power->num))
-        len += snprintf(buf + len, sizeof(buf) - len, "%2d pp  %-26s %s\r\n",
-            power_cost(power->level), power->name, power->summary);
-    }
   if (powers_unspent(ch) && len < sizeof(buf))
     snprintf(buf + len, sizeof(buf) - len,
         "You can learn %d more. See 'train powers' at a guildmaster.\r\n", powers_unspent(ch));

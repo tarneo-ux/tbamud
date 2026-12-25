@@ -658,6 +658,8 @@ do                                                              \
 /** How many times ch chose feat i. has_feat() is what to ask in rules code. */
 #define GET_FEAT(ch, i)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.feats[i]))
 /** Ability points ch has taken for levels gained. */
+/** Times ch has begun again at level 1. See remort.c. */
+#define GET_REMORTS(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remorts))
 #define GET_ABILITY_RAISES(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.ability_raises))
 /** Attack bonus ch is trading for damage, and for armor class. */
 #define GET_POWER_ATTACK(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->power_attack))
@@ -733,7 +735,7 @@ int max_load(int strength);
 #define IS_IN_OLC(d)   ((STATE(d) >= FIRST_OLC_STATE) && (STATE(d) <= LAST_OLC_STATE))
 
 /** Defines whether d is playing or not. */
-#define IS_PLAYING(d)   (IS_IN_OLC(d) || STATE(d) == CON_PLAYING)
+#define IS_PLAYING(d)   (IS_IN_OLC(d) || STATE(d) == CON_PLAYING || STATE(d) == CON_REMORT)
 
 /** Defines if it is ok to send a message to ch. */
 #define SENDOK(ch)	(((ch)->desc || SCRIPT_CHECK((ch), MTRIG_ACT)) && \

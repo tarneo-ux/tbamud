@@ -342,6 +342,7 @@ int load_char(const char *name, struct char_data *ch)
     for (i = 0; i <= MAX_FEATS; i++)
       GET_FEAT(ch, i) = PFDEF_FEAT;
     GET_ABILITY_RAISES(ch) = PFDEF_ABILITYRAISES;
+    GET_REMORTS(ch) = PFDEF_REMORTS;
     GET_RACE(ch) = PFDEF_RACE;
     GET_SEX(ch) = PFDEF_SEX;
     GET_CLASS(ch) = PFDEF_CLASS;
@@ -565,6 +566,7 @@ int load_char(const char *name, struct char_data *ch)
 	         GET_RACE(ch) = PFDEF_RACE;
 	       }
 	     }
+	else if (!strcmp(tag, "Rmrt"))	GET_REMORTS(ch)		= MAX(0, MIN(100, atoi(line)));
 	else if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
 	break;
 
@@ -914,6 +916,8 @@ void save_char(struct char_data * ch)
   /* Save feats, and the ability points already spent. */
   if (GET_ABILITY_RAISES(ch) != PFDEF_ABILITYRAISES)
     fprintf(fl, "AbRs: %d\n", GET_ABILITY_RAISES(ch));
+  if (GET_REMORTS(ch) != PFDEF_REMORTS)
+    fprintf(fl, "Rmrt: %d\n", GET_REMORTS(ch));
   for (i = 1; i < NUM_FEATS && !GET_FEAT(ch, i); i++)
     ;
   if (i < NUM_FEATS) {

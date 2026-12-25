@@ -18,6 +18,7 @@
 #include "d20.h"
 #include "feats.h"
 #include "race.h"
+#include "remort.h"
 
 #define CB(chclass)  (1 << (chclass))
 #define WIZ          CB(CLASS_MAGIC_USER)
@@ -39,10 +40,11 @@
 #define ROGUE    FEAT_TYPE_ROGUE
 #define RANGERF  FEAT_TYPE_RANGER
 #define CLASSF   FEAT_TYPE_CLASS
+#define LEGACY   FEAT_TYPE_LEGACY
 
 const char *feat_type_names[] = {
   "Combat", "General", "Magic", "Psionic", "Rogue special abilities",
-  "Ranger favored enemies", "Class features", "\n"
+  "Ranger favored enemies", "Class features", "Legacy", "\n"
 };
 
 const char *meta_names[] = {
@@ -266,7 +268,35 @@ const struct feat_info feat_table[NUM_FEATS] = {
   { "witchfire", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "'witchfire': a blast you can throw all day; stronger with level" },
   { "patron's ward", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "damage reduction 1, and 1 more every tenth level" },
+    "damage reduction 1, growing to 8 at level 50" },
+
+  { "ki strike", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "your Wisdom adds to the damage of your bare hands" },
+  { "holy strike", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "1d6 more damage to anyone evil, 2d6 from level 28 and 3d6 from 45" },
+  { "quarry", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "+1 attack and damage against everyone, growing to +3 at level 50" },
+  { "overchannel", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "you can put more points into one power: 1 more, growing to 3 at level 45" },
+
+  { "arcane legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells: magic missile, armor at level 12, dispel magic at 26, lightning bolt at 30" },
+  { "divine legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells: cure light, bless at level 16, cure critic at 30, remove poison at 32" },
+  { "wild legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells: infravision, waterwalk at level 10, barkskin at 20, call lightning at 36" },
+  { "shadow legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells: detect invisibility, invisibility at level 12, sleep at 26, blindness at 30" },
+  { "wayfarer's legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells: create food, create water, word of recall at level 15, fly at 35" },
+  { "living legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "powers: vigor, biofeedback at level 16, body adjustment at 26" },
+  { "war legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "powers: offensive precognition, defensive precognition at level 10, demoralize at 20" },
+  { "energy legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "powers: energy ray, energy missile at level 16, energy bolt at 26" },
+  { "open mind legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "powers: entangling ectoplasm, sustenance at 16, touchsight at 26, dimension door at 36, psionic teleport at 46" },
 };
 
 /* The dice a rogue's sneak attack adds: one at first level and another every
@@ -274,6 +304,22 @@ const struct feat_info feat_table[NUM_FEATS] = {
 int sneak_attack_dice(struct char_data *ch)
 {
   return IS_THIEF(ch) ? (effective_level(GET_LEVEL(ch)) + 1) / 2 : 0;
+}
+
+/* The dice a paladin's blows add against evil. */
+int holy_strike_dice(struct char_data *ch)
+{
+  if (!has_feat(ch, FEAT_HOLY_STRIKE) || paladin_fallen(ch))
+    return 0;
+
+  return 1 + (GET_LEVEL(ch) >= 28) + (GET_LEVEL(ch) >= 45);
+}
+
+/* What a ranger's eye for prey adds to every attack and every hit. It grows
+ * with the choice of favored enemies. */
+int quarry_bonus(struct char_data *ch)
+{
+  return has_feat(ch, FEAT_QUARRY) ? (favored_enemy_step(GET_LEVEL(ch)) + 1) / 2 : 0;
 }
 
 /* What a class gives at a level and what it is, on the 50-level scale: the
@@ -291,6 +337,7 @@ static const struct { int chclass, feat, level; } class_feats[] = {
   { CLASS_MONK,    FEAT_EVASION,                 5 },
   { CLASS_MONK,    FEAT_STILL_MIND,              8 },
   { CLASS_MONK,    FEAT_FAST_MOVEMENT,           8 },
+  { CLASS_MONK,    FEAT_KI_STRIKE,              10 },
   { CLASS_MONK,    FEAT_IMPROVED_TRIP,          15 },
   { CLASS_MONK,    FEAT_WHOLENESS,              18 },
   { CLASS_MONK,    FEAT_IMPROVED_EVASION,       23 },
@@ -304,12 +351,16 @@ static const struct { int chclass, feat, level; } class_feats[] = {
   { CLASS_PALADIN, FEAT_DIVINE_GRACE,            5 },
   { CLASS_PALADIN, FEAT_LAY_ON_HANDS,            5 },
   { CLASS_PALADIN, FEAT_TURN_UNDEAD,            10 },
+  { CLASS_PALADIN, FEAT_HOLY_STRIKE,            10 },
 
   { CLASS_RANGER,  FEAT_TWO_WEAPON,              5 },
   { CLASS_RANGER,  FEAT_ENDURANCE,               8 },
+  { CLASS_RANGER,  FEAT_QUARRY,                 13 },
   { CLASS_RANGER,  FEAT_IMPROVED_TWO_WEAPON,    15 },
   { CLASS_RANGER,  FEAT_EVASION,                23 },
   { CLASS_RANGER,  FEAT_GREATER_TWO_WEAPON,     28 },
+
+  { CLASS_PSION,   FEAT_OVERCHANNEL,            30 },
 
   { CLASS_WARLOCK, FEAT_WITCHFIRE,               1 },
   { CLASS_WARLOCK, FEAT_PATRONS_WARD,           10 },
@@ -473,19 +524,25 @@ int feats_chosen(struct char_data *ch)
 
 int feats_unspent(struct char_data *ch)
 {
-  return MAX(0, general_feats_earned(ch) + bonus_feats_earned(ch) - feats_chosen(ch));
+  return MAX(0, general_feats_earned(ch) + bonus_feats_earned(ch) + legacies_earned(ch) -
+      feats_chosen(ch));
 }
 
 /* Would ch's choices still fit in what they have earned with one more feat?
  * General feats can go on anything but a rogue's special abilities and a
- * ranger's favored enemies, bonus feats only on the class's own list, and nobody has to say which is which. */
+ * ranger's favored enemies, bonus feats only on the class's own list, and what
+ * remorting gives only on legacies. Nobody has to say which is which. */
 static bool feat_fits(struct char_data *ch, int feat)
 {
   int general = general_feats_earned(ch), bonus = bonus_feats_earned(ch);
-  int i, count, total = 0, general_only = 0, bonus_only = 0;
+  int i, count, total = 0, general_only = 0, bonus_only = 0, legacies = 0;
 
   for (i = 1; i < NUM_FEATS; i++) {
     count = GET_FEAT(ch, i) + (i == feat);
+    if (feat_table[i].type == LEGACY) {
+      legacies += count;
+      continue;
+    }
     total += count;
     if (!bonus_feat_for(ch, i))
       general_only += count;
@@ -493,7 +550,10 @@ static bool feat_fits(struct char_data *ch, int feat)
       bonus_only += count;
   }
 
-  return total <= general + bonus && general_only <= general && bonus_only <= bonus;
+  /* The legacies that remorting did not pay for. */
+  general -= MAX(0, legacies - legacies_earned(ch));
+
+  return general >= 0 && total <= general + bonus && general_only <= general && bonus_only <= bonus;
 }
 
 /* The SRD level at which ch casts, for a feat that asks for one. A warlock
@@ -526,6 +586,8 @@ void feat_requirements(int feat, char *buf, size_t size)
       len += snprintf(buf + len, size - len, __VA_ARGS__); \
   } while (0)
 
+  if (info->type == LEGACY)
+    ADD("to have remorted");
   if (info->score)
     ADD("%s %d", ability_names[info->ability], info->score);
   if (info->bab)
@@ -558,6 +620,8 @@ static bool meets_requirements(struct char_data *ch, int feat)
   if (info->bab && char_base_attack(ch) < info->bab)
     return FALSE;
   if (info->chclass >= 0 && GET_CLASS(ch) != info->chclass)
+    return FALSE;
+  if (info->type == LEGACY && GET_REMORTS(ch) < 1)
     return FALSE;
   if (info->chclass == NEEDS_CASTER)
     e = feat_caster_level(ch, feat);
@@ -611,7 +675,7 @@ bool can_choose_feat(struct char_data *ch, int feat, char *why, size_t size)
       snprintf(why, size, "%s", feat_table[feat].type == ROGUE ?
           "You have no special abilities left to choose." : feat_table[feat].type == RANGERF ?
           "You have no favored enemies left to choose." :
-          "You only have bonus feats left, and that is not one of them.");
+          "What you have left to choose cannot be spent on that.");
     return FALSE;
   }
 

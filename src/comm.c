@@ -84,6 +84,7 @@
 #include "class.h" /* for level_exp, in the MSDP experience variables */
 #include "mud_event.h"
 #include "d20.h"
+#include "remort.h"
 
 #ifndef INVALID_SOCKET
 #define INVALID_SOCKET (-1)
@@ -2225,6 +2226,9 @@ void close_socket(struct descriptor_data *d)
 
   if (d->str && ibt_abort_write(d->str))
     d->str = NULL;
+
+  /* Before the character is saved: this takes a flag off them. */
+  remort_cancel(d);
 
   if (d->character) {
     /* If we're switched, this resets the mobile taken. */

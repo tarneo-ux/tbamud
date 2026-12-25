@@ -328,6 +328,7 @@ const char *connected_types[] = {
   "Protocol Detection",
   "Buying abilities",
   "Select race",
+  "Remorting",
   "\n"
 };
 

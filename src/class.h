@@ -24,6 +24,7 @@ int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
 int parse_class(char arg);
 int parse_class_name(const char *arg);
+bool is_remort_class(int chclass);
 int similar_class(int chclass);
 int practices_per_level(struct char_data *ch);
 void show_unspent(struct char_data *ch);
@@ -35,6 +36,7 @@ const char *title_male(int chclass, int level);
 extern const char *class_abbrevs[];
 extern const char *pc_class_types[];
 extern const char *class_menu;
+extern const char *remort_class_menu;
 extern int prac_params[][NUM_CLASSES];
 extern struct guild_info_type guild_info[];
 
