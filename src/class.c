@@ -102,7 +102,7 @@ int parse_class(char arg)
   }
 }
 
-/* Only someone who begins again can choose these, and they are a little
+/* Only someone who begins again can choose these, and they are
  * stronger than the rest. */
 bool is_remort_class(int chclass)
 {

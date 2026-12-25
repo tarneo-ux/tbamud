@@ -118,7 +118,7 @@
 #define FEAT_WITCHFIRE               99
 #define FEAT_PATRONS_WARD           100
 
-/* What sets the remort classes a little above the others. The numbers are saved
+/* What sets the remort classes above the others. The numbers are saved
  * in player files, so add new feats after the last. */
 #define FEAT_KI_STRIKE              101
 #define FEAT_HOLY_STRIKE            102
@@ -207,7 +207,7 @@ int ability_raises_unspent(struct char_data *ch);
 
 int favored_enemy_step(int level);
 int sneak_attack_dice(struct char_data *ch);
-int holy_strike_dice(struct char_data *ch);
+int holy_strike_dice(struct char_data *ch, struct char_data *victim);
 int quarry_bonus(struct char_data *ch);
 int feat_skill_bonus(struct char_data *ch, int skill);
 int skill_chance(struct char_data *ch, int skill);

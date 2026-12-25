@@ -27,6 +27,7 @@
 #include "dg_scripts.h"
 #include "feats.h"
 #include "fight.h"
+#include "house.h"
 #include "mud_event.h"
 #include "psionics.h"
 #include "quest.h"
@@ -171,7 +172,8 @@ void list_legacy_magic(struct char_data *ch, char *buf, size_t size, size_t *len
  * The change itself
  * ------------------------------------------------------------------------ */
 
-/* Everything ch has with them, and all their money. */
+/* Everything ch has with them or keeps in a house, the house itself, and all
+ * their money. */
 static void take_belongings(struct char_data *ch)
 {
   int i;
@@ -181,6 +183,7 @@ static void take_belongings(struct char_data *ch)
       extract_obj(unequip_char(ch, i));
   while (ch->carrying)
     extract_obj(ch->carrying);
+  House_clear_owned(GET_IDNUM(ch));
 
   GET_GOLD(ch) = 0;
   GET_BANK_GOLD(ch) = 0;
@@ -341,6 +344,7 @@ static void show_warning(struct char_data *ch)
       "cannot choose.\r\n\r\n"
       "\tRYou keep only your name.\tn You lose, for good:\r\n\r\n"
       "  - everything you wear and carry, and all your gold, bank included\r\n"
+      "  - your house, if you have one, and everything in it\r\n"
       "  - your levels, skills, spells, powers and feats\r\n"
       "  - your race, class, ability scores, title and description\r\n"
       "  - your quest points, and every quest you have done\r\n\r\n"
@@ -387,9 +391,10 @@ static void ask_confirmation(struct descriptor_data *d)
         *ability_score(&choice->abils, i) + race->ability[i]);
   write_to_output(d,
       ".\r\n\r\n\tRTHIS CANNOT BE UNDONE.\tn You will lose your level %d %s, everything you wear and\r\n"
-      "carry, and %d gold in hand and %d in the bank. Only your name stays.\r\n\r\n"
+      "carry, and %d gold in hand and %d in the bank.%s Only your name stays.\r\n\r\n"
       "Type your name to go through with it, or 'cancel' to stay as you are: ",
-      GET_LEVEL(ch), pc_class_types[(int) GET_CLASS(ch)], GET_GOLD(ch), GET_BANK_GOLD(ch));
+      GET_LEVEL(ch), pc_class_types[(int) GET_CLASS(ch)], GET_GOLD(ch), GET_BANK_GOLD(ch),
+      House_count_owned(GET_IDNUM(ch)) ? "\r\n\tRYour house and everything in it will be gone too.\tn" : "");
 }
 
 /* One line of input from someone in the dialog. */

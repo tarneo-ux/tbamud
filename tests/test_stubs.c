@@ -783,3 +783,9 @@ void remort_cancel(struct descriptor_data *d) { (void)d; }
 
 __attribute__((weak))
 void roll_build(struct char_data *ch) { (void)ch; }
+
+__attribute__((weak))
+int House_count_owned(long owner) { (void)owner; return 0; }
+
+__attribute__((weak))
+void House_clear_owned(long owner) { (void)owner; }

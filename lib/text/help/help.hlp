@@ -1834,14 +1834,14 @@ ROGUE     d6       3/4          Reflex                 stealth and sneak attacks
 CLERIC    d8       3/4          Fortitude and Will     healing and protection
 WIZARD    d4       1/2          Will                   spells that hurt
 
-   These are a little stronger. Only someone who has been to level 50 and begun
+   These are stronger. Only someone who has been to level 50 and begun
 again can choose them. See REMORT.
 
-PSION     d6       1/2          Will                   psionic powers
-MONK      d10      full         All three              bare hands and no armor
-PALADIN   d10      full         Fortitude              smiting evil, and healing
-RANGER    d10      full         Fortitude and Reflex   two weapons and chosen enemies
-WARLOCK   d6       3/4          Will                   witchfire that never runs out
+PSION     d8       1/2          Will                   psionic powers
+MONK      d12      full         All three              bare hands and no armor
+PALADIN   d12      full         Fortitude              smiting evil, and healing
+RANGER    d12      full         Fortitude and Reflex   two weapons and chosen enemies
+WARLOCK   d8       3/4          Will                   witchfire that never runs out
 
 See also: REMORT, RACES, FEATS, SKILLS, SPELLS, POWERS, LEVELS
 
@@ -1851,7 +1851,7 @@ MONK MONKS FLURRY FLURRY-OF-BLOWS
 Monks make weapons of their hands and armor of their calm. They fight best with
 nothing in either hand and nothing heavier than clothes on their back.
 
-Hit die d10, base attack full, all three saves good. Wisdom is their ability, and
+Hit die d12, base attack full, all three saves good. Wisdom is their ability, and
 Strength and Dexterity help.
 
 Skills available to monks: kick, sneak, trip, hide, grapple, disarm
@@ -1867,7 +1867,8 @@ Stunning fist            - See STUN.
 Combat reflexes, evasion - Level 5.
 Still mind               - Level 8. +2 to resist charms and sleep.
 Fast movement            - Level 8. Moving costs less.
-Ki strike                - Level 10. Wisdom adds to the damage of bare hands.
+Ki strike                - Wisdom adds to the damage of bare hands, and more with
+                           level: 15 more at level 50.
 Improved trip            - Level 15.
 Wholeness of body        - Level 18. See WHOLENESS.
 Improved evasion         - Level 23.
@@ -1886,7 +1887,7 @@ stay good. A paladin whose alignment falls below good keeps their skill at arms
 but loses their spells, holy strike, SMITE, LAY and TURN until they have earned it back.
 Killing evil creatures raises alignment.
 
-Hit die d10, base attack full, good save Fortitude. Strength and Charisma are
+Hit die d12, base attack full, good save Fortitude. Strength and Charisma are
 their abilities, and Wisdom gives their spells.
 
 Skills available to paladins: rescue, kick, bandage, bash
@@ -1897,8 +1898,8 @@ Smite evil       - See SMITE.
 Divine grace     - Level 5. Charisma adds to every saving throw.
 Lay on hands     - Level 5. See LAY.
 Turn undead      - Level 10. See TURN.
-Holy strike      - Level 10. Your weapon does 1d6 more damage to anyone evil, 2d6
-                   from level 28 and 3d6 from level 45.
+Holy strike      - Your weapon does 1d6 more damage, growing to 7d6 at level 45.
+                   Anyone good takes half as many dice.
 
 From level 10 they cast a few spells as well. See SPELLS.
 
@@ -1909,7 +1910,7 @@ RANGER RANGERS QUARRY
 Rangers hunt. They know their enemies, strike with a weapon in each hand, and
 borrow a little magic from the wild.
 
-Hit die d10, base attack full, good saves Fortitude and Reflex. Strength and
+Hit die d12, base attack full, good saves Fortitude and Reflex. Strength and
 Dexterity are their abilities, and Wisdom gives their spells.
 
 Skills available to rangers: track, kick, sneak, hide, bandage, disarm
@@ -1922,8 +1923,8 @@ Rangers learn these feats by themselves:
 
 Two-weapon fighting           - Level 5. See TWO-WEAPON.
 Endurance                     - Level 8.
-Quarry                        - Level 13. You hit everyone better and harder: 1
-                                more to both, 2 from level 25 and 3 at level 50.
+Quarry                        - You hit everyone better and harder: 1 more to
+                                both, growing to 7 more at level 45.
 Improved two-weapon fighting  - Level 15.
 Evasion                       - Level 23.
 Greater two-weapon fighting   - Level 28.
@@ -1940,7 +1941,7 @@ Something old and patient has lent a warlock a little of its fire, and never
 asks for it back. Warlocks have no spells and need no mana. They throw witchfire
 as often as they like, and learn a few gifts that they can use just as freely.
 
-Hit die d6, base attack 3/4, good save Will. Charisma is their ability. It makes
+Hit die d8, base attack 3/4, good save Will. Charisma is their ability. It makes
 witchfire burn hotter and their gifts harder to resist.
 
 Skills available to warlocks: use psionic device, hide, sneak
@@ -6298,8 +6299,8 @@ is 4-20 points damage.
    The question often comes up as to what damage a weapon should inflict. I 
 will attempt to explain. To understand damage you first need to know hitpoints.
 The hit points a player gains come from the hit die of their class: d10 for
-fighters, paladins, monks and rangers, d8 for clerics, d6 for rogues, warlocks
-and psions, and d4 for wizards, plus their Constitution modifier. A weapon in the
+fighters, d12 for paladins, monks and rangers, d8 for clerics, warlocks and
+psions, d6 for rogues, and d4 for wizards, plus their Constitution modifier. A weapon in the
 hands of a strong or skilled player does much more than its own dice, so stay close to the damage of the ordinary weapons:
 1d4 for a dagger, 1d8 for a long sword, 2d6 for a two-handed sword. See
 SPELLS-STOCK for what spells do at each level.
@@ -7241,7 +7242,7 @@ See also: MANIFEST, POWER-POINTS, PSION, TRAIN
 POWER-POINTS PSP PSIONIC-POINTS
 
    Power points pay for psionic powers. Everyone has some, and only psions have
-many. Each level gives a psion 4 and anyone else 1, and as many more as your
+many. Each level gives a psion 5 and anyone else 1, and as many more as your
 Wisdom and Constitution modifiers together. The Psionic Talent feat adds to them.
 
    They come back with time, faster while you rest or sleep, like mana.
@@ -7511,13 +7512,12 @@ PSION PSIONS PSIONICS PSIONICIST OVERCHANNEL
 Psions change the world with their minds alone. They cast no spells. They learn
 psionic powers, and pay for them with power points instead of mana.
 
-Hit die d6, base attack 1/2, good save Will. Intelligence is their ability, and
+Hit die d8, base attack 1/2, good save Will. Intelligence is their ability, and
 makes their powers harder to resist. Wisdom and Constitution give power points.
 
 Psions choose a psionic feat at levels 1, 13, 25, 38 and 50, besides the feats
-that everyone gets. From level 30 they overchannel: they can put 1 more power
-point into one power than others of their level could, 2 more from level 38 and 3
-more from level 45.
+that everyone gets. They also overchannel: they can put 1 more power point
+into one power than others of their level could, growing to 5 more at level 50.
 
    Start with TRAIN POWERS at a guildmaster, and MANIFEST what you learn.
 
@@ -8675,13 +8675,14 @@ Usage: remort
 
    Level 50 is as far as a mortal can go. You can stay there as you are, or
 remort: begin again at level 1 as a psion, monk, paladin, ranger or warlock.
-These classes are a little stronger than the four a new player can choose, and
+These classes are clearly stronger than the four a new player can choose, and
 there is no other way into them.
 
    You keep only your name. Everything you wear and carry is lost for good, and so
-are your gold, your bank account, levels, race, abilities, skills, spells, feats,
-quest points and finished quests. You choose a sex, a race, a class and ability
-scores again. Your password, settings, aliases, mail and house stay.
+are your gold and your bank account, your house and all that is in it, and your
+levels, race, abilities, skills, spells, feats, quest points and finished quests.
+You choose a sex, a race, a class and ability
+scores again. Your password, settings, aliases and mail stay.
 
    REMORT tells you all this, and REMORT BEGIN asks the questions. Type CANCEL to
 any of them to stay as you are. Nothing is lost until you have seen the character

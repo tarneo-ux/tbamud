@@ -115,16 +115,17 @@ int base_save_bonus(int chclass, int save, int level)
 int hit_die(int chclass)
 {
   switch (chclass) {
-  case CLASS_WARRIOR:
   case CLASS_PALADIN:
   case CLASS_RANGER:
   case CLASS_MONK:
+    return 12;
+  case CLASS_WARRIOR:
     return 10;
   case CLASS_CLERIC:
-    return 8;
-  case CLASS_THIEF:
   case CLASS_PSION:
   case CLASS_WARLOCK:
+    return 8;
+  case CLASS_THIEF:
     return 6;
   default:
     return 4;
@@ -555,7 +556,7 @@ int damage_bonus(struct char_data *ch)
     if (wielded_weapon(ch))
       bonus += 2 * (has_feat(ch, FEAT_WEAPON_SPEC) + has_feat(ch, FEAT_GREATER_WEAPON_SPEC));
     else if (has_feat(ch, FEAT_KI_STRIKE))
-      bonus += MAX(0, ability_mod(GET_WIS(ch)));
+      bonus += MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) * 3 / 4;
     bonus += quarry_bonus(ch);
     bonus += GET_POWER_ATTACK(ch);
   }
@@ -571,14 +572,14 @@ int off_hand_damage_bonus(struct char_data *ch)
   return damage_bonus(ch) - (str > 0 ? str - str / 2 : 0);
 }
 
-/* The dice of a warlock's witchfire: one, and three more for every four SRD
- * levels. Past the eighth they come faster, to keep up with the extra attacks
- * and the greater powers of others. */
+/* The dice of a warlock's witchfire: one, and another each SRD level. Past the
+ * eighth they come twice as fast, to keep up with the extra attacks and the
+ * greater powers of others. */
 int witchfire_dice(int level)
 {
   int e = effective_level(level);
 
-  return 1 + e * 3 / 4 + MAX(0, e - 8) / 2;
+  return 1 + e + MAX(0, e - 8);
 }
 
 /* The critical profile ch fights with. Improved Critical doubles the range of

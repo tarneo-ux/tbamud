@@ -86,11 +86,11 @@ static void test_base_numbers(void)
   TEST_ASSERT_EQUAL_INT(20, base_attack_bonus(CLASS_MONK, 50));
   TEST_ASSERT_EQUAL_INT(15, base_attack_bonus(CLASS_WARLOCK, 50));
 
-  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_PALADIN));
-  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_RANGER));
-  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_MONK));
-  TEST_ASSERT_EQUAL_INT(6, hit_die(CLASS_PSION));
-  TEST_ASSERT_EQUAL_INT(6, hit_die(CLASS_WARLOCK));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_PALADIN));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_RANGER));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_MONK));
+  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_PSION));
+  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_WARLOCK));
 
   TEST_ASSERT_EQUAL_INT(12, base_save_bonus(CLASS_MONK, SAVE_REF, 50));
   TEST_ASSERT_EQUAL_INT(12, base_save_bonus(CLASS_MONK, SAVE_WILL, 50));
@@ -322,36 +322,39 @@ static void test_favored_enemies_are_the_rangers_bonus(void)
   TEST_ASSERT_EQUAL_INT(9, bonus_feats_earned(&ch));
 }
 
-/* What sets the remort classes a little above the rest. */
+/* What sets the remort classes above the rest. */
 static void test_remort_class_gifts(void)
 {
-  int before;
+  int armed;
 
-  become(CLASS_MONK, 9);
+  become(CLASS_MONK, 1);
   ch.aff_abils.wis = 16;
-  before = damage_bonus(&ch);
-  become(CLASS_MONK, 10);
-  TEST_ASSERT_EQUAL_INT(before + 3, damage_bonus(&ch));
   GET_EQ(&ch, WEAR_WIELD) = &sword;
-  TEST_ASSERT_EQUAL_INT(before, damage_bonus(&ch));
+  armed = damage_bonus(&ch);
   GET_EQ(&ch, WEAR_WIELD) = NULL;
+  TEST_ASSERT_EQUAL_INT(armed + 3, damage_bonus(&ch));
+  become(CLASS_MONK, 50);
+  TEST_ASSERT_EQUAL_INT(armed + 18, damage_bonus(&ch));
 
-  become(CLASS_PALADIN, 9);
+  become(CLASS_PALADIN, 1);
   GET_ALIGNMENT(&ch) = 1000;
-  TEST_ASSERT_EQUAL_INT(0, holy_strike_dice(&ch));
-  become(CLASS_PALADIN, 10);
-  TEST_ASSERT_EQUAL_INT(1, holy_strike_dice(&ch));
+  GET_ALIGNMENT(&foe) = -1000;
+  TEST_ASSERT_EQUAL_INT(1, holy_strike_dice(&ch, &foe));
   become(CLASS_PALADIN, 45);
-  TEST_ASSERT_EQUAL_INT(3, holy_strike_dice(&ch));
+  TEST_ASSERT_EQUAL_INT(7, holy_strike_dice(&ch, &foe));
+  GET_ALIGNMENT(&foe) = 0;
+  TEST_ASSERT_EQUAL_INT(7, holy_strike_dice(&ch, &foe));
+  GET_ALIGNMENT(&foe) = 1000;
+  TEST_ASSERT_EQUAL_INT(3, holy_strike_dice(&ch, &foe));
   GET_ALIGNMENT(&ch) = -1000;
-  TEST_ASSERT_EQUAL_INT(0, holy_strike_dice(&ch));
+  TEST_ASSERT_EQUAL_INT(0, holy_strike_dice(&ch, &foe));
 
-  become(CLASS_RANGER, 12);
-  TEST_ASSERT_EQUAL_INT(0, quarry_bonus(&ch));
-  become(CLASS_RANGER, 13);
+  become(CLASS_RANGER, 1);
   TEST_ASSERT_EQUAL_INT(1, quarry_bonus(&ch));
   become(CLASS_RANGER, 50);
-  TEST_ASSERT_EQUAL_INT(3, quarry_bonus(&ch));
+  TEST_ASSERT_EQUAL_INT(7, quarry_bonus(&ch));
+  become(CLASS_WARRIOR, 50);
+  TEST_ASSERT_EQUAL_INT(0, quarry_bonus(&ch));
 }
 
 static void test_two_weapons(void)
@@ -388,7 +391,7 @@ static void test_two_weapons(void)
 
 static void test_off_hand_uses_half_of_strength(void)
 {
-  become(CLASS_RANGER, 5);
+  become(CLASS_WARRIOR, 5);
   ch.aff_abils.str = 17;
   TEST_ASSERT_EQUAL_INT(3, damage_bonus(&ch));
   TEST_ASSERT_EQUAL_INT(1, off_hand_damage_bonus(&ch));
@@ -427,10 +430,10 @@ static void test_gifts_earned_and_learned(void)
 
 static void test_warlock_numbers(void)
 {
-  TEST_ASSERT_EQUAL_INT(1, witchfire_dice(1));
-  TEST_ASSERT_EQUAL_INT(2, witchfire_dice(5));
-  TEST_ASSERT_EQUAL_INT(7, witchfire_dice(20));
-  TEST_ASSERT_EQUAL_INT(22, witchfire_dice(50));
+  TEST_ASSERT_EQUAL_INT(2, witchfire_dice(1));
+  TEST_ASSERT_EQUAL_INT(3, witchfire_dice(5));
+  TEST_ASSERT_EQUAL_INT(9, witchfire_dice(20));
+  TEST_ASSERT_EQUAL_INT(33, witchfire_dice(50));
 
   become(CLASS_WARLOCK, 50);
   TEST_ASSERT_EQUAL_INT(8, damage_reduction(&ch));

@@ -271,13 +271,13 @@ const struct feat_info feat_table[NUM_FEATS] = {
     "damage reduction 1, growing to 8 at level 50" },
 
   { "ki strike", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "your Wisdom adds to the damage of your bare hands" },
+    "your Wisdom, and up to 15 more with level, adds to the damage of your bare hands" },
   { "holy strike", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "1d6 more damage to anyone evil, 2d6 from level 28 and 3d6 from 45" },
+    "1d6 more damage, growing to 7d6 at level 45; half the dice to anyone good" },
   { "quarry", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "+1 attack and damage against everyone, growing to +3 at level 50" },
+    "+1 attack and damage against everyone, growing to +7 at level 45" },
   { "overchannel", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "you can put more points into one power: 1 more, growing to 3 at level 45" },
+    "you can put more points into one power: 1 more, growing to 5 at level 50" },
 
   { "arcane legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "spells: magic missile, armor at level 12, dispel magic at 26, lightning bolt at 30" },
@@ -306,20 +306,25 @@ int sneak_attack_dice(struct char_data *ch)
   return IS_THIEF(ch) ? (effective_level(GET_LEVEL(ch)) + 1) / 2 : 0;
 }
 
-/* The dice a paladin's blows add against evil. */
-int holy_strike_dice(struct char_data *ch)
+/* The dice a paladin's blows add: one, and another every third SRD level, and
+ * half as many against someone who is good. */
+int holy_strike_dice(struct char_data *ch, struct char_data *victim)
 {
+  int dice;
+
   if (!has_feat(ch, FEAT_HOLY_STRIKE) || paladin_fallen(ch))
     return 0;
 
-  return 1 + (GET_LEVEL(ch) >= 28) + (GET_LEVEL(ch) >= 45);
+  dice = 1 + effective_level(GET_LEVEL(ch)) / 3;
+
+  return IS_GOOD(victim) ? dice / 2 : dice;
 }
 
-/* What a ranger's eye for prey adds to every attack and every hit. It grows
- * with the choice of favored enemies. */
+/* What a ranger's eye for prey adds to every attack and every hit: one, and
+ * another every third SRD level. */
 int quarry_bonus(struct char_data *ch)
 {
-  return has_feat(ch, FEAT_QUARRY) ? (favored_enemy_step(GET_LEVEL(ch)) + 1) / 2 : 0;
+  return has_feat(ch, FEAT_QUARRY) ? 1 + effective_level(GET_LEVEL(ch)) / 3 : 0;
 }
 
 /* What a class gives at a level and what it is, on the 50-level scale: the
@@ -337,7 +342,7 @@ static const struct { int chclass, feat, level; } class_feats[] = {
   { CLASS_MONK,    FEAT_EVASION,                 5 },
   { CLASS_MONK,    FEAT_STILL_MIND,              8 },
   { CLASS_MONK,    FEAT_FAST_MOVEMENT,           8 },
-  { CLASS_MONK,    FEAT_KI_STRIKE,              10 },
+  { CLASS_MONK,    FEAT_KI_STRIKE,                1 },
   { CLASS_MONK,    FEAT_IMPROVED_TRIP,          15 },
   { CLASS_MONK,    FEAT_WHOLENESS,              18 },
   { CLASS_MONK,    FEAT_IMPROVED_EVASION,       23 },
@@ -351,16 +356,16 @@ static const struct { int chclass, feat, level; } class_feats[] = {
   { CLASS_PALADIN, FEAT_DIVINE_GRACE,            5 },
   { CLASS_PALADIN, FEAT_LAY_ON_HANDS,            5 },
   { CLASS_PALADIN, FEAT_TURN_UNDEAD,            10 },
-  { CLASS_PALADIN, FEAT_HOLY_STRIKE,            10 },
+  { CLASS_PALADIN, FEAT_HOLY_STRIKE,              1 },
 
   { CLASS_RANGER,  FEAT_TWO_WEAPON,              5 },
   { CLASS_RANGER,  FEAT_ENDURANCE,               8 },
-  { CLASS_RANGER,  FEAT_QUARRY,                 13 },
+  { CLASS_RANGER,  FEAT_QUARRY,                   1 },
   { CLASS_RANGER,  FEAT_IMPROVED_TWO_WEAPON,    15 },
   { CLASS_RANGER,  FEAT_EVASION,                23 },
   { CLASS_RANGER,  FEAT_GREATER_TWO_WEAPON,     28 },
 
-  { CLASS_PSION,   FEAT_OVERCHANNEL,            30 },
+  { CLASS_PSION,   FEAT_OVERCHANNEL,              1 },
 
   { CLASS_WARLOCK, FEAT_WITCHFIRE,               1 },
   { CLASS_WARLOCK, FEAT_PATRONS_WARD,           10 },

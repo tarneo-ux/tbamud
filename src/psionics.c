@@ -198,7 +198,7 @@ int power_limit(struct char_data *ch, int num)
 {
   int e = effective_level(magic_caster_level(ch, num));
 
-  return e + (has_feat(ch, FEAT_OVERCHANNEL) ? (e - 9) / 3 : 0);
+  return e + (has_feat(ch, FEAT_OVERCHANNEL) ? 1 + e / 5 : 0);
 }
 
 /* How many powers a psion may know, from the SRD's table. */
@@ -234,7 +234,7 @@ int powers_unspent(struct char_data *ch)
  * hardy gain more whatever their class. */
 int psp_per_level(struct char_data *ch)
 {
-  return (GET_CLASS(ch) == CLASS_PSION ? 4 : 1) +
+  return (GET_CLASS(ch) == CLASS_PSION ? 5 : 1) +
          MAX(0, ability_mod(ch->real_abils.wis) + ability_mod(ch->real_abils.con));
 }
 
