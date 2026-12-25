@@ -34,6 +34,7 @@ void stabilize(struct char_data *ch);
 void stun_char(struct char_data *ch, int rounds);
 void engage(struct char_data *ch, struct char_data *victim);
 bool touch_attack(struct char_data *ch, struct char_data *victim, int bonus);
+bool ranged_touch(struct char_data *ch, struct char_data *victim);
 void use_action(struct char_data *ch);
 bool wins_initiative(struct char_data *ch, struct char_data *vict);
 void perform_violence(void);

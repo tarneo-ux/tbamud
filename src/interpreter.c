@@ -39,6 +39,8 @@
 #include "mud_event.h"
 #include "d20.h"
 #include "psionics.h"
+#include "classfeat.h"
+#include "warlock.h"
 #include "race.h"
 #include "train.h"
 
@@ -166,6 +168,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "gecho"    , "gecho"   , POS_DEAD    , do_gecho    , LVL_GOD, 0 },
   { "gemote"   , "gem"     , POS_SLEEPING, do_gen_comm , 0, SCMD_GEMOTE },
   { "give"     , "giv"     , POS_RESTING , do_give     , 0, 0 },
+  { "gifts"    , "gif"     , POS_DEAD    , do_gifts    , 0, 0 },
   { "goto"     , "go"      , POS_SLEEPING, do_goto     , LVL_IMMORT, 0 },
   { "gold"     , "gol"     , POS_RESTING , do_gold     , 0, 0 },
   { "gossip"   , "gos"     , POS_SLEEPING, do_gen_comm , 0, SCMD_GOSSIP },
@@ -198,6 +201,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "immlist"  , "imm"     , POS_DEAD    , do_gen_ps   , 0, SCMD_IMMLIST },
   { "info"     , "info"    , POS_SLEEPING, do_gen_ps   , 0, SCMD_INFO },
   { "invis"    , "invi"    , POS_DEAD    , do_invis    , LVL_IMMORT, 0 },
+  { "invoke"   , "invo"    , POS_FIGHTING, do_invoke   , 1, 0 },
 
   { "junk"     , "j"       , POS_RESTING , do_drop     , 0, SCMD_JUNK },
 
@@ -206,6 +210,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "look"     , "l"       , POS_RESTING , do_look     , 0, SCMD_LOOK },
   { "last"     , "last"    , POS_DEAD    , do_last     , LVL_GOD, 0 },
+  { "lay"      , "lay"     , POS_FIGHTING, do_lay      , 1, 0 },
   { "leave"    , "lea"     , POS_STANDING, do_leave    , 0, 0 },
   { "levels"   , "lev"     , POS_DEAD    , do_levels   , 0, 0 },
   { "list"     , "lis"     , POS_STANDING, do_not_here , 0, 0 },
@@ -251,6 +256,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "pick"     , "pi"      , POS_STANDING, do_gen_door , 1, SCMD_PICK },
   { "practice" , "pr"      , POS_RESTING , do_practice , 1, 0 },
   { "page"     , "pag"     , POS_DEAD    , do_page     , 1, 0 },
+  { "palm"     , "pal"     , POS_FIGHTING, do_strike   , 1, SCMD_PALM },
   { "pardon"   , "pardon"  , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_PARDON },
   { "plist"    , "plist"   , POS_DEAD    , do_plist    , LVL_GOD, 0 },
   { "policy"   , "pol"     , POS_DEAD    , do_gen_ps   , 0, SCMD_POLICIES },
@@ -311,6 +317,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "skills"   , "ski"     , POS_DEAD    , do_skills   , 0, 0 },
   { "sleep"    , "sl"      , POS_SLEEPING, do_sleep    , 0, 0 },
   { "slist"    , "slist"   , POS_SLEEPING, do_oasis_list, LVL_BUILDER, SCMD_OASIS_SLIST },
+  { "smite"    , "smite"   , POS_FIGHTING, do_strike   , 1, SCMD_SMITE },
   { "sneak"    , "sneak"   , POS_STANDING, do_sneak    , 1, 0 },
   { "snoop"    , "snoop"   , POS_DEAD    , do_snoop    , LVL_GOD, 0 },
   { "socials"  , "socials" , POS_DEAD    , do_commands , 0, SCMD_SOCIALS },
@@ -318,6 +325,8 @@ cpp_extern const struct command_info cmd_info[] = {
   { "stand"    , "st"      , POS_RESTING , do_stand    , 0, 0 },
   { "stat"     , "stat"    , POS_DEAD    , do_stat     , LVL_IMMORT, 0 },
   { "steal"    , "ste"     , POS_STANDING, do_steal    , 1, 0 },
+  { "step"     , "step"    , POS_FIGHTING, do_step     , 1, 0 },
+  { "stun"     , "stun"    , POS_FIGHTING, do_strike   , 1, SCMD_STUN },
   { "switch"   , "switch"  , POS_DEAD    , do_switch   , LVL_GOD, 0 },
 
   { "tell"     , "t"       , POS_DEAD    , do_tell     , 0, 0 },
@@ -334,6 +343,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "transfer" , "transfer", POS_SLEEPING, do_trans    , LVL_GOD, 0 },
   { "trip"     , "tri"     , POS_FIGHTING, do_trip     , 1, 0 },
   { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
+  { "turn"     , "tur"     , POS_FIGHTING, do_turn     , 1, 0 },
   { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
   { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
   { "tcopy"    , "tcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_TRIGEDIT },
@@ -358,12 +368,14 @@ cpp_extern const struct command_info cmd_info[] = {
   { "wear"     , "wea"     , POS_RESTING , do_wear     , 0, 0 },
   { "weather"  , "weather" , POS_RESTING , do_weather  , 0, 0 },
   { "who"      , "wh"      , POS_DEAD    , do_who      , 0, 0 },
+  { "wholeness", "whol"    , POS_FIGHTING, do_wholeness, 1, 0 },
   { "whois"    , "whoi"    , POS_DEAD    , do_whois    , 0, 0 },
   { "whoami"   , "whoami"  , POS_DEAD    , do_gen_ps   , 0, SCMD_WHOAMI },
   { "where"    , "where"   , POS_RESTING , do_where    , 1, 0 },
   { "whirlwind", "whirl"   , POS_FIGHTING, do_whirlwind, 0, 0 },
   { "whisper"  , "whisper" , POS_RESTING , do_spec_comm, 0, SCMD_WHISPER },
   { "wield"    , "wie"     , POS_RESTING , do_wield    , 0, 0 },
+  { "witchfire", "wit"     , POS_FIGHTING, do_witchfire, 1, 0 },
   { "withdraw" , "withdraw", POS_STANDING, do_not_here , 1, 0 },
   { "wiznet"   , "wiz"     , POS_DEAD    , do_wiznet   , LVL_IMMORT, 0 },
   { ";"        , ";"       , POS_DEAD    , do_wiznet   , LVL_IMMORT, 0 },
@@ -1838,7 +1850,7 @@ void nanny(struct descriptor_data *d, char *arg)
     break;
 
   case CON_QCLASS:
-    load_result = parse_class(*arg);
+    load_result = parse_class_name(arg);
     if (load_result == CLASS_UNDEFINED) {
       write_to_output(d, "\r\nThat's not a class.\r\nClass: ");
       return;

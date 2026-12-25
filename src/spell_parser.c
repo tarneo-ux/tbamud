@@ -23,6 +23,7 @@
 #include "quest.h"
 #include "feats.h"
 #include "psionics.h"
+#include "warlock.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -211,6 +212,18 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
   if (cvict && MOB_FLAGGED(cvict, MOB_NOKILL)) {
     send_to_char(caster, "This mob is protected.\r\n");
     return (0);
+  }
+  /* Magic aimed at a monk whose soul is a diamond may slide off. */
+  if (cvict && cvict != caster && SINFO.violent && has_feat(cvict, FEAT_DIAMOND_SOUL) &&
+      roll_d20() + effective_level(level) < 10 + effective_level(GET_LEVEL(cvict))) {
+    act("Your magic slides off $N.", FALSE, caster, 0, cvict, TO_CHAR);
+    act("$n's magic slides off you.", FALSE, caster, 0, cvict, TO_VICT);
+    engage(caster, cvict);
+    return (1);
+  }
+  if (IS_GIFT(spellnum) || spellnum == SKILL_WITCHFIRE) {
+    use_gift(level, caster, cvict, spellnum);
+    return ((cvict && DEAD(cvict)) || DEAD(caster) ? -1 : 1);
   }
   if (IS_POWER(spellnum)) {
     manifest_power(level, caster, cvict, spellnum);
@@ -573,7 +586,7 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   /* The target can react to the spoken words through an act trigger. */
   begin_rescue_action();
   say_spell(ch, spellnum, tch, tobj);
-  result = call_magic(ch, tch, tobj, spellnum, GET_LEVEL(ch), CAST_SPELL);
+  result = call_magic(ch, tch, tobj, spellnum, caster_level(ch), CAST_SPELL);
   end_rescue_action();
   return result;
 }
@@ -682,12 +695,20 @@ ACMD(do_cast) {
     send_to_char(ch, "That is a psionic power, not a spell. See 'manifest'.\r\n");
     return;
   }
+  if (IS_GIFT(spellnum)) {
+    send_to_char(ch, "That is a warlock's gift, not a spell. See 'invoke'.\r\n");
+    return;
+  }
   if (GET_LEVEL(ch) < SINFO.min_level[(int) GET_CLASS(ch)]) {
     send_to_char(ch, "You do not know that spell!\r\n");
     return;
   }
   if (GET_SKILL(ch, spellnum) == 0) {
     send_to_char(ch, "You are unfamiliar with that spell.\r\n");
+    return;
+  }
+  if (paladin_fallen(ch)) {
+    send_to_char(ch, "Nothing answers your prayer. You have strayed too far from good.\r\n");
     return;
   }
   if (!find_magic_target(ch, spellnum, t, &tch, &tobj, "cast that"))
@@ -796,6 +817,13 @@ void unused_spell(int spl) {
   spell_info[spl].name = unused_spellname;
 }
 
+/* Something a class can do that is not practiced, and so is not listed with
+ * the skills of anyone, even an immortal. */
+static void class_ability(int num, const char *name) {
+  unused_spell(num);
+  spell_info[num].name = name;
+}
+
 #define skillo(skill, name) spello(skill, name, 0, 0, 0, 0, 0, 0, 0, NULL);
 /* Arguments for spello calls:
  * spellnum, maxmana, minmana, manachng, minpos, targets, violent?, routines.
@@ -834,6 +862,9 @@ void mag_assign_spells(void) {
 
   spello(SPELL_ARMOR, "armor", 30, 15, 3, POS_FIGHTING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You feel less protected.");
+
+  spello(SPELL_BARKSKIN, "barkskin", 35, 15, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "Your skin softens again.");
 
   spello(SPELL_BLESS, "bless", 35, 5, 3, POS_STANDING,
   TAR_CHAR_ROOM | TAR_OBJ_INV, FALSE, MAG_AFFECTS | MAG_ALTER_OBJS,
@@ -1034,6 +1065,17 @@ void mag_assign_spells(void) {
   skillo(SKILL_PSICRAFT, "psicraft");
   skillo(SKILL_USE_PSIONIC_DEVICE, "use psionic device");
 
+  /* Not practiced by anyone. These only need names. */
+  class_ability(SKILL_WITCHFIRE, "witchfire");
+  class_ability(SKILL_SMITE_EVIL, "smite evil");
+  class_ability(SKILL_STUNNING_FIST, "stunning fist");
+  class_ability(SKILL_QUIVERING_PALM, "quivering palm");
+  class_ability(SKILL_WHOLENESS, "wholeness of body");
+  class_ability(SKILL_ABUNDANT_STEP, "abundant step");
+  class_ability(SKILL_LAY_ON_HANDS, "lay on hands");
+  class_ability(SKILL_TURN_UNDEAD, "turn undead");
+
   assign_powers();
+  assign_gifts();
 }
 

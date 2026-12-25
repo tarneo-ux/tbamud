@@ -80,14 +80,45 @@
 #define FEAT_SLIPPERY_MIND           61
 #define FEAT_DEFENSIVE_ROLL          62
 
-/* Class feats. These come with class levels, and are never stored. */
+/* Class feats. These come with class levels, and are never stored. A class can
+ * also be given one of the feats above that others must choose. */
 #define FEAT_EXTRA_ATTACK            63
 #define FEAT_SNEAK_ATTACK            64
 #define FEAT_EVASION                 65
 #define FEAT_UNCANNY_DODGE           66
 #define FEAT_IMPROVED_UNCANNY_DODGE  67
 
-#define NUM_FEATS                    68
+
+/* Two weapons, chosen by a player */
+#define FEAT_TWO_WEAPON              68
+#define FEAT_IMPROVED_TWO_WEAPON     69
+#define FEAT_GREATER_TWO_WEAPON      70
+/* The ranger's favored enemies: one for each KIND_ in classfeat.h, in order */
+#define FEAT_FAVORED_ENEMY           71
+#define LAST_FAVORED_ENEMY           83
+
+/* More class feats. The monk's: */
+#define FEAT_FLURRY                  84
+#define FEAT_STUNNING_FIST           85
+#define FEAT_MONK_AC                 86
+#define FEAT_STILL_MIND              87
+#define FEAT_FAST_MOVEMENT           88
+#define FEAT_WHOLENESS               89
+#define FEAT_DIAMOND_BODY            90
+#define FEAT_ABUNDANT_STEP           91
+#define FEAT_DIAMOND_SOUL            92
+#define FEAT_QUIVERING_PALM          93
+#define FEAT_PERFECT_SELF            94
+/* The paladin's */
+#define FEAT_SMITE_EVIL              95
+#define FEAT_DIVINE_GRACE            96
+#define FEAT_LAY_ON_HANDS            97
+#define FEAT_TURN_UNDEAD             98
+/* The warlock's */
+#define FEAT_WITCHFIRE               99
+#define FEAT_PATRONS_WARD           100
+
+#define NUM_FEATS                   101
 
 /* What a feat is for, which is how lists of them are divided. */
 #define FEAT_TYPE_COMBAT    0
@@ -95,8 +126,9 @@
 #define FEAT_TYPE_MAGIC     2
 #define FEAT_TYPE_PSIONIC   3
 #define FEAT_TYPE_ROGUE     4
-#define FEAT_TYPE_CLASS     5
-#define NUM_FEAT_TYPES      6
+#define FEAT_TYPE_RANGER    5
+#define FEAT_TYPE_CLASS     6
+#define NUM_FEAT_TYPES      7
 
 /* What a metamagic or metapsionic feat does. The order of meta_names[]. */
 #define META_NONE       0
@@ -133,6 +165,7 @@ extern const char *feat_type_names[];
 extern const char *meta_names[];
 extern const char *focus_names[];
 
+int class_feat_rank(struct char_data *ch, int feat, int level);
 int feat_rank(struct char_data *ch, int feat);
 bool has_feat(struct char_data *ch, int feat);
 int find_feat(const char *name);
@@ -149,6 +182,7 @@ void feat_requirements(int feat, char *buf, size_t size);
 int ability_raises_earned(struct char_data *ch);
 int ability_raises_unspent(struct char_data *ch);
 
+int favored_enemy_step(int level);
 int sneak_attack_dice(struct char_data *ch);
 int feat_skill_bonus(struct char_data *ch, int skill);
 int skill_chance(struct char_data *ch, int skill);

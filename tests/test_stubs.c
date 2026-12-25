@@ -358,6 +358,14 @@ STUB_ACMD(do_concentrate)
 STUB_ACMD(do_disarm)
 STUB_ACMD(do_expertise)
 STUB_ACMD(do_feats)
+STUB_ACMD(do_gifts)
+STUB_ACMD(do_invoke)
+STUB_ACMD(do_lay)
+STUB_ACMD(do_step)
+STUB_ACMD(do_strike)
+STUB_ACMD(do_turn)
+STUB_ACMD(do_wholeness)
+STUB_ACMD(do_witchfire)
 STUB_ACMD(do_focus)
 STUB_ACMD(do_grapple)
 STUB_ACMD(do_manifest)
@@ -688,3 +696,42 @@ bool slips_past(struct char_data *ch, struct char_data *watcher, int skill)
 __attribute__((weak))
 bool dispel_affects(struct char_data *ch, struct char_data *victim, int level, int bonus)
 { (void)ch; (void)victim; (void)level; (void)bonus; return FALSE; }
+
+/* =========================================================
+ * The same for code that knows about warlocks, or about what monks, paladins
+ * and rangers do, without warlock.c, classfeat.c, fight.c or magic.c
+ * ========================================================= */
+
+__attribute__((weak))
+int gifts_unspent(struct char_data *ch) { (void)ch; return 0; }
+
+__attribute__((weak))
+void use_gift(int level, struct char_data *ch, struct char_data *victim, int num)
+{ (void)level; (void)ch; (void)victim; (void)num; }
+
+__attribute__((weak))
+void show_new_class_feats(struct char_data *ch) { (void)ch; }
+
+__attribute__((weak))
+int take_strike(struct char_data *ch, struct char_data *victim, bool off_hand)
+{ (void)ch; (void)victim; (void)off_hand; return 0; }
+
+__attribute__((weak))
+void land_strike(struct char_data *ch, struct char_data *victim, int strike)
+{ (void)ch; (void)victim; (void)strike; }
+
+__attribute__((weak))
+int favored_enemy_damage(struct char_data *ch, struct char_data *victim)
+{ (void)ch; (void)victim; return 0; }
+
+__attribute__((weak))
+void engage(struct char_data *ch, struct char_data *victim) { (void)ch; (void)victim; }
+
+__attribute__((weak))
+int parse_class_name(const char *arg) { (void)arg; return CLASS_UNDEFINED; }
+
+__attribute__((weak))
+int similar_class(int chclass) { return chclass; }
+
+__attribute__((weak))
+void affect_to_char(struct char_data *ch, struct affected_type *af) { (void)ch; (void)af; }

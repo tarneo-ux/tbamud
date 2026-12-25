@@ -109,6 +109,9 @@ int powers_save_dc(struct char_data *ch, const struct power_info *power, int poi
 void assign_powers(void);
 void manifest_power(int level, struct char_data *ch, struct char_data *victim, int num);
 
+/* Stepping through space, which is not only for psions */
+bool dimension_door(struct char_data *ch, const char *where);
+
 /* Psionic items */
 bool power_device(struct char_data *ch, struct obj_data *obj, int num);
 

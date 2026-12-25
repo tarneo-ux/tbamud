@@ -5,7 +5,7 @@ Cleric Guildguard - 29226~
 * Check the direction the player must go to enter the guild.
 if %direction% == west
   * Stop them if they are not the appropriate class.
-  if %actor.class% != cleric
+  if %actor.class% != cleric && %actor.class% != Paladin
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.
@@ -33,7 +33,7 @@ Warrior Guildguard - 29228~
 * Check the direction the player must go to enter the guild.
 if %direction% == east
   * Stop them if they are not the appropriate class.
-  if %actor.class% != Fighter
+  if %actor.class% != Fighter && %actor.class% != Monk && %actor.class% != Paladin && %actor.class% != Ranger
     return 0
     %send% %actor% The guard humiliates you, and blocks your way.
     %echoaround% %actor% The guard humiliates %actor.name%, and blocks %actor.hisher% way.

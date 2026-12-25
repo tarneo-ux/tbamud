@@ -926,6 +926,22 @@ int max_load(int strength);
 #define IS_PSION(ch)		(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_PSION))
 
+/** 1 if ch is monk class, 0 if not. */
+#define IS_MONK(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_MONK))
+
+/** 1 if ch is paladin class, 0 if not. */
+#define IS_PALADIN(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_PALADIN))
+
+/** 1 if ch is ranger class, 0 if not. */
+#define IS_RANGER(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_RANGER))
+
+/** 1 if ch is warlock class, 0 if not. */
+#define IS_WARLOCK(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_WARLOCK))
+
 /** Defines if ch is outdoors or not. */
 #define OUTSIDE(ch) (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))
 

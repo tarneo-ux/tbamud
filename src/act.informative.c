@@ -939,7 +939,8 @@ static void score_save(struct char_data *ch, int save, const char *ability, int 
 static void score_combat(struct char_data *ch)
 {
   int str = ability_mod(GET_STR(ch)), size = size_modifier(GET_SIZE(ch));
-  int total = armor_class(ch, AC_NORMAL), i;
+  int total = armor_class(ch, AC_NORMAL), i, count;
+  struct round_attack attacks[MAX_ROUND_ATTACKS];
   struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
   char num[16], parts[MAX_INPUT_LENGTH];
 
@@ -957,6 +958,9 @@ static void score_combat(struct char_data *ch)
   score_part(parts, sizeof(parts), "size", size);
   score_part(parts, sizeof(parts), "natural", ac_part(ch, AC_PART_NATURAL));
   score_part(parts, sizeof(parts), "deflect", ac_part(ch, AC_PART_DEFLECTION));
+  score_part(parts, sizeof(parts), "other", total - 10 - size - ability_mod(GET_DEX(ch)) -
+      ac_part(ch, AC_PART_ARMOR) - ac_part(ch, AC_PART_SHIELD) - ac_part(ch, AC_PART_NATURAL) -
+      ac_part(ch, AC_PART_DEFLECTION));
   send_to_char(ch, "  %s\r\n", parts);
 
   score_ability(ch, ABIL_CON);
@@ -983,17 +987,18 @@ static void score_combat(struct char_data *ch)
   score_save(ch, SAVE_WILL, "Wis", GET_WIS(ch));
 
   *parts = '\0';
-  for (i = 0; i < attacks_per_round(ch); i++) {
+  count = round_attacks(ch, attacks);
+  for (i = 0; i < count; i++) {
     size_t len = strlen(parts);
-    snprintf(parts + len, sizeof(parts) - len, "%s%+d", i ? ", " : "at ",
-        attack_bonus(ch) - i * ITERATIVE_PENALTY);
+    snprintf(parts + len, sizeof(parts) - len, "%s%+d%s", i ? ", " : "at ",
+        attack_bonus(ch) - attacks[i].penalty, attacks[i].off_hand ? " (off hand)" : "");
   }
   if (weapon && GET_OBJ_TYPE(weapon) == ITEM_WEAPON) {
     size_t len = strlen(parts);
     snprintf(parts + len, sizeof(parts) - len, ", critical %s",
         crit_type_name(weapon_crit_type(ch, weapon)));
   }
-  snprintf(num, sizeof(num), "%d", attacks_per_round(ch));
+  snprintf(num, sizeof(num), "%d", count);
   send_to_char(ch, "%28s", "");
   score_number(ch, "Attacks", num, parts);
 }

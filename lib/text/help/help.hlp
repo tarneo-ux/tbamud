@@ -1826,7 +1826,7 @@ tbaMUD is currently being developed by: Welcor, Wyld, and Opie.
 #0
 CLASSES
 
-   There are 5 classes on tbaMUD. See the help files on each for details.
+   There are 9 classes on tbaMUD. See the help files on each for details.
 
 Class     Hit die  Base attack  Good saves             Best at
 FIGHTER   d10      full         Fortitude              weapons and combat feats
@@ -1834,9 +1834,252 @@ ROGUE     d6       3/4          Reflex                 stealth and sneak attacks
 CLERIC    d8       3/4          Fortitude and Will     healing and protection
 WIZARD    d4       1/2          Will                   spells that hurt
 PSION     d4       1/2          Will                   psionic powers
+MONK      d8       3/4          All three              bare hands and no armor
+PALADIN   d10      full         Fortitude              smiting evil, and healing
+RANGER    d8       full         Fortitude and Reflex   two weapons and chosen enemies
+WARLOCK   d6       3/4          Will                   witchfire that never runs out
 
 See also: RACES, FEATS, SKILLS, SPELLS, POWERS, LEVELS
 
+#0
+MONK MONKS FLURRY FLURRY-OF-BLOWS
+
+Monks make weapons of their hands and armor of their calm. They fight best with
+nothing in either hand and nothing heavier than clothes on their back.
+
+Hit die d8, base attack 3/4, all three saves good. Wisdom is their ability, and
+Strength and Dexterity help.
+
+Skills available to monks: kick, sneak, trip, hide, grapple, disarm
+
+Monks learn these feats by themselves:
+
+Improved unarmed strike  - Bare hands do 1d6, growing to 2d10 at level 50.
+Flurry of blows          - An extra attack each round with bare hands and no
+                           armor, and two from level 28.
+Unarmored grace          - Wisdom adds to armor class without armor or shield.
+Stunning fist            - See STUN.
+Combat reflexes, evasion - Level 5.
+Still mind               - Level 8. +2 to resist charms and sleep.
+Fast movement            - Level 8. Moving costs less.
+Improved trip            - Level 15.
+Wholeness of body        - Level 18. See WHOLENESS.
+Improved evasion         - Level 23.
+Diamond body             - Level 28. Poison does nothing to you.
+Abundant step            - Level 30. See STEP.
+Diamond soul             - Level 33. Spells often slide off you.
+Quivering palm           - Level 38. See PALM.
+Perfect self             - Level 50. Every blow does you 10 less damage.
+
+See also: CLASSES, STUN, PALM, WHOLENESS, STEP, SKILLS, FEATS
+#0
+PALADIN PALADINS DIVINE-GRACE
+
+Paladins fight for what is good, and good lends them its strength. They must
+stay good. A paladin whose alignment falls below good keeps their skill at arms
+but loses their spells, SMITE, LAY and TURN until they have earned it back.
+Killing evil creatures raises alignment.
+
+Hit die d10, base attack full, good save Fortitude. Strength and Charisma are
+their abilities, and Wisdom gives their spells.
+
+Skills available to paladins: rescue, kick, bandage, bash
+
+Paladins learn these feats by themselves:
+
+Smite evil       - See SMITE.
+Divine grace     - Level 5. Charisma adds to every saving throw.
+Lay on hands     - Level 5. See LAY.
+Turn undead      - Level 10. See TURN.
+
+From level 10 they cast a few spells as well. See SPELLS.
+
+See also: CLASSES, SMITE, LAY, TURN, SPELLS, ALIGNMENT
+#0
+RANGER RANGERS
+
+Rangers hunt. They know their enemies, strike with a weapon in each hand, and
+borrow a little magic from the wild.
+
+Hit die d8, base attack full, good saves Fortitude and Reflex. Strength and
+Dexterity are their abilities, and Wisdom gives their spells.
+
+Skills available to rangers: track, kick, sneak, hide, bandage, disarm
+
+Rangers choose a favored enemy at levels 1, 13, 25, 38 and 50, such as TRAIN
+FAVORED UNDEAD. Every hit does 2 more damage to that kind of creature. Choose
+the same one again for another 2.
+
+Rangers learn these feats by themselves:
+
+Two-weapon fighting           - Level 5. See TWO-WEAPON.
+Endurance                     - Level 8.
+Improved two-weapon fighting  - Level 15.
+Evasion                       - Level 23.
+Greater two-weapon fighting   - Level 28.
+
+The two-weapon feats that come with the class do not work in heavy armor, which
+is any with an armor value above 4. From level 10 rangers cast a few spells. See
+SPELLS.
+
+See also: CLASSES, TWO-WEAPON, FEATS, SPELLS, TRACK
+#0
+WARLOCK WARLOCKS PATRONS-WARD
+
+Something old and patient has lent a warlock a little of its fire, and never
+asks for it back. Warlocks have no spells and need no mana. They throw witchfire
+as often as they like, and learn a few gifts that they can use just as freely.
+
+Hit die d6, base attack 3/4, good save Will. Charisma is their ability. It makes
+witchfire burn hotter and their gifts harder to resist.
+
+Skills available to warlocks: use psionic device, hide, sneak
+
+Witchfire     - Level 1. See WITCHFIRE.
+Gifts         - One at level 1, and another every fifth level. See GIFTS.
+Patron's ward - Level 10. Every blow does you a little less damage.
+
+   Start with TRAIN GIFTS at a guildmaster.
+
+See also: CLASSES, WITCHFIRE, GIFTS, TRAIN
+#0
+WITCHFIRE
+
+Usage: witchfire [target]
+
+   Warlocks only. Throws a blast at someone. It must hit, but only against touch
+armor class, so armor is no help against it. It costs no mana, and takes the
+place of your attacks for the round. GIFTS shows how much damage yours does.
+
+See also: WARLOCK, GIFTS
+#0
+GIFTS GIFT INVOKE
+
+Usage: gifts
+       invoke '<gift>' [target]
+       invoke 'shadow step' <direction>
+
+   Warlocks only. GIFTS lists the gifts you have, and INVOKE uses one. They cost
+nothing. Learn them with TRAIN at a guildmaster; TRAIN GIFTS lists those you can
+learn now. You get one at level 1 and another every fifth level.
+
+@cFrom level 1@n
+   Night eyes       See in the dark, and see the invisible.
+   Dusk cloak       +2 armor class, and 1 more every fifteenth level.
+   Evil eye         -2 to attacks and saving throws. Will negates.
+   Withering fire   Witchfire that also takes 4 Strength.
+
+@cFrom level 15@n
+   Leaping fire     Witchfire that leaps to another enemy for half the damage.
+   Unseen           Nobody sees you until you attack.
+   Beguile          Makes a friend of someone no higher in level than you.
+   Borrowed wings   You fly.
+
+@cFrom level 28@n
+   Blinding fire    Witchfire that also blinds.
+   Spreading fire   Witchfire on every enemy near you. Reflex halves.
+   Unravel          Ends spells and powers.
+   Shadow step      Step out of a fight, and through closed doors.
+
+@cFrom level 40@n
+   Devouring fire   Witchfire that heals you for a third of what it does.
+   Word of dread    Every enemy near you loses a round, once. Will negates.
+
+See also: WARLOCK, WITCHFIRE, TRAIN
+#0
+SMITE SMITE-EVIL
+
+Usage: smite [target]
+
+   Paladins only. Your next attack on someone evil adds your Charisma modifier to
+hit and your SRD level to damage. You can do it once at level 1, twice from level
+13, and up to five times at level 50. Each use comes back with time, all of them
+in ten minutes.
+
+See also: PALADIN, LAY, TURN
+#0
+STUN STUNNING-FIST
+
+Usage: stun [target]
+
+   Monks only. Your next blow with bare hands may stun, and whoever it stuns
+loses their next round. A Fortitude save negates it. You can do it once for each
+SRD level you have, and the uses come back with time, all of them in ten minutes.
+
+See also: MONK, PALM
+#0
+PALM QUIVERING-PALM
+
+Usage: palm [target]
+
+   Monks only, from level 38. Your next blow with bare hands may stop a heart. A
+Fortitude save negates it. It does nothing to the undead and other things that
+have no heart. You can try it once in ten minutes.
+
+See also: MONK, STUN
+#0
+WHOLENESS WHOLENESS-OF-BODY
+
+Usage: wholeness
+
+   Monks only, from level 18. Heals you 2 hit points for each level. You can do
+it once in ten minutes.
+
+See also: MONK
+#0
+STEP ABUNDANT-STEP
+
+Usage: step [direction]
+
+   Monks only, from level 30. Steps out of a fight and into the next room, even
+through a closed door. You can do it once in ten minutes.
+
+See also: MONK
+#0
+LAY LAY-ON-HANDS
+
+Usage: lay <target>
+
+   Paladins only, from level 5. Heals someone, or yourself, by your level times
+your Charisma modifier. You can do it once in ten minutes.
+
+See also: PALADIN, SMITE, TURN
+#0
+TURN TURN-UNDEAD
+
+Usage: turn
+
+   Paladins only, from level 10. Turns the undead in the room. The weakest are
+destroyed, others cower for a while, and the strongest take no notice. You can
+do it 3 times and once more for each point of Charisma modifier, and the uses
+come back with time, all of them in ten minutes.
+
+See also: PALADIN, SMITE, LAY
+#0
+TWO-WEAPON TWO-WEAPONS TWO-WEAPON-FIGHTING OFF-HAND
+
+Usage: wield <weapon>
+       hold <second weapon>
+
+   With the two-weapon fighting feat you can hold a second weapon and attack with
+it as well. Every attack that round is 2 worse with a light second weapon and 4
+worse with a heavier one, and the second weapon adds only half your Strength to
+its damage. The improved and greater feats each add an attack with it. SCORE
+shows all your attacks.
+
+   Rangers learn these feats by themselves. Anyone else can choose them with
+enough Dexterity: 15, 17 and 19.
+
+See also: RANGER, FEATS, EXTRA-ATTACK
+#0
+BARKSKIN
+
+Usage: cast 'barkskin' [target]
+
+   A ranger spell. Turns skin as tough as bark, for a bonus to natural armor
+that grows with the ranger's level.
+
+See also: SPELLS, RANGER, ARMOR-CLASS
 #0
 CLEAR CLS
 
@@ -3355,7 +3598,7 @@ levels you have, up to 10d6.
 
 See also: LIGHTNING-BOLT
 #0
-FEATS FEAT DODGE
+FEATS FEAT DODGE FAVORED-ENEMY FAVORED
 
 Usage: feats
        feats available
@@ -3373,13 +3616,15 @@ Fighters  - Combat feats at level 1 and every fifth level
 Wizards   - Magic feats at levels 13, 25, 38 and 50
 Psions    - Psionic feats at levels 1, 13, 25, 38 and 50
 Rogues    - Special abilities or any feat at levels 25, 33, 40 and 48
+Rangers   - Favored enemies at levels 1, 13, 25, 38 and 50
 
 @cCombat@n
    power attack, cleave, great cleave, combat expertise, dodge, mobility,
    spring attack, combat reflexes, improved initiative, weapon focus, greater
    weapon focus, weapon specialization, greater weapon specialization,
    improved critical, weapon finesse, improved unarmed strike, improved trip,
-   improved disarm, improved bash, improved grapple, blind-fight
+   improved disarm, improved bash, improved grapple, blind-fight, two-weapon
+   fighting, improved two-weapon fighting, greater two-weapon fighting
 
 @cGeneral@n
    toughness, great fortitude, iron will, lightning reflexes, endurance,
@@ -3400,9 +3645,17 @@ Rogues    - Special abilities or any feat at levels 25, 33, 40 and 48
    improved evasion, crippling strike, opportunist, slippery mind, defensive
    roll
 
+@cRanger@n
+   favored animals, favored beasts, favored constructs, favored dragons, favored
+   elementals, favored fey, favored giants, favored goblinoids, favored
+   humanoids, favored outsiders, favored plants, favored undead, favored vermin
+
+   A favored enemy takes 2 more damage from every hit of yours, and 2 more again
+each time you choose the same one.
+
    Some feats come by themselves with your class, such as Extra Attack.
 
-See also: TRAIN, EXTRA-ATTACK, METAMAGIC, POWERATTACK, CONCENTRATE, LEVELS
+See also: TRAIN, EXTRA-ATTACK, TWO-WEAPON, METAMAGIC, POWERATTACK, CONCENTRATE, LEVELS
 #0
 FIZBAN
 
@@ -4480,15 +4733,17 @@ EXTRA-ATTACK EXTRA-ATTACKS MULTIPLE-ATTACKS ITERATIVE-ATTACKS
    Extra Attack is a feat you learn by yourself as you gain levels. Each adds
 an attack to your round, at 5 less than the one before it.
 
-Fighters            - Levels 15, 28 and 40
-Clerics, rogues     - Levels 20 and 38
+Fighters, paladins,
+rangers             - Levels 15, 28 and 40
+Clerics, rogues,
+monks, warlocks     - Levels 20 and 38
 Wizards, psions     - Level 30
 
    SCORE shows the bonus of each of your attacks.
 
-See also: COMBAT, HITROLL
+See also: COMBAT, HITROLL, TWO-WEAPON, MONK
 #0
-KILL HIT FIGHT ATTACK SLAY BATTLES SMITE STRIKE CHOP VIOLENCE
+KILL HIT FIGHT ATTACK SLAY BATTLES STRIKE CHOP VIOLENCE
 
 Usage: kill [target]
        hit [target]
@@ -6028,8 +6283,8 @@ is 4-20 points damage.
    The question often comes up as to what damage a weapon should inflict. I 
 will attempt to explain. To understand damage you first need to know hitpoints.
 The hit points a player gains come from the hit die of their class: d10 for
-fighters, d8 for clerics, d6 for rogues and d4 for wizards and psions, plus their
-Constitution modifier. A weapon in the hands of a strong or skilled player does
+fighters and paladins, d8 for clerics, monks and rangers, d6 for rogues and
+warlocks, and d4 for wizards and psions, plus their Constitution modifier. A weapon in the hands of a strong or skilled player does
 much more than its own dice, so stay close to the damage of the ordinary weapons:
 1d4 for a dagger, 1d8 for a long sword, 2d6 for a two-handed sword. See
 SPELLS-STOCK for what spells do at each level.
@@ -9296,6 +9551,16 @@ chance to succeed.
 | Whirlwind    26   |                    |                            |
 ----------------------------------------------------------------------
 
+| Monk    level | Paladin       level | Ranger  level | Warlock         level |
+-------------------------------------------------------------------------------
+| Kick        1 | Detect alignment  1 | Track       1 | Use psionic device  1 |
+| Sneak       3 | Rescue            1 | Kick        3 | Hide                8 |
+| Trip        8 | Kick              4 | Hide        5 | Sneak              15 |
+| Hide       10 | Bandage           8 | Sneak       5 |                       |
+| Grapple    15 | Bash             20 | Bandage     8 |                       |
+| Disarm     18 |                     | Disarm     18 |                       |
+-------------------------------------------------------------------------------
+
    Your chance is what you have practiced, plus 5% for every point of the
 modifier of the ability that the skill uses. Your race and some feats help too.
 
@@ -9600,10 +9865,29 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 |                            | Remove curse           43  |
 ---------------------------------------------------------
 
-   Psions learn powers instead. See @RHELP POWERS@n.
+| Paladin              level | Ranger               level |
+---------------------------------------------------------
+| Detect alignment        1  | Detect poison          10  |
+| Bless                  10  | Infravision            13  |
+| Create water           10  | Barkskin               20  |
+| Cure light             10  | Cure light             20  |
+| Detect poison          10  | Remove poison          28  |
+| Protection from evil   13  | Waterwalk              28  |
+| Strength               20  | Cure critic            35  |
+| Cure blind             28  |                            |
+| Dispel magic           28  |                            |
+| Remove poison          28  |                            |
+| Remove curse           30  |                            |
+| Cure critic            35  |                            |
+| Dispel evil            35  |                            |
+---------------------------------------------------------
+
+   Psions learn powers instead, and warlocks learn gifts. See @RHELP POWERS@n and
+@RHELP GIFTS@n. Fighters, rogues and monks cast nothing.
 
    Spells cost mana, and grow stronger with your level. The difficulty to
-resist them comes from your Intelligence, or Wisdom for a cleric.
+resist them comes from your Intelligence, or Wisdom for a cleric, a paladin or a
+ranger. Paladins and rangers cast as if they were half their level.
 
 See also: SKILLS, CAST, SAVING-THROWS, METAMAGIC, POWERS
 #0
@@ -9781,7 +10065,8 @@ Reflex     - Fireballs, lightning and earthquakes. Uses Dexterity.
 Will       - Charm, sleep and curses. Uses Wisdom.
 
    The difficulty is 10 + half the caster's SRD level + the caster's modifier
-in Intelligence, or Wisdom for a cleric. For a psionic power it is 10 + the
+in Intelligence, or Wisdom for a cleric, paladin or ranger, or Charisma for a
+warlock. For a psionic power it is 10 + the
 level of the power + the psion's Intelligence modifier, and 1 more for every 2
 extra power points put into it.
 
@@ -10840,20 +11125,22 @@ See also: BASH, DISARM, GRAPPLE, SKILLS, FEATS
 TRAIN LEARN ABILITY-POINTS
 
 Usage: train
-       train <feat | power>
+       train <feat | power | gift>
        train <str | dex | con | int | wis | cha>
        train powers
+       train gifts
 
    TRAIN shows what you have left to choose. With a guildmaster in the room you
-can choose a feat, a psionic power if you are a psion, or an ability to raise
-by one. You get an ability point every tenth level. You cannot take a choice
+can choose a feat, a psionic power if you are a psion, a gift if you are a
+warlock, or an ability to raise by one. You get an ability point every tenth level. You cannot take a choice
 back.
 
-   TRAIN POWERS lists the powers a psion can learn now.
+   TRAIN POWERS lists the powers a psion can learn now, and TRAIN GIFTS the gifts
+of a warlock.
 
    Skills and spells are practiced instead. See PRACTICE.
 
-See also: FEATS, POWERS, PRACTICE, LEVELS
+See also: FEATS, POWERS, GIFTS, PRACTICE, LEVELS
 #0
 TIME TICKS
 
@@ -13227,7 +13514,8 @@ Lists the people currently in the game.  Some people may be invisible.
 Command-line options can be used to limit the listing.  The parameters
 can be specified on the command-line in any order.
 
--c : List names of people of the following classes: Cleric, Warrior, Mage, Thief.
+-c : List names of people of the following classes, by the letter used to
+     choose them: C, R, F, W, P, M, A (paladin), N (ranger), L (warlock).
 -g : List names of people who are grouped.
 -k : List names of people who are flagged as killers or thieves.
 -l : List names of group leaders.
@@ -13238,7 +13526,7 @@ can be specified on the command-line in any order.
 -z : List only people in your zone.
 
 Examples:
-  > who -c Wa     List all Warriors in game.
+  > who -c fa     List all fighters and paladins in game.
   > who -s        List, in short form, all characters connected.
   > who -k -z     List all outlaws who are in your zone.
   > who 4-10      Lists all players level 4-10.

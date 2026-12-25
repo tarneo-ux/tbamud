@@ -41,7 +41,7 @@ c~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * Allow a magic user to cast fireshield, but only twice.
 if %cmd.mudcommand% == cast && fireshield /= %arg%
-  if %actor.class% == Wizard || %actor.class% == Psion
+  if %actor.class% == Wizard || %actor.class% == Psion || %actor.class% == Warlock
     %echoaround% %actor% %self.shortdesc% that %actor.name% is wearing glows brightly for a moment.
     %send% %actor% Your %self.shortdesc% glows brightly for a moment.
     dg_cast 'armor' %actor%

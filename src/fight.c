@@ -25,6 +25,8 @@
 #include "fight.h"
 #include "d20.h"
 #include "feats.h"
+#include "classfeat.h"
+#include "warlock.h"
 #include "moblevel.h"
 #include "shop.h"
 #include "quest.h"
@@ -83,6 +85,8 @@ void appear(struct char_data *ch)
 {
   if (affected_by_spell(ch, SPELL_INVISIBLE))
     affect_from_char(ch, SPELL_INVISIBLE);
+  if (affected_by_spell(ch, GIFT_UNSEEN))
+    affect_from_char(ch, GIFT_UNSEEN);
 
   REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_INVISIBLE);
   REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
@@ -130,6 +134,13 @@ bool touch_attack(struct char_data *ch, struct char_data *victim, int bonus)
     return TRUE;
 
   return attack_hits(roll_d20(), bonus, compute_touch_ac(victim));
+}
+
+/* A touch attack with something thrown leans on Dexterity, not Strength. */
+bool ranged_touch(struct char_data *ch, struct char_data *victim)
+{
+  return touch_attack(ch, victim, char_base_attack(ch) + ability_mod(GET_DEX(ch)) +
+      size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch));
 }
 
 /* A hostile act that does no damage still starts a fight. */
@@ -433,6 +444,9 @@ static void change_alignment(struct char_data *ch, struct char_data *victim)
 {
   /* new alignment change algorithm: if you kill a monster with alignment A,
    * you move 1/16th of the way to having alignment -A.  Simple and fast. */
+  /* A paladin does not fall for hunting wolves: only for killing the good. */
+  if (IS_PALADIN(ch) && !IS_GOOD(victim) && -GET_ALIGNMENT(victim) < GET_ALIGNMENT(ch))
+    return;
   GET_ALIGNMENT(ch) += (-GET_ALIGNMENT(victim) - GET_ALIGNMENT(ch)) / 16;
 }
 
@@ -1166,8 +1180,8 @@ static int roll_damage(struct char_data *ch, struct obj_data *weapon, int bonus,
     num = GET_OBJ_VAL(weapon, 1);
     sides = GET_OBJ_VAL(weapon, 2);
   }
-  if (!weapon && has_feat(ch, FEAT_IMPROVED_UNARMED))
-    sides = 6;
+  if (!weapon && !IS_NPC(ch))
+    unarmed_dice(ch, &num, &sides);
   if (IS_NPC(ch) && (!weapon ||
       ch->mob_specials.damnodice * (ch->mob_specials.damsizedice + 1) >= num * (sides + 1))) {
     num = ch->mob_specials.damnodice;
@@ -1222,7 +1236,8 @@ static void cripple(struct char_data *victim)
   send_to_char(victim, "You feel your strength bleed away.\r\n");
 }
 
-static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
+static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty,
+                        bool off_hand);
 
 /* The enemy ch was fighting has just dropped. Is there another in reach? */
 static void cleave(struct char_data *ch, int penalty)
@@ -1242,7 +1257,7 @@ static void cleave(struct char_data *ch, int penalty)
   ch->char_specials.cleaved = TRUE;
   act("You cleave through into $N!", FALSE, ch, 0, foe, TO_CHAR);
   act("$n cleaves through into $N!", TRUE, ch, 0, foe, TO_NOTVICT);
-  make_attack(ch, foe, TYPE_UNDEFINED, penalty);
+  make_attack(ch, foe, TYPE_UNDEFINED, penalty, FALSE);
 }
 
 /* Someone has just hit victim. Rogues in the same group may have been waiting
@@ -1262,19 +1277,21 @@ static void take_advantage(struct char_data *ch, struct char_data *victim)
       continue;
     rogue->char_specials.reactions_used++;
     act("You take advantage of the opening!", FALSE, rogue, 0, victim, TO_CHAR);
-    make_attack(rogue, victim, TYPE_UNDEFINED, 0);
+    make_attack(rogue, victim, TYPE_UNDEFINED, 0, FALSE);
     if (DEAD(victim) || IN_ROOM(rogue) != IN_ROOM(victim))
       return;
   }
 }
 
-/* One attack, start to finish. A penalty is for the later attacks in a round. */
-static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty)
+/* One attack, start to finish. A penalty is for the later attacks in a round,
+ * or for fighting with two weapons. */
+static void make_attack(struct char_data *ch, struct char_data *victim, int type, int penalty,
+                        bool off_hand)
 {
-  struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
+  struct obj_data *weapon = GET_EQ(ch, off_hand ? WEAR_HOLD : WEAR_WIELD);
   struct attack_roll roll;
   struct shown_attack shown, *outer = shown_attack;
-  int w_type = TYPE_HIT, crit, bonus, ac, dam = 0, result;
+  int w_type = TYPE_HIT, crit, bonus, ac, dam = 0, result, strike, dam_bonus;
   bool sneak = FALSE;
 
   if (weapon && GET_OBJ_TYPE(weapon) != ITEM_WEAPON)
@@ -1290,6 +1307,13 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   if (AFF_FLAGGED(ch, AFF_BLIND) && has_feat(ch, FEAT_BLIND_FIGHT))
     bonus += 4;
   sneak = (type == SKILL_BACKSTAB || can_sneak_attack(ch, victim));
+  strike = take_strike(ch, victim, off_hand);
+  if (strike == STRIKE_SMITE) {
+    act("You smite $N!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n smites you with a blaze of light!", FALSE, ch, 0, victim, TO_VICT);
+    act("$n smites $N with a blaze of light!", FALSE, ch, 0, victim, TO_NOTVICT);
+    bonus += MAX(0, ability_mod(GET_CHA(ch)));
+  }
 
   if (!AWAKE(victim)) {
     /* The SRD's coup de grace: it cannot miss, and it is always a critical. */
@@ -1317,7 +1341,10 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   *shown.damage_dice = '\0';
 
   if (roll.hit) {
-    dam = roll_damage(ch, weapon, damage_bonus(ch),
+    dam_bonus = (off_hand ? off_hand_damage_bonus(ch) : damage_bonus(ch)) +
+        favored_enemy_damage(ch, victim) +
+        (strike == STRIKE_SMITE ? effective_level(GET_LEVEL(ch)) : 0);
+    dam = roll_damage(ch, weapon, dam_bonus,
         roll.critical ? crit_multiplier(crit) : 1, shown.damage_dice, sizeof(shown.damage_dice));
 
     if (sneak && has_feat(ch, FEAT_SNEAK_ATTACK))
@@ -1343,6 +1370,10 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   if (result > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim)) {
     if (sneak && has_feat(ch, FEAT_CRIPPLING_STRIKE))
       cripple(victim);
+    if (strike != STRIKE_NONE)
+      land_strike(ch, victim, strike);
+    if (DEAD(ch) || DEAD(victim) || IN_ROOM(ch) != IN_ROOM(victim))
+      return;
     if (GET_POS(victim) > POS_DEAD)
       take_advantage(ch, victim);
   }
@@ -1357,8 +1388,9 @@ static bool still_fighting(struct char_data *ch, struct char_data *victim)
          GET_POS(victim) > POS_DEAD;
 }
 
-/* Up to a number of attacks by ch on victim, each harder to land than the last. */
-static void attack_sequence(struct char_data *ch, struct char_data *victim, int type, int attacks)
+/* A number of attacks by ch on victim. */
+static void attack_sequence(struct char_data *ch, struct char_data *victim, int type,
+                            const struct round_attack *attacks, int count)
 {
   int i;
 
@@ -1375,10 +1407,10 @@ static void attack_sequence(struct char_data *ch, struct char_data *victim, int 
     return;
   }
 
-  for (i = 0; i < attacks; i++) {
+  for (i = 0; i < count; i++) {
     if (i > 0 && !still_fighting(ch, victim))
       break;
-    make_attack(ch, victim, type, i * ITERATIVE_PENALTY);
+    make_attack(ch, victim, type, attacks[i].penalty, attacks[i].off_hand);
   }
 
   /* check if the victim has a hitprcnt trigger */
@@ -1389,7 +1421,9 @@ static void attack_sequence(struct char_data *ch, struct char_data *victim, int 
  * skill or a script gives. */
 void hit(struct char_data *ch, struct char_data *victim, int type)
 {
-  attack_sequence(ch, victim, type, 1);
+  static const struct round_attack one = { 0, FALSE };
+
+  attack_sequence(ch, victim, type, &one, 1);
 }
 
 /* ch lets their guard down. Everyone fighting them in the room gets a free
@@ -1411,7 +1445,7 @@ int provoke_attacks(struct char_data *ch)
     foe->char_specials.reactions_used++;
     act("$N seizes the opening!", FALSE, ch, 0, foe, TO_CHAR);
     act("You seize the opening!", FALSE, foe, 0, ch, TO_CHAR);
-    make_attack(foe, ch, TYPE_UNDEFINED, has_feat(ch, FEAT_MOBILITY) ? 4 : 0);
+    make_attack(foe, ch, TYPE_UNDEFINED, has_feat(ch, FEAT_MOBILITY) ? 4 : 0, FALSE);
 
     if (DEAD(ch) || IN_ROOM(ch) != room || GET_POS(ch) <= POS_STUNNED)
       return (-1);
@@ -1526,8 +1560,12 @@ void perform_violence(void)
 
     if (ch->char_specials.action_used)
       ch->char_specials.action_used = FALSE;
-    else
-      attack_sequence(ch, FIGHTING(ch), TYPE_UNDEFINED, attacks_per_round(ch));
+    else {
+      struct round_attack attacks[MAX_ROUND_ATTACKS];
+      int count = round_attacks(ch, attacks);
+
+      attack_sequence(ch, FIGHTING(ch), TYPE_UNDEFINED, attacks, count);
+    }
     if (MOB_FLAGGED(ch, MOB_SPEC) && GET_MOB_SPEC(ch) && !MOB_FLAGGED(ch, MOB_NOTDEADYET)) {
       char actbuf[MAX_INPUT_LENGTH] = "";
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);

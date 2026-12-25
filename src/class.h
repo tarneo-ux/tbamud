@@ -23,6 +23,8 @@ bitvector_t find_class_bitvector(const char *arg);
 int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
 int parse_class(char arg);
+int parse_class_name(const char *arg);
+int similar_class(int chclass);
 int practices_per_level(struct char_data *ch);
 void show_unspent(struct char_data *ch);
 const char *title_female(int chclass, int level);
