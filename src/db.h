@@ -370,6 +370,7 @@ void   tag_argument(char *argument, char *tag);
 int    load_char(const char *name, struct char_data *ch);
 void   save_char(struct char_data *ch);
 void   init_char(struct char_data *ch);
+void   roll_build(struct char_data *ch);
 struct char_data* create_char(void);
 struct char_data *read_mobile(mob_vnum nr, int type);
 int    vnum_mobile(char *searchname, struct char_data *ch);

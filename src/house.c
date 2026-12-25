@@ -575,26 +575,20 @@ static void hcontrol_build_house(struct char_data *ch, char *arg)
   House_save_control();
 }
 
-static void hcontrol_destroy_house(struct char_data *ch, char *arg)
+/* Turn house number i back into an ordinary room, and forget what its file
+ * holds. What lies in the room stays there. */
+static void remove_house(int i)
 {
-  int i, j;
+  int j;
   room_rnum real_atrium, real_house;
 
-  if (!*arg) {
-    send_to_char(ch, "%s", HCONTROL_FORMAT);
-    return;
-  }
-  if ((i = find_house(atoi(arg))) == NOWHERE) {
-    send_to_char(ch, "Unknown house.\r\n");
-    return;
-  }
   if ((real_atrium = real_room(house_control[i].atrium)) == NOWHERE)
-    log("SYSERR: House %d had invalid atrium %d!", atoi(arg), house_control[i].atrium);
+    log("SYSERR: House %d had invalid atrium %d!", house_control[i].vnum, house_control[i].atrium);
   else
     REMOVE_BIT_AR(ROOM_FLAGS(real_atrium), ROOM_ATRIUM);
 
   if ((real_house = real_room(house_control[i].vnum)) == NOWHERE)
-    log("SYSERR: House %d had invalid vnum %d!", atoi(arg), house_control[i].vnum);
+    log("SYSERR: House has invalid vnum %d!", house_control[i].vnum);
   else {
     REMOVE_BIT_AR(ROOM_FLAGS(real_house), ROOM_HOUSE);
     REMOVE_BIT_AR(ROOM_FLAGS(real_house), ROOM_PRIVATE);
@@ -607,7 +601,6 @@ static void hcontrol_destroy_house(struct char_data *ch, char *arg)
 
   num_of_houses--;
 
-  send_to_char(ch, "House deleted.\r\n");
   House_save_control();
 
   /* Now, reset the ROOM_ATRIUM flag on all existing houses' atriums, just in 
@@ -615,6 +608,50 @@ static void hcontrol_destroy_house(struct char_data *ch, char *arg)
   for (i = 0; i < num_of_houses; i++)
     if ((real_atrium = real_room(house_control[i].atrium)) != NOWHERE)
       SET_BIT_AR(ROOM_FLAGS(real_atrium), ROOM_ATRIUM);
+}
+
+static void hcontrol_destroy_house(struct char_data *ch, char *arg)
+{
+  int i;
+
+  if (!*arg) {
+    send_to_char(ch, "%s", HCONTROL_FORMAT);
+    return;
+  }
+  if ((i = find_house(atoi(arg))) == NOWHERE) {
+    send_to_char(ch, "Unknown house.\r\n");
+    return;
+  }
+  remove_house(i);
+  send_to_char(ch, "House deleted.\r\n");
+}
+
+/* How many houses belong to the player with this idnum. */
+int House_count_owned(long owner)
+{
+  int i, count = 0;
+
+  for (i = 0; i < num_of_houses; i++)
+    count += (house_control[i].owner == owner);
+
+  return (count);
+}
+
+/* Take away every house of the player with this idnum, and everything that
+ * was kept there. Whoever is inside keeps what they carry. */
+void House_clear_owned(long owner)
+{
+  int i;
+  room_rnum room;
+
+  for (i = num_of_houses - 1; i >= 0; i--) {
+    if (house_control[i].owner != owner)
+      continue;
+    if ((room = real_room(house_control[i].vnum)) != NOWHERE)
+      while (world[room].contents)
+        extract_obj(world[room].contents);
+    remove_house(i);
+  }
 }
 
 static void hcontrol_pay_house(struct char_data *ch, char *arg)

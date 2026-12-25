@@ -215,7 +215,10 @@ static void fire_effect(int level, struct char_data *ch, struct char_data *victi
 static void gift_area(int level, struct char_data *ch, int num)
 {
   struct char_data *tch, *next;
-  int dc = spell_save_dc(ch, level), dam = roll_witchfire(level, ch);
+  int dc = spell_save_dc(ch, level), dam;
+
+  /* Spread this wide, the fire is thinner. */
+  dam = dice(1 + effective_level(level) / 2, 6) + MAX(0, ability_mod(GET_CHA(ch)));
 
   if (num == GIFT_SPREADING_FIRE) {
     send_to_char(ch, "You open both hands, and let the fire run.\r\n");

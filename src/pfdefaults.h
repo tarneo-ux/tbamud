@@ -54,6 +54,7 @@
 #define PFDEF_RACE		RACE_HUMAN
 #define PFDEF_FEAT		0
 #define PFDEF_ABILITYRAISES	0
+#define PFDEF_REMORTS		0
 #define PFDEF_HUNGER		0
 #define PFDEF_THIRST		0
 #define PFDEF_DRUNK		0

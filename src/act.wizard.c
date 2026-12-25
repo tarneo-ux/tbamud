@@ -898,6 +898,8 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 
     send_to_char(ch, "Quest Points: [%9d] Quests Completed: [%5d]\r\n",
        GET_QUESTPOINTS(k), GET_NUM_QUESTS(k));
+    if (GET_REMORTS(k))
+      send_to_char(ch, "Remorts: [%d]\r\n", GET_REMORTS(k));
     if (GET_QUEST(k) != NOTHING)
       send_to_char(ch, "Current Quest: [%5d] Time Left: [%5d]\r\n",
       GET_QUEST(k), GET_QUEST_TIME(k));
@@ -2993,6 +2995,7 @@ static struct set_struct {
    { "psp",		LVL_BUILDER, 	PC, 	NUMBER },
    { "maxpsp",		LVL_BUILDER, 	PC, 	NUMBER }, /* 60 */
    { "feat",		LVL_GOD, 	PC, 	MISC },
+   { "remorts",		LVL_GOD, 	PC, 	NUMBER },
    { "\n", 0, BOTH, MISC }
   };
 
@@ -3428,6 +3431,9 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
         }
         break;
       }
+    case 62: /* remorts */
+      GET_REMORTS(vict) = RANGE(0, 100);
+      break;
     default:
       send_to_char(ch, "Can't set that!\r\n");
       return (0);

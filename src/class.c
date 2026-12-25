@@ -59,14 +59,20 @@ const char *pc_class_types[] = {
   "\n"
 };
 
-/* The menu for choosing a class in interpreter.c: */
+/* The menu for choosing a class in interpreter.c. The other classes are for
+ * those who remort: */
 const char *class_menu =
 "\r\n"
 "Select a class:\r\n"
 "  [\t(C\t)]leric\r\n"
 "  [\t(R\t)]ogue\r\n"
 "  [\t(F\t)]ighter\r\n"
-"  [\t(W\t)]izard\r\n"
+"  [\t(W\t)]izard\r\n";
+
+/* The menu for choosing a class in remort.c: */
+const char *remort_class_menu =
+"\r\n"
+"Select a class:\r\n"
 "  [\t(P\t)]sion\r\n"
 "  [\t(M\t)]onk\r\n"
 "  P[\t(a\t)]ladin\r\n"
@@ -93,6 +99,22 @@ int parse_class(char arg)
   case 'n': return CLASS_RANGER;
   case 'l': return CLASS_WARLOCK;
   default:  return CLASS_UNDEFINED;
+  }
+}
+
+/* Only someone who begins again can choose these, and they are
+ * stronger than the rest. */
+bool is_remort_class(int chclass)
+{
+  switch (chclass) {
+  case CLASS_PSION:
+  case CLASS_MONK:
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
+  case CLASS_WARLOCK:
+    return TRUE;
+  default:
+    return FALSE;
   }
 }
 

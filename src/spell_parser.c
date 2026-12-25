@@ -24,6 +24,7 @@
 #include "feats.h"
 #include "psionics.h"
 #include "warlock.h"
+#include "remort.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -69,7 +70,7 @@ static struct syllable syls[] = { { " ", " " }, { "ar", "abra" },
 
 static int mag_manacost(struct char_data *ch, int spellnum) {
   return MAX(SINFO.mana_max - (SINFO.mana_change *
-      (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
+      (GET_LEVEL(ch) - magic_min_level(ch, spellnum))),
   SINFO.mana_min);
 }
 
@@ -586,7 +587,7 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   /* The target can react to the spoken words through an act trigger. */
   begin_rescue_action();
   say_spell(ch, spellnum, tch, tobj);
-  result = call_magic(ch, tch, tobj, spellnum, caster_level(ch), CAST_SPELL);
+  result = call_magic(ch, tch, tobj, spellnum, magic_caster_level(ch, spellnum), CAST_SPELL);
   end_rescue_action();
   return result;
 }
@@ -699,11 +700,11 @@ ACMD(do_cast) {
     send_to_char(ch, "That is a warlock's gift, not a spell. See 'invoke'.\r\n");
     return;
   }
-  if (GET_LEVEL(ch) < SINFO.min_level[(int) GET_CLASS(ch)]) {
+  if (GET_LEVEL(ch) < magic_min_level(ch, spellnum)) {
     send_to_char(ch, "You do not know that spell!\r\n");
     return;
   }
-  if (GET_SKILL(ch, spellnum) == 0) {
+  if (magic_known(ch, spellnum) == 0) {
     send_to_char(ch, "You are unfamiliar with that spell.\r\n");
     return;
   }
@@ -743,7 +744,7 @@ ACMD(do_cast) {
   }
 
   /* You throws the dice and you takes your chances.. 101% is total failure */
-  if (rand_number(0, 101) > GET_SKILL(ch, spellnum)) {
+  if (rand_number(0, 101) > magic_known(ch, spellnum)) {
     if (!tch || !skill_message(0, ch, tch, spellnum))
       send_to_char(ch, "You lost your concentration!\r\n");
     if (mana > 0)

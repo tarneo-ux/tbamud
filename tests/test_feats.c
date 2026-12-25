@@ -305,13 +305,13 @@ static void test_power_points_follow_wisdom_and_constitution(void)
   GET_CLASS(&ch) = CLASS_WARRIOR;
   TEST_ASSERT_EQUAL_INT(1, psp_per_level(&ch));
   GET_CLASS(&ch) = CLASS_PSION;
-  TEST_ASSERT_EQUAL_INT(4, psp_per_level(&ch));
+  TEST_ASSERT_EQUAL_INT(5, psp_per_level(&ch));
   ch.real_abils.wis = 14;
   ch.real_abils.con = 12;
-  TEST_ASSERT_EQUAL_INT(7, psp_per_level(&ch));
+  TEST_ASSERT_EQUAL_INT(8, psp_per_level(&ch));
   ch.real_abils.wis = 6;
   ch.real_abils.con = 8;
-  TEST_ASSERT_EQUAL_INT(4, psp_per_level(&ch));
+  TEST_ASSERT_EQUAL_INT(5, psp_per_level(&ch));
 }
 
 static void test_only_psions_learn_powers(void)

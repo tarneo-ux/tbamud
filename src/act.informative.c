@@ -1037,6 +1037,11 @@ ACMD(do_score)
 
   send_to_char(ch, " Quest points %d   Quests completed %d\r\n" SCORE_RULE,
       GET_QUESTPOINTS(ch), GET_NUM_QUESTS(ch));
+  if (GET_REMORTS(ch))
+    send_to_char(ch, " You have begun again %d time%s.\r\n", GET_REMORTS(ch),
+        GET_REMORTS(ch) == 1 ? "" : "s");
+  else if (GET_LEVEL(ch) == LVL_IMMORT - 1)
+    send_to_char(ch, " You can go no further as you are, but you can REMORT.\r\n");
 
   if (age(ch)->month == 0 && age(ch)->day == 0)
     send_to_char(ch, "It's your birthday today.\r\n");

@@ -288,6 +288,9 @@ void gain_exp(struct char_data *ch, int gain)
       else
 	send_to_char(ch, "You rise %d levels!\r\n", num_levels);
       set_title(ch, NULL);
+      if (GET_LEVEL(ch) == LVL_IMMORT - 1)
+	send_to_char(ch, "You can go no further as you are, but you can begin again in a stronger\r\n"
+	    "class. See 'help remort'.\r\n");
       if (GET_LEVEL(ch) >= LVL_IMMORT && !PLR_FLAGGED(ch, PLR_NOWIZLIST))
         run_autowiz();
     }

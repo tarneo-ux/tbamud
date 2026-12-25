@@ -118,7 +118,25 @@
 #define FEAT_WITCHFIRE               99
 #define FEAT_PATRONS_WARD           100
 
-#define NUM_FEATS                   101
+/* What sets the remort classes above the others. The numbers are saved
+ * in player files, so add new feats after the last. */
+#define FEAT_KI_STRIKE              101
+#define FEAT_HOLY_STRIKE            102
+#define FEAT_QUARRY                 103
+#define FEAT_OVERCHANNEL            104
+
+/* Legacies, for those who have remorted. What they give is in remort.c. */
+#define FEAT_ARCANE_LEGACY          105
+#define FEAT_DIVINE_LEGACY          106
+#define FEAT_WILD_LEGACY            107
+#define FEAT_SHADOW_LEGACY          108
+#define FEAT_WAYFARER_LEGACY        109
+#define FEAT_LIVING_LEGACY          110
+#define FEAT_WAR_LEGACY             111
+#define FEAT_ENERGY_LEGACY          112
+#define FEAT_OPEN_MIND_LEGACY       113
+
+#define NUM_FEATS                   114
 
 /* What a feat is for, which is how lists of them are divided. */
 #define FEAT_TYPE_COMBAT    0
@@ -128,7 +146,8 @@
 #define FEAT_TYPE_ROGUE     4
 #define FEAT_TYPE_RANGER    5
 #define FEAT_TYPE_CLASS     6
-#define NUM_FEAT_TYPES      7
+#define FEAT_TYPE_LEGACY    7
+#define NUM_FEAT_TYPES      8
 
 /* What a metamagic or metapsionic feat does. The order of meta_names[]. */
 #define META_NONE       0
@@ -188,6 +207,8 @@ int ability_raises_unspent(struct char_data *ch);
 
 int favored_enemy_step(int level);
 int sneak_attack_dice(struct char_data *ch);
+int holy_strike_dice(struct char_data *ch, struct char_data *victim);
+int quarry_bonus(struct char_data *ch);
 int feat_skill_bonus(struct char_data *ch, int skill);
 int skill_chance(struct char_data *ch, int skill);
 int defense_chance(struct char_data *ch, int skill);

@@ -99,6 +99,7 @@ extern const struct power_info power_table[NUM_POWERS];
 const struct power_info *get_power(int num);
 int power_cost(int level);
 int power_min_level(int level);
+int power_limit(struct char_data *ch, int num);
 int powers_earned(struct char_data *ch);
 int powers_known(struct char_data *ch);
 int powers_unspent(struct char_data *ch);

@@ -785,6 +785,8 @@ static void test_race_feats_and_power_points_are_saved(void)
   GET_PSP(&ch) = 12;
   GET_MAX_PSP(&ch) = 60;
   GET_ABILITY_RAISES(&ch) = 3;
+  TEST_ASSERT_EQUAL_INT(0, GET_REMORTS(&ch));
+  GET_REMORTS(&ch) = 2;
   GET_FEAT(&ch, FEAT_DODGE) = 1;
   GET_FEAT(&ch, FEAT_PSIONIC_TALENT) = 2;
   save_char(&ch);
@@ -796,6 +798,7 @@ static void test_race_feats_and_power_points_are_saved(void)
   TEST_ASSERT_EQUAL_INT(12, GET_PSP(&ch));
   TEST_ASSERT_EQUAL_INT(60, GET_MAX_PSP(&ch));
   TEST_ASSERT_EQUAL_INT(3, GET_ABILITY_RAISES(&ch));
+  TEST_ASSERT_EQUAL_INT(2, GET_REMORTS(&ch));
   TEST_ASSERT_EQUAL_INT(1, GET_FEAT(&ch, FEAT_DODGE));
   TEST_ASSERT_EQUAL_INT(2, GET_FEAT(&ch, FEAT_PSIONIC_TALENT));
   free(ch.player.name);

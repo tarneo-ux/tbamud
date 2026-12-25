@@ -69,10 +69,10 @@ int base_attack_bonus(int chclass, int level)
   case CLASS_WARRIOR:
   case CLASS_PALADIN:
   case CLASS_RANGER:
+  case CLASS_MONK:
     return e;
   case CLASS_CLERIC:
   case CLASS_THIEF:
-  case CLASS_MONK:
   case CLASS_WARLOCK:
     return e * 3 / 4;
   default:
@@ -115,15 +115,17 @@ int base_save_bonus(int chclass, int save, int level)
 int hit_die(int chclass)
 {
   switch (chclass) {
-  case CLASS_WARRIOR:
   case CLASS_PALADIN:
+  case CLASS_RANGER:
+  case CLASS_MONK:
+    return 12;
+  case CLASS_WARRIOR:
     return 10;
   case CLASS_CLERIC:
-  case CLASS_MONK:
-  case CLASS_RANGER:
+  case CLASS_PSION:
+  case CLASS_WARLOCK:
     return 8;
   case CLASS_THIEF:
-  case CLASS_WARLOCK:
     return 6;
   default:
     return 4;
@@ -382,7 +384,7 @@ static int monk_ac_bonus(struct char_data *ch)
   if (!has_feat(ch, FEAT_MONK_AC) || !is_unarmored(ch))
     return 0;
 
-  return MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) / 5;
+  return MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) / 2;
 }
 
 int armor_class(struct char_data *ch, int which)
@@ -537,6 +539,7 @@ int attack_bonus(struct char_data *ch)
     /* A monk's hands are as good as weapons. */
     if (wielded_weapon(ch) || IS_MONK(ch))
       bonus = has_feat(ch, FEAT_WEAPON_FOCUS) + has_feat(ch, FEAT_GREATER_WEAPON_FOCUS);
+    bonus += quarry_bonus(ch);
     bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch);
   }
 
@@ -552,6 +555,9 @@ int damage_bonus(struct char_data *ch)
   if (!IS_NPC(ch)) {
     if (wielded_weapon(ch))
       bonus += 2 * (has_feat(ch, FEAT_WEAPON_SPEC) + has_feat(ch, FEAT_GREATER_WEAPON_SPEC));
+    else if (has_feat(ch, FEAT_KI_STRIKE))
+      bonus += MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) * 3 / 4;
+    bonus += quarry_bonus(ch);
     bonus += GET_POWER_ATTACK(ch);
   }
 
@@ -566,10 +572,14 @@ int off_hand_damage_bonus(struct char_data *ch)
   return damage_bonus(ch) - (str > 0 ? str - str / 2 : 0);
 }
 
-/* The dice of a warlock's witchfire: one, and another every fifth level. */
+/* The dice of a warlock's witchfire: one, and another each SRD level. Past the
+ * eighth they come twice as fast, to keep up with the extra attacks and the
+ * greater powers of others. */
 int witchfire_dice(int level)
 {
-  return 1 + effective_level(level) / 2;
+  int e = effective_level(level);
+
+  return 1 + e + MAX(0, e - 8);
 }
 
 /* The critical profile ch fights with. Improved Critical doubles the range of
@@ -599,7 +609,7 @@ int damage_reduction(struct char_data *ch)
   if (has_feat(ch, FEAT_PERFECT_SELF))
     own = 10;
   else if (has_feat(ch, FEAT_PATRONS_WARD))
-    own = MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 10;
+    own = MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 6;
 
   /* The best counts, as in the SRD. */
   return MAX(own, typed_bonus(ch, APPLY_DR));
@@ -659,18 +669,22 @@ int save_bonus(struct char_data *ch, int save)
   return save_bonus_vs(ch, save, 0);
 }
 
+/* The modifier that makes ch's magic hard to resist. */
+int casting_ability_mod(struct char_data *ch)
+{
+  if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_RANGER(ch) || IS_MONK(ch))
+    return ability_mod(GET_WIS(ch));
+  if (IS_WARLOCK(ch))
+    return ability_mod(GET_CHA(ch));
+
+  return ability_mod(GET_INT(ch));
+}
+
 /* Spells have no SRD spell level yet, so their DC is the SRD's general one for
  * special abilities: 10 + half the caster's level + the casting ability. */
 int spell_save_dc(struct char_data *ch, int level)
 {
-  int ability = GET_INT(ch);
-
-  if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_RANGER(ch))
-    ability = GET_WIS(ch);
-  else if (IS_WARLOCK(ch))
-    ability = GET_CHA(ch);
-
-  return 10 + effective_level(level) / 2 + ability_mod(ability) +
+  return 10 + effective_level(level) / 2 + casting_ability_mod(ch) +
          has_feat(ch, FEAT_SPELL_FOCUS) + has_feat(ch, FEAT_GREATER_SPELL_FOCUS);
 }
 

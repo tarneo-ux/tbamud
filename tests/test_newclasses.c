@@ -83,13 +83,14 @@ static void test_base_numbers(void)
 {
   TEST_ASSERT_EQUAL_INT(20, base_attack_bonus(CLASS_PALADIN, 50));
   TEST_ASSERT_EQUAL_INT(20, base_attack_bonus(CLASS_RANGER, 50));
-  TEST_ASSERT_EQUAL_INT(15, base_attack_bonus(CLASS_MONK, 50));
+  TEST_ASSERT_EQUAL_INT(20, base_attack_bonus(CLASS_MONK, 50));
   TEST_ASSERT_EQUAL_INT(15, base_attack_bonus(CLASS_WARLOCK, 50));
 
-  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_PALADIN));
-  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_RANGER));
-  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_MONK));
-  TEST_ASSERT_EQUAL_INT(6, hit_die(CLASS_WARLOCK));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_PALADIN));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_RANGER));
+  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_MONK));
+  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_PSION));
+  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_WARLOCK));
 
   TEST_ASSERT_EQUAL_INT(12, base_save_bonus(CLASS_MONK, SAVE_REF, 50));
   TEST_ASSERT_EQUAL_INT(12, base_save_bonus(CLASS_MONK, SAVE_WILL, 50));
@@ -167,7 +168,7 @@ static void test_monk_wisdom_adds_to_every_armor_class(void)
   TEST_ASSERT_EQUAL_INT(13, armor_class(&ch, AC_TOUCH));
   TEST_ASSERT_EQUAL_INT(13, armor_class(&ch, AC_FLAT_FOOTED));
   become(CLASS_MONK, 50);
-  TEST_ASSERT_EQUAL_INT(17, armor_class(&ch, AC_NORMAL));
+  TEST_ASSERT_EQUAL_INT(23, armor_class(&ch, AC_NORMAL));
   GET_EQ(&ch, WEAR_SHIELD) = &mail;
   TEST_ASSERT_EQUAL_INT(15, armor_class(&ch, AC_NORMAL));
 }
@@ -321,6 +322,41 @@ static void test_favored_enemies_are_the_rangers_bonus(void)
   TEST_ASSERT_EQUAL_INT(9, bonus_feats_earned(&ch));
 }
 
+/* What sets the remort classes above the rest. */
+static void test_remort_class_gifts(void)
+{
+  int armed;
+
+  become(CLASS_MONK, 1);
+  ch.aff_abils.wis = 16;
+  GET_EQ(&ch, WEAR_WIELD) = &sword;
+  armed = damage_bonus(&ch);
+  GET_EQ(&ch, WEAR_WIELD) = NULL;
+  TEST_ASSERT_EQUAL_INT(armed + 3, damage_bonus(&ch));
+  become(CLASS_MONK, 50);
+  TEST_ASSERT_EQUAL_INT(armed + 18, damage_bonus(&ch));
+
+  become(CLASS_PALADIN, 1);
+  GET_ALIGNMENT(&ch) = 1000;
+  GET_ALIGNMENT(&foe) = -1000;
+  TEST_ASSERT_EQUAL_INT(1, holy_strike_dice(&ch, &foe));
+  become(CLASS_PALADIN, 45);
+  TEST_ASSERT_EQUAL_INT(7, holy_strike_dice(&ch, &foe));
+  GET_ALIGNMENT(&foe) = 0;
+  TEST_ASSERT_EQUAL_INT(7, holy_strike_dice(&ch, &foe));
+  GET_ALIGNMENT(&foe) = 1000;
+  TEST_ASSERT_EQUAL_INT(3, holy_strike_dice(&ch, &foe));
+  GET_ALIGNMENT(&ch) = -1000;
+  TEST_ASSERT_EQUAL_INT(0, holy_strike_dice(&ch, &foe));
+
+  become(CLASS_RANGER, 1);
+  TEST_ASSERT_EQUAL_INT(1, quarry_bonus(&ch));
+  become(CLASS_RANGER, 50);
+  TEST_ASSERT_EQUAL_INT(7, quarry_bonus(&ch));
+  become(CLASS_WARRIOR, 50);
+  TEST_ASSERT_EQUAL_INT(0, quarry_bonus(&ch));
+}
+
 static void test_two_weapons(void)
 {
   struct round_attack attacks[MAX_ROUND_ATTACKS];
@@ -355,7 +391,7 @@ static void test_two_weapons(void)
 
 static void test_off_hand_uses_half_of_strength(void)
 {
-  become(CLASS_RANGER, 5);
+  become(CLASS_WARRIOR, 5);
   ch.aff_abils.str = 17;
   TEST_ASSERT_EQUAL_INT(3, damage_bonus(&ch));
   TEST_ASSERT_EQUAL_INT(1, off_hand_damage_bonus(&ch));
@@ -394,12 +430,13 @@ static void test_gifts_earned_and_learned(void)
 
 static void test_warlock_numbers(void)
 {
-  TEST_ASSERT_EQUAL_INT(1, witchfire_dice(1));
-  TEST_ASSERT_EQUAL_INT(2, witchfire_dice(5));
-  TEST_ASSERT_EQUAL_INT(11, witchfire_dice(50));
+  TEST_ASSERT_EQUAL_INT(2, witchfire_dice(1));
+  TEST_ASSERT_EQUAL_INT(3, witchfire_dice(5));
+  TEST_ASSERT_EQUAL_INT(9, witchfire_dice(20));
+  TEST_ASSERT_EQUAL_INT(33, witchfire_dice(50));
 
   become(CLASS_WARLOCK, 50);
-  TEST_ASSERT_EQUAL_INT(5, damage_reduction(&ch));
+  TEST_ASSERT_EQUAL_INT(8, damage_reduction(&ch));
   ch.aff_abils.cha = 20;
   TEST_ASSERT_EQUAL_INT(25, spell_save_dc(&ch, 50));
   /* Feats that help with witchfire, but not those that change spells. */
@@ -423,6 +460,7 @@ int main(void)
   RUN_TEST(test_kinds_come_from_names);
   RUN_TEST(test_every_kind_can_be_named_and_has_a_feat);
   RUN_TEST(test_favored_enemies_are_the_rangers_bonus);
+  RUN_TEST(test_remort_class_gifts);
   RUN_TEST(test_two_weapons);
   RUN_TEST(test_off_hand_uses_half_of_strength);
   RUN_TEST(test_the_gift_table_is_in_order);
