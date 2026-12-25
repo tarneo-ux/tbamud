@@ -53,6 +53,12 @@
 /** Each extra attack in a round is at this much less than the one before. */
 #define ITERATIVE_PENALTY  5
 
+/** The best armor bonus that still counts as light armor. */
+#define LIGHT_ARMOR_MAX  4
+
+/** The most attacks anyone can make in a round. */
+#define MAX_ROUND_ATTACKS  8
+
 /** Hit points at which a character is dead rather than dying. */
 #define DEATH_HP  -10
 
@@ -65,6 +71,13 @@ struct attack_roll
   int confirm;   /**< The roll to confirm a critical, or 0 if no threat */
   bool hit;
   bool critical; /**< Threatened and confirmed */
+};
+
+/** One of the attacks a character makes in a round. */
+struct round_attack
+{
+  int penalty;    /**< Taken off its attack bonus */
+  bool off_hand;  /**< Made with the weapon being held */
 };
 
 extern const char *crit_type_names[];
@@ -85,6 +98,7 @@ int crit_threat(int crit_type);
 int crit_multiplier(int crit_type);
 const char *crit_type_name(int crit_type);
 int class_attacks(int chclass, int level);
+int witchfire_dice(int level);
 
 /* Ability scores as a group. */
 sbyte *ability_score(struct char_ability_data *abils, int which);
@@ -97,6 +111,14 @@ int ac_part(struct char_data *ch, int part);
 int armor_class(struct char_data *ch, int which);
 void set_total_ac(struct char_data *ch, int total);
 int char_base_attack(struct char_data *ch);
+int caster_level(struct char_data *ch);
+bool is_unarmored(struct char_data *ch);
+bool fights_bare_handed(struct char_data *ch);
+void unarmed_dice(struct char_data *ch, int *num, int *sides);
+struct obj_data *off_hand_weapon(struct char_data *ch);
+int round_attacks(struct char_data *ch, struct round_attack *attacks);
+int off_hand_damage_bonus(struct char_data *ch);
+bool paladin_fallen(struct char_data *ch);
 int attack_bonus(struct char_data *ch);
 int damage_bonus(struct char_data *ch);
 bool has_light_weapon(struct char_data *ch);

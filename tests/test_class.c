@@ -1,7 +1,7 @@
 /**
  * @file test_class.c
  * Unit tests for pure functions in src/class.c:
- *   parse_class, level_exp
+ *   parse_class, parse_class_name, similar_class, level_exp, titles
  */
 
 #include "unity.h"
@@ -24,7 +24,6 @@ void tearDown(void) { logfile = NULL; }
 void test_parse_class_wizard(void)
 {
     TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('w'));
-    TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class('m'));
 }
 
 void test_parse_class_cleric(void)
@@ -47,6 +46,61 @@ void test_parse_class_psion(void)
 {
     TEST_ASSERT_EQUAL_INT(CLASS_PSION, parse_class('p'));
     TEST_ASSERT_EQUAL_INT(CLASS_PSION, parse_class('P'));
+}
+
+void test_parse_class_newer_classes(void)
+{
+    TEST_ASSERT_EQUAL_INT(CLASS_MONK,    parse_class('m'));
+    TEST_ASSERT_EQUAL_INT(CLASS_PALADIN, parse_class('a'));
+    TEST_ASSERT_EQUAL_INT(CLASS_RANGER,  parse_class('n'));
+    TEST_ASSERT_EQUAL_INT(CLASS_WARLOCK, parse_class('L'));
+}
+
+void test_parse_class_name_takes_letters_and_whole_names(void)
+{
+    int i;
+
+    for (i = 0; i < NUM_CLASSES; i++)
+        TEST_ASSERT_EQUAL_INT(i, parse_class_name(pc_class_types[i]));
+    TEST_ASSERT_EQUAL_INT(CLASS_MONK,       parse_class_name("m"));
+    TEST_ASSERT_EQUAL_INT(CLASS_MONK,       parse_class_name(" MONK "));
+    TEST_ASSERT_EQUAL_INT(CLASS_PALADIN,    parse_class_name("pal"));
+    TEST_ASSERT_EQUAL_INT(CLASS_RANGER,     parse_class_name("ra"));
+    TEST_ASSERT_EQUAL_INT(CLASS_WARLOCK,    parse_class_name("warlock"));
+    TEST_ASSERT_EQUAL_INT(CLASS_WARRIOR,    parse_class_name("warrior"));
+    TEST_ASSERT_EQUAL_INT(CLASS_MAGIC_USER, parse_class_name("mage"));
+    TEST_ASSERT_EQUAL_INT(CLASS_THIEF,      parse_class_name("thief"));
+    TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED,  parse_class_name("bard"));
+    TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED,  parse_class_name("monks"));
+    TEST_ASSERT_EQUAL_INT(CLASS_UNDEFINED,  parse_class_name(""));
+}
+
+/* Player files keep the class as a number. */
+void test_class_numbers_have_not_moved(void)
+{
+    TEST_ASSERT_EQUAL_STRING("Wizard",  pc_class_types[0]);
+    TEST_ASSERT_EQUAL_STRING("Cleric",  pc_class_types[1]);
+    TEST_ASSERT_EQUAL_STRING("Rogue",   pc_class_types[2]);
+    TEST_ASSERT_EQUAL_STRING("Fighter", pc_class_types[3]);
+    TEST_ASSERT_EQUAL_STRING("Psion",   pc_class_types[4]);
+    TEST_ASSERT_EQUAL_STRING("Monk",    pc_class_types[5]);
+    TEST_ASSERT_EQUAL_STRING("Paladin", pc_class_types[6]);
+    TEST_ASSERT_EQUAL_STRING("Ranger",  pc_class_types[7]);
+    TEST_ASSERT_EQUAL_STRING("Warlock", pc_class_types[8]);
+}
+
+void test_every_class_has_a_title_at_every_level(void)
+{
+    int chclass, level;
+
+    for (chclass = 0; chclass < NUM_CLASSES; chclass++) {
+        TEST_ASSERT_TRUE(similar_class(chclass) <= CLASS_WARRIOR);
+        for (level = 1; level <= LVL_IMPL; level++) {
+            TEST_ASSERT_NOT_NULL(title_male(chclass, level));
+            TEST_ASSERT_NOT_NULL(title_female(chclass, level));
+            TEST_ASSERT_NOT_EQUAL(0, strcmp("the Classless", title_male(chclass, level)));
+        }
+    }
 }
 
 void test_parse_class_uppercase(void)
@@ -134,6 +188,10 @@ int main(void)
     RUN_TEST(test_parse_class_fighter);
     RUN_TEST(test_parse_class_rogue);
     RUN_TEST(test_parse_class_psion);
+    RUN_TEST(test_parse_class_newer_classes);
+    RUN_TEST(test_parse_class_name_takes_letters_and_whole_names);
+    RUN_TEST(test_class_numbers_have_not_moved);
+    RUN_TEST(test_every_class_has_a_title_at_every_level);
     RUN_TEST(test_parse_class_uppercase);
     RUN_TEST(test_parse_class_invalid);
 

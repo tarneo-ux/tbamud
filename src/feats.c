@@ -25,6 +25,7 @@
 #define ROG          CB(CLASS_THIEF)
 #define FTR          CB(CLASS_WARRIOR)
 #define PSI          CB(CLASS_PSION)
+#define RGR          CB(CLASS_RANGER)
 
 /* class_needed for feats that ask for any caster, or for power points. */
 #define NEEDS_NO_CLASS   (-1)
@@ -36,11 +37,12 @@
 #define MAGIC    FEAT_TYPE_MAGIC
 #define PSIONIC  FEAT_TYPE_PSIONIC
 #define ROGUE    FEAT_TYPE_ROGUE
+#define RANGERF  FEAT_TYPE_RANGER
 #define CLASSF   FEAT_TYPE_CLASS
 
 const char *feat_type_names[] = {
   "Combat", "General", "Magic", "Psionic", "Rogue special abilities",
-  "Class features", "\n"
+  "Ranger favored enemies", "Class features", "\n"
 };
 
 const char *meta_names[] = {
@@ -88,7 +90,7 @@ const struct feat_info feat_table[NUM_FEATS] = {
   { "weapon finesse", COMBAT, FALSE, FTR, 0, 0, 1, NEEDS_NO_CLASS, 0, { 0, 0 },
     "attack with Dexterity instead of Strength, using a light weapon or none" },
   { "improved unarmed strike", COMBAT, FALSE, FTR, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "your bare hands do 1d6 damage" },
+    "your bare hands do 1d6 damage, and more for a monk" },
   { "improved trip", COMBAT, FALSE, FTR, ABIL_INT, 13, 0, NEEDS_NO_CLASS, 0, { FEAT_COMBAT_EXPERTISE, 0 },
     "+4 to trip, and a free attack on whoever you trip" },
   { "improved disarm", COMBAT, FALSE, FTR, ABIL_INT, 13, 0, NEEDS_NO_CLASS, 0, { FEAT_COMBAT_EXPERTISE, 0 },
@@ -196,6 +198,75 @@ const struct feat_info feat_table[NUM_FEATS] = {
     "you are never caught flat-footed" },
   { "improved uncanny dodge", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "sneak attacks do you no extra harm" },
+
+  { "two-weapon fighting", COMBAT, FALSE, FTR, ABIL_DEX, 15, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'hold' a second weapon to attack with it too; both strike a little wildly" },
+  { "improved two-weapon fighting", COMBAT, FALSE, FTR, ABIL_DEX, 17, 6, NEEDS_NO_CLASS, 0,
+    { FEAT_TWO_WEAPON, 0 }, "another attack each round with the weapon you hold" },
+  { "greater two-weapon fighting", COMBAT, FALSE, FTR, ABIL_DEX, 19, 11, NEEDS_NO_CLASS, 0,
+    { FEAT_IMPROVED_TWO_WEAPON, 0 }, "a third attack each round with the weapon you hold" },
+
+  { "favored animals", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to ordinary animals each time you take it" },
+  { "favored beasts", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to magical and monstrous beasts each time you take it" },
+  { "favored constructs", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to golems and other made things each time you take it" },
+  { "favored dragons", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to dragons each time you take it" },
+  { "favored elementals", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to elementals each time you take it" },
+  { "favored fey", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to the fey each time you take it" },
+  { "favored giants", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to giants, ogres and trolls each time you take it" },
+  { "favored goblinoids", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to goblins, orcs and their like each time you take it" },
+  { "favored humanoids", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to humans, elves, dwarves and other folk each time you take it" },
+  { "favored outsiders", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to demons, devils, angels and their like each time you take it" },
+  { "favored plants", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to plants, fungi, slimes and oozes each time you take it" },
+  { "favored undead", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to the undead each time you take it" },
+  { "favored vermin", RANGERF, TRUE, RGR, 0, 0, 0, CLASS_RANGER, 1, { 0, 0 },
+    "+2 damage to insects, spiders and worms each time you take it" },
+
+  { "flurry of blows", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "more attacks each round, with bare hands and no armor" },
+  { "stunning fist", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'stun': your next blow with bare hands may stun; Fortitude negates" },
+  { "unarmored grace", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "your Wisdom, and more with level, adds to armor class without armor" },
+  { "still mind", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "+2 to resist charms and sleep" },
+  { "fast movement", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "moving costs you less" },
+  { "wholeness of body", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'wholeness': heal yourself, 2 hit points a level" },
+  { "diamond body", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "poison does nothing to you" },
+  { "abundant step", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'step north': step out of a fight, and through closed doors" },
+  { "diamond soul", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "spells and powers aimed at you may slide off" },
+  { "quivering palm", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'palm': your next blow with bare hands may kill outright; Fortitude negates" },
+  { "perfect self", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "damage reduction 10" },
+  { "smite evil", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'smite': your next blow at someone evil hits harder, by Charisma and level" },
+  { "divine grace", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "your Charisma adds to every saving throw" },
+  { "lay on hands", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'lay': heal by touch, by level and Charisma" },
+  { "turn undead", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'turn': drive the undead away, or destroy the weakest" },
+  { "witchfire", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'witchfire': a blast you can throw all day; stronger with level" },
+  { "patron's ward", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "damage reduction 1, and 1 more every tenth level" },
 };
 
 /* The dice a rogue's sneak attack adds: one at first level and another every
@@ -205,36 +276,91 @@ int sneak_attack_dice(struct char_data *ch)
   return IS_THIEF(ch) ? (effective_level(GET_LEVEL(ch)) + 1) / 2 : 0;
 }
 
-/* Feats that come with class levels. The levels are the SRD's times two and a
- * half, on the 50-level scale. */
-static int class_feat_rank(struct char_data *ch, int feat)
+/* What a class gives at a level and what it is, on the 50-level scale: the
+ * SRD's levels times two and a half. The warlock is not in the SRD. */
+static const struct { int chclass, feat, level; } class_feats[] = {
+  { CLASS_THIEF,   FEAT_EVASION,                 5 },
+  { CLASS_THIEF,   FEAT_UNCANNY_DODGE,          10 },
+  { CLASS_THIEF,   FEAT_IMPROVED_UNCANNY_DODGE, 20 },
+
+  { CLASS_MONK,    FEAT_IMPROVED_UNARMED,        1 },
+  { CLASS_MONK,    FEAT_FLURRY,                  1 },
+  { CLASS_MONK,    FEAT_STUNNING_FIST,           1 },
+  { CLASS_MONK,    FEAT_MONK_AC,                 1 },
+  { CLASS_MONK,    FEAT_COMBAT_REFLEXES,         5 },
+  { CLASS_MONK,    FEAT_EVASION,                 5 },
+  { CLASS_MONK,    FEAT_STILL_MIND,              8 },
+  { CLASS_MONK,    FEAT_FAST_MOVEMENT,           8 },
+  { CLASS_MONK,    FEAT_IMPROVED_TRIP,          15 },
+  { CLASS_MONK,    FEAT_WHOLENESS,              18 },
+  { CLASS_MONK,    FEAT_IMPROVED_EVASION,       23 },
+  { CLASS_MONK,    FEAT_DIAMOND_BODY,           28 },
+  { CLASS_MONK,    FEAT_ABUNDANT_STEP,          30 },
+  { CLASS_MONK,    FEAT_DIAMOND_SOUL,           33 },
+  { CLASS_MONK,    FEAT_QUIVERING_PALM,         38 },
+  { CLASS_MONK,    FEAT_PERFECT_SELF,           50 },
+
+  { CLASS_PALADIN, FEAT_SMITE_EVIL,              1 },
+  { CLASS_PALADIN, FEAT_DIVINE_GRACE,            5 },
+  { CLASS_PALADIN, FEAT_LAY_ON_HANDS,            5 },
+  { CLASS_PALADIN, FEAT_TURN_UNDEAD,            10 },
+
+  { CLASS_RANGER,  FEAT_TWO_WEAPON,              5 },
+  { CLASS_RANGER,  FEAT_ENDURANCE,               8 },
+  { CLASS_RANGER,  FEAT_IMPROVED_TWO_WEAPON,    15 },
+  { CLASS_RANGER,  FEAT_EVASION,                23 },
+  { CLASS_RANGER,  FEAT_GREATER_TWO_WEAPON,     28 },
+
+  { CLASS_WARLOCK, FEAT_WITCHFIRE,               1 },
+  { CLASS_WARLOCK, FEAT_PATRONS_WARD,           10 },
+};
+
+/* How often ch's class would give a feat at some level. */
+int class_feat_rank(struct char_data *ch, int feat, int level)
 {
+  size_t i;
+
   switch (feat) {
   case FEAT_EXTRA_ATTACK:
-    return class_attacks(GET_CLASS(ch), GET_LEVEL(ch)) - 1;
+    return class_attacks(GET_CLASS(ch), level) - 1;
   case FEAT_SNEAK_ATTACK:
     return sneak_attack_dice(ch);
-  case FEAT_EVASION:
-    return IS_THIEF(ch) && GET_LEVEL(ch) >= 5;
-  case FEAT_UNCANNY_DODGE:
-    return IS_THIEF(ch) && GET_LEVEL(ch) >= 10;
-  case FEAT_IMPROVED_UNCANNY_DODGE:
-    return IS_THIEF(ch) && GET_LEVEL(ch) >= 20;
-  default:
-    return 0;
   }
+
+  for (i = 0; i < sizeof(class_feats) / sizeof(*class_feats); i++)
+    if (class_feats[i].feat == feat && class_feats[i].chclass == GET_CLASS(ch))
+      return level >= class_feats[i].level;
+
+  return 0;
+}
+
+/* A ranger's training with two weapons is no use in heavy armor. Anyone who
+ * chose those feats has them whatever they wear. */
+static bool class_feat_works(struct char_data *ch, int feat)
+{
+  struct obj_data *armor = GET_EQ(ch, WEAR_BODY);
+
+  if (feat != FEAT_TWO_WEAPON && feat != FEAT_IMPROVED_TWO_WEAPON &&
+      feat != FEAT_GREATER_TWO_WEAPON)
+    return TRUE;
+
+  return !armor || GET_OBJ_TYPE(armor) != ITEM_ARMOR ||
+         GET_OBJ_VAL(armor, 0) <= LIGHT_ARMOR_MAX;
 }
 
 /* How many times ch has a feat. Monsters have none: whatever a monster can do
  * is in its own numbers already. */
 int feat_rank(struct char_data *ch, int feat)
 {
+  int rank;
+
   if (IS_NPC(ch) || feat <= FEAT_NONE || feat >= NUM_FEATS)
     return 0;
-  if (feat_table[feat].type == CLASSF)
-    return class_feat_rank(ch, feat);
+  rank = (feat_table[feat].type == CLASSF) ? 0 : GET_FEAT(ch, feat);
+  if (!rank && class_feat_works(ch, feat))
+    rank = class_feat_rank(ch, feat, GET_LEVEL(ch));
 
-  return GET_FEAT(ch, feat);
+  return rank;
 }
 
 bool has_feat(struct char_data *ch, int feat)
@@ -296,6 +422,13 @@ int general_feats_earned(struct char_data *ch)
   return 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 7 + (GET_RACE(ch) == RACE_HUMAN);
 }
 
+/* How many times a ranger has come to know enemies better, 1 to 5: at the
+ * SRD's levels 1, 5, 10, 15 and 20. No enemy can be known better than that. */
+int favored_enemy_step(int level)
+{
+  return 1 + (level >= 13) + (level >= 25) + (level >= 38) + (level >= 50);
+}
+
 /* Feats a class gives that must come from its own list. */
 int bonus_feats_earned(struct char_data *ch)
 {
@@ -313,6 +446,9 @@ int bonus_feats_earned(struct char_data *ch)
     return 1 + (level >= 13) + (level >= 25) + (level >= 38) + (level >= 50);
   case CLASS_THIEF:
     return (level >= 25) + (level >= 33) + (level >= 40) + (level >= 48);
+  case CLASS_RANGER:
+    /* A new enemy, and more about one of them. */
+    return 2 * favored_enemy_step(level) - 1;
   default:
     return 0;
   }
@@ -341,8 +477,8 @@ int feats_unspent(struct char_data *ch)
 }
 
 /* Would ch's choices still fit in what they have earned with one more feat?
- * General feats can go on anything but a rogue's special abilities, bonus
- * feats only on the class's own list, and nobody has to say which is which. */
+ * General feats can go on anything but a rogue's special abilities and a
+ * ranger's favored enemies, bonus feats only on the class's own list, and nobody has to say which is which. */
 static bool feat_fits(struct char_data *ch, int feat)
 {
   int general = general_feats_earned(ch), bonus = bonus_feats_earned(ch);
@@ -353,16 +489,25 @@ static bool feat_fits(struct char_data *ch, int feat)
     total += count;
     if (!bonus_feat_for(ch, i))
       general_only += count;
-    else if (feat_table[i].type == ROGUE)
+    else if (feat_table[i].type == ROGUE || feat_table[i].type == RANGERF)
       bonus_only += count;
   }
 
   return total <= general + bonus && general_only <= general && bonus_only <= bonus;
 }
 
-static bool is_caster(struct char_data *ch)
+/* The SRD level at which ch casts, for a feat that asks for one. A warlock
+ * casts nothing, but can learn to keep hold of witchfire and to make it and
+ * the gifts harder to resist. */
+static int feat_caster_level(struct char_data *ch, int feat)
 {
-  return IS_MAGIC_USER(ch) || IS_CLERIC(ch);
+  int level = caster_level(ch);
+
+  if (IS_WARLOCK(ch) && (feat == FEAT_COMBAT_CASTING || feat == FEAT_SPELL_FOCUS ||
+      feat == FEAT_GREATER_SPELL_FOCUS))
+    level = GET_LEVEL(ch);
+
+  return level > 0 ? effective_level(level) : 0;
 }
 
 /* The prerequisites of a feat in words. */
@@ -391,8 +536,10 @@ void feat_requirements(int feat, char *buf, size_t size)
     ADD("rogue level %d", (info->class_level * 5 + 1) / 2);
   else if (info->chclass == CLASS_PSION)
     ADD("psion level %d", info->class_level > 1 ? (info->class_level * 5 + 1) / 2 : 1);
+  else if (info->chclass == CLASS_RANGER)
+    ADD("ranger level %d", info->class_level > 1 ? (info->class_level * 5 + 1) / 2 : 1);
   else if (info->chclass == NEEDS_CASTER)
-    ADD("wizard or cleric level %d", info->class_level > 1 ? (info->class_level * 5 + 1) / 2 : 1);
+    ADD("caster level %d", info->class_level > 1 ? (info->class_level * 5 + 1) / 2 : 1);
   else if (info->chclass == NEEDS_PSIONICS && info->class_level > 1)
     ADD("level %d", (info->class_level * 5 + 1) / 2);
   for (i = 0; i < 2; i++)
@@ -412,8 +559,8 @@ static bool meets_requirements(struct char_data *ch, int feat)
     return FALSE;
   if (info->chclass >= 0 && GET_CLASS(ch) != info->chclass)
     return FALSE;
-  if (info->chclass == NEEDS_CASTER && !is_caster(ch))
-    return FALSE;
+  if (info->chclass == NEEDS_CASTER)
+    e = feat_caster_level(ch, feat);
   if (info->chclass != NEEDS_NO_CLASS && e < info->class_level)
     return FALSE;
   for (i = 0; i < 2; i++)
@@ -438,7 +585,7 @@ bool can_choose_feat(struct char_data *ch, int feat, char *why, size_t size)
       snprintf(why, size, "That comes with a class. It cannot be chosen.");
     return FALSE;
   }
-  if (GET_FEAT(ch, feat) && (!feat_table[feat].repeats || GET_FEAT(ch, feat) >= 100)) {
+  if (has_feat(ch, feat) && (!feat_table[feat].repeats || GET_FEAT(ch, feat) >= 100)) {
     if (why)
       snprintf(why, size, "You have that feat already.");
     return FALSE;
@@ -449,6 +596,11 @@ bool can_choose_feat(struct char_data *ch, int feat, char *why, size_t size)
       snprintf(why, size, "You do not meet its requirements: %s.", needs);
     return FALSE;
   }
+  if (feat_table[feat].type == RANGERF && GET_FEAT(ch, feat) >= favored_enemy_step(GET_LEVEL(ch))) {
+    if (why)
+      snprintf(why, size, "You know them as well as you can at your level.");
+    return FALSE;
+  }
   if (feats_unspent(ch) < 1) {
     if (why)
       snprintf(why, size, "You have no feats left to choose.");
@@ -456,8 +608,9 @@ bool can_choose_feat(struct char_data *ch, int feat, char *why, size_t size)
   }
   if (!feat_fits(ch, feat)) {
     if (why)
-      snprintf(why, size, feat_table[feat].type == ROGUE ?
-          "You have no special abilities left to choose." :
+      snprintf(why, size, "%s", feat_table[feat].type == ROGUE ?
+          "You have no special abilities left to choose." : feat_table[feat].type == RANGERF ?
+          "You have no favored enemies left to choose." :
           "You only have bonus feats left, and that is not one of them.");
     return FALSE;
   }

@@ -32,6 +32,7 @@ void apply_race(struct char_data *ch, int race, int sign);
 
 bool race_sees_in_dark(const struct char_data *ch);
 bool race_resists_sleep(struct char_data *ch);
+bool is_enchantment(int spellnum);
 int race_save_bonus(struct char_data *ch, int save, int spellnum);
 int race_skill_bonus(struct char_data *ch, int skill);
 int race_stability(struct char_data *ch);

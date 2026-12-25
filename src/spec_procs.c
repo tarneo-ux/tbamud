@@ -27,6 +27,7 @@
 #include "fight.h"
 #include "modify.h"
 #include "psionics.h"
+#include "warlock.h"
 
 
 /* locally defined functions of local (file) scope */
@@ -120,8 +121,8 @@ void list_skills(struct char_data *ch)
 
   for (sortpos = 1; sortpos <= MAX_SKILLS; sortpos++) {
     i = spell_sort_info[sortpos];
-    /* Powers are learned whole, with train, and not practiced. */
-    if (IS_POWER(i))
+    /* Powers and gifts are learned whole, with train, and not practiced. */
+    if (IS_POWER(i) || IS_GIFT(i))
       continue;
     if (GET_LEVEL(ch) >= spell_info[i].min_level[(int) GET_CLASS(ch)]) {
     ret = snprintf(buf2 + len, sizeof(buf2) - len, "%-20s %s\r\n", spell_info[i].name, how_good(GET_SKILL(ch, i)));
@@ -170,6 +171,10 @@ SPECIAL(guild)
 
   if (IS_POWER(skill_num)) {
     send_to_char(ch, "Powers are not practiced. Type 'train powers' to see those you can learn.\r\n");
+    return (TRUE);
+  }
+  if (IS_GIFT(skill_num)) {
+    send_to_char(ch, "Gifts are not practiced. Type 'train gifts' to see those you can learn.\r\n");
     return (TRUE);
   }
   if (skill_num < 1 ||

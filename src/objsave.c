@@ -17,6 +17,7 @@
 #include "db.h"
 #include "interpreter.h"
 #include "spells.h"
+#include "feats.h"
 #include "act.h"
 #include "class.h"
 #include "config.h"
@@ -250,7 +251,7 @@ static void auto_equip(struct char_data *ch, struct obj_data *obj, int location)
     case WEAR_HOLD:
       if (CAN_WEAR(obj, ITEM_WEAR_HOLD))
         break;
-      if (IS_WARRIOR(ch) && CAN_WEAR(obj, ITEM_WEAR_WIELD) && GET_OBJ_TYPE(obj) == ITEM_WEAPON)
+      if ((IS_WARRIOR(ch) || IS_RANGER(ch) || has_feat(ch, FEAT_TWO_WEAPON)) && CAN_WEAR(obj, ITEM_WEAR_WIELD) && GET_OBJ_TYPE(obj) == ITEM_WEAPON)
         break;
       location = LOC_INVENTORY;
       break;

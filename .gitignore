@@ -138,6 +138,7 @@ tests/test_house_save
 tests/test_ibt
 tests/test_improved_edit
 tests/test_mud_event
+tests/test_newclasses
 tests/test_obj_walk
 tests/test_trigger_save
 tests/test_world_editor_delete

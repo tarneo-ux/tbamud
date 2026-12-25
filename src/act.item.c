@@ -17,6 +17,7 @@
 #include "handler.h"
 #include "db.h"
 #include "spells.h"
+#include "feats.h"
 #include "constants.h"
 #include "dg_scripts.h"
 #include "oasis.h"
@@ -977,11 +978,15 @@ ACMD(do_drink)
     send_to_char(ch, "Oops, it tasted rather strange!\r\n");
     act("$n chokes and utters some strange sounds.", TRUE, ch, 0, 0, TO_ROOM);
 
-    new_affect(&af);
-    af.spell = SPELL_POISON;
-    af.duration = amount * 3;
-    SET_BIT_AR(af.bitvector, AFF_POISON);
-    affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    if (has_feat(ch, FEAT_DIAMOND_BODY))
+      send_to_char(ch, "It does you no harm.\r\n");
+    else {
+      new_affect(&af);
+      af.spell = SPELL_POISON;
+      af.duration = amount * 3;
+      SET_BIT_AR(af.bitvector, AFF_POISON);
+      affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    }
   }
   /* Empty the container (unless unlimited), and no longer poison. */
   if (LIMITED_DRINK_CONTAINER(temp)) {
@@ -1053,11 +1058,15 @@ ACMD(do_eat)
     send_to_char(ch, "Oops, that tasted rather strange!\r\n");
     act("$n coughs and utters some strange sounds.", FALSE, ch, 0, 0, TO_ROOM);
 
-    new_affect(&af);
-    af.spell = SPELL_POISON;
-    af.duration = amount * 2;
-    SET_BIT_AR(af.bitvector, AFF_POISON);
-    affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    if (has_feat(ch, FEAT_DIAMOND_BODY))
+      send_to_char(ch, "It does you no harm.\r\n");
+    else {
+      new_affect(&af);
+      af.spell = SPELL_POISON;
+      af.duration = amount * 2;
+      SET_BIT_AR(af.bitvector, AFF_POISON);
+      affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    }
   }
   if (subcmd == SCMD_EAT)
     extract_obj(food);
@@ -1490,6 +1499,13 @@ bool can_equip_obj(struct obj_data *obj)
   return CAN_WEAR(obj, ITEM_WEAR_TAKE) && can_hold_obj(obj);
 }
 
+/* Someone trained to fight with two weapons can hold a second one. */
+static bool can_hold_weapon(struct char_data *ch, struct obj_data *obj)
+{
+  return GET_OBJ_TYPE(obj) == ITEM_WEAPON && CAN_WEAR(obj, ITEM_WEAR_WIELD) &&
+         GET_OBJ_WEIGHT(obj) <= wield_limit(GET_STR(ch)) && has_feat(ch, FEAT_TWO_WEAPON);
+}
+
 ACMD(do_grab)
 {
   char arg[MAX_INPUT_LENGTH];
@@ -1503,7 +1519,7 @@ ACMD(do_grab)
     send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
   else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
     send_to_char(ch, "You are not experienced enough to use that.\r\n");
-  else if (!can_hold_obj(obj))
+  else if (!can_hold_obj(obj) && !can_hold_weapon(ch, obj))
     send_to_char(ch, "You can't hold that.\r\n");
   else
     perform_wear(ch, obj, GET_OBJ_TYPE(obj) == ITEM_LIGHT ? WEAR_LIGHT : WEAR_HOLD);

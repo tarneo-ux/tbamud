@@ -67,9 +67,13 @@ int base_attack_bonus(int chclass, int level)
 
   switch (chclass) {
   case CLASS_WARRIOR:
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
     return e;
   case CLASS_CLERIC:
   case CLASS_THIEF:
+  case CLASS_MONK:
+  case CLASS_WARLOCK:
     return e * 3 / 4;
   default:
     return e / 2;
@@ -83,7 +87,14 @@ int base_save_bonus(int chclass, int save, int level)
 
   switch (chclass) {
   case CLASS_WARRIOR:
+  case CLASS_PALADIN:
     good = (save == SAVE_FORT);
+    break;
+  case CLASS_RANGER:
+    good = (save == SAVE_FORT || save == SAVE_REF);
+    break;
+  case CLASS_MONK:
+    good = TRUE;
     break;
   case CLASS_THIEF:
     good = (save == SAVE_REF);
@@ -93,6 +104,7 @@ int base_save_bonus(int chclass, int save, int level)
     break;
   case CLASS_MAGIC_USER:
   case CLASS_PSION:
+  case CLASS_WARLOCK:
     good = (save == SAVE_WILL);
     break;
   }
@@ -104,10 +116,14 @@ int hit_die(int chclass)
 {
   switch (chclass) {
   case CLASS_WARRIOR:
+  case CLASS_PALADIN:
     return 10;
   case CLASS_CLERIC:
+  case CLASS_MONK:
+  case CLASS_RANGER:
     return 8;
   case CLASS_THIEF:
+  case CLASS_WARLOCK:
     return 6;
   default:
     return 4;
@@ -177,9 +193,13 @@ int class_attacks(int chclass, int level)
 {
   switch (chclass) {
   case CLASS_WARRIOR:
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
     return 1 + (level >= 15) + (level >= 28) + (level >= 40);
   case CLASS_CLERIC:
   case CLASS_THIEF:
+  case CLASS_MONK:
+  case CLASS_WARLOCK:
     return 1 + (level >= 20) + (level >= 38);
   default:
     return 1 + (level >= 30);
@@ -218,6 +238,10 @@ void default_abilities(int chclass, struct char_ability_data *abils)
   static const sbyte rogue[]        = {  12, 16, 14, 13,  8,  8 };
   static const sbyte psion[]        = {   8, 11, 14, 16, 14,  8 };
   static const sbyte fighter[]      = {  16, 13, 14, 10, 10,  8 };
+  static const sbyte monk[]         = {  14, 14, 11,  8, 16,  8 };
+  static const sbyte paladin[]      = {  16,  9, 13,  8, 11, 14 };
+  static const sbyte ranger[]       = {  14, 15, 14,  8, 13,  8 };
+  static const sbyte warlock[]      = {   8, 14, 14, 10,  9, 16 };
   const sbyte *spread;
   int i;
 
@@ -226,6 +250,10 @@ void default_abilities(int chclass, struct char_ability_data *abils)
   case CLASS_CLERIC:     spread = cleric;  break;
   case CLASS_THIEF:      spread = rogue;   break;
   case CLASS_PSION:      spread = psion;   break;
+  case CLASS_MONK:       spread = monk;    break;
+  case CLASS_PALADIN:    spread = paladin; break;
+  case CLASS_RANGER:     spread = ranger;  break;
+  case CLASS_WARLOCK:    spread = warlock; break;
   default:               spread = fighter; break;
   }
 
@@ -337,10 +365,31 @@ static int dodge_bonus(struct char_data *ch)
          GET_EXPERTISE(ch);
 }
 
+/* TRUE if ch wears neither armor nor a shield. Clothes, which the stock world
+ * gives an armor bonus of 1 at most, do not count. */
+bool is_unarmored(struct char_data *ch)
+{
+  struct obj_data *body = GET_EQ(ch, WEAR_BODY);
+
+  return !GET_EQ(ch, WEAR_SHIELD) &&
+         (!body || GET_OBJ_TYPE(body) != ITEM_ARMOR || GET_OBJ_VAL(body, 0) <= 1);
+}
+
+/* A monk's Wisdom, and a point more for every five SRD levels. It counts even
+ * against touches, and for someone caught off guard. */
+static int monk_ac_bonus(struct char_data *ch)
+{
+  if (!has_feat(ch, FEAT_MONK_AC) || !is_unarmored(ch))
+    return 0;
+
+  return MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) / 5;
+}
+
 int armor_class(struct char_data *ch, int which)
 {
   int dex = ability_mod(GET_DEX(ch));
-  int ac = 10 + size_modifier(GET_SIZE(ch)) + ac_part(ch, AC_PART_DEFLECTION);
+  int ac = 10 + size_modifier(GET_SIZE(ch)) + ac_part(ch, AC_PART_DEFLECTION) +
+           monk_ac_bonus(ch);
 
   if (which != AC_TOUCH)
     ac += ac_part(ch, AC_PART_ARMOR) + ac_part(ch, AC_PART_SHIELD) +
@@ -368,6 +417,33 @@ int char_base_attack(struct char_data *ch)
   return base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
 }
 
+/* The level ch casts spells at, on the 50-level scale, or 0. Paladins and
+ * rangers start late, and cast at half their level. */
+int caster_level(struct char_data *ch)
+{
+  int level = GET_LEVEL(ch);
+
+  if (IS_NPC(ch) || level >= LVL_IMMORT)
+    return level;
+
+  switch (GET_CLASS(ch)) {
+  case CLASS_MAGIC_USER:
+  case CLASS_CLERIC:
+    return level;
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
+    return level >= 10 ? level / 2 : 0;
+  default:
+    return 0;
+  }
+}
+
+/* A paladin who is no longer good loses everything that made them one. */
+bool paladin_fallen(struct char_data *ch)
+{
+  return IS_PALADIN(ch) && !IS_GOOD(ch) && GET_LEVEL(ch) < LVL_IMMORT;
+}
+
 /* The weapon ch is holding, or NULL for bare hands. */
 static struct obj_data *wielded_weapon(struct char_data *ch)
 {
@@ -385,6 +461,72 @@ bool has_light_weapon(struct char_data *ch)
   return !weapon || GET_OBJ_WEIGHT(weapon) <= 5;
 }
 
+bool fights_bare_handed(struct char_data *ch)
+{
+  return !IS_NPC(ch) && !wielded_weapon(ch);
+}
+
+/* The dice of a blow without a weapon. A monk's grow with level, and are the
+ * SRD's for a small monk or a medium one. */
+void unarmed_dice(struct char_data *ch, int *num, int *sides)
+{
+  static const int medium[][2] = { { 1, 6 }, { 1, 8 }, { 1, 10 }, { 2, 6 }, { 2, 8 }, { 2, 10 } };
+  static const int small[][2]  = { { 1, 4 }, { 1, 6 }, { 1, 8 }, { 1, 10 }, { 2, 6 }, { 2, 8 } };
+  int step = effective_level(GET_LEVEL(ch)) / 4;
+
+  *num = 1;
+  *sides = has_feat(ch, FEAT_IMPROVED_UNARMED) ? 6 : 3;
+  if (IS_MONK(ch)) {
+    step = MIN(5, step);
+    *num = (GET_SIZE(ch) < SIZE_MEDIUM) ? small[step][0] : medium[step][0];
+    *sides = (GET_SIZE(ch) < SIZE_MEDIUM) ? small[step][1] : medium[step][1];
+  }
+}
+
+/* The second weapon ch fights with, or NULL if there is none or ch does not
+ * know how to use it. */
+struct obj_data *off_hand_weapon(struct char_data *ch)
+{
+  struct obj_data *weapon = GET_EQ(ch, WEAR_HOLD);
+
+  if (IS_NPC(ch) || !weapon || GET_OBJ_TYPE(weapon) != ITEM_WEAPON || !wielded_weapon(ch) ||
+      !has_feat(ch, FEAT_TWO_WEAPON))
+    return NULL;
+
+  return weapon;
+}
+
+/* Every attack ch makes in a round, in order. Returns how many. A monk's extra
+ * ones are at the full bonus; a second weapon follows the first. */
+int round_attacks(struct char_data *ch, struct round_attack *attacks)
+{
+  struct obj_data *off_hand = off_hand_weapon(ch);
+  int e = effective_level(GET_LEVEL(ch)), penalty = 0, flurry = 0, count = 0, i;
+
+  if (has_feat(ch, FEAT_FLURRY) && fights_bare_handed(ch) && is_unarmored(ch)) {
+    penalty = (e >= 9) ? 0 : (e >= 5) ? 1 : 2;
+    flurry = 1 + (e >= 11);
+  } else if (off_hand)
+    penalty = (GET_OBJ_WEIGHT(off_hand) <= 5) ? 2 : 4;
+
+  for (i = 0; i < flurry; i++) {
+    attacks[count].penalty = penalty;
+    attacks[count++].off_hand = FALSE;
+  }
+  for (i = 0; i < attacks_per_round(ch); i++) {
+    attacks[count].penalty = penalty + i * ITERATIVE_PENALTY;
+    attacks[count++].off_hand = FALSE;
+  }
+  if (off_hand)
+    for (i = 0; i < 1 + has_feat(ch, FEAT_IMPROVED_TWO_WEAPON) +
+         has_feat(ch, FEAT_GREATER_TWO_WEAPON); i++) {
+      attacks[count].penalty = penalty + i * ITERATIVE_PENALTY;
+      attacks[count++].off_hand = TRUE;
+    }
+
+  return count;
+}
+
 int attack_bonus(struct char_data *ch)
 {
   int ability = ability_mod(GET_STR(ch)), bonus = 0;
@@ -392,7 +534,8 @@ int attack_bonus(struct char_data *ch)
   if (!IS_NPC(ch)) {
     if (has_feat(ch, FEAT_WEAPON_FINESSE) && has_light_weapon(ch))
       ability = MAX(ability, ability_mod(GET_DEX(ch)));
-    if (wielded_weapon(ch))
+    /* A monk's hands are as good as weapons. */
+    if (wielded_weapon(ch) || IS_MONK(ch))
       bonus = has_feat(ch, FEAT_WEAPON_FOCUS) + has_feat(ch, FEAT_GREATER_WEAPON_FOCUS);
     bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch);
   }
@@ -413,6 +556,20 @@ int damage_bonus(struct char_data *ch)
   }
 
   return bonus;
+}
+
+/* The other hand is weaker: only half a good Strength counts. */
+int off_hand_damage_bonus(struct char_data *ch)
+{
+  int str = ability_mod(GET_STR(ch));
+
+  return damage_bonus(ch) - (str > 0 ? str - str / 2 : 0);
+}
+
+/* The dice of a warlock's witchfire: one, and another every fifth level. */
+int witchfire_dice(int level)
+{
+  return 1 + effective_level(level) / 2;
 }
 
 /* The critical profile ch fights with. Improved Critical doubles the range of
@@ -437,7 +594,15 @@ int weapon_crit_type(struct char_data *ch, struct obj_data *weapon)
 /* Taken off every blow from a weapon, claw or fist. */
 int damage_reduction(struct char_data *ch)
 {
-  return MAX(0, typed_bonus(ch, APPLY_DR));
+  int own = 0;
+
+  if (has_feat(ch, FEAT_PERFECT_SELF))
+    own = 10;
+  else if (has_feat(ch, FEAT_PATRONS_WARD))
+    own = MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 10;
+
+  /* The best counts, as in the SRD. */
+  return MAX(own, typed_bonus(ch, APPLY_DR));
 }
 
 /* Monsters have no class of their own yet, and save as fighters. */
@@ -445,6 +610,19 @@ int char_base_save(struct char_data *ch, int save)
 {
   return base_save_bonus(IS_NPC(ch) ? CLASS_WARRIOR : GET_CLASS(ch), save,
                          GET_LEVEL(ch));
+}
+
+/* What a class adds to a saving throw beside its level. */
+static int class_save_bonus(struct char_data *ch, int spellnum)
+{
+  int bonus = 0;
+
+  if (has_feat(ch, FEAT_DIVINE_GRACE) && !paladin_fallen(ch))
+    bonus += MAX(0, ability_mod(GET_CHA(ch)));
+  if (has_feat(ch, FEAT_STILL_MIND) && is_enchantment(spellnum))
+    bonus += 2;
+
+  return bonus;
 }
 
 /* A saving throw against a particular spell or power, or 0 for any other
@@ -471,7 +649,7 @@ int save_bonus_vs(struct char_data *ch, int save, int spellnum)
     break;
   }
 
-  return char_base_save(ch, save) + ability_mod(ability) + GET_SAVE(ch, save) +
+  return char_base_save(ch, save) + class_save_bonus(ch, spellnum) + ability_mod(ability) + GET_SAVE(ch, save) +
          typed_bonus(ch, location) + 2 * has_feat(ch, feat) +
          race_save_bonus(ch, save, spellnum);
 }
@@ -485,7 +663,12 @@ int save_bonus(struct char_data *ch, int save)
  * special abilities: 10 + half the caster's level + the casting ability. */
 int spell_save_dc(struct char_data *ch, int level)
 {
-  int ability = (!IS_NPC(ch) && IS_CLERIC(ch)) ? GET_WIS(ch) : GET_INT(ch);
+  int ability = GET_INT(ch);
+
+  if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_RANGER(ch))
+    ability = GET_WIS(ch);
+  else if (IS_WARLOCK(ch))
+    ability = GET_CHA(ch);
 
   return 10 + effective_level(level) / 2 + ability_mod(ability) +
          has_feat(ch, FEAT_SPELL_FOCUS) + has_feat(ch, FEAT_GREATER_SPELL_FOCUS);

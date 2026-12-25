@@ -96,11 +96,13 @@
 #define SPELL_DARKNESS               54
 #define SPELL_DISPEL_MAGIC           55
 #define SPELL_SEARING_LIGHT          56
+#define SPELL_BARKSKIN               57
 /** Total Number of defined spells */
-#define NUM_SPELLS                   56
+#define NUM_SPELLS                   57
 
 /* Psionic powers are numbered with the spells, from FIRST_POWER. They are
- * listed in psionics.h. */
+ * listed in psionics.h. A warlock's gifts follow, from FIRST_GIFT in
+ * warlock.h. */
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -123,8 +125,20 @@
 #define SKILL_AUTOHYPNOSIS          145
 #define SKILL_PSICRAFT              146
 #define SKILL_USE_PSIONIC_DEVICE    147
-/** The last skill in use */
+/** The last skill that can be practiced */
 #define LAST_SKILL                  147
+
+/* What classes can do without practice. These are numbered with the skills to
+ * have messages for the damage they do, and to keep count of their uses in an
+ * affect: see classfeat.c. */
+#define SKILL_WITCHFIRE             148
+#define SKILL_SMITE_EVIL            149
+#define SKILL_STUNNING_FIST         150
+#define SKILL_QUIVERING_PALM        151
+#define SKILL_WHOLENESS             152
+#define SKILL_ABUNDANT_STEP         153
+#define SKILL_LAY_ON_HANDS          154
+#define SKILL_TURN_UNDEAD           155
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

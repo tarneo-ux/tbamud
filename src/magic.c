@@ -296,8 +296,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_SEARING_LIGHT:
     /* A ranged touch, so armor is no help against it. */
-    if (touch_attack(ch, victim, char_base_attack(ch) + ability_mod(GET_DEX(ch)) +
-        size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch)))
+    if (ranged_touch(ch, victim))
       dam = meta_apply_dice(meta, MAX(1, MIN(5, e / 2)), 8, 0);
     save = FALSE;
     break;
@@ -468,6 +467,16 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel someone protecting you.";
     break;
 
+  case SPELL_BARKSKIN:
+    /* The SRD's enhancement to natural armor. */
+    af[0].location = APPLY_AC_NATURAL;
+    af[0].modifier = MAX(2, MIN(5, 2 + (e - 3) / 3));
+    af[0].duration = 24;
+    accum_duration = TRUE;
+    to_vict = "Your skin turns as tough as bark.";
+    to_room = "$n's skin turns as tough as bark.";
+    break;
+
   case SPELL_BLESS:
     af[0].location = APPLY_HITROLL;
     af[0].modifier = 1;
@@ -598,7 +607,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_POISON:
-    if (saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
+    if (has_feat(victim, FEAT_DIAMOND_BODY) || saving_throw_vs(victim, savetype, spell_save_dc(ch, level), spellnum)) {
       send_to_char(ch, "%s", CONFIG_NOEFFECT);
       return;
     }

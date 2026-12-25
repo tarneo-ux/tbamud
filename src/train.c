@@ -20,6 +20,7 @@
 #include "d20.h"
 #include "feats.h"
 #include "psionics.h"
+#include "warlock.h"
 #include "train.h"
 
 /* Add to a list being built up for page_string(). */
@@ -49,7 +50,7 @@ static void show_feat(struct char_data *ch, int feat)
       info->summary, *needs ? needs : "nothing");
   if (info->repeats)
     send_to_char(ch, "It can be taken more than once.\r\n");
-  if (has_feat(ch, feat))
+  if (has_feat(ch, feat) && !info->repeats)
     send_to_char(ch, "You have this feat.\r\n");
   else if (can_choose_feat(ch, feat, why, sizeof(why)))
     send_to_char(ch, "You can choose it: 'train %s' at a guildmaster.\r\n", info->name);
@@ -206,6 +207,55 @@ static void list_learnable_powers(struct char_data *ch)
   page_string(ch->desc, buf, TRUE);
 }
 
+static void list_learnable_gifts(struct char_data *ch)
+{
+  char buf[MAX_STRING_LENGTH];
+  size_t len = 0;
+  int i, unspent = gifts_unspent(ch);
+
+  if (!IS_WARLOCK(ch)) {
+    send_to_char(ch, "Only warlocks have gifts.\r\n");
+    return;
+  }
+
+  add_line(buf, sizeof(buf), &len, "You can learn %d gift%s now.\r\n", unspent, unspent == 1 ? "" : "s");
+  for (i = 0; i < NUM_GIFTS; i++)
+    if (can_learn_gift(ch, gift_table[i].num))
+      add_line(buf, sizeof(buf), &len, "  %-18s %s\r\n", gift_table[i].name, gift_table[i].summary);
+
+  page_string(ch->desc, buf, TRUE);
+}
+
+static int find_gift(const char *name, bool whole)
+{
+  int i;
+
+  for (i = 0; i < NUM_GIFTS; i++)
+    if (whole ? !str_cmp(name, gift_table[i].name) : is_abbrev(name, gift_table[i].name))
+      return gift_table[i].num;
+
+  return -1;
+}
+
+static void show_training(struct char_data *ch);
+
+static void learn_gift(struct char_data *ch, int gift)
+{
+  if (!IS_WARLOCK(ch))
+    send_to_char(ch, "Only warlocks have gifts.\r\n");
+  else if (GET_SKILL(ch, gift))
+    send_to_char(ch, "You have that gift already.\r\n");
+  else if (!can_learn_gift(ch, gift))
+    send_to_char(ch, "You will not be ready for that until level %d.\r\n", get_gift(gift)->level);
+  else if (gifts_unspent(ch) < 1)
+    send_to_char(ch, "You cannot learn any more gifts yet. You gain one every fifth level.\r\n");
+  else {
+    SET_SKILL(ch, gift, 100);
+    send_to_char(ch, "You have the gift of %s.\r\n", get_gift(gift)->name);
+    show_training(ch);
+  }
+}
+
 /* One more point in an ability, and what it would have given at every level. */
 static void raise_ability(struct char_data *ch, int which)
 {
@@ -260,8 +310,9 @@ static int find_power(const char *name, bool whole)
 static void show_training(struct char_data *ch)
 {
   int feats = feats_unspent(ch), powers = powers_unspent(ch), raises = ability_raises_unspent(ch);
+  int gifts = gifts_unspent(ch);
 
-  if (!feats && !powers && !raises) {
+  if (!feats && !powers && !gifts && !raises) {
     send_to_char(ch, "You have nothing to train until you gain more levels.\r\n");
     return;
   }
@@ -271,6 +322,9 @@ static void show_training(struct char_data *ch)
   if (powers)
     send_to_char(ch, "%d power%s to learn: 'train powers' lists them, 'train <power>' learns one.\r\n",
         powers, powers == 1 ? "" : "s");
+  if (gifts)
+    send_to_char(ch, "%d gift%s to learn: 'train gifts' lists them, 'train <gift>' learns one.\r\n",
+        gifts, gifts == 1 ? "" : "s");
   if (raises)
     send_to_char(ch, "%d ability point%s to spend: 'train str', dex, con, int, wis or cha.\r\n",
         raises, raises == 1 ? "" : "s");
@@ -278,11 +332,11 @@ static void show_training(struct char_data *ch)
     send_to_char(ch, "You need a guildmaster to train you.\r\n");
 }
 
-/* train [powers | <feat> | <power> | <ability>] */
+/* train [powers | gifts | <feat> | <power> | <gift> | <ability>] */
 ACMD(do_train)
 {
   char why[MAX_INPUT_LENGTH + 64];
-  int ability, feat, power;
+  int ability, feat, power, gift;
 
   if (IS_NPC(ch))
     return;
@@ -294,6 +348,10 @@ ACMD(do_train)
   }
   if (!str_cmp(argument, "powers")) {
     list_learnable_powers(ch);
+    return;
+  }
+  if (!str_cmp(argument, "gifts")) {
+    list_learnable_gifts(ch);
     return;
   }
   if (!find_guildmaster(ch)) {
@@ -314,8 +372,21 @@ ACMD(do_train)
   /* Whole names first, so that neither list hides the other. */
   feat = find_feat(argument);
   power = find_power(argument, TRUE);
-  if (power < 0 && feat == FEAT_NONE)
-    power = find_power(argument, FALSE);
+  gift = find_gift(argument, TRUE);
+  /* A warlock who types the start of a gift does not mean a power. */
+  if (power < 0 && gift < 0 && feat == FEAT_NONE) {
+    if (IS_WARLOCK(ch))
+      gift = find_gift(argument, FALSE);
+    if (gift < 0)
+      power = find_power(argument, FALSE);
+    if (power < 0 && gift < 0)
+      gift = find_gift(argument, FALSE);
+  }
+
+  if (gift >= 0) {
+    learn_gift(ch, gift);
+    return;
+  }
 
   if (power >= 0) {
     if (!IS_PSION(ch))
@@ -336,7 +407,7 @@ ACMD(do_train)
   }
 
   if (feat == FEAT_NONE) {
-    send_to_char(ch, "There is no such feat, power or ability.\r\n");
+    send_to_char(ch, "There is no such feat, power, gift or ability.\r\n");
     return;
   }
   if (!can_choose_feat(ch, feat, why, sizeof(why))) {

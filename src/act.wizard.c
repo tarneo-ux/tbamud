@@ -2856,34 +2856,28 @@ ACMD(do_show)
 
   /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "Base attack bonus\r\nLvL - Wi  Cl  Ro  Fi  Ps\r\n------------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "Base attack bonus\r\nLvL -", sizeof(buf));
+    for (i = 0; i < NUM_CLASSES; i++)
+      len += snprintf(buf + len, sizeof(buf) - len, " %-3s", class_abbrevs[i]);
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %+-3d %+-3d %+-3d %+-3d %+-3d\r\n", j,
-				base_attack_bonus(CLASS_MAGIC_USER, j),
-				base_attack_bonus(CLASS_CLERIC, j),
-				base_attack_bonus(CLASS_THIEF, j),
-				base_attack_bonus(CLASS_WARRIOR, j),
-				base_attack_bonus(CLASS_PSION, j));
-      if (len + nlen >= sizeof(buf))
-        break;
-      len += nlen;
+      len += snprintf(buf + len, sizeof(buf) - len, "\r\n%-3d -", j);
+      for (i = 0; i < NUM_CLASSES; i++)
+        len += snprintf(buf + len, sizeof(buf) - len, " %+-3d", base_attack_bonus(i, j));
     }
+    snprintf(buf + len, sizeof(buf) - len, "\r\n");
 
     page_string(ch->desc, buf, TRUE);
     break;
 
   /* show experience tables */
   case 12:
-    len = strlcpy(buf, "LvL - Wi     Cl     Ro     Fi     Ps\r\n------------------------------------\r\n", sizeof(buf));
+    /* The same for every class. */
+    len = strlcpy(buf, "LvL - To the next level\r\n", sizeof(buf));
 
-    for (i = 1; i < LVL_IMMORT; i++) { 
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-6d %-6d %-6d %-6d %-6d\r\n", i,  
-				level_exp(CLASS_MAGIC_USER, i) - level_exp(CLASS_MAGIC_USER, i - 1),
-				level_exp(CLASS_CLERIC, i) - level_exp(CLASS_CLERIC, i - 1),
-				level_exp(CLASS_THIEF, i) - level_exp(CLASS_THIEF, i - 1),
-				level_exp(CLASS_WARRIOR, i) - level_exp(CLASS_WARRIOR, i - 1),
-				level_exp(CLASS_PSION, i) - level_exp(CLASS_PSION, i - 1));
+    for (i = 1; i < LVL_IMMORT; i++) {
+      nlen = snprintf(buf + len, sizeof(buf) - len, "%-3d - %-6d\r\n", i,
+          level_exp(CLASS_WARRIOR, i + 1) - level_exp(CLASS_WARRIOR, i));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -3076,7 +3070,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       affect_total(vict);
       break;
     case 7: /* class */
-      if ((i = parse_class(*val_arg)) == CLASS_UNDEFINED) {
+      if ((i = parse_class_name(val_arg)) == CLASS_UNDEFINED) {
         send_to_char(ch, "That is not a class.\r\n");
         return (0);
       }

@@ -283,22 +283,13 @@ static int roll_power(const struct power_info *power, int points)
   return meta_apply_dice(manifesting.meta, num, power->sides, power->per_die * num);
 }
 
-/* A ranged touch leans on Dexterity instead of Strength. */
-static bool power_touches(struct char_data *ch, struct char_data *victim)
-{
-  int bonus = char_base_attack(ch) + size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch) +
-              ability_mod(GET_DEX(ch));
-
-  return touch_attack(ch, victim, bonus);
-}
-
 /* Damage one creature. -1 if it died, otherwise the damage. */
 static int power_damage(struct char_data *ch, struct char_data *victim,
                         const struct power_info *power, int points, int dam)
 {
   int dc = powers_save_dc(ch, power, points), result;
 
-  if (power->touch && !power_touches(ch, victim))
+  if (power->touch && !ranged_touch(ch, victim))
     return damage(ch, victim, 0, power->num);
 
   switch (power->num) {
@@ -369,7 +360,7 @@ static void power_effect(int e, struct char_data *ch, struct char_data *victim,
   int minutes = 2 + e, hours = 12 + e;
 
   if (power->violent) {
-    if (power->touch && !power_touches(ch, victim)) {
+    if (power->touch && !ranged_touch(ch, victim)) {
       act("You miss $N!", FALSE, ch, 0, victim, TO_CHAR);
       act("$n flings something at you, and misses!", FALSE, ch, 0, victim, TO_VICT);
       engage(ch, victim);
@@ -536,14 +527,16 @@ static void power_effect(int e, struct char_data *ch, struct char_data *victim,
     engage(ch, victim);
 }
 
-/* Leave the room by a direction the manifester named, or by any. */
-static void dimension_door(struct char_data *ch)
+/* Leave the room by a direction that was named, or by any. FALSE if ch has not
+ * moved. */
+bool dimension_door(struct char_data *ch, const char *where)
 {
   struct char_data *foe, *next;
-  char arg[MAX_INPUT_LENGTH];
+  char arg[MAX_INPUT_LENGTH], line[MAX_INPUT_LENGTH];
   int dir = -1, i;
 
-  one_argument(manifesting.target, arg);
+  strlcpy(line, where, sizeof(line));
+  one_argument(line, arg);
   if (*arg) {
     dir = search_block(arg, dirs, FALSE);
     if (dir < 0)
@@ -559,7 +552,7 @@ static void dimension_door(struct char_data *ch)
 
   if (dir < 0 || dir >= DIR_COUNT || !EXIT(ch, dir) || EXIT(ch, dir)->to_room == NOWHERE) {
     send_to_char(ch, "There is nothing in that direction to step to.\r\n");
-    return;
+    return FALSE;
   }
 
   send_to_char(ch, "You fold the space before you, and step through.\r\n");
@@ -571,7 +564,7 @@ static void dimension_door(struct char_data *ch)
   }
   if (FIGHTING(ch))
     stop_fighting(ch);
-  do_simple_move(ch, dir, TRUE);
+  return do_simple_move(ch, dir, TRUE) != 0;
 }
 
 /* Heal ch, who may have been dying. */
@@ -692,7 +685,7 @@ void manifest_power(int level, struct char_data *ch, struct char_data *victim, i
     spell_recall(level, ch, victim, NULL);
     break;
   case POWER_DIMENSION_DOOR:
-    dimension_door(ch);
+    dimension_door(ch, manifesting.target);
     break;
   }
 }

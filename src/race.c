@@ -14,6 +14,7 @@
 #include "d20.h"
 #include "feats.h"
 #include "psionics.h"
+#include "warlock.h"
 #include "race.h"
 
 /* In the order of the RACE_ defines, which are saved in player files. */
@@ -145,6 +146,13 @@ bool race_resists_sleep(struct char_data *ch)
   return is_race(ch, RACE_ELF) || is_race(ch, RACE_HALF_ELF);
 }
 
+/* Spells, powers and gifts that work on the mind. */
+bool is_enchantment(int spellnum)
+{
+  return spellnum == SPELL_CHARM || spellnum == SPELL_SLEEP || spellnum == POWER_CHARM ||
+         spellnum == GIFT_BEGUILE;
+}
+
 /* What a race adds to one saving throw. The spell or power being resisted is
  * 0 for anything else. */
 int race_save_bonus(struct char_data *ch, int save, int spellnum)
@@ -164,7 +172,7 @@ int race_save_bonus(struct char_data *ch, int save, int spellnum)
   case RACE_ELF:
   case RACE_HALF_ELF:
     /* Enchantments. */
-    if (spellnum == SPELL_CHARM || spellnum == SPELL_SLEEP || spellnum == POWER_CHARM)
+    if (is_enchantment(spellnum))
       bonus = 2;
     break;
   case RACE_GNOME:

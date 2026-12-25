@@ -705,6 +705,27 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
             set_property(TARGET test_feats APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
         endif()
 
+        # test_newclasses.c covers the rules in classfeat.c and warlock.c, and what
+        # the monk, paladin, ranger and warlock changed in d20.c and feats.c.
+        add_mud_test(test_newclasses
+            ${MUD_SRCDIR}/utils.c
+            ${MUD_SRCDIR}/d20.c
+            ${MUD_SRCDIR}/race.c
+            ${MUD_SRCDIR}/feats.c
+            ${MUD_SRCDIR}/random.c
+            ${MUD_SRCDIR}/constants.c
+            ${MUD_SRCDIR}/interpreter.c
+            ${MUD_SRCDIR}/classfeat.c
+            ${MUD_SRCDIR}/warlock.c
+            ${CMAKE_CURRENT_SOURCE_DIR}/test_newclasses.c
+        )
+        target_compile_options(test_newclasses PRIVATE -ffunction-sections -fdata-sections)
+        if(APPLE)
+            set_property(TARGET test_newclasses APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+        else()
+            set_property(TARGET test_newclasses APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+        endif()
+
         # test_players.c includes players.c to wrap write/flush/close/install calls,
         # with section GC to discard unrelated genolc/players code.
         add_mud_test(test_players

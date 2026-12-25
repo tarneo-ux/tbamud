@@ -151,8 +151,12 @@
 #define CLASS_THIEF       2    /**< PC Class Thief */
 #define CLASS_WARRIOR     3    /**< PC Class Warrior */
 #define CLASS_PSION       4    /**< PC Class Psion */
+#define CLASS_MONK        5    /**< PC Class Monk */
+#define CLASS_PALADIN     6    /**< PC Class Paladin */
+#define CLASS_RANGER      7    /**< PC Class Ranger */
+#define CLASS_WARLOCK     8    /**< PC Class Warlock */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  5
+#define NUM_CLASSES	  9
 
 /* PC races. Monsters have none. The table is in race.c. */
 #define RACE_UNDEFINED  (-1)
@@ -993,6 +997,7 @@ struct char_special_data
   bool quickened;         /**< Has cast or manifested without an action this round */
   bool cleaved;           /**< Has used this round's Cleave */
   byte stunned;           /**< Rounds still to be lost to a stunning effect */
+  byte strike;            /**< STRIKE_xxx: what the next attack is to be */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

@@ -29,6 +29,8 @@
 #include "feats.h"
 #include "psionics.h"
 #include "race.h"
+#include "classfeat.h"
+#include "warlock.h"
 
 /* Names first */
 const char *class_abbrevs[] = {
@@ -37,6 +39,10 @@ const char *class_abbrevs[] = {
   "Ro",
   "Fi",
   "Ps",
+  "Mo",
+  "Pa",
+  "Ra",
+  "Wa",
   "\n"
 };
 
@@ -46,6 +52,10 @@ const char *pc_class_types[] = {
   "Rogue",
   "Fighter",
   "Psion",
+  "Monk",
+  "Paladin",
+  "Ranger",
+  "Warlock",
   "\n"
 };
 
@@ -57,25 +67,64 @@ const char *class_menu =
 "  [\t(R\t)]ogue\r\n"
 "  [\t(F\t)]ighter\r\n"
 "  [\t(W\t)]izard\r\n"
-"  [\t(P\t)]sion\r\n";
+"  [\t(P\t)]sion\r\n"
+"  [\t(M\t)]onk\r\n"
+"  P[\t(a\t)]ladin\r\n"
+"  Ra[\t(n\t)]ger\r\n"
+"  War[\t(l\t)]ock\r\n";
 
 /* The code to interpret a class letter -- used in interpreter.c when a new
  * character is selecting a class and by 'set class' in act.wizard.c. The old
- * letters for magic user and thief still work; w is now the wizard. */
+ * letter for thief still works. W was the warrior and is now the wizard, and m
+ * was the magic user and is now the monk. */
 int parse_class(char arg)
 {
   arg = LOWER(arg);
 
   switch (arg) {
-  case 'w':
-  case 'm': return CLASS_MAGIC_USER;
+  case 'w': return CLASS_MAGIC_USER;
   case 'c': return CLASS_CLERIC;
   case 'f': return CLASS_WARRIOR;
   case 'r':
   case 't': return CLASS_THIEF;
   case 'p': return CLASS_PSION;
+  case 'm': return CLASS_MONK;
+  case 'a': return CLASS_PALADIN;
+  case 'n': return CLASS_RANGER;
+  case 'l': return CLASS_WARLOCK;
   default:  return CLASS_UNDEFINED;
   }
+}
+
+/* A class by its letter, or by its name or at least two letters of it. Several
+ * share a first letter, so someone who types the whole word must not be given
+ * another class. The names from stock tbaMUD still work. */
+int parse_class_name(const char *arg)
+{
+  static const struct { const char *name; int chclass; } old_names[] = {
+    { "mage", CLASS_MAGIC_USER }, { "magic", CLASS_MAGIC_USER },
+    { "thief", CLASS_THIEF }, { "warrior", CLASS_WARRIOR },
+  };
+  char name[MAX_INPUT_LENGTH];
+  size_t i, len;
+
+  while (isspace(*arg))
+    arg++;
+  strlcpy(name, arg, sizeof(name));
+  for (len = strlen(name); len > 0 && isspace(name[len - 1]); len--)
+    name[len - 1] = '\0';
+
+  if (len < 2)
+    return parse_class(*name);
+
+  for (i = 0; i < NUM_CLASSES; i++)
+    if (!strn_cmp(name, pc_class_types[i], len))
+      return i;
+  for (i = 0; i < sizeof(old_names) / sizeof(*old_names); i++)
+    if (!strn_cmp(name, old_names[i].name, len))
+      return old_names[i].chclass;
+
+  return CLASS_UNDEFINED;
 }
 
 /* bitvectors (i.e., powers of two) for each class, mainly for use in do_who
@@ -138,11 +187,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR	PSI */
-  { 95,		95,	85,	80,	85	},	/* learned level */
-  { 100,	100,	12,	12,	12	},	/* max per practice */
-  { 25,		25,	0,	0,	0	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL,	SKILL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	PSI	MON	PAL	RAN	WLK */
+  { 95,		95,	85,	80,	85,	85,	85,	85,	85	},	/* learned level */
+  { 100,	100,	12,	12,	12,	12,	30,	30,	12	},	/* max per practice */
+  { 25,		25,	0,	0,	0,	0,	15,	15,	0	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SKILL,	SKILL,	SKILL,	SKILL,	SKILL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -162,6 +211,12 @@ struct guild_info_type guild_info[] = {
  { CLASS_WARRIOR,       3021,    EAST   },
 /* Psions study in the wizards' guild. */
  { CLASS_PSION,         3017,    SOUTH   },
+/* The newest classes share guilds too. */
+ { CLASS_WARLOCK,       3017,    SOUTH   },
+ { CLASS_PALADIN,       3004,    NORTH   },
+ { CLASS_PALADIN,       3021,    EAST   },
+ { CLASS_MONK,          3021,    EAST   },
+ { CLASS_RANGER,        3021,    EAST   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -222,6 +277,27 @@ void do_start(struct char_data *ch)
     SET_SKILL(ch, SKILL_PSICRAFT, 10);
     SET_SKILL(ch, SKILL_USE_PSIONIC_DEVICE, 10);
     break;
+
+  case CLASS_MONK:
+    SET_SKILL(ch, SKILL_KICK, 10);
+    SET_SKILL(ch, SKILL_SNEAK, 10);
+    break;
+
+  case CLASS_PALADIN:
+    SET_SKILL(ch, SKILL_RESCUE, 10);
+    /* Nobody becomes a paladin who is not good to begin with. */
+    GET_ALIGNMENT(ch) = MAX(GET_ALIGNMENT(ch), 500);
+    break;
+
+  case CLASS_RANGER:
+    SET_SKILL(ch, SKILL_TRACK, 20);
+    SET_SKILL(ch, SKILL_SNEAK, 10);
+    SET_SKILL(ch, SKILL_HIDE, 10);
+    break;
+
+  case CLASS_WARLOCK:
+    SET_SKILL(ch, SKILL_USE_PSIONIC_DEVICE, 10);
+    break;
   }
 
   advance_level(ch);
@@ -259,15 +335,18 @@ int practices_per_level(struct char_data *ch)
 void show_unspent(struct char_data *ch)
 {
   int feats = feats_unspent(ch), raises = ability_raises_unspent(ch), powers = powers_unspent(ch);
+  int gifts = gifts_unspent(ch);
 
   if (feats)
     send_to_char(ch, "You can choose %d feat%s: see 'feats'.\r\n", feats, feats == 1 ? "" : "s");
   if (powers)
     send_to_char(ch, "You can learn %d psionic power%s.\r\n", powers, powers == 1 ? "" : "s");
+  if (gifts)
+    send_to_char(ch, "You can learn %d gift%s: see 'train gifts'.\r\n", gifts, gifts == 1 ? "" : "s");
   if (raises)
     send_to_char(ch, "You can raise %s abilit%s by a point.\r\n",
         raises == 1 ? "one" : "your", raises == 1 ? "y" : "ies");
-  if (feats || powers || raises)
+  if (feats || powers || gifts || raises)
     send_to_char(ch, "Visit your guildmaster and type 'train'.\r\n");
 }
 
@@ -308,8 +387,21 @@ void advance_level(struct char_data *ch)
     break;
 
   case CLASS_PSION:
+  case CLASS_WARLOCK:
     add_mana = 0;
     add_move = rand_number(0, 2);
+    break;
+
+  case CLASS_MONK:
+    add_mana = 0;
+    add_move = rand_number(2, 4);
+    break;
+
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
+    /* Nothing until there are spells to spend it on. */
+    add_mana = caster_level(ch) ? rand_number(3, 5) : 0;
+    add_move = rand_number(1, 3);
     break;
   }
 
@@ -325,6 +417,8 @@ void advance_level(struct char_data *ch)
   i = class_attacks(GET_CLASS(ch), GET_LEVEL(ch));
   if (GET_LEVEL(ch) > 1 && i > class_attacks(GET_CLASS(ch), GET_LEVEL(ch) - 1))
     send_to_char(ch, "You gain the Extra Attack feat! You now attack %d times a round.\r\n", i);
+  if (GET_LEVEL(ch) > 1)
+    show_new_class_feats(ch);
   if (GET_LEVEL(ch) > 1 && GET_LEVEL(ch) < LVL_IMMORT)
     show_unspent(ch);
 
@@ -338,24 +432,41 @@ void advance_level(struct char_data *ch)
   save_char(ch);
 }
 
+/* Objects and shops only know the four classes of stock tbaMUD. The others
+ * count as whichever of those they are most like: what is too heavy or too
+ * crude for a wizard is no better for a psion. */
+int similar_class(int chclass)
+{
+  switch (chclass) {
+  case CLASS_PSION:
+  case CLASS_WARLOCK:
+    return CLASS_MAGIC_USER;
+  case CLASS_MONK:
+    return CLASS_THIEF;
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
+    return CLASS_WARRIOR;
+  default:
+    return chclass;
+  }
+}
+
 /* invalid_class is used by handler.c to determine if a piece of equipment is
  * usable by a particular class, based on the ITEM_ANTI_{class} bitvectors. */
 int invalid_class(struct char_data *ch, struct obj_data *obj)
 {
-  /* What is too heavy or too crude for a wizard is no better for a psion. */
-  if (OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) && (IS_MAGIC_USER(ch) || IS_PSION(ch)))
-    return TRUE;
-
-  if (OBJ_FLAGGED(obj, ITEM_ANTI_CLERIC) && IS_CLERIC(ch))
-    return TRUE;
-
-  if (OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR) && IS_WARRIOR(ch))
-    return TRUE;
-
-  if (OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) && IS_THIEF(ch))
-    return TRUE;
-
-  return FALSE;
+  switch (IS_NPC(ch) ? CLASS_UNDEFINED : similar_class(GET_CLASS(ch))) {
+  case CLASS_MAGIC_USER:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) != 0;
+  case CLASS_CLERIC:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_CLERIC) != 0;
+  case CLASS_THIEF:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) != 0;
+  case CLASS_WARRIOR:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR) != 0;
+  default:
+    return FALSE;
+  }
 }
 
 /* SPELLS AND SKILLS.  This area defines which spells are assigned to which
@@ -453,6 +564,54 @@ void init_spell_levels(void)
   spell_level(SKILL_AUTOHYPNOSIS, CLASS_PSION, 1);
   spell_level(SKILL_PSICRAFT, CLASS_PSION, 1);
   spell_level(SKILL_USE_PSIONIC_DEVICE, CLASS_PSION, 1);
+
+  /* MONKS */
+  spell_level(SKILL_KICK, CLASS_MONK, 1);
+  spell_level(SKILL_SNEAK, CLASS_MONK, 3);
+  spell_level(SKILL_TRIP, CLASS_MONK, 8);
+  spell_level(SKILL_HIDE, CLASS_MONK, 10);
+  spell_level(SKILL_GRAPPLE, CLASS_MONK, 15);
+  spell_level(SKILL_DISARM, CLASS_MONK, 18);
+
+  /* PALADINS. Their spells, and a ranger's, are the SRD's where the game has
+   * them, and start at the SRD's 4th level. */
+  spell_level(SKILL_RESCUE, CLASS_PALADIN, 1);
+  spell_level(SKILL_KICK, CLASS_PALADIN, 4);
+  spell_level(SKILL_BANDAGE, CLASS_PALADIN, 8);
+  spell_level(SKILL_BASH, CLASS_PALADIN, 20);
+  spell_level(SPELL_DETECT_ALIGN, CLASS_PALADIN, 1);
+  spell_level(SPELL_CURE_LIGHT, CLASS_PALADIN, 10);
+  spell_level(SPELL_BLESS, CLASS_PALADIN, 10);
+  spell_level(SPELL_DETECT_POISON, CLASS_PALADIN, 10);
+  spell_level(SPELL_CREATE_WATER, CLASS_PALADIN, 10);
+  spell_level(SPELL_PROT_FROM_EVIL, CLASS_PALADIN, 13);
+  spell_level(SPELL_STRENGTH, CLASS_PALADIN, 20);
+  spell_level(SPELL_CURE_BLIND, CLASS_PALADIN, 28);
+  spell_level(SPELL_REMOVE_POISON, CLASS_PALADIN, 28);
+  spell_level(SPELL_DISPEL_MAGIC, CLASS_PALADIN, 28);
+  spell_level(SPELL_REMOVE_CURSE, CLASS_PALADIN, 30);
+  spell_level(SPELL_CURE_CRITIC, CLASS_PALADIN, 35);
+  spell_level(SPELL_DISPEL_EVIL, CLASS_PALADIN, 35);
+
+  /* RANGERS */
+  spell_level(SKILL_TRACK, CLASS_RANGER, 1);
+  spell_level(SKILL_KICK, CLASS_RANGER, 3);
+  spell_level(SKILL_SNEAK, CLASS_RANGER, 5);
+  spell_level(SKILL_HIDE, CLASS_RANGER, 5);
+  spell_level(SKILL_BANDAGE, CLASS_RANGER, 8);
+  spell_level(SKILL_DISARM, CLASS_RANGER, 18);
+  spell_level(SPELL_DETECT_POISON, CLASS_RANGER, 10);
+  spell_level(SPELL_INFRAVISION, CLASS_RANGER, 13);
+  spell_level(SPELL_CURE_LIGHT, CLASS_RANGER, 20);
+  spell_level(SPELL_BARKSKIN, CLASS_RANGER, 20);
+  spell_level(SPELL_REMOVE_POISON, CLASS_RANGER, 28);
+  spell_level(SPELL_WATERWALK, CLASS_RANGER, 28);
+  spell_level(SPELL_CURE_CRITIC, CLASS_RANGER, 35);
+
+  /* WARLOCKS. Their gifts have a table of their own in warlock.c. */
+  spell_level(SKILL_USE_PSIONIC_DEVICE, CLASS_WARLOCK, 1);
+  spell_level(SKILL_HIDE, CLASS_WARLOCK, 8);
+  spell_level(SKILL_SNEAK, CLASS_WARLOCK, 15);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -500,6 +659,18 @@ static const char *late_title(int chclass, int level)
     { "the Dream Walker", "the Mind Bender", "the Ectoplasmist", "the Far Hand",
       "the Thought Eater", "the Mind Lord", "the Seer Beyond", "the Transcendent",
       "the Master of Minds", "the Pure Thought" },
+    { "the Iron Hand", "the Unmoved", "the Clear Water", "the Falling Leaf",
+      "the Closed Circle", "the Open Palm", "the Silent Master", "the Elder of the Order",
+      "the Grand Master", "the Perfected" },
+    { "the Shield of the Weak", "the Oathkeeper", "the Bane of Evil", "the Blessed Blade",
+      "the Radiant", "the Banner of Hope", "the Lord Protector", "the Hand of Justice",
+      "the Exemplar", "the Champion of Light" },
+    { "the Strider", "the Wolf's Friend", "the Beast Hunter", "the Two-Bladed",
+      "the Watcher of the Marches", "the Green Shadow", "the Hunter of Hunters",
+      "the Lord of the Trail", "the Warden of the Wild", "the Master of the Hunt" },
+    { "the Ember-Eyed", "the Twice-Named", "the Night Caller", "the Dread Tongue",
+      "the Keeper of the Pact", "the Voice Below", "the Burning Shade", "the Oathbinder",
+      "the Hollow Crown", "the Lord of Witchfire" },
   };
 
   if (chclass < 0 || chclass >= NUM_CLASSES || level < 21 || level >= LVL_IMMORT)
@@ -508,23 +679,53 @@ static const char *late_title(int chclass, int level)
   return titles[chclass][(level - 21) / 3];
 }
 
-/* Psions have the same titles whatever their sex. */
-static const char *psion_title(int level)
+/* The classes stock tbaMUD did not have use the same titles whatever the
+ * character's sex. NULL for the others, or a level without a title here. */
+static const char *new_class_title(int chclass, int level)
 {
-  static const char *titles[] = {
-    "the Untested", "the Sensitive", "the Listener", "the Dowser", "the Medium",
+  static const char *titles[][20] = {
+  { "the Untested", "the Sensitive", "the Listener", "the Dowser", "the Medium",
     "the Focused", "the Thinker", "the Mind Reader", "the Adept of the Mind",
     "the Empath", "the Telepath", "the Clairsentient", "the Shaper", "the Kineticist",
     "the Nomad", "the Egoist", "the Savant", "the Mentalist", "the Visionary",
-    "the Psion"
+    "the Psion" },
+  { "the Novice of the Hand", "the Water Carrier", "the Sweeper of Steps", "the Student",
+    "the Stance Keeper", "the Quick Hand", "the Bare Fist", "the Initiate", "the Disciple",
+    "the Voice of the Order", "the Breaker of Boards", "the Swift", "the Balanced",
+    "the Patient", "the Still Mind", "the Leaping Crane", "the Coiled Snake",
+    "the Crouching Tiger", "the Teacher", "the Monk" },
+  { "the Page", "the Postulant", "the Squire", "the Shield Bearer", "the Sworn",
+    "the Devoted", "the Steadfast", "the Defender", "the Vigilant", "the Knight Errant",
+    "the Protector", "the Gallant", "the Just", "the Merciful", "the Undaunted",
+    "the Turner of the Dead", "the Crusader", "the Guardian", "the Righteous",
+    "the Paladin" },
+  { "the Wanderer", "the Forager", "the Trapper", "the Scout", "the Tracker",
+    "the Outrider", "the Woodwalker", "the Pathfinder", "the Bowyer", "the Hunter",
+    "the Stalker", "the Hawk-Eyed", "the Trailblazer", "the Borderer", "the Forester",
+    "the Skirmisher", "the Bounty Hunter", "the Foe Hunter", "the Warden", "the Ranger" },
+  { "the Whisper-Touched", "the Candle Gazer", "the Curious", "the Dabbler",
+    "the Bargainer", "the Marked", "the Ash-Handed", "the Hexer", "the Fire Eater",
+    "the Pact-Sworn", "the Evil Eye", "the Shunned", "the Dusk Walker", "the Beguiler",
+    "the Spellthief", "the Borrower", "the Cursed", "the Unhallowed", "the Dark Tongue",
+    "the Warlock" },
+  };
+  static const char *immortals[][3] = {
+    { "the Immortal Mind", "the Avatar of Thought", "the God Mind" },
+    { "the Immortal Master", "the Avatar of Balance", "the Still Center" },
+    { "the Immortal Defender", "the Avatar of Justice", "the Light Itself" },
+    { "the Immortal Hunter", "the Avatar of the Wild", "the First Hunter" },
+    { "the Immortal Patron", "the Avatar of Dusk", "the Other Side of the Bargain" },
   };
 
+  if (chclass < CLASS_PSION || chclass >= NUM_CLASSES)
+    return NULL;
+
   switch (level) {
-  case LVL_IMMORT: return "the Immortal Mind";
-  case LVL_GOD:    return "the Avatar of Thought";
-  case LVL_GRGOD:  return "the God Mind";
+  case LVL_IMMORT: return immortals[chclass - CLASS_PSION][0];
+  case LVL_GOD:    return immortals[chclass - CLASS_PSION][1];
+  case LVL_GRGOD:  return immortals[chclass - CLASS_PSION][2];
   default:
-    return level <= 20 ? titles[level - 1] : late_title(CLASS_PSION, level);
+    return level <= 20 ? titles[chclass - CLASS_PSION][level - 1] : late_title(chclass, level);
   }
 }
 
@@ -535,8 +736,8 @@ const char *title_male(int chclass, int level)
     return "the Man";
   if (level == LVL_IMPL)
     return "the Implementor";
-  if (chclass == CLASS_PSION)
-    return psion_title(level);
+  if (new_class_title(chclass, level))
+    return new_class_title(chclass, level);
   if (level >= 21 && level < LVL_IMMORT && chclass >= 0 && chclass < NUM_CLASSES)
     return late_title(chclass, level);
 
@@ -666,8 +867,8 @@ const char *title_female(int chclass, int level)
     return "the Woman";
   if (level == LVL_IMPL)
     return "the Implementress";
-  if (chclass == CLASS_PSION)
-    return psion_title(level);
+  if (new_class_title(chclass, level))
+    return new_class_title(chclass, level);
   if (level >= 21 && level < LVL_IMMORT && chclass >= 0 && chclass < NUM_CLASSES)
     return late_title(chclass, level);
 

@@ -22,6 +22,7 @@
 #include "genshp.h"
 #include "constants.h"
 #include "act.h"
+#include "class.h"
 #include "modify.h"
 #include "spells.h"  /* for skill_name() */
 #include "screen.h"
@@ -109,6 +110,7 @@ static const char *operator_str[] = {
 static int is_ok_char(struct char_data *keeper, struct char_data *ch, int shop_nr)
 {
   char buf[MAX_INPUT_LENGTH];
+  int chclass;
 
   if (!CAN_SEE(keeper, ch)) {
     char actbuf[MAX_INPUT_LENGTH] = MSG_NO_SEE_CHAR;
@@ -128,10 +130,11 @@ static int is_ok_char(struct char_data *keeper, struct char_data *ch, int shop_n
   if (IS_NPC(ch))
     return (TRUE);
 
-  if (((IS_MAGIC_USER(ch) || IS_PSION(ch)) && NOTRADE_MAGIC_USER(shop_nr)) ||
-      (IS_CLERIC(ch) && NOTRADE_CLERIC(shop_nr)) ||
-      (IS_THIEF(ch) && NOTRADE_THIEF(shop_nr)) ||
-      (IS_WARRIOR(ch) && NOTRADE_WARRIOR(shop_nr))) {
+  chclass = similar_class(GET_CLASS(ch));
+  if ((chclass == CLASS_MAGIC_USER && NOTRADE_MAGIC_USER(shop_nr)) ||
+      (chclass == CLASS_CLERIC && NOTRADE_CLERIC(shop_nr)) ||
+      (chclass == CLASS_THIEF && NOTRADE_THIEF(shop_nr)) ||
+      (chclass == CLASS_WARRIOR && NOTRADE_WARRIOR(shop_nr))) {
     snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch), MSG_NO_SELL_CLASS);
     do_tell(keeper, buf, cmd_tell, 0);
     return (FALSE);
