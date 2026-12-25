@@ -146,6 +146,10 @@
 #define FOCUS_ENDOWMENT  3   /**< Psionic Endowment: harder to resist */
 #define NUM_FOCUS_USES   4
 
+/* Parry and evade: the best chance anyone can have, in percent. */
+#define PARRY_MAX        50
+#define EVADE_MAX        35
+
 /** One row of the feat table. */
 struct feat_info
 {
@@ -186,6 +190,7 @@ int favored_enemy_step(int level);
 int sneak_attack_dice(struct char_data *ch);
 int feat_skill_bonus(struct char_data *ch, int skill);
 int skill_chance(struct char_data *ch, int skill);
+int defense_chance(struct char_data *ch, int skill);
 int attacks_of_opportunity(struct char_data *ch);
 int meta_feat(struct char_data *ch, int meta, bool power);
 int meta_apply_dice(int meta, int num, int size, int bonus);

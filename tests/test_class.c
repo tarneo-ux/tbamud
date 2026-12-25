@@ -10,6 +10,8 @@
 #include "sysdep.h"
 #include "structs.h"
 #include "utils.h"
+#include "db.h"
+#include "spells.h"
 #include "class.h"
 
 extern FILE *logfile;
@@ -178,6 +180,40 @@ void test_level_exp_immortal_level(void)
  * main
  * ========================================================= */
 
+/* Rogues learn to parry and evade at their levels, and those who were past
+ * them before the skills existed catch up without losing any practice. */
+static void test_rogues_learn_defenses_at_their_levels(void)
+{
+    static struct char_data ch;
+    static struct player_special_data player;
+
+    memset(&ch, 0, sizeof(ch));
+    memset(&player, 0, sizeof(player));
+    ch.player_specials = &player;
+    spell_info[SKILL_PARRY].min_level[CLASS_THIEF] = 12;
+    spell_info[SKILL_EVADE].min_level[CLASS_THIEF] = 15;
+
+    GET_CLASS(&ch) = CLASS_THIEF;
+    GET_LEVEL(&ch) = 11;
+    learn_defenses(&ch);
+    TEST_ASSERT_EQUAL_INT(0, GET_SKILL(&ch, SKILL_PARRY));
+    GET_LEVEL(&ch) = 12;
+    learn_defenses(&ch);
+    TEST_ASSERT_EQUAL_INT(DEFENSE_START, GET_SKILL(&ch, SKILL_PARRY));
+    TEST_ASSERT_EQUAL_INT(0, GET_SKILL(&ch, SKILL_EVADE));
+
+    GET_SKILL(&ch, SKILL_PARRY) = 85;
+    GET_LEVEL(&ch) = 40;
+    learn_defenses(&ch);
+    TEST_ASSERT_EQUAL_INT(85, GET_SKILL(&ch, SKILL_PARRY));
+    TEST_ASSERT_EQUAL_INT(DEFENSE_START, GET_SKILL(&ch, SKILL_EVADE));
+
+    memset(&player, 0, sizeof(player));
+    GET_CLASS(&ch) = CLASS_WARRIOR;
+    learn_defenses(&ch);
+    TEST_ASSERT_EQUAL_INT(0, GET_SKILL(&ch, SKILL_PARRY));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -194,6 +230,7 @@ int main(void)
     RUN_TEST(test_every_class_has_a_title_at_every_level);
     RUN_TEST(test_parse_class_uppercase);
     RUN_TEST(test_parse_class_invalid);
+    RUN_TEST(test_rogues_learn_defenses_at_their_levels);
 
     /* level_exp */
     RUN_TEST(test_level_exp_magic_user_level_0);

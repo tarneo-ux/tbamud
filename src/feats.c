@@ -735,6 +735,21 @@ int skill_chance(struct char_data *ch, int skill)
              race_skill_bonus(ch, skill) + feat_skill_bonus(ch, skill));
 }
 
+/* The chance in a hundred that ch parries or evades a blow that would have
+ * landed: half the skill for a parry, and a fifth of it for getting away
+ * unhurt, which level improves. 0 if never learned. */
+int defense_chance(struct char_data *ch, int skill)
+{
+  int chance = skill_chance(ch, skill);
+
+  if (chance <= 0)
+    return 0;
+  if (skill == SKILL_EVADE)
+    return MIN(EVADE_MAX, chance / 5 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 4);
+
+  return MIN(PARRY_MAX, chance / 2);
+}
+
 /* Attacks of opportunity ch may make in a round. */
 int attacks_of_opportunity(struct char_data *ch)
 {

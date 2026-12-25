@@ -2191,6 +2191,7 @@ ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
 KICK BASH BACKSTAB BANDAGE       - Battle skills.
 TRIP DISARM GRAPPLE              - More battle skills.
+PARRY EVADE                      - The rogue's defenses, which need no command.
 POWERATTACK EXPERTISE            - Trade attack bonus for damage or armor.
 CAST                             - Used for spellcasting.
 MANIFEST                         - Used for psionic powers.
@@ -7026,6 +7027,27 @@ Usage: pardon [target]
 Removes killer and thief flags from a player.
 
 #51
+PARRY EVADE
+
+Rogues only.
+
+   These skills protect you in a fight by themselves. There is nothing to type.
+Each blow that beats your armor class can still be stopped:
+
+Evade - Level 15. You slip away, and the blow does nothing at all.
+Parry - Level 12. Your weapon turns the blow, and it does half damage. You must
+        be wielding a weapon.
+
+   You learn both at 40% when you reach their level. Practice them at your guild
+to do better. SKILLS shows your chance in each. The chance to parry a blow is
+half of that, up to 50%. The chance to evade one is a fifth of it plus a quarter
+of your level, up to 35%.
+
+   Neither works against spells and powers, against an attacker you cannot see,
+or while you are stunned or off your feet.
+
+See also: ROGUE, SKILLS, PRACTICE, COMBAT, ARMOR-CLASS
+#0
 PASSWORDS PW
 
 Ideally, your password should be something that nobody could guess.  In 
@@ -9547,8 +9569,9 @@ chance to succeed.
 | Disarm       15   | Hide           8   |                            |
 | Track        15   | Track          9   |                            |
 | Bash         20   | Trip          10   |                            |
-| Grapple      22   | Disarm        18   |                            |
-| Whirlwind    26   |                    |                            |
+| Grapple      22   | Parry         12   |                            |
+| Whirlwind    26   | Evade         15   |                            |
+|                   | Disarm        18   |                            |
 ----------------------------------------------------------------------
 
 | Monk    level | Paladin       level | Ranger  level | Warlock         level |
@@ -9565,7 +9588,7 @@ chance to succeed.
 modifier of the ability that the skill uses. Your race and some feats help too.
 
 Strength     - Kick, rescue, trip, bash, grapple, whirlwind
-Dexterity    - Sneak, hide, steal, pick lock, backstab, disarm
+Dexterity    - Sneak, hide, steal, pick lock, backstab, disarm, parry, evade
 Intelligence - Psicraft
 Wisdom       - Track, bandage, autohypnosis
 Charisma     - Use psionic device
@@ -11083,7 +11106,7 @@ Hit die d6, base attack 3/4, good save Reflex. Dexterity is their ability.
 You can improve your skills by using the practice command.
 
 Skills available to rogues: sneak, hide, steal, backstab, pick lock, track,
-trip, disarm
+trip, parry, evade, disarm
 
 Rogues learn these feats by themselves:
 
@@ -11094,11 +11117,14 @@ Evasion                 - Level 5. No damage when you make a Reflex save for hal
 Uncanny dodge           - Level 10. You are never caught flat-footed.
 Improved uncanny dodge  - Level 20. Sneak attacks do you no extra harm.
 
+From level 12 they parry blows, and from level 15 they evade them. Both work by
+themselves in a fight: see @RHELP PARRY@n.
+
 At levels 25, 33, 40 and 48 they choose a special ability or any other feat.
 
 See the help on each skill for more information.
 
-See also: PRACTICE, SKILLS, FEATS, BACKSTAB, FLAGS
+See also: PRACTICE, SKILLS, FEATS, BACKSTAB, PARRY, FLAGS
 #0
 TILDES ~
 

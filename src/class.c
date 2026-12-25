@@ -350,6 +350,27 @@ void show_unspent(struct char_data *ch)
     send_to_char(ch, "Visit your guildmaster and type 'train'.\r\n");
 }
 
+/* A rogue learns the basics of parry and evade along with the level that opens
+ * them, since neither has a command to try. Called for every level gained and
+ * on entering the game, for rogues who passed those levels before the skills
+ * existed. */
+void learn_defenses(struct char_data *ch)
+{
+  static const int skills[] = { SKILL_PARRY, SKILL_EVADE };
+  size_t i;
+
+  if (IS_NPC(ch) || !IS_THIEF(ch))
+    return;
+
+  for (i = 0; i < sizeof(skills) / sizeof(*skills); i++)
+    if (!GET_SKILL(ch, skills[i]) &&
+        GET_LEVEL(ch) >= spell_info[skills[i]].min_level[CLASS_THIEF]) {
+      SET_SKILL(ch, skills[i], DEFENSE_START);
+      send_to_char(ch, "You learn the basics of %s. Practice it at your guild to get better.\r\n",
+          spell_info[skills[i]].name);
+    }
+}
+
 /* This function controls the change to maxmove, maxmana, and maxhp for each
  * class every time they gain a level. */
 void advance_level(struct char_data *ch)
@@ -419,6 +440,7 @@ void advance_level(struct char_data *ch)
     send_to_char(ch, "You gain the Extra Attack feat! You now attack %d times a round.\r\n", i);
   if (GET_LEVEL(ch) > 1)
     show_new_class_feats(ch);
+  learn_defenses(ch);
   if (GET_LEVEL(ch) > 1 && GET_LEVEL(ch) < LVL_IMMORT)
     show_unspent(ch);
 
@@ -547,6 +569,8 @@ void init_spell_levels(void)
   spell_level(SKILL_HIDE, CLASS_THIEF, 8);
   spell_level(SKILL_TRACK, CLASS_THIEF, 9);
   spell_level(SKILL_TRIP, CLASS_THIEF, 10);
+  spell_level(SKILL_PARRY, CLASS_THIEF, 12);
+  spell_level(SKILL_EVADE, CLASS_THIEF, 15);
   spell_level(SKILL_DISARM, CLASS_THIEF, 18);
 
   /* WARRIORS */

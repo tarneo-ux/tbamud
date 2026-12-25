@@ -65,6 +65,7 @@ static struct shown_attack {
   const struct attack_roll *roll;
   char damage_dice[128];    /* "1d8+3" */
   int rolled;               /* what the dice came to */
+  int defense;              /* SKILL_PARRY or SKILL_EVADE if victim used it, or 0 */
 } *shown_attack = NULL;
 
 /* local file scope utility functions */
@@ -685,6 +686,8 @@ static void show_roll(struct char_data *viewer, struct char_data *ch,
         roll->die + roll->bonus, roll->ac);
     if (!roll->hit)
       len += snprintf(buf + len, sizeof(buf) - len, "miss.");
+    else if (shown_attack->defense == SKILL_EVADE)
+      len += snprintf(buf + len, sizeof(buf) - len, "evaded!");
     else if (!roll->confirm && roll->critical)
       len += snprintf(buf + len, sizeof(buf) - len, "critical hit!");
     else if (!roll->confirm)
@@ -695,9 +698,11 @@ static void show_roll(struct char_data *viewer, struct char_data *ch,
           roll->confirm + roll->bonus, roll->critical ? "critical hit" : "hit");
   }
 
-  if (roll->hit) {
+  if (roll->hit && shown_attack->defense != SKILL_EVADE) {
     len += snprintf(buf + len, sizeof(buf) - len, " %s = %d", shown_attack->damage_dice,
         shown_attack->rolled);
+    if (shown_attack->defense == SKILL_PARRY)
+      len += snprintf(buf + len, sizeof(buf) - len, ", parried");
     if (dam != shown_attack->rolled)
       len += snprintf(buf + len, sizeof(buf) - len, ", %s to %d",
           dam < shown_attack->rolled ? "reduced" : "raised", dam);
@@ -1223,6 +1228,38 @@ static int extra_dice(int num, const char *what, char *text, size_t size)
   return dice(num, 6);
 }
 
+/* A blow is about to land on victim. Can they get out of its way, or turn part
+ * of it aside with a weapon? Returns the skill that did it, or 0. */
+static int defend(struct char_data *ch, struct char_data *victim)
+{
+  if (IS_NPC(victim) || GET_POS(victim) < POS_FIGHTING || is_flat_footed(victim) ||
+      (!CAN_SEE(victim, ch) && !has_feat(victim, FEAT_BLIND_FIGHT)))
+    return 0;
+
+  if (rand_number(1, 100) <= defense_chance(victim, SKILL_EVADE))
+    return SKILL_EVADE;
+  if (GET_EQ(victim, WEAR_WIELD) && GET_OBJ_TYPE(GET_EQ(victim, WEAR_WIELD)) == ITEM_WEAPON &&
+      rand_number(1, 100) <= defense_chance(victim, SKILL_PARRY))
+    return SKILL_PARRY;
+
+  return 0;
+}
+
+/* Tell those who do not see the dice, which say it too. */
+static void show_defense(struct char_data *ch, struct char_data *victim, int defense)
+{
+  bool evaded = (defense == SKILL_EVADE);
+
+  if (!sees_roll(ch, ch, victim))
+    act(evaded ? "$N slips out of the way of your blow." : "$N parries, and takes the edge off your blow.",
+        FALSE, ch, 0, victim, TO_CHAR);
+  if (!sees_roll(victim, ch, victim))
+    act(evaded ? "You slip out of the way of $n's blow." : "You parry, and take the edge off $n's blow.",
+        FALSE, ch, 0, victim, TO_VICT);
+  act(evaded ? "$N slips out of the way of $n's blow." : "$N parries $n's blow.",
+      FALSE, ch, 0, victim, TO_NOTVICT);
+}
+
 static void cripple(struct char_data *victim)
 {
   struct affected_type af;
@@ -1338,9 +1375,10 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
   shown.victim = victim;
   shown.roll = &roll;
   shown.rolled = 0;
+  shown.defense = roll.hit ? defend(ch, victim) : 0;
   *shown.damage_dice = '\0';
 
-  if (roll.hit) {
+  if (roll.hit && shown.defense != SKILL_EVADE) {
     dam_bonus = (off_hand ? off_hand_damage_bonus(ch) : damage_bonus(ch)) +
         favored_enemy_damage(ch, victim) +
         (strike == STRIKE_SMITE ? effective_level(GET_LEVEL(ch)) : 0);
@@ -1355,9 +1393,13 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
           shown.damage_dice, sizeof(shown.damage_dice));
     dam = MAX(1, dam - damage_reduction(victim));
     shown.rolled = dam;
+    if (shown.defense == SKILL_PARRY)
+      dam = MAX(1, dam / 2);
   }
 
   shown_attack = &shown;
+  if (shown.defense)
+    show_defense(ch, victim, shown.defense);
   result = damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
   shown_attack = outer;
 
