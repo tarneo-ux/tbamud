@@ -21,6 +21,7 @@
 #include "db.h"
 #include "handler.h"
 #include "interpreter.h"
+#include "spells.h"
 #include "class.h"
 #include "dg_scripts.h"
 #include "dg_event.h"
@@ -191,6 +192,12 @@ void set_title(struct char_data *ch, char *title) { (void)ch; (void)title; }
 __attribute__((weak))
 void spell_level(int spell, int chclass, int level)
 { (void)spell; (void)chclass; (void)level; }
+
+__attribute__((weak))
+void learn_defenses(struct char_data *ch) { (void)ch; }
+
+/* ---------- spell_parser.c ---------- */
+__attribute__((weak)) struct spell_info_type spell_info[TOP_SPELL_DEFINE + 1];
 
 /* ---------- players.c ---------- */
 __attribute__((weak))

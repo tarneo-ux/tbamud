@@ -1065,6 +1065,8 @@ void mag_assign_spells(void) {
   skillo(SKILL_AUTOHYPNOSIS, "autohypnosis");
   skillo(SKILL_PSICRAFT, "psicraft");
   skillo(SKILL_USE_PSIONIC_DEVICE, "use psionic device");
+  skillo(SKILL_PARRY, "parry");
+  skillo(SKILL_EVADE, "evade");
 
   /* Not practiced by anyone. These only need names. */
   class_ability(SKILL_WITCHFIRE, "witchfire");

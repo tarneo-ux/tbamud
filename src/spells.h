@@ -125,8 +125,6 @@
 #define SKILL_AUTOHYPNOSIS          145
 #define SKILL_PSICRAFT              146
 #define SKILL_USE_PSIONIC_DEVICE    147
-/** The last skill that can be practiced */
-#define LAST_SKILL                  147
 
 /* What classes can do without practice. These are numbered with the skills to
  * have messages for the damage they do, and to keep count of their uses in an
@@ -139,6 +137,13 @@
 #define SKILL_ABUNDANT_STEP         153
 #define SKILL_LAY_ON_HANDS          154
 #define SKILL_TURN_UNDEAD           155
+
+/* More skills that are practiced. The rogue's defenses: see defend() in
+ * fight.c. */
+#define SKILL_PARRY                 156
+#define SKILL_EVADE                 157
+/** The last skill that can be practiced */
+#define LAST_SKILL                  157
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

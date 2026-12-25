@@ -19,6 +19,9 @@ void do_start(struct char_data *ch);
  * real class uses it, so a bad letter matches nobody. */
 #define CLASS_BIT_UNKNOWN ((bitvector_t)1 << 31)
 
+/** How well a rogue parries and evades on first learning to, in percent. */
+#define DEFENSE_START 40
+
 bitvector_t find_class_bitvector(const char *arg);
 int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
@@ -28,6 +31,7 @@ bool is_remort_class(int chclass);
 int similar_class(int chclass);
 int practices_per_level(struct char_data *ch);
 void show_unspent(struct char_data *ch);
+void learn_defenses(struct char_data *ch);
 const char *title_female(int chclass, int level);
 const char *title_male(int chclass, int level);
 

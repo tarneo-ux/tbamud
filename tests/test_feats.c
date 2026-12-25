@@ -230,6 +230,27 @@ static void test_skill_chance_adds_ability_race_and_feats(void)
   TEST_ASSERT_EQUAL_INT(105, skill_chance(&ch, SKILL_HIDE));
 }
 
+static void test_defenses_grow_with_skill_and_level(void)
+{
+  become(CLASS_THIEF, 20, RACE_DWARF);
+  /* Never learned: level alone gives nothing. */
+  TEST_ASSERT_EQUAL_INT(0, defense_chance(&ch, SKILL_PARRY));
+  TEST_ASSERT_EQUAL_INT(0, defense_chance(&ch, SKILL_EVADE));
+
+  GET_SKILL(&ch, SKILL_PARRY) = GET_SKILL(&ch, SKILL_EVADE) = 40;
+  TEST_ASSERT_EQUAL_INT(20, defense_chance(&ch, SKILL_PARRY));
+  TEST_ASSERT_EQUAL_INT(13, defense_chance(&ch, SKILL_EVADE));
+  GET_LEVEL(&ch) = 40;
+  TEST_ASSERT_EQUAL_INT(20, defense_chance(&ch, SKILL_PARRY));
+  TEST_ASSERT_EQUAL_INT(18, defense_chance(&ch, SKILL_EVADE));
+
+  /* No amount of Dexterity makes anyone untouchable. */
+  GET_SKILL(&ch, SKILL_PARRY) = GET_SKILL(&ch, SKILL_EVADE) = 100;
+  ch.aff_abils.dex = 40;
+  TEST_ASSERT_EQUAL_INT(PARRY_MAX, defense_chance(&ch, SKILL_PARRY));
+  TEST_ASSERT_EQUAL_INT(EVADE_MAX, defense_chance(&ch, SKILL_EVADE));
+}
+
 static void test_ability_points_every_ten_levels(void)
 {
   GET_LEVEL(&ch) = 9;
@@ -322,6 +343,7 @@ int main(void)
   RUN_TEST(test_feat_points_come_and_go);
   RUN_TEST(test_class_feats_come_with_levels);
   RUN_TEST(test_skill_chance_adds_ability_race_and_feats);
+  RUN_TEST(test_defenses_grow_with_skill_and_level);
   RUN_TEST(test_ability_points_every_ten_levels);
   RUN_TEST(test_metamagic_dice);
 
