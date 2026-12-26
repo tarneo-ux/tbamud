@@ -38,6 +38,7 @@
 #include "ibt.h"
 #include "mud_event.h"
 #include "msgedit.h"
+#include "moblevel.h"
 #include "screen.h"
 #include <sys/stat.h>
 
@@ -2759,6 +2760,7 @@ struct char_data *read_mobile(mob_vnum nr, int type) /* and mob_rnum */
   } else
     mob->points.max_hit = rand_number(mob->points.hit, mob->points.mana);
 
+  mob->points.max_hit = mob_hit_points(mob->points.max_hit);
   mob->points.hit = mob->points.max_hit;
   mob->points.mana = mob->points.max_mana;
   mob->points.move = mob->points.max_move;

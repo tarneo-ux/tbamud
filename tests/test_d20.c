@@ -311,6 +311,14 @@ static void test_monster_table_covers_every_level(void)
   TEST_ASSERT_EQUAL_PTR(mob_level(MAX_MOB_LEVEL), mob_level(MAX_MOB_LEVEL + 1));
 }
 
+static void test_monsters_have_half_again_the_hit_points_of_their_dice(void)
+{
+  TEST_ASSERT_EQUAL_INT(1, mob_hit_points(1));
+  TEST_ASSERT_EQUAL_INT(150, mob_hit_points(100));
+  /* More would not fit. */
+  TEST_ASSERT_EQUAL_INT(32000, mob_hit_points(30000));
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -337,5 +345,6 @@ int main(void)
   RUN_TEST(test_monsters_attack_once);
   RUN_TEST(test_monster_table_grows_with_level);
   RUN_TEST(test_monster_table_covers_every_level);
+  RUN_TEST(test_monsters_have_half_again_the_hit_points_of_their_dice);
   return UNITY_END();
 }

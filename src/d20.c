@@ -598,7 +598,7 @@ int damage_bonus(struct char_data *ch)
       if (has_feat(ch, FEAT_WEAPON_MASTERY))
         bonus += mastery_rank(ch);
     } else if (has_feat(ch, FEAT_KI_STRIKE))
-      bonus += MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) * 3 / 4;
+      bonus += MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) / 2;
     bonus += quarry_bonus(ch) + gear_mastery_bonus(ch, APPLY_DAMROLL);
     bonus += GET_POWER_ATTACK(ch);
   }

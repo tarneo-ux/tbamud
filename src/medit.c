@@ -531,12 +531,13 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
       );
 
   write_to_output(d,
-      "Level %d monsters have about %d hit points, armor class %d, attack %+d and\r\n"
-      "%dd%d%+d damage, and are worth %d experience. This one attacks at %+d for %dd%d%+d.\r\n\r\n",
+      "Level %d monsters have dice for about %d hit points, armor class %d, attack\r\n"
+      "%+d and %dd%d%+d damage, and are worth %d experience. This one attacks at %+d\r\n"
+      "for %dd%d%+d. In the game a monster has %d%% of the hit points its dice give.\r\n\r\n",
       GET_LEVEL(mob), target->hp_dice * (target->hp_size + 1) / 2 + target->hp_add,
       target->ac, target->attack, target->dam_dice, target->dam_size, target->dam_add,
       target->exp, attack_bonus(mob), GET_NDD(mob), GET_SDD(mob),
-      GET_DAMROLL(mob) + ability_mod(GET_STR(mob)));
+      GET_DAMROLL(mob) + ability_mod(GET_STR(mob)), MOB_HIT_PERCENT);
 
   if (CONFIG_MEDIT_ADVANCED) {
     /* Bottom section - non-standard stats, togglable in cedit */

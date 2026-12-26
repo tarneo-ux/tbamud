@@ -2162,9 +2162,8 @@ static void test_a_group_heal_heals_a_dying_pet_once(void)
   group_up(cleric, pet);
 
   mag_groups(30, cleric, SPELL_GROUP_HEAL, 0);
-  /* One heal restores 100 + 3d8 HP. */
-  TEST_ASSERT_GREATER_OR_EQUAL_INT(-4 + 103, GET_HIT(pet));
-  TEST_ASSERT_LESS_OR_EQUAL_INT(-4 + 124, GET_HIT(pet));
+  /* One heal at level 30, and no more. */
+  TEST_ASSERT_EQUAL_INT(-4 + 180, GET_HIT(pet));
 }
 
 static void test_a_mob_charmed_during_an_existing_fight_clears_no_room(void)
@@ -3504,6 +3503,36 @@ static void test_the_hungry_flame_rolls_bigger_dice(void)
   TEST_ASSERT_EQUAL_INT(18, most);
 }
 
+static void test_devouring_fire_heals_a_sixth(void)
+{
+  struct char_data *ch = new_warlock(), *foe = sturdy_mob(GUARD);
+  int tries, dealt = 0;
+
+  spell_info[GIFT_DEVOURING_FIRE].routines = MAG_DAMAGE;
+  GET_MAX_HIT(ch) = 1000;
+  for (tries = 0; tries < 200 && !dealt; tries++) {
+    GET_HIT(ch) = 500;
+    GET_HIT(foe) = GET_MAX_HIT(foe);
+    use_gift(50, ch, foe, GIFT_DEVOURING_FIRE);
+    dealt = wounds(foe);
+  }
+  TEST_ASSERT_TRUE(dealt > 0);
+  TEST_ASSERT_EQUAL_INT(500 + dealt / 6, GET_HIT(ch));
+}
+
+static void test_heal_grows_with_level(void)
+{
+  struct char_data *ch = new_player(CELL);
+
+  GET_MAX_HIT(ch) = 1000;
+  GET_HIT(ch) = 100;
+  mag_points(26, ch, ch, SPELL_HEAL, 0);
+  TEST_ASSERT_EQUAL_INT(100 + 150, GET_HIT(ch));
+  GET_HIT(ch) = 100;
+  mag_points(50, ch, ch, SPELL_HEAL, 0);
+  TEST_ASSERT_EQUAL_INT(100 + 300, GET_HIT(ch));
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -3668,5 +3697,7 @@ int main(void)
   RUN_TEST(test_chain_lightning_outgrows_a_fireball);
   RUN_TEST(test_the_first_flame_of_each_fight_does_double);
   RUN_TEST(test_the_hungry_flame_rolls_bigger_dice);
+  RUN_TEST(test_devouring_fire_heals_a_sixth);
+  RUN_TEST(test_heal_grows_with_level);
   return UNITY_END();
 }
