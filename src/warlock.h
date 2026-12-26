@@ -34,7 +34,12 @@
 #define GIFT_DEVOURING_FIRE     126
 #define GIFT_WORD_OF_DREAD      127
 
-#define LAST_GIFT               127
+/* Added later. The numbers are saved, so these come after the rest whatever
+ * their level. Both are always at work, and cannot be invoked. */
+#define GIFT_FIRST_FLAME        128  /* From level 1 */
+#define GIFT_HUNGRY_FLAME       129  /* From level 15 */
+
+#define LAST_GIFT               129
 #define NUM_GIFTS  (LAST_GIFT - FIRST_GIFT + 1)
 
 #define IS_GIFT(num)  ((num) >= FIRST_GIFT && (num) <= LAST_GIFT)
@@ -45,7 +50,7 @@ struct gift_info
   int num;               /**< GIFT_xxx, to check the order */
   const char *name;
   int level;             /**< Character level it can be learned at */
-  int routines;          /**< MAG_xxx */
+  int routines;          /**< MAG_xxx, or 0 for a gift that is always at work */
   int targets;           /**< TAR_xxx */
   bool violent;
   const char *wear_off;

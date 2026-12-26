@@ -198,7 +198,7 @@ int power_limit(struct char_data *ch, int num)
 {
   int e = effective_level(magic_caster_level(ch, num));
 
-  return e + (has_feat(ch, FEAT_OVERCHANNEL) ? 1 + e / 5 : 0);
+  return e + (has_feat(ch, FEAT_OVERCHANNEL) ? 1 + e / 10 : 0);
 }
 
 /* How many powers a psion may know, from the SRD's table. */

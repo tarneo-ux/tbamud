@@ -277,7 +277,7 @@ const struct feat_info feat_table[NUM_FEATS] = {
   { "quarry", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "+1 attack and damage against everyone, growing to +7 at level 45" },
   { "overchannel", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "you can put more points into one power: 1 more, growing to 5 at level 50" },
+    "you can put more points into one power: 1 more, growing to 3 at level 50" },
 
   { "arcane legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "spells: magic missile, armor at level 12, dispel magic at 26, lightning bolt at 30" },

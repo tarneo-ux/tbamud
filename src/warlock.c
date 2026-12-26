@@ -65,6 +65,11 @@ const struct gift_info gift_table[NUM_GIFTS] = {
   { GIFT_WORD_OF_DREAD, "word of dread", 40, MAG_AREAS, TAR_IGNORE, TRUE,
     "The word fades from your mind.",
     "every enemy near you loses a round and 2 from attacks; Will negates, and it works once" },
+
+  { GIFT_FIRST_FLAME, "first flame", 1, 0, SELF_ONLY, FALSE, NULL,
+    "always at work: your first witchfire in a fight does double damage" },
+  { GIFT_HUNGRY_FLAME, "hungry flame", 15, 0, SELF_ONLY, FALSE, NULL,
+    "always at work: your witchfire rolls d8s instead of d6s" },
 };
 
 /* Where shadow step was told to go. */
@@ -75,13 +80,13 @@ const struct gift_info *get_gift(int num)
   return IS_GIFT(num) ? &gift_table[num - FIRST_GIFT] : NULL;
 }
 
-/* One gift to begin with, and another every fifth level. */
+/* One gift to begin with, and another every fourth level. */
 int gifts_earned(struct char_data *ch)
 {
   if (!IS_WARLOCK(ch) || GET_LEVEL(ch) < 1)
     return 0;
 
-  return 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 5;
+  return 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 4;
 }
 
 int gifts_known(struct char_data *ch)
@@ -139,9 +144,36 @@ void assign_gifts(void)
   }
 }
 
-static int roll_witchfire(int level, struct char_data *ch)
+static bool has_gift(struct char_data *ch, int num)
 {
-  return dice(witchfire_dice(level), 6) + MAX(0, ability_mod(GET_CHA(ch)));
+  return !IS_NPC(ch) && GET_SKILL(ch, num) > 0;
+}
+
+static int witchfire_sides(struct char_data *ch)
+{
+  return has_gift(ch, GIFT_HUNGRY_FLAME) ? 8 : 6;
+}
+
+/* Roll so many dice of witchfire. The first of a fight can do double, whether
+ * or not it lands: see end_first_flame(). */
+static int roll_witchfire(struct char_data *ch, int num)
+{
+  int dam = dice(num, witchfire_sides(ch)) + MAX(0, ability_mod(GET_CHA(ch)));
+
+  if (has_gift(ch, GIFT_FIRST_FLAME) &&
+      !(in_a_fight(ch) && ch->char_specials.witchfire_thrown)) {
+    send_to_char(ch, "Your first flame burns brightest!\r\n");
+    dam *= 2;
+  }
+
+  return dam;
+}
+
+/* Witchfire has been thrown. What is left of this fight gets no first flame;
+ * stop_fighting() makes ready for the next. */
+static void end_first_flame(struct char_data *ch)
+{
+  ch->char_specials.witchfire_thrown = in_a_fight(ch);
 }
 
 /* Throw witchfire at someone. It only has to touch. */
@@ -215,12 +247,11 @@ static void fire_effect(int level, struct char_data *ch, struct char_data *victi
 static void gift_area(int level, struct char_data *ch, int num)
 {
   struct char_data *tch, *next;
-  int dc = spell_save_dc(ch, level), dam;
-
-  /* Spread this wide, the fire is thinner. */
-  dam = dice(1 + effective_level(level) / 2, 6) + MAX(0, ability_mod(GET_CHA(ch)));
+  int dc = spell_save_dc(ch, level), dam = 0;
 
   if (num == GIFT_SPREADING_FIRE) {
+    /* Spread this wide, the fire is thinner. */
+    dam = roll_witchfire(ch, 1 + effective_level(level) / 4);
     send_to_char(ch, "You open both hands, and let the fire run.\r\n");
     act("Fire runs along the ground from $n's hands!", FALSE, ch, 0, 0, TO_ROOM);
   } else {
@@ -251,6 +282,8 @@ static void gift_area(int level, struct char_data *ch, int num)
       break;
   }
   end_rescue_action();
+  if (num == GIFT_SPREADING_FIRE)
+    end_first_flame(ch);
 }
 
 static bool has_charmed_follower(struct char_data *ch)
@@ -285,9 +318,10 @@ void use_gift(int level, struct char_data *ch, struct char_data *victim, int num
     return;
 
   if (IS_SET(spell_info[num].routines, MAG_DAMAGE)) {
-    dealt = throw_witchfire(ch, victim, roll_witchfire(level, ch));
+    dealt = throw_witchfire(ch, victim, roll_witchfire(ch, witchfire_dice(level)));
     if (dealt > 0 && !DEAD(ch) && IN_ROOM(ch) == IN_ROOM(victim))
       fire_effect(level, ch, victim, num, dealt);
+    end_first_flame(ch);
     return;
   }
 
@@ -459,6 +493,8 @@ ACMD(do_invoke)
     send_to_char(ch, "Invoke what?\r\n");
   else if (!GET_SKILL(ch, num))
     send_to_char(ch, "You do not have the gift of %s.\r\n", get_gift(num)->name);
+  else if (!get_gift(num)->routines)
+    send_to_char(ch, "The gift of %s is always at work.\r\n", get_gift(num)->name);
   else
     call_gift(ch, num, rest);
 }
@@ -487,8 +523,8 @@ ACMD(do_gifts)
   }
 
   if (IS_WARLOCK(ch))
-    len += snprintf(buf + len, sizeof(buf) - len, "Your witchfire does %dd6%+d damage.\r\n",
-        witchfire_dice(GET_LEVEL(ch)), MAX(0, ability_mod(GET_CHA(ch))));
+    len += snprintf(buf + len, sizeof(buf) - len, "Your witchfire does %dd%d%+d damage.\r\n",
+        witchfire_dice(GET_LEVEL(ch)), witchfire_sides(ch), MAX(0, ability_mod(GET_CHA(ch))));
   if (gifts_known(ch) == 0)
     len += snprintf(buf + len, sizeof(buf) - len, "You have no gifts.\r\n");
   else
