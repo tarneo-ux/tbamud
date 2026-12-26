@@ -26,11 +26,16 @@
 #include "d20.h"
 #include "feats.h"
 #include "race.h"
+#include "shop.h"
+#include "mail.h"
+#include "spec_procs.h"
 
 
 /* local file scope function prototypes */
 static int mag_materials(struct char_data *ch, IDXTYPE item0, IDXTYPE item1, IDXTYPE item2, int extract, int verbose);
 static void perform_mag_groups(int level, struct char_data *ch, struct char_data *tch, int spellnum, int savetype);
+static int divided_damage(int level, struct char_data *ch, struct char_data *victim,
+    int spellnum, int savetype, int divisor);
 
 
 /* Which saving throw resists a spell. The SRD names one for each spell; these
@@ -40,6 +45,7 @@ int spell_save_type(int spellnum)
   switch (spellnum) {
   case SPELL_BURNING_HANDS:
   case SPELL_CALL_LIGHTNING:
+  case SPELL_CHAIN_LIGHTNING:
   case SPELL_EARTHQUAKE:
   case SPELL_FIREBALL:
   case SPELL_LIGHTNING_BOLT:
@@ -240,6 +246,13 @@ static void negative_levels(struct char_data *victim, int count, int duration)
 int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 		     int spellnum, int savetype)
 {
+  return divided_damage(level, ch, victim, spellnum, savetype, 1);
+}
+
+/* mag_damage(), for a victim who only takes one part in divisor of it. */
+static int divided_damage(int level, struct char_data *ch, struct char_data *victim,
+    int spellnum, int savetype, int divisor)
+{
   int dam = 0, e = effective_level(level), meta, num, i;
   bool save = TRUE;
 
@@ -270,6 +283,9 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_LIGHTNING_BOLT:
   case SPELL_FIREBALL:
     dam = meta_apply_dice(meta, MIN(10, e), 6, 0);
+    break;
+  case SPELL_CHAIN_LIGHTNING:
+    dam = meta_apply_dice(meta, MIN(15, e), 6, 0);
     break;
 
     /* Mostly clerics */
@@ -310,7 +326,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_HARM:
-    dam = MIN(150, 10 * e);
+    dam = MIN(70, 4 * e);
     dam = save_for_damage(victim, dam, savetype, spell_save_dc(ch, level), spellnum, TRUE);
     /* Harm alone never kills. */
     dam = MAX(0, MIN(dam, GET_HIT(victim) - 1));
@@ -337,7 +353,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     dam = save_for_damage(victim, dam, savetype, spell_save_dc(ch, level), spellnum, TRUE);
 
   /* and finally, inflict the damage */
-  return (damage(ch, victim, dam, spellnum));
+  return (damage(ch, victim, dam / divisor, spellnum));
 }
 
 /* Is tch someone that a spell filling the room from ch would strike? */
@@ -359,23 +375,59 @@ bool area_target(struct char_data *ch, struct char_data *tch)
   return TRUE;
 }
 
-/* A fireball or a bolt of lightning does not stop at the one it was aimed at.
- * Anyone else fighting the caster or the caster's group is caught in it. */
+/* Spells that a player sets off in the whole room, with no one to aim at. */
+bool fills_room(int spellnum)
+{
+  return spellnum == SPELL_FIREBALL || spellnum == SPELL_CHAIN_LIGHTNING;
+}
+
+/* Is tch fighting ch, or anyone in ch's group? */
+static bool fights_side_of(struct char_data *tch, struct char_data *ch)
+{
+  struct char_data *foe = FIGHTING(tch);
+
+  return foe && (foe == ch || (GROUP(ch) && GROUP(foe) == GROUP(ch)));
+}
+
+/* Mobs that players need: shopkeepers, guildmasters and the like. */
+static bool is_service_mob(struct char_data *mob)
+{
+  SPECIAL(*func) = GET_MOB_SPEC(mob);
+
+  return func && (func == shop_keeper || func == guild || func == questmaster ||
+      func == postmaster || func == receptionist || func == cryogenicist);
+}
+
+/* Does a spell that fills the room strike tch? It strikes every mob that can
+ * be attacked, whether or not it was fighting, but no player, ever. Mobs that
+ * offer a service and those that ch cannot see are left out of it, unless they
+ * have joined the fight. */
+static bool fill_target(struct char_data *ch, struct char_data *tch)
+{
+  if (!IS_NPC(tch) || !area_target(ch, tch) || MOB_FLAGGED(tch, MOB_NOKILL))
+    return FALSE;
+  return FIGHTING(ch) == tch || fights_side_of(tch, ch) ||
+      (CAN_SEE(ch, tch) && !is_service_mob(tch));
+}
+
+/* The flames of burning hands catch everyone else who is fighting the caster or
+ * the caster's group. Called lightning finds two of them, for half as much. */
 void splash_damage(int level, struct char_data *ch, struct char_data *victim, int spellnum, int savetype)
 {
-  struct char_data *tch, *next, *foe;
+  struct char_data *tch, *next;
+  bool bolts = (spellnum == SPELL_CALL_LIGHTNING);
+  int left = 2;
 
-  if (IS_NPC(ch) || (spellnum != SPELL_FIREBALL && spellnum != SPELL_LIGHTNING_BOLT &&
-      spellnum != SPELL_BURNING_HANDS))
+  if (IS_NPC(ch) || (!bolts && spellnum != SPELL_BURNING_HANDS))
     return;
 
   for (tch = world[IN_ROOM(ch)].people; tch; tch = next) {
     next = tch->next_in_room;
-    foe = FIGHTING(tch);
-    if (tch == victim || !area_target(ch, tch) || !foe ||
-        (foe != ch && !(GROUP(ch) && GROUP(foe) == GROUP(ch))))
+    if (tch == victim || !area_target(ch, tch) || !fights_side_of(tch, ch))
       continue;
-    mag_damage(level, ch, tch, spellnum, savetype);
+    if (bolts && (MOB_FLAGGED(tch, MOB_NOKILL) || left-- <= 0))
+      continue;
+    divided_damage(level, ch, tch, spellnum, savetype, bolts ? 2 : 1);
     if (DEAD(ch))
       return;
   }
@@ -818,6 +870,14 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     to_char = "You gesture and the earth begins to shake all around you!";
     to_room ="$n gracefully gestures and the earth begins to shake violently!";
     break;
+  case SPELL_FIREBALL:
+    to_char = "You hurl a ball of fire, and it bursts across the room!";
+    to_room = "$n hurls a ball of fire, and it bursts across the room!";
+    break;
+  case SPELL_CHAIN_LIGHTNING:
+    to_char = "Lightning leaps from your hand, and from one victim to the next!";
+    to_room = "Lightning leaps from $n's hand, and from one victim to the next!";
+    break;
   case SPELL_COLOR_SPRAY:
     to_char = "Colors burst from your open hand!";
     to_room = "Colors burst from $n's open hand!";
@@ -834,7 +894,7 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch) {
     next_tch = tch->next_in_room;
 
-    if (!area_target(ch, tch))
+    if (!(fills_room(spellnum) ? fill_target(ch, tch) : area_target(ch, tch)))
       continue;
     if ((spellnum == SPELL_EARTHQUAKE) && AFF_FLAGGED(tch, AFF_FLYING))
       continue;
@@ -848,6 +908,8 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     }
     /* Doesn't matter if they die here so we don't check. -gg 6/24/98 */
     mag_damage(level, ch, tch, spellnum, savetype);
+    if (DEAD(ch))
+      break;
   }
   end_rescue_action();
 }

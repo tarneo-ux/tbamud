@@ -521,10 +521,10 @@ an alias.
 
 Examples:
 
-  > alias killem cast 'fireball' $1; cast 'harm' $2
+  > alias killem cast 'lightning bolt' $1; cast 'harm' $2
   > killem fido mage
 
-Would cast fireball on fido, followed by casting harm on mage.  Variables
+Would cast lightning bolt on fido, followed by casting harm on mage.  Variables
 may be used repeatedly and in any order:
 
   > alias helpem cast 'heal' $1; cast 'bless' $1; cast 'armor' $1
@@ -1399,6 +1399,9 @@ Save        : Reflex for half damage.
 Bolts of lightning strike the victim for 3d6 each, or 3d10 outside in the rain.
 The spell calls one bolt, and another for every ten levels you have.
 
+Up to two more enemies are struck for half as much, if they are already fighting
+you or your group. No one else is disturbed.
+
 See also: CONTROL-WEATHER, WEATHER
 #0
 CANBESEEN %CANBESEEN% %ACTOR.CANBESEEN%
@@ -1734,6 +1737,26 @@ Example: @RTSTAT 27@n
 
 See also: VARIABLES, GLOBALS
 #51
+CHAIN-LIGHTNING
+
+Usage       : cast 'chain lightning'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Wizard level 38.
+Save        : Reflex for half damage.
+
+   Lightning leaps through the room from one monster to the next, for 1d6 damage
+to each of them for every two and a half levels you have, up to 15d6.
+
+   WARNING: it hits every monster in the room, not only the one you are fighting.
+Any that were leaving you alone will join the fight. Look around before you cast.
+
+   It needs no target. It never hits players or their pets. It also passes over
+monsters that cannot be attacked, and unless they are already in the fight, those
+you cannot see and those that serve players, such as shopkeepers and guildmasters.
+
+See also: FIREBALL, LIGHTNING-BOLT, SPELLS
+#0
 CHARM-PERSON
 
 Usage       : cast 'charm person' <victim>
@@ -3656,16 +3679,23 @@ See Also: SPEC-VAR
 #51
 FIREBALL
 
-Usage       : cast 'fireball' <victim>
+Usage       : cast 'fireball'
 Accumulative: -
 Duration    : Instantaneous
 Level       : Wizard level 25.
 Save        : Reflex for half damage.
 
-A ball of fire bursts on the victim for 1d6 damage for every two and a half
-levels you have, up to 10d6.
+   A ball of fire fills the room, for 1d6 damage to each monster for every two and
+a half levels you have, up to 10d6.
 
-See also: LIGHTNING-BOLT
+   WARNING: it hits every monster in the room, not only the one you are fighting.
+Any that were leaving you alone will join the fight. Look around before you cast.
+
+   It needs no target. It never hits players or their pets. It also passes over
+monsters that cannot be attacked, and unless they are already in the fight, those
+you cannot see and those that serve players, such as shopkeepers and guildmasters.
+
+See also: CHAIN-LIGHTNING, LIGHTNING-BOLT
 #0
 FEATS FEAT DODGE FAVORED-ENEMY FAVORED
 
@@ -4212,10 +4242,10 @@ HARM
 Usage       : cast 'harm' <victim>
 Accumulative: -
 Duration    : Instantaneous
-Level       : Cleric level 31.
+Level       : Cleric level 21.
 Save        : Will for half damage.
 
-Harm does 10 damage for every two and a half levels you have, up to 150. It is
+Harm does 4 damage for every two and a half levels you have, up to 70. It is
 not possible to kill using this spell, but almost.
 
 See also: HEAL
@@ -5194,9 +5224,9 @@ Level       : Wizard level 15.
 Save        : Reflex for half damage.
 
 A bolt of lightning does 1d6 damage for every two and a half levels you have,
-up to 10d6.
+up to 10d6. It strikes the victim and no one else.
 
-See also: FIREBALL, CALL-LIGHTNING, SHOCKING-GRASP
+See also: CHAIN-LIGHTNING, FIREBALL, CALL-LIGHTNING, SHOCKING-GRASP
 #0
 LIMITS ZCHECK STANDARDS OBJ-LIMITS OBJECT-LIMITS ZONE-LIMITS OEDIT-LIMITS OEDIT-STANDARDS
 
@@ -10123,7 +10153,8 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Charm person           26  | Identify               18  |
 | Identify               33  | Darkness               20  |
 | Fly                    36  | Earthquake             20  |
-| Enchant weapon         43  | Word of recall         20  |
+| Chain lightning        38  | Word of recall         20  |
+| Enchant weapon         43  | Harm                   21  |
 | Clone                  50  | Dispel evil            23  |
 |                            | Dispel good            23  |
 |                            | Call lightning         25  |
@@ -10131,7 +10162,6 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 |                            | Heal                   26  |
 |                            | Control weather        28  |
 |                            | Sense life             30  |
-|                            | Harm                   31  |
 |                            | Group heal             36  |
 |                            | Remove curse           43  |
 ---------------------------------------------------------

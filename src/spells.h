@@ -98,8 +98,9 @@
 #define SPELL_SEARING_LIGHT          56
 #define SPELL_BARKSKIN               57
 #define SPELL_RENEWAL                58
+#define SPELL_CHAIN_LIGHTNING        59
 /** Total Number of defined spells */
-#define NUM_SPELLS                   58
+#define NUM_SPELLS                   59
 
 /* Psionic powers are numbered with the spells, from FIRST_POWER. They are
  * listed in psionics.h. A warlock's gifts follow, from FIRST_GIFT in
@@ -322,6 +323,7 @@ bool dispel_affects(struct char_data *ch, struct char_data *victim, int level, i
 int spell_meta(struct char_data *ch);
 void splash_damage(int level, struct char_data *ch, struct char_data *victim, int spellnum, int savetype);
 bool area_target(struct char_data *ch, struct char_data *tch);
+bool fills_room(int spellnum);
 int save_for_damage(struct char_data *victim, int dam, int save, int dc, int spellnum, bool half);
 int spell_save_type(int spellnum);
 void affect_update(void);
