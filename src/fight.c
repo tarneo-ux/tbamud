@@ -1411,6 +1411,9 @@ static void make_attack(struct char_data *ch, struct char_data *victim, int type
     if (sneak && has_feat(ch, FEAT_SNEAK_ATTACK))
       dam += extra_dice(sneak_attack_dice(ch), "sneak attack", shown.damage_dice,
           sizeof(shown.damage_dice));
+    else if (type == SKILL_CIRCLE && !has_feat(victim, FEAT_IMPROVED_UNCANNY_DODGE))
+      dam += extra_dice((sneak_attack_dice(ch) + 1) / 2, "circle", shown.damage_dice,
+          sizeof(shown.damage_dice));
     if (holy_strike_dice(ch, victim))
       dam += extra_dice(holy_strike_dice(ch, victim), "holy strike", shown.damage_dice,
           sizeof(shown.damage_dice));
@@ -1498,6 +1501,15 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   static const struct round_attack one = { 0, FALSE };
 
   attack_sequence(ch, victim, type, &one, 1);
+}
+
+/* A rogue gets behind someone who is watching them. It is not the opening that
+ * a distracted enemy gives, so each stab has only half the sneak attack dice. */
+void circle_stab(struct char_data *ch, struct char_data *victim)
+{
+  static const struct round_attack stabs[] = { { 0, FALSE }, { 2, FALSE } };
+
+  attack_sequence(ch, victim, SKILL_CIRCLE, stabs, has_feat(ch, FEAT_SECOND_CIRCLE) ? 2 : 1);
 }
 
 /* ch lets their guard down. Everyone fighting them in the room gets a free

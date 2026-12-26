@@ -182,6 +182,47 @@ ACMD(do_backstab)
   WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
 
+/* circle [target]: an extra stab, besides the round's own attacks. */
+ACMD(do_circle)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict = FIGHTING(ch);
+
+  if (IS_NPC(ch) || !has_feat(ch, FEAT_CIRCLE)) {
+    send_to_char(ch, "You have no idea how to do that.\r\n");
+    return;
+  }
+  if (!vict || IN_ROOM(ch) != IN_ROOM(vict)) {
+    send_to_char(ch, "You can only circle someone you are fighting.\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+  if (*arg && get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM) != vict) {
+    act("You have your hands full with $N.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (!CAN_SEE(ch, vict)) {
+    send_to_char(ch, "You cannot see where their back is.\r\n");
+    return;
+  }
+  if (!GET_EQ(ch, WEAR_WIELD) || GET_OBJ_TYPE(GET_EQ(ch, WEAR_WIELD)) != ITEM_WEAPON ||
+      GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_PIERCE - TYPE_HIT) {
+    send_to_char(ch, "You need to wield a piercing weapon for that.\r\n");
+    return;
+  }
+  if (FIGHTING(vict) != ch) {
+    act("$N is not watching you. All your blows find an opening already.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  act("You circle around $N, looking for $S back.", FALSE, ch, 0, vict, TO_CHAR);
+  act("$n circles around you!", FALSE, ch, 0, vict, TO_VICT);
+  act("$n circles around $N.", TRUE, ch, 0, vict, TO_NOTVICT);
+  circle_stab(ch, vict);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+}
+
 ACMD(do_order)
 {
   char name[MAX_INPUT_LENGTH], message[MAX_INPUT_LENGTH];

@@ -90,7 +90,7 @@ const struct feat_info feat_table[NUM_FEATS] = {
   { "improved critical", COMBAT, FALSE, FTR, 0, 0, 8, NEEDS_NO_CLASS, 0, { 0, 0 },
     "your weapon threatens a critical hit twice as often" },
   { "weapon finesse", COMBAT, FALSE, FTR, 0, 0, 1, NEEDS_NO_CLASS, 0, { 0, 0 },
-    "attack with Dexterity instead of Strength, using a light weapon or none" },
+    "attack and do damage with Dexterity instead of Strength, using a light weapon or none" },
   { "improved unarmed strike", COMBAT, FALSE, FTR, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "your bare hands do 1d6 damage, and more for a monk" },
   { "improved trip", COMBAT, FALSE, FTR, ABIL_INT, 13, 0, NEEDS_NO_CLASS, 0, { FEAT_COMBAT_EXPERTISE, 0 },
@@ -300,13 +300,26 @@ const struct feat_info feat_table[NUM_FEATS] = {
 
   { "meditate", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "'meditate': heal twice as fast as in sleep, but blows do you double damage" },
+
+  { "weapon mastery", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "+1 damage with weapons, and another every tenth level" },
+  { "gear mastery", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "attack and damage bonuses on your gear count half again" },
+  { "armor mastery", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "body armor takes 1 off every blow, and another every tenth level" },
+  { "circle", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'circle': stab whoever is fighting you in the back, for half your sneak attack" },
+  { "second circle", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "when you circle you stab twice, the second time at -2 to hit" },
 };
 
-/* The dice a rogue's sneak attack adds: one at first level and another every
- * second SRD level. */
+/* The dice a rogue's sneak attack adds: the SRD's one at first level and
+ * another every second SRD level, and one more every fifth. */
 int sneak_attack_dice(struct char_data *ch)
 {
-  return IS_THIEF(ch) ? (effective_level(GET_LEVEL(ch)) + 1) / 2 : 0;
+  int e = effective_level(GET_LEVEL(ch));
+
+  return IS_THIEF(ch) ? (e + 1) / 2 + e / 5 : 0;
 }
 
 /* The dice a paladin's blows add: one, and another every third SRD level, and
@@ -333,9 +346,15 @@ int quarry_bonus(struct char_data *ch)
 /* What a class gives at a level and what it is, on the 50-level scale: the
  * SRD's levels times two and a half. The warlock is not in the SRD. */
 static const struct { int chclass, feat, level; } class_feats[] = {
+  { CLASS_WARRIOR, FEAT_WEAPON_MASTERY,          1 },
+  { CLASS_WARRIOR, FEAT_GEAR_MASTERY,            1 },
+  { CLASS_WARRIOR, FEAT_ARMOR_MASTERY,           1 },
+
   { CLASS_THIEF,   FEAT_EVASION,                 5 },
+  { CLASS_THIEF,   FEAT_CIRCLE,                  5 },
   { CLASS_THIEF,   FEAT_UNCANNY_DODGE,          10 },
   { CLASS_THIEF,   FEAT_IMPROVED_UNCANNY_DODGE, 20 },
+  { CLASS_THIEF,   FEAT_SECOND_CIRCLE,          25 },
 
   { CLASS_MONK,    FEAT_IMPROVED_UNARMED,        1 },
   { CLASS_MONK,    FEAT_FLURRY,                  1 },

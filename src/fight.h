@@ -29,6 +29,7 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
 void death_cry(struct char_data *ch);
 void die(struct char_data * ch, struct char_data * killer);
 void hit(struct char_data *ch, struct char_data *victim, int type);
+void circle_stab(struct char_data *ch, struct char_data *victim);
 int provoke_attacks(struct char_data *ch);
 void stabilize(struct char_data *ch);
 void stun_char(struct char_data *ch, int rounds);

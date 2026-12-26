@@ -139,7 +139,14 @@
 /* The monk's trance */
 #define FEAT_MEDITATE               114
 
-#define NUM_FEATS                   115
+/* The fighter's way with gear, and the rogue's with a knife */
+#define FEAT_WEAPON_MASTERY         115
+#define FEAT_GEAR_MASTERY           116
+#define FEAT_ARMOR_MASTERY          117
+#define FEAT_CIRCLE                 118
+#define FEAT_SECOND_CIRCLE          119
+
+#define NUM_FEATS                   120
 
 /* What a feat is for, which is how lists of them are divided. */
 #define FEAT_TYPE_COMBAT    0

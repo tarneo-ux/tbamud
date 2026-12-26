@@ -453,13 +453,54 @@ static struct obj_data *wielded_weapon(struct char_data *ch)
   return (weapon && GET_OBJ_TYPE(weapon) == ITEM_WEAPON) ? weapon : NULL;
 }
 
-/* The stock world does not say which weapons are light, so weight decides. The
- * SRD's rapier can be finessed too, and is the heaviest here. */
-bool has_light_weapon(struct char_data *ch)
+/* Can ch put a weapon where it hurts instead of swinging it hard? NULL is a
+ * bare hand, which is as light as anything. */
+static bool finesses(struct char_data *ch, struct obj_data *weapon)
 {
-  struct obj_data *weapon = wielded_weapon(ch);
+  return !IS_NPC(ch) && has_feat(ch, FEAT_WEAPON_FINESSE) &&
+         (!weapon || GET_OBJ_WEIGHT(weapon) <= LIGHT_WEAPON_MAX);
+}
 
-  return !weapon || GET_OBJ_WEIGHT(weapon) <= 5;
+/* The ability modifier behind a blow with a weapon. */
+static int weapon_ability(struct char_data *ch, struct obj_data *weapon)
+{
+  int str = ability_mod(GET_STR(ch));
+
+  return finesses(ch, weapon) ? MAX(str, ability_mod(GET_DEX(ch))) : str;
+}
+
+/* Does ch's Dexterity count in place of Strength for the weapon in hand? */
+bool fights_with_dexterity(struct char_data *ch)
+{
+  return weapon_ability(ch, wielded_weapon(ch)) > ability_mod(GET_STR(ch));
+}
+
+/* The bonuses to attack or damage on what ch wears and wields, without those
+ * of spells. */
+static int gear_bonus(struct char_data *ch, int location)
+{
+  int i, j, total = 0;
+
+  for (i = 0; i < NUM_WEARS; i++)
+    if (GET_EQ(ch, i))
+      for (j = 0; j < MAX_OBJ_AFFECT; j++)
+        if (GET_EQ(ch, i)->affected[j].location == location)
+          total += GET_EQ(ch, i)->affected[j].modifier;
+
+  return total;
+}
+
+/* A fighter gets half as much again out of good gear. */
+static int gear_mastery_bonus(struct char_data *ch, int location)
+{
+  return has_feat(ch, FEAT_GEAR_MASTERY) ? MAX(0, gear_bonus(ch, location)) / 2 : 0;
+}
+
+/* What a fighter's masteries of weapons and armor are worth: 1, and another
+ * every tenth level. */
+static int mastery_rank(struct char_data *ch)
+{
+  return 1 + MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 10;
 }
 
 bool fights_bare_handed(struct char_data *ch)
@@ -508,7 +549,7 @@ int round_attacks(struct char_data *ch, struct round_attack *attacks)
     penalty = (e >= 9) ? 0 : (e >= 5) ? 1 : 2;
     flurry = 1 + (e >= 11);
   } else if (off_hand)
-    penalty = (GET_OBJ_WEIGHT(off_hand) <= 5) ? 2 : 4;
+    penalty = (GET_OBJ_WEIGHT(off_hand) <= LIGHT_WEAPON_MAX) ? 2 : 4;
 
   for (i = 0; i < flurry; i++) {
     attacks[count].penalty = penalty;
@@ -530,45 +571,47 @@ int round_attacks(struct char_data *ch, struct round_attack *attacks)
 
 int attack_bonus(struct char_data *ch)
 {
-  int ability = ability_mod(GET_STR(ch)), bonus = 0;
+  int bonus = 0;
 
   if (!IS_NPC(ch)) {
-    if (has_feat(ch, FEAT_WEAPON_FINESSE) && has_light_weapon(ch))
-      ability = MAX(ability, ability_mod(GET_DEX(ch)));
     /* A monk's hands are as good as weapons. */
     if (wielded_weapon(ch) || IS_MONK(ch))
       bonus = has_feat(ch, FEAT_WEAPON_FOCUS) + has_feat(ch, FEAT_GREATER_WEAPON_FOCUS);
-    bonus += quarry_bonus(ch);
+    bonus += quarry_bonus(ch) + gear_mastery_bonus(ch, APPLY_HITROLL);
     bonus -= GET_POWER_ATTACK(ch) + GET_EXPERTISE(ch) + sun_penalty(ch);
   }
 
-  return char_base_attack(ch) + ability + bonus +
+  return char_base_attack(ch) + weapon_ability(ch, wielded_weapon(ch)) + bonus +
          size_modifier(GET_SIZE(ch)) + GET_HITROLL(ch);
 }
 
 /* Added to the dice of every hit, and multiplied by a critical. */
 int damage_bonus(struct char_data *ch)
 {
-  int bonus = ability_mod(GET_STR(ch)) + GET_DAMROLL(ch);
+  int bonus = weapon_ability(ch, wielded_weapon(ch)) + GET_DAMROLL(ch);
 
   if (!IS_NPC(ch)) {
-    if (wielded_weapon(ch))
+    if (wielded_weapon(ch)) {
       bonus += 2 * (has_feat(ch, FEAT_WEAPON_SPEC) + has_feat(ch, FEAT_GREATER_WEAPON_SPEC));
-    else if (has_feat(ch, FEAT_KI_STRIKE))
+      if (has_feat(ch, FEAT_WEAPON_MASTERY))
+        bonus += mastery_rank(ch);
+    } else if (has_feat(ch, FEAT_KI_STRIKE))
       bonus += MAX(0, ability_mod(GET_WIS(ch))) + effective_level(GET_LEVEL(ch)) * 3 / 4;
-    bonus += quarry_bonus(ch);
+    bonus += quarry_bonus(ch) + gear_mastery_bonus(ch, APPLY_DAMROLL);
     bonus += GET_POWER_ATTACK(ch);
   }
 
   return bonus;
 }
 
-/* The other hand is weaker: only half a good Strength counts. */
+/* The other hand is weaker: only half a good Strength counts, or Dexterity for
+ * those who fight with that. */
 int off_hand_damage_bonus(struct char_data *ch)
 {
-  int str = ability_mod(GET_STR(ch));
+  int ability = weapon_ability(ch, GET_EQ(ch, WEAR_HOLD));
 
-  return damage_bonus(ch) - (str > 0 ? str - str / 2 : 0);
+  return damage_bonus(ch) - weapon_ability(ch, wielded_weapon(ch)) +
+         (ability > 0 ? ability / 2 : ability);
 }
 
 /* The dice of a warlock's witchfire: one, and another each SRD level. Past the
@@ -609,6 +652,9 @@ int damage_reduction(struct char_data *ch)
     own = 10;
   else if (has_feat(ch, FEAT_PATRONS_WARD))
     own = MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / 6;
+  else if (has_feat(ch, FEAT_ARMOR_MASTERY) && GET_EQ(ch, WEAR_BODY) &&
+           GET_OBJ_TYPE(GET_EQ(ch, WEAR_BODY)) == ITEM_ARMOR)
+    own = mastery_rank(ch);
 
   /* The best counts, as in the SRD. */
   return MAX(own, typed_bonus(ch, APPLY_DR));

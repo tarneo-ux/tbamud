@@ -1083,6 +1083,7 @@ void mag_assign_spells(void) {
   class_ability(SKILL_TURN_UNDEAD, "turn undead");
   class_ability(SKILL_BREATHE_FIRE, "fire breath");
   class_ability(SKILL_DAYLIGHT, "daylight");
+  class_ability(SKILL_CIRCLE, "circle");
 
   assign_powers();
   assign_gifts();
