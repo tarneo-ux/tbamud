@@ -318,6 +318,7 @@ int energy_type(int attacktype)
   case SPELL_CHILL_TOUCH:
     return ENERGY_COLD;
   case SPELL_CALL_LIGHTNING:
+  case SPELL_CHAIN_LIGHTNING:
   case SPELL_LIGHTNING_BOLT:
   case SPELL_SHOCKING_GRASP:
   case POWER_ENERGY_CURRENT:

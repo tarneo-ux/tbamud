@@ -701,6 +701,34 @@ void splash_damage(int level, struct char_data *ch, struct char_data *victim,
 { (void)level; (void)ch; (void)victim; (void)spellnum; (void)savetype; }
 
 __attribute__((weak))
+bool fills_room(int spellnum)
+{ (void)spellnum; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(shop_keeper)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(guild)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(questmaster)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(postmaster)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(receptionist)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
+SPECIAL(cryogenicist)
+{ (void)ch; (void)me; (void)cmd; (void)argument; return FALSE; }
+
+__attribute__((weak))
 bool slips_past(struct char_data *ch, struct char_data *watcher, int skill)
 { (void)ch; (void)watcher; (void)skill; return TRUE; }
 

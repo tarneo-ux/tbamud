@@ -216,6 +216,7 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
   }
   /* Magic aimed at a monk whose soul is a diamond may slide off. */
   if (cvict && cvict != caster && SINFO.violent && has_feat(cvict, FEAT_DIAMOND_SOUL) &&
+      !(fills_room(spellnum) && !IS_NPC(caster)) &&
       roll_d20() + effective_level(level) < 10 + effective_level(GET_LEVEL(cvict))) {
     act("Your magic slides off $N.", FALSE, caster, 0, cvict, TO_CHAR);
     act("$n's magic slides off you.", FALSE, caster, 0, cvict, TO_VICT);
@@ -235,7 +236,8 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
   if (IS_SET(SINFO.routines, MAG_DAMAGE)) {
     int dealt = mag_damage(level, caster, cvict, spellnum, savetype);
 
-    if (cvict && !DEAD(caster))
+    /* A staff has already been turned on everyone in the room. */
+    if (cvict && !DEAD(caster) && casttype != CAST_STAFF)
       splash_damage(level, caster, cvict, spellnum, savetype);
     if (dealt == -1 || DEAD(caster))
       return (-1); /* Successful and target died, don't cast again. */
@@ -259,7 +261,12 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
   if (IS_SET(SINFO.routines, MAG_MASSES))
     mag_masses(level, caster, spellnum, savetype);
 
-  if (IS_SET(SINFO.routines, MAG_AREAS))
+  /* Mobs and scripts aim a fireball at one victim, as they always have, and
+   * whoever drinks one burns alone. */
+  if (fills_room(spellnum) && (IS_NPC(caster) || casttype == CAST_POTION)) {
+    if (mag_damage(level, caster, cvict, spellnum, savetype) == -1 || DEAD(caster))
+      return (-1);
+  } else if (IS_SET(SINFO.routines, MAG_AREAS))
     mag_areas(level, caster, spellnum, savetype);
 
   if (IS_SET(SINFO.routines, MAG_SUMMONS))
@@ -373,7 +380,10 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
 
       /* Area/mass spells on staves can cause crashes. So we use special cases
        * for those spells spells here. */
-      if (HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, 3), MAG_MASSES | MAG_AREAS)) {
+      if (fills_room(GET_OBJ_VAL(obj, 3)) && !IS_NPC(ch))
+        call_magic(ch, NULL, NULL, GET_OBJ_VAL(obj, 3), k, CAST_STAFF);
+      else if (HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, 3), MAG_MASSES | MAG_AREAS) &&
+          !fills_room(GET_OBJ_VAL(obj, 3))) {
         for (i = 0, tch = world[IN_ROOM(ch)].people; tch;
             tch = tch->next_in_room)
           i++;
@@ -957,8 +967,13 @@ void mag_assign_spells(void) {
   spello(SPELL_GROUP_ARMOR, "group armor", 50, 30, 2, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_GROUPS, NULL);
 
+  /* Players need no target for these two. Scripts still name one, which is what
+   * TAR_CHAR_ROOM is for: see fills_room(). */
   spello(SPELL_FIREBALL, "fireball", 40, 30, 2, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+  TAR_IGNORE | TAR_CHAR_ROOM, TRUE, MAG_AREAS, NULL);
+
+  spello(SPELL_CHAIN_LIGHTNING, "chain lightning", 60, 40, 2, POS_FIGHTING,
+  TAR_IGNORE | TAR_CHAR_ROOM, TRUE, MAG_AREAS, NULL);
 
   spello(SPELL_FLY, "fly", 40, 20, 2, POS_FIGHTING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You drift slowly to the ground.");

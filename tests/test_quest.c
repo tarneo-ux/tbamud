@@ -14,6 +14,7 @@
 #include "dg_scripts.h"
 #include "mud_event.h"
 #include "fight.h"
+#include "shop.h"
 #include "feats.h"
 #include "handler.h"
 #include "spells.h"
@@ -3276,6 +3277,160 @@ static void test_a_circle_needs_a_foe_who_is_watching_and_a_point(void)
   rogue->desc = NULL;
 }
 
+/* Harder to kill than any one spell, and never quick enough to dodge it. */
+static struct char_data *sturdy_mob(mob_rnum nr)
+{
+  struct char_data *mob = earthquake_target(nr, 1000);
+
+  GET_SAVE(mob, SAVE_WILL) = -50;
+  return mob;
+}
+
+static int wounds(struct char_data *ch)
+{
+  return GET_MAX_HIT(ch) - GET_HIT(ch);
+}
+
+static void set_routines(int spellnum, int routines)
+{
+  spell_info[spellnum].routines = routines;
+  spell_info[spellnum].violent = TRUE;
+}
+
+static void test_a_fireball_fills_the_room_but_spares_players_and_services(void)
+{
+  struct char_data *caster = new_player(CELL), *stranger = new_player(CELL);
+  struct char_data *idle = sturdy_mob(GUARD), *foe = sturdy_mob(GUARD);
+  struct char_data *hidden = sturdy_mob(GUARD), *lurker = sturdy_mob(GUARD);
+  struct char_data *safe = sturdy_mob(GUARD), *keeper = sturdy_mob(CAPTIVE);
+  struct char_data *pet = new_combat_pet(stranger);
+  int old_pk = CONFIG_PK_SETTING;
+
+  set_routines(SPELL_FIREBALL, MAG_AREAS);
+  CONFIG_PK_SETTING = CONFIG_PK_FREEFORALL;
+  GET_HIT(stranger) = GET_MAX_HIT(stranger) = 1000;
+  GET_HIT(pet) = GET_MAX_HIT(pet) = 1000;
+  mob_index[CAPTIVE].func = shop_keeper;
+  SET_BIT_AR(MOB_FLAGS(safe), MOB_NOKILL);
+  SET_BIT_AR(AFF_FLAGS(hidden), AFF_INVISIBLE);
+  SET_BIT_AR(AFF_FLAGS(lurker), AFF_INVISIBLE);
+  set_fighting(foe, caster);
+  set_fighting(lurker, caster);
+
+  TEST_ASSERT_EQUAL_INT(1, call_magic(caster, NULL, NULL, SPELL_FIREBALL, 30, CAST_SPELL));
+  CONFIG_PK_SETTING = old_pk;
+  TEST_ASSERT_TRUE(wounds(idle) > 0);
+  TEST_ASSERT_TRUE(wounds(foe) > 0);
+  TEST_ASSERT_TRUE(wounds(lurker) > 0);
+  TEST_ASSERT_EQUAL_INT(0, wounds(hidden));
+  TEST_ASSERT_EQUAL_INT(0, wounds(safe));
+  TEST_ASSERT_EQUAL_INT(0, wounds(keeper));
+  TEST_ASSERT_EQUAL_INT(0, wounds(pet));
+  TEST_ASSERT_EQUAL_INT(0, wounds(stranger));
+}
+
+static void test_a_mob_or_a_potion_burns_only_one(void)
+{
+  struct char_data *drinker = new_player(CELL);
+  struct char_data *mage = sturdy_mob(GUARD), *bystander = sturdy_mob(GUARD);
+
+  set_routines(SPELL_FIREBALL, MAG_AREAS);
+  GET_HIT(drinker) = GET_MAX_HIT(drinker) = 1000;
+  call_magic(mage, drinker, NULL, SPELL_FIREBALL, 30, CAST_SPELL);
+  TEST_ASSERT_TRUE(wounds(drinker) > 0);
+  TEST_ASSERT_EQUAL_INT(0, wounds(bystander));
+
+  GET_HIT(drinker) = 1000;
+  call_magic(drinker, drinker, NULL, SPELL_FIREBALL, 30, CAST_POTION);
+  TEST_ASSERT_TRUE(wounds(drinker) > 0);
+  TEST_ASSERT_EQUAL_INT(0, wounds(bystander));
+}
+
+static void test_a_fireball_staff_goes_off_once(void)
+{
+  struct char_data *caster = new_player(CELL);
+  struct char_data *mobs_here[4];
+  struct obj_data *staff = create_obj();
+  char nothing[] = "";
+  int i;
+
+  set_routines(SPELL_FIREBALL, MAG_AREAS);
+  for (i = 0; i < 4; i++)
+    mobs_here[i] = sturdy_mob(GUARD);
+  staff->name = strdup("staff");
+  staff->short_description = strdup("a staff");
+  GET_OBJ_TYPE(staff) = ITEM_STAFF;
+  GET_OBJ_VAL(staff, 0) = 25;
+  GET_OBJ_VAL(staff, 2) = 1;
+  GET_OBJ_VAL(staff, 3) = SPELL_FIREBALL;
+  mag_objectmagic(caster, staff, nothing);
+  for (i = 0; i < 4; i++) {
+    TEST_ASSERT_TRUE(wounds(mobs_here[i]) > 0);
+    TEST_ASSERT_TRUE(wounds(mobs_here[i]) <= 60);
+  }
+}
+
+static void test_a_lightning_bolt_strikes_only_its_victim(void)
+{
+  struct char_data *caster = new_player(CELL);
+  struct char_data *victim = sturdy_mob(GUARD), *other = sturdy_mob(GUARD);
+
+  set_routines(SPELL_LIGHTNING_BOLT, MAG_DAMAGE);
+  set_fighting(other, caster);
+  call_magic(caster, victim, NULL, SPELL_LIGHTNING_BOLT, 30, CAST_SPELL);
+  TEST_ASSERT_TRUE(wounds(victim) > 0);
+  TEST_ASSERT_EQUAL_INT(0, wounds(other));
+}
+
+static void test_call_lightning_reaches_two_more_who_are_fighting(void)
+{
+  struct char_data *caster = new_player(CELL);
+  struct char_data *victim = sturdy_mob(GUARD), *idle = sturdy_mob(GUARD);
+  struct char_data *others[3];
+  int i, struck = 0;
+
+  set_routines(SPELL_CALL_LIGHTNING, MAG_DAMAGE);
+  for (i = 0; i < 3; i++) {
+    others[i] = sturdy_mob(GUARD);
+    set_fighting(others[i], caster);
+  }
+  call_magic(caster, victim, NULL, SPELL_CALL_LIGHTNING, 30, CAST_SPELL);
+  TEST_ASSERT_TRUE(wounds(victim) > 0);
+  TEST_ASSERT_EQUAL_INT(0, wounds(idle));
+  for (i = 0; i < 3; i++) {
+    struck += wounds(others[i]) > 0;
+    /* Half of four bolts of at most 3d10. */
+    TEST_ASSERT_TRUE(wounds(others[i]) <= 60);
+  }
+  TEST_ASSERT_EQUAL_INT(2, struck);
+}
+
+/* The most that a spell does to a fresh victim in many casts. */
+static int most_damage(int spellnum, int level)
+{
+  struct char_data *caster = new_player(CELL), *victim = sturdy_mob(GUARD);
+  int i, most = 0;
+
+  for (i = 0; i < 300; i++) {
+    GET_HIT(victim) = GET_MAX_HIT(victim);
+    mag_damage(level, caster, victim, spellnum, spell_save_type(spellnum));
+    most = MAX(most, wounds(victim));
+  }
+  return most;
+}
+
+static void test_harm_stops_at_seventy(void)
+{
+  TEST_ASSERT_EQUAL_INT(4 * effective_level(21), most_damage(SPELL_HARM, 21));
+  TEST_ASSERT_EQUAL_INT(70, most_damage(SPELL_HARM, 50));
+}
+
+static void test_chain_lightning_outgrows_a_fireball(void)
+{
+  TEST_ASSERT_TRUE(most_damage(SPELL_FIREBALL, 50) <= 60);
+  TEST_ASSERT_TRUE(most_damage(SPELL_CHAIN_LIGHTNING, 50) > 60);
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -3431,5 +3586,12 @@ int main(void)
   RUN_TEST(test_renewal_lasts_eight_hours_however_often_it_is_cast);
   RUN_TEST(test_a_circle_adds_half_the_sneak_attack_dice);
   RUN_TEST(test_a_circle_needs_a_foe_who_is_watching_and_a_point);
+  RUN_TEST(test_a_fireball_fills_the_room_but_spares_players_and_services);
+  RUN_TEST(test_a_mob_or_a_potion_burns_only_one);
+  RUN_TEST(test_a_fireball_staff_goes_off_once);
+  RUN_TEST(test_a_lightning_bolt_strikes_only_its_victim);
+  RUN_TEST(test_call_lightning_reaches_two_more_who_are_fighting);
+  RUN_TEST(test_harm_stops_at_seventy);
+  RUN_TEST(test_chain_lightning_outgrows_a_fireball);
   return UNITY_END();
 }
