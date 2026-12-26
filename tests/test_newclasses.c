@@ -334,7 +334,7 @@ static void test_remort_class_gifts(void)
   GET_EQ(&ch, WEAR_WIELD) = NULL;
   TEST_ASSERT_EQUAL_INT(armed + 3, damage_bonus(&ch));
   become(CLASS_MONK, 50);
-  TEST_ASSERT_EQUAL_INT(armed + 18, damage_bonus(&ch));
+  TEST_ASSERT_EQUAL_INT(armed + 13, damage_bonus(&ch));
 
   become(CLASS_PALADIN, 1);
   GET_ALIGNMENT(&ch) = 1000;
@@ -532,6 +532,18 @@ static void test_finesse_puts_dexterity_behind_light_blows(void)
   TEST_ASSERT_EQUAL_INT(5, damage_bonus(&ch));
 }
 
+static void test_ki_strike_grows_by_ten(void)
+{
+  int first;
+
+  become(CLASS_MONK, 1);
+  first = damage_bonus(&ch);
+  become(CLASS_MONK, 20);
+  TEST_ASSERT_EQUAL_INT(first + 4, damage_bonus(&ch));
+  become(CLASS_MONK, 50);
+  TEST_ASSERT_EQUAL_INT(first + 10, damage_bonus(&ch));
+}
+
 static void test_monks_fight_bare_handed_with_dexterity(void)
 {
   int slow, hits;
@@ -584,6 +596,7 @@ int main(void)
   RUN_TEST(test_base_numbers);
   RUN_TEST(test_half_casters_start_late_and_cast_at_half_level);
   RUN_TEST(test_monk_fists_grow);
+  RUN_TEST(test_ki_strike_grows_by_ten);
   RUN_TEST(test_monks_fight_bare_handed_with_dexterity);
   RUN_TEST(test_flurry_needs_bare_hands_and_no_armor);
   RUN_TEST(test_monk_wisdom_adds_to_every_armor_class);

@@ -13,8 +13,8 @@
 
 /* Attack and armor class follow the SRD at a challenge rating of two fifths of
  * the level. Hit points and damage grow every level instead, as players' do:
- * about 5 hit points and 0.7 damage a level, which gives an even fight of six
- * to eight rounds.
+ * about 5 hit points and 0.7 damage a level. These are the hit points of the
+ * world files: mob_hit_points() raises them as a monster comes into the game.
  *
  * medit fills in a monster from this table, and tools/restat_mobs_35.py reads
  * it out of this file to rescale whole zones, so keep to one row a line. */
@@ -80,4 +80,11 @@ static const struct mob_level_data mob_levels[MAX_MOB_LEVEL] = {
 const struct mob_level_data *mob_level(int level)
 {
   return &mob_levels[MAX(1, MIN(MAX_MOB_LEVEL, level)) - 1];
+}
+
+/* The hit points of a new monster whose dice came to rolled. */
+int mob_hit_points(int rolled)
+{
+  /* Hit points are kept in a short. */
+  return MIN(32000, rolled * MOB_HIT_PERCENT / 100);
 }

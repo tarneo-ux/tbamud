@@ -1068,7 +1068,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     send_to_char(victim, "You feel a lot better!\r\n");
     break;
   case SPELL_HEAL:
-    healing = MIN(150, 10 * e);
+    healing = 15 * e;
     send_to_char(victim, "A warm feeling floods your body.\r\n");
     break;
   }

@@ -1915,7 +1915,7 @@ Still mind               - Level 8. +2 to resist charms and sleep.
 Fast movement            - Level 8. Moving costs less.
 Meditate                 - Level 8. See MEDITATE.
 Ki strike                - Wisdom adds to the damage of bare hands, and more with
-                           level: 15 more at level 50.
+                           level: 10 more at level 50.
 Improved trip            - Level 15.
 Wholeness of body        - Level 18. See WHOLENESS.
 Improved evasion         - Level 23.
@@ -2053,7 +2053,7 @@ they improve every kind of witchfire you throw.
    Shadow step      Step out of a fight, and through closed doors.
 
 @cFrom level 40@n
-   Devouring fire   Witchfire that heals you for a third of what it does.
+   Devouring fire   Witchfire that heals you for a sixth of what it does.
    Word of dread    Every enemy near you loses a round, once. Will negates.
 
 See also: WARLOCK, WITCHFIRE, TRAIN
@@ -4307,8 +4307,8 @@ Accumulative: No
 Duration    : Instantaneous
 Level       : Cleric level 26.
 
-Heals 10 hit points for every two and a half levels you have, up to 150. A
-victim who is blinded will also be cured by the heal spell.
+Heals 15 hit points for every two and a half levels you have: 150 when you learn
+it, and 300 at level 50. A victim who is blinded will also be cured by the heal spell.
 
 See also: CURE-BLIND, CURE-CRITIC
 #0
@@ -5850,6 +5850,9 @@ for some so to make this easier I would suggest to always set the HP
 Bonus: to how many hit points you want the mob to have instead of having 
 to figure out the rolls of the dice etc. Or better yet, just enter the mob
 level and let the autoroll settings calculate it for you.
+
+   A monster comes into the game with half again as many hit points as its dice
+give. Dice that average 100 make a monster of about 150.
 
 See also: AUTOROLL
 #51

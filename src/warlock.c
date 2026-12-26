@@ -61,7 +61,7 @@ const struct gift_info gift_table[NUM_GIFTS] = {
     "step out of a fight, and through closed doors: invoke 'shadow step' north" },
 
   { GIFT_DEVOURING_FIRE, "devouring fire", 40, MAG_DAMAGE, VICT, TRUE, NULL,
-    "witchfire that heals you for a third of what it does" },
+    "witchfire that heals you for a sixth of what it does" },
   { GIFT_WORD_OF_DREAD, "word of dread", 40, MAG_AREAS, TAR_IGNORE, TRUE,
     "The word fades from your mind.",
     "every enemy near you loses a round and 2 from attacks; Will negates, and it works once" },
@@ -237,7 +237,7 @@ static void fire_effect(int level, struct char_data *ch, struct char_data *victi
     break;
 
   case GIFT_DEVOURING_FIRE:
-    GET_HIT(ch) = MAX(GET_HIT(ch), MIN(GET_MAX_HIT(ch), GET_HIT(ch) + dealt / 3));
+    GET_HIT(ch) = MAX(GET_HIT(ch), MIN(GET_MAX_HIT(ch), GET_HIT(ch) + dealt / 6));
     send_to_char(ch, "The fire comes back to you, and you feel stronger.\r\n");
     break;
   }
