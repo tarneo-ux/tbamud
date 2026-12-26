@@ -150,6 +150,9 @@
 
 /* Practiced by full casters, and always at work: see mana_gain(). */
 #define SKILL_CLEAR_MIND            160
+
+/* The rogue's stab around a foe's guard. Nobody practices it. */
+#define SKILL_CIRCLE                161
 /** The last skill that can be practiced */
 #define LAST_SKILL                  160
 

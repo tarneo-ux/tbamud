@@ -56,6 +56,11 @@
 /** The best armor bonus that still counts as light armor. */
 #define LIGHT_ARMOR_MAX  4
 
+/** The heaviest weapon that is light. The stock world does not say which are,
+ * so weight decides. The SRD's rapier can be finessed too, and is the heaviest
+ * here. */
+#define LIGHT_WEAPON_MAX 5
+
 /** The most attacks anyone can make in a round. */
 #define MAX_ROUND_ATTACKS  8
 
@@ -121,7 +126,7 @@ int off_hand_damage_bonus(struct char_data *ch);
 bool paladin_fallen(struct char_data *ch);
 int attack_bonus(struct char_data *ch);
 int damage_bonus(struct char_data *ch);
-bool has_light_weapon(struct char_data *ch);
+bool fights_with_dexterity(struct char_data *ch);
 int weapon_crit_type(struct char_data *ch, struct obj_data *weapon);
 int char_base_save(struct char_data *ch, int save);
 int save_bonus(struct char_data *ch, int save);

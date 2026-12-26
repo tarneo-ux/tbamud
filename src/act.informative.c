@@ -941,7 +941,9 @@ static void score_save(struct char_data *ch, int save, const char *ability, int 
 /* Abilities, armor class, attack and saves, side by side. */
 static void score_combat(struct char_data *ch)
 {
-  int str = ability_mod(GET_STR(ch)), size = size_modifier(GET_SIZE(ch));
+  bool finesse = fights_with_dexterity(ch);
+  int str = ability_mod(finesse ? GET_DEX(ch) : GET_STR(ch)), size = size_modifier(GET_SIZE(ch));
+  const char *ability = finesse ? "Dex" : "Str";
   int total = armor_class(ch, AC_NORMAL), i, count;
   struct round_attack attacks[MAX_ROUND_ATTACKS];
   struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
@@ -970,7 +972,7 @@ static void score_combat(struct char_data *ch)
   *parts = '\0';
   snprintf(num, sizeof(num), "%+d", attack_bonus(ch));
   score_part(parts, sizeof(parts), "base", char_base_attack(ch));
-  score_part(parts, sizeof(parts), "Str", str);
+  score_part(parts, sizeof(parts), ability, str);
   score_part(parts, sizeof(parts), "size", size);
   score_part(parts, sizeof(parts), "other", attack_bonus(ch) - char_base_attack(ch) - str - size);
   score_number(ch, "Attack", num, parts);
@@ -978,7 +980,7 @@ static void score_combat(struct char_data *ch)
   score_ability(ch, ABIL_INT);
   *parts = '\0';
   snprintf(num, sizeof(num), "%+d", damage_bonus(ch));
-  score_part(parts, sizeof(parts), "Str", str);
+  score_part(parts, sizeof(parts), ability, str);
   score_part(parts, sizeof(parts), "other", damage_bonus(ch) - str);
   score_number(ch, "Damage", num, parts);
 

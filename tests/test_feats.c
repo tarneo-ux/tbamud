@@ -301,7 +301,7 @@ static void test_class_feats_come_with_levels(void)
   TEST_ASSERT_EQUAL_INT(1, sneak_attack_dice(&ch));
   TEST_ASSERT_FALSE(has_feat(&ch, FEAT_EVASION));
   GET_LEVEL(&ch) = 50;
-  TEST_ASSERT_EQUAL_INT(10, sneak_attack_dice(&ch));
+  TEST_ASSERT_EQUAL_INT(14, sneak_attack_dice(&ch));
   TEST_ASSERT_TRUE(has_feat(&ch, FEAT_EVASION));
   TEST_ASSERT_TRUE(has_feat(&ch, FEAT_IMPROVED_UNCANNY_DODGE));
 

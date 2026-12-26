@@ -14,6 +14,7 @@
 #include "dg_scripts.h"
 #include "mud_event.h"
 #include "fight.h"
+#include "feats.h"
 #include "handler.h"
 #include "spells.h"
 #include "act.h"
@@ -3186,6 +3187,95 @@ static void test_renewal_lasts_eight_hours_however_often_it_is_cast(void)
   TEST_ASSERT_NULL(cleric->affected->next);
 }
 
+/* ----- a rogue's circle ----- */
+
+static struct obj_data circling_knife;
+
+/* A rogue who cannot miss, facing a guard who will last. */
+static struct char_data *new_rogue(int level, struct char_data *guard)
+{
+  static struct descriptor_data desc;
+  struct char_data *rogue = new_player(CELL);
+
+  memset(&desc, 0, sizeof(desc));
+  rogue->desc = &desc;   /* the linkless run away */
+  GET_CLASS(rogue) = CLASS_THIEF;
+  GET_LEVEL(rogue) = level;
+  GET_HITROLL(rogue) = 100;
+  GET_HIT(rogue) = GET_MAX_HIT(rogue) = 1000;
+  GET_HIT(guard) = GET_MAX_HIT(guard) = 10000;
+
+  memset(&circling_knife, 0, sizeof(circling_knife));
+  GET_OBJ_TYPE(&circling_knife) = ITEM_WEAPON;
+  GET_OBJ_VAL(&circling_knife, 1) = 1;
+  GET_OBJ_VAL(&circling_knife, 2) = 1;
+  GET_OBJ_VAL(&circling_knife, 3) = TYPE_PIERCE - TYPE_HIT;
+  GET_EQ(rogue, WEAR_WIELD) = &circling_knife;
+  return rogue;
+}
+
+/* The most that one circle did in many. */
+static int best_circle(struct char_data *rogue, struct char_data *guard)
+{
+  int i, best = 0, before;
+
+  for (i = 0; i < 2000; i++) {
+    before = GET_HIT(guard) = 10000;
+    do_circle(rogue, "", 0, 0);
+    best = MAX(best, before - GET_HIT(guard));
+  }
+
+  return best;
+}
+
+static void test_a_circle_adds_half_the_sneak_attack_dice(void)
+{
+  struct char_data *guard = new_guard(CELL);
+  struct char_data *rogue = new_rogue(4, guard);
+  int best;
+
+  set_fighting(rogue, guard);
+  set_fighting(guard, rogue);
+  TEST_ASSERT_EQUAL_INT(0, best_circle(rogue, guard));   /* not learned yet */
+
+  /* Level 10 is the SRD's 4th: two dice of sneak attack, and one here. */
+  GET_LEVEL(rogue) = 10;
+  best = best_circle(rogue, guard);
+  TEST_ASSERT_TRUE(best >= 7 && best <= 6 + 2);   /* a natural 20 doubles the knife */
+
+  /* From 25 there are two stabs. */
+  GET_LEVEL(rogue) = 25;
+  best = best_circle(rogue, guard);
+  TEST_ASSERT_TRUE(best > 6 * ((sneak_attack_dice(rogue) + 1) / 2) + 2);
+  TEST_ASSERT_TRUE(best <= 2 * (6 * ((sneak_attack_dice(rogue) + 1) / 2) + 2));
+
+  GET_EQ(rogue, WEAR_WIELD) = NULL;
+  rogue->desc = NULL;
+}
+
+static void test_a_circle_needs_a_foe_who_is_watching_and_a_point(void)
+{
+  struct char_data *guard = new_guard(CELL);
+  struct char_data *tank = new_player(CELL);
+  struct char_data *rogue = new_rogue(10, guard);
+
+  do_circle(rogue, "", 0, 0);   /* nobody to circle */
+  TEST_ASSERT_NULL(FIGHTING(rogue));
+
+  set_fighting(rogue, guard);
+  set_fighting(guard, tank);
+  TEST_ASSERT_EQUAL_INT(0, best_circle(rogue, guard));
+
+  FIGHTING(guard) = rogue;
+  GET_OBJ_VAL(&circling_knife, 3) = TYPE_SLASH - TYPE_HIT;
+  TEST_ASSERT_EQUAL_INT(0, best_circle(rogue, guard));
+  GET_OBJ_VAL(&circling_knife, 3) = TYPE_PIERCE - TYPE_HIT;
+  TEST_ASSERT_TRUE(best_circle(rogue, guard) > 0);
+
+  GET_EQ(rogue, WEAR_WIELD) = NULL;
+  rogue->desc = NULL;
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -3339,5 +3429,7 @@ int main(void)
   RUN_TEST(test_a_blow_does_double_and_breaks_a_trance);
   RUN_TEST(test_getting_up_ends_a_trance_for_good);
   RUN_TEST(test_renewal_lasts_eight_hours_however_often_it_is_cast);
+  RUN_TEST(test_a_circle_adds_half_the_sneak_attack_dice);
+  RUN_TEST(test_a_circle_needs_a_foe_who_is_watching_and_a_point);
   return UNITY_END();
 }

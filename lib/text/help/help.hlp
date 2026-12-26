@@ -932,16 +932,34 @@ Rogues only.
 Backstab is a way to sneak up on a person and place your blade where it does
 most damage. You need a piercing weapon, and the victim must not be in a fight.
 
-A backstab that hits adds your sneak attack damage: 1d6, and 1d6 more every
-five levels. You keep adding it in a fight for as long as the victim is
+A backstab that hits adds your sneak attack damage: 1d6, growing to 14d6 at
+level 50. You keep adding it in a fight for as long as the victim is
 fighting somebody else, or is stunned, off their feet or helpless.
 
 The chance of getting into position depends on how well you have practiced
 backstab at your guild, and on your Dexterity.  You can always backstab
 sleeping people.
 
-See also: ROGUE, COMBAT, SKILLS
+See also: ROGUE, CIRCLE, COMBAT, SKILLS
 
+#0
+CIRCLE SECOND-CIRCLE
+
+Usage: circle
+
+   Rogues only, from level 5. You circle around the enemy who is fighting you
+and stab them in the back. It is an extra attack, besides those you make in a round
+anyway, and adds half your sneak attack dice, rounded up. You can do it once a
+round.
+
+   From level 25 each circle is two stabs. The second is at -2 to hit.
+
+   You need a piercing weapon, and must be fighting already: BACKSTAB starts a
+fight. If your enemy is busy with somebody else there is no need to circle,
+because every blow of yours adds all your sneak attack dice. You need no
+practice for this.
+
+See also: ROGUE, BACKSTAB, COMBAT
 #0
 BALANCE BALANCING
 
@@ -2238,6 +2256,7 @@ FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
 KICK BASH BACKSTAB BANDAGE       - Battle skills.
+CIRCLE                           - A rogue's stab around the enemy's guard.
 TRIP DISARM GRAPPLE              - More battle skills.
 PARRY EVADE                      - The rogue's defenses, which need no command.
 POWERATTACK EXPERTISE            - Trade attack bonus for damage or armor.
@@ -2551,7 +2570,8 @@ See also: TEXT-EDITOR
 DAMROLL ROLL DAMAGEROLL DAMAGE-ROLL 
 
    A bonus from magic and equipment that is added to the damage of every hit,
-along with your Strength modifier. A critical hit multiplies it too.
+along with your Strength modifier, or your Dexterity modifier if you have the
+weapon finesse feat and a light weapon. A critical hit multiplies it too.
 
 See also: HITROLL, CRITICAL-HITS, AC, STATS
 #0
@@ -3701,6 +3721,9 @@ Rangers   - Favored enemies at levels 1, 13, 25, 38 and 50
    elementals, favored fey, favored giants, favored goblinoids, favored
    humanoids, favored outsiders, favored plants, favored undead, favored vermin
 
+   Weapon finesse puts your Dexterity behind attack and damage in place of your
+Strength, if it is better and your weapon is light: 5 pounds at most, or none.
+
    A favored enemy takes 2 more damage from every hit of yours, and 2 more again
 each time you choose the same one.
 
@@ -4363,7 +4386,8 @@ natural 1 always misses.
 
    Your attack bonus is your base attack bonus, which comes from your class and
 level, plus your Strength modifier, a modifier for your size, and any hitroll
-from magic and equipment.
+from magic and equipment. With the weapon finesse feat and a light weapon, your
+Dexterity modifier counts instead of Strength if it is better.
 
 See also: COMBAT, CRITICAL-HITS, EXTRA-ATTACK, DAMROLL, ARMOR-CLASS, SCORE
 #0
@@ -11337,11 +11361,13 @@ trip, parry, evade, disarm
 Rogues learn these feats by themselves:
 
 Sneak attack            - 1d6 more damage to anyone who is not fighting you, is
-                          off their feet, or cannot defend themselves. 1d6 more
-                          every five levels.
+                          off their feet, or cannot defend themselves. It grows
+                          to 14d6 at level 50.
+Circle                  - Level 5. See CIRCLE.
 Evasion                 - Level 5. No damage when you make a Reflex save for half.
 Uncanny dodge           - Level 10. You are never caught flat-footed.
 Improved uncanny dodge  - Level 20. Sneak attacks do you no extra harm.
+Second circle           - Level 25. Each circle is two stabs.
 
 From level 12 they parry blows, and from level 15 they evade them. Both work by
 themselves in a fight: see @RHELP PARRY@n.
@@ -11350,7 +11376,7 @@ At levels 25, 33, 40 and 48 they choose a special ability or any other feat.
 
 See the help on each skill for more information.
 
-See also: PRACTICE, SKILLS, FEATS, BACKSTAB, PARRY, FLAGS
+See also: PRACTICE, SKILLS, FEATS, BACKSTAB, CIRCLE, PARRY, FLAGS
 #0
 TILDES ~
 
@@ -13620,7 +13646,7 @@ is a good idea to sit and rest for a while, or maybe even sleep. A
 player recovers hitpoints faster when resting or sleeping.
 
 #0
-FIGHTER WARRIOR
+FIGHTER WARRIOR WEAPON-MASTERY GEAR-MASTERY ARMOR-MASTERY
 
 Fighters are known to have more strength than the average player.  This makes
 them better at hand-to-hand-combat, as they possess skills of violence and
@@ -13634,6 +13660,15 @@ You can improve your skills by using the practice command.
 
 Skills available to fighters: kick, rescue, trip, bandage, track, disarm, bash,
 grapple, whirlwind
+
+Fighters get more out of their gear than anyone else:
+
+Weapon mastery  - 1 more damage with any weapon, and another every tenth level,
+                  up to 6 more at level 50.
+Gear mastery    - Attack and damage bonuses on what you wear and wield count
+                  half again, so +4 works as +6. Those from spells do not.
+Armor mastery   - While you wear body armor, every blow does you 1 less damage,
+                  and another every tenth level, up to 6 less at level 50.
 
 Fighters choose a combat feat at level 1 and another every fifth level, besides
 the feats that everyone gets.

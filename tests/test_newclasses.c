@@ -444,6 +444,90 @@ static void test_warlock_numbers(void)
   TEST_ASSERT_FALSE(can_choose_feat(&ch, FEAT_EXTEND_SPELL, why, sizeof(why)));
 }
 
+/* ----- the fighter's gear and the finessed blade ----- */
+
+static void test_fighters_master_weapons(void)
+{
+  int bare;
+
+  become(CLASS_WARRIOR, 1);
+  bare = damage_bonus(&ch);
+  GET_EQ(&ch, WEAR_WIELD) = &sword;
+  TEST_ASSERT_EQUAL_INT(bare + 1, damage_bonus(&ch));
+  become(CLASS_WARRIOR, 20);
+  TEST_ASSERT_EQUAL_INT(bare + 3, damage_bonus(&ch));
+  become(CLASS_WARRIOR, 50);
+  TEST_ASSERT_EQUAL_INT(bare + 6, damage_bonus(&ch));
+  become(CLASS_WARRIOR, LVL_IMPL);
+  TEST_ASSERT_EQUAL_INT(bare + 6, damage_bonus(&ch));
+  become(CLASS_THIEF, 50);
+  TEST_ASSERT_EQUAL_INT(bare, damage_bonus(&ch));
+}
+
+/* Only what is worn counts half again, not what a spell gives. */
+static void test_fighters_master_gear(void)
+{
+  int attack, damage;
+
+  become(CLASS_WARRIOR, 10);
+  attack = attack_bonus(&ch);
+  damage = damage_bonus(&ch);
+  GET_HITROLL(&ch) = GET_DAMROLL(&ch) = 4;
+  TEST_ASSERT_EQUAL_INT(attack + 4, attack_bonus(&ch));
+
+  mail.affected[0].location = APPLY_HITROLL;
+  mail.affected[0].modifier = 4;
+  mail.affected[1].location = APPLY_DAMROLL;
+  mail.affected[1].modifier = 4;
+  GET_EQ(&ch, WEAR_BODY) = &mail;
+  TEST_ASSERT_EQUAL_INT(attack + 6, attack_bonus(&ch));
+  TEST_ASSERT_EQUAL_INT(damage + 6, damage_bonus(&ch));
+
+  /* A curse is no worse for a fighter than for anyone. */
+  mail.affected[0].modifier = -4;
+  GET_HITROLL(&ch) = -4;
+  TEST_ASSERT_EQUAL_INT(attack - 4, attack_bonus(&ch));
+}
+
+static void test_fighters_master_armor(void)
+{
+  become(CLASS_WARRIOR, 50);
+  TEST_ASSERT_EQUAL_INT(0, damage_reduction(&ch));
+  GET_EQ(&ch, WEAR_BODY) = &mail;
+  TEST_ASSERT_EQUAL_INT(6, damage_reduction(&ch));
+  become(CLASS_WARRIOR, 9);
+  TEST_ASSERT_EQUAL_INT(1, damage_reduction(&ch));
+  become(CLASS_PALADIN, 50);
+  TEST_ASSERT_EQUAL_INT(0, damage_reduction(&ch));
+}
+
+static void test_finesse_puts_dexterity_behind_light_blows(void)
+{
+  become(CLASS_THIEF, 10);
+  ch.aff_abils.str = 12;
+  ch.aff_abils.dex = 18;
+  GET_EQ(&ch, WEAR_WIELD) = &dagger;
+  TEST_ASSERT_EQUAL_INT(1, damage_bonus(&ch));
+  TEST_ASSERT_FALSE(fights_with_dexterity(&ch));
+
+  GET_FEAT(&ch, FEAT_WEAPON_FINESSE) = 1;
+  TEST_ASSERT_EQUAL_INT(4, damage_bonus(&ch));
+  TEST_ASSERT_TRUE(fights_with_dexterity(&ch));
+  /* Half of it for the other hand, if that holds something light too. */
+  GET_EQ(&ch, WEAR_HOLD) = &dagger;
+  TEST_ASSERT_EQUAL_INT(2, off_hand_damage_bonus(&ch));
+  GET_EQ(&ch, WEAR_HOLD) = &sword;
+  TEST_ASSERT_EQUAL_INT(0, off_hand_damage_bonus(&ch));
+
+  GET_EQ(&ch, WEAR_WIELD) = &sword;
+  TEST_ASSERT_EQUAL_INT(1, damage_bonus(&ch));
+
+  /* The strong lose nothing by it. */
+  ch.aff_abils.str = 20;
+  GET_EQ(&ch, WEAR_WIELD) = &dagger;
+  TEST_ASSERT_EQUAL_INT(5, damage_bonus(&ch));
+}
+
 static void test_monks_meditate_from_level_eight(void)
 {
   become(CLASS_MONK, 7);
@@ -476,6 +560,10 @@ int main(void)
   RUN_TEST(test_monk_wisdom_adds_to_every_armor_class);
   RUN_TEST(test_monk_is_given_feats_others_choose);
   RUN_TEST(test_monks_meditate_from_level_eight);
+  RUN_TEST(test_fighters_master_weapons);
+  RUN_TEST(test_fighters_master_gear);
+  RUN_TEST(test_fighters_master_armor);
+  RUN_TEST(test_finesse_puts_dexterity_behind_light_blows);
   RUN_TEST(test_still_mind_and_perfect_self);
   RUN_TEST(test_divine_grace_needs_a_good_paladin);
   RUN_TEST(test_uses_come_back_one_at_a_time);
