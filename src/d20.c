@@ -454,9 +454,11 @@ static struct obj_data *wielded_weapon(struct char_data *ch)
 }
 
 /* Can ch put a weapon where it hurts instead of swinging it hard? NULL is a
- * bare hand, which is as light as anything. */
+ * bare hand, which is as light as anything. Monks need no feat for theirs. */
 static bool finesses(struct char_data *ch, struct obj_data *weapon)
 {
+  if (!weapon && IS_MONK(ch))
+    return TRUE;
   return !IS_NPC(ch) && has_feat(ch, FEAT_WEAPON_FINESSE) &&
          (!weapon || GET_OBJ_WEIGHT(weapon) <= LIGHT_WEAPON_MAX);
 }
@@ -614,14 +616,14 @@ int off_hand_damage_bonus(struct char_data *ch)
          (ability > 0 ? ability / 2 : ability);
 }
 
-/* The dice of a warlock's witchfire: one, and another each SRD level. Past the
- * eighth they come twice as fast, to keep up with the extra attacks and the
- * greater powers of others. */
+/* The dice of a warlock's witchfire: one, and another every second SRD level.
+ * Past the eighth they come twice as fast, to keep up with the extra attacks
+ * and the greater powers of others. Gifts make up the rest. */
 int witchfire_dice(int level)
 {
   int e = effective_level(level);
 
-  return 1 + e + MAX(0, e - 8);
+  return 1 + (e + MAX(0, e - 8)) / 2;
 }
 
 /* The critical profile ch fights with. Improved Critical doubles the range of

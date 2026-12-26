@@ -249,7 +249,7 @@ static void learn_gift(struct char_data *ch, int gift)
   else if (!can_learn_gift(ch, gift))
     send_to_char(ch, "You will not be ready for that until level %d.\r\n", get_gift(gift)->level);
   else if (gifts_unspent(ch) < 1)
-    send_to_char(ch, "You cannot learn any more gifts yet. You gain one every fifth level.\r\n");
+    send_to_char(ch, "You cannot learn any more gifts yet. You gain one every fourth level.\r\n");
   else {
     SET_SKILL(ch, gift, 100);
     send_to_char(ch, "You have the gift of %s.\r\n", get_gift(gift)->name);

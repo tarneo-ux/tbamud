@@ -1896,8 +1896,9 @@ MONK MONKS FLURRY FLURRY-OF-BLOWS
 Monks make weapons of their hands and armor of their calm. They fight best with
 nothing in either hand and nothing heavier than clothes on their back.
 
-Hit die d8, base attack full, all three saves good. Wisdom is their ability, and
-Strength and Dexterity help.
+Hit die d8, base attack full, all three saves good. Wisdom is their ability.
+Dexterity helps them dodge, and counts in place of Strength for the attack and
+damage of their bare hands when it is higher.
 
 Skills available to monks: kick, sneak, trip, hide, grapple, disarm
 
@@ -1995,7 +1996,7 @@ witchfire burn hotter and their gifts harder to resist.
 Skills available to warlocks: use psionic device, hide, sneak
 
 Witchfire     - Level 1. See WITCHFIRE.
-Gifts         - One at level 1, and another every fifth level. See GIFTS.
+Gifts         - One at level 1, and another every fourth level. See GIFTS.
 Patron's ward - Level 10. Every blow does you 1 less damage, growing to 8 less
                 by level 48.
 
@@ -2011,6 +2012,10 @@ Usage: witchfire [target]
 armor class, so armor is no help against it. It costs no mana, and takes the
 place of your attacks for the round. GIFTS shows how much damage yours does.
 
+   It starts at 1d6 and your Charisma modifier. It has 3 dice at level 10, 5 at
+20, 9 at 30, 13 at 40 and 17 at 50. The gifts of first flame and hungry flame
+make it stronger.
+
 See also: WARLOCK, GIFTS
 #0
 GIFTS GIFT INVOKE
@@ -2021,19 +2026,24 @@ Usage: gifts
 
    Warlocks only. GIFTS lists the gifts you have, and INVOKE uses one. They cost
 nothing. Learn them with TRAIN at a guildmaster; TRAIN GIFTS lists those you can
-learn now. You get one at level 1 and another every fifth level.
+learn now. You get one at level 1 and another every fourth level.
+
+   First flame and hungry flame are always at work. You do not invoke them, and
+they improve every kind of witchfire you throw.
 
 @cFrom level 1@n
    Night eyes       See in the dark, and see the invisible.
    Dusk cloak       +2 armor class, and 1 more every fifteenth level.
    Evil eye         -2 to attacks and saving throws. Will negates.
    Withering fire   Witchfire that also takes 4 Strength.
+   First flame      Your first witchfire in a fight does double damage.
 
 @cFrom level 15@n
    Leaping fire     Witchfire that leaps to another enemy for half the damage.
    Unseen           Nobody sees you until you attack.
    Beguile          Makes a friend of someone no higher in level than you.
    Borrowed wings   You fly.
+   Hungry flame     Your witchfire rolls d8s instead of d6s.
 
 @cFrom level 28@n
    Blinding fire    Witchfire that also blinds.
@@ -7626,7 +7636,8 @@ makes their powers harder to resist. Wisdom and Constitution give power points.
 
 Psions choose a psionic feat at levels 1, 13, 25, 38 and 50, besides the feats
 that everyone gets. They also overchannel: they can put 1 more power point
-into one power than others of their level could, growing to 5 more at level 50.
+into one power than others of their level could, 2 more from level 25, and 3 more
+at level 50.
 
    Start with TRAIN POWERS at a guildmaster, and MANIFEST what you learn.
 

@@ -15,6 +15,7 @@
 #include "mud_event.h"
 #include "fight.h"
 #include "shop.h"
+#include "warlock.h"
 #include "feats.h"
 #include "handler.h"
 #include "spells.h"
@@ -3431,6 +3432,78 @@ static void test_chain_lightning_outgrows_a_fireball(void)
   TEST_ASSERT_TRUE(most_damage(SPELL_CHAIN_LIGHTNING, 50) > 60);
 }
 
+/* Throw witchfire until it lands, and say what it did. A first throw that
+ * misses is still the first, so the fight is started over for that. */
+static int burn(struct char_data *ch, struct char_data *victim, bool first)
+{
+  int tries, before;
+
+  for (tries = 0; tries < 200; tries++) {
+    if (first) {
+      if (FIGHTING(ch))
+        stop_fighting(ch);
+      if (FIGHTING(victim))
+        stop_fighting(victim);
+    }
+    before = GET_HIT(victim) = GET_MAX_HIT(victim);
+    use_gift(GET_LEVEL(ch), ch, victim, SKILL_WITCHFIRE);
+    if (GET_HIT(victim) < before)
+      return before - GET_HIT(victim);
+  }
+  return 0;
+}
+
+static struct char_data *new_warlock(void)
+{
+  struct char_data *ch = new_player(CELL);
+
+  GET_CLASS(ch) = CLASS_WARLOCK;
+  GET_LEVEL(ch) = 1;
+  /* One die and 10. */
+  ch->aff_abils.cha = 30;
+  spell_info[SKILL_WITCHFIRE].routines = MAG_DAMAGE;
+  spell_info[SKILL_WITCHFIRE].violent = TRUE;
+  return ch;
+}
+
+static void test_the_first_flame_of_each_fight_does_double(void)
+{
+  struct char_data *ch = new_warlock();
+  struct char_data *foe = sturdy_mob(GUARD), *other = sturdy_mob(GUARD);
+
+  TEST_ASSERT_INT_WITHIN(3, 13, burn(ch, foe, TRUE));
+  SET_SKILL(ch, GIFT_FIRST_FLAME, 100);
+  TEST_ASSERT_INT_WITHIN(5, 27, burn(ch, foe, TRUE));
+  TEST_ASSERT_INT_WITHIN(3, 13, burn(ch, foe, FALSE));
+
+  /* Losing one of two enemies does not end the fight. */
+  set_fighting(other, ch);
+  stop_fighting(foe);
+  stop_fighting(ch);
+  TEST_ASSERT_INT_WITHIN(3, 13, burn(ch, other, FALSE));
+
+  /* The next fight has its own first flame, even if the enemy begins it. */
+  stop_fighting(other);
+  stop_fighting(ch);
+  set_fighting(foe, ch);
+  set_fighting(ch, foe);
+  TEST_ASSERT_FALSE(ch->char_specials.witchfire_thrown);
+  TEST_ASSERT_INT_WITHIN(5, 27, burn(ch, other, TRUE));
+}
+
+static void test_the_hungry_flame_rolls_bigger_dice(void)
+{
+  struct char_data *ch = new_warlock(), *foe = sturdy_mob(GUARD);
+  int i, dam, most = 0;
+
+  SET_SKILL(ch, GIFT_HUNGRY_FLAME, 100);
+  for (i = 0; i < 300; i++) {
+    dam = burn(ch, foe, FALSE);
+    most = MAX(most, dam);
+  }
+  TEST_ASSERT_EQUAL_INT(18, most);
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -3593,5 +3666,7 @@ int main(void)
   RUN_TEST(test_call_lightning_reaches_two_more_who_are_fighting);
   RUN_TEST(test_harm_stops_at_seventy);
   RUN_TEST(test_chain_lightning_outgrows_a_fireball);
+  RUN_TEST(test_the_first_flame_of_each_fight_does_double);
+  RUN_TEST(test_the_hungry_flame_rolls_bigger_dice);
   return UNITY_END();
 }

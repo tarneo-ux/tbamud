@@ -183,6 +183,13 @@ static void test_legacies_work_at_half_level(void)
   TEST_ASSERT_EQUAL_INT(20, magic_caster_level(&ch, SPELL_MAGIC_MISSILE));
   TEST_ASSERT_EQUAL_INT(20, magic_caster_level(&ch, POWER_ENERGY_RAY));
   TEST_ASSERT_EQUAL_INT(8, power_limit(&ch, POWER_ENERGY_RAY));
+  /* Overchannel adds one point, two from level 25 and three at level 50. */
+  become(CLASS_PSION, 24, 1);
+  TEST_ASSERT_EQUAL_INT(9 + 1, power_limit(&ch, POWER_ENERGY_RAY));
+  GET_LEVEL(&ch) = 25;
+  TEST_ASSERT_EQUAL_INT(10 + 2, power_limit(&ch, POWER_ENERGY_RAY));
+  GET_LEVEL(&ch) = 50;
+  TEST_ASSERT_EQUAL_INT(20 + 3, power_limit(&ch, POWER_ENERGY_RAY));
 
   /* Unless their class is good at such things. */
   become(CLASS_PSION, 40, 1);

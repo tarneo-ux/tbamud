@@ -316,6 +316,22 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     vict->mob_specials.fought_as_player_pet = TRUE;
 }
 
+/* Is ch fighting, or is anyone here fighting ch? */
+bool in_a_fight(struct char_data *ch)
+{
+  struct char_data *tch;
+
+  if (FIGHTING(ch))
+    return TRUE;
+  if (IN_ROOM(ch) == NOWHERE)
+    return FALSE;
+  for (tch = world[IN_ROOM(ch)].people; tch; tch = tch->next_in_room)
+    if (FIGHTING(tch) == ch && !DEAD(tch))
+      return TRUE;
+
+  return FALSE;
+}
+
 /* Remove a character's outgoing combat link and update both endpoints. */
 void stop_fighting(struct char_data *ch)
 {
@@ -338,6 +354,10 @@ void stop_fighting(struct char_data *ch)
     GET_POS(ch) = POS_STANDING;
   update_pos(ch);
   clear_pet_combat_if_idle(opponent);
+  if (!in_a_fight(ch))
+    ch->char_specials.witchfire_thrown = FALSE;
+  if (opponent && !in_a_fight(opponent))
+    opponent->char_specials.witchfire_thrown = FALSE;
 }
 
 /* Everyone attacking ch stops. */

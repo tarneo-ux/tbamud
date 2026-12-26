@@ -701,6 +701,13 @@ void splash_damage(int level, struct char_data *ch, struct char_data *victim,
 { (void)level; (void)ch; (void)victim; (void)spellnum; (void)savetype; }
 
 __attribute__((weak))
+bool dimension_door(struct char_data *ch, const char *where)
+{ (void)ch; (void)where; return FALSE; }
+
+__attribute__((weak))
+bool in_a_fight(struct char_data *ch) { return FIGHTING(ch) != NULL; }
+
+__attribute__((weak))
 bool fills_room(int spellnum)
 { (void)spellnum; return FALSE; }
 

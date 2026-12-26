@@ -407,7 +407,9 @@ static void test_the_gift_table_is_in_order(void)
 
   for (i = 0; i < NUM_GIFTS; i++) {
     TEST_ASSERT_EQUAL_INT(FIRST_GIFT + i, gift_table[i].num);
-    TEST_ASSERT_TRUE(!i || gift_table[i].level >= gift_table[i - 1].level);
+    /* By level too, but for the two that were added later. */
+    TEST_ASSERT_TRUE(!i || gift_table[i].num >= GIFT_FIRST_FLAME ||
+        gift_table[i].level >= gift_table[i - 1].level);
   }
   TEST_ASSERT_TRUE(LAST_GIFT <= MAX_SPELLS);
 }
@@ -424,16 +426,18 @@ static void test_gifts_earned_and_learned(void)
   TEST_ASSERT_FALSE(can_learn_gift(&ch, GIFT_DUSK_CLOAK));
   TEST_ASSERT_EQUAL_INT(0, gifts_unspent(&ch));
   become(CLASS_WARLOCK, 50);
-  TEST_ASSERT_EQUAL_INT(11, gifts_earned(&ch));
+  TEST_ASSERT_EQUAL_INT(13, gifts_earned(&ch));
+  TEST_ASSERT_TRUE(can_learn_gift(&ch, GIFT_HUNGRY_FLAME));
   TEST_ASSERT_TRUE(can_learn_gift(&ch, GIFT_WORD_OF_DREAD));
 }
 
 static void test_warlock_numbers(void)
 {
-  TEST_ASSERT_EQUAL_INT(2, witchfire_dice(1));
-  TEST_ASSERT_EQUAL_INT(3, witchfire_dice(5));
-  TEST_ASSERT_EQUAL_INT(9, witchfire_dice(20));
-  TEST_ASSERT_EQUAL_INT(33, witchfire_dice(50));
+  static const int dice[] = { 1, 3, 5, 9, 13, 17 };
+  int i;
+
+  for (i = 0; i < 6; i++)
+    TEST_ASSERT_EQUAL_INT(dice[i], witchfire_dice(MAX(1, 10 * i)));
 
   become(CLASS_WARLOCK, 50);
   TEST_ASSERT_EQUAL_INT(8, damage_reduction(&ch));
@@ -528,6 +532,30 @@ static void test_finesse_puts_dexterity_behind_light_blows(void)
   TEST_ASSERT_EQUAL_INT(5, damage_bonus(&ch));
 }
 
+static void test_monks_fight_bare_handed_with_dexterity(void)
+{
+  int slow, hits;
+
+  become(CLASS_MONK, 1);
+  slow = damage_bonus(&ch);
+  hits = attack_bonus(&ch);
+  ch.aff_abils.dex = 18;
+  TEST_ASSERT_EQUAL_INT(slow + 4, damage_bonus(&ch));
+  TEST_ASSERT_EQUAL_INT(hits + 4, attack_bonus(&ch));
+  TEST_ASSERT_TRUE(fights_with_dexterity(&ch));
+
+  /* A strong monk still can use that, and a weapon needs strength. */
+  ch.aff_abils.str = 20;
+  TEST_ASSERT_EQUAL_INT(slow + 5, damage_bonus(&ch));
+  ch.aff_abils.str = 10;
+  GET_EQ(&ch, WEAR_WIELD) = &dagger;
+  TEST_ASSERT_FALSE(fights_with_dexterity(&ch));
+
+  GET_EQ(&ch, WEAR_WIELD) = NULL;
+  become(CLASS_CLERIC, 1);
+  TEST_ASSERT_FALSE(fights_with_dexterity(&ch));
+}
+
 static void test_monks_meditate_from_level_eight(void)
 {
   become(CLASS_MONK, 7);
@@ -556,6 +584,7 @@ int main(void)
   RUN_TEST(test_base_numbers);
   RUN_TEST(test_half_casters_start_late_and_cast_at_half_level);
   RUN_TEST(test_monk_fists_grow);
+  RUN_TEST(test_monks_fight_bare_handed_with_dexterity);
   RUN_TEST(test_flurry_needs_bare_hands_and_no_armor);
   RUN_TEST(test_monk_wisdom_adds_to_every_armor_class);
   RUN_TEST(test_monk_is_given_feats_others_choose);
