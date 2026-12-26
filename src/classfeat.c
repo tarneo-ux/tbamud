@@ -411,6 +411,29 @@ ACMD(do_wholeness)
   heal_by_touch(ch, ch, 2 * GET_LEVEL(ch));
 }
 
+/* Sink into a trance. hit_gain() heals whoever is in one, and apply_damage()
+ * makes them pay for it. Getting up in any way ends it. */
+ACMD(do_meditate)
+{
+  if (IS_NPC(ch) || !has_feat(ch, FEAT_MEDITATE)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "There is no peace to be found here.\r\n");
+    return;
+  }
+  if (IS_MEDITATING(ch)) {
+    send_to_char(ch, "You are deep in meditation already.\r\n");
+    return;
+  }
+
+  GET_POS(ch) = POS_RESTING;
+  ch->char_specials.meditating = TRUE;
+  send_to_char(ch, "You sit, slow your breathing, and sink into a trance.\r\n");
+  act("$n sits, breathes slowly, and sinks into a trance.", TRUE, ch, 0, 0, TO_ROOM);
+}
+
 /* ------------------------------------------------------------------------
  * Abundant step
  * ------------------------------------------------------------------------ */

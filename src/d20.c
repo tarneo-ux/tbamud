@@ -115,12 +115,11 @@ int base_save_bonus(int chclass, int save, int level)
 int hit_die(int chclass)
 {
   switch (chclass) {
+  case CLASS_WARRIOR:
   case CLASS_PALADIN:
   case CLASS_RANGER:
-  case CLASS_MONK:
-    return 12;
-  case CLASS_WARRIOR:
     return 10;
+  case CLASS_MONK:
   case CLASS_CLERIC:
   case CLASS_PSION:
   case CLASS_WARLOCK:

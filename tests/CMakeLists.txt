@@ -337,6 +337,25 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         set_property(TARGET test_advance APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
     endif()
 
+    # Section GC drops what limits.c does besides healing.
+    add_mud_test(test_growth
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/constants.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/limits.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_growth.c
+    )
+    target_compile_options(test_growth PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_growth APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_growth APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+
     # Exercises detaching triggers while script_driver_default() or
     # dg_triggers.c walks them, plus cast_otrigger() through call_magic().
     add_mud_test(test_dg_detach

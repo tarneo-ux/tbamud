@@ -97,8 +97,9 @@
 #define SPELL_DISPEL_MAGIC           55
 #define SPELL_SEARING_LIGHT          56
 #define SPELL_BARKSKIN               57
+#define SPELL_RENEWAL                58
 /** Total Number of defined spells */
-#define NUM_SPELLS                   57
+#define NUM_SPELLS                   58
 
 /* Psionic powers are numbered with the spells, from FIRST_POWER. They are
  * listed in psionics.h. A warlock's gifts follow, from FIRST_GIFT in
@@ -146,8 +147,11 @@
 /* What two of the remort races can do. Nobody practices these either. */
 #define SKILL_BREATHE_FIRE          158
 #define SKILL_DAYLIGHT              159
+
+/* Practiced by full casters, and always at work: see mana_gain(). */
+#define SKILL_CLEAR_MIND            160
 /** The last skill that can be practiced */
-#define LAST_SKILL                  157
+#define LAST_SKILL                  160
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

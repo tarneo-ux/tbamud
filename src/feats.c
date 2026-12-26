@@ -297,6 +297,9 @@ const struct feat_info feat_table[NUM_FEATS] = {
     "powers: energy ray, energy missile at level 16, energy bolt at 26" },
   { "open mind legacy", LEGACY, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
     "powers: entangling ectoplasm, sustenance at 16, touchsight at 26, dimension door at 36, psionic teleport at 46" },
+
+  { "meditate", CLASSF, FALSE, 0, 0, 0, 0, NEEDS_NO_CLASS, 0, { 0, 0 },
+    "'meditate': heal twice as fast as in sleep, but blows do you double damage" },
 };
 
 /* The dice a rogue's sneak attack adds: one at first level and another every
@@ -341,6 +344,7 @@ static const struct { int chclass, feat, level; } class_feats[] = {
   { CLASS_MONK,    FEAT_COMBAT_REFLEXES,         5 },
   { CLASS_MONK,    FEAT_EVASION,                 5 },
   { CLASS_MONK,    FEAT_STILL_MIND,              8 },
+  { CLASS_MONK,    FEAT_MEDITATE,                8 },
   { CLASS_MONK,    FEAT_FAST_MOVEMENT,           8 },
   { CLASS_MONK,    FEAT_KI_STRIKE,                1 },
   { CLASS_MONK,    FEAT_IMPROVED_TRIP,          15 },
@@ -702,7 +706,7 @@ static int psionic_body_hp(struct char_data *ch)
 }
 
 /* Hit points and power points that come with every feat ch has chosen. */
-static void feat_points(struct char_data *ch, int *hp, int *psp)
+void feat_points(struct char_data *ch, int *hp, int *psp)
 {
   int talents = GET_FEAT(ch, FEAT_PSIONIC_TALENT);
 
@@ -786,6 +790,8 @@ static int skill_ability(struct char_data *ch, int skill)
     return GET_INT(ch);
   case SKILL_USE_PSIONIC_DEVICE:
     return GET_CHA(ch);
+  case SKILL_CLEAR_MIND:
+    return 10;   /* it is only as good as it is practiced */
   default:
     return GET_DEX(ch);
   }

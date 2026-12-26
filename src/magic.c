@@ -637,6 +637,17 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel invulnerable!";
     break;
 
+  case SPELL_RENEWAL:
+    /* It is hit_gain() that looks for this. A second casting starts the time
+     * again instead of adding to it. */
+    affect_from_char(victim, spellnum);
+    af[0].duration = 8;
+    affect_to_char(victim, af);
+    to_vict = "A gentle warmth settles on you. Your wounds will close faster while you rest.";
+    to_room = "A gentle warmth settles on $n.";
+    accum_duration = TRUE;
+    break;
+
   case SPELL_SANCTUARY:
     af[0].duration = 4;
     SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);

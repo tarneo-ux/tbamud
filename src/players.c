@@ -615,8 +615,10 @@ int load_char(const char *name, struct char_data *ch)
     }
   }
 
-  if (version < PFILE_VERSION)
+  if (version < 2)
     update_old_character(ch);
+  if (version < 3)
+    recalculate_growth(ch);
 
   affect_total(ch);
 

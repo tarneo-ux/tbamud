@@ -3113,6 +3113,79 @@ static void test_unchained_mob_find_completes_once_with_multiple_copies(void)
   TEST_ASSERT_EQUAL_INT(7, GET_QUESTPOINTS(holder));
 }
 
+/* ----- a monk's trance, and the renewal spell ----- */
+
+static void test_a_blow_does_double_and_breaks_a_trance(void)
+{
+  struct char_data *monk = new_player(CELL);
+  struct char_data *guard = new_guard(CELL);
+  struct descriptor_data desc;
+
+  memset(&desc, 0, sizeof(desc));
+  monk->desc = &desc;   /* the linkless run away */
+  GET_HIT(monk) = GET_MAX_HIT(monk) = 500;
+  GET_POS(monk) = POS_RESTING;
+  monk->char_specials.meditating = TRUE;
+
+  /* Poison is not a blow. */
+  damage(monk, monk, 2, SPELL_POISON);
+  TEST_ASSERT_TRUE(IS_MEDITATING(monk));
+  TEST_ASSERT_EQUAL_INT(498, GET_HIT(monk));
+
+  /* A miss rouses the monk, but the next blow still finds them open. */
+  damage(guard, monk, 0, TYPE_HIT);
+  TEST_ASSERT_FALSE(IS_MEDITATING(monk));
+  damage(guard, monk, 20, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(458, GET_HIT(monk));
+
+  damage(guard, monk, 20, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(438, GET_HIT(monk));
+
+  /* A trance left before the fight, or a fight ago, is of no account. */
+  stop_fighting(monk);
+  monk->char_specials.meditating = TRUE;
+  damage(guard, monk, 20, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(418, GET_HIT(monk));
+  stop_fighting(monk);
+  GET_POS(monk) = POS_RESTING;
+  monk->char_specials.meditating = TRUE;
+  damage(guard, monk, 0, TYPE_HIT);
+  stop_fighting(monk);
+  damage(guard, monk, 20, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(398, GET_HIT(monk));
+  monk->desc = NULL;
+}
+
+static void test_getting_up_ends_a_trance_for_good(void)
+{
+  struct char_data *monk = new_player(CELL);
+
+  GET_POS(monk) = POS_RESTING;
+  monk->char_specials.meditating = TRUE;
+  do_stand(monk, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(monk));
+  do_rest(monk, "", 0, 0);
+  TEST_ASSERT_EQUAL_INT(POS_RESTING, GET_POS(monk));
+  TEST_ASSERT_FALSE(IS_MEDITATING(monk));
+
+  monk->char_specials.meditating = TRUE;
+  do_rest(monk, "", 0, 0);
+  TEST_ASSERT_EQUAL_INT(POS_RESTING, GET_POS(monk));
+  TEST_ASSERT_FALSE(IS_MEDITATING(monk));
+}
+
+static void test_renewal_lasts_eight_hours_however_often_it_is_cast(void)
+{
+  struct char_data *cleric = new_player(CELL);
+
+  mag_affects(10, cleric, cleric, SPELL_RENEWAL, 0);
+  TEST_ASSERT_TRUE(affected_by_spell(cleric, SPELL_RENEWAL));
+  cleric->affected->duration = 3;
+  mag_affects(10, cleric, cleric, SPELL_RENEWAL, 0);
+  TEST_ASSERT_EQUAL_INT(8, cleric->affected->duration);
+  TEST_ASSERT_NULL(cleric->affected->next);
+}
+
 int main(void)
 {
   circle_srandom(1);
@@ -3263,5 +3336,8 @@ int main(void)
   RUN_TEST(test_bleeding_ends_one_way_or_the_other);
   RUN_TEST(test_a_dead_player_wakes_in_the_temple_with_everything);
   RUN_TEST(test_a_monster_leaves_the_fallen_for_someone_still_fighting);
+  RUN_TEST(test_a_blow_does_double_and_breaks_a_trance);
+  RUN_TEST(test_getting_up_ends_a_trance_for_good);
+  RUN_TEST(test_renewal_lasts_eight_hours_however_often_it_is_cast);
   return UNITY_END();
 }

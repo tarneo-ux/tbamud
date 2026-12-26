@@ -75,6 +75,7 @@ int selfdelete_fastwipe = 0;
 __attribute__((weak)) int wisdom_practices(int wisdom) { (void)wisdom; return 0; }
 
 /* class.c – only needed when class.c is NOT in the build */
+__attribute__((weak)) void recalculate_growth(struct char_data *ch) { (void)ch; }
 __attribute__((weak)) const char *class_menu = "";
 __attribute__((weak)) const char *pc_class_types[] = { "\n" };
 
@@ -373,6 +374,7 @@ STUB_ACMD(do_burst)
 STUB_ACMD(do_strike)
 STUB_ACMD(do_turn)
 STUB_ACMD(do_wholeness)
+STUB_ACMD(do_meditate)
 STUB_ACMD(do_witchfire)
 STUB_ACMD(do_focus)
 STUB_ACMD(do_grapple)

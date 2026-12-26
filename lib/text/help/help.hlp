@@ -1838,10 +1838,14 @@ WIZARD    d4       1/2          Will                   spells that hurt
 again can choose them. See REMORT.
 
 PSION     d8       1/2          Will                   psionic powers
-MONK      d12      full         All three              bare hands and no armor
-PALADIN   d12      full         Fortitude              smiting evil, and healing
-RANGER    d12      full         Fortitude and Reflex   two weapons and chosen enemies
+MONK      d8       full         All three              bare hands and no armor
+PALADIN   d10      full         Fortitude              smiting evil, and healing
+RANGER    d10      full         Fortitude and Reflex   two weapons and chosen enemies
 WARLOCK   d8       3/4          Will                   witchfire that never runs out
+
+   You start with 20 hit points and your Constitution modifier. Each level after
+that gives two rolls of the hit die and the same modifier, and a fighter gets 1
+more at every level. See LEVELS for mana and practices.
 
 See also: REMORT, RACES, FEATS, SKILLS, SPELLS, POWERS, LEVELS
 
@@ -1851,7 +1855,7 @@ MONK MONKS FLURRY FLURRY-OF-BLOWS
 Monks make weapons of their hands and armor of their calm. They fight best with
 nothing in either hand and nothing heavier than clothes on their back.
 
-Hit die d12, base attack full, all three saves good. Wisdom is their ability, and
+Hit die d8, base attack full, all three saves good. Wisdom is their ability, and
 Strength and Dexterity help.
 
 Skills available to monks: kick, sneak, trip, hide, grapple, disarm
@@ -1867,6 +1871,7 @@ Stunning fist            - See STUN.
 Combat reflexes, evasion - Level 5.
 Still mind               - Level 8. +2 to resist charms and sleep.
 Fast movement            - Level 8. Moving costs less.
+Meditate                 - Level 8. See MEDITATE.
 Ki strike                - Wisdom adds to the damage of bare hands, and more with
                            level: 15 more at level 50.
 Improved trip            - Level 15.
@@ -1878,7 +1883,7 @@ Diamond soul             - Level 33. Spells often slide off you.
 Quivering palm           - Level 38. See PALM.
 Perfect self             - Level 50. Every blow does you 10 less damage.
 
-See also: CLASSES, REMORT, STUN, PALM, WHOLENESS, STEP, SKILLS, FEATS
+See also: CLASSES, REMORT, STUN, PALM, MEDITATE, WHOLENESS, STEP, SKILLS, FEATS
 #0
 PALADIN PALADINS DIVINE-GRACE HOLY-STRIKE
 
@@ -1887,7 +1892,7 @@ stay good. A paladin whose alignment falls below good keeps their skill at arms
 but loses their spells, holy strike, SMITE, LAY and TURN until they have earned it back.
 Killing evil creatures raises alignment.
 
-Hit die d12, base attack full, good save Fortitude. Strength and Charisma are
+Hit die d10, base attack full, good save Fortitude. Strength and Charisma are
 their abilities, and Wisdom gives their spells.
 
 Skills available to paladins: rescue, kick, bandage, bash
@@ -1901,7 +1906,8 @@ Turn undead      - Level 10. See TURN.
 Holy strike      - Your weapon does 1d6 more damage, growing to 7d6 at level 45.
                    Anyone good takes half as many dice.
 
-From level 10 they cast a few spells as well. See SPELLS.
+From level 10 they cast a few spells as well, and from level 20 they can cast
+RENEWAL. See SPELLS.
 
 See also: CLASSES, REMORT, SMITE, LAY, TURN, SPELLS, ALIGNMENT
 #0
@@ -1910,7 +1916,7 @@ RANGER RANGERS QUARRY
 Rangers hunt. They know their enemies, strike with a weapon in each hand, and
 borrow a little magic from the wild.
 
-Hit die d12, base attack full, good saves Fortitude and Reflex. Strength and
+Hit die d10, base attack full, good saves Fortitude and Reflex. Strength and
 Dexterity are their abilities, and Wisdom gives their spells.
 
 Skills available to rangers: track, kick, sneak, hide, bandage, disarm
@@ -1938,8 +1944,9 @@ See also: CLASSES, REMORT, TWO-WEAPON, FEATS, SPELLS, TRACK
 WARLOCK WARLOCKS PATRONS-WARD
 
 Something old and patient has lent a warlock a little of its fire, and never
-asks for it back. Warlocks have no spells and need no mana. They throw witchfire
-as often as they like, and learn a few gifts that they can use just as freely.
+asks for it back. Warlocks have no spells and no use for mana. They throw
+witchfire as often as they like, and learn a few gifts that they can use just as
+freely.
 
 Hit die d8, base attack 3/4, good save Will. Charisma is their ability. It makes
 witchfire burn hotter and their gifts harder to resist.
@@ -2038,7 +2045,24 @@ Usage: wholeness
    Monks only, from level 18. Heals you 2 hit points for each level. You can do
 it once in ten minutes.
 
-See also: MONK
+See also: MONK, MEDITATE
+#0
+MEDITATE MEDITATION TRANCE
+
+Usage: meditate
+
+   Monks only, from level 8. You sit down and sink into a trance, and get your
+hit points back twice as fast as in sleep: all of them in about five minutes.
+Mana, power points and movement come back as they do when you rest. You can
+still see and hear what happens around you.
+
+   A trance leaves you open. The first blow or spell that hurts you does double
+damage and breaks it. STAND, SIT and REST end it too. RENEWAL does not make a
+trance any faster.
+
+   You need no practice for this, and can do it as often as you like.
+
+See also: MONK, REST, WHOLENESS
 #0
 STEP ABUNDANT-STEP
 
@@ -2093,6 +2117,17 @@ Usage: cast 'barkskin' [target]
 that grows with the ranger's level.
 
 See also: SPELLS, RANGER, ARMOR-CLASS
+#0
+CLEAR-MIND CLEARMIND
+
+   A skill for wizards and clerics, from level 10. Mana comes back to you faster
+all the time, whatever you are doing. How much depends on how well you have
+practiced it: twice as fast at 95%, which is as far as practice goes, and half as
+much again at about half that.
+
+   There is nothing to type. Practice it at your guild with PRACTICE CLEAR MIND.
+
+See also: MANA, REST, SKILLS, WIZARD, CLERIC
 #0
 CLEAR CLS
 
@@ -4901,8 +4936,18 @@ Examples:
 class. A monster is worth 50 times its own level, so that is ten monsters of
 your level. A group shares the experience of a kill.
 
-   Mortals go up to level 50, and can REMORT there. With each level you gain hit points, mana, power
-points and practices. Along the way come:
+   Mortals go up to level 50, and can REMORT there. With each level you gain:
+
+@cHit points          @n- two rolls of the hit die of your class, and your
+                        Constitution modifier. See CLASSES
+@cMana                @n- 10 for wizards and clerics, 5 for paladins and rangers
+                        and 2 for others, and your Intelligence and Wisdom
+                        modifiers
+@cPower points        @n- see HELP POWER-POINTS
+@cPractices           @n- 2, and half your Wisdom modifier. Humans get 1 more at
+                        every other level
+@n
+   Along the way come:
 
 @cAttack and saves    @n- grow with two fifths of your level
 @cFeats               @n- at level 1 and every seventh level, and more by class
@@ -5437,7 +5482,14 @@ Mana is used when casting spells.  You must have a certain amount of mana
 in order to cast any particular spell.  If you do not have enough mana to
 cast the spell you must rest until you gain enough points to cast.
 
-See also: SPELLS
+   Everyone starts with 100. Each level after the first gives a wizard or cleric
+10 more, a paladin or ranger 5, and anyone else 2. Your Intelligence and Wisdom
+modifiers are added to that, but never take anything away from it.
+
+   Mana comes back by itself, and faster when you REST. Wizards and clerics can
+learn to have it back in half the time. See CLEAR-MIND.
+
+See also: SPELLS, REST, CLEAR-MIND, LEVELS
 #0
 MAXLOADED MAX-LOADED ZEDIT-MAXLOADED ZEDIT-MISTAKES 
 
@@ -6298,10 +6350,12 @@ you roll eights every time: 40. So 5d8 gives 5-40 damage. 6d7 means 6-42. 4d5
 is 4-20 points damage.
    The question often comes up as to what damage a weapon should inflict. I 
 will attempt to explain. To understand damage you first need to know hitpoints.
-The hit points a player gains come from the hit die of their class: d10 for
-fighters, d12 for paladins, monks and rangers, d8 for clerics, warlocks and
-psions, d6 for rogues, and d4 for wizards, plus their Constitution modifier. A weapon in the
-hands of a strong or skilled player does much more than its own dice, so stay close to the damage of the ordinary weapons:
+The hit points a player gains with each level are two rolls of the hit die of
+their class, plus their Constitution modifier: d10 for fighters, paladins and
+rangers, d8 for clerics, monks, warlocks and psions, d6 for rogues, and d4 for
+wizards. Everyone starts with 20. A weapon in the hands of a strong or skilled
+player does much more than its own dice, so stay close to the damage of the
+ordinary weapons:
 1d4 for a dagger, 1d8 for a long sword, 2d6 for a two-handed sword. See
 SPELLS-STOCK for what spells do at each level.
 
@@ -7249,7 +7303,7 @@ Wisdom and Constitution modifiers together. The Psionic Talent feat adds to them
 
    Your SCORE shows them, and so does your prompt if you are a psion.
 
-See also: PSION, MANIFEST, CONCENTRATE, HEALING
+See also: PSION, MANIFEST, CONCENTRATE, REST
 #0
 POWER-STONES DORJE DORJES PSIONIC-ITEMS
 
@@ -7496,8 +7550,9 @@ Usage: practice [skill or spell name]
 
 Practice is the way you improve your spells and skills.  You can only do
 so in a guild, where a guildmaster can help you train.  You learn new skills
-as you gain levels. A guildmaster can be found throughout the realms and will
-charge you for your training. 
+as you gain levels. Every level gives you 2 practices, and 1 more for every 4
+points of Wisdom above 10. A guildmaster can be found throughout the realms and
+will charge you for your training. 
 
 If you type practice anywhere other than with a guildmaster, you will get a 
 list of all of the spells and skills you know and your level of proficiency at
@@ -8815,6 +8870,19 @@ Will remove the affects of poison from a victim or an object.
 
 See also: POISON
 #0
+RENEWAL
+
+Usage       : cast 'renewal' <person>
+Accumulative: No, but casting it again starts the time again.
+Duration    : 8 game hours, which is 10 minutes
+Level       : Cleric level 10, Paladin level 20.
+
+   While it lasts, hit points come back twice as fast to someone who is sleeping,
+resting or sitting. It does nothing for mana, for anyone on their feet, or for a
+monk who is already in a trance.
+
+See also: REST, SPELLS, CLERIC, PALADIN, MEDITATE
+#0
 REPLY
 
 Usage: reply <message>
@@ -8927,6 +8995,32 @@ Example:
 
   > rescue Yankee
 
+#0
+REST SIT RECOVERY REGENERATION
+
+Usage: rest
+       sit [furniture]
+
+   Hit points, mana and power points come back a little every game hour, which is
+75 seconds. The more you have at most, the more comes back, so how long it takes
+does not depend on your level or your class:
+
+Sleeping   - all of it in about 10 minutes
+Resting    - about 14 minutes
+Sitting    - about 16 minutes
+Standing   - 20 minutes
+
+   Someone who has few points has them back sooner than that. Being hungry or
+thirsty makes it four times as slow, and so does poison. Movement is not a share
+of what you have: it comes back at the same pace for everyone.
+
+   Some things make it faster:
+
+RENEWAL    - A cleric's or paladin's spell. Hit points in half the time.
+MEDITATE   - A monk's trance. Hit points in half the time that sleep takes.
+CLEAR-MIND - A wizard's or cleric's skill. Mana in half the time.
+
+See also: SLEEP, WAKE, MANA, RENEWAL
 #0
 RESTORE REVIVE
 
@@ -9699,6 +9793,9 @@ chance to succeed.
 |                   | Disarm        18   |                            |
 ----------------------------------------------------------------------
 
+Wizards and clerics have one skill besides their spells: clear mind, from level
+10.
+
 | Monk    level | Paladin       level | Ranger  level | Warlock         level |
 -------------------------------------------------------------------------------
 | Kick        1 | Detect alignment  1 | Track       1 | Use psionic device  1 |
@@ -9718,6 +9815,7 @@ Intelligence - Psicraft
 Wisdom       - Track, bandage, autohypnosis
 Charisma     - Use psionic device
 
+Clear mind          - Mana comes back faster. See CLEAR-MIND.
 Autohypnosis        - Shake off poison and the worst of your wounds.
 Psicraft            - At 25%, your dispel psionics works better.
 Use psionic device  - Use power stones and dorjes more reliably.
@@ -9741,8 +9839,8 @@ SLEEP
 SLEEP is both a command and the name of a spell.
 
 The SLEEP command puts you to sleep, allowing you to regain your health more
-quickly.  You will be largely unaware of your surroundings while asleep.
-You can awaken yourself with the WAKE command.
+quickly: all of it in about ten minutes. See REST. You will be largely unaware
+of your surroundings while asleep. You can awaken yourself with the WAKE command.
 
 The SLEEP spell forces the victim into a magical sleep such that they cannot
 be awakened until the spell wears off.
@@ -9756,7 +9854,7 @@ A person who fails a Will save will fall asleep. Elves and half-elves cannot be
 put to sleep.
 A person who is affected by sleep can only be awakened if attacked.
 
-See also: WAKE
+See also: WAKE, REST
 #0
 SLIST SEDIT-LIST 
 
@@ -9988,21 +10086,22 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Locate object           9  | Blindness               9  |
 | Strength                9  | Detect invisibility     9  |
 | Shocking grasp         11  | Strength                9  |
-| Dispel magic           13  | Infravision            11  |
-| Sleep                  13  | Dispel magic           13  |
-| Blindness              15  | Poison                 13  |
-| Lightning bolt         15  | Protection from evil   13  |
-| Detect poison          16  | Searing light          13  |
-| Color spray            18  | Cure critic            15  |
-| Energy drain           21  | Group armor            15  |
-| Curse                  23  | Remove poison          16  |
-| Poison                 23  | Summon                 16  |
-| Fireball               25  | Identify               18  |
-| Charm person           26  | Darkness               20  |
-| Identify               33  | Earthquake             20  |
-| Fly                    36  | Word of recall         20  |
-| Enchant weapon         43  | Dispel evil            23  |
-| Clone                  50  | Dispel good            23  |
+| Dispel magic           13  | Renewal                10  |
+| Sleep                  13  | Infravision            11  |
+| Blindness              15  | Dispel magic           13  |
+| Lightning bolt         15  | Poison                 13  |
+| Detect poison          16  | Protection from evil   13  |
+| Color spray            18  | Searing light          13  |
+| Energy drain           21  | Cure critic            15  |
+| Curse                  23  | Group armor            15  |
+| Poison                 23  | Remove poison          16  |
+| Fireball               25  | Summon                 16  |
+| Charm person           26  | Identify               18  |
+| Identify               33  | Darkness               20  |
+| Fly                    36  | Earthquake             20  |
+| Enchant weapon         43  | Word of recall         20  |
+| Clone                  50  | Dispel evil            23  |
+|                            | Dispel good            23  |
 |                            | Call lightning         25  |
 |                            | Sanctuary              25  |
 |                            | Heal                   26  |
@@ -10021,7 +10120,8 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Cure light             10  | Cure light             20  |
 | Detect poison          10  | Remove poison          28  |
 | Protection from evil   13  | Waterwalk              28  |
-| Strength               20  | Cure critic            35  |
+| Renewal                20  | Cure critic            35  |
+| Strength               20  |                            |
 | Cure blind             28  |                            |
 | Dispel magic           28  |                            |
 | Remove poison          28  |                            |
@@ -10192,10 +10292,10 @@ Strength     - Attack and damage, how much you can carry, and how heavy a
 Dexterity    - Armor class, Reflex saves, and hiding, sneaking, stealing and
                picking locks (5% for each point of modifier).
 Constitution - Hit points at every level, and Fortitude saves.
-Intelligence - How much you learn from each practice, and how hard your spells
-               are to resist.
-Wisdom       - Will saves, practices gained each level, and how hard a cleric's
-               spells are to resist.
+Intelligence - Mana at every level, how much you learn from each practice, and
+               how hard your spells are to resist.
+Wisdom       - Will saves, mana and practices at every level, and how hard a
+               cleric's spells are to resist.
 Charisma     - Shop prices and charmed followers.
 
    Two magic items that raise the same ability do not add up. The better one
@@ -13528,6 +13628,7 @@ fighting unequaled by the members of any other class.  However, they lack the
 ability to use magic of any sort.
 
 Hit die d10, base attack full, good save Fortitude. Strength is their ability.
+They get 1 hit point more than their dice at every level.
 
 You can improve your skills by using the practice command.
 

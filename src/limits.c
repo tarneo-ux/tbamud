@@ -25,6 +25,9 @@
 #include "feats.h"
 #include "race.h"
 
+/* Clear Mind can be practiced this far, and is then worth all it can be. */
+#define CLEAR_MIND_FULL  95
+
 /* local file scope function prototypes */
 static int graf(int grafage, int p0, int p1, int p2, int p3, int p4, int p5, int p6);
 static void check_idling(struct char_data *ch);
@@ -51,6 +54,36 @@ static int graf(int grafage, int p0, int p1, int p2, int p3, int p4, int p5, int
     return (p4 + (((grafage - 60) * (p5 - p4)) / 20));	/* 60..79 */
   else
     return (p6);					/* >= 80 */
+}
+
+/* The least of a full max that a player gets back in a game hour, rounded up so
+ * that a full night takes eight. Sleep gives an eighth, resting three quarters
+ * of that, sitting five eighths and being up and about half. Those who are
+ * barely alive have to make do with the figures for their age, which are what
+ * everyone gets when those are better. */
+static int rest_share(int pos, int max)
+{
+  int parts;
+
+  switch (pos) {
+  case POS_SLEEPING:
+    parts = 16;
+    break;
+  case POS_RESTING:
+    parts = 12;
+    break;
+  case POS_SITTING:
+    parts = 10;
+    break;
+  case POS_FIGHTING:
+  case POS_STANDING:
+    parts = 8;
+    break;
+  default:
+    return 0;
+  }
+
+  return (MAX(0, max) * parts + 127) / 128;
 }
 
 /* The hit_limit, mana_limit, and move_limit functions are gone.  They added an
@@ -89,6 +122,10 @@ int mana_gain(struct char_data *ch)
 
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
       gain *= 2;
+    gain = MAX(gain, rest_share(GET_POS(ch), GET_MAX_MANA(ch)));
+
+    /* Twice as much for someone who has learned all there is to learn. */
+    gain += gain * MIN(GET_SKILL(ch, SKILL_CLEAR_MIND), CLEAR_MIND_FULL) / CLEAR_MIND_FULL;
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;
@@ -100,8 +137,7 @@ int mana_gain(struct char_data *ch)
   return (gain);
 }
 
-/* Power point gain pr. game hour. Everyone has a few power points, and psions
- * get theirs back as fast as casters do mana. */
+/* Power point gain pr. game hour. */
 int psp_gain(struct char_data *ch)
 {
   int gain;
@@ -124,6 +160,7 @@ int psp_gain(struct char_data *ch)
   }
 
   gain = IS_PSION(ch) ? gain * 2 : gain / 2;
+  gain = MAX(gain, rest_share(GET_POS(ch), GET_MAX_PSP(ch)));
 
   if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
     gain /= 4;
@@ -136,20 +173,20 @@ int psp_gain(struct char_data *ch)
 /* Hitpoint gain pr. game hour */
 int hit_gain(struct char_data *ch)
 {
-  int gain;
+  int gain, pos = GET_POS(ch);
 
   if (IS_NPC(ch)) {
     /* Neat and fast */
     gain = GET_LEVEL(ch);
   } else {
-
     gain = graf(age(ch)->year, 8, 12, 20, 32, 16, 10, 4);
 
-    /* Class/Level calculations */
-    /* Skill/Spell calculations */
-    /* Position calculations    */
+    /* A trance is worth twice as much as sleep. */
+    if (IS_MEDITATING(ch))
+      pos = POS_SLEEPING;
 
-    switch (GET_POS(ch)) {
+    /* Position calculations    */
+    switch (pos) {
     case POS_SLEEPING:
       gain += (gain / 2);	/* Divide by 2 */
       break;
@@ -161,12 +198,17 @@ int hit_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_PSION(ch) || IS_WARLOCK(ch))
-      gain /= 2;	/* Ouch. */
-
-    if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
-      gain /= 4;
+    gain = MAX(gain, rest_share(pos, GET_MAX_HIT(ch)));
   }
+
+  /* Renewal only helps those who are off their feet, and does nothing for a
+   * monk whose trance does as much. */
+  if (IS_MEDITATING(ch) || (pos >= POS_SLEEPING && pos <= POS_SITTING &&
+      affected_by_spell(ch, SPELL_RENEWAL)))
+    gain *= 2;
+
+  if (!IS_NPC(ch) && ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0)))
+    gain /= 4;
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;

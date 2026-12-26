@@ -22,6 +22,10 @@ void do_start(struct char_data *ch);
 /** How well a rogue parries and evades on first learning to, in percent. */
 #define DEFENSE_START 40
 
+/* What everyone starts with at level 1, before ability modifiers. */
+#define START_HP        20
+#define START_MANA     100
+
 bitvector_t find_class_bitvector(const char *arg);
 int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
@@ -30,6 +34,8 @@ int parse_class_name(const char *arg);
 bool is_remort_class(int chclass);
 int similar_class(int chclass);
 int practices_per_level(struct char_data *ch);
+int mana_per_level(struct char_data *ch);
+void recalculate_growth(struct char_data *ch);
 void show_unspent(struct char_data *ch);
 void learn_defenses(struct char_data *ch);
 const char *title_female(int chclass, int level);

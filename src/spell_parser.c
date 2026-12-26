@@ -1005,6 +1005,9 @@ void mag_assign_spells(void) {
   TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM, FALSE,
       MAG_UNAFFECTS | MAG_ALTER_OBJS, NULL);
 
+  spello(SPELL_RENEWAL, "renewal", 40, 20, 1, POS_SITTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The warmth of renewal leaves you.");
+
   spello(SPELL_SANCTUARY, "sanctuary", 110, 85, 5, POS_STANDING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The white aura around your body fades.");
 
@@ -1067,6 +1070,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_USE_PSIONIC_DEVICE, "use psionic device");
   skillo(SKILL_PARRY, "parry");
   skillo(SKILL_EVADE, "evade");
+  skillo(SKILL_CLEAR_MIND, "clear mind");
 
   /* Not practiced by anyone. These only need names. */
   class_ability(SKILL_WITCHFIRE, "witchfire");

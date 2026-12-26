@@ -703,6 +703,8 @@ int max_load(int strength);
 #define CAN_CARRY_N(ch) (5 + (GET_DEX(ch) >> 1) + (GET_LEVEL(ch) >> 1))
 /** Return whether or not ch is awake. */
 #define AWAKE(ch) (GET_POS(ch) > POS_SLEEPING)
+/** Is ch in a monk's trance? */
+#define IS_MEDITATING(ch) ((ch)->char_specials.meditating && GET_POS(ch) == POS_RESTING)
 /** Defines if ch can see in general in the dark. */
 #define CAN_SEE_IN_DARK(ch) \
    (AFF_FLAGGED(ch, AFF_INFRAVISION) || race_sees_in_dark(ch) || \
