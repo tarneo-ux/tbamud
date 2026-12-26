@@ -1005,6 +1005,7 @@ struct char_special_data
   byte burned;           /**< Rounds before a half-troll regenerates again */
   byte stunned;           /**< Rounds still to be lost to a stunning effect */
   byte strike;            /**< STRIKE_xxx: what the next attack is to be */
+  bool meditating;        /**< In a trance, while they rest or until a blow lands */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

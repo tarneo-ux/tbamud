@@ -894,6 +894,13 @@ ACMD(do_sit)
 
 ACMD(do_rest)
 {
+  if (IS_MEDITATING(ch)) {
+    send_to_char(ch, "You let your trance go, and simply rest.\r\n");
+    ch->char_specials.meditating = FALSE;
+    return;
+  }
+  ch->char_specials.meditating = FALSE;
+
   switch (GET_POS(ch)) {
   case POS_STANDING:
     send_to_char(ch, "You sit down and rest your tired bones.\r\n");

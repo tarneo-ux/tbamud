@@ -64,6 +64,7 @@ ACMD(do_strike);
 ACMD(do_lay);
 ACMD(do_turn);
 ACMD(do_wholeness);
+ACMD(do_meditate);
 ACMD(do_step);
 ACMD(do_burst);
 

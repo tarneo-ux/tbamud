@@ -365,7 +365,9 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
     send_to_char(ch, " (AFK)");
 
   if (GET_POS(i) != POS_FIGHTING) {
-    if (!SITTING(i))
+    if (IS_MEDITATING(i))
+      send_to_char(ch, " is here, deep in meditation.");
+    else if (!SITTING(i))
       send_to_char(ch, "%s", positions[(int) GET_POS(i)]);
     else {
       furniture = SITTING(i);
@@ -1093,7 +1095,7 @@ ACMD(do_score)
     send_to_char(ch, "You are sleeping.\r\n");
     break;
   case POS_RESTING:
-    send_to_char(ch, "You are resting.\r\n");
+    send_to_char(ch, IS_MEDITATING(ch) ? "You are deep in meditation.\r\n" : "You are resting.\r\n");
     break;
   case POS_SITTING:
     if (!SITTING(ch))

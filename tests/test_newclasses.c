@@ -86,9 +86,9 @@ static void test_base_numbers(void)
   TEST_ASSERT_EQUAL_INT(20, base_attack_bonus(CLASS_MONK, 50));
   TEST_ASSERT_EQUAL_INT(15, base_attack_bonus(CLASS_WARLOCK, 50));
 
-  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_PALADIN));
-  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_RANGER));
-  TEST_ASSERT_EQUAL_INT(12, hit_die(CLASS_MONK));
+  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_PALADIN));
+  TEST_ASSERT_EQUAL_INT(10, hit_die(CLASS_RANGER));
+  TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_MONK));
   TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_PSION));
   TEST_ASSERT_EQUAL_INT(8, hit_die(CLASS_WARLOCK));
 
@@ -444,6 +444,28 @@ static void test_warlock_numbers(void)
   TEST_ASSERT_FALSE(can_choose_feat(&ch, FEAT_EXTEND_SPELL, why, sizeof(why)));
 }
 
+static void test_monks_meditate_from_level_eight(void)
+{
+  become(CLASS_MONK, 7);
+  GET_POS(&ch) = POS_STANDING;
+  do_meditate(&ch, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(&ch));
+
+  become(CLASS_MONK, 8);
+  FIGHTING(&ch) = &foe;
+  do_meditate(&ch, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(&ch));
+
+  FIGHTING(&ch) = NULL;
+  do_meditate(&ch, "", 0, 0);
+  TEST_ASSERT_TRUE(IS_MEDITATING(&ch));
+
+  become(CLASS_RANGER, 50);
+  GET_POS(&ch) = POS_STANDING;
+  do_meditate(&ch, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(&ch));
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -453,6 +475,7 @@ int main(void)
   RUN_TEST(test_flurry_needs_bare_hands_and_no_armor);
   RUN_TEST(test_monk_wisdom_adds_to_every_armor_class);
   RUN_TEST(test_monk_is_given_feats_others_choose);
+  RUN_TEST(test_monks_meditate_from_level_eight);
   RUN_TEST(test_still_mind_and_perfect_self);
   RUN_TEST(test_divine_grace_needs_a_good_paladin);
   RUN_TEST(test_uses_come_back_one_at_a_time);

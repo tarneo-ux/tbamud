@@ -17,6 +17,7 @@
 #include "constants.h"
 #include "modify.h"
 #include "spec_procs.h"
+#include "class.h"
 #include "d20.h"
 #include "feats.h"
 #include "psionics.h"
@@ -259,15 +260,17 @@ static void learn_gift(struct char_data *ch, int gift)
 /* One more point in an ability, and what it would have given at every level. */
 static void raise_ability(struct char_data *ch, int which)
 {
-  int con = ability_mod(ch->real_abils.con), psp, hp;
+  int con = ability_mod(ch->real_abils.con), psp, hp, mana;
   struct char_ability_data worn = ch->aff_abils;
 
   /* What levels gave depends on the character, not on what they have on. */
   ch->aff_abils = ch->real_abils;
   psp = psp_per_level(ch);
+  mana = mana_per_level(ch);
   (*ability_score(&ch->real_abils, which))++;
   ch->aff_abils = ch->real_abils;
   psp = (psp_per_level(ch) - psp) * GET_LEVEL(ch);
+  mana = (mana_per_level(ch) - mana) * (GET_LEVEL(ch) - 1);
   ch->aff_abils = worn;
 
   hp = (ability_mod(ch->real_abils.con) - con) * GET_LEVEL(ch);
@@ -276,12 +279,14 @@ static void raise_ability(struct char_data *ch, int which)
   GET_HIT(ch) += hp;
   GET_MAX_PSP(ch) += psp;
   GET_PSP(ch) += psp;
+  GET_MAX_MANA(ch) += mana;
+  GET_MANA(ch) += mana;
   affect_total(ch);
 
   send_to_char(ch, "Your %s rises to %d.\r\n", ability_names[which],
       *ability_score(&ch->real_abils, which));
-  if (hp || psp)
-    send_to_char(ch, "You gain %d hit points and %d power points.\r\n", hp, psp);
+  if (hp || psp || mana)
+    send_to_char(ch, "You gain %d hit points, %d mana and %d power points.\r\n", hp, mana, psp);
 }
 
 static int find_ability(const char *name)

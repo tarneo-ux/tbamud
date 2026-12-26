@@ -270,7 +270,7 @@ void do_start(struct char_data *ch)
   affect_total(ch);
 
   GET_MAX_HIT(ch)  = 0;
-  GET_MAX_MANA(ch) = 100;
+  GET_MAX_MANA(ch) = START_MANA;
   GET_MAX_MOVE(ch) = 82;
   GET_MAX_PSP(ch) = 0;
 
@@ -337,20 +337,104 @@ void do_start(struct char_data *ch)
     SET_BIT_AR(PLR_FLAGS(ch), PLR_SITEOK);
 }
 
-/* Practice sessions gained on reaching a new level. Wisdom sets the figure and
- * the class bounds it: a caster never gains fewer than two, and everyone else
- * gains one or two however wise they are, so wisdom past 12 buys a warrior
- * nothing. Exposed so that anything reporting the number to a player reports
- * what levelling will actually give them. */
+/* Practice sessions gained on reaching a new level: two, and half the wisdom
+ * modifier, whatever the class. Exposed so that anything reporting the number
+ * to a player reports what levelling will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
   /* The SRD's human learns a little more of everything. */
   int extra = (GET_RACE(ch) == RACE_HUMAN && GET_LEVEL(ch) % 2 == 1) ? 1 : 0;
 
-  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
-    return MAX(2, wisdom_practices(GET_WIS(ch))) + extra;
+  return 2 + MAX(0, ability_mod(ch->real_abils.wis) / 2) + extra;
+}
 
-  return MIN(2, MAX(1, wisdom_practices(GET_WIS(ch)))) + extra;
+/* Mana gained with each level after the first. Half casters get theirs before
+ * they have spells to spend it on, and those who never will get a little. What
+ * levels give depends on the character, not on what they have on. */
+int mana_per_level(struct char_data *ch)
+{
+  int base;
+
+  switch (GET_CLASS(ch)) {
+  case CLASS_MAGIC_USER:
+  case CLASS_CLERIC:
+    base = 10;
+    break;
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
+    base = 5;
+    break;
+  default:
+    base = 2;
+    break;
+  }
+
+  return base + MAX(0, ability_mod(ch->real_abils.intel) + ability_mod(ch->real_abils.wis));
+}
+
+/* Hit points gained on reaching a level, given what the two hit dice came to.
+ * There are no dice at first level. Fighters are a little tougher than anyone
+ * else at every level. */
+static int level_hit_points(struct char_data *ch, int level, int dice)
+{
+  int hp = (level > 1 ? dice : START_HP) + ability_mod(ch->real_abils.con);
+
+  if (GET_CLASS(ch) == CLASS_WARRIOR)
+    hp++;
+
+  return MAX(1, hp);
+}
+
+/* What each level gave before growth last changed. */
+static int old_practices_per_level(struct char_data *ch)
+{
+  int practices = wisdom_practices(ch->real_abils.wis);
+
+  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+    return MAX(2, practices);
+
+  return MIN(2, MAX(1, practices));
+}
+
+/* Bring a character saved before growth last changed up to what their levels
+ * give now: the average of the dice for a mortal, and the most they could show
+ * for an immortal. Feats and spells that add to either total still do.
+ * Practices are only ever added. */
+void recalculate_growth(struct char_data *ch)
+{
+  struct affected_type *af;
+  int level, levels = MIN(GET_LEVEL(ch), LVL_IMMORT - 1), die = hit_die(GET_CLASS(ch));
+  bool immortal = GET_LEVEL(ch) >= LVL_IMMORT;
+  int hp, psp, mana;
+
+  if (IS_NPC(ch) || GET_LEVEL(ch) < 1)
+    return;
+
+  feat_points(ch, &hp, &psp);
+  for (level = 1; level <= levels; level++)
+    hp += level_hit_points(ch, level, immortal ? 2 * die : die + 1);
+  mana = START_MANA + (levels - 1) * mana_per_level(ch);
+
+  for (af = ch->affected; af; af = af->next) {
+    if (af->location == APPLY_HIT)
+      hp += af->modifier;
+    else if (af->location == APPLY_MANA)
+      mana += af->modifier;
+  }
+
+  if (immortal) {
+    hp = MAX(hp, GET_MAX_HIT(ch));
+    mana = MAX(mana, GET_MAX_MANA(ch));
+  } else
+    GET_PRACTICES(ch) += levels * MAX(0,
+        2 + MAX(0, ability_mod(ch->real_abils.wis) / 2) - old_practices_per_level(ch));
+
+  GET_MAX_HIT(ch) = hp;
+  GET_MAX_MANA(ch) = mana;
+  /* Someone who was dying still is. */
+  if (GET_HIT(ch) > 0)
+    GET_HIT(ch) = hp;
+  GET_MANA(ch) = mana;
 }
 
 /* Say what ch has to spend at a guildmaster, if anything. */
@@ -397,62 +481,34 @@ void learn_defenses(struct char_data *ch)
  * class every time they gain a level. */
 void advance_level(struct char_data *ch)
 {
-  int add_hp, add_mana = 0, add_move = 0, i;
-
-  /* A full hit die at first level and a roll after that, plus Constitution. */
-  add_hp = hit_die(GET_CLASS(ch));
-  if (GET_LEVEL(ch) > 1)
-    add_hp = rand_number(1, add_hp);
-  add_hp += ability_mod(GET_CON(ch));
+  int add_move = 0, die = hit_die(GET_CLASS(ch)), i;
 
   switch (GET_CLASS(ch)) {
 
   case CLASS_MAGIC_USER:
-    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
-    add_move = rand_number(0, 2);
-    break;
-
   case CLASS_CLERIC:
-    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
+  case CLASS_PSION:
+  case CLASS_WARLOCK:
     add_move = rand_number(0, 2);
     break;
 
   case CLASS_THIEF:
-    add_mana = 0;
-    add_move = rand_number(1, 3);
-    break;
-
   case CLASS_WARRIOR:
-    add_mana = 0;
+  case CLASS_PALADIN:
+  case CLASS_RANGER:
     add_move = rand_number(1, 3);
-    break;
-
-  case CLASS_PSION:
-  case CLASS_WARLOCK:
-    add_mana = 0;
-    add_move = rand_number(0, 2);
     break;
 
   case CLASS_MONK:
-    add_mana = 0;
     add_move = rand_number(2, 4);
-    break;
-
-  case CLASS_PALADIN:
-  case CLASS_RANGER:
-    /* Nothing until there are spells to spend it on. */
-    add_mana = caster_level(ch) ? rand_number(3, 5) : 0;
-    add_move = rand_number(1, 3);
     break;
   }
 
-  ch->points.max_hit += MAX(1, add_hp);
+  ch->points.max_hit += level_hit_points(ch, GET_LEVEL(ch), dice(2, die));
   ch->points.max_move += MAX(1, add_move);
 
   if (GET_LEVEL(ch) > 1)
-    ch->points.max_mana += add_mana;
+    ch->points.max_mana += mana_per_level(ch);
   GET_MAX_PSP(ch) += psp_per_level(ch);
 
   GET_PRACTICES(ch) += practices_per_level(ch);
@@ -530,6 +586,7 @@ void init_spell_levels(void)
   spell_level(SPELL_BURNING_HANDS, CLASS_MAGIC_USER, 8);
   spell_level(SPELL_LOCATE_OBJECT, CLASS_MAGIC_USER, 9);
   spell_level(SPELL_STRENGTH, CLASS_MAGIC_USER, 9);
+  spell_level(SKILL_CLEAR_MIND, CLASS_MAGIC_USER, 10);
   spell_level(SPELL_SHOCKING_GRASP, CLASS_MAGIC_USER, 11);
   spell_level(SPELL_SLEEP, CLASS_MAGIC_USER, 13);
   spell_level(SPELL_LIGHTNING_BOLT, CLASS_MAGIC_USER, 15);
@@ -559,6 +616,8 @@ void init_spell_levels(void)
   spell_level(SPELL_DETECT_INVIS, CLASS_CLERIC, 9);
   spell_level(SPELL_BLINDNESS, CLASS_CLERIC, 9);
   spell_level(SPELL_STRENGTH, CLASS_CLERIC, 9);
+  spell_level(SPELL_RENEWAL, CLASS_CLERIC, 10);
+  spell_level(SKILL_CLEAR_MIND, CLASS_CLERIC, 10);
   spell_level(SPELL_INFRAVISION, CLASS_CLERIC, 11);
   spell_level(SPELL_PROT_FROM_EVIL, CLASS_CLERIC, 13);
   spell_level(SPELL_POISON, CLASS_CLERIC, 13);
@@ -632,6 +691,7 @@ void init_spell_levels(void)
   spell_level(SPELL_CREATE_WATER, CLASS_PALADIN, 10);
   spell_level(SPELL_PROT_FROM_EVIL, CLASS_PALADIN, 13);
   spell_level(SPELL_STRENGTH, CLASS_PALADIN, 20);
+  spell_level(SPELL_RENEWAL, CLASS_PALADIN, 20);
   spell_level(SPELL_CURE_BLIND, CLASS_PALADIN, 28);
   spell_level(SPELL_REMOVE_POISON, CLASS_PALADIN, 28);
   spell_level(SPELL_DISPEL_MAGIC, CLASS_PALADIN, 28);

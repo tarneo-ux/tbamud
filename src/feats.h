@@ -136,7 +136,10 @@
 #define FEAT_ENERGY_LEGACY          112
 #define FEAT_OPEN_MIND_LEGACY       113
 
-#define NUM_FEATS                   114
+/* The monk's trance */
+#define FEAT_MEDITATE               114
+
+#define NUM_FEATS                   115
 
 /* What a feat is for, which is how lists of them are divided. */
 #define FEAT_TYPE_COMBAT    0
@@ -198,6 +201,7 @@ int bonus_feats_earned(struct char_data *ch);
 int feats_chosen(struct char_data *ch);
 int feats_unspent(struct char_data *ch);
 bool can_choose_feat(struct char_data *ch, int feat, char *why, size_t size);
+void feat_points(struct char_data *ch, int *hp, int *psp);
 void learn_feat(struct char_data *ch, int feat);
 void forget_feat(struct char_data *ch, int feat);
 void feat_requirements(int feat, char *buf, size_t size);

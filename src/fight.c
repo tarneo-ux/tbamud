@@ -303,6 +303,11 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
   if (AFF_FLAGGED(ch, AFF_SLEEP))
     affect_from_char(ch, SPELL_SLEEP);
 
+  /* Someone attacked in a trance is on their feet now, but stays open until
+   * the first blow lands. Anyone who got up earlier left the trance then. */
+  if (!IS_MEDITATING(ch))
+    ch->char_specials.meditating = FALSE;
+
   FIGHTING(ch) = vict;
   GET_POS(ch) = POS_FIGHTING;
   if (is_player_pet(ch))
@@ -984,6 +989,15 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     if (!victim->char_specials.burned)
       send_to_char(victim, "It sears you, and your wounds stop closing!\r\n");
     victim->char_specials.burned = BURNED_ROUNDS;
+  }
+
+  /* A trance leaves a monk open. */
+  if (dam > 0 && ch != victim && victim->char_specials.meditating &&
+      (IS_MEDITATING(victim) || FIGHTING(victim))) {
+    dam *= 2;
+    victim->char_specials.meditating = FALSE;
+    send_to_char(victim, "The blow finds you defenseless, and your trance is broken!\r\n");
+    act("$n's trance is broken!", TRUE, victim, 0, 0, TO_ROOM);
   }
 
   /* Cut damage in half if victim has sanct, to a minimum 1 */

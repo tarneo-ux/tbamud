@@ -808,7 +808,7 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
     send_to_char(ch, "Played: [%dh %dm], Age: [%d], STL[%d]/per[%d]/NSTL[%d]",
             k->player.time.played / 3600, (k->player.time.played % 3600) / 60,
             age(k)->year, GET_PRACTICES(k), learn_rate(GET_INT(k)),
-	    wisdom_practices(GET_WIS(k)));
+	    practices_per_level(k));
     /* Display OLC zone for immorts. */
     if (GET_LEVEL(k) >= LVL_BUILDER) {
       if (GET_OLC_ZONE(k)==AEDIT_PERMISSION)

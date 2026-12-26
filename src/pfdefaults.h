@@ -69,7 +69,8 @@
 #define PFDEF_LASTNEWS          0 
 
 /** Written at the top of every player file. Files from before there were 50
- * mortal levels have no version at all. */
-#define PFILE_VERSION           2
+ * mortal levels have no version at all, and those from before levels gave the
+ * hit points and mana they do now have 2. */
+#define PFILE_VERSION           3
 
 #endif /* _PFDEFAULTS_H_ */

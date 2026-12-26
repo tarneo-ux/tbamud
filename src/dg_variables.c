@@ -957,6 +957,7 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
                 /* allows : Sleeping, Resting, Sitting, Fighting, Standing */
                 if (!strn_cmp(subfield, position_types[i], strlen(subfield))) {
                   GET_POS(c) = i;
+                  c->char_specials.meditating = FALSE;
                   break;
                 }
               }

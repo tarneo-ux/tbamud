@@ -226,6 +226,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "manifest" , "man"     , POS_SITTING , do_manifest , 1, 0 },
   { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
   { "medit"    , "med"     , POS_DEAD    , do_oasis_medit, LVL_BUILDER, 0 },
+  { "meditate" , "medita"  , POS_RESTING , do_meditate , 1, 0 },
   { "metamagic", "metam"   , POS_DEAD    , do_metamagic, 0, SCMD_METAMAGIC },
   { "metapsionic", "metap" , POS_DEAD    , do_metamagic, 0, SCMD_METAPSIONIC },
   { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
