@@ -150,6 +150,7 @@
 #define TYPE_SUFFERING		     399
 
 /* Saving throws */
+#define SAVING_NONE  (-1)	/* The spell cannot be resisted */
 #define SAVING_FORT   0	/* Fortitude: toughness, from Constitution */
 #define SAVING_REFLEX 1	/* Reflex: dodging, from Dexterity */
 #define SAVING_WILL   2	/* Will: mental resistance, from Wisdom */
@@ -286,6 +287,8 @@ const char *skill_name(int num);
 
 /* From magic.c */
 int save_bonus(struct char_data *ch, int type);
+int magic_missile_count(int level);
+
 int spell_save_type(int spellnum);
 int spell_save_dc(struct char_data *ch, int level);
 bool save_roll_succeeds(int roll, int bonus, int dc);
