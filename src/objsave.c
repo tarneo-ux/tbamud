@@ -144,7 +144,7 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
       fprintf(fp, "Aff : %d %d %d\n",
                counter2,
                obj->affected[counter2].location,
-               obj->affected[counter2].modifier
+               FILE_APPLY_MODIFIER(obj->affected[counter2].location, obj->affected[counter2].modifier)
                );
 
   /* Do we have extra descriptions? */
@@ -1443,7 +1443,7 @@ obj_save_data *objsave_parse_objects(FILE *fl)
               t[0], MAX_OBJ_AFFECT - 1, line);
         else {
           temp->affected[t[0]].location = t[1];
-          temp->affected[t[0]].modifier = t[2];
+          temp->affected[t[0]].modifier = FILE_APPLY_MODIFIER(t[1], t[2]);
         }
       }
       break;

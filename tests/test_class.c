@@ -1,7 +1,7 @@
 /**
  * @file test_class.c
  * Unit tests for pure functions in src/class.c:
- *   parse_class, thaco, backstab_mult, level_exp
+ *   parse_class, base_attack_bonus, backstab_mult, level_exp
  */
 
 #include "unity.h"
@@ -57,44 +57,42 @@ void test_parse_class_invalid(void)
 }
 
 /* =========================================================
- * thaco
+ * base_attack_bonus
  * ========================================================= */
 
-void test_thaco_magic_user_level_1(void)
+void test_base_attack_bonus_at_level_1(void)
 {
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_MAGIC_USER, 1));
+    TEST_ASSERT_EQUAL_INT(1, base_attack_bonus(CLASS_WARRIOR, 1));
+    TEST_ASSERT_EQUAL_INT(0, base_attack_bonus(CLASS_CLERIC, 1));
+    TEST_ASSERT_EQUAL_INT(0, base_attack_bonus(CLASS_THIEF, 1));
+    TEST_ASSERT_EQUAL_INT(0, base_attack_bonus(CLASS_MAGIC_USER, 1));
 }
 
-void test_thaco_magic_user_level_10(void)
+void test_base_attack_bonus_at_level_30(void)
 {
-    TEST_ASSERT_EQUAL_INT(17, thaco(CLASS_MAGIC_USER, 10));
+    TEST_ASSERT_EQUAL_INT(21, base_attack_bonus(CLASS_WARRIOR, 30));
+    TEST_ASSERT_EQUAL_INT(18, base_attack_bonus(CLASS_CLERIC, 30));
+    TEST_ASSERT_EQUAL_INT(18, base_attack_bonus(CLASS_THIEF, 30));
+    TEST_ASSERT_EQUAL_INT(15, base_attack_bonus(CLASS_MAGIC_USER, 30));
 }
 
-void test_thaco_cleric_level_1(void)
+/* The planned 50 mortal levels need no new table. */
+void test_base_attack_bonus_extends_to_level_50(void)
 {
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_CLERIC, 1));
+    TEST_ASSERT_EQUAL_INT(34, base_attack_bonus(CLASS_WARRIOR, 50));
+    TEST_ASSERT_EQUAL_INT(30, base_attack_bonus(CLASS_CLERIC, 50));
+    TEST_ASSERT_EQUAL_INT(30, base_attack_bonus(CLASS_THIEF, 50));
+    TEST_ASSERT_EQUAL_INT(25, base_attack_bonus(CLASS_MAGIC_USER, 50));
 }
 
-void test_thaco_warrior_level_1(void)
+void test_base_attack_bonus_never_falls(void)
 {
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_WARRIOR, 1));
-}
+    int class_num, level;
 
-void test_thaco_warrior_level_20(void)
-{
-    TEST_ASSERT_EQUAL_INT(2, thaco(CLASS_WARRIOR, 20));
-}
-
-void test_thaco_warrior_high_level_is_one(void)
-{
-    /* Warriors hit thac0=1 around level 21 and stay there */
-    TEST_ASSERT_EQUAL_INT(1, thaco(CLASS_WARRIOR, 21));
-    TEST_ASSERT_EQUAL_INT(1, thaco(CLASS_WARRIOR, LVL_IMPL));
-}
-
-void test_thaco_thief_level_1(void)
-{
-    TEST_ASSERT_EQUAL_INT(20, thaco(CLASS_THIEF, 1));
+    for (class_num = 0; class_num < NUM_CLASSES; class_num++)
+        for (level = 1; level <= 50; level++)
+            TEST_ASSERT_TRUE(base_attack_bonus(class_num, level) >=
+                             base_attack_bonus(class_num, level - 1));
 }
 
 /* =========================================================
@@ -204,14 +202,11 @@ int main(void)
     RUN_TEST(test_parse_class_uppercase);
     RUN_TEST(test_parse_class_invalid);
 
-    /* thaco */
-    RUN_TEST(test_thaco_magic_user_level_1);
-    RUN_TEST(test_thaco_magic_user_level_10);
-    RUN_TEST(test_thaco_cleric_level_1);
-    RUN_TEST(test_thaco_warrior_level_1);
-    RUN_TEST(test_thaco_warrior_level_20);
-    RUN_TEST(test_thaco_warrior_high_level_is_one);
-    RUN_TEST(test_thaco_thief_level_1);
+    /* base_attack_bonus */
+    RUN_TEST(test_base_attack_bonus_at_level_1);
+    RUN_TEST(test_base_attack_bonus_at_level_30);
+    RUN_TEST(test_base_attack_bonus_extends_to_level_50);
+    RUN_TEST(test_base_attack_bonus_never_falls);
 
     /* backstab_mult */
     RUN_TEST(test_backstab_mult_level_1);

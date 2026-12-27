@@ -179,6 +179,25 @@ add_mud_test(test_improved_edit
 # discarded functions' dependencies before elimination, so it cannot link
 # these targets.
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
+    # The attack roll in fight.c, with section GC to discard the rest of it.
+    add_mud_test(test_combat
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/fight.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/constants.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_combat.c
+    )
+    target_compile_options(test_combat PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_combat APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_combat APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+    if(CRYPT_LIBRARY)
+        target_link_libraries(test_combat PRIVATE ${CRYPT_LIBRARY})
+    endif()
+
     # test_flight.c includes act.movement.c and links act.item.c + interpreter.c
     # with section GC to discard unrelated command handlers.
     add_mud_test(test_flight

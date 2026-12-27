@@ -1160,8 +1160,10 @@ static struct obj_data *Obj_from_store(struct obj_file_elem object, int *locatio
   for(taeller = 0; taeller < AF_ARRAY_MAX; taeller++)
     GET_OBJ_AFFECT(obj)[taeller] = object.bitvector[taeller];
 
-  for (j = 0; j < MAX_OBJ_AFFECT; j++)
+  for (j = 0; j < MAX_OBJ_AFFECT; j++) {
     obj->affected[j] = object.affected[j];
+    obj->affected[j].modifier = FILE_APPLY_MODIFIER(obj->affected[j].location, obj->affected[j].modifier);
+  }
 
   return (obj);
 }

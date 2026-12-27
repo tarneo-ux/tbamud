@@ -1149,7 +1149,7 @@ static int export_mobile_record(mob_vnum mvnum, struct char_data *mob, FILE *fd,
       AFF_FLAGS(mob)[0], AFF_FLAGS(mob)[1],
       AFF_FLAGS(mob)[2], AFF_FLAGS(mob)[3],
       GET_ALIGNMENT(mob),
-      GET_LEVEL(mob), 20 - GET_HITROLL(mob), GET_AC(mob) / 10, GET_HIT(mob),
+      GET_LEVEL(mob), 20 - GET_HITROLL(mob), FILE_ARMOR_POINTS(GET_AC(mob)) / 10, GET_HIT(mob),
       GET_MANA(mob), GET_MOVE(mob), GET_NDD(mob), GET_SDD(mob),
       GET_DAMROLL(mob));
 
@@ -1423,7 +1423,7 @@ static int export_save_objects(zone_rnum zrnum, const struct export_fmt *fmt)
 	  fprintf(obj_file, "A\n"
 		            "%d %d\n",
 		  obj->affected[i].location,
-		  obj->affected[i].modifier);
+		  FILE_APPLY_MODIFIER(obj->affected[i].location, obj->affected[i].modifier));
     }
   }
 

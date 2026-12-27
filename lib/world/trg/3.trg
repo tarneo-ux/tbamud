@@ -280,7 +280,7 @@ Mob Fight - generic kick~
 ~
 * By Fizban of The Builder Academy    tbamud.com 9091
 * Mimics the kick skill.
-eval percent ((10 - (%actor.armor% / 10)) * 2) + %random.101%
+eval percent ((%actor.armor% - 10) * 2) + %random.101%
 if %percent% > %actor.skill(kick)%
   nop %actor.pos(sitting)%
   eval dam %self.level% / 2

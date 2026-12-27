@@ -1186,178 +1186,32 @@ byte saving_throws(int class_num, int type, int level)
   return 100;
 }
 
-/* THAC0 for classes and levels.  (To Hit Armor Class 0) */
-int thaco(int class_num, int level)
+/* Base attack bonus: what class and level add to the d20 attack roll.
+ *
+ * Monster armor class climbs by about 3 points every 5 levels (see
+ * medit_autoroll_stats), so these climb at close to the same pace. That keeps
+ * the gap between the classes inside the range of a d20 at any level, and the
+ * same formulas carry on past the current top level. Two warrior levels in
+ * three give a point, against three in five for clerics and thieves and one in
+ * two for magic users. */
+int base_attack_bonus(int class_num, int level)
 {
+  if (level < 1)
+    return 0;
+
   switch (class_num) {
-  case CLASS_MAGIC_USER:
-    switch (level) {
-    case  0: return 100;
-    case  1: return  20;
-    case  2: return  20;
-    case  3: return  20;
-    case  4: return  19;
-    case  5: return  19;
-    case  6: return  19;
-    case  7: return  18;
-    case  8: return  18;
-    case  9: return  18;
-    case 10: return  17;
-    case 11: return  17;
-    case 12: return  17;
-    case 13: return  16;
-    case 14: return  16;
-    case 15: return  16;
-    case 16: return  15;
-    case 17: return  15;
-    case 18: return  15;
-    case 19: return  14;
-    case 20: return  14;
-    case 21: return  14;
-    case 22: return  13;
-    case 23: return  13;
-    case 24: return  13;
-    case 25: return  12;
-    case 26: return  12;
-    case 27: return  12;
-    case 28: return  11;
-    case 29: return  11;
-    case 30: return  11;
-    case 31: return  10;
-    case 32: return  10;
-    case 33: return  10;
-    case 34: return   9;
-    default:
-      log("SYSERR: Missing level for mage thac0.");
-    }
-  case CLASS_CLERIC:
-    switch (level) {
-    case  0: return 100;
-    case  1: return  20;
-    case  2: return  20;
-    case  3: return  20;
-    case  4: return  18;
-    case  5: return  18;
-    case  6: return  18;
-    case  7: return  16;
-    case  8: return  16;
-    case  9: return  16;
-    case 10: return  14;
-    case 11: return  14;
-    case 12: return  14;
-    case 13: return  12;
-    case 14: return  12;
-    case 15: return  12;
-    case 16: return  10;
-    case 17: return  10;
-    case 18: return  10;
-    case 19: return   8;
-    case 20: return   8;
-    case 21: return   8;
-    case 22: return   6;
-    case 23: return   6;
-    case 24: return   6;
-    case 25: return   4;
-    case 26: return   4;
-    case 27: return   4;
-    case 28: return   2;
-    case 29: return   2;
-    case 30: return   2;
-    case 31: return   1;
-    case 32: return   1;
-    case 33: return   1;
-    case 34: return   1;
-    default:
-      log("SYSERR: Missing level for cleric thac0.");
-    }
-  case CLASS_THIEF:
-    switch (level) {
-    case  0: return 100;
-    case  1: return  20;
-    case  2: return  20;
-    case  3: return  19;
-    case  4: return  19;
-    case  5: return  18;
-    case  6: return  18;
-    case  7: return  17;
-    case  8: return  17;
-    case  9: return  16;
-    case 10: return  16;
-    case 11: return  15;
-    case 12: return  15;
-    case 13: return  14;
-    case 14: return  14;
-    case 15: return  13;
-    case 16: return  13;
-    case 17: return  12;
-    case 18: return  12;
-    case 19: return  11;
-    case 20: return  11;
-    case 21: return  10;
-    case 22: return  10;
-    case 23: return   9;
-    case 24: return   9;
-    case 25: return   8;
-    case 26: return   8;
-    case 27: return   7;
-    case 28: return   7;
-    case 29: return   6;
-    case 30: return   6;
-    case 31: return   5;
-    case 32: return   5;
-    case 33: return   4;
-    case 34: return   4;
-    default:
-      log("SYSERR: Missing level for thief thac0.");
-    }
   case CLASS_WARRIOR:
-    switch (level) {
-    case  0: return 100;
-    case  1: return  20;
-    case  2: return  19;
-    case  3: return  18;
-    case  4: return  17;
-    case  5: return  16;
-    case  6: return  15;
-    case  7: return  14;
-    case  8: return  14;
-    case  9: return  13;
-    case 10: return  12;
-    case 11: return  11;
-    case 12: return  10;
-    case 13: return   9;
-    case 14: return   8;
-    case 15: return   7;
-    case 16: return   6;
-    case 17: return   5;
-    case 18: return   4;
-    case 19: return   3;
-    case 20: return   2;
-    case 21: return   1;
-    case 22: return   1;
-    case 23: return   1;
-    case 24: return   1;
-    case 25: return   1;
-    case 26: return   1;
-    case 27: return   1;
-    case 28: return   1;
-    case 29: return   1;
-    case 30: return   1;
-    case 31: return   1;
-    case 32: return   1;
-    case 33: return   1;
-    case 34: return   1;
-    default:
-      log("SYSERR: Missing level for warrior thac0.");
-    }
+    return 1 + level * 2 / 3;
+  case CLASS_CLERIC:
+  case CLASS_THIEF:
+    return level * 3 / 5;
+  case CLASS_MAGIC_USER:
+    return level / 2;
   default:
-    log("SYSERR: Unknown class in thac0 chart.");
+    log("SYSERR: Unknown class %d in base_attack_bonus.", class_num);
+    return 0;
   }
-
-  /* Will not get there unless something is wrong. */
-  return 100;
 }
-
 
 /* Roll the 6 stats for a character... each stat is made of the sum of the best
  * 3 out of 4 rolls of a 6-sided die.  Each class then decides which priority

@@ -62,7 +62,6 @@ static void group_gain(struct char_data *ch, struct char_data *victim);
 static void solo_gain(struct char_data *ch, struct char_data *victim);
 /** @todo refactor this function name */
 static char *replace_string(const char *str, const char *weapon_singular, const char *weapon_plural);
-static int compute_thaco(struct char_data *ch, struct char_data *vict);
 
 
 #define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_SUFFERING))
@@ -82,14 +81,16 @@ void appear(struct char_data *ch)
 	FALSE, ch, 0, 0, TO_ROOM);
 }
 
+/* The number an attack roll has to reach to hit ch. 10 is unarmored, and
+ * higher is better. */
 int compute_armor_class(struct char_data *ch)
 {
-  int armorclass = GET_AC(ch);
+  int armorclass = GET_AC(ch) / 10;
 
   if (AWAKE(ch))
-    armorclass += dex_app[GET_DEX(ch)].defensive * 10;
+    armorclass += dex_app[GET_DEX(ch)].defensive;
 
-  return (MAX(-100, armorclass));      /* -100 is lowest */
+  return (MAX(0, armorclass));
 }
 
 void update_pos(struct char_data *victim)
@@ -890,29 +891,34 @@ int damage(struct char_data *ch, struct char_data *victim, int dam, int attackty
   return result;
 }
 
-/* Calculate the THAC0 of the attacker. 'victim' currently isn't used but you
- * could use it for special cases like weapons that hit evil creatures easier
- * or a weapon that always misses attacking an animal. */
-static int compute_thaco(struct char_data *ch, struct char_data *victim)
+/* What ch adds to the d20 when attacking. A monster has no class to give it a
+ * base attack bonus: its hitroll is the whole of it. */
+int attack_bonus(struct char_data *ch)
 {
-  int calc_thaco;
+  int bonus = GET_HITROLL(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
 
   if (!IS_NPC(ch))
-    calc_thaco = thaco(GET_CLASS(ch), GET_LEVEL(ch));
-  else		/* THAC0 for monsters is set in the HitRoll */
-    calc_thaco = 20;
-  calc_thaco -= str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
-  calc_thaco -= GET_HITROLL(ch);
-  calc_thaco -= (int) ((GET_INT(ch) - 13) / 1.5);	/* Intelligence helps! */
-  calc_thaco -= (int) ((GET_WIS(ch) - 13) / 1.5);	/* So does wisdom */
+    bonus += base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
 
-  return calc_thaco;
+  return bonus;
+}
+
+/* A natural 1 always misses and a natural 20 always hits. Anything else has to
+ * reach the armor class. */
+bool attack_roll_hits(int roll, int bonus, int armor_class)
+{
+  if (roll == 1)
+    return FALSE;
+  if (roll == 20)
+    return TRUE;
+
+  return roll + bonus >= armor_class;
 }
 
 void hit(struct char_data *ch, struct char_data *victim, int type)
 {
   struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
-  int w_type, victim_ac, calc_thaco, dam, diceroll;
+  int w_type, victim_ac, bonus, dam, diceroll;
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
@@ -937,31 +943,25 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
       w_type = TYPE_HIT;
   }
 
-  /* Calculate chance of hit. Lower THAC0 is better for attacker. */
-  calc_thaco = compute_thaco(ch, victim);
-
-  /* Calculate the raw armor including magic armor.  Lower AC is better for defender. */
-  victim_ac = compute_armor_class(victim) / 10;
+  /* The attack roll is a d20 plus this, and has to reach the armor class. */
+  bonus = attack_bonus(ch);
+  victim_ac = compute_armor_class(victim);
 
   /* roll the die and take your chances... */
   diceroll = rand_number(1, 20);
 
-  /* report for debugging if necessary */
-  if (CONFIG_DEBUG_MODE >= NRM)
-    send_to_char(ch, "\t1Debug:\r\n   \t2Thaco: \t3%d\r\n   \t2AC: \t3%d\r\n   \t2Diceroll: \t3%d\tn\r\n", 
-      calc_thaco, victim_ac, diceroll);
+  /* Someone asleep is always hit. */
+  dam = !AWAKE(victim) || attack_roll_hits(diceroll, bonus, victim_ac);
 
-  /* Decide whether this is a hit or a miss.
-   *  Victim asleep = hit, otherwise:
-   *     1   = Automatic miss.
-   *   2..19 = Checked vs. AC.
-   *    20   = Automatic hit. */
-  if (diceroll == 20 || !AWAKE(victim))
-    dam = TRUE;
-  else if (diceroll == 1)
-    dam = FALSE;
-  else
-    dam = (calc_thaco - diceroll <= victim_ac);
+  /* Show both sides the roll if debugging is on, for judging the numbers. */
+  if (CONFIG_DEBUG_MODE >= NRM) {
+    const char *result = !AWAKE(victim) ? "automatic hit" : dam ? "hit" : "miss";
+
+    send_to_char(ch, "\t2[You roll %d%+d = %d against armor class %d: %s]\tn\r\n",
+      diceroll, bonus, diceroll + bonus, victim_ac, result);
+    send_to_char(victim, "\t3[%s rolls %d%+d = %d against your armor class %d: %s]\tn\r\n",
+      GET_NAME(ch), diceroll, bonus, diceroll + bonus, victim_ac, result);
+  }
 
   if (!dam)
     /* the attacker missed the victim */

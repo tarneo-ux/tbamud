@@ -513,7 +513,7 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   "(%s5%s) HP Addition: %s[%s%5d%s]%s    (%s8%s) DamRoll:      %s[%s%5d%s]%s\r\n"
   "%-*s(range %s%d%s to %s%d%s)\r\n\r\n"
 
-  "(%sA%s) Armor Class: %s[%s%4d%s]%s        (%sD%s) Hitroll:   %s[%s%5d%s]%s\r\n"
+  "(%sA%s) Armor Class: %s[%s%4d%s]%s        (%sD%s) Attack:    %s[%s%5d%s]%s\r\n"
   "(%sB%s) Exp Points:  %s[%s%10d%s]%s  (%sE%s) Alignment: %s[%s%5d%s]%s\r\n"
   "(%sC%s) Gold:        %s[%s%10d%s]%s\r\n\r\n",
       cyn, yel, OLC_NUM(d), cyn, nrm,
@@ -527,7 +527,7 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
       yel, GET_NDD(mob) + GET_DAMROLL(mob), nrm,
       yel, (GET_NDD(mob) * GET_SDD(mob)) + GET_DAMROLL(mob), nrm,
 
-      cyn, nrm, cyn, yel, GET_AC(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_HITROLL(mob), cyn, nrm,
+      cyn, nrm, cyn, yel, GET_AC(mob) / 10, cyn, nrm,   cyn, nrm, cyn, yel, GET_HITROLL(mob), cyn, nrm,
       cyn, nrm, cyn, yel, GET_EXP(mob), cyn, nrm,  cyn, nrm, cyn, yel, GET_ALIGNMENT(mob), cyn, nrm,
       cyn, nrm, cyn, yel, GET_GOLD(mob), cyn, nrm
       );
@@ -1062,7 +1062,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
     return;
 
   case MEDIT_AC:
-    GET_AC(OLC_MOB(d)) = LIMIT(i, -200, 200);
+    GET_AC(OLC_MOB(d)) = LIMIT(i, 0, 60) * 10;
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1253,10 +1253,10 @@ void medit_autoroll_stats(struct descriptor_data *d)
   GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
   GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-5 */
 
-  GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* hitroll 0-10            */
+  GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-11       */
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
   GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
-  GET_AC(OLC_MOB(d))      = (100-(mob_lev*6));   /* AC 94 to -80            */
+  GET_AC(OLC_MOB(d))      = (10+(mob_lev*6+9)/10)*10; /* AC 11 to 31, in armor points */
 
   /* 'Advanced' stats are only rolled if advanced options are enabled */
   if (CONFIG_MEDIT_ADVANCED) {
