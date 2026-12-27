@@ -272,8 +272,8 @@ int use_new_socials = YES;
 
 const char *MENU =
 "\r\n"
-"Welcome to tbaMUD!\r\n"
-"\t(0\t)) Exit from tbaMUD.\r\n"
+"Welcome to Lasting Darklight!\r\n"
+"\t(0\t)) Exit from Lasting Darklight.\r\n"
 "\t(1\t)) Enter the game.\r\n"
 "\t(2\t)) Enter description.\r\n"
 "\t(3\t)) Read the background story.\r\n"
@@ -284,13 +284,13 @@ const char *MENU =
 
 const char *WELC_MESSG =
 "\r\n"
-"Welcome to tbaMUD!  May your visit here be... Enlightening"
+"Welcome to Lasting Darklight!  May your visit here be... Enlightening"
 "\r\n\r\n";
 
 const char *START_MESSG =
-"Welcome.  This is your new tbaMUD character!  You can now earn gold,\r\n"
-"gain experience, find weapons and equipment, and much more -- while\r\n"
-"meeting people from around the world!\r\n";
+"Welcome.  This is your new Lasting Darklight character!  You can now\r\n"
+"earn gold, gain experience, find weapons and equipment, and much more --\r\n"
+"while meeting people from around the world!\r\n";
 
 /* AUTOWIZ OPTIONS */
 /* Should the game automatically create a new wizlist/immlist every time someone

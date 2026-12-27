@@ -839,7 +839,7 @@ Usage: toggle automap on
    Toggle automap on will turn on the automap, which shows a mini-map to the 
 right of the room descriptions. 
    
- -tbaMUD Map System-
+ -Lasting Darklight Map System-
   .-.__--.,--.__.-.
  | @R+@n Up            |                                                      
  | @R-@n Down          |                                                      
@@ -1306,8 +1306,8 @@ return to the living, but only in an undead form.
 #0
 CALENDAR CALENDER MONTHS WEEKS DAYS HOURS 
 
-The tbaMUD calendar consists of 75 seconds per hour, 35 days a month and
-17 months a year.
+The Lasting Darklight calendar consists of 75 seconds per hour, 35 days a
+month and 17 months a year.
 
 Days of the week:
   the Day of the Moon
@@ -1798,7 +1798,8 @@ tbaMUD is currently being developed by: Welcor, Wyld, and Opie.
 #0
 CLASSES
 
-   There are 4 classes on tbaMUD. See the help files on each for details.
+   There are 4 classes on Lasting Darklight. See the help files on each for
+details.
 
 WARRIOR
 MAGIC USER
@@ -3925,8 +3926,8 @@ Gods can see your IP and report abuse to your provider so behave.
 #0
 HOMETOWNS
 
-   Some large MUDs have hometowns to choose from. tbaMUD only has a single mortal
-start room.
+   Some large MUDs have hometowns to choose from. Lasting Darklight only has a
+single mortal start room.
 
 #0
 HOUSE
