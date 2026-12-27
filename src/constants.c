@@ -83,6 +83,8 @@ const char *room_bits[] = {
   "OLC",
   "*",				/* The BFS Mark. */
   "WORLDMAP",
+  "ORE",
+  "HERB",
   "\n"
 };
 

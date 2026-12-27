@@ -472,6 +472,15 @@ following values:
 14) ATRIUM     - DO NOT USE. The door to a house.   /    hcontrol
 15) OLC        - DO NOT USE. Is room modifiable.
 16) *          - DO NOT USE. Breadth-first search mark used by track and hunt.
+17) WORLDMAP   - DO NOT USE. World Map style maps.
+18) ORE        - Veins of ore turn up here. See below.
+19) HERB       - Patches of herbs turn up here. See below.
+
+ORE and HERB rooms share a few veins or patches between them: one for every six
+flagged rooms of a zone, but no fewer than 2 and no more than 8. One in ten turns
+up in another room of the zone that has the right kind of terrain: hills or
+mountains for ore, fields or forest for herbs. The file lib/misc/gathering says
+which tier a zone has. A zone that is not in it goes by its level range.
 
 Sector Type A single number (not a bitvector) defining the type of terrain in 
 the room. Note that this value is not the number of movement points needed but 

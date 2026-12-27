@@ -1,0 +1,276 @@
+#1000
+vein ore copper~
+a copper vein~
+Threads of green-stained copper run through the rock here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+vein ore copper~
+The rock is stained green where the copper meets the air. It looks soft
+enough to work with a pick.
+~
+#1001
+vein ore iron~
+an iron vein~
+A rust-red vein of iron ore runs through the rock here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+vein ore iron~
+The vein is as thick as your arm and as red as old blood. A pick would
+make short work of it.
+~
+#1002
+vein ore cold iron~
+a cold iron vein~
+A dark, frosted vein of cold iron runs through the rock here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+vein ore cold iron~
+The ore is nearly black, and cold enough to sting. Frost gathers along it
+even where the air is warm.
+~
+#1003
+vein ore mithral~
+a mithral vein~
+A bright silver vein of mithral glints in the rock here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+vein ore mithral~
+The vein is as bright as moonlight on water, and very thin. It would take
+a steady hand to get much of it out whole.
+~
+#1004
+vein ore adamantine~
+an adamantine vein~
+A black vein of adamantine cuts through the rock here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+vein ore adamantine~
+The rock around the vein has cracked, but the vein has not. It shines a dull
+green where the light catches it.
+~
+#1010
+patch herbs yarrow~
+a patch of yarrow~
+A patch of white yarrow grows here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+patch herbs yarrow~
+The flat white flower heads sit on tough stems with leaves like feathers.
+Healers put them on wounds to slow the bleeding.
+~
+#1011
+patch herbs feverfew~
+a patch of feverfew~
+A patch of feverfew grows here, covered in small daisies.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+patch herbs feverfew~
+The leaves are yellow-green, and smell sharp and bitter when they are
+bruised.
+~
+#1012
+patch herbs nightshade~
+a patch of nightshade~
+A patch of nightshade grows here, heavy with black berries.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+patch herbs nightshade~
+The berries are glossy and look good to eat. They are not.
+~
+#1013
+patch herbs moonwort~
+a patch of moonwort~
+A patch of silvery moonwort grows here.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+patch herbs moonwort~
+Each leaf is made of small crescents, and all of them are turned toward the
+moon, whether or not it is up.
+~
+#1014
+patch herbs dragonsbane~
+a patch of dragonsbane~
+A patch of dragonsbane grows here, and nothing grows near it.~
+~
+12 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0
+100 0 0 0 0
+E
+patch herbs dragonsbane~
+The hooded purple flowers are streaked with red. The ground around the roots
+is scorched.
+~
+#1020
+lump ore copper~
+a lump of copper ore~
+A lump of green-stained copper ore lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 5 0 0 0
+E
+lump ore copper~
+A smith could smelt the metal out of this.
+~
+#1021
+lump ore iron~
+a lump of iron ore~
+A lump of rust-red iron ore lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 10 0 0 0
+E
+lump ore iron~
+A smith could smelt the metal out of this.
+~
+#1022
+lump ore cold iron~
+a lump of cold iron ore~
+A lump of frosted cold iron ore lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 15 0 0 0
+E
+lump ore cold iron~
+A smith could smelt the metal out of this.
+~
+#1023
+lump ore mithral~
+a lump of mithral ore~
+A lump of bright mithral ore lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 20 0 0 0
+E
+lump ore mithral~
+A smith could smelt the metal out of this.
+~
+#1024
+lump ore adamantine~
+a lump of adamantine ore~
+A lump of black adamantine ore lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 25 0 0 0
+E
+lump ore adamantine~
+A smith could smelt the metal out of this.
+~
+#1030
+bunch herbs yarrow~
+a bunch of yarrow~
+A bunch of cut yarrow lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 5 0 0 0
+E
+bunch herbs yarrow~
+An alchemist would have a use for this.
+~
+#1031
+bunch herbs feverfew~
+a bunch of feverfew~
+A bunch of cut feverfew lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 10 0 0 0
+E
+bunch herbs feverfew~
+An alchemist would have a use for this.
+~
+#1032
+bunch herbs nightshade~
+a bunch of nightshade~
+A bunch of cut nightshade lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 15 0 0 0
+E
+bunch herbs nightshade~
+An alchemist would have a use for this.
+~
+#1033
+bunch herbs moonwort~
+a bunch of moonwort~
+A bunch of cut moonwort lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 20 0 0 0
+E
+bunch herbs moonwort~
+An alchemist would have a use for this.
+~
+#1034
+bunch herbs dragonsbane~
+a bunch of dragonsbane~
+A bunch of cut dragonsbane lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 25 0 0 0
+E
+bunch herbs dragonsbane~
+An alchemist would have a use for this.
+~
+#1090
+pick pickaxe mining~
+a mining pick~
+A mining pick has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+5 10 0 0 0
+E
+pick pickaxe mining~
+The iron head is plain and heavy, with a point at one end. MINE with it
+where you find a vein of ore.
+~
+#1091
+sickle herb~
+a herb sickle~
+A small sickle has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+2 10 0 0 0
+E
+sickle herb~
+The blade is short, curved and very sharp. GATHER with it where you find
+a patch of herbs.
+~
+$~

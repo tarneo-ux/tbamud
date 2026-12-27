@@ -3935,6 +3935,33 @@ me more examples.
 
 Examples: @RTSTAT 13899, 13420@n
 #51
+GATHERING GATHER MINE MINING HERBS ORE ORES VEINS PATCHES SICKLE PICKAXE CRAFTING-MATERIALS
+
+Usage: mine
+       gather
+
+Veins of ore turn up in mines, and patches of herbs in fields and forests. MINE
+works a vein, and needs a pick. GATHER cuts herbs, and needs a sickle. You can
+hold the tool or just carry it. The general store in Midgaard sells both.
+
+You roll a d20 against a number that depends on what you found:
+
+   Levels   Ore          Herbs         You need
+    1 -  9  copper       yarrow            7
+   10 - 19  iron         feverfew         12
+   20 - 29  cold iron    nightshade       17
+   30 - 39  mithral      moonwort         22
+   40 - 50  adamantine   dragonsbane      27
+
+Your strength modifier is added for ore, and your wisdom modifier for herbs. Only
+your own scores count, not what your equipment or spells add. Rangers add 1 more.
+A roll of 1 always fails.
+
+If you succeed, you get 2 to 4 pieces. If you fail, you get 1. Either way the vein
+or patch is used up, and another turns up somewhere else in the area after a while.
+
+See also: BUY, SHOPS
+#0
 GCC
 
 Several people have problems with configuring tbaMUD in cygwin the first
@@ -9769,7 +9796,7 @@ Examples:
 
 See also: STAT, SLIST, ZRESET, SHOW-HOUSES
 #51
-SHOWVNUMS ROOMFLAGS RMFLG REDIT-ROOMFLAGS ROOM_FLAGS REDIT-ROOM-FLAGS ROOM-FLAGS GODROOMS TUNNELS NOMOB NO_MOB PEACEFUL INDOORS NO_TRACK NO-TRACK NO_MAGIC PRIVATE SOUNDPROOF HCRSH ATRIUM REDIT-FLAGS NO-MOBS
+SHOWVNUMS ROOMFLAGS RMFLG REDIT-ROOMFLAGS ROOM_FLAGS REDIT-ROOM-FLAGS ROOM-FLAGS GODROOMS TUNNELS NOMOB NO_MOB PEACEFUL INDOORS NO_TRACK NO-TRACK NO_MAGIC PRIVATE SOUNDPROOF HCRSH ATRIUM REDIT-FLAGS NO-MOBS ROOM-ORE ROOM-HERB
 
 Usage: showvnums
 
@@ -9803,6 +9830,8 @@ The following room flags can be selected:
 15) OLC        - DO NOT USE. Is room modifiable.
 16) *          - DO NOT USE. Breadth-first search mark used by track and hunt.
 17) WORLDMAP   - DO NOT USE. World Map style maps.
+18) ORE        - Veins of ore turn up here. See GATHERING.
+19) HERB       - Patches of herbs turn up here. See GATHERING.
 
 Never set UNUSED or DO NOT USE bits, if you find them anywhere. If you 
 do not know what a flag does, DO NOT SET IT!

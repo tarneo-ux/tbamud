@@ -536,7 +536,7 @@ darkness might have given you a clue.  To your north a wooden door with a
 sturdy lock blocks your exit, while you may descend into the mines by going
 down.  A large crane has a very large basket hanging from it over the hole here.
 ~
-236 8 0 0 0 5
+236 131080 0 0 0 5
 D0
 A wooden door, almost always closed to keep the noise from the mines in.
 ~
@@ -1611,7 +1611,7 @@ large wooden bracers, probably made from oak, support the mountain walls,
 making the journey downwards safe from falling stone.  You may continue up or
 down the ladder.
 ~
-236 265 0 0 0 0
+236 131337 0 0 0 0
 D4
 The ladder leads to the mine entrance.
 ~
@@ -1630,7 +1630,7 @@ past you into the mine.  Always when one goes down, another goes up, past you.
 You stare downwards, hoping to make out some sort of bottom below you.  You
 have no such luck.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D4
 A ladder stretches upwards toward the dwarven city..
 ~
@@ -1649,7 +1649,7 @@ see nothing but darkness, and looking down, nothing more can be seen.  It seems
 the ladders aren't so used anymore, since the baskets that are lowered into the
 mine can carry more than just gold and rocks.
 ~
-236 841 0 0 0 5
+236 131913 0 0 0 5
 D4
 The seemingly endless ladder continues.
 ~
@@ -1671,7 +1671,7 @@ certain there is a long walk to get to the top of this ladder.  But a very
 brief fall to the bottom.  Baskets pass you by sometimes, some with metals,
 others with people in them.
 ~
-236 841 0 0 0 5
+236 131913 0 0 0 5
 D4
 The seemingly endless ladder leads up into the unknown.
 ~
@@ -1692,7 +1692,7 @@ can't avoid when mining after precious metals.  A ragged opening in the
 northern wall leads into the darkness of the mines.  An extremely large basket
 is hanging from a rope through the opening in the ceiling.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D0
 The mine continues.
 ~
@@ -1719,7 +1719,7 @@ you'd die if you fell in.  A small shelf along the east wall lets you walk
 past it, but walk carefully.  The slightest slip would cost you your life.
 You may also go south from here.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D0
 You may be able to cross the pit to the north by walking along the eastern
 wall.  But be careful - a fall into the darkness would surely kill you.
@@ -1739,7 +1739,7 @@ deep pit.  You walk very close to the east wall, to avoid tripping and falling
 into the pit.  While you can't see the bottom of the pit you are certain that
 certain death awaits you in the depths.  The ledge continues north and south.
 ~
-236 265 0 0 0 5
+236 131337 0 0 0 5
 D0
 A mine tunnel has been dug into the side of the pit wall. You may enter it here.
 ~
@@ -1765,7 +1765,7 @@ as you can see, the dwarves has struck another vein of ore, leading east from
 here.  The original tunnel continues north and south from here, while a side
 tunnel branches off, following the new vein eastwards.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D0
 The mine tunnel continues.
 ~
@@ -1790,7 +1790,7 @@ bracers made from solid oak.  The face of the rock bears the markings of many a
 pick, and the mine continues northward, following the vein deeper into the
 mountain.  You may go south too, but tread carefully.
 ~
-236 265 0 0 0 5
+236 131337 0 0 0 5
 D0
 The mine tunnel continues.
 ~
@@ -1809,7 +1809,7 @@ vertical stripe at about chest height.  Various mining tools and drills suggest
 you've just arrived at a bad time, seeing no one mining the ore.  The tunnel
 continues south from here.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D2
 The mine tunnel continues.
 ~
@@ -1823,7 +1823,7 @@ Also it twists and turns to follow the ore vein.  The reddish-brown and silvery
 white color on the walls suggest an ore with both titanium and iron.  The
 tunnel continue south and west from here you see the main tunnel.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D2
 The side tunnel leads into total darkness.
 ~
@@ -1842,7 +1842,7 @@ tunnel is unsupported and you feel a little unsafe, considering the chance of a
 cave-in.  All over the mine floor large rocksa have been left where they fell,
 and you feel moreare about to fall down.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D0
 The side tunnel leads towards the main mine tunnel here.
 ~
@@ -1869,7 +1869,7 @@ bell has been connected to the small pile of ore that's stacked here.  You
 immidiately realize that as soon as you touch the pile, the miners will be on
 your neck.  The tunnel leads north from here.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D0
 The tunnel leads north from here.
 ~
@@ -1883,7 +1883,7 @@ you saw at the armorers stall in the trade halls.  The ore is so fine you can
 actually see the glimmer of iron, not just the reddish lump you see everywhere
 else.  The tunnel leads west from here.
 ~
-236 9 0 0 0 5
+236 131081 0 0 0 5
 D3
 The tunnel leads west from here.
 ~
@@ -1922,7 +1922,7 @@ At the end of the tunnel~
 have nowhere to go except back through the tunnel.  The only other option is to
 jump...
 ~
-236 64 0 0 0 5
+236 131136 0 0 0 5
 D2
 A small tunnel opens up in the side of the mountain.  The walls are perfectly
 smooth and a strong draft at the entrance makes you onder where it all goes.
