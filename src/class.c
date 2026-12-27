@@ -111,10 +111,10 @@ bitvector_t find_class_bitvector(const char *arg)
  * is allowed per practice -- in other words, if the random die throw comes
  * out below this number, the gain will be set up to this number.
  *
- * The fourth line simply sets whether the character knows 'spells' or 'skills'.
- * This does not affect anything except the message given to the character when
- * trying to practice (i.e. "You know of the following spells" vs. "You know of
- * the following skills" */
+ * Only skills are practiced. A spell is learned once, so none of these apply.
+ *
+ * The fourth line sets whether the class learns 'spells' as well as skills, for
+ * the messages given to the character when trying to practice. */
 
 #define SPELL	0
 #define SKILL	1
@@ -126,9 +126,9 @@ bitvector_t find_class_bitvector(const char *arg)
 
 int prac_params[4][NUM_CLASSES] = {
   /* MAG	CLE	THE	WAR */
-  { 95,		95,	85,	80	},	/* learned level */
-  { 100,	100,	12,	12	},	/* max per practice */
-  { 25,		25,	0,	0	},	/* min per practice */
+  { 75,		75,	85,	80	},	/* learned level */
+  { 15,		15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15	},	/* min per practice */
   { SPELL,	SPELL,	SKILL,	SKILL	},	/* prac name */
 };
 
@@ -334,17 +334,16 @@ void do_start(struct char_data *ch)
     SET_BIT_AR(PLR_FLAGS(ch), PLR_SITEOK);
 }
 
-/* Practice sessions gained on reaching a new level. Wisdom sets the figure and
- * the class bounds it: a caster never gains fewer than two, and everyone else
- * gains one or two however wise they are, so wisdom past 12 buys a warrior
- * nothing. Exposed so that anything reporting the number to a player reports
+/* Practice sessions gained on reaching a new level. Thieves and warriors have
+ * the long skill lists, and gain three however wise they are. Casters gain what
+ * their wisdom gives, but never fewer than two. Exposed so that anything reporting the number to a player reports
  * what levelling will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
   if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
     return MAX(2, wis_app[GET_WIS(ch)].bonus);
 
-  return MIN(2, MAX(1, wis_app[GET_WIS(ch)].bonus));
+  return 3;
 }
 
 /* This function controls the change to maxmove, maxmana, and maxhp for each
@@ -450,6 +449,7 @@ void init_spell_levels(void)
   spell_level(SPELL_MAGIC_MISSILE, CLASS_MAGIC_USER, 1);
   spell_level(SPELL_DETECT_INVIS, CLASS_MAGIC_USER, 2);
   spell_level(SPELL_DETECT_MAGIC, CLASS_MAGIC_USER, 2);
+  spell_level(SKILL_MEDITATION, CLASS_MAGIC_USER, 3);
   spell_level(SPELL_CHILL_TOUCH, CLASS_MAGIC_USER, 3);
   spell_level(SPELL_INFRAVISION, CLASS_MAGIC_USER, 3);
   spell_level(SPELL_INVISIBLE, CLASS_MAGIC_USER, 4);
@@ -458,6 +458,7 @@ void init_spell_levels(void)
   spell_level(SPELL_LOCATE_OBJECT, CLASS_MAGIC_USER, 6);
   spell_level(SPELL_STRENGTH, CLASS_MAGIC_USER, 6);
   spell_level(SPELL_SHOCKING_GRASP, CLASS_MAGIC_USER, 7);
+  spell_level(SKILL_BANDAGE, CLASS_MAGIC_USER, 8);
   spell_level(SPELL_SLEEP, CLASS_MAGIC_USER, 8);
   spell_level(SPELL_SCORCHING_RAY, CLASS_MAGIC_USER, 8);
   spell_level(SPELL_LIGHTNING_BOLT, CLASS_MAGIC_USER, 9);
@@ -480,9 +481,11 @@ void init_spell_levels(void)
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
   spell_level(SPELL_ARMOR, CLASS_CLERIC, 1);
+  spell_level(SKILL_BANDAGE, CLASS_CLERIC, 2);
   spell_level(SPELL_CREATE_FOOD, CLASS_CLERIC, 2);
   spell_level(SPELL_CREATE_WATER, CLASS_CLERIC, 2);
   spell_level(SPELL_DETECT_POISON, CLASS_CLERIC, 3);
+  spell_level(SKILL_MEDITATION, CLASS_CLERIC, 4);
   spell_level(SPELL_DETECT_ALIGN, CLASS_CLERIC, 4);
   spell_level(SPELL_CURE_BLIND, CLASS_CLERIC, 4);
   spell_level(SPELL_BLESS, CLASS_CLERIC, 5);
@@ -520,6 +523,7 @@ void init_spell_levels(void)
   spell_level(SKILL_STEAL, CLASS_THIEF, 4);
   spell_level(SKILL_HIDE, CLASS_THIEF, 5);
   spell_level(SKILL_TRACK, CLASS_THIEF, 6);
+  spell_level(SKILL_BANDAGE, CLASS_THIEF, 9);
 
   /* WARRIORS */
   spell_level(SKILL_KICK, CLASS_WARRIOR, 1);

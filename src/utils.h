@@ -887,6 +887,10 @@ do                                                              \
     CAN_SEE_OBJ((ch),(obj)))
 
 /** If vict can see ch, return ch name, else return "someone". */
+/** TRUE if ch is meditating. Getting up for any reason ends it, so the position
+ * counts as well as the mark. */
+#define IS_MEDITATING(ch) ((ch)->char_specials.meditating && GET_POS(ch) == POS_RESTING)
+
 #define PERS(ch, vict)   (CAN_SEE(vict, ch) ? GET_NAME(ch) : (GET_LEVEL(ch) > LVL_IMMORT ? "an immortal" : "someone"))
 
 /** If vict can see obj, return obj short description, else return

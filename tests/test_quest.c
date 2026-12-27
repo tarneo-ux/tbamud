@@ -1571,7 +1571,7 @@ static void test_bandaging_a_captive_left_dying_finishes_the_rescue(void)
   assert_not_rescued(holder);
 
   do_bandage(holder, arg, 0, 0);
-  TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(captive));
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(captive));
   assert_rescued(holder);
 }
 
@@ -1625,7 +1625,7 @@ static void test_bandaging_a_dying_pet_finishes_nothing(void)
   SET_SKILL(holder, SKILL_BANDAGE, 101);
   give_quest(holder, Q_RESCUE);
   do_bandage(holder, arg, 0, 0);
-  TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(pet));
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(pet));
   assert_not_rescued(holder);
 }
 
@@ -1685,7 +1685,7 @@ static void treat_the_same_captive_twice(struct char_data *holder,
   update_pos(captive);
   SET_SKILL(holder, SKILL_BANDAGE, 101);
   do_bandage(holder, arg, 0, 0);
-  TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(captive));
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(captive));
 }
 
 static void test_repeated_treatment_does_not_spend_multi_target_goals(void)
@@ -1770,7 +1770,7 @@ static void test_bandaging_the_captive_in_an_already_clear_room_completes_the_re
   SET_SKILL(holder, SKILL_BANDAGE, 101);
   give_quest(holder, Q_RESCUE);
   do_bandage(holder, arg, 0, 0);
-  TEST_ASSERT_EQUAL_INT(POS_STUNNED, GET_POS(captive));
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(captive));
   assert_rescued(holder);
 }
 
@@ -2598,6 +2598,131 @@ static void test_a_groupmates_bandage_finishes_the_rescue(void)
 
   do_bandage(medic, arg, 0, 0);
   assert_rescued(holder);
+}
+
+/* Someone hurt but not dying, with a medic whose roll never fails. */
+static struct char_data *new_medic(void)
+{
+  struct char_data *medic = new_player(CELL);
+
+  SET_SKILL(medic, SKILL_BANDAGE, 101);
+  GET_LEVEL(medic) = 10;
+  return medic;
+}
+
+static struct char_data *new_patient(int hit)
+{
+  static char name[] = "patient";
+  struct char_data *patient = new_mob(CAPTIVE, CELL);
+
+  patient->player.name = name;
+  GET_MAX_HIT(patient) = 100;
+  GET_HIT(patient) = hit;
+  update_pos(patient);
+  return patient;
+}
+
+static void test_a_bandage_heals_once_a_minute(void)
+{
+  char arg[] = "patient";
+  struct char_data *medic = new_medic();
+  struct char_data *patient = new_patient(20);
+  int healed;
+
+  do_bandage(medic, arg, 0, 0);
+  healed = GET_HIT(patient);
+  TEST_ASSERT_INT_WITHIN(4, 34, healed);  /* 20 + 1d8 + 10; 31 to 38 */
+
+  do_bandage(medic, arg, 0, 0);
+  TEST_ASSERT_EQUAL_INT(healed, GET_HIT(patient));
+
+  patient->char_specials.bandaged -= 60;
+  do_bandage(medic, arg, 0, 0);
+  TEST_ASSERT_GREATER_THAN_INT(healed, GET_HIT(patient));
+}
+
+static void test_a_bandage_heals_the_dying_from_zero(void)
+{
+  char arg[] = "patient";
+  struct char_data *medic = new_medic();
+  struct char_data *patient = new_patient(-8);
+
+  do_bandage(medic, arg, 0, 0);
+  TEST_ASSERT_INT_WITHIN(4, 14, GET_HIT(patient));  /* 0 + 1d8 + 10 */
+  TEST_ASSERT_EQUAL_INT(POS_STANDING, GET_POS(patient));
+
+  /* Dying again within the minute: back to 0, and no further. */
+  GET_HIT(patient) = -8;
+  update_pos(patient);
+  do_bandage(medic, arg, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, GET_HIT(patient));
+}
+
+static void test_a_bandage_never_heals_past_the_maximum(void)
+{
+  char arg[] = "patient";
+  struct char_data *medic = new_medic();
+  struct char_data *patient = new_patient(99);
+
+  do_bandage(medic, arg, 0, 0);
+  TEST_ASSERT_EQUAL_INT(100, GET_HIT(patient));
+}
+
+static void test_a_failed_bandage_only_hurts_the_dying(void)
+{
+  char arg[] = "patient";
+  struct char_data *medic = new_medic();
+  struct char_data *patient = new_patient(20);
+  int i;
+
+  for (i = 0; i < 50; i++) {
+    SET_SKILL(medic, SKILL_BANDAGE, 1);
+    do_bandage(medic, arg, 0, 0);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(20, GET_HIT(patient));
+  }
+}
+
+static void test_wounds_hurt_players_where_player_killing_is_off(void)
+{
+  struct char_data *patient = new_player(CELL);
+
+  CONFIG_PK_SETTING = CONFIG_PK_OFF;
+  GET_MAX_HIT(patient) = 100;
+  GET_HIT(patient) = -5;
+  update_pos(patient);
+  damage(patient, patient, 2, TYPE_SUFFERING);
+  TEST_ASSERT_EQUAL_INT(-7, GET_HIT(patient));
+}
+
+static void test_meditating_lasts_until_the_rest_ends(void)
+{
+  struct char_data *thinker = new_player(CELL);
+
+  SET_SKILL(thinker, SKILL_MEDITATION, 101);
+  do_meditate(thinker, "", 0, 0);
+  TEST_ASSERT_TRUE(IS_MEDITATING(thinker));
+  TEST_ASSERT_EQUAL_INT(POS_RESTING, GET_POS(thinker));
+
+  /* Getting up ends it, and plain rest does not bring it back. */
+  do_stand(thinker, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(thinker));
+  do_rest(thinker, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(thinker));
+}
+
+static void test_an_attack_ends_meditation(void)
+{
+  struct char_data *thinker = new_player(CELL);
+  struct char_data *guard = new_mob(GUARD, CELL);
+
+  SET_SKILL(thinker, SKILL_MEDITATION, 101);
+  do_meditate(thinker, "", 0, 0);
+  set_fighting(thinker, guard);
+  TEST_ASSERT_FALSE(IS_MEDITATING(thinker));
+
+  do_meditate(thinker, "", 0, 0);
+  TEST_ASSERT_FALSE(IS_MEDITATING(thinker));
+  stop_fighting(thinker);
 }
 
 static void test_a_groupmates_heal_does_not_reward_a_dead_holder(void)
@@ -3603,6 +3728,13 @@ int main(void)
   RUN_TEST(test_a_groupmates_earthquake_must_spare_the_captive);
   RUN_TEST(test_a_groupmates_heal_finishes_the_rescue);
   RUN_TEST(test_a_groupmates_bandage_finishes_the_rescue);
+  RUN_TEST(test_a_bandage_heals_once_a_minute);
+  RUN_TEST(test_a_bandage_heals_the_dying_from_zero);
+  RUN_TEST(test_a_bandage_never_heals_past_the_maximum);
+  RUN_TEST(test_a_failed_bandage_only_hurts_the_dying);
+  RUN_TEST(test_wounds_hurt_players_where_player_killing_is_off);
+  RUN_TEST(test_meditating_lasts_until_the_rest_ends);
+  RUN_TEST(test_an_attack_ends_meditation);
   RUN_TEST(test_a_groupmates_heal_does_not_reward_a_dead_holder);
   RUN_TEST(test_a_heal_from_another_room_credits_nobody);
   RUN_TEST(test_a_healer_in_dead_position_cannot_rescue_for_a_living_groupmate);

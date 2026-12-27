@@ -923,6 +923,23 @@ have practiced backstab at your guild.  You can always backstab sleeping
 people.
 
 #0
+BANDAGE BANDAGING WOUNDS FIRST-AID
+
+Usage: bandage <self | person>
+
+Heals 1d8 hit points plus your level, for yourself or someone else in the room.
+You have to be standing, and neither of you can be fighting.  The same person
+can be healed this way once a minute.
+
+Someone dying is brought back to 0 hit points first, and then healed.  You can
+bring the dying back to 0 at any time, even in the middle of their fight.  Be
+careful: a failed attempt costs them 2 hit points.
+
+Clerics learn to bandage at level 2, warriors at 7, magic users at 8 and
+thieves at 9.
+
+See also: PRACTICE, SKILLS, HEALING
+#0
 BALANCE BALANCING
 
    "Game Balance" is a term that brings a different thing to mind for every
@@ -1829,7 +1846,8 @@ blessing and healing, though it is possible to learn more violent spells.
 
 You learn each spell once, from a guildmaster, a scroll or a book.
 
-See @RHELP SPELLS@n for a list of spells available.
+See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
+skills.
 
 See also: LEARN, STUDY, SPELLS
 #0
@@ -4953,7 +4971,8 @@ control the nature, and can therefore not bless and such.
 
 You learn each spell once, from a guildmaster, a scroll or a book.
 
-See @RHELP SPELLS@n for a list of spells available.
+See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
+skills.
 
 See also: LEARN, STUDY, SPELLS
 #0
@@ -4985,9 +5004,10 @@ MANA
 
 Mana is used when casting spells.  You must have a certain amount of mana
 in order to cast any particular spell.  If you do not have enough mana to
-cast the spell you must rest until you gain enough points to cast.
+cast the spell you must rest until you gain enough points to cast.  Sleeping is
+faster than resting, and meditating is faster still.
 
-See also: SPELLS
+See also: SPELLS, MEDITATE
 #0
 MAXLOADED MAX-LOADED ZEDIT-MAXLOADED ZEDIT-MISTAKES 
 
@@ -5009,6 +5029,18 @@ Kobolds.  An object in a players rent file does not count as in the game.
 
 See also: DEPENDENT, ZEDIT-MENU, ZEDIT-ADVANCED
 #31
+MEDITATE MEDITATION
+
+Usage: meditate
+
+You rest and clear your mind.  While you meditate, mana comes back twice as fast
+as it does when you rest.  Getting up, being attacked or being moved ends it.  If
+you can't clear your mind, you just rest, and can try again.
+
+Magic users learn meditation at level 3 and clerics at level 4.
+
+See also: REST, MANA, PRACTICE, SKILLS
+#0
 MEDIT MOBILES MOBS MCREATE MOBCREATE CREATE-MOBILE BUILD-MOBILE MOB-CREATE MOBEDIT
 
    Mob is short for mobile and are what we call our monsters.
@@ -6963,11 +6995,14 @@ Spells: Magic users and clerics learn a spell once and then know it for good.
         A guildmaster charges 50 gold coins for each level of the spell.
         Spells of level 1 are free.  You can also learn a spell from a scroll
         or a book.  See @RHELP STUDY@n.
-Skills: Thieves and warriors get better at a skill by practicing it.  Each
-        practice uses up one practice session, which you earn by gaining
-        levels.
+Skills: Every class has skills, and gets better at one by practicing it.  Each
+        practice uses up one practice session and adds 15%.  Thieves and
+        warriors earn three sessions a level.  Magic users and clerics earn
+        two or more, depending on their wisdom.
+        A skill can fail, and its percentage is the chance that it works.
+        Thieves can reach 85%, warriors 80%, and magic users and clerics 75%.
 
-If you type practice or learn on its own, you will get a list of the spells or
+If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
 what it costs.  For a skill it shows how good you are.
 
@@ -9023,15 +9058,20 @@ Room Example: @RGOTO 7318@n, @RLOOK SIGN@n.
 #31
 SKILLS
 
-| Warrior       level |   Thief            level |
---------------------------------------------------
-| Kick            1   |   Sneak              1   |
-| Rescue          3   |   Pick Lock          2   |
-| Track           9   |   Backstab           3   |
-| Bash           12   |   Steal              4   |
-| Whirlwind      16   |   Hide               5   |
-|                     |   Track              6   |
---------------------------------------------------
+| Magic user   level | Cleric       level | Thief        level | Warrior      level |
+-------------------------------------------------------------------------------------
+| Meditation     3   | Bandage        2   | Sneak          1   | Kick           1   |
+| Bandage        8   | Meditation     4   | Pick lock      2   | Rescue         3   |
+|                    |                    | Backstab       3   | Bandage        7   |
+|                    |                    | Steal          4   | Track          9   |
+|                    |                    | Hide           5   | Bash          12   |
+|                    |                    | Track          6   | Whirlwind     16   |
+|                    |                    | Bandage        9   |                    |
+-------------------------------------------------------------------------------------
+
+Practice your skills with a guildmaster to get better at them.
+
+See also: PRACTICE, SPELLS
 
 #0
 SKILLSET SETSKILL
@@ -10504,7 +10544,8 @@ qualities can come in handy in many situations, such as picking locks.
 
 You can improve you skills by using the practice command.
 
-Skills available to thieves: sneak, hide, steal, backstab, pick lock, track
+Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
+bandage
 
 See the help on each skill for more information.
 
@@ -12750,7 +12791,8 @@ ability to use magic of any sort.
 
 You can improve your skills by using the practice command.
 
-Skills available to warriors: kick, rescue, track, bash
+Skills available to warriors: kick, rescue, bandage, track, bash,
+whirlwind
 
 See also: PRACTICE
 #0

@@ -82,7 +82,7 @@ static const char *how_good(int percent)
 }
 
 static const char *prac_types[] = {
-  "spell",
+  "spell or skill",
   "skill"
 };
 
@@ -98,8 +98,8 @@ static const char *prac_types[] = {
 #define SPLSKL(ch) (prac_types[prac_params[PRAC_TYPE][(int)GET_CLASS(ch)]])
 
 /* How far one practice session moves a skill, in percentage points.
- * Intelligence sets the figure and the class bounds it: a warrior gains twelve
- * however clever he is, and a caster twenty-five however dull. Exposed so that
+ * Intelligence sets the figure and the class bounds it. The bounds are the same
+ * number for every class now, so intelligence makes no difference. Exposed so that
  * anything reporting the number to a player reports what practising will
  * actually give them. */
 int practice_gain_percent(struct char_data *ch)
@@ -123,31 +123,48 @@ static void describe_skill(struct char_data *ch, int num, char *buf, size_t size
     snprintf(buf, size, " (not learned, free)");
 }
 
-void list_skills(struct char_data *ch)
+/* Add the spells or the skills open to ch to a list. Returns its new length,
+ * which is size if it did not all fit. */
+static size_t list_known(struct char_data *ch, bool spells, char *buf, size_t len, size_t size)
 {
-  const char *overflow = "\r\n**OVERFLOW**\r\n";
   int i, sortpos, ret;
-  size_t len = 0;
-  char buf2[MAX_STRING_LENGTH], state[64];
-
-  /* Practice sessions only improve skills, so a caster is not told of them. */
-  if (prac_params[PRAC_TYPE][(int)GET_CLASS(ch)] == PRAC_TYPE_SPELL)
-    len = snprintf(buf2, sizeof(buf2), "Your class can learn these spells at your level:\r\n");
-  else
-    len = snprintf(buf2, sizeof(buf2), "You have %d practice session%s remaining.\r\n"
-	"You know of the following %ss:\r\n", GET_PRACTICES(ch),
-	GET_PRACTICES(ch) == 1 ? "" : "s", SPLSKL(ch));
+  char state[64];
 
   for (sortpos = 1; sortpos <= MAX_SKILLS; sortpos++) {
     i = spell_sort_info[sortpos];
-    if (GET_LEVEL(ch) >= spell_info[i].min_level[(int) GET_CLASS(ch)]) {
-      describe_skill(ch, i, state, sizeof(state));
-      ret = snprintf(buf2 + len, sizeof(buf2) - len, "%-20s %s\r\n", spell_info[i].name, state);
-      if (ret < 0 || len + ret >= sizeof(buf2))
-        break;
-      len += ret;
-    }
+    if (is_spell(i) != spells || GET_LEVEL(ch) < spell_info[i].min_level[(int) GET_CLASS(ch)])
+      continue;
+    describe_skill(ch, i, state, sizeof(state));
+    ret = snprintf(buf + len, size - len, "%-20s %s\r\n", spell_info[i].name, state);
+    if (ret < 0 || len + ret >= size)
+      return size;
+    len += ret;
   }
+  return len;
+}
+
+void list_skills(struct char_data *ch)
+{
+  const char *overflow = "\r\n**OVERFLOW**\r\n";
+  size_t len, start;
+  char buf2[MAX_STRING_LENGTH];
+
+  /* Skills come first: a caster's spells can fill more than one page. */
+  start = snprintf(buf2, sizeof(buf2), "You have %d practice session%s remaining.\r\n"
+	"You know of the following skills:\r\n", GET_PRACTICES(ch),
+	GET_PRACTICES(ch) == 1 ? "" : "s");
+  len = list_known(ch, FALSE, buf2, start, sizeof(buf2));
+  if (len == start)
+    len += snprintf(buf2 + len, sizeof(buf2) - len, "None yet.\r\n");
+
+  if (prac_params[PRAC_TYPE][(int)GET_CLASS(ch)] == PRAC_TYPE_SPELL) {
+    if (len < sizeof(buf2))
+      len += snprintf(buf2 + len, sizeof(buf2) - len,
+	"\r\nYour class can learn these spells at your level:\r\n");
+    if (len < sizeof(buf2))
+      len = list_known(ch, TRUE, buf2, len, sizeof(buf2));
+  }
+
   if (len >= sizeof(buf2))
     strcpy(buf2 + sizeof(buf2) - strlen(overflow) - 1, overflow); /* strcpy: OK */
 

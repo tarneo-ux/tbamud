@@ -79,6 +79,8 @@ int mana_gain(struct char_data *ch)
       break;
     case POS_RESTING:
       gain += (gain / 2);	/* Divide by 2 */
+      if (IS_MEDITATING(ch))
+        gain *= 2;
       break;
     case POS_SITTING:
       gain += (gain / 4);	/* Divide by 4 */

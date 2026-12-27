@@ -144,6 +144,10 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
   if (IS_NPC(ch) || IS_NPC(victim))
     return true;
 
+  /* Bleeding, poison and the like are damage from the victim's own hand. */
+  if (ch == victim)
+    return true;
+
   if (CONFIG_PK_SETTING == CONFIG_PK_OFF)
     return false;
 
@@ -176,6 +180,9 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 
   if (AFF_FLAGGED(ch, AFF_SLEEP))
     affect_from_char(ch, SPELL_SLEEP);
+
+  if (IS_MEDITATING(ch))
+    send_to_char(ch, "Your meditation is broken!\r\n");
 
   FIGHTING(ch) = vict;
   GET_POS(ch) = POS_FIGHTING;

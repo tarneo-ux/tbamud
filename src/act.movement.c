@@ -870,6 +870,11 @@ ACMD(do_sit)
 
 ACMD(do_rest)
 {
+  bool was_meditating = IS_MEDITATING(ch);
+
+  /* Plain rest, whatever it was before. */
+  ch->char_specials.meditating = FALSE;
+
   switch (GET_POS(ch)) {
   case POS_STANDING:
     send_to_char(ch, "You sit down and rest your tired bones.\r\n");
@@ -882,7 +887,10 @@ ACMD(do_rest)
     GET_POS(ch) = POS_RESTING;
     break;
   case POS_RESTING:
-    send_to_char(ch, "You are already resting.\r\n");
+    if (was_meditating)
+      send_to_char(ch, "You stop meditating, and just rest.\r\n");
+    else
+      send_to_char(ch, "You are already resting.\r\n");
     break;
   case POS_SLEEPING:
     send_to_char(ch, "You have to wake up first.\r\n");
@@ -896,6 +904,38 @@ ACMD(do_rest)
     GET_POS(ch) = POS_RESTING;
     break;
   }
+}
+
+/* Rest that brings mana back twice as fast, until something interrupts it. */
+ACMD(do_meditate)
+{
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_MEDITATION)) {
+    send_to_char(ch, "You have no idea how to do that.\r\n");
+    return;
+  }
+  if (IS_MEDITATING(ch)) {
+    send_to_char(ch, "You are already meditating.\r\n");
+    return;
+  }
+  if (GET_POS(ch) == POS_FIGHTING || FIGHTING(ch)) {
+    send_to_char(ch, "Meditate while fighting?  Are you MAD?\r\n");
+    return;
+  }
+
+  if (GET_POS(ch) != POS_RESTING)
+    do_rest(ch, "", 0, 0);
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_MEDITATION)) {
+    send_to_char(ch, "You can't clear your mind.  You could try again.\r\n");
+    return;
+  }
+
+  ch->char_specials.meditating = TRUE;
+  send_to_char(ch, "You clear your mind and begin to meditate.\r\n");
+  act("$n closes $s eyes and begins to meditate.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
 ACMD(do_sleep)
