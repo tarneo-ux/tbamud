@@ -1015,29 +1015,37 @@ SPECIAL(shop_keeper)
   return (FALSE);
 }
 
-int ok_damage_shopkeeper(struct char_data *ch, struct char_data *victim)
+/* Whether victim is a shopkeeper nobody may attack. */
+bool shopkeeper_is_protected(struct char_data *victim)
 {
   int sindex;
 
   if (!IS_MOB(victim) || mob_index[GET_MOB_RNUM(victim)].func != shop_keeper)
-    return (TRUE);
+    return (FALSE);
 
   /* Prevent "invincible" shopkeepers if they're charmed. */
   if (AFF_FLAGGED(victim, AFF_CHARM))
-    return (TRUE);
+    return (FALSE);
 
   for (sindex = 0; sindex <= top_shop; sindex++)
-    if (GET_MOB_RNUM(victim) == SHOP_KEEPER(sindex) && !SHOP_KILL_CHARS(sindex)) {
-      char buf[MAX_INPUT_LENGTH];
+    if (GET_MOB_RNUM(victim) == SHOP_KEEPER(sindex) && !SHOP_KILL_CHARS(sindex))
+      return (TRUE);
 
-      snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch), MSG_CANT_KILL_KEEPER);
-      do_tell(victim, buf, cmd_tell, 0);
+  return (FALSE);
+}
 
-      do_action(victim, GET_NAME(ch), cmd_slap, 0);
-      return (FALSE);
-    }
+int ok_damage_shopkeeper(struct char_data *ch, struct char_data *victim)
+{
+  char buf[MAX_INPUT_LENGTH];
 
-  return (TRUE);
+  if (!shopkeeper_is_protected(victim))
+    return (TRUE);
+
+  snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch), MSG_CANT_KILL_KEEPER);
+  do_tell(victim, buf, cmd_tell, 0);
+
+  do_action(victim, GET_NAME(ch), cmd_slap, 0);
+  return (FALSE);
 }
 
 /* val == obj_vnum and obj_rnum (?) */

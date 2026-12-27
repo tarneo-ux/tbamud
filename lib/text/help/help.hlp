@@ -2652,10 +2652,16 @@ Usage       : cast 'earthquake'
 Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 12.
-Save        : -
+Save        : Reflex for half damage.
+Damage      : 2d8 + your level, to each monster.
 
-This spell will damage everybody except the caster by
-1d8+level_of_caster hitpoints.
+The ground shakes under every monster in the room.  Flying monsters are safe,
+and so are players, their pets and monsters that nobody may attack.
+
+WARNING: This spell hits every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you cast it!
+
+See also: FIREBALL
 #0
 EATING DRINKING SIP TASTE HUNGRY HUNGER THIRSTY FOOD NIBBLE
 
@@ -3264,15 +3270,22 @@ See Also: SPEC-VAR
 #31
 FIREBALL
 
-Usage       : cast 'fireball' <victim>
+Usage       : cast 'fireball'
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 15.
 Save        : Reflex for half damage.
+Damage      : 1d6 for each of your levels, up to 10d6, to each monster.
 
-This spell is the most powerful spell a magic user can cast.
+A ball of fire fills the room and burns every monster in it.  Players, their
+pets and monsters that nobody may attack are safe.
 
-See also: COLOR-SPRAY
+WARNING: This spell hits every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you cast it!
+
+A monster's fireball burns every player in the room instead.
+
+See also: EARTHQUAKE, LIGHTNING-BOLT
 #0
 FIZBAN
 

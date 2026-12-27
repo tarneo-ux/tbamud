@@ -643,6 +643,10 @@ __attribute__((weak)) int damage_bonus(struct char_data *ch) { (void)ch; return 
 __attribute__((weak)) int save_bonus(struct char_data *ch, int type)
 { (void)ch; (void)type; return 0; }
 
+/* shop.c */
+__attribute__((weak)) bool shopkeeper_is_protected(struct char_data *victim)
+{ (void)victim; return FALSE; }
+
 __attribute__((weak)) int spell_save_type(int spellnum)
 { (void)spellnum; return 0; }
 __attribute__((weak)) const struct crit_type *weapon_crit_type(struct obj_data *weapon)
