@@ -35,6 +35,8 @@
 #define MAG_MANUAL	(1 << 10)
 #define MAG_ROOMS   (1 << 11)
 #define MAG_MULTI	(1 << 12)
+/* Added to MAG_DAMAGE, MAG_MULTI or MAG_AREAS: every hit needs an attack roll. */
+#define MAG_ATTACK	(1 << 13)
 
 #define TYPE_UNDEFINED               (-1)
 #define SPELL_RESERVED_DBC            0  /* SKILL NUMBER ZERO -- RESERVED */
@@ -296,6 +298,7 @@ const char *skill_name(int num);
 /* From magic.c */
 int save_bonus(struct char_data *ch, int type);
 int magic_missile_count(int level);
+bool spell_attack_hits(struct char_data *ch, struct char_data *victim, int spellnum);
 
 int spell_save_type(int spellnum);
 int spell_save_dc(struct char_data *ch, int level);
