@@ -394,6 +394,29 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         set_property(TARGET test_craft APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
     endif()
 
+    # test_potion.c includes potion.c, and drinks real potions.
+    add_mud_test(test_potion
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/constants.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/handler.c
+        ${MUD_SRCDIR}/lists.c
+        ${MUD_SRCDIR}/gather.c
+        ${MUD_SRCDIR}/magic.c
+        ${MUD_SRCDIR}/spell_parser.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_potion.c
+    )
+    target_compile_options(test_potion PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_potion APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_potion APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+
     # Exercises detaching triggers while script_driver_default() or
     # dg_triggers.c walks them, plus cast_otrigger() through call_magic().
     add_mud_test(test_dg_detach
@@ -479,6 +502,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/dg_mobcmd.c
         ${MUD_SRCDIR}/warlock.c
         ${MUD_SRCDIR}/gather.c
+        ${MUD_SRCDIR}/potion.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_quest.c
     )
     target_include_directories(test_quest PRIVATE ${TEST_INCLUDES})

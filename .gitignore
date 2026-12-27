@@ -113,6 +113,7 @@ tests/test_quest
 tests/test_exp_gain
 tests/test_advance
 tests/test_craft
+tests/test_potion
 tests/test_gather
 tests/test_growth
 tests/test_shop

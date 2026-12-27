@@ -99,8 +99,9 @@
 #define SPELL_BARKSKIN               57
 #define SPELL_RENEWAL                58
 #define SPELL_CHAIN_LIGHTNING        59
+#define SPELL_RESTORE_MANA           60  /* Only in potions: no class learns it */
 /** Total Number of defined spells */
-#define NUM_SPELLS                   59
+#define NUM_SPELLS                   60
 
 /* Psionic powers are numbered with the spells, from FIRST_POWER. They are
  * listed in psionics.h. A warlock's gifts follow, from FIRST_GIFT in
@@ -169,9 +170,15 @@
  * SPELL_IDENTIFY used with scrolls of identify) or non-players (such as NPC
  * only spells). */
 
+/* What too many potions do. It is not a spell, and dispel magic does not end it. */
+#define SPELL_POTION_POISON          297
+
 /* To make an affect induced by dg_affect look correct on 'stat' we need to
  * define it with a 'spellname'. */
 #define SPELL_DG_AFFECT              298
+
+/* How much mana SPELL_RESTORE_MANA gives. */
+#define RESTORED_MANA(level)         (5 * (level) / 2)
 
 #define TOP_SPELL_DEFINE	     299
 /* NEW NPC/OBJECT SPELLS can be inserted here up to 299 */

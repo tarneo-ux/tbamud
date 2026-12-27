@@ -809,13 +809,39 @@ forge anvil anvils trough tongs hammers~
 to learn how.
 ~
 S
+#3035
+The Bubbling Alembic~
+   Glass tubes loop from shelf to shelf in this narrow workshop, carrying slow
+drips of green and amber into waiting flasks.  Bundles of drying herbs crowd the
+rafters, and a scarred oak table holds mortars, scales and a row of small
+burners for anyone who cares to use them.  The sharp smell of vinegar and mint
+almost hides something worse.  The west gate lies to the south.
+~
+30 1048604 0 0 0 0
+D2
+You see the city gate.
+~
+~
+0 -1 3040
+E
+table mortar mortars scales burner burners tubes alembic flasks~
+   Anyone may work here.  Type BREW to see what you can make, and HELP BREW to
+learn how.
+~
+S
 #3040
 Inside The West Gate Of Midgaard~
    You are by two small towers that have been built into the city wall and
 connected with a footbridge across the heavy wooden gate.  Main Street leads
-east and Wall Road leads south from here.
+east and Wall Road leads south from here.  To the north, colored smoke curls out
+of the door of an alchemist's workshop.
 ~
 30 0 0 0 0 1
+D0
+You see the alchemist's workshop.
+~
+~
+0 -1 3035
 D1
 You see Main Street.
 ~

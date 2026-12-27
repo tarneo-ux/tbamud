@@ -35,7 +35,7 @@ static const struct {
   const char *no_room;
 } crafts[NUM_CRAFTS] = {
   { ROOM_FORGE, "forge", "You need a forge for that. There is one inside the east gate of Midgaard.\r\n" },
-  { 0, NULL, NULL }           /* Nobody can brew yet */
+  { ROOM_LAB, "brew", "You need an alchemist's workshop for that. There is one inside the west gate of Midgaard.\r\n" }
 };
 
 static const struct {
@@ -210,15 +210,21 @@ int craft_dc(int tier)
   return 7 + 5 * tier;
 }
 
-/* Metal takes strength, and leather a steady hand. Only a character's own
- * scores count, so nobody changes clothes to work. */
+/* Metal takes strength, leather a steady hand, and potions a sharp mind. Only
+ * a character's own scores count, so nobody changes clothes to work. */
 int craft_bonus(struct char_data *ch, const struct recipe *recipe)
 {
   bool metal = recipe->needs[MATERIAL_ORE] > 0;
   int bonus;
 
-  if (recipe->craft != CRAFT_SMITHING)
-    return ability_mod(ch->real_abils.intel);
+  if (recipe->craft == CRAFT_ALCHEMY) {
+    bonus = ability_mod(ch->real_abils.intel);
+    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+      bonus++;
+    if (GET_RACE(ch) == RACE_GNOME)
+      bonus += 2;
+    return bonus;
+  }
 
   bonus = ability_mod(metal ? ch->real_abils.str : ch->real_abils.dex);
   if (IS_WARRIOR(ch) || IS_PALADIN(ch))
@@ -374,6 +380,23 @@ static bool has_needs(struct char_data *ch, const struct recipe *recipe)
     if (count_material(ch->carrying, material_vnum(i, recipe->tier)) < recipe->needs[i])
       return FALSE;
 
+  return recipe->craft != CRAFT_ALCHEMY || find_material(ch->carrying, VIAL_VNUM);
+}
+
+/* A smith can ask for tempering oil: "long sword with oil". Take that off the
+ * end of argument, and say whether it was there. */
+static bool wants_oil(char *argument)
+{
+  char *word, *end = argument + strlen(argument);
+
+  while (end > argument && isspace(*(end - 1)))
+    *--end = '\0';
+  if (!(word = strrchr(argument, ' ')) || str_cmp(word + 1, "oil"))
+    return FALSE;
+  *word = '\0';
+  if ((word = strrchr(argument, ' ')) && !str_cmp(word + 1, "with"))
+    *word = '\0';
+
   return TRUE;
 }
 
@@ -435,6 +458,8 @@ static void list_recipes(struct char_data *ch, int craft)
   bool heading;
 
   show_rank(ch, craft);
+  if (craft == CRAFT_ALCHEMY)
+    send_to_char(ch, "Everything you brew also takes an empty vial.\r\n");
 
   *buf = '\0';
   for (tier = 1; tier <= best; tier++)
@@ -443,13 +468,14 @@ static void list_recipes(struct char_data *ch, int craft)
         continue;
       if (!heading)
         len += snprintf(buf + len, sizeof(buf) - len,
-            "\r\nTier %d, for levels %d and up. You need %d, or %d for a masterwork.\r\n",
-            tier, MAX(1, 10 * (tier - 1)), craft_dc(tier), craft_dc(tier) + MASTERWORK_MARGIN);
+            "\r\nTier %d, for levels %d and up. You need %d, or %d %s.\r\n",
+            tier, MAX(1, 10 * (tier - 1)), craft_dc(tier), craft_dc(tier) + MASTERWORK_MARGIN,
+            craft == CRAFT_ALCHEMY ? "to make two" : "for a masterwork");
       heading = TRUE;
       if (len >= sizeof(buf))
         break;
       list_needs(&recipes[i], needs, sizeof(needs));
-      len += snprintf(buf + len, sizeof(buf) - len, "  %-34s d20 %+3d   %s\r\n",
+      len += snprintf(buf + len, sizeof(buf) - len, "  %-36s d20 %+3d   %s\r\n",
           recipe_proto(&recipes[i])->short_description,
           craft_rank(ch, craft) + craft_bonus(ch, &recipes[i]), needs);
     }
@@ -457,19 +483,9 @@ static void list_recipes(struct char_data *ch, int craft)
   page_string(ch->desc, buf, TRUE);
 }
 
-static void finish_object(struct char_data *ch, const struct recipe *recipe, bool masterwork)
+/* What ch cannot carry is left on the ground. */
+static void hand_over(struct char_data *ch, struct obj_data *obj)
 {
-  struct obj_data *obj = read_object(recipe->object, VIRTUAL);
-
-  if (!obj)
-    return;
-  if (masterwork)
-    make_masterwork(obj, recipe);
-
-  act(masterwork ? "\tYYou have outdone yourself! You make $p.\tn" : "You make $p.",
-      FALSE, ch, obj, 0, TO_CHAR);
-  act("$n makes $p.", TRUE, ch, obj, 0, TO_ROOM);
-
   if (CAN_CARRY_OBJ(ch, obj))
     obj_to_char(obj, ch);
   else {
@@ -478,12 +494,35 @@ static void finish_object(struct char_data *ch, const struct recipe *recipe, boo
   }
 }
 
+static void finish_object(struct char_data *ch, const struct recipe *recipe, bool masterwork)
+{
+  struct obj_data *obj = read_object(recipe->object, VIRTUAL);
+
+  if (!obj)
+    return;
+
+  if (masterwork && recipe->craft == CRAFT_ALCHEMY)
+    act("\tYYou have outdone yourself! There is enough for two of $p.\tn", FALSE, ch, obj, 0, TO_CHAR);
+  else {
+    if (masterwork)
+      make_masterwork(obj, recipe);
+    act(masterwork ? "\tYYou have outdone yourself! You make $p.\tn" : "You make $p.",
+        FALSE, ch, obj, 0, TO_CHAR);
+  }
+  act("$n makes $p.", TRUE, ch, obj, 0, TO_ROOM);
+
+  hand_over(ch, obj);
+  if (masterwork && recipe->craft == CRAFT_ALCHEMY && (obj = read_object(recipe->object, VIRTUAL)))
+    hand_over(ch, obj);
+}
+
 ACMD(do_craft)
 {
   const struct recipe *recipe;
   char needs[MAX_INPUT_LENGTH];
   int craft = subcmd, i, die, bonus, total;
-  bool success;
+  bool success, oil;
+  struct obj_data *extra = NULL;       /* The oil or the vial */
 
   if (IS_NPC(ch))
     return;
@@ -501,6 +540,7 @@ ACMD(do_craft)
     send_to_char(ch, "%s", crafts[craft].no_room);
     return;
   }
+  oil = craft == CRAFT_SMITHING && wants_oil(argument);
   if (!(recipe = find_recipe(ch, craft, argument))) {
     send_to_char(ch, "You know of no way to make that. Type '%s' to see what you can make.\r\n",
         crafts[craft].command);
@@ -514,12 +554,19 @@ ACMD(do_craft)
   }
   if (!has_needs(ch, recipe)) {
     list_needs(recipe, needs, sizeof(needs));
-    send_to_char(ch, "To make %s, you need %s.\r\n", recipe_proto(recipe)->short_description, needs);
+    send_to_char(ch, "To make %s, you need %s%s.\r\n", recipe_proto(recipe)->short_description,
+        needs, craft == CRAFT_ALCHEMY ? ", and an empty vial" : "");
+    return;
+  }
+  if (oil && !(extra = find_material(ch->carrying, OIL_VNUM + recipe->tier - 1))) {
+    send_to_char(ch, "To make %s, you need oil of tier %d. Alchemists brew it from %s.\r\n",
+        recipe_proto(recipe)->short_description, recipe->tier,
+        materials[MATERIAL_HERB].names[recipe->tier - 1]);
     return;
   }
 
   die = roll_d20();
-  bonus = craft_rank(ch, craft) + craft_bonus(ch, recipe);
+  bonus = craft_rank(ch, craft) + craft_bonus(ch, recipe) + (oil ? OIL_BONUS : 0);
   total = die + bonus;
   success = die != 1 && total >= craft_dc(recipe->tier);
 
@@ -530,6 +577,12 @@ ACMD(do_craft)
 
   for (i = 0; i < NUM_MATERIALS; i++)
     use_material(ch, i, recipe->tier, success ? recipe->needs[i] : (recipe->needs[i] + 1) / 2);
+  /* The oil is gone either way, but a vial is only filled if there is something
+   * to put in it. */
+  if (craft == CRAFT_ALCHEMY && success)
+    extra = find_material(ch->carrying, VIAL_VNUM);
+  if (extra)
+    extract_obj(extra);
 
   if (success)
     finish_object(ch, recipe, total >= craft_dc(recipe->tier) + MASTERWORK_MARGIN);
@@ -570,6 +623,10 @@ ACMD(do_salvage)
   if (!(recipe = recipe_of(obj))) {
     act("$p was not made by a crafter. You would get nothing useful out of it.",
         FALSE, ch, obj, 0, TO_CHAR);
+    return;
+  }
+  if (recipe->craft == CRAFT_ALCHEMY) {
+    act("There is no getting the herbs back out of $p.", FALSE, ch, obj, 0, TO_CHAR);
     return;
   }
   if (!ROOM_FLAGGED(IN_ROOM(ch), crafts[recipe->craft].room_flag)) {

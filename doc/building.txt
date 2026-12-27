@@ -476,6 +476,7 @@ following values:
 18) ORE        - Veins of ore turn up here. See below.
 19) HERB       - Patches of herbs turn up here. See below.
 20) FORGE      - Smiths can work here.
+21) LAB        - Alchemists can work here.
 
 ORE and HERB rooms share a few veins or patches between them: one for every six
 flagged rooms of a zone, but no fewer than 2 and no more than 8. One in ten turns

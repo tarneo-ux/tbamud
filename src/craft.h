@@ -36,6 +36,14 @@
 #define HIDE_VNUM         1040
 #define BONE_VNUM         1050
 
+/** Tempering oils follow the tiers in the same way. */
+#define OIL_VNUM          1070
+/** What a smith adds to the roll by using one. */
+#define OIL_BONUS            2
+
+/** What every potion and oil is brewed into. */
+#define VIAL_VNUM         1093
+
 /** One thing that can be made. They are read from RECIPE_FILE. */
 struct recipe
 {

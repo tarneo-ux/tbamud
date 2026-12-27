@@ -75,7 +75,7 @@ void affect_update(void)
       else if (af->duration == -1)	/* No action */
 	;
       else {
-	if ((af->spell > 0) && (af->spell <= MAX_SPELLS))
+	if ((af->spell > 0 && af->spell <= MAX_SPELLS) || af->spell == SPELL_POTION_POISON)
 	  if (!af->next || (af->next->spell != af->spell) ||
 	      (af->next->duration > 0))
 	    if (spell_info[af->spell].wear_off_msg)
@@ -1071,6 +1071,10 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     healing = 15 * e;
     send_to_char(victim, "A warm feeling floods your body.\r\n");
     break;
+  case SPELL_RESTORE_MANA:
+    GET_MANA(victim) = MAX(GET_MANA(victim), MIN(GET_MAX_MANA(victim), GET_MANA(victim) + RESTORED_MANA(level)));
+    send_to_char(victim, "Your mind clears, and magic flows back into you.\r\n");
+    return;
   }
   old_position = GET_POS(victim);
   GET_HIT(victim) = MAX(GET_HIT(victim), MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing));
@@ -1104,6 +1108,11 @@ void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
     to_room = "There's a momentary gleam in $n's eyes.";
     break;
   case SPELL_REMOVE_POISON:
+    if (affected_by_spell(victim, SPELL_POTION_POISON)) {
+      affect_from_char(victim, SPELL_POTION_POISON);
+      send_to_char(victim, "Your stomach settles.\r\n");
+      msg_not_affected = FALSE;
+    }
     spell = SPELL_POISON;
     to_vict = "A warm feeling runs through your body!";
     to_room = "$n looks better.";
