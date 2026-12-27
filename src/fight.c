@@ -52,6 +52,8 @@ struct attack_hit_type attack_hit_text[] =
 
 /* local (file scope only) variables */
 static struct char_data *next_combat_list = NULL;
+/* Set by hit() for the one damage() call that deals a critical hit. */
+static bool landing_critical = FALSE;
 
 /* local file scope utility functions */
 static void perform_group_gain(struct char_data *ch, int base, struct char_data *victim);
@@ -644,7 +646,10 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct char_data *tmp_char;
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
-  bool attacker_was_pet, victim_was_pet, lethal_hit;
+  bool attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
+
+  /* The damage below can set off triggers that do damage of their own. */
+  landing_critical = FALSE;
 
   /* A combat or death message can trigger another hit on the same victim. */
   if (death_already_started(victim))
@@ -721,8 +726,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
     dam /= 2;
 
-  /* Set the maximum damage per round and subtract the hit points */
-  dam = MAX(MIN(dam, 100), 0);
+  /* Spells and skills stop at 100. Weapon hits do not, so that the limit never
+   * cuts a critical hit short. */
+  if (!IS_WEAPON(attacktype))
+    dam = MIN(dam, 100);
+  dam = MAX(dam, 0);
   GET_HIT(victim) -= dam;
   update_pos(victim);
 
@@ -737,6 +745,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* Gain exp for the hit */
   if (ch != victim)
     gain_exp(ch, GET_LEVEL(victim) * dam);
+
+  if (critical && dam > 0) {
+    act("\tYYou land a critical hit!\tn", FALSE, ch, 0, victim, TO_CHAR);
+    act("\tR$n lands a critical hit on you!\tn", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n lands a critical hit on $N!", FALSE, ch, 0, victim, TO_NOTVICT);
+  }
 
   /* skill_message sends a message from the messages file in lib/misc.
    * dam_message just sends a generic "You hit $n extremely hard.".
@@ -915,10 +929,58 @@ bool attack_roll_hits(int roll, int bonus, int armor_class)
   return roll + bonus >= armor_class;
 }
 
-void hit(struct char_data *ch, struct char_data *victim, int type)
+/* The weapon ch fights with, or NULL for bare hands. */
+static struct obj_data *wielded_weapon(struct char_data *ch)
 {
   struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
-  int w_type, victim_ac, bonus, dam, diceroll;
+
+  return (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON) ? wielded : NULL;
+}
+
+/* What Strength and damroll add to every hit. */
+int damage_bonus(struct char_data *ch)
+{
+  return str_app[STRENGTH_APPLY_INDEX(ch)].todam + GET_DAMROLL(ch);
+}
+
+/* The dice ch rolls for a hit: the weapon's, or bare hands. */
+void damage_dice(struct char_data *ch, int *num, int *size)
+{
+  struct obj_data *weapon = wielded_weapon(ch);
+
+  if (weapon) {
+    *num = GET_OBJ_VAL(weapon, 1);
+    *size = GET_OBJ_VAL(weapon, 2);
+  } else if (IS_NPC(ch)) {
+    *num = ch->mob_specials.damnodice;
+    *size = ch->mob_specials.damsizedice;
+  } else {
+    *num = 1;
+    *size = 3;
+  }
+}
+
+/* A weapon's type of critical hit. Objects saved before weapons had one can
+ * hold any number in this value. */
+const struct crit_type *weapon_crit_type(struct obj_data *weapon)
+{
+  int type = weapon ? GET_OBJ_VAL(weapon, 0) : CRIT_20_X2;
+
+  return &crit_types[(type < 0 || type >= NUM_CRIT_TYPES) ? CRIT_20_X2 : type];
+}
+
+const struct crit_type *char_crit_type(struct char_data *ch)
+{
+  return weapon_crit_type(wielded_weapon(ch));
+}
+
+void hit(struct char_data *ch, struct char_data *victim, int type)
+{
+  struct obj_data *wielded = wielded_weapon(ch);
+  const struct crit_type *crit;
+  int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
+  int i, num, size, times = 1;
+  bool debug = CONFIG_DEBUG_MODE >= NRM;
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
@@ -934,7 +996,7 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   }
 
   /* Find the weapon type (for display purposes only) */
-  if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON)
+  if (wielded)
     w_type = GET_OBJ_VAL(wielded, 3) + TYPE_HIT;
   else {
     if (IS_NPC(ch) && ch->mob_specials.attack_type != 0)
@@ -953,36 +1015,42 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   /* Someone asleep is always hit. */
   dam = !AWAKE(victim) || attack_roll_hits(diceroll, bonus, victim_ac);
 
+  /* A high enough roll threatens a critical hit, and is one if a second attack
+   * roll hits too. A backstab already multiplies its damage. */
+  crit = weapon_crit_type(wielded);
+  if (dam && type != SKILL_BACKSTAB && diceroll >= crit->threat) {
+    confirm = rand_number(1, 20);
+    if (!AWAKE(victim) || attack_roll_hits(confirm, bonus, victim_ac))
+      times = crit->multiplier;
+  }
+
   /* Show both sides the roll if debugging is on, for judging the numbers. */
-  if (CONFIG_DEBUG_MODE >= NRM) {
+  if (debug) {
     const char *result = !AWAKE(victim) ? "automatic hit" : dam ? "hit" : "miss";
 
     send_to_char(ch, "\t2[You roll %d%+d = %d against armor class %d: %s]\tn\r\n",
       diceroll, bonus, diceroll + bonus, victim_ac, result);
     send_to_char(victim, "\t3[%s rolls %d%+d = %d against your armor class %d: %s]\tn\r\n",
       GET_NAME(ch), diceroll, bonus, diceroll + bonus, victim_ac, result);
+
+    if (confirm) {
+      result = times > 1 ? "critical hit" : "normal hit";
+      send_to_char(ch, "\t2[To confirm a critical, you roll %d%+d = %d: %s]\tn\r\n",
+        confirm, bonus, confirm + bonus, result);
+      send_to_char(victim, "\t3[To confirm a critical, %s rolls %d%+d = %d: %s]\tn\r\n",
+        GET_NAME(ch), confirm, bonus, confirm + bonus, result);
+    }
   }
 
   if (!dam)
     /* the attacker missed the victim */
     damage(ch, victim, 0, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
   else {
-    /* okay, we know the guy has been hit.  now calculate damage.
-     * Start with the damage bonuses: the damroll and strength apply */
-    dam = str_app[STRENGTH_APPLY_INDEX(ch)].todam;
-    dam += GET_DAMROLL(ch);
-
-    /* Maybe holding arrow? */
-    if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON) {
-      /* Add weapon-based damage if a weapon is being wielded */
-      dam += dice(GET_OBJ_VAL(wielded, 1), GET_OBJ_VAL(wielded, 2));
-    } else {
-      /* If no weapon, add bare hand damage instead */
-        if (IS_NPC(ch))
-          dam += dice(ch->mob_specials.damnodice, ch->mob_specials.damsizedice);
-        else
-          dam += rand_number(0, 2);	/* Max 2 bare hand damage for players */
-    }
+    /* okay, we know the guy has been hit.  now calculate damage: the dice,
+     * plus Strength and damroll. A critical hit rolls and adds it all again. */
+    damage_dice(ch, &num, &size);
+    for (dam = 0, i = 0; i < times; i++)
+      dam += dice(num, size) + damage_bonus(ch);
 
     /* Include a damage multiplier if victim isn't ready to fight:
      * Position sitting  1.33 x normal
@@ -1000,9 +1068,19 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
     dam = MAX(1, dam);
 
     if (type == SKILL_BACKSTAB)
-      damage(ch, victim, dam * backstab_mult(GET_LEVEL(ch)), SKILL_BACKSTAB);
-    else
-      damage(ch, victim, dam, w_type);
+      dam *= backstab_mult(GET_LEVEL(ch));
+
+    if (debug) {
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d%s: %d]\tn\r\n",
+        num, size, damage_bonus(ch), times,
+        type == SKILL_BACKSTAB ? ", backstab" : "", dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d%s: %d]\tn\r\n",
+        num, size, damage_bonus(ch), times,
+        type == SKILL_BACKSTAB ? ", backstab" : "", dam);
+    }
+
+    landing_critical = times > 1;
+    damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
   }
 
   /* check if the victim has a hitprcnt trigger */

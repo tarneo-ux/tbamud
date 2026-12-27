@@ -212,7 +212,7 @@ a dagger~
 A dagger with a long thin blade is here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 10 0 0 0
 #25721
 sword small~
@@ -220,7 +220,7 @@ a small sword~
 A small sword lies here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+1 1 6 11
 3 18 0 0 0
 #25722
 aqua potion~
@@ -236,7 +236,7 @@ a wooden club~
 A simple looking wooden club is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 3 7
+0 1 6 7
 3 8 0 0 0
 #25724
 mace~
@@ -244,7 +244,7 @@ a mace~
 A mace is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 7 5
+0 1 8 5
 6 15 0 0 0
 #25725
 flail large~
@@ -252,7 +252,7 @@ a flail~
 A large flail is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 7
+0 1 8 7
 6 25 0 0 0
 #25726
 dark pin-striped suit~
@@ -268,7 +268,7 @@ some brass knuckles~
 Some brass knuckles are here.~
 ~
 5 nq 0 0 0 an 0 0 0 0 0 0 0
-0 2 5 7
+0 2 6 7
 5 1 0 0 0
 #25728
 joint cigarette pot herb spleef~

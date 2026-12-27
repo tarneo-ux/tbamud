@@ -1106,7 +1106,12 @@ value 3: Spell number
 
 WEAPON: (Type Flag 5) 
 
-value 0: unused 
+value 0: Type of critical hit, one of: 
+ 0) 20/x2      mace, club and most others 
+ 1) 19-20/x2   dagger, sword, crossbow 
+ 2) 18-20/x2   rapier, scimitar 
+ 3) 20/x3      axe, spear, bow, warhammer 
+ 4) 20/x4      pick, scythe 
 value 1: Number of damage dice 
 value 2: Size of damage dice 
 value 3: Weapon type for damage messages, one of: 

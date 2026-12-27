@@ -144,7 +144,7 @@ a dagger~
 A dagger with a long thin blade is here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 4 11
 1 10 10 0 0
 #3021
 sword small~
@@ -152,7 +152,7 @@ a small sword~
 A small sword lies here.~
 ~
 5 e 0 0 0 an 0 0 0 0 0 0 0
-0 1 6 11
+1 1 6 11
 3 60 10 0 0
 E
 inscription~
@@ -168,7 +168,7 @@ a long sword~
 A long sword has been left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 8 600 10 0 0
 #3023
 club wooden~
@@ -176,7 +176,7 @@ a wooden club~
 A simple looking wooden club is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 3 7
+0 1 6 7
 3 12 10 0 0
 #3024
 warhammer hammer~
@@ -184,7 +184,7 @@ a warhammer~
 A medium sized warhammer is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 5 7
+3 1 8 7
 6 50 10 0 0
 #3025
 flail large~
@@ -192,7 +192,7 @@ a flail~
 A large flail is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 7
+0 1 8 7
 6 625 10 0 0
 #3030
 torch~
@@ -291,7 +291,7 @@ a nail~
 A penny nail lies in the dust.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 1 11
+1 1 1 11
 1 5 1 0 0
 E
 nail~

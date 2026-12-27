@@ -4,7 +4,7 @@ a very tiny sword~
 A very petite sword lies here on the ground, you almost didn't see it.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 11
+1 1 8 11
 1 10 1 0
 E
 sword pixie~
@@ -201,7 +201,7 @@ a Pixie Stick~
 A Pixie Stick lies here on the ground, it looks tasty.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 6
+0 1 8 6
 2 1 1 0
 E
 pixie stick~
@@ -318,7 +318,7 @@ the Staff of the Magius~
 A gnarled wooden shaft lies here, pulsing slightly.~
 ~
 5 abcfg 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 7
+0 2 6 7
 4 900 100 0
 E
 staff magius~

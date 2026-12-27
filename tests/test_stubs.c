@@ -24,6 +24,7 @@
 #include "class.h"
 #include "dg_scripts.h"
 #include "dg_event.h"
+#include "fight.h"
 #include "protocol.h"
 
 #include <stdarg.h>
@@ -634,3 +635,13 @@ int format_script(struct descriptor_data *d) { (void)d; return 0; }
 __attribute__((weak))
 void half_chop(char *string, char *arg1, char *arg2)
 { (void)string; if (arg1) *arg1 = 0; if (arg2) *arg2 = 0; }
+
+/* fight.c */
+__attribute__((weak)) int damage_bonus(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) const struct crit_type *weapon_crit_type(struct obj_data *weapon)
+{
+  static const struct crit_type plain = { "20/x2", 20, 2 };
+
+  (void)weapon;
+  return &plain;
+}

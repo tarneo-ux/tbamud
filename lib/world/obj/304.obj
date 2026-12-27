@@ -18,7 +18,7 @@ a Statue's Sword~
 An straight sword is stuck in the ground here.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-0 4 3 3
+1 2 6 3
 9 100 0 0 0
 E
 sword~
@@ -32,7 +32,7 @@ a seasoned staff~
 A well seasoned staff has been dropped here.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-0 5 3 7
+0 3 6 7
 9 200 0 0 0
 E
 seasoned staff~
@@ -167,7 +167,7 @@ a Fire Dagger~
 A dagger with strange blue flames dancing along it's tip.~
 ~
 5 ab 0 0 0 an 0 0 0 0 0 0 0
-1 3 4 11
+1 2 6 11
 10 1 0 0 0
 E
 fire dagger~

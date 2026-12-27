@@ -886,6 +886,7 @@ ACMD(do_gold)
 ACMD(do_score)
 {
   struct time_info_data playing_time;
+  int num, size;
 
   if (IS_NPC(ch))
     return;
@@ -903,6 +904,10 @@ ACMD(do_score)
 
   send_to_char(ch, "Your armor class is %d, your attack bonus is %+d, and your alignment is %d.\r\n",
       compute_armor_class(ch), attack_bonus(ch), GET_ALIGNMENT(ch));
+
+  damage_dice(ch, &num, &size);
+  send_to_char(ch, "Each hit does %dd%d%+d damage, with critical hits on %s.\r\n",
+      num, size, damage_bonus(ch), char_crit_type(ch)->name);
 
   send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
       GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));

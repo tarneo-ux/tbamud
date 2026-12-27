@@ -201,7 +201,7 @@ a huge butcher knife~
 A huge butcher knife has been left on the ground.~
 ~
 5 abejl 0 0 0 an 0 0 0 0 0 0 0
-0 2 9 3
+1 3 6 3
 26 1000 0 0 0
 E
 knife butcher~
@@ -281,7 +281,7 @@ the terror-blade~
 The Blade of Terror has been thrown to the ground.~
 ~
 5 aejl 0 0 0 an 0 0 0 0 0 0 0
-0 4 6 3
+1 4 6 3
 15 1000 0 0 0
 E
 blade pitch black terror~
@@ -372,7 +372,7 @@ a cat o' nine tails~
 A cat o' nine tails is on the ground here.~
 ~
 5 bdghijkn 0 0 0 an 0 0 0 0 0 0 0
-0 4 5 2
+0 3 6 2
 20 920 0 20 0
 A
 19 1

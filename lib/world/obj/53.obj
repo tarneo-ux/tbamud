@@ -30,7 +30,7 @@ an obsidian dirk~
 A flat dirk made of chipped obsidian lies here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 3 3 11
+1 2 6 11
 8 1000 100 0
 E
 dirk obsidian~
@@ -115,7 +115,7 @@ a stone scimitar~
 A curved scimitar made of stone rests on the ground.~
 ~
 5 bgmno 0 0 0 an 0 0 0 0 0 0 0
-0 4 3 3
+2 2 6 3
 18 1000 75 0
 E
 scimitar stone~
@@ -234,7 +234,7 @@ a lion's paw~
 The mighty paw of a lion-like creature has been dropped here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 1 14 5
+0 2 6 5
 20 180 60 0
 E
 paw lion~
