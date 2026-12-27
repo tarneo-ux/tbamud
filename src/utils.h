@@ -539,8 +539,15 @@ do                                                              \
 
 /** Experience points of ch. */
 #define GET_EXP(ch)	  ((ch)->points.exp)
-/** Armor class of ch. */
+/** Armor points of ch, before Dexterity: ten to a point of armor class, and
+ * more is better. Use compute_armor_class() for the armor class itself. */
 #define GET_AC(ch)        ((ch)->points.armor)
+/** World, player and object files keep the stock tbaMUD armor scale, where
+ * lower is better, so that zones and saves from other tbaMUDs still load.
+ * These convert in both directions. @{ */
+#define FILE_ARMOR_POINTS(points)       (200 - (points))
+#define FILE_APPLY_MODIFIER(loc, mod)   ((loc) == APPLY_AC ? -(mod) : (mod))
+/** @} */
 /** Current hit points (health) of ch. */
 #define GET_HIT(ch)	  ((ch)->points.hit)
 /** Maximum hit points of ch. */

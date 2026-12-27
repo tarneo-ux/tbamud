@@ -1449,7 +1449,7 @@ classes, so only a few items of note:
 1. The letters used in parse_class() must be unique and should correspond to the 
 highlighted characters in the ’class_menu’ variable. 
 2. Lower saving throw values are better. 
-3. Lower ’thaco’ values are better. 
+3. Higher base_attack_bonus() values are better. 
 
 3.6 Adding Levels 
 
@@ -1460,7 +1460,7 @@ remember: adjusting the secondary tables to match your new levels, making over 1
 levels requires some additional modifications, and to readjust the mobiles 
 afterward. 
 
-The secondary functions that rely on levels directly are: saving_throws, thaco, 
+The secondary functions that rely on levels directly are: saving_throws, 
 backstab_mult, level_exp, title_male, and title_female. These must be changed to 
 correctly cover the entire range of new levels for the MUD. If not, the missing 
 levels will have incomplete data and may act in unexpected ways. Fortunately, 

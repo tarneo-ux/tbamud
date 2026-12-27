@@ -318,7 +318,7 @@ int load_char(const char *name, struct char_data *ch)
     GET_EXP(ch) = PFDEF_EXP;
     GET_HITROLL(ch) = PFDEF_HITROLL;
     GET_DAMROLL(ch) = PFDEF_DAMROLL;
-    GET_AC(ch) = PFDEF_AC;
+    GET_AC(ch) = FILE_ARMOR_POINTS(PFDEF_AC);
     ch->real_abils.str = PFDEF_STR;
     ch->real_abils.str_add = PFDEF_STRADD;
     ch->real_abils.dex = PFDEF_DEX;
@@ -357,7 +357,7 @@ int load_char(const char *name, struct char_data *ch)
 
       switch (*tag) {
       case 'A':
-        if (!strcmp(tag, "Ac  "))	GET_AC(ch)		= atoi(line);
+        if (!strcmp(tag, "Ac  "))	GET_AC(ch)		= FILE_ARMOR_POINTS(atoi(line));
 	else if (!strcmp(tag, "Act ")) {
          if (sscanf(line, FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT, f1, f2, f3, f4) == 4) {
           PLR_FLAGS(ch)[0] = asciiflag_conv(f1);
@@ -792,7 +792,7 @@ void save_char(struct char_data * ch)
   if (GET_CON(ch)	   != PFDEF_CON)	fprintf(fl, "Con : %d\n", GET_CON(ch));
   if (GET_CHA(ch)	   != PFDEF_CHA)	fprintf(fl, "Cha : %d\n", GET_CHA(ch));
 
-  if (GET_AC(ch)	   != PFDEF_AC)		fprintf(fl, "Ac  : %d\n", GET_AC(ch));
+  if (FILE_ARMOR_POINTS(GET_AC(ch)) != PFDEF_AC)		fprintf(fl, "Ac  : %d\n", FILE_ARMOR_POINTS(GET_AC(ch)));
   if (GET_GOLD(ch)	   != PFDEF_GOLD)	fprintf(fl, "Gold: %d\n", GET_GOLD(ch));
   if (GET_BANK_GOLD(ch)	   != PFDEF_BANK)	fprintf(fl, "Bank: %d\n", GET_BANK_GOLD(ch));
   if (GET_EXP(ch)	   != PFDEF_EXP)	fprintf(fl, "Exp : %d\n", GET_EXP(ch));
@@ -833,7 +833,7 @@ void save_char(struct char_data * ch)
       aff = &tmp_aff[i];
       if (aff->spell)
 		fprintf(fl, "%d %d %d %d %d %d %d %d\n", aff->spell, aff->duration,
-          aff->modifier, aff->location, aff->bitvector[0], aff->bitvector[1], aff->bitvector[2], aff->bitvector[3]);
+          FILE_APPLY_MODIFIER(aff->location, aff->modifier), aff->location, aff->bitvector[0], aff->bitvector[1], aff->bitvector[2], aff->bitvector[3]);
     }
     fprintf(fl, "0 0 0 0 0 0 0 0\n");
   }
@@ -1031,7 +1031,7 @@ static void load_affects(FILE *fl, struct char_data *ch)
     if (num > 0) {
       af.spell = num;
       af.duration = num2;
-      af.modifier = num3;
+      af.modifier = FILE_APPLY_MODIFIER(num4, num3);
       af.location = num4;
       if (n_vars == 8) {              /* New 128-bit version */
           af.bitvector[0] =  num5;

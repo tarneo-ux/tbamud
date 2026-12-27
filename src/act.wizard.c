@@ -839,8 +839,11 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
                       CCCYN(ch, C_NRM), CCYEL(ch, C_NRM), GET_SCREEN_WIDTH(k), CCNRM(ch, C_NRM),
                       CCYEL(ch, C_NRM), GET_PAGE_LENGTH(k), CCCYN(ch, C_NRM), CCNRM(ch, C_NRM));
 
-  send_to_char(ch, "AC: [%d%+d/10], Hitroll: [%2d], Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
-	  GET_AC(k), dex_app[GET_DEX(k)].defensive, k->points.hitroll,
+  send_to_char(ch, "AC: [%d] (armor points %d, Dex %+d), Attack: [%+d] (Hitroll %+d, Str %+d)\r\n",
+	  compute_armor_class(k), GET_AC(k), dex_app[GET_DEX(k)].defensive,
+	  attack_bonus(k), GET_HITROLL(k), str_app[STRENGTH_APPLY_INDEX(k)].tohit);
+
+  send_to_char(ch, "Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
 	  k->points.damroll, GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
 	  GET_SAVE(k, 3), GET_SAVE(k, 4));
 
@@ -2568,7 +2571,7 @@ ACMD(do_show)
     { "shops",		LVL_IMMORT },
     { "houses",		LVL_IMMORT },
     { "snoop",		LVL_IMMORT },			/* 10 */
-    { "thaco",      LVL_IMMORT },
+    { "attack",     LVL_IMMORT },
     { "exp",        LVL_IMMORT },
     { "colour",     LVL_IMMORT },
     { "\n", 0 }
@@ -2823,16 +2826,16 @@ ACMD(do_show)
       send_to_char(ch, "No one is currently snooping.\r\n");
     break;
 
-  /* show thaco */
+  /* show base attack bonuses */
   case 11:
     len = strlcpy(buf, "LvL - Mu Cl Th Wa\r\n----------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
       nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d\r\n", j, 
-				thaco(CLASS_MAGIC_USER, j),
-				thaco(CLASS_CLERIC, j),
-				thaco(CLASS_THIEF, j),
-				thaco(CLASS_WARRIOR, j));
+				base_attack_bonus(CLASS_MAGIC_USER, j),
+				base_attack_bonus(CLASS_CLERIC, j),
+				base_attack_bonus(CLASS_THIEF, j),
+				base_attack_bonus(CLASS_WARRIOR, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -3007,7 +3010,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
   }
   switch (mode) {
     case 0: /* ac */
-      vict->points.armor = RANGE(-100, 100);
+      vict->points.armor = RANGE(0, 60) * 10;
       affect_total(vict);
       break;
     case 1: /* afk */

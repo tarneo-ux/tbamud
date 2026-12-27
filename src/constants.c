@@ -671,15 +671,16 @@ cpp_extern const struct dex_skill_type dex_app_skill[] = {
 };
 
 /** Dexterity attribute affects.
- * The fields are reaction, missile attacks, and defensive (armor class). */
+ * The fields are reaction, missile attacks, and defensive (added to armor
+ * class). */
 cpp_extern const struct dex_app_type dex_app[] = {
-  {-7, -7, 6},		/* dex = 0 */
-  {-6, -6, 5},		/* dex = 1 */
-  {-4, -4, 5},
-  {-3, -3, 4},
-  {-2, -2, 3},
-  {-1, -1, 2},		/* dex = 5 */
-  {0, 0, 1},
+  {-7, -7, -6},		/* dex = 0 */
+  {-6, -6, -5},		/* dex = 1 */
+  {-4, -4, -5},
+  {-3, -3, -4},
+  {-2, -2, -3},
+  {-1, -1, -2},		/* dex = 5 */
+  {0, 0, -1},
   {0, 0, 0},
   {0, 0, 0},
   {0, 0, 0},
@@ -688,17 +689,17 @@ cpp_extern const struct dex_app_type dex_app[] = {
   {0, 0, 0},
   {0, 0, 0},
   {0, 0, 0},
-  {0, 0, -1},		/* dex = 15 */
-  {1, 1, -2},
-  {2, 2, -3},
-  {2, 2, -4},		/* dex = 18 */
-  {3, 3, -4},
-  {3, 3, -4},		/* dex = 20 */
-  {4, 4, -5},
-  {4, 4, -5},
-  {4, 4, -5},
-  {5, 5, -6},
-  {5, 5, -6}		/* dex = 25 */
+  {0, 0, 1},		/* dex = 15 */
+  {1, 1, 2},
+  {2, 2, 3},
+  {2, 2, 4},		/* dex = 18 */
+  {3, 3, 4},
+  {3, 3, 4},		/* dex = 20 */
+  {4, 4, 5},
+  {4, 4, 5},
+  {4, 4, 5},
+  {5, 5, 6},
+  {5, 5, 6}		/* dex = 25 */
 };
 
 /** Constitution attribute affects.

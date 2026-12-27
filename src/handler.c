@@ -548,7 +548,7 @@ void obj_from_char(struct obj_data *object)
   object->next_content = NULL;
 }
 
-/* Return the effect of a piece of armor in position eq_pos */
+/* Return the armor points a piece of armor gives in position eq_pos */
 static int apply_ac(struct char_data *ch, int eq_pos)
 {
   int factor;
@@ -626,7 +626,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   obj->worn_on = pos;
 
   if (GET_OBJ_TYPE(obj) == ITEM_ARMOR)
-    GET_AC(ch) -= apply_ac(ch, pos);
+    GET_AC(ch) += apply_ac(ch, pos);
 
   if (IN_ROOM(ch) != NOWHERE) {
     if (pos == WEAR_LIGHT && GET_OBJ_TYPE(obj) == ITEM_LIGHT)
@@ -658,7 +658,7 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
   obj->worn_on = -1;
 
   if (GET_OBJ_TYPE(obj) == ITEM_ARMOR)
-    GET_AC(ch) += apply_ac(ch, pos);
+    GET_AC(ch) -= apply_ac(ch, pos);
 
   if (IN_ROOM(ch) != NOWHERE) {
     if (pos == WEAR_LIGHT && GET_OBJ_TYPE(obj) == ITEM_LIGHT)

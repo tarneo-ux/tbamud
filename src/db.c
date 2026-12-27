@@ -1721,8 +1721,9 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   }
 
   GET_LEVEL(mob_proto + i) = t[0];
+  /* The file has a THAC0 and a lower-is-better armor class. */
   GET_HITROLL(mob_proto + i) = 20 - t[1];
-  GET_AC(mob_proto + i) = 10 * t[2];
+  GET_AC(mob_proto + i) = FILE_ARMOR_POINTS(10 * t[2]);
 
   /* max hit = 0 is a flag that H, M, V is xdy+z */
   GET_MAX_HIT(mob_proto + i) = 0;
@@ -2304,7 +2305,7 @@ char *parse_object(FILE *obj_f, int nr)
 	exit(1);
       }
       obj_proto[i].affected[j].location = t[0];
-      obj_proto[i].affected[j].modifier = t[1];
+      obj_proto[i].affected[j].modifier = FILE_APPLY_MODIFIER(t[0], t[1]);
       j++;
       break;
     case 'T':  /* DG triggers */
@@ -3787,7 +3788,7 @@ void clear_char(struct char_data *ch)
   ch->mob_specials.default_pos = POS_STANDING;
   ch->events = NULL;
   
-  GET_AC(ch) = 100;		/* Basic Armor */
+  GET_AC(ch) = 100;		/* Armor class 10: no armor */
   if (ch->points.max_mana < 100)
     ch->points.max_mana = 100;
 }

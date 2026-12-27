@@ -298,24 +298,29 @@ types <action> rumble rumbl rumb rum ru.
 #31
 AC-CONFIDENCE ARMOR-CLASS ARMOUR-CLASS AC-APPLY 
 
-   Your Armor Class (often called AC) is an expression for how good your armor
-is at protecting you.  When you don armor, any AC apply that armor has is 
-subtracted from your standard (naked) AC value, modified depending on where on
-the body you are wearing the armor.  Some items have a special bonus, and 
-subtract from the AC directly. Negative AC is better. Modifiers: Body X3, 
-head and legs X2.
+   Your Armor Class (often called AC) is the number an attacker has to reach to
+hit you, so higher is better.  With no armor it is 10, plus or minus a bonus 
+for your Dexterity.
 
-See also: MEDIT-AC
+   Each piece of armor has an AC-apply, which counts three times over on the
+body, twice on the head and legs, and once anywhere else.  Every 10 points of 
+that add 1 to your AC, as do 10 points of any ARMOR affect on what you wear.
+Your score shows the total.
+
+See also: ATTACK-ROLL, MEDIT-AC
 #31
 AC-CONFIDENCE ARMOR-CLASS ARMOUR-CLASS AC-APPLY 
 
-   Your Armor Class (often called AC) is an expression for how good your armor
-is at protecting you.  When you don armor, any AC apply that armor has is 
-subtracted from your standard (naked) AC value, modified depending on where on
-the body you are wearing the armor.  Some items have a special bonus, and 
-subtract from the AC directly. Negative AC is better. 
+   Your Armor Class (often called AC) is the number an attacker has to reach to
+hit you, so higher is better.  With no armor it is 10, plus or minus a bonus 
+for your Dexterity.
 
-See Also: ARMOR-SPELL
+   Each piece of armor has an AC-apply, which counts three times over on the
+body, twice on the head and legs, and once anywhere else.  Every 10 points of 
+that add 1 to your AC, as do 10 points of any ARMOR affect on what you wear.
+Your score shows the total.
+
+See also: ATTACK-ROLL, ARMOR-SPELL
 #0
 ACRONYMS TERMINOLOGY VOCABULARY
 
@@ -1058,7 +1063,7 @@ Duration    : 2 hours.
 Level       : Mage level 9, Cleric level 6.
 
 Blindness will blind a victim failing its saving throw.
-A blinded person will have -4 penalties to hitroll and AC.
+A blinded person will have a -4 penalty to attack rolls and to AC.
 
 See also: AC
 #0
@@ -3889,13 +3894,21 @@ all channels.
 
 See also: CHANNELS, MUD-HISTORY
 #0
-HITROLL
+HITROLL ATTACK-ROLL ATTACK-BONUS TO-HIT
 
-   A bonus added to your armor and weapons that increases your chances of 
-hitting a creature while in battle. This does not affect how hard you hit, 
-just how often.
-   A player at level fifteen with a Hitroll of +25 will hit a creature more
-often than a level fifteen player would with a Hitroll of +10.
+   Every time you swing at something, the game rolls a 20-sided die and adds 
+your attack bonus.  If the total is at least your target's armor class, you 
+hit.  A roll of 1 always misses, and a roll of 20 always hits.  Someone who is
+asleep is always hit.
+
+   Your attack bonus is shown in your score.  It is made of:
+
+   Class and level   Warriors gain the most, clerics and thieves a little less,
+                     and magic users the least.
+   Strength          A very high or very low Strength counts.
+   Hitroll           A bonus from spells such as bless, and from some items.
+
+   None of this affects how hard you hit, just how often.
 
 See also: DAMROLL, AC, STATS, DAMAGE
 #0
@@ -4621,12 +4634,13 @@ OBJECT STANDARDS:
 |Gold                          |   Do not use.    |
 |Experience                    |   Do not use.    |
 |Armor Class Values            |   10   |   -10   |
-|Armor Class Applies^          |   10   |   -10   |  
+|Armor Class Applies#          |   10   |   -10   |  
 |Hitroll & Damroll             |    5   |   -5    |
 |Saving_throws^                |    2   |   -2    |
 |Weapon Damage                 |   50   |    1    |
 |==================================================
 ^These applies should be negative to benefit the player.
+#10 points are worth 1 armor class. Positive benefits the player.
 
 MOBILE STANDARDS: See @RMEDIT STANDARDS@n
 
@@ -4935,12 +4949,14 @@ MEDIT-ARMOR-CLASS MEDIT-AC
 
 (A) Armor Class: [#]
 
-   Armor class is the ability of the monster to avoid damage. Range is from 
--100 to 100, with lower values indicating better armor. Roughly, the scale is:
+   Armor class is the number an attack roll has to reach to hit the monster. 
+Range is from 0 to 60, with higher values indicating better armor. Roughly, the
+scale is:
  
-AC   100    Naked person
-AC     0    Very heavily armored person (full plate mail)
-AC  -100    Armored Battle Tank (hopefully impossible for players)
+AC    10    Naked person, or a level 1 monster
+AC    16    Level 10 monster
+AC    22    Level 20 monster
+AC    28    Level 30 monster
  
 See Also: MEDIT-MENU
 #31
@@ -4999,8 +5015,9 @@ MEDIT-HITROLL MEDIT-DAMROLL MEDIT-NUMDAMDICE MEDIT-SIZEDAMDICE MEDIT-BHD
 (8) DamRoll:      [    5]
    Damroll determines how much damage a mob does per hit when fighting.
    
-(D) Hitroll:   [   11]
-   Hitroll determines how often a mob lands a direct hit when fighting.
+(D) Attack:    [   11]
+   The attack bonus is added to a d20 roll, and the mob hits if the total is at
+least the armor class of its target. A Strength of 17 or more adds to it.
  
 Bare Hand Damage (xdy+z): 
 (6) BHD NumDice:  [    5]
@@ -5065,9 +5082,9 @@ Here is our autoroll standard, entering mob level will calculate the following:
       GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus         */
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
-      GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* hitroll 0-10            */
+      GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-11       */
       GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-5             */
-      GET_AC(OLC_MOB(d))      = (100-(mob_lev*6));   /* AC 94 to -80            */
+      GET_AC(OLC_MOB(d))      = 10+(mob_lev*6+9)/10; /* AC 11 to 31             */
       GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-5  */
       GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-5 */
       GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
@@ -5235,7 +5252,7 @@ Hit Points  (xdy+z):        Bare Hand Damage (xdy+z):  @RHELP MEDIT-HP@n
 (@c5@n) HP Addition: @c[@y  340@c]@n    (@c8@n) DamRoll:      @c[@y    5@c]@n  @RHELP MEDIT-DAMROLL@n
 (range @y346@n to @y376@c)          (range @y10@n to @y30@n)
 
-(@cA@n) Armor Class: @c[@y-100@c]@n        (@cD@n) Hitroll:   @c[@y   11@c]@n  @RHELP MEDIT-ARMOR@n
+(@cA@n) Armor Class: @c[@y  28@c]@n        (@cD@n) Attack:    @c[@y   11@c]@n  @RHELP MEDIT-ARMOR@n
 (@cB@n) Exp Points:  @c[@y    115600@c]@n  (@cE@n) Alignment: @c[@y 1000@c]@n  @RHELP MEDIT-EXP@n
 (@cC@n) Gold:        @c[@y       340@c]@n                          @RHELP MEDIT-GOLD@n
 
@@ -5399,6 +5416,10 @@ MOBILE-FORMATS MOB-FORMATS MOB-FILES
 <level> <thaco> <armor class> <hitpoints> <damage>
 <gold> <experience points> 
 <load position> <default position> <sex> 
+
+The file keeps the original tbaMUD numbers, so that zones can be shared: 
+<thaco> is 20 minus the attack bonus, and <armor class> is 20 minus the armor
+class shown in medit.
 
 See also: MEDIT
 #31
@@ -5887,7 +5908,7 @@ applies. Suggested object standards are displayed at the end of each apply
 15)  MAXMOVE            Apply to MAX movement points.
 16)  GOLD               Unimplemented.  Do not use.
 17)  EXP                Unimplemented.  Do not use.
-18)  ARMOR              Apply to armor class (AC). negative is better.
+18)  ARMOR              Apply to armor class (AC). 10 points are 1 AC.
 19)  HITROLL            Apply to hitroll. 
 20)  DAMROLL            Apply to damage roll bonus. 
 21)  SAVING_PARA        Apply to save throw: paralysis. negative is better.
@@ -6255,6 +6276,7 @@ OEDIT-WEAR-FLAGS WEAR-FLAGS WIELD-FLAG WEAR-FLAG
 
    Wear position of body will cause the object to actually affect the
 players armor class by AC of object times 3. Head and Legs are times 2.
+Every 10 points add 1 to armor class.
 
    If you plan to have an object that is not to be taken, you can either remove
 the take flag on it, or give it a large weight (50 max). This way, players 

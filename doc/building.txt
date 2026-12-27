@@ -755,27 +755,18 @@ For type S mobs, the type-specific information should be in the following format
 
 Level The level of the monster, from 1 to 34. 
 
-THAC0 “To Hit Armor Class 0” – a measure of the ability of the monster to 
-penetrate armor and cause damage, ranging from 0 to 20. Lower numbers mean the 
-monster is more likely to penetrate armor. The formal definition of THAC0 is 
-the minimum roll required on a 20-sided die required to hit an opponent of 
-equivalent Armor Class 0. 
+THAC0 20 minus the attack bonus of the monster, ranging from 0 to 20. The game 
+no longer uses THAC0, but the file keeps it so that zones can be shared with 
+other tbaMUDs. The attack bonus is what medit shows. 
 
-Armor Class The ability of the monster to avoid damage. Range is from -10 to 
-10, with lower values indicating better armor. Roughly, the scale is: 
+Armor Class 20 minus the armor class of the monster, ranging from 10 (armor 
+class 10, a naked person) down. This is also only how the file stores it. 
 
-AC 100 Naked person 
-AC 0 Very heavily armored person (full plate mail) 
-AC -100 Armored Battle Tank (hopefully impossible for players) 
-
-Note on THAC0 and Armor Class (AC): When an attacker is trying to hit a victim, 
-the attacker’s THAC0 and the victim’s AC, plus a random roll of the dice, 
-determines whether or not the attacker can hit the victim. (If a hit occurs, a 
-different formula determines how much damage is done.) An attacker with a low 
-THAC0 is theoretically just as likely to hit a victim with a low AC as an 
-attacker with a high THAC0 is to hit a victim with a high AC. Lower attacker 
-THAC0’s and higher victim AC’s favor the attacker; higher attacker THAC0’s and 
-lower victim AC’s favor the victim. 
+Note on attack rolls and Armor Class (AC): When an attacker is trying to hit a 
+victim, the game rolls a 20-sided die and adds the attacker's attack bonus. The
+attack hits if the total is at least the victim's armor class. A roll of 1 
+always misses and a roll of 20 always hits. (If a hit occurs, a different 
+formula determines how much damage is done.) 
 
 Max Hit Points The maximum number of hit points the mobile is given, which must
 be given in the form “xdy+z” where x, y, and z are integers. For example, 
@@ -847,7 +838,7 @@ hanging around his teeth.
 
 This is mobile vnum 3062. The Fido has mob and affect flags set and has an 
 initial alignment of -200. After the S flag we see that the Fido is level 1, 
-has a THAC0 of 20, an Armor Class of 9, 0d0+10 hit points (10 hitpoints), and
+has an attack bonus of 0 (20 - 20), an armor class of 11 (20 - 9), 0d0+10 hit points (10 hitpoints), and
 will do 1d2 hit points of bare hand damage per round. The Fido has 10 gold 
 and 100 experience points, has a load position and default position of 
 STANDING, and is male. 
@@ -1241,7 +1232,8 @@ the following numbers:
 14   MAXMOVE            Apply to MAX movement points.
 15   GOLD               Unimplemented.  Do not use.
 16   EXP                Unimplemented.  Do not use.
-17   ARMOR              Apply to armor class (AC). negative is better.
+17   ARMOR              Apply to armor class (AC). In the file, negative is better; the
+                        game shows it the other way up. 10 points are 1 AC.
 18   HITROLL            Apply to hitroll. 
 19   DAMROLL            Apply to damage roll bonus. 
 20   SAVING_PARA        Apply to save throw: paralysis. negative is better.

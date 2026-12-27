@@ -448,7 +448,7 @@
 #define APPLY_MOVE             14	/**< Apply to max move points	*/
 #define APPLY_GOLD             15	/**< Reserved			*/
 #define APPLY_EXP              16	/**< Reserved			*/
-#define APPLY_AC               17	/**< Apply to Armor Class		*/
+#define APPLY_AC               17	/**< Apply to armor points, 10 per AC	*/
 #define APPLY_HITROLL          18	/**< Apply to hitroll		*/
 #define APPLY_DAMROLL          19	/**< Apply to damage roll		*/
 #define APPLY_SAVING_PARA      20	/**< Apply to save throw: paralysis	*/
@@ -901,17 +901,15 @@ struct char_point_data
   sh_int move;     /**< Current move point, or stamina, level */
   sh_int max_move; /**< Max move point, or stamina, level */
 
-  /** Current armor class. Internal use goes from -100 (totally armored) to
-   * 100 (totally naked). Externally expressed as -10 (totally armored) to
-   * 10 (totally naked). Currently follows the old and decrepit Advanced
-   * Dungeons and Dragons method of dealing with character defense, or
-   * Armor class. */
+  /** Armor points, ten to a point of armor class. 100 (armor class 10) is
+   * totally naked, and higher is better. Worn armor and APPLY_AC count in
+   * points, so light pieces still add up. */
   sh_int armor;
   int gold;        /**< Current gold carried on character */
   int bank_gold;   /**< Gold the char has in a bank account	*/
   int exp;         /**< The experience points, or value, of the character. */
 
-  sbyte hitroll;   /**< Any bonus or penalty to the hit roll */
+  sbyte hitroll;   /**< Bonus or penalty to the attack roll; all of a monster's but Strength */
   sbyte damroll;   /**< Any bonus or penalty to the damage roll */
 };
 
@@ -1213,7 +1211,7 @@ struct dex_app_type
  * strength attribute. */
 struct str_app_type
 {
-  sh_int tohit; /**< To Hit (THAC0) Bonus/Penalty        */
+  sh_int tohit; /**< Attack roll Bonus/Penalty           */
   sh_int todam; /**< Damage Bonus/Penalty                */
   sh_int carry_w; /**< Maximum weight that can be carrried */
   sh_int wield_w; /**< Maximum weight that can be wielded  */
