@@ -1,0 +1,21 @@
+* What tier of ore and herbs each zone has: <zone> <ore> <herbs>
+*
+* 1 is for levels 1-9, 2 for 10-19, 3 for 20-29, 4 for 30-39 and 5 for 40 and up.
+* 0 is for no tier of its own. A zone that has none, or is not listed, goes by
+* the middle of its level range. Nothing turns up in a zone until some of its
+* rooms are flagged ORE or HERB.
+5 0 1
+30 0 1
+35 0 1
+40 1 0
+41 2 0
+50 2 2
+60 0 1
+61 0 2
+96 0 2
+100 0 1
+169 1 0
+236 2 0
+262 0 2
+281 0 1
+$

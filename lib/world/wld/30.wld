@@ -1238,7 +1238,7 @@ stay here forever, surrounded by powerful beauty in all directions.
    The path you are on continues north through the field and south back
 to Midgaard.
 ~
-30 0 0 0 0 1
+30 262144 0 0 0 1
 D0
 You see more of the path through the Great Field.
 ~
@@ -1263,7 +1263,7 @@ stay here forever, surrounded by powerful beauty in all directions.
    There is a strange structure on the eastern side of the path.  A small
 dirt path splits off of the main path and leads off to the west.
 ~
-30 4 0 0 0 1
+30 262148 0 0 0 1
 D0
 The path continues northwards bringing you ever closer to the Dragonhelm
 Mountains.
@@ -1382,7 +1382,7 @@ stay here forever, surrounded by powerful beauty in all directions.
    The way north appears to be blocked by a large plot device and you cannot
 see any way around it.
 ~
-30 0 0 0 0 2
+30 262144 0 0 0 2
 D0
 Unfortunately the way north is blocked by a large plot device and there
 does not seem to be any way around it.
@@ -1415,7 +1415,7 @@ in all directions.
    There is a large rusty gate sitting in a stone archway just to the
 west.
 ~
-30 0 0 0 0 2
+30 262144 0 0 0 2
 D1
 The path meets up with a larger path just to the east.
 ~

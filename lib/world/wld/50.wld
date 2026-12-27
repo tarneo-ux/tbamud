@@ -109,7 +109,7 @@ A Long Narrow Tunnel~
    The tunnel rises sharply to the east.  Another narrow tunnel
 leads away to the north.
 ~
-50 265 0 0 0 5
+50 131337 0 0 0 5
 D0
 ~
 ~
@@ -128,7 +128,7 @@ A Wide Tunnel~
    The tunnel continues east and west.  To the east the tunnel dives
 down into a bright light.  A small passage way opens to the north.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 ~
 ~
@@ -143,7 +143,7 @@ The Cave-In~
    You stand at the edge of a large pile of rubble created from the last
 rockslide.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D2
 ~
 ~
@@ -159,7 +159,7 @@ At The Foot Of The Rubble~
    You are at the bottom of a large pile of rubble.  A tunnel branches
 off to the north and east.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D0
 ~
 ~
@@ -178,7 +178,7 @@ A Cave Entrance~
    You stand in the middle of a large and beautiful cave.  A path leads
 deeper into the darkness.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D2
 ~
 ~
@@ -195,7 +195,7 @@ A Giant Cave~
 Bones of previous adventurers lie strewn on the cavern floor.  There is
 a passage that spirals downwards in the northeast corner of the cavern.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D4
 ~
 ~
@@ -210,7 +210,7 @@ S
 A Narrow Bend~
    The tunnel turns to the south and west.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D2
 ~
 ~
@@ -224,7 +224,7 @@ S
 A Large Cave~
    You are standing in a large cave.  Many furs are spread out on the floor.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D0
 ~
 ~
@@ -238,7 +238,7 @@ S
 A Damp Hallway~
    The walls here are extremely damp, as well as the floor.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 You hear drops of water.
 ~
@@ -268,7 +268,7 @@ A Damp Hallway~
    The walls of the tunnel are extremely damp here.  The tunnel
 leads sharply upwards to the south as it starts to get narrow.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D2
 ~
 ~
@@ -284,7 +284,7 @@ A Narrow Crawlway~
    This crawlway is just big enough for a human to crawl through or a
 halfling to walk through.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D0
 ~
 ~
@@ -304,7 +304,7 @@ A Large Cavern~
    You have entered a very large cavern.  The rock formations would amaze
 almost any dwarf.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D0
 ~
 ~
@@ -319,7 +319,7 @@ A Fungus Patch~
    As you walk through the fungus patch, you are shot at by many millions of
 spores.  You can hardly breathe.
 ~
-50 9 0 0 0 5
+50 262153 0 0 0 5
 D0
 ~
 ~
@@ -335,7 +335,7 @@ The Fungus Path~
    As you walk along the path, millions of spores are shot at you.  It is
 difficult to breathe.
 ~
-50 9 0 0 0 5
+50 262153 0 0 0 5
 D2
 A giant mushroom temple stands to the south.
 ~
@@ -352,7 +352,7 @@ The Fungus Temple~
    You find yourself standing inside of a giant mushroom.  The inside
 is decorated in the fashion of a temple.
 ~
-50 9 0 0 0 5
+50 262153 0 0 0 5
 D0
 ~
 ~
@@ -366,7 +366,7 @@ S
 A Sloping Passage~
    You follow a path sloping down from the fungus temple.
 ~
-50 9 0 0 0 5
+50 262153 0 0 0 5
 D0
 ~
 ~
@@ -380,7 +380,7 @@ S
 A Sloping Passage~
    You are on a path that gently slopes up from the underground pool.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D0
 You hear sounds of trickling water.
 ~
@@ -1384,7 +1384,7 @@ The Cave Mouth~
 strange sounds, but can see nothing.  The cave slopes down into the
 darkness.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 Outside is lighter and very windy.
 ~
@@ -1402,7 +1402,7 @@ haphazardly strewn about and the rotting carcasses, you would guess
 that this is a dragon's lair.  As to what type, you can't really say.
 The cave narrows out into a tunnel to the west.
 ~
-50 201 0 0 0 5
+50 131273 0 0 0 5
 D1
 ~
 ~
@@ -1417,7 +1417,7 @@ A Wide Tunnel~
    This tunnel seems to go on forever into the darkness.  You carefully
 feel your way along the walls.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 ~
 ~
@@ -1432,7 +1432,7 @@ A Narrower Tunnel~
    The tunnel becomes very narrow and you fight to squeeze your way through.
 The floor seems to level off a little.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 ~
 ~
@@ -1447,7 +1447,7 @@ A Narrow Crack~
    This part of the tunnel is the hardest to move through as the walls
 move in to meet you.
 ~
-50 265 0 0 0 5
+50 131337 0 0 0 5
 D0
 ~
 ~
@@ -1462,7 +1462,7 @@ A Small Cavern~
    It is dark and damp and bats hang from the ceiling.  A narrow crack is
 in the east wall.  The floor now slopes upwards.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 ~
 ~
@@ -1477,7 +1477,7 @@ A Small Shaft~
    From within this shaft you can see a narrow hole in the roof just
 large enough for one person.  Back east is the cavern.
 ~
-50 9 0 0 0 5
+50 131081 0 0 0 5
 D1
 ~
 ~

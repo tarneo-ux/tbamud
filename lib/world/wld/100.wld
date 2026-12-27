@@ -176,7 +176,7 @@ Deep Forest~
 blocking your vision.  It would be very easy for someone, or something, to sneak
 up on you here.  You can continue north or east through the forest.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -192,7 +192,7 @@ Deep Forest~
 the animals gone?  Tall trees are blocking a lot of the sunlight here.  It looks
 even thicker to the west.  The forest continues in all directions.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -306,7 +306,7 @@ the exits to the north and east.  You start to wonder if someone could be spying
 on you.  Someone could be standing behind any one of these huge trees and you
 would never know.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~
@@ -322,7 +322,7 @@ Deep Forest~
 northern road.  Small animals scatter as you walk by, leaves and twigs crunch
 under your feet.  Someone could hear you coming from a mile away.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -396,7 +396,7 @@ Light Forest~
 east.  It seems a little cold for this time of year.  To the north you think you
 can hear the sound of rushing water.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -436,7 +436,7 @@ Deep Forest~
 blocked by the thick brush.  To the north you can hear the roar of rushing
 water.  Animals seem to abound in this forest.  They keep distracting you.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -452,7 +452,7 @@ Deep Forest~
 is to continue east or west between the massive trees.  The safety and easy
 travel of the northern road is just to your east.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~
@@ -554,7 +554,7 @@ for good travelling.  You feel like you are making good time and actually
 getting somewhere.  The forest thickens to the west and north, leaving the only
 exits to the south and east.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~
@@ -654,7 +654,7 @@ Light Forest~
 signs of civilization around.  You would think this would be a great place to
 live off the land.  You can continue along the river east or west.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~
@@ -691,7 +691,7 @@ Deep Forest~
 precariously over the river as the water washes away the soil from underneath
 them.  The forest continues north or west.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -792,7 +792,7 @@ feet firm.  The river to the south must be the outlet to the massive lake.
 You can only leave to the north or west.  It looks like swampland in both
 directions.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1186,7 +1186,7 @@ Deep Forest~
 and too suspicious for you to see.  You only hear the rustle of leaves as they
 hide from you.  The forest continues in all directions.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1206,7 +1206,7 @@ Deep Forest~
 surrounds you on all other sides.  This part of the forest seems peaceful.
 Birds chirping and small animals chattering.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1231,7 +1231,7 @@ fields of grass, perfectly level land that you can see for miles.  South of you
 is a large natural crater of some sort.  It looks as if the ground had recently
 just given way.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1251,7 +1251,7 @@ Light Forest~
 some distance.  To the east the trees grow even more sparse and finally give way
 to the plains.  West will take you back into the thick forest.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1291,7 +1291,7 @@ Deep Forest~
 small pine and fir trees hug the ground, reducing visibility.  The northern road
 is just south and east of here.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1323,7 +1323,7 @@ Deep Forest~
 have found some sort of trail leading north and south between them.  You brush
 past the trees thankful for the bed of pine needles that quiets your footsteps.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1339,7 +1339,7 @@ Deep Forest~
 through the underbrush.  Cobwebs cling to your face and sticks keep seeming to
 try to poke you in the eye.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1359,7 +1359,7 @@ Light Forest~
 forest continues in all directions.  To the north you think you can see the
 northern road.  South looks like more swamp.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1384,7 +1384,7 @@ any dangerous animals in these woods.  Childhood stories of vicious minotaurs
 spark sudden fears.  They were just stories to kep the children inside the city
 walls, weren't they?
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1405,7 +1405,7 @@ enjoy the fine scenery.  Nothing to worry about here.  Just a bunch of harmless
 little forest animals.  Then again, maybe some of these animals are not so
 harmless.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1437,7 +1437,7 @@ Deep Forest~
 make out a small road of some sort.  It definitely is not the northern road
 which you believe is due east of where you are.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1565,7 +1565,7 @@ Light Forest~
 and south is even more forest.  It seems no one ever comes this deep into the
 woods.  All the animals seem to be staring at you.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D2
 ~
 ~
@@ -1638,7 +1638,7 @@ Deep Forest~
 another smaller road lies to the west.  Small animals sit and stare at you
 instead of running away.  They must not be used to seeing trespassers.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~
@@ -1679,7 +1679,7 @@ Light Forest~
 The road also seems to curve to the south.  West is the main road to Dun Maura
 or back to the safety of the city.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1759,7 +1759,7 @@ Deep Forest~
 the south you can make out a small road.  To the north you think you can see
 some sort of wall.  Could it be the city of the minotaurs at last?
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1780,7 +1780,7 @@ be getting a little claustrophobic.  To the south you can make out the northern
 road.  North you can just barely see some sort of wall.  Definitely not nature's
 work.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1824,7 +1824,7 @@ Light Forest~
 city of minotaurs.  The woods here are very dark and quiet.  Few creaturs seem
 to live in these parts.  A gloom seems to hang over this forest.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D0
 ~
 ~
@@ -1848,7 +1848,7 @@ Light Forest~
 gloom and despair.  The woods seem to look darker by the minute.  Something is
 definitely wrong with this part of the woods, but you can not tell what.
 ~
-100 0 0 0 0 3
+100 262144 0 0 0 3
 D1
 ~
 ~

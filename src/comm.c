@@ -85,6 +85,7 @@
 #include "mud_event.h"
 #include "d20.h"
 #include "remort.h"
+#include "gather.h"
 
 #ifndef INVALID_SOCKET
 #define INVALID_SOCKET (-1)
@@ -1085,6 +1086,7 @@ void heartbeat(int heart_pulse)
     check_time_triggers();
     affect_update();
     point_update();
+    gather_update();
     check_timed_quests();
   }
 

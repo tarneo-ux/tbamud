@@ -44,6 +44,7 @@
 #include "race.h"
 #include "remort.h"
 #include "train.h"
+#include "gather.h"
 
 /* local (file scope) functions */
 static int perform_dupe_check(struct descriptor_data *d);
@@ -169,6 +170,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "freeze"   , "freeze"  , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_FREEZE },
 
   { "get"      , "g"       , POS_RESTING , do_get      , 0, 0 },
+  { "gather"   , "gat"     , POS_STANDING, do_gather   , 0, GATHER_HERB },
   { "gecho"    , "gecho"   , POS_DEAD    , do_gecho    , LVL_GOD, 0 },
   { "gemote"   , "gem"     , POS_SLEEPING, do_gen_comm , 0, SCMD_GEMOTE },
   { "give"     , "giv"     , POS_RESTING , do_give     , 0, 0 },
@@ -230,6 +232,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "meditate" , "medita"  , POS_RESTING , do_meditate , 1, 0 },
   { "metamagic", "metam"   , POS_DEAD    , do_metamagic, 0, SCMD_METAMAGIC },
   { "metapsionic", "metap" , POS_DEAD    , do_metamagic, 0, SCMD_METAPSIONIC },
+  { "mine"     , "mine"    , POS_STANDING, do_gather   , 0, GATHER_ORE },
   { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
   { "mcopy"    , "mcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_MEDIT },
   { "msgedit"  , "msgedit" , POS_DEAD    , do_msgedit,   LVL_GOD, 0 },

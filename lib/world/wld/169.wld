@@ -93,7 +93,7 @@ soil makes a naturul ladder of sorts, so you would have no trouble climbing
 down.  A small path to the south seems to have been intentionally cleared for
 travel through the unlevel terrain.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D2
 ~
 ~
@@ -111,7 +111,7 @@ cliff with them, over time.  Howling winds occasionally sweep down from the
 eastern mountains, further weathering the stones of the slope, and blowing a
 few more pebbles over the edge.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D0
 ~
 ~
@@ -131,7 +131,7 @@ point, it's apparent that you probably wouldn't survive a fall from this
 height.  The face of the rock appears to have enough deep, natural grooves to
 use as footholds, if you were to decide to climb it.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D3
 ~
 ~
@@ -148,7 +148,7 @@ boulders, which provides a momentary rest from the harsh eastern winds.
 However because of the amount of rocks blocking your path here, you can only
 travel north, or down, to a narrow cliff.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D0
 ~
 ~
@@ -164,7 +164,7 @@ A Mountainside~
 north-east, you can see more mountains on the horizon.  Ths South Road is also
 slightly visible as a small line in the trees, far down to the west.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D1
 ~
 ~
@@ -181,7 +181,7 @@ vegetation, overlooking a steep drop off the side of the mountain.  You have
 two choices to continue from here, up the face of the mountain, to the east, or
 down to the west, in the direction of the South Road, leading to the capitol.
 ~
-169 0 0 0 0 2
+169 131072 0 0 0 2
 D1
 ~
 ~
@@ -198,7 +198,7 @@ through the rocky terrain, which is almost barren save for a few small plants
 here and there.  Small humanoid footprints in the soil, trace a winding trail
 up the western face of the mountain, continuing eastward.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D3
 ~
 ~
@@ -215,7 +215,7 @@ from a large cave which lies to the east, in the side of the mountain.  As
 harsh winds blow past you bearing a fine mist, it would probably be wise to
 continue onward, rather than stay here.
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D1
 ~
 ~
@@ -233,7 +233,7 @@ surface, making the cliff even more dangerous.  Through the deafening sound of
 the gusts in your ears, a kind of chattering noise, or perhaps even voices,
 hauntingly fades in and out of existence...  Or was it just the wind?
 ~
-169 0 0 0 0 5
+169 131072 0 0 0 5
 D1
 ~
 ~
@@ -256,7 +256,7 @@ pieces of decaying carcasses, and bones, lining the floor of the cavern.  The
 howling of the wind at the mouth of the cave is deafening, but still, you think
 you hear a sound like many animals chattering and shrieking through the echoes.
 ~
-169 12 0 0 0 0
+169 131084 0 0 0 0
 D1
 ~
 ~
@@ -281,7 +281,7 @@ chopped and broken to make travel easier.  Many small footprints blanket the
 dirt floor, accompanied by a powerful, musky aroma of wild beasts, or so it
 would appear.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D1
 ~
 ~
@@ -297,7 +297,7 @@ A Dark Cave~
 definitely be advisable by the hungry looks you get from every hideous
 gibberling passing through.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D1
 ~
 ~
@@ -316,7 +316,7 @@ these crazed, ill-mannered beasts exist in such a small area.  There is barely
 even room to manuever here, so they simply rush through, trampling anything in
 their path.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D2
 ~
 ~
@@ -335,7 +335,7 @@ across the area.  The room looks like it's been through at least one cave in,
 or a collapse, perhaps the gibberlings just dug their way through after being
 trapped in the cave by enemies long ago.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
 ~
 ~
@@ -356,7 +356,7 @@ dried blood, and even a few broken weapons from previous battles.  However, the
 gibberlings, who pass through this room daily, seem to have no trouble at all
 navigating the tunnel.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
 ~
 ~
@@ -381,7 +381,7 @@ than the northern rooms as well.  A few clay pots and other handmade tools lie
 on makeshift shelves dug into the walls, affirming this as a room of daily
 importance.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
 ~
 ~
@@ -398,7 +398,7 @@ and east from here.  You smell a faint aroma of food to the east, and
 gibberlings coming from that direction appear to be even more rambunctious and
 energetic than usual.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
 ~
 ~
@@ -419,7 +419,7 @@ inhale the thick aroma of a gibberling feast nearby.  The smell is definitely
 of meat, and even now, bits of refuse, bone, and small portions of meat litter
 the ground around your feet.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
    You see a large, wooden door in the cave wall, with a rounded opening set in
 the center, from which you can smell an aroma of meat wafting out into the
@@ -453,7 +453,7 @@ rising stench and mist, wafting up from a hole leading downward into the lower
 chamber of the tunnels, from which you can hear the unmistakable sounds of a
 torture chamber.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D3
 ~
 ~
@@ -538,7 +538,7 @@ continuous inhuman sounds of gibberlings shrieking, howling and chattering echo
 of the walls, making this seem more like some kind of demonic tomb for the
 undead, than a mere cave.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D2
 ~
 ~
@@ -592,7 +592,7 @@ A Stony Landing~
 in shape, the ground builds upward to another hole high in the south wall, that
 appears to be the entrance to another level of the cave.
 ~
-169 8 0 0 0 0
+169 131080 0 0 0 0
 D0
 ~
 ~
