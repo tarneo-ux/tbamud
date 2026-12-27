@@ -274,13 +274,70 @@ int magic_missile_count(int level)
   return MAX(1, MIN(5, 1 + (level - 1) / 5));
 }
 
-/* Every spell that does damage comes through here.  This calculates the amount
- * of damage, adds in any modifiers, determines what the saves are, tests for
- * save and calls damage(). -1 = dead, otherwise the amount of damage done. */
-int mag_damage(int level, struct char_data *ch, struct char_data *victim,
-		     int spellnum, int savetype)
+/* The dice a damage spell rolls. */
+struct spell_dice {
+  int rolls;  /* How many times the dice are rolled: once per magic missile. */
+  int num;    /* The dice of one roll. */
+  int size;
+  int bonus;  /* Added to each roll. */
+};
+
+static struct spell_dice one_roll(int num, int size, int bonus)
 {
-  int dam = 0, dealt, hit_before, missiles;
+  struct spell_dice roll = { 1, num, size, bonus };
+
+  return roll;
+}
+
+/* Roll a spell's damage, and describe the roll in buf for debug mode. */
+static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t size)
+{
+  int i, one, total = 0;
+  size_t len;
+
+  len = snprintf(buf, size, "%dd%d", roll->num, roll->size);
+  if (roll->bonus && len < size)
+    len += snprintf(buf + len, size - len, "%+d", roll->bonus);
+  if (roll->rolls > 1 && len < size)
+    len += snprintf(buf + len, size - len, " for each of %d missiles", roll->rolls);
+
+  for (i = 0; i < roll->rolls; i++) {
+    one = dice(roll->num, roll->size) + roll->bonus;
+    total += one;
+    if (roll->rolls > 1 && len < size)
+      len += snprintf(buf + len, size - len, "%s%d", i ? " + " : ": ", one);
+  }
+  if (len < size)
+    snprintf(buf + len, size - len, " = %d", total);
+
+  return total;
+}
+
+/* Show both sides a spell's damage if debugging is on, as hit() does for a
+ * weapon. hit is the number of this hit out of hits, for a multitarget spell. */
+static void show_spell_damage(struct char_data *ch, struct char_data *victim, int spellnum,
+			      const char *rolled, const char *save_result, int hit, int hits)
+{
+  char count[64] = "";
+
+  if (hits > 1)
+    snprintf(count, sizeof(count), " (hit %d of %d)", hit, hits);
+
+  if (ch != victim)
+    send_to_char(ch, "\t2[Your %s hits %s%s: %s. No attack roll, %s]\tn\r\n",
+      skill_name(spellnum), GET_NAME(victim), count, rolled, save_result);
+  send_to_char(victim, "\t3[%s%s %s hits you%s: %s. No attack roll, %s]\tn\r\n",
+    ch == victim ? "Your" : GET_NAME(ch), ch == victim ? "" : "'s",
+    skill_name(spellnum), count, rolled, save_result);
+}
+
+/* Do the damage of one hit of a spell: hit number hit out of hits. */
+static int spell_damage_hit(int level, struct char_data *ch, struct char_data *victim,
+			    int spellnum, int savetype, int hit, int hits)
+{
+  int dam = 0, dealt, hit_before;
+  struct spell_dice roll = { 0, 0, 0, 0 };
+  char rolled[256] = "", save_result[64] = "no save";
 
   if (victim == NULL || ch == NULL)
     return (0);
@@ -288,46 +345,50 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   switch (spellnum) {
     /* Mostly mages */
   case SPELL_MAGIC_MISSILE:
-    missiles = magic_missile_count(level);
-    dam = dice(missiles, 4) + missiles;
+    roll = one_roll(1, 4, 1);
+    roll.rolls = magic_missile_count(level);
     break;
   case SPELL_CHILL_TOUCH:	/* chill touch also has an affect */
     if (IS_MAGIC_USER(ch))
-      dam = dice(1, 8) + 1;
+      roll = one_roll(1, 8, 1);
     else
-      dam = dice(1, 6) + 1;
+      roll = one_roll(1, 6, 1);
     break;
   case SPELL_BURNING_HANDS:
     if (IS_MAGIC_USER(ch))
-      dam = dice(3, 8) + 3;
+      roll = one_roll(3, 8, 3);
     else
-      dam = dice(3, 6) + 3;
+      roll = one_roll(3, 6, 3);
     break;
   case SPELL_SHOCKING_GRASP:
-    dam = dice(5, 6) + 5;
+    roll = one_roll(5, 6, 5);
     break;
   case SPELL_LIGHTNING_BOLT:
     if (IS_MAGIC_USER(ch))
-      dam = dice(7, 8) + 7;
+      roll = one_roll(7, 8, 7);
     else
-      dam = dice(7, 6) + 7;
+      roll = one_roll(7, 6, 7);
     break;
     /* Mostly clerics */
   case SPELL_DISPEL_EVIL:
-    dam = dice(6, 8) + 6;
+    roll = one_roll(6, 8, 6);
     if (IS_EVIL(ch)) {
       victim = ch;
+      roll.rolls = 0;
       dam = GET_HIT(ch) - 1;
+      snprintf(rolled, sizeof(rolled), "all but 1 hit point = %d", dam);
     } else if (IS_GOOD(victim)) {
       act("The gods protect $N.", FALSE, ch, 0, victim, TO_CHAR);
       return (0);
     }
     break;
   case SPELL_DISPEL_GOOD:
-    dam = dice(6, 8) + 6;
+    roll = one_roll(6, 8, 6);
     if (IS_GOOD(ch)) {
       victim = ch;
+      roll.rolls = 0;
       dam = GET_HIT(ch) - 1;
+      snprintf(rolled, sizeof(rolled), "all but 1 hit point = %d", dam);
     } else if (IS_EVIL(victim)) {
       act("The gods protect $N.", FALSE, ch, 0, victim, TO_CHAR);
       return (0);
@@ -336,48 +397,59 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
 
   case SPELL_CALL_LIGHTNING:
-    dam = dice(7, 8) + 7;
+    roll = one_roll(7, 8, 7);
     break;
 
   case SPELL_HARM:
-    dam = dice(8, 8) + 8;
+    roll = one_roll(8, 8, 8);
     break;
 
   case SPELL_ENERGY_DRAIN:
-    dam = dice(5, 6);
+    roll = one_roll(5, 6, 0);
     break;
 
     /* Multitarget spells: the damage of one hit */
   case SPELL_SCORCHING_RAY:
-    dam = dice(2, 6) + 1;
+    roll = one_roll(2, 6, 1);
     break;
   case SPELL_COLOR_SPRAY:
-    dam = dice(4, 6);
+    roll = one_roll(4, 6, 0);
     break;
   case SPELL_CHAIN_LIGHTNING:
-    dam = dice(2, 10);
+    roll = one_roll(2, 10, 0);
     break;
 
     /* Area spells */
   case SPELL_FIREBALL:
-    dam = dice(MAX(1, MIN(level, 10)), 6);
+    roll = one_roll(MAX(1, MIN(level, 10)), 6, 0);
     break;
   case SPELL_EARTHQUAKE:
-    dam = dice(2, 8) + level;
+    roll = one_roll(2, 8, level);
     break;
   case SPELL_ICE_STORM:
-    dam = dice(8, 6);
+    roll = one_roll(8, 6, 0);
     break;
   case SPELL_FLAME_STRIKE:
-    dam = dice(8, 8);
+    roll = one_roll(8, 8, 0);
     break;
 
   } /* switch(spellnum) */
 
 
+  if (roll.rolls > 0)
+    dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
+
   /* divide damage by two if victim makes his saving throw */
-  if (savetype != SAVING_NONE && mag_savingthrow(ch, victim, savetype, level))
-    dam /= 2;
+  if (savetype != SAVING_NONE) {
+    if (mag_savingthrow(ch, victim, savetype, level)) {
+      dam /= 2;
+      snprintf(save_result, sizeof(save_result), "save halves it to %d", dam);
+    } else
+      strlcpy(save_result, "save failed", sizeof(save_result));
+  }
+
+  if (CONFIG_DEBUG_MODE >= NRM && *rolled)
+    show_spell_damage(ch, victim, spellnum, rolled, save_result, hit, hits);
 
   /* and finally, inflict the damage */
   hit_before = GET_HIT(victim);
@@ -396,6 +468,15 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   }
 
   return (dealt);
+}
+
+/* Every spell that does damage comes through here.  This calculates the amount
+ * of damage, adds in any modifiers, determines what the saves are, tests for
+ * save and calls damage(). -1 = dead, otherwise the amount of damage done. */
+int mag_damage(int level, struct char_data *ch, struct char_data *victim,
+		     int spellnum, int savetype)
+{
+  return spell_damage_hit(level, ch, victim, spellnum, savetype, 1, 1);
 }
 
 
@@ -836,7 +917,7 @@ int mag_multi(int level, struct char_data *ch, struct char_data *victim,
 	      int spellnum, int savetype)
 {
   struct char_data *targets[MAX_SPELL_HITS], *tch;
-  int hits = spell_hit_count(spellnum), count = 0, next = 0, tries;
+  int hits = spell_hit_count(spellnum), hit, count = 0, next = 0, tries;
   bool victim_died = FALSE;
   room_rnum room;
 
@@ -861,7 +942,7 @@ int mag_multi(int level, struct char_data *ch, struct char_data *victim,
     hits = 1;
 
   begin_rescue_action();
-  for (; hits > 0; hits--) {
+  for (hit = 1; hit <= hits; hit++) {
     /* An earlier hit, or a script it set off, can kill or move anyone here. */
     if (DEAD(ch) || IN_ROOM(ch) != room)
       break;
@@ -873,7 +954,7 @@ int mag_multi(int level, struct char_data *ch, struct char_data *victim,
 
     tch = targets[next];
     next = (next + 1) % count;
-    if (mag_damage(level, ch, tch, spellnum, savetype) == -1 && tch == victim)
+    if (spell_damage_hit(level, ch, tch, spellnum, savetype, hit, hits) == -1 && tch == victim)
       victim_died = TRUE;
   }
   end_rescue_action();
