@@ -90,6 +90,7 @@ static const char *prac_types[] = {
 #define MAX_PER_PRAC	1	/* max percent gain in skill per practice */
 #define MIN_PER_PRAC	2	/* min percent gain in skill per practice */
 #define PRAC_TYPE	3	/* should it say 'spell' or 'skill'?	 */
+#define PRAC_TYPE_SPELL	0	/* the PRAC_TYPE of a class that learns spells */
 
 #define LEARNED(ch) (prac_params[LEARNED_LEVEL][(int)GET_CLASS(ch)])
 #define MINGAIN(ch) (prac_params[MIN_PER_PRAC][(int)GET_CLASS(ch)])
@@ -106,21 +107,42 @@ int practice_gain_percent(struct char_data *ch)
   return MIN(MAXGAIN(ch), MAX(MINGAIN(ch), int_app[GET_INT(ch)].learn));
 }
 
+/* What a guildmaster has to say about one spell or skill: whether a spell is
+ * known and what it costs if not, or how good ch is at a skill. */
+static void describe_skill(struct char_data *ch, int num, char *buf, size_t size)
+{
+  int cost;
+
+  if (!is_spell(num))
+    snprintf(buf, size, "%s", how_good(GET_SKILL(ch, num)));
+  else if (GET_SKILL(ch, num) > 0)
+    snprintf(buf, size, " (learned)");
+  else if ((cost = spell_learn_cost(ch, num)) > 0)
+    snprintf(buf, size, " (not learned, %d gold)", cost);
+  else
+    snprintf(buf, size, " (not learned, free)");
+}
+
 void list_skills(struct char_data *ch)
 {
   const char *overflow = "\r\n**OVERFLOW**\r\n";
   int i, sortpos, ret;
   size_t len = 0;
-  char buf2[MAX_STRING_LENGTH];
+  char buf2[MAX_STRING_LENGTH], state[64];
 
-  len = snprintf(buf2, sizeof(buf2), "You have %d practice session%s remaining.\r\n"
+  /* Practice sessions only improve skills, so a caster is not told of them. */
+  if (prac_params[PRAC_TYPE][(int)GET_CLASS(ch)] == PRAC_TYPE_SPELL)
+    len = snprintf(buf2, sizeof(buf2), "Your class can learn these spells at your level:\r\n");
+  else
+    len = snprintf(buf2, sizeof(buf2), "You have %d practice session%s remaining.\r\n"
 	"You know of the following %ss:\r\n", GET_PRACTICES(ch),
 	GET_PRACTICES(ch) == 1 ? "" : "s", SPLSKL(ch));
 
   for (sortpos = 1; sortpos <= MAX_SKILLS; sortpos++) {
     i = spell_sort_info[sortpos];
     if (GET_LEVEL(ch) >= spell_info[i].min_level[(int) GET_CLASS(ch)]) {
-    ret = snprintf(buf2 + len, sizeof(buf2) - len, "%-20s %s\r\n", spell_info[i].name, how_good(GET_SKILL(ch, i)));
+      describe_skill(ch, i, state, sizeof(state));
+      ret = snprintf(buf2 + len, sizeof(buf2) - len, "%-20s %s\r\n", spell_info[i].name, state);
       if (ret < 0 || len + ret >= sizeof(buf2))
         break;
       len += ret;
@@ -144,11 +166,36 @@ void assign_spec_command_indices(void)
   spit_social = find_command("spit");
 }
 
+/* Sell ch a spell. A spell is learned once, for gold, and never practiced. */
+static void teach_spell(struct char_data *ch, int spellnum)
+{
+  int cost = spell_learn_cost(ch, spellnum);
+
+  if (GET_SKILL(ch, spellnum) > 0) {
+    send_to_char(ch, "You already know the spell '%s'.\r\n", skill_name(spellnum));
+    return;
+  }
+  if (GET_GOLD(ch) < cost) {
+    send_to_char(ch, "Learning '%s' costs %d gold coins, and you only have %d.\r\n",
+      skill_name(spellnum), cost, GET_GOLD(ch));
+    return;
+  }
+
+  if (cost > 0) {
+    decrease_gold(ch, cost);
+    send_to_char(ch, "You pay %d gold coins and learn the spell '%s'!\r\n", cost, skill_name(spellnum));
+  } else
+    send_to_char(ch, "You learn the spell '%s'!\r\n", skill_name(spellnum));
+
+  learn_spell(ch, spellnum);
+  save_char(ch);
+}
+
 SPECIAL(guild)
 {
   int skill_num, percent;
 
-  if (IS_NPC(ch) || !CMD_IS("practice"))
+  if (IS_NPC(ch) || (!CMD_IS("practice") && !CMD_IS("learn")))
     return (FALSE);
 
   skip_spaces(&argument);
@@ -157,9 +204,11 @@ SPECIAL(guild)
     list_skills(ch);
     return (TRUE);
   }
-  if (GET_PRACTICES(ch) <= 0) {
-    send_to_char(ch, "You do not seem to be able to practice now.\r\n");
-    return (TRUE);
+
+  /* Spell names go in quotes to cast them, so allow quotes here as well. */
+  if (*argument == '\'') {
+    argument++;
+    argument[strcspn(argument, "'")] = '\0';
   }
 
   skill_num = find_skill_num(argument);
@@ -167,6 +216,14 @@ SPECIAL(guild)
   if (skill_num < 1 ||
       GET_LEVEL(ch) < spell_info[skill_num].min_level[(int) GET_CLASS(ch)]) {
     send_to_char(ch, "You do not know of that %s.\r\n", SPLSKL(ch));
+    return (TRUE);
+  }
+  if (is_spell(skill_num)) {
+    teach_spell(ch, skill_num);
+    return (TRUE);
+  }
+  if (GET_PRACTICES(ch) <= 0) {
+    send_to_char(ch, "You do not seem to be able to practice now.\r\n");
     return (TRUE);
   }
   if (GET_SKILL(ch, skill_num) >= LEARNED(ch)) {

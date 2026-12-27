@@ -498,6 +498,7 @@ void do_start(struct char_data *ch) { (void)ch; }
 
 STUB_ACMD(do_stat)
 STUB_ACMD(do_steal)
+STUB_ACMD(do_study)
 STUB_ACMD(do_switch)
 STUB_ACMD(do_tedit)
 STUB_ACMD(do_teleport)

@@ -469,6 +469,7 @@ void init_spell_levels(void)
   spell_level(SPELL_FIREBALL, CLASS_MAGIC_USER, 15);
   spell_level(SPELL_CHARM, CLASS_MAGIC_USER, 16);
   spell_level(SPELL_IDENTIFY, CLASS_MAGIC_USER, 20);
+  spell_level(SPELL_TELEPORT, CLASS_MAGIC_USER, 21);
   spell_level(SPELL_FLY, CLASS_MAGIC_USER, 22);
   spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 26);
   spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 30);
@@ -495,14 +496,16 @@ void init_spell_levels(void)
   spell_level(SPELL_WORD_OF_RECALL, CLASS_CLERIC, 12);
   spell_level(SPELL_DARKNESS, CLASS_CLERIC, 12);
   spell_level(SPELL_EARTHQUAKE, CLASS_CLERIC, 12);
+  spell_level(SPELL_WATERWALK, CLASS_CLERIC, 13);
   spell_level(SPELL_DISPEL_EVIL, CLASS_CLERIC, 14);
   spell_level(SPELL_DISPEL_GOOD, CLASS_CLERIC, 14);
   spell_level(SPELL_SANCTUARY, CLASS_CLERIC, 15);
   spell_level(SPELL_CALL_LIGHTNING, CLASS_CLERIC, 15);
   spell_level(SPELL_HEAL, CLASS_CLERIC, 16);
-  spell_level(SPELL_CONTROL_WEATHER, CLASS_CLERIC, 17);
+  /* Control weather is left out until it has an effect. */
   spell_level(SPELL_SENSE_LIFE, CLASS_CLERIC, 18);
   spell_level(SPELL_HARM, CLASS_CLERIC, 19);
+  spell_level(SPELL_GROUP_RECALL, CLASS_CLERIC, 20);
   spell_level(SPELL_GROUP_HEAL, CLASS_CLERIC, 22);
   spell_level(SPELL_REMOVE_CURSE, CLASS_CLERIC, 26);
 

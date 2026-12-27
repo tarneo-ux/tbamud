@@ -1358,7 +1358,7 @@ This spell will use the "force of nature" to make a lightning
 strike the victim.  It is therefore only possible to call lightning
 outside, and it has to be raining (or worse).
 
-See also: CONTROL-WEATHER, WEATHER
+See also: WEATHER
 #0
 CANBESEEN %CANBESEEN% %ACTOR.CANBESEEN%
 
@@ -1410,6 +1410,8 @@ Usage: cast '<spell name>' [target]
 
 For "magical" people.  If you want to throw a spell at someone or something.
 
+A spell you have learned always works, as long as you have the mana for it.
+
 Example:
 
   > cast 'burning hands' <player>
@@ -1429,6 +1431,8 @@ CASTING MAGIC
 Usage: cast '<spell name>' [target]
 
 For "magical" people.  If you want to throw a spell at someone or something.
+
+A spell you have learned always works, as long as you have the mana for it.
 
 Example:
 
@@ -1823,11 +1827,11 @@ Clerics have an ancient belief in not carrying sharp weapons.  Hence, they can
 only wield bludgeoning weapons.  This class gives you the wisdom of peace,
 blessing and healing, though it is possible to learn more violent spells.
 
-You can improve your spells by using the practice command.
+You learn each spell once, from a guildmaster, a scroll or a book.
 
 See @RHELP SPELLS@n for a list of spells available.
 
-See also: PRACTICE, SPELLS
+See also: LEARN, STUDY, SPELLS
 #0
 CLSOLC
 
@@ -2047,7 +2051,7 @@ This spell will change the "course" of the current weather.
 Example:
 
   > cast 'control wea' worse
-#0
+#31
 CONTROL-WEATHER
 
 Usage       : cast 'control weather' <'better' | 'worse'>
@@ -2060,7 +2064,7 @@ This spell will change the "course" of the current weather.
 Example:
 
   > cast 'control wea' worse
-#0
+#31
 COPYOVERS
 
 Usage: copyover
@@ -4863,11 +4867,11 @@ MAGIC-USER WIZARD MAGE
 This is the class of powerful and violent magic, but the magic user do not
 control the nature, and can therefore not bless and such.
 
-You can improve your spells by using the practice command.
+You learn each spell once, from a guildmaster, a scroll or a book.
 
 See @RHELP SPELLS@n for a list of spells available.
 
-See also: PRACTICE, SPELLS
+See also: LEARN, STUDY, SPELLS
 #0
 MAKEUID UID UNIQUE
 
@@ -6863,20 +6867,27 @@ hungry and are building for themselves and not for others. That is not a
 sign of a good builder (see @RHELP BUILDER@n).
 
 #31
-PRACTICE PRACTISE TRAINING GUILDS GUILDMASTERS PRACTICING EXPERIENCES 
+PRACTICE PRACTISE LEARN TRAINING GUILDS GUILDMASTERS PRACTICING EXPERIENCES
 
-Usage: practice [skill or spell name]
+Usage: practice [skill name]
+       learn [spell name]
 
-Practice is the way you improve your spells and skills.  You can only do
-so in a guild, where a guildmaster can help you train.  You learn new skills
-as you gain levels. A guildmaster can be found throughout the realms and will
-charge you for your training. 
+Guildmasters teach the spells and skills of your class.  They can be found in
+guilds throughout the realms, and you learn more as you gain levels.
 
-If you type practice anywhere other than with a guildmaster, you will get a 
-list of all of the spells and skills you know and your level of proficiency at
-each.
+Spells: Magic users and clerics learn a spell once and then know it for good.
+        A guildmaster charges 50 gold coins for each level of the spell.
+        Spells of level 1 are free.  You can also learn a spell from a scroll
+        or a book.  See @RHELP STUDY@n.
+Skills: Thieves and warriors get better at a skill by practicing it.  Each
+        practice uses up one practice session, which you earn by gaining
+        levels.
 
-See also: SPELLS, SKILLS, LEVELS
+If you type practice or learn on its own, you will get a list of the spells or
+skills open to you at your level.  For a spell it shows whether you know it and
+what it costs.  For a skill it shows how good you are.
+
+See also: STUDY, CAST, SPELLS, SKILLS, LEVELS
 #0
 PRAISE REVIEWS RATINGS
 
@@ -7657,6 +7668,31 @@ Level       : Cleric level 12.
 
 The caster will be transferred back to his hometown sanctuary.
 #0
+GROUP-RECALL
+
+Usage       : cast 'group recall'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Cleric level 20.
+
+Everyone in your group who is in the room with you is transferred back to their
+hometown sanctuary, and so are you.  You must be in a group, and you cannot cast
+it while fighting.
+
+See also: WORD-OF-RECALL, GROUP
+#0
+TELEPORT
+
+Usage       : cast 'teleport'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Mage level 21.
+
+You are transferred to a random place in the world.  It may not be a safe one!
+You cannot cast it on anyone else, or while fighting.
+
+See also: WORD-OF-RECALL
+#0
 RECENT
 
 Show recent activity such as logins, newplayers, and other info since last
@@ -7670,8 +7706,9 @@ Usage: recite <scroll> [Target]
 
    This command is used to read a magical scroll.  The target can be an object 
 or character.  If the target is not specified it will be used upon yourself.
+To learn the spells in a scroll instead of casting them, use STUDY.
 
-See also: SPELLS
+See also: STUDY, SPELLS
 #0
 RECRUITING ADVERTISING ADVERTISEMENTS ADVERTIZING ADVERTIZEMENTS
 
@@ -9153,7 +9190,7 @@ SPELLS
 40) summon               41) !UNUSED!             42) word of recall       
 43) remove poison        44) sense life           45) animate dead         
 46) dispel good          47) group armor          48) group heal           
-49) !UNUSED!             50) infravision          51) waterwalk            
+49) group recall         50) infravision          51) waterwalk            
 52) identify
 
 #31
@@ -9161,40 +9198,53 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 
 | Mage               level |   Cleric              level |
 ----------------------------------------------------------
-| Magic Missile        1   |   Cure Light            1   |
-| Detect Invisibility  2   |   Armor                 1   |
-| Detect Magic         2   |   Create Food           2   |
-| Chill Touch          3   |   Create Water          2   |
-| Infravision          3   |   Detect Poison         3   |
-| Invisibility         4   |   Detect Alignment      4   |
-| Armor                4   |   Cure Blind            4   |
-| Burning Hands        5   |   Bless                 5   |
-| Locate Object        6   |   Detect Invisibility   6   |
-| Strength             6   |   Blindness             6   |
-| Shocking Grasp       7   |   Infravision           7   |
-| Sleep                8   |   Protection from Evil  8   |
-| Lightning Bolt       9   |   Poison                8   |
-| Blindness            9   |   Group Armor           9   |
-| Detect Poison       10   |   Cure Crit             9   |
-| Color Spray         11   |   Summon               10   |
-| Energy Drain        13   |   Remove Poison        10   |
-| Curse               14   |   Identify             11   |
-| Poison              14   |   Word of Recall       12   |
-| Fireball            15   |   Earthquake           12   |
-| Charm               16   |   Darkness             13   |
-| Identify            20   |   Dispel Evil          14   |
-| Enchant Weapon      26   |   Dispel Good          14   |
-| Clone               30   |   Sanctuary            15   |
-|                          |   Call Lightning       15   |
-|                          |   Heal                 16   |
-|                          |   Control Weather      17   |
-|                          |   Sense Life           18   |
-|                          |   Harm                 19   |
-|                          |   Group Heal           22   |
-|                          |   Remove Curse         26   |
+| Magic Missile        1   |   Cure Light           1   |
+| Detect Invisibility  2   |   Armor                1   |
+| Detect Magic         2   |   Create Food          2   |
+| Chill Touch          3   |   Create Water         2   |
+| Infravision          3   |   Detect Poison        3   |
+| Invisibility         4   |   Detect Alignment     4   |
+| Armor                4   |   Cure Blind           4   |
+| Burning Hands        5   |   Bless                5   |
+| Locate Object        6   |   Detect Invisibility  6   |
+| Strength             6   |   Blindness            6   |
+| Shocking Grasp       7   |   Infravision          7   |
+| Sleep                8   |   Protection from Evil 8   |
+| Lightning Bolt       9   |   Poison               8   |
+| Blindness            9   |   Group Armor          9   |
+| Detect Poison       10   |   Cure Critic          9   |
+| Color Spray         11   |   Summon              10   |
+| Energy Drain        13   |   Remove Poison       10   |
+| Curse               14   |   Identify            11   |
+| Poison              14   |   Word of Recall      12   |
+| Fireball            15   |   Darkness            12   |
+| Charm Person        16   |   Earthquake          12   |
+| Identify            20   |   Waterwalk           13   |
+| Teleport            21   |   Dispel Evil         14   |
+| Fly                 22   |   Dispel Good         14   |
+| Enchant Weapon      26   |   Sanctuary           15   |
+| Clone               30   |   Call Lightning      15   |
+|                          |   Heal                16   |
+|                          |   Sense Life          18   |
+|                          |   Harm                19   |
+|                          |   Group Recall        20   |
+|                          |   Group Heal          22   |
+|                          |   Remove Curse        26   |
 ----------------------------------------------------------
 
-See also: SKILLS
+See also: LEARN, STUDY, CAST, SKILLS
+#0
+STUDY
+
+Usage: study <scroll>
+
+   Learn the spells in a magical scroll or book.  You learn every spell in it
+that your class can cast at your level, and the scroll is used up.  If it has
+nothing for you to learn, you keep it.
+
+   To cast the spells in a scroll instead of learning them, use RECITE.
+
+See also: LEARN, RECITE, SPELLS
 #0
 SPLITTING
 
@@ -12619,6 +12669,7 @@ See also: PRACTICE
 WATERWALK WATWALK 
 
 Usage: cast 'waterwalk' [target]
+Level: Cleric level 13.
 
    Enable yourself and others to traverse over water as if it was solid ground.
 
@@ -12690,7 +12741,7 @@ Weather is generated randomly and can be any of the following:
 Feel free to make your own weather messages with trigedit, just make sure to
 set the roomflag INDOORS so you don't receive the default weather messages.
  
-See also: CONTROL-WEATHER, SUNRISE
+See also: SUNRISE
 #0
 WELCOR
 

@@ -316,6 +316,27 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         set_property(TARGET test_dg_detach APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
     endif()
 
+    # Learning spells from a guildmaster or a scroll, and casting them.
+    add_mud_test(test_spells
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/lists.c
+        ${MUD_SRCDIR}/handler.c
+        ${MUD_SRCDIR}/constants.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/limits.c
+        ${MUD_SRCDIR}/spell_parser.c
+        ${MUD_SRCDIR}/spec_procs.c
+        ${MUD_SRCDIR}/interpreter.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_spells.c
+    )
+    target_compile_options(test_spells PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_spells APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_spells APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+
     add_executable(test_editor_lifecycle
         ${UNITY_SRC}
         ${STUBS_SRC}

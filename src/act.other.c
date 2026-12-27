@@ -295,7 +295,7 @@ ACMD(do_practice)
   one_argument(argument, arg);
 
   if (*arg)
-    send_to_char(ch, "You can only practice skills in your guild.\r\n");
+    send_to_char(ch, "You can only learn spells and practice skills with a guildmaster.\r\n");
   else
     list_skills(ch);
 }
