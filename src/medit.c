@@ -265,11 +265,9 @@ static void init_mobile(struct char_data *mob)
   mob->real_abils.dex = mob->real_abils.con = mob->real_abils.cha = 11;
   mob->aff_abils = mob->real_abils;
 
-  GET_SAVE(mob, SAVING_PARA)   = 0;
-  GET_SAVE(mob, SAVING_ROD)    = 0;
-  GET_SAVE(mob, SAVING_PETRI)  = 0;
-  GET_SAVE(mob, SAVING_BREATH) = 0;
-  GET_SAVE(mob, SAVING_SPELL)  = 0;
+  GET_SAVE(mob, SAVING_FORT)   = 0;
+  GET_SAVE(mob, SAVING_REFLEX) = 0;
+  GET_SAVE(mob, SAVING_WILL)   = 0;
 
   SET_BIT_AR(MOB_FLAGS(mob), MOB_ISNPC);
   mob->player_specials = &dummy_mob;
@@ -535,18 +533,18 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   if (CONFIG_MEDIT_ADVANCED) {
     /* Bottom section - non-standard stats, togglable in cedit */
     write_to_output(d,
-    "(%sF%s) Str: %s[%s%2d/%3d%s]%s   Saving Throws\r\n"
-    "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Paralysis     %s[%s%3d%s]%s\r\n"
-    "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Rods/Staves   %s[%s%3d%s]%s\r\n"
-    "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Petrification %s[%s%3d%s]%s\r\n"
-    "(%sJ%s) Con: %s[%s%3d%s]%s      (%sO%s) Breath        %s[%s%3d%s]%s\r\n"
-    "(%sK%s) Cha: %s[%s%3d%s]%s      (%sP%s) Spells        %s[%s%3d%s]%s\r\n\r\n",
+    "(%sF%s) Str: %s[%s%2d/%3d%s]%s   Saving Throw Bonuses\r\n"
+    "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Fortitude %s[%s%3d%s]%s (total %+d)\r\n"
+    "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Reflex    %s[%s%3d%s]%s (total %+d)\r\n"
+    "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Will      %s[%s%3d%s]%s (total %+d)\r\n"
+    "(%sJ%s) Con: %s[%s%3d%s]%s\r\n"
+    "(%sK%s) Cha: %s[%s%3d%s]%s\r\n\r\n",
         cyn, nrm, cyn, yel, GET_STR(mob), GET_ADD(mob), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PARA), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_ROD), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_PETRI), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_BREATH), cyn, nrm,
-        cyn, nrm, cyn, yel, GET_CHA(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_SPELL), cyn, nrm
+        cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_FORT), cyn, nrm, save_bonus(mob, SAVING_FORT),
+        cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_REFLEX), cyn, nrm, save_bonus(mob, SAVING_REFLEX),
+        cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_WILL), cyn, nrm, save_bonus(mob, SAVING_WILL),
+        cyn, nrm, cyn, yel, GET_CON(mob), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_CHA(mob), cyn, nrm
         );
   }
 
@@ -894,7 +892,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_PARA;
+      OLC_MODE(d) = MEDIT_FORT;
       i++;
       break;
     case 'm':
@@ -903,7 +901,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_ROD;
+      OLC_MODE(d) = MEDIT_REFLEX;
       i++;
       break;
     case 'n':
@@ -912,25 +910,7 @@ void medit_parse(struct descriptor_data *d, char *arg)
         write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
         return;
 	  }
-      OLC_MODE(d) = MEDIT_PETRI;
-      i++;
-      break;
-    case 'o':
-    case 'O':
-      if (!CONFIG_MEDIT_ADVANCED) {
-        write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
-        return;
-	  }
-      OLC_MODE(d) = MEDIT_BREATH;
-      i++;
-      break;
-    case 'p':
-    case 'P':
-      if (!CONFIG_MEDIT_ADVANCED) {
-        write_to_output(d, "Invalid Choice!\r\nEnter Choice : ");
-        return;
-	  }
-      OLC_MODE(d) = MEDIT_SPELL;
+      OLC_MODE(d) = MEDIT_WILL;
       i++;
       break;
     default:
@@ -1115,32 +1095,20 @@ void medit_parse(struct descriptor_data *d, char *arg)
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_PARA:
-    GET_SAVE(OLC_MOB(d), SAVING_PARA) = LIMIT(i, 0, 100);
+  case MEDIT_FORT:
+    GET_SAVE(OLC_MOB(d), SAVING_FORT) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_ROD:
-    GET_SAVE(OLC_MOB(d), SAVING_ROD) = LIMIT(i, 0, 100);
+  case MEDIT_REFLEX:
+    GET_SAVE(OLC_MOB(d), SAVING_REFLEX) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
 
-  case MEDIT_PETRI:
-    GET_SAVE(OLC_MOB(d), SAVING_PETRI) = LIMIT(i, 0, 100);
-    OLC_VAL(d) = TRUE;
-    medit_disp_stats_menu(d);
-    return;
-
-  case MEDIT_BREATH:
-    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = LIMIT(i, 0, 100);
-    OLC_VAL(d) = TRUE;
-    medit_disp_stats_menu(d);
-    return;
-
-  case MEDIT_SPELL:
-    GET_SAVE(OLC_MOB(d), SAVING_SPELL) = LIMIT(i, 0, 100);
+  case MEDIT_WILL:
+    GET_SAVE(OLC_MOB(d), SAVING_WILL) = LIMIT(i, -50, 50);
     OLC_VAL(d) = TRUE;
     medit_disp_stats_menu(d);
     return;
@@ -1267,11 +1235,10 @@ void medit_autoroll_stats(struct descriptor_data *d)
     GET_CON(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
     GET_CHA(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
 
-    GET_SAVE(OLC_MOB(d), SAVING_PARA)   = mob_lev / 4;  /* All Saving throws */
-    GET_SAVE(OLC_MOB(d), SAVING_ROD)    = mob_lev / 4;  /* set to a quarter  */
-    GET_SAVE(OLC_MOB(d), SAVING_PETRI)  = mob_lev / 4;  /* of the mobs level */
-    GET_SAVE(OLC_MOB(d), SAVING_BREATH) = mob_lev / 4;
-    GET_SAVE(OLC_MOB(d), SAVING_SPELL)  = mob_lev / 4;
+    /* The level already sets a monster's saves, so no bonus on top. */
+    GET_SAVE(OLC_MOB(d), SAVING_FORT)   = 0;
+    GET_SAVE(OLC_MOB(d), SAVING_REFLEX) = 0;
+    GET_SAVE(OLC_MOB(d), SAVING_WILL)   = 0;
   }
 
 }

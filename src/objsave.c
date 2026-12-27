@@ -143,8 +143,8 @@ int objsave_save_obj_record(struct obj_data *obj, FILE *fp, int locate)
     if (obj->affected[counter2].modifier != temp->affected[counter2].modifier)
       fprintf(fp, "Aff : %d %d %d\n",
                counter2,
-               obj->affected[counter2].location,
-               FILE_APPLY_MODIFIER(obj->affected[counter2].location, obj->affected[counter2].modifier)
+               APPLY_TO_FILE(obj->affected[counter2].location),
+               FILE_APPLY_MODIFIER(APPLY_TO_FILE(obj->affected[counter2].location), obj->affected[counter2].modifier)
                );
 
   /* Do we have extra descriptions? */
@@ -1442,7 +1442,7 @@ obj_save_data *objsave_parse_objects(FILE *fl)
           log("SYSERR: objsave: affect slot %d outside 0..%d, skipping: %s",
               t[0], MAX_OBJ_AFFECT - 1, line);
         else {
-          temp->affected[t[0]].location = t[1];
+          temp->affected[t[0]].location = APPLY_FROM_FILE(t[1]);
           temp->affected[t[0]].modifier = FILE_APPLY_MODIFIER(t[1], t[2]);
         }
       }

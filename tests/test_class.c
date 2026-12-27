@@ -1,7 +1,7 @@
 /**
  * @file test_class.c
  * Unit tests for pure functions in src/class.c:
- *   parse_class, base_attack_bonus, backstab_mult, level_exp
+ *   parse_class, base_save_bonus, base_attack_bonus, backstab_mult, level_exp
  */
 
 #include "unity.h"
@@ -11,6 +11,7 @@
 #include "structs.h"
 #include "utils.h"
 #include "class.h"
+#include "spells.h"
 
 extern FILE *logfile;
 
@@ -93,6 +94,38 @@ void test_base_attack_bonus_never_falls(void)
         for (level = 1; level <= 50; level++)
             TEST_ASSERT_TRUE(base_attack_bonus(class_num, level) >=
                              base_attack_bonus(class_num, level - 1));
+}
+
+/* =========================================================
+ * base_save_bonus
+ * ========================================================= */
+
+static void check_saves(int class_num, int level, int fort, int reflex, int will)
+{
+    TEST_ASSERT_EQUAL_INT(fort, base_save_bonus(class_num, SAVING_FORT, level));
+    TEST_ASSERT_EQUAL_INT(reflex, base_save_bonus(class_num, SAVING_REFLEX, level));
+    TEST_ASSERT_EQUAL_INT(will, base_save_bonus(class_num, SAVING_WILL, level));
+}
+
+void test_base_save_bonus_good_saves_by_class(void)
+{
+    check_saves(CLASS_WARRIOR, 1, 2, 0, 0);
+    check_saves(CLASS_THIEF, 1, 0, 2, 0);
+    check_saves(CLASS_CLERIC, 1, 2, 0, 2);
+    check_saves(CLASS_MAGIC_USER, 1, 0, 0, 2);
+}
+
+void test_base_save_bonus_at_level_30(void)
+{
+    check_saves(CLASS_WARRIOR, 30, 17, 12, 12);
+    check_saves(CLASS_CLERIC, 30, 17, 12, 17);
+}
+
+/* The planned 50 mortal levels need no new table. */
+void test_base_save_bonus_extends_to_level_50(void)
+{
+    check_saves(CLASS_WARRIOR, 50, 27, 20, 20);
+    check_saves(CLASS_MAGIC_USER, 50, 20, 20, 27);
 }
 
 /* =========================================================
@@ -207,6 +240,11 @@ int main(void)
     RUN_TEST(test_base_attack_bonus_at_level_30);
     RUN_TEST(test_base_attack_bonus_extends_to_level_50);
     RUN_TEST(test_base_attack_bonus_never_falls);
+
+    /* base_save_bonus */
+    RUN_TEST(test_base_save_bonus_good_saves_by_class);
+    RUN_TEST(test_base_save_bonus_at_level_30);
+    RUN_TEST(test_base_save_bonus_extends_to_level_50);
 
     /* backstab_mult */
     RUN_TEST(test_backstab_mult_level_1);

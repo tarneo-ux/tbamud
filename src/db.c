@@ -1773,8 +1773,8 @@ static void parse_simple_mob(FILE *mob_f, int i, int nr)
   GET_WEIGHT(mob_proto + i) = 200;
   GET_HEIGHT(mob_proto + i) = 198;
 
-  /* These are now save applies; base save numbers for MOBs are now from the
-   * warrior save table. */
+  /* These are save applies; the base saves for MOBs come from their level (see
+   * save_bonus). */
   for (j = 0; j < NUM_OF_SAVING_THROWS; j++)
     GET_SAVE(mob_proto + i, j) = 0;
 }
@@ -1838,30 +1838,27 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
     mob_proto[i].real_abils.cha = num_arg;
   }
 
-  CASE("SavingPara") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PARA] = num_arg;
+  CASE("SaveFort") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVING_FORT) = num_arg;
   }
 
-  CASE("SavingRod") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_ROD] = num_arg;
+  CASE("SaveReflex") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVING_REFLEX) = num_arg;
   }
 
-  CASE("SavingPetri") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_PETRI] = num_arg;
+  CASE("SaveWill") {
+    RANGE(-50, 50);
+    GET_SAVE(mob_proto + i, SAVING_WILL) = num_arg;
   }
 
-  CASE("SavingBreath") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_BREATH] = num_arg;
-  }
-
-  CASE("SavingSpell") {
-    RANGE(0, 100);
-    mob_proto[i].char_specials.saved.apply_saving_throw[SAVING_SPELL] = num_arg;
-  }
+  /* The five stock saves are penalties out of 100, which autoroll set to a
+   * quarter of the level. Level alone now sets the saves, so skip them. */
+  if (!matched && (!str_cmp(keyword, "SavingPara") || !str_cmp(keyword, "SavingRod") ||
+      !str_cmp(keyword, "SavingPetri") || !str_cmp(keyword, "SavingBreath") ||
+      !str_cmp(keyword, "SavingSpell")))
+    matched = TRUE;
 
   if (!matched) {
     log("SYSERR: Warning: unrecognized espec keyword %s in mob #%d",
@@ -2304,7 +2301,7 @@ char *parse_object(FILE *obj_f, int nr)
 	    "...offending line: '%s'", buf2, retval, line);
 	exit(1);
       }
-      obj_proto[i].affected[j].location = t[0];
+      obj_proto[i].affected[j].location = APPLY_FROM_FILE(t[0]);
       obj_proto[i].affected[j].modifier = FILE_APPLY_MODIFIER(t[0], t[1]);
       j++;
       break;
@@ -3870,7 +3867,7 @@ void init_char(struct char_data *ch)
   for (i = 0; i < AF_ARRAY_MAX; i++)
     AFF_FLAGS(ch)[i] = 0;
 
-  for (i = 0; i < 5; i++)
+  for (i = 0; i < NUM_OF_SAVING_THROWS; i++)
     GET_SAVE(ch, i) = 0;
 
   ch->real_abils.intel = 25;

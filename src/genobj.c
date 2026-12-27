@@ -303,8 +303,8 @@ int save_objects(zone_rnum zone_num)
       for (counter2 = 0; counter2 < MAX_OBJ_AFFECT; counter2++)
 	if (obj->affected[counter2].modifier)
 	  fprintf(fp, "A\n"
-		  "%d %d\n", obj->affected[counter2].location,
-		  FILE_APPLY_MODIFIER(obj->affected[counter2].location, obj->affected[counter2].modifier));
+		  "%d %d\n", APPLY_TO_FILE(obj->affected[counter2].location),
+		  FILE_APPLY_MODIFIER(APPLY_TO_FILE(obj->affected[counter2].location), obj->affected[counter2].modifier));
     }
   }
 

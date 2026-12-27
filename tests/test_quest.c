@@ -31,8 +31,8 @@ extern mob_rnum top_of_mobt;
 struct aq_data *aquest_table = NULL;
 qst_rnum total_quests = 0;
 struct message_list fight_messages[MAX_MESSAGES];
-byte saving_throws(int class_num, int type, int level)
-{ (void)class_num; (void)type; (void)level; return 100; }
+int base_save_bonus(int class_num, int type, int level)
+{ (void)class_num; (void)type; (void)level; return 0; }
 
 /* generic_complete_quest() refers to these; the fixture quests reward no
  * gold, experience or object, so none of them is reached. */

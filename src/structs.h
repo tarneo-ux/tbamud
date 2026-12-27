@@ -451,16 +451,14 @@
 #define APPLY_AC               17	/**< Apply to armor points, 10 per AC	*/
 #define APPLY_HITROLL          18	/**< Apply to hitroll		*/
 #define APPLY_DAMROLL          19	/**< Apply to damage roll		*/
-#define APPLY_SAVING_PARA      20	/**< Apply to save throw: paralysis	*/
-#define APPLY_SAVING_ROD       21	/**< Apply to save throw: rods	*/
-#define APPLY_SAVING_PETRI     22	/**< Apply to save throw: petrif	*/
-#define APPLY_SAVING_BREATH    23	/**< Apply to save throw: breath	*/
-#define APPLY_SAVING_SPELL     24	/**< Apply to save throw: spells	*/
+#define APPLY_SAVING_FORT      20	/**< Apply to Fortitude saves	*/
+#define APPLY_SAVING_REFLEX    21	/**< Apply to Reflex saves	*/
+#define APPLY_SAVING_WILL      22	/**< Apply to Will saves		*/
 /** Total number of applies */
-#define NUM_APPLIES   25
+#define NUM_APPLIES   23
 
 /* Equals the total number of SAVING_* defines in spells.h */
-#define NUM_OF_SAVING_THROWS  5
+#define NUM_OF_SAVING_THROWS  3
 
 /* Container flags - value[1] */
 #define CONT_CLOSEABLE      (1 << 0)	/**< Container can be closed	*/
@@ -921,7 +919,7 @@ struct char_special_data_saved
   long idnum;            /**< PC's idnum; -1 for mobiles. */
   int act[PM_ARRAY_MAX]; /**< act flags for NPC's; player flag for PC's */
   int affected_by[AF_ARRAY_MAX]; /**< Bitvector for spells/skills affected by */
-  sh_int apply_saving_throw[5];  /**< Saving throw (Bonuses)		*/
+  sh_int apply_saving_throw[NUM_OF_SAVING_THROWS]; /**< Saving throw bonuses, higher is better */
 };
 
 /** Special playing constants shared by PCs and NPCs which aren't in pfile */

@@ -638,6 +638,12 @@ void half_chop(char *string, char *arg1, char *arg2)
 
 /* fight.c */
 __attribute__((weak)) int damage_bonus(struct char_data *ch) { (void)ch; return 0; }
+
+__attribute__((weak)) int save_bonus(struct char_data *ch, int type)
+{ (void)ch; (void)type; return 0; }
+
+__attribute__((weak)) int spell_save_type(int spellnum)
+{ (void)spellnum; return 0; }
 __attribute__((weak)) const struct crit_type *weapon_crit_type(struct obj_data *weapon)
 {
   static const struct crit_type plain = { "20/x2", 20, 2 };

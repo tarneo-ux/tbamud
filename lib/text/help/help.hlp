@@ -1036,8 +1036,8 @@ Accumulative: No
 Duration    : 6 Hours, permanent for objects.
 Level       : Cleric level 5.
 
-Bless on a victim will improve the victims saving throw versus spells
-by 1, and furthermore improve the hitroll by 2.
+Bless on a victim will improve all three of the victims saving throws by 1,
+and furthermore improve the hitroll by 2.
 
 Bless on an item currently has no defined action.  It is only possible
 to bless non-evil items, and the object blessed may weigh no more
@@ -1062,7 +1062,7 @@ Accumulative: No
 Duration    : 2 hours.
 Level       : Mage level 9, Cleric level 6.
 
-Blindness will blind a victim failing its saving throw.
+Blindness will blind a victim failing its Fortitude save.
 A blinded person will have a -4 penalty to attack rolls and to AC.
 
 See also: AC
@@ -1274,7 +1274,7 @@ Usage       : cast 'burning hands' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 5.
-Save        : Versus spell for half damage.
+Save        : Reflex for half damage.
 
 This spell is more powerful than the chill touch spell.
 
@@ -1352,7 +1352,7 @@ Usage       : cast 'call lightning' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 15.
-Save        : Versus spell for half damage.
+Save        : Reflex for half damage.
 
 This spell will use the "force of nature" to make a lightning
 strike the victim.  It is therefore only possible to call lightning
@@ -1669,11 +1669,9 @@ quest           - Returns the current quest (or 0 if there's no current quest).
 questdone(#)    - Returns TRUE (1) if the quest vnum (#) has been completed. 
 questpoints()   - Checks the actor's questpoints. Subfield modifies. @RHELP NOP@n
 room            - The room the actor is in as a room variable. 
-saving_para()   - The actors saving throw for paralysis. Subfield adjusts.
-saving_rod()    - The actors saving throw for staffs/wands. Subfield adjusts.
-saving_petri()  - The actors saving throw for petrification. Subfield adjusts.
-saving_breath() - The actors saving throw for breath weapons. Subfield adjusts.
-saving_spell()  - The actors saving throw for spells. Subfield adjusts.
+saving_fort()   - The actors bonus to Fortitude saves. Subfield adjusts.
+saving_reflex() - The actors bonus to Reflex saves. Subfield adjusts.
+saving_will()   - The actors bonus to Will saves. Subfield adjusts.
 sex             - The actor's sex, as a string: MALE, FEMALE, or NEUTRAL.
 skill()         - The percentage of learnedness in the skill subfield.
 skillset("" #)  - Set the actors practiced level any skill or spell (1-100).
@@ -1701,7 +1699,7 @@ Level       : Mage level 16.
 
 It is not possible to charm anyone that is already charmed, if
 you're charmed yourself, or if the person is higher level than
-yourself.  The person will get a saving throw versus "paralysis".
+yourself.  The person will get a Will save.
 
 A charmed person will follow you, and not be able to attack you, you
 can order the charmed person using the order command.
@@ -1739,7 +1737,7 @@ Usage       : cast 'chill touch' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 3.
-Save        : Versus spell for half damage.
+Save        : Fortitude for half damage.
 
 This spell is more powerful than the magic missile spell.
 A victim failing its saving throw will get its strength
@@ -1899,7 +1897,7 @@ Usage       : cast 'color spray' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 11.
-Save        : Versus spell for half damage.
+Save        : Will for half damage.
 
 This spell is more powerful than the lightning bolt spell.
 
@@ -2145,8 +2143,7 @@ Duration    : 7 Days, permanent on objects.
 Level       : Mage level 14.
 
 Curse cast on a person that fails the saving throw, will reduce their
-hitroll and damage roll both by one.  It will also reduce the saving
-throw versus paralysis by one. 
+hitroll and damage roll both by one.  The victim gets a Will save.
 
 When cast upon an object, the object will no longer be removable or droppable.
 The object must be uncursed by casting the spell remove curse on it.
@@ -2548,7 +2545,7 @@ This spell will only affect evil creatures.  An evil person of level
 equal or less than caster will suffer 100 damage points.
 
 If the victim is higher level than caster, the spell will inflict
-(caster_level)d4 damage points, saving throw versus half damage.
+(caster_level)d4 damage points, with a Will save for half damage.
 
 See also: DISPEL-GOOD
 #0
@@ -2564,7 +2561,7 @@ This spell will only affect good creatures.  A good person of level
 equal or less than caster will suffer 100 damage points.
 
 If the victim is higher level than caster, the spell will inflict
-(caster_level)d4 damage points, saving throw versus half damage.
+(caster_level)d4 damage points, with a Will save for half damage.
 
 See also: DISPEL-EVIL
 #0
@@ -2773,7 +2770,7 @@ Usage       : cast 'energy drain' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 13.
-Save        : Versus spell for half damage.
+Save        : Fortitude for half damage.
 
 This spell does not give much damage, but victims failing their
 saving throws will loose up to 40,000 XP points.  You will gain
@@ -3269,7 +3266,7 @@ Usage       : cast 'fireball' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 15.
-Save        : Versus spell for half damage.
+Save        : Reflex for half damage.
 
 This spell is the most powerful spell a magic user can cast.
 
@@ -3758,7 +3755,7 @@ Usage       : cast 'harm' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 19.
-Save        : Versus spell for half damage.
+Save        : Will for half damage.
 
 This spell removes all but 1d4 hitpoints from the victim.  The
 maximum number of damage points is 100.  It is not possible to
@@ -4637,7 +4634,7 @@ Usage       : cast 'lightning bolt' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 9.
-Save        : Versus spell for half damage.
+Save        : Reflex for half damage.
 
 This spell is more powerful than the shocking grasp spell.
 
@@ -4663,7 +4660,7 @@ OBJECT STANDARDS:
 |Saving_throws^                |    2   |   -2    |
 |Weapon Damage                 |   50   |    1    |
 |==================================================
-^These applies should be negative to benefit the player.
+^Each point adds 1 to a d20 roll. Positive benefits the player.
 #10 points are worth 1 armor class. Positive benefits the player.
 
 MOBILE STANDARDS: See @RMEDIT STANDARDS@n
@@ -4856,7 +4853,7 @@ Usage       : cast 'magic missile' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 1.
-Save        : Versus spell for half damage.
+Save        : Reflex for half damage.
 
 Causes a bolt of magical energy to be thrown from the casters hands at the
 victim.
@@ -5244,6 +5241,17 @@ with a default position of standing.  After being attacked, they will
 wander around instead of sitting back down!  Other interesting things
 can be done with the position values as well...
 #31
+MEDIT-SAVES MEDIT-SAVING-THROWS MOB-SAVES
+
+(L) Fortitude, (M) Reflex, (N) Will
+   A mob adds half its level to all three saves, plus a bonus for Constitution
+(Fortitude), Dexterity (Reflex) or Wisdom (Will). The number you set here is
+added on top, so leave it at 0 for an ordinary mob. Positive makes the mob 
+harder to affect with spells, and negative makes it easier. The total is shown 
+next to it.
+
+See also: SAVES, MEDIT-STATS
+#31
 MEDIT-S-DESC S-DESC SDESC MOB-S-DESC SHORT-DESCRIPTION
 
 3) S-Desc: @ythe unfinished mob@n
@@ -5280,12 +5288,12 @@ Hit Points  (xdy+z):        Bare Hand Damage (xdy+z):  @RHELP MEDIT-HP@n
 (@cB@n) Exp Points:  @c[@y    115600@c]@n  (@cE@n) Alignment: @c[@y 1000@c]@n  @RHELP MEDIT-EXP@n
 (@cC@n) Gold:        @c[@y       340@c]@n                          @RHELP MEDIT-GOLD@n
 
-(@cF@n) Str: @c[@y11/  0@c]@n   Saving Throws
-(@cG@n) Int: @c[@y 11@c]@n      (@cL) Paralysis     @c[@y  0@c]@n
-(@cH@n) Wis: @c[@y 11@c]@n      (@cM) Rods/Staves   @c[@y  0@c]@n
-(@cI@n) Dex: @c[@y 11@c]@n      (@cN) Petrification @c[@y  0@c]@n
-(@cJ@n) Con: @c[@y 11@c]@n      (@cO) Breath        @c[@y  0@c]@n
-(@cK@n) Cha: @c[@y 11@c]@n      (@cP) Spells        @c[@y  0@c]@n
+(@cF@n) Str: @c[@y11/  0@c]@n   Saving Throw Bonuses             @RHELP MEDIT-SAVES@n
+(@cG@n) Int: @c[@y 11@c]@n      (@cL@n) Fortitude @c[@y  0@c]@n (total +15)
+(@cH@n) Wis: @c[@y 11@c]@n      (@cM@n) Reflex    @c[@y  0@c]@n (total +15)
+(@cI@n) Dex: @c[@y 11@c]@n      (@cN@n) Will      @c[@y  0@c]@n (total +15)
+(@cJ@n) Con: @c[@y 11@c]@n
+(@cK@n) Cha: @c[@y 11@c]@n
 
 (@cQ@n) Quit to main menu
 Enter choice : 
@@ -5906,7 +5914,7 @@ $S his/her target of staff/wand/scroll/potion
 
 PROPER USAGE: @RVSTAT OBJ 350@n
 #31
-OEDIT-APPLIES-MENU OEDIT-APPLYS AFF-FLAGS HEIGHT SAVESPELL SAVING_PARA SAVING_ROD SAVING_PETRI SAVING_BREATH SAVING_SPELL APPLIES-MENU SAVING-THROWS SAVING_ROLLS ROLLS MAXHITS
+OEDIT-APPLIES-MENU OEDIT-APPLYS AFF-FLAGS HEIGHT SAVESPELL SAVING_FORT SAVING_REFLEX SAVING_WILL APPLIES-MENU MAXHITS
 
 D) Applies menu
 Applies are the aspects of the character affected by the object. Object 
@@ -5935,11 +5943,9 @@ applies. Suggested object standards are displayed at the end of each apply
 18)  ARMOR              Apply to armor class (AC). 10 points are 1 AC.
 19)  HITROLL            Apply to hitroll. 
 20)  DAMROLL            Apply to damage roll bonus. 
-21)  SAVING_PARA        Apply to save throw: paralysis. negative is better.
-22)  SAVING_ROD         Apply to save throw: rods. negative is better.
-23)  SAVING_PETRI       Apply to save throw: petrify. negative is better.
-24)  SAVING_BREATH      Apply to save throw: breathe. negative is better.
-25)  SAVING_SPELL       Apply to save throw: spells. negative is better.
+21)  SAVING_FORT        Apply to Fortitude saves. positive is better.
+22)  SAVING_REFLEX      Apply to Reflex saves. positive is better.
+23)  SAVING_WILL        Apply to Will saves. positive is better.
 
 See also: STANDARDS
 #31
@@ -8241,6 +8247,30 @@ saying "yes" to save internally.
 
 See also: OLC, BUILDWALK, DIG, ROOMDELETE
 #31
+SAVES SAVING-THROWS SAVING_ROLLS ROLLS FORTITUDE REFLEX WILL
+
+   When a harmful spell is cast on you, the game rolls a 20-sided die and adds
+one of your three saving throws.  If the total is at least the difficulty of 
+the spell, you resist it.  A roll of 1 always fails, and a roll of 20 always 
+saves.  Damage spells still do half damage to someone who saves.
+
+   Fortitude   Constitution   Blindness, chill touch, energy drain, poison and
+                              shocking grasp
+   Reflex      Dexterity      Burning hands, call lightning, earthquake, 
+                              fireball, lightning bolt and magic missile
+   Will        Wisdom         Charm person, color spray, curse, dispel evil,
+                              dispel good, harm, sleep and summon
+
+   Your saves are shown in your score.  They grow with your level, fastest for
+the ones your class is good at: Fortitude for warriors, Reflex for thieves, 
+Will for magic users, and Fortitude and Will for clerics.  The ability above,
+the bless spell and some items change them too.
+
+   The difficulty of a spell is 10, plus half the level it is cast at, plus the
+caster's bonus for Intelligence (magic users) or Wisdom (clerics).
+
+See also: BLESS, SCORE, STATS
+#0
 SAYS TELLS ASKS WHISPERS SHOUTS YELLS HOLLERS ' CHATS TALKS CHANNELS VOICES COMMON SPEAK SPEECH
 
 Usage: say | shout | holler <string>
@@ -8738,7 +8768,7 @@ Usage       : cast 'shocking grasp' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 7.
-Save        : Versus spell for half damage.
+Save        : Fortitude for half damage.
 
 This spell is more powerful than the burning hands spell.
 
@@ -8909,7 +8939,7 @@ Accumulative: Yes (Duration)
 Duration    : 4 hours + level/4
 Level       : Mage level 8.
 
-If failing saving throw versus spell, the person will fall asleep.
+If failing a Will save, the person will fall asleep.
 A person who is affected by sleep can only be awakened if attacked.
 
 See also: WAKE
@@ -9799,7 +9829,7 @@ Level       : Cleric level 10.
 
 Will summon a person of the name spoken.  It is not possible to
 summon someone of three or more levels above yourself.
-If you attempt to summon a monster, it will get a saving throw.
+If you attempt to summon a monster, it will get a Will save.
 
 See also: NOSUMMON
 #0

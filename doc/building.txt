@@ -896,8 +896,8 @@ rooms and objects also.
 
 4.6 E-Spec Keywords Valid in tbaMUD 
 The only keywords supported are BareHandAttack, Str, StrAdd, Int, Wis, Dex, 
-Con, and Cha. However, the E-Specs have been designed such that new ones are 
-quite easy to add.
+Con, Cha, SaveFort, SaveReflex and SaveWill. However, the E-Specs have been 
+designed such that new ones are quite easy to add.
 
 BareHandAttack This controls the description of violence given during battles,
 in messages such as “The Beastly fido bites you very hard.” BareHandAttack 
@@ -924,6 +924,11 @@ between 3 and 18, but can be between 1 and 25 (which is the default statistic
 maximum). 
 
 StrAdd The mobile’s strength addition, which can range from 1 to 99. 
+
+SaveFort, SaveReflex, SaveWill A bonus to the mobile's Fortitude, Reflex or Will
+saves, from -50 to 50. It is added to what the level and abilities give, so an 
+ordinary mobile needs none. The stock keywords SavingPara, SavingRod, 
+SavingPetri, SavingBreath and SavingSpell are still read but do nothing. 
 
 5 Object Files 
 
@@ -1241,11 +1246,12 @@ the following numbers:
                         game shows it the other way up. 10 points are 1 AC.
 18   HITROLL            Apply to hitroll. 
 19   DAMROLL            Apply to damage roll bonus. 
-20   SAVING_PARA        Apply to save throw: paralysis. negative is better.
-21   SAVING_ROD         Apply to save throw: rods. negative is better.
-22   SAVING_PETRI       Apply to save throw: petrify. negative is better.
-23   SAVING_BREATH      Apply to save throw: breathe. negative is better.
-24   SAVING_SPELL       Apply to save throw: spells. negative is better.
+20   SAVING_PARA        Apply to Fortitude saves. In the file, negative is better; the
+                        game shows all five of these the other way up.
+21   SAVING_ROD         Apply to Will saves. The game writes 24 instead.
+22   SAVING_PETRI       Apply to Fortitude saves. The game writes 20 instead.
+23   SAVING_BREATH      Apply to Reflex saves. negative is better.
+24   SAVING_SPELL       Apply to Will saves. negative is better.
 
 Value The number used to modify the Location. 
 
@@ -1279,7 +1285,7 @@ This object is virtual number 901, is a Type 9 object (armor), cannot be
 donated, has a magical aura, and cannot be dropped. It can be picked up and 
 worn as a shield. It has an AC-apply of 12, weighs 15 pounds, is valued at 
 5000 coins and costs 1350 coins per day to rent. Its Affect fields indicate 
-that this object affects breath weapon saving throws by -4 and increases Wisdom
+that this object improves Reflex saves by 4 (23 -4) and increases Wisdom
 by 2. 
 
 6. Zone Files 

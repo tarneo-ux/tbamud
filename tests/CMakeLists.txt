@@ -179,11 +179,12 @@ add_mud_test(test_improved_edit
 # discarded functions' dependencies before elimination, so it cannot link
 # these targets.
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
-    # The attack roll in fight.c, with section GC to discard the rest of it.
+    # The rolls in fight.c and magic.c, with section GC to discard the rest.
     add_mud_test(test_combat
         ${MUD_SRCDIR}/utils.c
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/fight.c
+        ${MUD_SRCDIR}/magic.c
         ${MUD_SRCDIR}/class.c
         ${MUD_SRCDIR}/constants.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_combat.c

@@ -909,6 +909,9 @@ ACMD(do_score)
   send_to_char(ch, "Each hit does %dd%d%+d damage, with critical hits on %s.\r\n",
       num, size, damage_bonus(ch), char_crit_type(ch)->name);
 
+  send_to_char(ch, "Your saving throws are Fortitude %+d, Reflex %+d and Will %+d.\r\n",
+      save_bonus(ch, SAVING_FORT), save_bonus(ch, SAVING_REFLEX), save_bonus(ch, SAVING_WILL));
+
   send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
       GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));
 

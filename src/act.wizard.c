@@ -849,9 +849,10 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 	  num, size, damage_bonus(k), GET_DAMROLL(k),
 	  str_app[STRENGTH_APPLY_INDEX(k)].todam, char_crit_type(k)->name);
 
-  send_to_char(ch, "Saving throws: [%d/%d/%d/%d/%d]\r\n",
-	  GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
-	  GET_SAVE(k, 3), GET_SAVE(k, 4));
+  send_to_char(ch, "Saving throws: Fort [%+d] (bonus %+d), Reflex [%+d] (bonus %+d), Will [%+d] (bonus %+d)\r\n",
+	  save_bonus(k, SAVING_FORT), GET_SAVE(k, SAVING_FORT),
+	  save_bonus(k, SAVING_REFLEX), GET_SAVE(k, SAVING_REFLEX),
+	  save_bonus(k, SAVING_WILL), GET_SAVE(k, SAVING_WILL));
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
   send_to_char(ch, "Pos: %s, Fighting: %s", buf, FIGHTING(k) ? GET_NAME(FIGHTING(k)) : "Nobody");
@@ -3655,11 +3656,9 @@ static struct zcheck_affs {
   {APPLY_AC,         -10,  10, "magical AC"},
   {APPLY_HITROLL,      0, -99, "hitroll"},       /* Handled seperately below */
   {APPLY_DAMROLL,      0, -99, "damroll"},       /* Handled seperately below */
-  {APPLY_SAVING_PARA, -2,   2, "saving throw (paralysis)"},
-  {APPLY_SAVING_ROD,  -2,   2, "saving throw (rod)"},
-  {APPLY_SAVING_PETRI,-2,   2, "saving throw (death)"},
-  {APPLY_SAVING_BREATH,-2,  2, "saving throw (breath)"},
-  {APPLY_SAVING_SPELL,-2,   2, "saving throw (spell)"}
+  {APPLY_SAVING_FORT, -2,   2, "Fortitude save"},
+  {APPLY_SAVING_REFLEX,-2,  2, "Reflex save"},
+  {APPLY_SAVING_WILL, -2,   2, "Will save"}
 };
 
 /* These are ABS() values. */
