@@ -1,6 +1,6 @@
 /**************************************************************************
 *  File: gather.c                                          Part of tbaMUD *
-*  Usage: Mining ore and picking herbs, and where they are to be found.   *
+*  Usage: Mining, picking herbs and harvesting corpses, for materials.    *
 *                                                                         *
 *  Veins and patches are objects that nobody can pick up. They turn up in *
 *  random rooms, nearly always ones that a builder has flagged ORE or     *
@@ -21,6 +21,8 @@
 #include "act.h"
 #include "class.h"
 #include "d20.h"
+#include "feats.h"
+#include "spells.h"
 #include "gather.h"
 
 /* A zone aims for one vein for this many flagged rooms, within limits. */
@@ -38,30 +40,27 @@ static const struct {
   int flag;                       /* Rooms where it is likely */
   int sectors[2];                 /* Rooms where it can stray */
   obj_vnum node;                  /* What stands in the room... */
-  obj_vnum material;              /* ...and what it gives */
+  int material;                   /* ...and what it gives */
   const char *tool;               /* Keyword that a tool must have */
   const char *skill;              /* What a player's dice are for */
   const char *no_tool;
   const char *none_here;
   const char *fail;
   const char *to_room;
-  const char *pieces[2];          /* One, and more than one */
-  const char *names[NUM_TIERS];
+  int craft;                      /* The craft whose rank helps */
 } kinds[NUM_GATHER_KINDS] = {
-  { ROOM_ORE, { SECT_HILLS, SECT_MOUNTAIN }, VEIN_VNUM, ORE_VNUM, "pick", "Mining",
-    "You need a pick to mine with. The general store in Midgaard sells them.\r\n",
+  { ROOM_ORE, { SECT_HILLS, SECT_MOUNTAIN }, VEIN_VNUM, MATERIAL_ORE, "pick", "Mining",
+    "You need a pick to mine with. The smith by the east gate of Midgaard sells them.\r\n",
     "You see no vein of ore here.\r\n",
     "The vein shatters under your pick, and most of the ore is lost.\r\n",
     "$n swings a pick at $p until nothing is left of it.",
-    { "lump", "lumps" },
-    { "copper ore", "iron ore", "cold iron ore", "mithral ore", "adamantine ore" } },
-  { ROOM_HERB, { SECT_FIELD, SECT_FOREST }, PATCH_VNUM, HERB_VNUM, "sickle", "Gathering",
+    CRAFT_SMITHING },
+  { ROOM_HERB, { SECT_FIELD, SECT_FOREST }, PATCH_VNUM, MATERIAL_HERB, "sickle", "Gathering",
     "You need a sickle to gather herbs. The general store in Midgaard sells them.\r\n",
     "You see no herbs worth gathering here.\r\n",
     "You crush most of the herbs as you cut them.\r\n",
     "$n cuts $p down to the roots.",
-    { "bunch", "bunches" },
-    { "yarrow", "feverfew", "nightshade", "moonwort", "dragonsbane" } }
+    CRAFT_ALCHEMY }
 };
 
 static struct gather_zone *gather_zones = NULL;
@@ -283,7 +282,7 @@ int gather_bonus(struct char_data *ch, int kind)
 {
   int score = (kind == GATHER_ORE) ? ch->real_abils.str : ch->real_abils.wis;
 
-  return ability_mod(score) + (IS_RANGER(ch) ? 1 : 0);
+  return craft_rank(ch, kinds[kind].craft) + ability_mod(score) + (IS_RANGER(ch) ? 1 : 0);
 }
 
 static bool has_tool(struct char_data *ch, const char *keyword)
@@ -299,38 +298,6 @@ static bool has_tool(struct char_data *ch, const char *keyword)
       return TRUE;
 
   return FALSE;
-}
-
-/* Give ch some of a material. What they cannot carry is left on the ground. */
-static void give_material(struct char_data *ch, int kind, int tier, int amount)
-{
-  obj_rnum proto = real_object(kinds[kind].material + tier - 1);
-  struct obj_data *obj;
-  int i, dropped = 0;
-
-  if (proto == NOTHING) {
-    log("SYSERR: No object #%d for what %s gathered.", kinds[kind].material + tier - 1,
-        GET_NAME(ch));
-    return;
-  }
-
-  send_to_char(ch, "You get %d %s of %s.\r\n", amount, kinds[kind].pieces[amount > 1],
-      kinds[kind].names[tier - 1]);
-
-  for (i = 0; i < amount; i++) {
-    obj = read_object(proto, REAL);
-    if (CAN_CARRY_OBJ(ch, obj))
-      obj_to_char(obj, ch);
-    else {
-      obj_to_room(obj, IN_ROOM(ch));
-      dropped++;
-    }
-  }
-
-  if (dropped)
-    send_to_char(ch, "You cannot carry %s, and leave %s on the ground.\r\n",
-        dropped == amount ? "any more" : "it all",
-        dropped == amount ? "everything" : "the rest");
 }
 
 ACMD(do_gather)
@@ -373,7 +340,70 @@ ACMD(do_gather)
     send_to_char(ch, "%s", kinds[kind].fail);
 
   extract_obj(node);
-  give_material(ch, kind, tier, success ? rand_number(2, 4) : 1);
+  give_material(ch, kinds[kind].material, tier, success ? rand_number(2, 4) : 1);
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+}
+
+/* The corpse that ch means: one that still has something to give, if any. */
+static struct obj_data *find_corpse(struct char_data *ch, char *name)
+{
+  struct obj_data *obj;
+
+  for (obj = world[IN_ROOM(ch)].contents; obj; obj = obj->next_content)
+    if (IS_CORPSE(obj) && obj->harvest.tier && CAN_SEE_OBJ(ch, obj) && isname(name, obj->name))
+      return obj;
+
+  return get_obj_in_list_vis(ch, name, NULL, world[IN_ROOM(ch)].contents);
+}
+
+/* harvest <corpse>: take the hide and the bone of what was killed. Each corpse
+ * gives one try. */
+ACMD(do_harvest)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *corpse;
+  struct harvest_data harvest;
+
+  if (IS_NPC(ch))
+    return;
+
+  if (!GET_SKILL(ch, SKILL_HARVEST)) {
+    send_to_char(ch, "You do not know how. From level 5, you can practice it at your guild.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You are too busy fighting!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+  if (!(corpse = find_corpse(ch, *arg ? arg : strcpy(arg, "corpse")))) {
+    send_to_char(ch, "You see nothing like that to harvest here.\r\n");
+    return;
+  }
+  if (!IS_CORPSE(corpse) || !corpse->harvest.tier) {
+    act("There is nothing to harvest from $p.", FALSE, ch, corpse, 0, TO_CHAR);
+    return;
+  }
+  if (!has_tool(ch, "knife")) {
+    send_to_char(ch, "You need a knife for that. The smith by the east gate of Midgaard sells them.\r\n");
+    return;
+  }
+
+  harvest = corpse->harvest;
+  corpse->harvest.tier = 0;
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+
+  act("$n sets to work on $p with a knife.", TRUE, ch, corpse, 0, TO_ROOM);
+  if (rand_number(1, 100) > skill_chance(ch, SKILL_HARVEST) + (IS_RANGER(ch) ? 5 : 0)) {
+    act("Your knife slips, and you ruin what there was to take from $p.", FALSE, ch, corpse, 0, TO_CHAR);
+    return;
+  }
+
+  act("You take what you can use from $p.", FALSE, ch, corpse, 0, TO_CHAR);
+  if (harvest.hide)
+    give_material(ch, MATERIAL_HIDE, harvest.tier, harvest.hide);
+  if (harvest.bone)
+    give_material(ch, MATERIAL_BONE, harvest.tier, harvest.bone);
 }

@@ -271,7 +271,7 @@ An unusual-looking mud slick is here, swirling.
 ~
    It looks dirty....  It looks like mud.  Wow.  It might even be a snake.
 ~
-172136 0 0 0 0 0 0 0 0 E
+3317864 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -298,7 +298,7 @@ A yappy dog stands here, barking... and barking... and barking...
 bark because she barks at everything that moves...  And even things that don't
 move.  This dog barks at her own shadow.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 2
@@ -311,7 +311,7 @@ A cat is here, looking small but fast.
    This cat is small, but has muscles that indicate it could move like
 lightning.
 ~
-200 0 0 0 1572864 0 0 0 0 E
+3145928 0 0 0 1572864 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -326,7 +326,7 @@ A rabid dog stands here, looking mean.
    This dog is skinny and on his last leg of life.  Foams surrounds his mouth.
 He is obviously rabid.  He is also obviously a very LARGE dog.
 ~
-232 0 0 0 0 0 0 0 0 E
+3145960 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 1
@@ -339,7 +339,7 @@ A rat is here... boy is it huge.
    This rat looks at you with beady, unafraid eyes as if it can see right
 through you.  It appears completely unafraid.
 ~
-232 0 0 0 0 0 0 0 0 E
+3145960 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -1224,7 +1224,7 @@ A donkey is here, plodding away with its head down.
 received from hauling things to and fro all day have given her bulging muscles.
 
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 2
@@ -1253,7 +1253,7 @@ A prancing horse stands here, tossing its pretty head.
    The horse tosses its head and snorts, full of energy and eager to be off.
 It looks more like a rider's horse, not a cart horse, and is full of spirit.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0

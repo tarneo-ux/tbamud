@@ -88,7 +88,7 @@ A small monkey dances in time with the melody of the bard.
    The monkey keeps tethered to the bard's waist by means of a thin rope which
 is attached to a collar around the monkey's neck.
 ~
-188430 0 0 0 0 0 0 0 100 E
+3334158 0 0 0 0 0 0 0 100 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 0
@@ -667,7 +667,7 @@ A sturdy pack horse patiently waits on his shoes.
    Every now again a muffled snort or a swish of the tail is affected - other
 than that, it just stands there looking bored.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0

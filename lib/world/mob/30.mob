@@ -190,6 +190,19 @@ SavingPetri: 2
 SavingBreath: 2
 SavingSpell: 2
 E
+#3014
+smith master~
+the master smith~
+A broad-shouldered master smith is working the bellows here.
+~
+   Old burns climb both of the smith's arms like vines.  The smith nods at an empty
+anvil: it is yours for as long as you want it.
+~
+26635 0 0 0 16 0 0 0 900 E
+55 -9 -18 55d4+141 6d8+14
+330 2750
+8 8 1
+E
 #3020
 master mage guildmasters~
 the mages' guildmaster~
@@ -443,7 +456,7 @@ A beastly fido is mucking through the garbage looking for food here.
    The fido is a small dog that has a foul smell and pieces of rotted meat
 hanging around his teeth.
 ~
-202 0 0 0 65536 0 0 0 -200 E
+3145930 0 0 0 65536 0 0 0 -200 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 1
@@ -546,7 +559,7 @@ A small loyal kitten is here.
 ~
    The kitten looks like a cute, little, fierce fighter.
 ~
-16398 0 0 0 0 0 0 0 0 E
+3162126 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -559,7 +572,7 @@ A small loyal puppy is here.
 ~
    The puppy looks like a cute, little, fierce fighter.
 ~
-16398 0 0 0 0 0 0 0 0 E
+3162126 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -572,7 +585,7 @@ A small, quick, loyal beagle is here.
 ~
    The beagle looks like a fierce fighter.
 ~
-16398 0 0 0 0 0 0 0 0 E
+3162126 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 0
@@ -585,7 +598,7 @@ A large, loyal rottweiler is here.
 ~
    The rottweiler looks like a strong, fierce fighter.
 ~
-16398 0 0 0 0 0 0 0 0 E
+3162126 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -598,7 +611,7 @@ A large, trained wolf is here.
 ~
    The wolf looks like a strong, fearless fighter.
 ~
-16398 0 0 0 0 0 0 0 0 E
+3162126 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0

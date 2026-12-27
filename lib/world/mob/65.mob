@@ -69,7 +69,7 @@ A giant lizard is foraging for food along the cavern floor here.
    This scaly creature looks like it is well adapted to its underground habitat.
 He looks very powerful.
 ~
-72 0 0 0 16 0 0 0 100 E
+3145800 0 0 0 16 0 0 0 100 E
 35 1 -8 35d4+91 4d8+9
 210 1750
 8 8 1
@@ -184,7 +184,7 @@ There is a giant snake here.
 The scaly skin is a mottled brown, black, and gray that blends into the
 surrounding terrain.
 ~
-42 0 0 0 0 0 0 0 -1000 E
+3145770 0 0 0 0 0 0 0 -1000 E
 55 -9 -18 55d4+141 6d8+14
 330 2750
 8 8 1

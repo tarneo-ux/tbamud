@@ -1086,6 +1086,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_PARRY, "parry");
   skillo(SKILL_EVADE, "evade");
   skillo(SKILL_CLEAR_MIND, "clear mind");
+  skillo(SKILL_HARVEST, "harvest");
 
   /* Not practiced by anyone. These only need names. */
   class_ability(SKILL_WITCHFIRE, "witchfire");

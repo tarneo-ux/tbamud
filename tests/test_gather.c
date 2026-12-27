@@ -75,6 +75,16 @@ int isname(const char *str, const char *namelist)
   return strstr(namelist, str) != NULL;
 }
 
+struct obj_data *get_obj_in_list_vis(struct char_data *ch, char *name, int *number,
+    struct obj_data *list)
+{
+  (void)ch; (void)number;
+  for (; list; list = list->next_content)
+    if (isname(name, list->name))
+      return list;
+  return NULL;
+}
+
 static struct char_data ch;
 static struct player_special_data player;
 static struct obj_data tool;
@@ -260,6 +270,11 @@ static void test_scores_and_rangers(void)
   GET_CLASS(&ch) = CLASS_RANGER;
   TEST_ASSERT_EQUAL_INT(4, gather_bonus(&ch, GATHER_ORE));
 
+  /* A smith knows ore, but not herbs. Level 10 holds the rank to 5. */
+  GET_CRAFT_RANK(&ch, CRAFT_SMITHING) = 9;
+  TEST_ASSERT_EQUAL_INT(9, gather_bonus(&ch, GATHER_ORE));
+  TEST_ASSERT_EQUAL_INT(0, gather_bonus(&ch, GATHER_HERB));
+
   TEST_ASSERT_EQUAL_INT(7, gather_dc(1));
   TEST_ASSERT_EQUAL_INT(27, gather_dc(5));
 }
@@ -333,6 +348,41 @@ static void test_what_is_too_much_falls(void)
   TEST_ASSERT_TRUE(count(ORE_VNUM, rooms[0].contents, TRUE) >= 1);
 }
 
+static struct obj_data corpse;
+
+static void harvest(int skill)
+{
+  GET_SKILL(&ch, SKILL_HARVEST) = skill;
+  do_harvest(&ch, "", 0, 0);
+}
+
+static void test_a_corpse_gives_one_try(void)
+{
+  memset(&corpse, 0, sizeof(corpse));
+  corpse.item_number = NOTHING;
+  corpse.name = "corpse";
+  GET_OBJ_TYPE(&corpse) = ITEM_CONTAINER;
+  GET_OBJ_VAL(&corpse, 3) = 1;
+  corpse.harvest.tier = 2;
+  corpse.harvest.hide = 2;
+  corpse.harvest.bone = 1;
+  rooms[0].contents = &corpse;
+  tool.name = "knife";
+
+  harvest(100);                                   /* No knife */
+  TEST_ASSERT_EQUAL_INT(2, corpse.harvest.tier);
+  ch.carrying = &tool;
+  harvest(0);                                     /* Never learned */
+  TEST_ASSERT_EQUAL_INT(2, corpse.harvest.tier);
+
+  harvest(100);
+  TEST_ASSERT_EQUAL_INT(0, corpse.harvest.tier);
+  TEST_ASSERT_EQUAL_INT(2, count(HIDE_VNUM + 1, ch.carrying, TRUE));
+  TEST_ASSERT_EQUAL_INT(1, count(BONE_VNUM + 1, ch.carrying, TRUE));
+  harvest(100);
+  TEST_ASSERT_EQUAL_INT(2, count(HIDE_VNUM + 1, ch.carrying, TRUE));
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -350,5 +400,6 @@ int main(void)
   RUN_TEST(test_a_vein_gives_ore);
   RUN_TEST(test_a_one_always_fails);
   RUN_TEST(test_what_is_too_much_falls);
+  RUN_TEST(test_a_corpse_gives_one_try);
   return UNITY_END();
 }

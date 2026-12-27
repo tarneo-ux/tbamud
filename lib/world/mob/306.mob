@@ -6,7 +6,7 @@ A stealthy brown jaguar makes its way along the branches.
    It gives a lazy look in your direction and continues with its slow, graceful
 slink across the Tree's branches.
 ~
-16456 0 0 0 0 0 0 0 0 E
+3162184 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -22,7 +22,7 @@ An elven cat lies on a branch, deep in sleep.
    It lays in the shade with an uncaring look to it, as if everything were
 completely safe.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 4 4 0
@@ -37,7 +37,7 @@ A spotted leopard lazily preens its coat as you walk past.
 ~
    It does not even glance your way as it goes about its bathing needs.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -52,7 +52,7 @@ A small tree snake slithers past.
 ~
    It is a very small, green thing which has made its home in the Great Tree.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 0
@@ -83,7 +83,7 @@ A wild baboon ambles about.
    It lumbers about the tree, munching here and there on any items it finds of
 interest.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -99,7 +99,7 @@ A carnivorous ape swings from branch to branch.
    It has a fixed look of stupidity upon its face, one which says plainly that
 it exists only by the grace of the creatures around it.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0

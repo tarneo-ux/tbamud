@@ -1,6 +1,6 @@
 /**
 * @file gather.h
-* Ore veins and herb patches: where they turn up, and what comes of them.
+* Where materials come from: veins of ore, patches of herbs, and corpses.
 *
 * Part of the core tbaMUD source code distribution, which is a derivative
 * of, and continuation of, CircleMUD.
@@ -8,19 +8,16 @@
 #ifndef _GATHER_H_
 #define _GATHER_H_
 
+#include "craft.h"
+
 /* The kinds of thing to gather. Also the subcommands of do_gather. */
 #define GATHER_ORE          0
 #define GATHER_HERB         1
 #define NUM_GATHER_KINDS    2
 
-/** Materials come in five tiers, for levels 1-9, 10-19 and so on. */
-#define NUM_TIERS           5
-
-/* Objects, one for each tier from the first. They are in lib/world/obj/10.obj. */
-#define VEIN_VNUM           1000   /**< What is mined, in the room */
-#define PATCH_VNUM          1010   /**< What is picked, in the room */
-#define ORE_VNUM            1020   /**< What mining gives */
-#define HERB_VNUM           1030   /**< What picking gives */
+/* What is worked, one for each tier from the first. */
+#define VEIN_VNUM           1000
+#define PATCH_VNUM          1010
 
 /** What there is to gather in a zone. It is read from GATHER_FILE. */
 struct gather_zone
@@ -41,5 +38,6 @@ int gather_dc(int tier);
 int gather_bonus(struct char_data *ch, int kind);
 
 ACMD(do_gather);
+ACMD(do_harvest);
 
 #endif /* _GATHER_H_ */

@@ -295,7 +295,7 @@ A huge dog runs about, tongue lolling out of his mouth in a silly way.
 ~
    A big goofy retriever, with a rough, coarse black coat.
 ~
-4296 0 0 0 0 0 0 0 0 E
+3150024 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 1
@@ -308,7 +308,7 @@ You cringe in fear when a small black dog growls menacingly.
 ~
    Reilly's miniature schnauzer looks tougher than a small dragon.
 ~
-4296 0 0 0 0 0 0 0 0 E
+3150024 0 0 0 0 0 0 0 0 E
 9 15 4 9d4+26 1d10+3
 60 450
 8 8 1
@@ -440,7 +440,7 @@ A great serpent slithers through the caverns, ignoring you.
 any forty-five-foot reptile can.  Perhaps this serpent lives off the carcasses
 of those killed by these goblins.
 ~
-76 0 0 0 0 0 0 0 0 E
+3145804 0 0 0 0 0 0 0 0 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -609,7 +609,7 @@ A hungry warg stands here, growling at you.
 You only know that the white fangs it now shows as it sees you approaching look
 very sharp.
 ~
-104 0 0 0 0 0 0 0 -350 E
+3145832 0 0 0 0 0 0 0 -350 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -839,7 +839,7 @@ A large red dragon stands here, angry that you disturbed his rest.
    He can't see you when he's sleeping, and you had best let him stay that way.
 
 ~
-90218 0 0 0 16 0 0 0 -1000 E
+3235946 0 0 0 16 0 0 0 -1000 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 4 8 0

@@ -6,7 +6,7 @@ A woodchuck runs for its hole.
    This small brown animal is covered in thick fur and is about the size of a
 small dog.  It is built very low to the ground and is actually pretty quick.
 ~
-72 0 0 0 0 0 0 0 500 E
+3145800 0 0 0 0 0 0 0 500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -18,7 +18,7 @@ A large dusty rat crawls around here.
 ~
    This rat seems to be oblivious to all around it.
 ~
-92 0 0 0 0 0 0 0 500 E
+3145820 0 0 0 0 0 0 0 500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -69,7 +69,7 @@ This is a small unfeathered vicious looking bat.
    It squeaks and flutters its wings in anticipation to flight, and possibly a
 feast.
 ~
-88 0 0 0 0 0 0 0 500 E
+3145816 0 0 0 0 0 0 0 500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -140,7 +140,7 @@ An oversized rat with large fangs looks at you curiously.
 ~
    This one looks weak.  Though those fangs look deadly.
 ~
-72 0 0 0 0 0 0 0 300 E
+3145800 0 0 0 0 0 0 0 300 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -340,7 +340,7 @@ A raging troll clenches his fist in anger pulling the surroundings down.
    This troll looks to be in a battle frenzy.  A glazed look covers his eyes as
 he snorts and grunts in anger.
 ~
-76 0 0 0 0 0 0 0 -400 E
+3145804 0 0 0 0 0 0 0 -400 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 1
@@ -353,7 +353,7 @@ With skin of stone hardness, this troll runs up and down the monastery crashing 
    The skin of this troll looks like rock!  He uses his arms and legs as
 bludgeoning weapons against anything he comes across.
 ~
-76 0 0 0 0 0 0 0 -400 E
+3145804 0 0 0 0 0 0 0 -400 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 1
@@ -366,7 +366,7 @@ An enormously huge troll stands his ground, ready to take on a whole party of wa
    This troll is in a blood rage looking for another innocent victim to
 slaughter.  He looks your way.
 ~
-76 0 0 0 0 0 0 0 -400 E
+3145804 0 0 0 0 0 0 0 -400 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 1
@@ -393,7 +393,7 @@ A small lamb is here looking for little boo peek.
 ~
    This poor lamb looks lost and lonely.
 ~
-72 0 0 0 0 0 0 0 500 E
+3145800 0 0 0 0 0 0 0 500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -417,7 +417,7 @@ A very small white bird is perched here.
 ~
    This bird looks very gentle and sweet.
 ~
-163866 0 0 0 0 0 0 0 1000 E
+2261018 0 0 0 0 0 0 0 1000 E
 4 16 6 4d4+12 1d6+2
 30 200
 8 8 2
@@ -451,7 +451,7 @@ A small piglet dashes around.
 ~
    The small pig is covered in mud and is enjoying the mess it is making.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -463,7 +463,7 @@ A small snake lurks here waiting for something to eat.
 ~
    This snake looks as if it has been waiting for a while.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 24 6 4d4+12 1d6+-6
 30 200
 8 8 0
@@ -543,7 +543,7 @@ A small troll stomps around trying to look tough.
    This thing looks pretty weak Though it is a troll and shouldn't be
 underestimated.
 ~
-72 0 0 0 0 0 0 0 -400 E
+3145800 0 0 0 0 0 0 0 -400 E
 11 9 3 11d4+31 2d6+7
 70 550
 8 8 0

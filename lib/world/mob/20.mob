@@ -114,7 +114,7 @@ A strange bird with long legs and a long neck stands here.
    This must be one of the exotic animals from far away countries that the
 emperor brings in to amuse his people.
 ~
-10 0 0 0 0 0 0 0 0 E
+2097162 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -128,7 +128,7 @@ An odd animal, looking like a stretched-out horse, towers above you.
    Another one of those exotic animals the emperor imports to keep his people
 happy by slaughtering them in the arena.  What sort of strange name is 'giraffe'?"
 ~
-65562 0 0 0 0 0 0 0 0 E
+3211290 0 0 0 0 0 0 0 0 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1
@@ -143,7 +143,7 @@ A huge gray beast with long tusks and large floppy ears trumpets at you.
 riddled with arrows and then slaughtered by gladiators.  Metal tusks have been
 placed over the regular ivory ones and look very sharp.
 ~
-65546 0 0 0 0 0 0 0 0 E
+3211274 0 0 0 0 0 0 0 0 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 1
@@ -186,7 +186,7 @@ A lion looks up as you enter.  He looks hungry.
    These lions are starved then let loose in the arenas with gladiators or
 unarmed slaves.
 ~
-74 0 0 0 16 0 0 0 0 E
+3145802 0 0 0 16 0 0 0 0 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 1
@@ -201,7 +201,7 @@ A tiger looks at you hungrily.
 gladiators or feed on the slaves, this large cat looks like it hasn't eaten
 in a long time.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1

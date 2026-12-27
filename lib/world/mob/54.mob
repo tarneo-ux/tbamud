@@ -557,7 +557,7 @@ A small harmless feline searches for food.
 ~
    You see a small starved cat.
 ~
-200 0 0 0 0 0 0 0 -10 E
+3145928 0 0 0 0 0 0 0 -10 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 1
@@ -569,7 +569,7 @@ A vulture circles above you.
 ~
    As you look up at this bird, you see the only thing it wants is a corpse.
 ~
-200 0 0 0 0 0 0 0 -200 E
+2097352 0 0 0 0 0 0 0 -200 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 1
@@ -862,7 +862,7 @@ A horse stands here.
 ~
    You see one of the fine Arabian beasts known about the land.
 ~
-202 0 0 0 0 0 0 0 0 E
+3145930 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 1
@@ -899,7 +899,7 @@ The cryohydra stands here.
 ~
    A gray-brown reptilian creature with amber eyes stands before you.
 ~
-100456 0 0 0 0 0 0 0 0 E
+3246184 0 0 0 0 0 0 0 0 E
 13 12 1 13d4+36 2d6+4
 80 650
 8 8 1
@@ -911,7 +911,7 @@ the minotaur lizard stands here.
 ~
    A huge lizard like reptile with horns like a minotaur.
 ~
-104 0 0 0 0 0 0 0 0 E
+3145832 0 0 0 0 0 0 0 0 E
 13 12 1 13d4+36 2d6+4
 80 650
 8 8 1
@@ -923,7 +923,7 @@ The death dog stands here.
 ~
    A large two-headed hound barks at you viciously.
 ~
-2152 0 0 0 0 0 0 0 0 E
+3147880 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0
@@ -935,7 +935,7 @@ The spotted lion stands here.
 ~
    A large fierce dapple skinned lion glares at you.
 ~
-104 0 0 0 0 0 0 0 0 E
+3145832 0 0 0 0 0 0 0 0 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 1
@@ -947,7 +947,7 @@ A behir slithers on the ground.
 ~
    You see a large snake-like reptile with more than a dozen legs.
 ~
-100456 0 0 0 65536 0 0 0 -300 E
+3246184 0 0 0 65536 0 0 0 -300 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 0
@@ -961,7 +961,7 @@ A creature with three heads: lion, goat, and dragon stands here.
 the hindquarters of a goat, the forepaws of a lion and the body of a red dragon.
 
 ~
-67626 0 0 0 65680 0 0 0 -500 E
+3213354 0 0 0 65680 0 0 0 -500 E
 15 11 0 15d4+41 2d8+4
 90 750
 8 8 0
@@ -999,7 +999,7 @@ The pegasus stands here, flexing its wings.
    A magnificent winged steed, this horse looks much like the Arabian
 thoroughbreds you have seen in stables.
 ~
-104522 0 0 0 144 0 0 0 1000 E
+3250250 0 0 0 144 0 0 0 1000 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -1116,7 +1116,7 @@ A large wolf like creature leaps out from the darkness.
    You see a half wolf, half human beast wearing a glove with long thin blades
 on it.
 ~
-42 0 0 0 589824 0 0 0 -351 E
+3145770 0 0 0 589824 0 0 0 -351 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0

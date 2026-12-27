@@ -31,6 +31,7 @@
 #include "moblevel.h"
 #include "shop.h"
 #include "quest.h"
+#include "gather.h"
 
 
 /* locally defined global variables, used externally */
@@ -394,6 +395,19 @@ static void leave_the_fallen(struct char_data *victim)
   }
 }
 
+/* What a corpse can be harvested for. People give nothing. */
+static void set_harvest(struct obj_data *corpse, struct char_data *ch)
+{
+  int amount = MAX(1, MIN(3, GET_SIZE(ch) - SIZE_MEDIUM + 1));
+
+  if (!MOB_FLAGGED(ch, MOB_GIVES_HIDE) && !MOB_FLAGGED(ch, MOB_GIVES_BONE))
+    return;
+
+  corpse->harvest.tier = level_tier(GET_LEVEL(ch));
+  corpse->harvest.hide = MOB_FLAGGED(ch, MOB_GIVES_HIDE) ? amount : 0;
+  corpse->harvest.bone = MOB_FLAGGED(ch, MOB_GIVES_BONE) ? amount : 0;
+}
+
 static void make_corpse(struct char_data *ch)
 {
   char buf2[MAX_NAME_LENGTH + 64];
@@ -430,6 +444,7 @@ static void make_corpse(struct char_data *ch)
     GET_OBJ_TIMER(corpse) = CONFIG_MAX_NPC_CORPSE_TIME;
   else
     GET_OBJ_TIMER(corpse) = CONFIG_MAX_PC_CORPSE_TIME;
+  set_harvest(corpse, ch);
 
   /* transfer character's inventory to the corpse */
   corpse->contains = ch->carrying;

@@ -20,7 +20,7 @@ A cow roams about aimlessly, munching on any grass it can find.
 and friendly, having been domesticated to life on a farm.  Strange for it to be
 out roaming around.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 2
@@ -33,7 +33,7 @@ A reddish brown weasel slinks along the road.
    The weasel is a rodent that can prey on animals larger than itself.  It is
 very intelligent and resourceful.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -46,7 +46,7 @@ A newborn cow calf looks for its mother.
    The calf can barely walk on its own four feet.  It stumbles awkwardly towards
 you, looking for its mother.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -58,7 +58,7 @@ A heifer looks up at you.
 ~
    The heifer is a young cow that has not yet calved.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 2
@@ -136,7 +136,7 @@ A small brown furry groundhog runs towards its hole as you approach.
    It is a grizzled thickset marmot, built low to the ground and about the size
 of a small dog.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0

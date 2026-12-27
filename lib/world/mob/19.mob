@@ -87,7 +87,7 @@ A tiny lizard hatchling crawls about.
 newly-born.  Soft translucent scales cover its whole body and its small eyes
 are still squinted shut as though asleep.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 0 550
 8 8 0
@@ -132,7 +132,7 @@ A jet-black crow hops warily along the ground.
 iridescent in any light.  Its large, sharp beak is curved and predatory, as is
 the look in its tiny beaded eyes.
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 0 800
 8 8 0
@@ -589,7 +589,7 @@ matted hair spring out haphazardly from this creature's sweaty body.  The only
 thing revealing that there is in fact a man inside, are the human eyes blinking
 from two cut-out sockets.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 1 17 2 1d4+5 1d4+0
 10 50
 8 8 1

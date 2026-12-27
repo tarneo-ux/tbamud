@@ -40,6 +40,7 @@
 #include "msgedit.h"
 #include "moblevel.h"
 #include "screen.h"
+#include "craft.h"
 #include "gather.h"
 #include <sys/stat.h>
 
@@ -530,6 +531,7 @@ void destroy_db(void)
   }
 
   free_gathering();
+  free_recipes();
 
   /* Active Objects */
   while (object_list) {
@@ -814,6 +816,9 @@ void boot_db(void)
 	zone_table[i].name, zone_table[i].bot, zone_table[i].top);
     reset_zone(i);
   }
+
+  log("Loading recipes.");
+  load_recipes();
 
   log("Placing ore and herbs.");
   load_gathering();

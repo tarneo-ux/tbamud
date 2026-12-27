@@ -5,7 +5,7 @@ A deer looks at you with fear in its eyes.
 ~
    That is one nice looking deer!
 ~
-200 0 0 0 0 0 0 0 0 E
+3145928 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -17,7 +17,7 @@ A small rabbit nibbles at a leaf here.
 ~
    It is a small, furry rodent with big ears.
 ~
-200 0 0 0 0 0 0 0 0 E
+3145928 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -29,7 +29,7 @@ A squirrel spots you and runs around a tree!
 ~
    It is a small, brown squirrel.  Kind of like a fuzzy high-tension spring.
 ~
-200 0 0 0 0 0 0 0 0 E
+3145928 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0

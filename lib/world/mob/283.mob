@@ -87,7 +87,7 @@ A dragon is here waiting for you to move closer...
    This thing doesn't like you.  It breaths fire out of its nostrils, and then
 comes in for the kill.  If I were you, I'd get out of here and fast!
 ~
-194590 0 0 0 65628 0 0 0 -400 E
+3340318 0 0 0 65628 0 0 0 -400 E
 50 -3 -16 50d4+128 6d8+6
 300 2500
 8 8 0
@@ -160,7 +160,7 @@ A large bat flies around up here.
 ~
    It's a bat!  Eeeeek!  Run!!
 ~
-59596 0 0 0 1115218 0 0 0 -50 E
+3205324 0 0 0 1115218 0 0 0 -50 E
 38 -2 -10 38d4+98 4d8+13
 230 1900
 8 8 0
@@ -175,7 +175,7 @@ A bat is flying around.
 ~
    It's a bat!  Eeeeek!!!  Run!!!!
 ~
-61644 0 0 0 590930 0 0 0 -20 E
+3207372 0 0 0 590930 0 0 0 -20 E
 36 -1 -8 36d4+93 4d8+11
 220 1800
 8 8 0
@@ -191,7 +191,7 @@ A rat crawls around in a skull here.
    This little guy is having loads of fun playing inside of a skull on the
 ground here.  It sits in the eye-hole and starts watching you now...
 ~
-63630 0 0 0 65552 0 0 0 -98 E
+3209358 0 0 0 65552 0 0 0 -98 E
 35 1 -8 35d4+91 4d8+9
 210 1750
 8 8 0
@@ -207,7 +207,7 @@ A rat is wandering around the entire area looking lost.
    This little guy looks so cute....  Don't let the looks fool you, though.
 Be on your guard at every moment.
 ~
-30924 0 0 0 524304 0 0 0 -200 E
+3176652 0 0 0 524304 0 0 0 -200 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 0
@@ -340,7 +340,7 @@ A crow stands here.
 ~
    There's nothing really special about this bird.
 ~
-30750 0 0 0 66580 0 0 0 -10 E
+2127902 0 0 0 66580 0 0 0 -10 E
 42 -4 -11 42d4+108 5d8+11
 250 2100
 8 8 0

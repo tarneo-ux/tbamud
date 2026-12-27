@@ -286,7 +286,7 @@ A riding horse is here.
    The riding horse is saddled with light tack, and has long slender limbs for
 speed.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -300,7 +300,7 @@ A medium warhorse is tethered here.
    This medium warhorse has heavy tack and leather barding.  It looks well
 trained and waits patiently to be taken out of its stall.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0
@@ -313,7 +313,7 @@ A heavy warhorse paws the ground and snorts in preparation for battle!
 ~
    The heavy warhorse has full chain barding and stands 17 hands.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0
@@ -386,7 +386,7 @@ A sheep is grazing here.
    Looks like you could make some nice clothes out of the wool from that sheep.
 
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -399,7 +399,7 @@ A ram is guarding his flock.
 ~
    Yet another animal with a set of horns.  He looks mean.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -413,7 +413,7 @@ An ox is pulling a plow, tilling the fields.
    A large beast with some impressive horns.  It looks like it could plow all
 day.
 ~
-98376 0 0 0 0 0 0 0 0 E
+3244104 0 0 0 0 0 0 0 0 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0
@@ -440,7 +440,7 @@ A goat with some wicked looking horns is about to charge.
 ~
    You've done nothing to this goat but it seems ready to attack you.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -453,7 +453,7 @@ A stubborn mule is standing in your way.
 ~
    This mule doesn't move for anybody.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -467,7 +467,7 @@ A cow looks at you stupidly.
    The thick brown hair covering this cow is matted in mud and refuse.  Flies
 are everywhere.  You try to keep your distance.
 ~
-65608 0 0 0 0 0 0 0 0 E
+3211336 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -493,7 +493,7 @@ A sheep dog barks at you playfully.
 ~
    This dog seems smarter than most people you've known.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0

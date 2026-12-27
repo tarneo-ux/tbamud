@@ -6,7 +6,7 @@ A red coral snake squirms among the rocks here.
    A slippery red coral snake slides about on his belly through the rocks and sand
 looking for something to eat, it may even try to eat you.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 1
@@ -20,7 +20,7 @@ A diamond-back rattle snake is coiled up ready to strike.
    A diamond-back rattle snake is coiled up amongst the rocks here ready to
 strike at anything that moves or tries to step on it.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 0
@@ -162,7 +162,7 @@ A gargantuan hairy beast with big feet is walking in the snow.
 feet is roaming around the mountain top looking for something to eat, maybe
 it's gonna be you?
 ~
-86108 0 0 0 0 0 0 0 0 E
+3231836 0 0 0 0 0 0 0 0 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 0
@@ -208,7 +208,7 @@ A hawk with sharp talons is on a limb here.
    A hawk with sharp talons is guarding it's territory.  It hates competition and
 you.
 ~
-2136 0 0 0 0 0 0 0 0 E
+2099288 0 0 0 0 0 0 0 0 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 0
@@ -222,7 +222,7 @@ A brown eagle has sharp claws of steel.
    The eagle is a magnificent bird of prey, has sharp eyesight, claws to grasp
 it's prey, and a 15 macra wingspan.
 ~
-2140 0 0 0 524304 0 0 0 0 E
+2099292 0 0 0 524304 0 0 0 0 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 0
@@ -236,7 +236,7 @@ A red-chested cardinal flies around gathering pinion nuts.
    A beautiful red cardinal is busy gathering food and insects around the limbs
 of the tree.  It is too busy to notice you.
 ~
-204 0 0 0 0 0 0 0 0 E
+2097356 0 0 0 0 0 0 0 0 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 0
@@ -283,7 +283,7 @@ A small chipmunk with puffy cheeks chatters and barks here.
 is running around the shrubs and trees gathering fruit and nuts for its young.
 
 ~
-143564 0 0 0 0 0 0 0 0 E
+3289292 0 0 0 0 0 0 0 0 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 0

@@ -198,7 +198,7 @@ An old cow with sagging udders lazily wanders the field.
    Its tail swishes back and forth, lazily swatting the flies that buzz about.
 
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 42 -2 -11 42d4+108 5d8+9
 250 2100
 8 8 0
@@ -211,7 +211,7 @@ An old nag slowly makes its way around the area, looking for fresh grass.
    Her back is bowed in the center, her coat patched and in poor condition.
 
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 42 -2 -11 42d4+108 5d8+9
 250 2100
 8 8 2
@@ -430,7 +430,7 @@ A stray pig runs about the yard, snorting and oinking.
    From the looks of it, this nasty creature couldn't be happier as it rolls
 and twists about in the mud.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 43 -3 -12 43d4+111 5d8+10
 260 2150
 8 8 0

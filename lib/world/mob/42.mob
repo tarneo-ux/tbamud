@@ -6,7 +6,7 @@ A red dragon is curled up here.
    As you get close enough to see the small details, the dragon whips its snout
 toward you, breathing a small cloud of smoke.
 ~
-188474 0 0 0 0 0 0 0 -1000 E
+3334202 0 0 0 0 0 0 0 -1000 E
 36 1 -8 36d4+93 4d8+9
 220 1800
 8 8 1
@@ -39,7 +39,7 @@ A dragon hatchling is lying here curled up into a ball
 ~
    It looks up at you and breathes a small tongue of flame.
 ~
-253982 0 0 0 56 0 0 0 -10 E
+3399710 0 0 0 56 0 0 0 -10 E
 36 1 -8 36d4+93 4d8+9
 220 1800
 8 8 1
@@ -52,7 +52,7 @@ A large, hulking troll is standing here.
 ~
    It looks big, and very hungry...
 ~
-253978 0 0 0 56 0 0 0 -1000 E
+3399706 0 0 0 56 0 0 0 -1000 E
 36 1 -8 36d4+93 4d8+9
 220 1800
 8 8 1
@@ -64,7 +64,7 @@ A dragon is here, blocking your way
 ~
    He looks at you, and you see a dangerous glint in his eye...
 ~
-253978 0 0 0 120 0 0 0 -1000 E
+3399706 0 0 0 120 0 0 0 -1000 E
 43 -3 -12 43d4+111 5d8+10
 260 2150
 8 8 1
@@ -92,7 +92,7 @@ A green dragon is standing here!
    The green dragon is big, strong, and dangerous, Unfortunately for you, it has
 already seen you, so there is no good in running.
 ~
-254076 0 0 0 0 0 0 0 0 E
+3399804 0 0 0 0 0 0 0 0 E
 36 1 -8 36d4+93 4d8+9
 220 1800
 8 8 1
@@ -107,7 +107,7 @@ The King of the Dragons reclines on his tail here.
 narrows his eyes and breathes a cloud of sulfur smoke into your face, making you
 cough and take a step backwards.
 ~
-83982 0 0 0 16 0 0 0 -800 E
+3229710 0 0 0 16 0 0 0 -800 E
 43 2 -12 43d4+111 5d8+5
 260 2150
 8 8 0

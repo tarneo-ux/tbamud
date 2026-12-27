@@ -575,6 +575,12 @@ int invalid_class(struct char_data *ch, struct obj_data *obj)
  * all 50. Psionic powers have a table of their own in psionics.c. */
 void init_spell_levels(void)
 {
+  int i;
+
+  /* EVERYONE */
+  for (i = 0; i < NUM_CLASSES; i++)
+    spell_level(SKILL_HARVEST, i, 5);
+
   /* MAGES */
   spell_level(SPELL_MAGIC_MISSILE, CLASS_MAGIC_USER, 1);
   spell_level(SPELL_DETECT_INVIS, CLASS_MAGIC_USER, 3);

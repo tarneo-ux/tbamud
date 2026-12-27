@@ -113,7 +113,7 @@ A cur dog is here, barking at you.
    It looks as though it's almost starved to death.  And smells if its been
 buried a week.
 ~
-232 0 0 0 524288 0 0 0 -100 E
+3145960 0 0 0 524288 0 0 0 -100 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -126,7 +126,7 @@ A small mouse scurries about here.
 ~
    It looks soft and ready for your blade..
 ~
-72 0 0 0 524288 0 0 0 0 E
+3145800 0 0 0 524288 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -140,7 +140,7 @@ A crow is flying around here, looking for carcasses.
    A black crow.  Just another black crow.  How should that be anything worth
 looking at.
 ~
-76 0 0 0 0 0 0 0 0 E
+2097228 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -153,7 +153,7 @@ A hawk has landed not far from you. It stares at you with one eye.
 ~
    A hawk, seemingly untamed and ready to put both beak and claws to use.
 ~
-232 0 0 0 0 0 0 0 0 E
+2097384 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0

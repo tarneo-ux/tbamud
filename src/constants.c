@@ -85,6 +85,7 @@ const char *room_bits[] = {
   "WORLDMAP",
   "ORE",
   "HERB",
+  "FORGE",
   "\n"
 };
 
@@ -213,6 +214,8 @@ const char *action_bits[] = {
   "NO_BLIND",
   "NO_KILL",
   "DEAD",    /* You should never see this. */
+  "GIVES_HIDE",
+  "GIVES_BONE",
   "\n"
 };
 
@@ -458,6 +461,7 @@ const char *extra_bits[] = {
   "ANTI_WARRIOR",
   "NO_SELL",
   "QUEST_ITEM",
+  "TWO_HANDED",
   "\n"
 };
 

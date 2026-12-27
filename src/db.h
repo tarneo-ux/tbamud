@@ -108,6 +108,7 @@
 #define SOCMESS_FILE_NEW LIB_MISC"socials.new"  /* messages for social acts with aedit patch*/
 #define XNAME_FILE	LIB_MISC"xnames"   /* invalid name substrings	*/
 #define GATHER_FILE	LIB_MISC"gathering" /* tiers of ore and herbs	*/
+#define RECIPE_FILE	LIB_MISC"recipes"  /* what crafters can make	*/
 
 /* BEGIN: Assumed default locations for logfiles, mainly used in do_file. */
 /**/

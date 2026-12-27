@@ -39,6 +39,7 @@
 #include "moblevel.h"
 #include "feats.h"
 #include "race.h"
+#include "craft.h"
 
 /* local utility functions with file scope */
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg);
@@ -2996,6 +2997,7 @@ static struct set_struct {
    { "maxpsp",		LVL_BUILDER, 	PC, 	NUMBER }, /* 60 */
    { "feat",		LVL_GOD, 	PC, 	MISC },
    { "remorts",		LVL_GOD, 	PC, 	NUMBER },
+   { "smithing",	LVL_GOD, 	PC, 	NUMBER },
    { "\n", 0, BOTH, MISC }
   };
 
@@ -3433,6 +3435,10 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       }
     case 62: /* remorts */
       GET_REMORTS(vict) = RANGE(0, 100);
+      break;
+    case 63: /* smithing */
+      GET_CRAFT_RANK(vict, CRAFT_SMITHING) = RANGE(0, MAX_CRAFT_RANK);
+      GET_CRAFT_PROGRESS(vict, CRAFT_SMITHING) = 0;
       break;
     default:
       send_to_char(ch, "Can't set that!\r\n");

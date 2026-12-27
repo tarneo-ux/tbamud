@@ -1,0 +1,427 @@
+#800
+dagger copper~
+a copper dagger~
+A copper dagger lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+1 1 4 11
+1 25 5 1 0
+E
+dagger copper~
+The edge is keen and the point is narrow, made to slip between ribs.
+~
+A
+19 1
+#801
+sword long copper~
+a copper long sword~
+A copper long sword lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+1 1 8 3
+8 25 5 1 0
+E
+sword long copper~
+The blade is straight and well balanced, with a grip wound in hide.
+~
+A
+19 1
+#802
+mace copper~
+a copper mace~
+A copper mace lies here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+8 25 5 1 0
+E
+mace copper~
+The head is flanged, and heavy enough to stave in a shield.
+~
+A
+19 1
+#803
+axe battle copper~
+a copper battle axe~
+A copper battle axe lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+3 1 8 3
+8 25 5 1 0
+E
+axe battle copper~
+The bit flares out from a stout haft wrapped in hide.
+~
+A
+19 1
+#804
+greatsword sword great copper~
+a copper greatsword~
+A copper greatsword lies here.~
+~
+5 ns 0 0 0 an 0 0 0 0 0 0 0
+1 1 12 3
+14 25 5 1 0
+E
+greatsword sword great copper~
+The blade is nearly as long as you are tall. It takes both hands to swing.
+~
+A
+19 2
+#805
+maul hammer copper~
+a copper maul~
+A copper maul lies here.~
+~
+5 s 0 0 0 an 0 0 0 0 0 0 0
+0 1 12 7
+14 25 5 1 0
+E
+maul hammer copper~
+The head is a plain block of metal on a long haft. It takes both hands to swing.
+~
+A
+19 2
+#806
+breastplate breast plate copper~
+a copper breastplate~
+A copper breastplate lies here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+7 0 0 0
+45 40 5 1 0
+E
+breastplate breast plate copper~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#807
+helm helmet copper~
+a copper helm~
+A copper helm lies here.~
+~
+9 0 0 0 0 ae 0 0 0 0 0 0 0
+6 0 0 0
+6 20 5 1 0
+E
+helm helmet copper~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#808
+greaves copper~
+a pair of copper greaves~
+A pair of copper greaves lies here.~
+~
+9 0 0 0 0 af 0 0 0 0 0 0 0
+6 0 0 0
+10 20 5 1 0
+E
+greaves copper~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#809
+shield copper~
+a copper shield~
+A copper shield lies here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+3 0 0 0
+10 25 5 1 0
+E
+shield copper~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#810
+jerkin leather rough hide~
+a rough hide jerkin~
+A rough hide jerkin lies here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+3 0 0 0
+12 35 5 1 0
+E
+jerkin leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+A
+21 1
+#811
+cap leather rough hide~
+a rough hide cap~
+A rough hide cap lies here.~
+~
+9 0 0 0 0 ae 0 0 0 0 0 0 0
+3 0 0 0
+2 20 5 1 0
+E
+cap leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#812
+sleeves leather rough hide~
+a pair of rough hide sleeves~
+A pair of rough hide sleeves lies here.~
+~
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+3 0 0 0
+3 20 5 1 0
+E
+sleeves leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#813
+leggings leather rough hide~
+a pair of rough hide leggings~
+A pair of rough hide leggings lies here.~
+~
+9 0 0 0 0 af 0 0 0 0 0 0 0
+3 0 0 0
+5 20 5 1 0
+E
+leggings leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#814
+gloves leather rough hide~
+a pair of rough hide gloves~
+A pair of rough hide gloves lies here.~
+~
+9 0 0 0 0 ah 0 0 0 0 0 0 0
+3 0 0 0
+2 20 5 1 0
+E
+gloves leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#815
+boots leather rough hide~
+a pair of rough hide boots~
+A pair of rough hide boots lies here.~
+~
+9 0 0 0 0 ag 0 0 0 0 0 0 0
+3 0 0 0
+3 20 5 1 0
+E
+boots leather rough hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#820
+dagger iron~
+an iron dagger~
+An iron dagger lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+1 2 4 11
+1 50 10 10 0
+E
+dagger iron~
+The edge is keen and the point is narrow, made to slip between ribs.
+~
+A
+19 1
+A
+18 1
+#821
+sword long iron~
+an iron long sword~
+An iron long sword lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+1 2 6 3
+8 50 10 10 0
+E
+sword long iron~
+The blade is straight and well balanced, with a grip wound in hide.
+~
+A
+19 1
+A
+18 1
+#822
+mace iron~
+an iron mace~
+An iron mace lies here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 7
+8 50 10 10 0
+E
+mace iron~
+The head is flanged, and heavy enough to stave in a shield.
+~
+A
+19 1
+A
+18 1
+#823
+axe battle iron~
+an iron battle axe~
+An iron battle axe lies here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+3 2 6 3
+8 50 10 10 0
+E
+axe battle iron~
+The bit flares out from a stout haft wrapped in hide.
+~
+A
+19 1
+A
+18 1
+#824
+greatsword sword great iron~
+an iron greatsword~
+An iron greatsword lies here.~
+~
+5 ns 0 0 0 an 0 0 0 0 0 0 0
+1 2 8 3
+14 50 10 10 0
+E
+greatsword sword great iron~
+The blade is nearly as long as you are tall. It takes both hands to swing.
+~
+A
+19 2
+A
+18 1
+#825
+maul hammer iron~
+an iron maul~
+An iron maul lies here.~
+~
+5 s 0 0 0 an 0 0 0 0 0 0 0
+0 2 8 7
+14 50 10 10 0
+E
+maul hammer iron~
+The head is a plain block of metal on a long haft. It takes both hands to swing.
+~
+A
+19 2
+A
+18 1
+#826
+breastplate breast plate iron~
+an iron breastplate~
+An iron breastplate lies here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+45 80 10 10 0
+E
+breastplate breast plate iron~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+A
+13 5
+#827
+helm helmet iron~
+an iron helm~
+An iron helm lies here.~
+~
+9 0 0 0 0 ae 0 0 0 0 0 0 0
+7 0 0 0
+6 40 10 10 0
+E
+helm helmet iron~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#828
+greaves iron~
+a pair of iron greaves~
+A pair of iron greaves lies here.~
+~
+9 0 0 0 0 af 0 0 0 0 0 0 0
+7 0 0 0
+10 40 10 10 0
+E
+greaves iron~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#829
+shield iron~
+an iron shield~
+An iron shield lies here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+4 0 0 0
+10 50 10 10 0
+E
+shield iron~
+The metal has been hammered smooth, and lined where it would chafe.
+~
+#830
+jerkin leather thick hide~
+a thick hide jerkin~
+A thick hide jerkin lies here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+12 70 10 10 0
+E
+jerkin leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+A
+21 1
+#831
+cap leather thick hide~
+a thick hide cap~
+A thick hide cap lies here.~
+~
+9 0 0 0 0 ae 0 0 0 0 0 0 0
+4 0 0 0
+2 40 10 10 0
+E
+cap leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#832
+sleeves leather thick hide~
+a pair of thick hide sleeves~
+A pair of thick hide sleeves lies here.~
+~
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+4 0 0 0
+3 40 10 10 0
+E
+sleeves leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#833
+leggings leather thick hide~
+a pair of thick hide leggings~
+A pair of thick hide leggings lies here.~
+~
+9 0 0 0 0 af 0 0 0 0 0 0 0
+4 0 0 0
+5 40 10 10 0
+E
+leggings leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#834
+gloves leather thick hide~
+a pair of thick hide gloves~
+A pair of thick hide gloves lies here.~
+~
+9 0 0 0 0 ah 0 0 0 0 0 0 0
+4 0 0 0
+2 40 10 10 0
+E
+gloves leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+#835
+boots leather thick hide~
+a pair of thick hide boots~
+A pair of thick hide boots lies here.~
+~
+9 0 0 0 0 ag 0 0 0 0 0 0 0
+4 0 0 0
+3 40 10 10 0
+E
+boots leather thick hide~
+The hide has been boiled and stitched, and it is fastened with bone.
+~
+$~

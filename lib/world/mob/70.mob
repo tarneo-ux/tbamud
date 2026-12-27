@@ -22,7 +22,7 @@ The small fierce-looking bat is hanging from the ceiling, obviously sleeping.
 though it looks rather peaceful, hanging there, sleeping.  The thought of
 arousing this cruel creature doesn't sit well in your bones.
 ~
-131176 0 0 0 524288 0 0 0 -500 E
+3276904 0 0 0 524288 0 0 0 -500 E
 1 17 6 1d4+5 1d4+0
 10 50
 4 8 0
@@ -36,7 +36,7 @@ The huge hungry-looking sewer rat sits here.
 called a giant rat.  Sewer water drips off of its gray fur as it looks at you
 with black glistening eyes.
 ~
-104 0 0 0 0 0 0 0 -1000 E
+3145832 0 0 0 0 0 0 0 -1000 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -90,7 +90,7 @@ The snake slithers towards you. It looks very mean.
 near black skin with small white diamond shaped spots all over its head and
 upper body.  A thin green stripe stretches along each side of its body.
 ~
-72 0 0 0 0 0 0 0 -500 E
+3145800 0 0 0 0 0 0 0 -500 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0
@@ -159,7 +159,7 @@ The fierce-looking red dragon stares at you angrily.
 'Oh, human YOU woke me up...  Hsssss', while it moves closer, 'Can one NEVER
 sleep in peace...  Hssss...  '
 ~
-90170 0 0 0 65552 0 0 0 -1000 E
+3235898 0 0 0 65552 0 0 0 -1000 E
 31 3 -6 31d4+81 4d6+10
 190 1550
 8 8 0
@@ -202,7 +202,7 @@ The scaled basilisk crawls towards you slowly.
 jaws.  It is dull brown with yellowish underbelly.  Its eyes are glowing pale
 green.
 ~
-76 0 0 0 80 0 0 0 -250 E
+3145804 0 0 0 80 0 0 0 -250 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 0

@@ -33,7 +33,7 @@ An enormous dragon turtle glides across the surface of the sea, searching for fo
    It does not move very fast, in fact it still has not seemed to notice that
 you are here, but it is larger than a killer whale.  And stronger.
 ~
-76 0 0 0 0 0 0 0 0 E
+3145804 0 0 0 0 0 0 0 0 E
 36 1 -8 36d4+93 4d8+9
 220 1800
 8 8 0
@@ -46,7 +46,7 @@ A pelican glides over the surface of the water, skimming for food.
    Its enormous beak dips in and out of the water in constant search for a
 morsel to eat.
 ~
-72 0 0 0 0 0 0 0 100 E
+2097224 0 0 0 0 0 0 0 100 E
 38 0 -10 38d4+98 4d8+11
 230 1900
 8 8 0
@@ -127,7 +127,7 @@ The dark colored head of a walrus is all that is visible from here.
    It almost looks goofy with its big buck-toothed tusks and the whiskers.  It
 sees you and gives a bark.
 ~
-72 0 0 0 0 0 0 0 400 E
+3145800 0 0 0 0 0 0 0 400 E
 48 -5 -14 48d4+123 5d8+13
 290 2400
 8 8 0
@@ -139,7 +139,7 @@ A seal gracefully leaps the waves as it happily plays on the surface.
 ~
    It barks and claps it fins as plays, noisily voicing its delight.
 ~
-72 0 0 0 0 0 0 0 700 E
+3145800 0 0 0 0 0 0 0 700 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 0

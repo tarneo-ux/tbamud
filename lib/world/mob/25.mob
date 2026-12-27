@@ -253,7 +253,7 @@ A small kitten is here meowing in terror.
    The little ball of fur looks very unhappy.  Singed fur and a few minor burns
 mark its mottled coat.
 ~
-206 0 0 0 16 0 0 0 500 E
+3145934 0 0 0 16 0 0 0 500 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 2
@@ -670,7 +670,7 @@ An animated skeleton screams silently and attacks.
 ~
    It feels no pain, and hacks at you ruthlessly.
 ~
-188586 0 0 0 16 0 0 0 -500 E
+2285738 0 0 0 16 0 0 0 -500 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -740,7 +740,7 @@ A gray cat is lounging lazily here.
 contentedly.  It looks rather harmless, until you notice its very large claws.
 
 ~
-74 0 0 0 524304 0 0 0 0 E
+3145802 0 0 0 524304 0 0 0 0 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 2
@@ -781,7 +781,7 @@ A black cat with its fur up hisses at you.
    It looks both mean and dangerous.  Petting seems to be completely out of the
 question.
 ~
-74 0 0 0 524304 0 0 0 -800 E
+3145802 0 0 0 524304 0 0 0 -800 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 0
@@ -820,7 +820,7 @@ A white cat is here preening its fur.
 ~
    It seems to be nothing more than a large ball of fluff with claws.
 ~
-74 0 0 0 524304 0 0 0 800 E
+3145802 0 0 0 524304 0 0 0 800 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -846,7 +846,7 @@ A large calico cat is lounging about here.
    It looks incredibly large for a cat, no doubt a giant of its species.  A
 beautiful jewel encrusted collar about its neck is its only adornment.
 ~
-74 0 0 0 524304 0 0 0 0 E
+3145802 0 0 0 524304 0 0 0 0 E
 42 -2 -11 42d4+108 5d8+9
 250 2100
 8 8 0

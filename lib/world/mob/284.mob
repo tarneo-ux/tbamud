@@ -111,7 +111,7 @@ A Gorgimera roars at your entrance, and ATTACKS!!!
 dragon.  It has the hindquarters of a large, black gorgon and the forequarters
 of a huge, tawny lion, with brownish-black wings like those of a dragon.
 ~
-213066 0 0 0 20 0 0 0 100 E
+3358794 0 0 0 20 0 0 0 100 E
 52 -7 -16 52d4+133 6d8+11
 310 2600
 8 8 0
@@ -138,7 +138,7 @@ A large snake sits here, munching on a human body.
 Known for assuming various shapes, this animal is highly dangerous and you
 would do best to exit its lair immediately.
 ~
-18446 0 0 0 16 0 0 0 -1000 E
+3164174 0 0 0 16 0 0 0 -1000 E
 53 -8 -17 53d4+136 6d8+12
 320 2650
 8 8 0
@@ -421,7 +421,7 @@ A wimpy little dragon is standing here, looking at you with deep blue eyes.
    You see what appears to be a tiny dragon, about the size of a chihuahua.
 What a pansy he is too!
 ~
-32840 0 0 0 16 0 0 0 1000 E
+3178568 0 0 0 16 0 0 0 1000 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 1

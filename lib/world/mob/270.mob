@@ -5,7 +5,7 @@ A giant vulture is here.
 ~
    It looks hungry.
 ~
-76 0 0 0 80 0 0 0 -1000 E
+2097228 0 0 0 80 0 0 0 -1000 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 1
@@ -17,7 +17,7 @@ A demon horse is here.
 ~
    The demon horse widens its nostrils and fire burns in its eyes.
 ~
-1546 0 0 0 0 0 0 0 -1000 E
+3147274 0 0 0 0 0 0 0 -1000 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1
@@ -29,7 +29,7 @@ A rabid fox is here, drooling heavily.
 ~
    The rabid fox seems almost putrid.
 ~
-40970 0 0 0 0 0 0 0 -900 E
+3186698 0 0 0 0 0 0 0 -900 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 0
@@ -53,7 +53,7 @@ An evil bird is here.
 ~
    It is raven black with bright, gleaming, yellow eyes.
 ~
-72 0 0 0 16 0 0 0 -1000 E
+2097224 0 0 0 16 0 0 0 -1000 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0
@@ -78,7 +78,7 @@ A fanged reindeer walks around here looking for food.
 ~
    It is awesome, at least by reindeer standards!
 ~
-14 0 0 0 16 0 0 0 -1000 E
+3145742 0 0 0 16 0 0 0 -1000 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 1
@@ -115,7 +115,7 @@ An ice troll mutters about.
    It is covered with a thick ice armor.  And it certainly looks ready for
 battle.
 ~
-14 0 0 0 1114128 0 0 0 -1000 E
+3145742 0 0 0 1114128 0 0 0 -1000 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1

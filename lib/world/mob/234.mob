@@ -59,7 +59,7 @@ A badger is here hissing.
    You see a large badger with red eyes staring back at you.  The badger seems
 to be unusually strong.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 2
@@ -87,7 +87,7 @@ You see a bulette snooping around
    You see a very large insect type creature that looks like an overgrown
 beetle.  It is armored with a very tough shell.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0

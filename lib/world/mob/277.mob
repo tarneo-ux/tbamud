@@ -79,7 +79,7 @@ A cow is here, chewing her cud.
 past her prime, you see that she still has a lot of years left, and that if
 provoked, her rear kick can be quite deadly.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 5 5 0
@@ -93,7 +93,7 @@ A pig wallows in the mud and oinks in contentment.
 and cares only for the care-free life that he leads.  It is enormously fat and
 consequently cannot move around very quickly.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 5 5 0
@@ -105,7 +105,7 @@ A chicken sits on her nest.
 ~
    The chicken is bright and healthy.  She has no weapons but her beak.
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 6 6 2
@@ -119,7 +119,7 @@ A bull scratches at the ground and lowers his head.
 reckoned with.  With his horns and his hooves he can attack just about anything.
 
 ~
-42 0 0 0 0 0 0 0 0 E
+3145770 0 0 0 0 0 0 0 0 E
 9 15 4 9d4+26 1d10+3
 60 450
 8 8 1
@@ -132,7 +132,7 @@ A horse becomes frightened by your presence.
    The horse looks at you and turns away.  You can tell that it is afraid of
 you.
 ~
-74 0 0 0 0 0 0 0 0 E
+3145802 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0

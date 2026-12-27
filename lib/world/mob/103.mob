@@ -50,7 +50,7 @@ A large wolf stands here growling.
 ~
    The wolf has a very dirty looking coat, she seems angry at something.
 ~
-72 0 0 0 16 0 0 0 0 E
+3145800 0 0 0 16 0 0 0 0 E
 3 17 6 3d4+10 1d4+0
 20 150
 8 8 2
@@ -188,7 +188,7 @@ A large bird flies around here.
 ~
    You see nothing special...
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 45 -4 -8 45d4+116 5d8+11
 270 2250
 8 8 0
@@ -200,7 +200,7 @@ A brown rabbit hops around happily.
 ~
    It looks like a brown fluffy rabbit.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 2
@@ -212,7 +212,7 @@ A white rabbit hops around happily.
 ~
    It looks like a small white fluffy rabbit.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1

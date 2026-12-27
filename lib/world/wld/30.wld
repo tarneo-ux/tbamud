@@ -789,6 +789,26 @@ You see the main street.
 ~
 0 -1 3012
 S
+#3034
+The Gatehouse Smithy~
+   Heat rolls out of a broad stone forge built against the inside of the city
+wall.  Three anvils stand in a row on the soot-black floor, the largest worn
+smooth by years of hammering, and a long quenching trough steams beside them.
+Racks of tongs and hammers hang within easy reach.  The clamor of the east gate
+drifts in from the south.
+~
+30 524316 0 0 0 0
+D2
+You see the city gate.
+~
+~
+0 -1 3041
+E
+forge anvil anvils trough tongs hammers~
+   Anyone may work here.  Type FORGE to see what you can make, and HELP FORGE
+to learn how.
+~
+S
 #3040
 Inside The West Gate Of Midgaard~
    You are by two small towers that have been built into the city wall and
@@ -838,9 +858,15 @@ S
 Inside The East Gate Of Midgaard~
    You are by two small towers that have been built into the city wall and
 connected with a footbridge across the heavy wooden gate.  Main Street leads
-west from here.  To the south you see the Water Shop.
+west from here.  To the south you see the Water Shop, and to the north the glow
+of a forge lights the door of a smithy.
 ~
 30 0 0 0 0 1
+D0
+You see the smithy.
+~
+~
+0 -1 3034
 D1
 You see the city gate.
 ~
