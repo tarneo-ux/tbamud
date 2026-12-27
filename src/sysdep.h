@@ -281,8 +281,12 @@ struct in_addr {
 
 #if defined(CIRCLE_WINDOWS)	/* Definitions for Win32 */
 
-# define snprintf _snprintf
-# define vsnprintf _vsnprintf
+/* Since Visual Studio 2015 the library has the standard functions.  The older
+ * underscored ones leave a string that is cut short without its final NUL. */
+# if !defined(_MSC_VER) || _MSC_VER < 1900
+#  define snprintf _snprintf
+#  define vsnprintf _vsnprintf
+# endif
 # define PATH_MAX MAX_PATH
 
 /* The UCRT's <sys/stat.h> gives S_IFMT and S_IFREG but not the POSIX test
@@ -293,6 +297,8 @@ struct in_addr {
 # endif
 
 # if !defined(__BORLANDC__) && !defined(LCC_WIN32)	/* MSVC */
+#  include <direct.h>	/* chdir() */
+#  include <io.h>	/* close() */
 #  define chdir _chdir
 #  pragma warning(disable:4761)		/* Integral size mismatch. */
 #  pragma warning(disable:4244)		/* Possible loss of data. */

@@ -11,11 +11,18 @@ set(TOOLS
   wld2html
 )
 
+# These need POSIX: dirent.h for the indexers, fork() for sign.
+if(MSVC)
+    list(REMOVE_ITEM TOOLS rebuildIndex rebuildMailIndex sign)
+endif()
+
 # common includes and flags
 include_directories(${CMAKE_SOURCE_DIR}/src)
 add_definitions(-DCIRCLE_UTIL)
 
-find_library(CRYPT_LIBRARY crypt)
+if(NOT MSVC)    # there the top-level file sets CRYPT_LIBRARY
+    find_library(CRYPT_LIBRARY crypt)
+endif()
 find_library(NETLIB_LIBRARY nsl socket)  # for sign.c, hvis nødvendig
 
 foreach(tool ${TOOLS})

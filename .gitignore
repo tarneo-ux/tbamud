@@ -12,6 +12,11 @@ src/.accepted
 src/depend
 src/util/depend
 build/*
+out/
+
+# written by the running game
+log/*
+!log/README
 
 # Do not commit files from players
 lib/plrfiles/A-E/*
@@ -81,6 +86,7 @@ src/test/testfile
 
 # ide etc.
 .vscode
+.vs
 .project
 .settings
 .idea
