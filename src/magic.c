@@ -23,6 +23,7 @@
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
+#include "shop.h"
 
 
 /* local file scope function prototypes */
@@ -313,13 +314,6 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     else
       dam = dice(9, 6) + 9;
     break;
-  case SPELL_FIREBALL:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(11, 8) + 11;
-    else
-      dam = dice(11, 6) + 11;
-    break;
-
     /* Mostly clerics */
   case SPELL_DISPEL_EVIL:
     dam = dice(6, 8) + 6;
@@ -356,6 +350,9 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
 
     /* Area spells */
+  case SPELL_FIREBALL:
+    dam = dice(MAX(1, MIN(level, 10)), 6);
+    break;
   case SPELL_EARTHQUAKE:
     dam = dice(2, 8) + level;
     break;
@@ -712,14 +709,32 @@ void mag_masses(int level, struct char_data *ch, int spellnum, int savetype)
   }
 }
 
+/* Whether an area spell cast by ch leaves tch alone. A player's spell, or a
+ * player's pet's, hits every monster except pets and the ones nobody may attack.
+ * A monster's spell hits only players. */
+static bool spared_by_area_spell(struct char_data *ch, struct char_data *tch, int spellnum)
+{
+  if (tch == ch)
+    return TRUE;
+  if (spellnum == SPELL_EARTHQUAKE && AFF_FLAGGED(tch, AFF_FLYING))
+    return TRUE;
+
+  if (IS_NPC(ch) && !is_player_pet(ch))
+    return IS_NPC(tch) || GET_LEVEL(tch) >= LVL_IMMORT;
+
+  return !IS_NPC(tch) || AFF_FLAGGED(tch, AFF_CHARM) || MOB_FLAGGED(tch, MOB_NOKILL) ||
+         shopkeeper_is_protected(tch);
+}
+
 /* Every spell that affects an area (room) runs through here.  These are
  * generally offensive spells.  This calls mag_damage to do the actual damage.
  * All spells listed here must also have a case in mag_damage() in order for
- * them to work. Area spells have limited targets within the room. */
+ * them to work. */
 void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
 {
   struct char_data *tch, *next_tch;
   const char *to_char = NULL, *to_room = NULL;
+  room_rnum room;
 
   if (ch == NULL)
     return;
@@ -731,6 +746,10 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     to_char = "You gesture and the earth begins to shake all around you!";
     to_room ="$n gracefully gestures and the earth begins to shake violently!";
     break;
+  case SPELL_FIREBALL:
+    to_char = "You hurl a ball of fire that fills the room with flames!";
+    to_room = "$n hurls a ball of fire that fills the room with flames!";
+    break;
   }
 
   begin_rescue_action();
@@ -739,28 +758,16 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
   if (to_room != NULL)
     act(to_room, FALSE, ch, 0, 0, TO_ROOM);
 
-
-  for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch) {
+  room = IN_ROOM(ch);
+  for (tch = world[room].people; tch; tch = next_tch) {
+    /* A script set off by the last victim can move the next one, whose
+     * neighbours are then in another room. */
+    if (IN_ROOM(tch) != room)
+      break;
     next_tch = tch->next_in_room;
 
-    /* The skips: 1: the caster
-     *            2: immortals
-     *            3: if no pk on this mud, skips over all players
-     *            4: pets (charmed NPCs)
-     *            5: other players in the same group (if the spell is 'violent') 
-     *            6: Flying people if earthquake is the spell                         */
-    if (tch == ch)
+    if (spared_by_area_spell(ch, tch, spellnum))
       continue;
-    if (!IS_NPC(tch) && GET_LEVEL(tch) >= LVL_IMMORT)
-      continue;
-    if ((CONFIG_PK_SETTING == CONFIG_PK_OFF) && !IS_NPC(ch) && !IS_NPC(tch))
-      continue;
-    if (!IS_NPC(ch) && IS_NPC(tch) && AFF_FLAGGED(tch, AFF_CHARM))
-      continue;
-    if (!IS_NPC(tch) && spell_info[spellnum].violent && GROUP(tch) && GROUP(ch) && GROUP(ch) == GROUP(tch))
-      continue;
-	if ((spellnum == SPELL_EARTHQUAKE) && AFF_FLAGGED(tch, AFF_FLYING))
-	  continue;
     /* Doesn't matter if they die here so we don't check. -gg 6/24/98 */
     mag_damage(level, ch, tch, spellnum, savetype);
   }

@@ -366,14 +366,10 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
       /* Level to cast spell at. */
       k = GET_OBJ_VAL(obj, 0) ? GET_OBJ_VAL(obj, 0) : DEFAULT_STAFF_LVL;
 
-      /* Area/mass spells on staves can cause crashes. So we use special cases
-       * for those spells spells here. */
+      /* An area or mass spell reaches the whole room by itself, so it is cast
+       * once. Any other spell is cast on everyone here in turn. */
       if (HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, 3), MAG_MASSES | MAG_AREAS)) {
-        for (i = 0, tch = world[IN_ROOM(ch)].people; tch;
-            tch = tch->next_in_room)
-          i++;
-        while (i-- > 0)
-          call_magic(ch, NULL, NULL, GET_OBJ_VAL(obj, 3), k, CAST_STAFF);
+        call_magic(ch, NULL, NULL, GET_OBJ_VAL(obj, 3), k, CAST_STAFF);
       } else {
         for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch) {
           next_tch = tch->next_in_room;
@@ -906,7 +902,7 @@ void mag_assign_spells(void) {
   spello(SPELL_DISPEL_GOOD, "dispel good", 40, 25, 3, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
 
-  spello(SPELL_EARTHQUAKE, "earthquake", 40, 25, 3, POS_FIGHTING,
+  spello(SPELL_EARTHQUAKE, "earthquake", 50, 35, 3, POS_FIGHTING,
   TAR_IGNORE, TRUE, MAG_AREAS, NULL);
 
   spello(SPELL_ENCHANT_WEAPON, "enchant weapon", 150, 100, 10, POS_STANDING,
@@ -921,8 +917,8 @@ void mag_assign_spells(void) {
   spello(SPELL_GROUP_RECALL, "group recall", 50, 30, 2, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_GROUPS, NULL);
 
-  spello(SPELL_FIREBALL, "fireball", 40, 30, 2, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+  spello(SPELL_FIREBALL, "fireball", 60, 45, 2, POS_FIGHTING,
+  TAR_IGNORE, TRUE, MAG_AREAS, NULL);
 
   spello(SPELL_FLY, "fly", 40, 20, 2, POS_FIGHTING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You drift slowly to the ground.");

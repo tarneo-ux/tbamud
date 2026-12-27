@@ -892,6 +892,103 @@ static void test_earthquake_kills_captive_before_guard(void)
   assert_not_rescued(holder);
 }
 
+static int hurt(struct char_data *ch)
+{
+  return GET_MAX_HIT(ch) - GET_HIT(ch);
+}
+
+static struct char_data *sturdy_player(void)
+{
+  struct char_data *ch = new_player(CELL);
+
+  GET_HIT(ch) = GET_MAX_HIT(ch) = 1000;
+  return ch;
+}
+
+static void test_a_players_fireball_hits_every_monster_and_nobody_else(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *bystander = sturdy_player();
+  struct char_data *pet = new_pet(bystander, CELL);
+  struct char_data *first = earthquake_target(GUARD, 1000);
+  struct char_data *second = earthquake_target(GUARD, 1000);
+  struct char_data *protected = earthquake_target(GUARD, 1000);
+
+  GET_HIT(pet) = GET_MAX_HIT(pet) = 1000;
+  SET_BIT_AR(MOB_FLAGS(protected), MOB_NOKILL);
+  mag_areas(15, caster, SPELL_FIREBALL, SAVING_REFLEX);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(first));
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(second));
+  TEST_ASSERT_EQUAL_INT(0, hurt(protected));
+  TEST_ASSERT_EQUAL_INT(0, hurt(pet));
+  TEST_ASSERT_EQUAL_INT(0, hurt(bystander));
+  TEST_ASSERT_EQUAL_INT(0, hurt(caster));
+}
+
+static void test_a_monsters_fireball_hits_only_players(void)
+{
+  struct char_data *caster = earthquake_target(GUARD, 1000);
+  struct char_data *ally = earthquake_target(GUARD, 1000);
+  struct char_data *one = sturdy_player();
+  struct char_data *two = sturdy_player();
+  struct char_data *pet = new_pet(two, CELL);
+
+  GET_HIT(pet) = GET_MAX_HIT(pet) = 1000;
+  mag_areas(15, caster, SPELL_FIREBALL, SAVING_REFLEX);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(one));
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(two));
+  TEST_ASSERT_EQUAL_INT(0, hurt(ally));
+  TEST_ASSERT_EQUAL_INT(0, hurt(pet));
+}
+
+static void test_a_pets_fireball_is_on_the_players_side(void)
+{
+  struct char_data *owner = sturdy_player();
+  struct char_data *pet = new_pet(owner, CELL);
+  struct char_data *enemy = earthquake_target(GUARD, 1000);
+
+  mag_areas(15, pet, SPELL_FIREBALL, SAVING_REFLEX);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(enemy));
+  TEST_ASSERT_EQUAL_INT(0, hurt(owner));
+}
+
+static void test_fireball_damage_stops_growing_at_level_ten(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int i, before, most = 0;
+
+  for (i = 0; i < 300; i++) {
+    before = GET_HIT(mob);
+    mag_damage(30, caster, mob, SPELL_FIREBALL, SAVING_NONE);
+    most = MAX(most, before - GET_HIT(mob));
+  }
+  TEST_ASSERT_TRUE(most > 35 && most <= 60);
+}
+
+static void test_a_staff_casts_an_area_spell_once(void)
+{
+  struct char_data *holder = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 1000);
+  struct obj_data *staff = calloc(1, sizeof(*staff));
+  char target[] = "";
+
+  TEST_ASSERT_NOT_NULL(staff);
+  earthquake_target(GUARD, 1000);
+  earthquake_target(GUARD, 1000);
+  earthquake_target(GUARD, 1000);
+  spell_info[SPELL_EARTHQUAKE].routines = MAG_AREAS;
+  GET_OBJ_TYPE(staff) = ITEM_STAFF;
+  GET_OBJ_VAL(staff, 0) = 1;
+  GET_OBJ_VAL(staff, 1) = GET_OBJ_VAL(staff, 2) = 2;
+  GET_OBJ_VAL(staff, 3) = SPELL_EARTHQUAKE;
+  mag_objectmagic(holder, staff, target);
+  TEST_ASSERT_EQUAL_INT(1, GET_OBJ_VAL(staff, 2));
+  /* One earthquake at level 1 does at most 2d8 + 1. */
+  TEST_ASSERT_TRUE(hurt(mob) >= 1 && hurt(mob) <= 17);
+  free(staff);
+}
+
 /* Cast a damage spell over and over at a monster with the best possible save,
  * and check that every cast does between low and high damage. */
 static void assert_damage_without_save(struct char_data *caster, int level, int spellnum, int low, int high)
@@ -3189,6 +3286,11 @@ int main(void)
   RUN_TEST(test_healing_a_captive_during_a_guards_poison_death_finishes_the_rescue);
   RUN_TEST(test_a_pet_with_a_stale_combat_link_clears_pet_flag_after_nonlethal_hit);
   RUN_TEST(test_extra_mob_copies_do_not_advance_the_next_quest_stage);
+  RUN_TEST(test_a_players_fireball_hits_every_monster_and_nobody_else);
+  RUN_TEST(test_a_monsters_fireball_hits_only_players);
+  RUN_TEST(test_a_pets_fireball_is_on_the_players_side);
+  RUN_TEST(test_fireball_damage_stops_growing_at_level_ten);
+  RUN_TEST(test_a_staff_casts_an_area_spell_once);
   RUN_TEST(test_missiles_and_shocking_grasp_cannot_be_resisted);
   RUN_TEST(test_magic_missile_gains_a_missile_every_five_levels);
   RUN_TEST(test_energy_drain_heals_the_caster_for_half);
