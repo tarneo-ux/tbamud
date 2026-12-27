@@ -171,7 +171,7 @@ a longsword of Graye~
 A crimson emblazoned longsword is stuck in the ground here.~
 ~
 5 abk 0 0 0 an 0 0 0 0 0 0 0
-0 4 4 2
+1 3 6 2
 15 1000 0 0
 E
 sword long longsword crimson emblazoned~
@@ -213,7 +213,7 @@ a bloodied whip~
 A whip, encrusted with dried blood, is coiled up here.~
 ~
 5 abj 0 0 0 an 0 0 0 0 0 0 0
-0 4 5 2
+0 3 6 2
 15 1000 0 0
 E
 whip bloodied~

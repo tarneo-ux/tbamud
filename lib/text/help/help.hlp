@@ -2195,12 +2195,35 @@ See also: TEXT-EDITOR
 #31
 DAMROLL ROLL DAMAGEROLL DAMAGE-ROLL 
 
-   A bonus added to your armor and weapons that allows your character to hit 
-things harder and with a stronger force.
-   A player at level fifteen with a Damroll +15 will do more damage to a 
-creature, than a level fifteen player would do with a Damroll of +10.
+   When you hit, your damage is the dice of your weapon (1d3 with bare hands)
+plus your damage bonus.  Both are shown in your score.  The bonus is made of:
 
-See also: HITROLL, AC, STATS
+   Strength          1 for every 2 points above 10, so 4 at 18 and up to 7 at
+                     18/100.  A Strength below 10 takes damage away.
+   Damroll           A bonus from some items.
+
+   A critical hit does this damage two or more times over.
+
+See also: CRITICAL, HITROLL, AC, STATS
+#0
+CRITICAL CRITS CRITICAL-HITS THREAT
+
+   Each weapon has a type of critical hit, such as 19-20/x2.  The first part is
+what you must roll on the d20, before your attack bonus, to threaten a critical
+hit.  When you do, the game makes a second attack roll.  If that would hit too,
+it is a critical hit, and you roll your damage and add your damage bonus two 
+times (x2), three times (x3) or four times (x4).
+
+   20/x2             Maces, clubs, bare hands and most other weapons
+   19-20/x2          Daggers, swords and crossbows
+   18-20/x2          Rapiers and scimitars
+   20/x3             Axes, spears, bows and warhammers
+   20/x4             Picks and scythes
+
+   Monsters can land critical hits on you too.  A backstab is never a critical
+hit, since it already multiplies your damage.
+
+See also: DAMROLL, HITROLL, BACKSTAB
 #0
 DARKNESS
 
@@ -6183,7 +6206,10 @@ STAFF
    value 3: Spell number    @RHELP SPELLS@n 
 
 WEAPON 
-   value 0: Modifier to Hitroll 
+   value 0: Type of critical hit:
+            0) 20/x2 (most weapons)  1) 19-20/x2 (dagger, sword, crossbow)
+            2) 18-20/x2 (rapier)     3) 20/x3 (axe, spear, bow, warhammer)
+            4) 20/x4 (pick, scythe)
    value 1: Number of damage dice
    value 2: Size of damage dice
    value 3: Enter weapon type:

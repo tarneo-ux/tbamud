@@ -1207,6 +1207,23 @@ struct dex_app_type
   sh_int defensive; /**< Alters character's inherent armor class */
 };
 
+/** Describes a type of critical hit. */
+struct crit_type
+{
+  const char *name;
+  int threat;     /**< Lowest natural roll that threatens a critical hit */
+  int multiplier; /**< Times the damage is rolled on a critical hit */
+};
+
+/** Types of critical hit, kept in value 0 of a weapon. */
+#define CRIT_20_X2      0  /**< Mace, club, bare hands and most others */
+#define CRIT_19_X2      1  /**< Dagger, sword, crossbow */
+#define CRIT_18_X2      2  /**< Rapier, scimitar */
+#define CRIT_20_X3      3  /**< Axe, spear, bow, warhammer */
+#define CRIT_20_X4      4  /**< Pick, scythe */
+/** Total number of critical hit types */
+#define NUM_CRIT_TYPES  5
+
 /** Describes the bonuses applied for a specific value of a character's
  * strength attribute. */
 struct str_app_type

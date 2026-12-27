@@ -4,7 +4,7 @@ a crossbow~
 A huge crossbow is leaning against the wall here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 3 11
+1 2 6 11
 10 500 0 0
 E
 Crossbow cross bow~
@@ -21,7 +21,7 @@ a sturdy axe~
 A thick, well-crafted axe lies here, well-polished.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+3 3 6 3
 10 200 0 0
 E
 axe sturdy~
@@ -37,7 +37,7 @@ an immense bastard sword~
 An astoundingly big bastard sword stands here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 15 6
+1 4 8 6
 10 750 0 0
 E
 Sword bastard~
@@ -65,7 +65,7 @@ a slingshot~
 A slingshot of wood has been discarded here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 2 11
+0 1 4 11
 2 25 0 0
 E
 slingshot sling shot~
@@ -79,7 +79,7 @@ a dart~
 A dart is stuck in the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 2 11
+0 1 4 11
 1 5 0 0
 E
 dart~
@@ -92,7 +92,7 @@ a pike~
 A nasty looking pike is lying on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 8 3
+3 3 6 3
 20 500 0 0
 E
 pike~
@@ -104,7 +104,7 @@ a wicked knife~
 A wickedly curved knife sits here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-0 2 5 11
+1 2 6 11
 5 300 0 0
 E
 knife wicked~
@@ -132,7 +132,7 @@ Bevgul~
 A strange weapon made of wood and spikes sits here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 2 6
+0 1 8 6
 8 1000 0 0
 E
 Bevgul weapon wood spike spikes~

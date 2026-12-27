@@ -350,6 +350,7 @@ ASPELL(spell_identify)
     case ITEM_WEAPON:
       send_to_char(ch, "Damage Dice is '%dD%d' for an average per-round damage of %.1f.\r\n",
 		GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2), ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1));
+      send_to_char(ch, "Critical hit: %s\r\n", weapon_crit_type(obj)->name);
       break;
     case ITEM_ARMOR:
       send_to_char(ch, "AC-apply is %d\r\n", GET_OBJ_VAL(obj, 0));
@@ -375,7 +376,8 @@ ASPELL(spell_identify)
 	      age(victim)->day, age(victim)->hours);
     send_to_char(ch, "Height %d cm, Weight %d pounds\r\n", GET_HEIGHT(victim), GET_WEIGHT(victim));
     send_to_char(ch, "Level: %d, Hits: %d, Mana: %d\r\n", GET_LEVEL(victim), GET_HIT(victim), GET_MANA(victim));
-    send_to_char(ch, "AC: %d, Attack bonus: %+d, Damroll: %d\r\n", compute_armor_class(victim), attack_bonus(victim), GET_DAMROLL(victim));
+    send_to_char(ch, "AC: %d, Attack bonus: %+d, Damage bonus: %+d\r\n", compute_armor_class(victim), attack_bonus(victim),
+	damage_bonus(victim));
     send_to_char(ch, "Str: %d/%d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
 	GET_STR(victim), GET_ADD(victim), GET_INT(victim),
 	GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_CHA(victim));

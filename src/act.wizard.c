@@ -686,8 +686,9 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
 	    GET_OBJ_VAL(j, 2), GET_OBJ_VAL(j, 1));
     break;
   case ITEM_WEAPON:
-    send_to_char(ch, "Todam: %dd%d, Avg Damage: %.1f. Message type: %s\r\n",
-	    GET_OBJ_VAL(j, 1), GET_OBJ_VAL(j, 2), ((GET_OBJ_VAL(j, 2) + 1) / 2.0) * GET_OBJ_VAL(j, 1),  attack_hit_text[GET_OBJ_VAL(j, 3)].singular);
+    send_to_char(ch, "Todam: %dd%d, Avg Damage: %.1f, Critical: %s. Message type: %s\r\n",
+	    GET_OBJ_VAL(j, 1), GET_OBJ_VAL(j, 2), ((GET_OBJ_VAL(j, 2) + 1) / 2.0) * GET_OBJ_VAL(j, 1),
+	    weapon_crit_type(j)->name, attack_hit_text[GET_OBJ_VAL(j, 3)].singular);
     break;
   case ITEM_ARMOR:
     send_to_char(ch, "AC-apply: [%d]\r\n", GET_OBJ_VAL(j, 0));
@@ -765,7 +766,7 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
 static void do_stat_character(struct char_data *ch, struct char_data *k)
 {
   char buf[MAX_STRING_LENGTH];
-  int i, i2, column, found = FALSE;
+  int i, i2, column, num, size, found = FALSE;
   struct obj_data *j;
   struct follow_type *fol;
   struct affected_type *aff;
@@ -843,8 +844,13 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 	  compute_armor_class(k), GET_AC(k), dex_app[GET_DEX(k)].defensive,
 	  attack_bonus(k), GET_HITROLL(k), str_app[STRENGTH_APPLY_INDEX(k)].tohit);
 
-  send_to_char(ch, "Damroll: [%2d], Saving throws: [%d/%d/%d/%d/%d]\r\n",
-	  k->points.damroll, GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
+  damage_dice(k, &num, &size);
+  send_to_char(ch, "Damage: [%dd%d%+d] (Damroll %+d, Str %+d), Critical: [%s]\r\n",
+	  num, size, damage_bonus(k), GET_DAMROLL(k),
+	  str_app[STRENGTH_APPLY_INDEX(k)].todam, char_crit_type(k)->name);
+
+  send_to_char(ch, "Saving throws: [%d/%d/%d/%d/%d]\r\n",
+	  GET_SAVE(k, 0), GET_SAVE(k, 1), GET_SAVE(k, 2),
 	  GET_SAVE(k, 3), GET_SAVE(k, 4));
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
@@ -3811,6 +3817,11 @@ ACMD (do_zcheck)
             len += snprintf(buf + len, sizeof(buf) - len,
                             "- has out of range attack type %d.\r\n",
                                  GET_OBJ_VAL(obj, 3));
+
+          if ((GET_OBJ_VAL(obj, 0) < 0 || GET_OBJ_VAL(obj, 0) >= NUM_CRIT_TYPES) && (found=1))
+            len += snprintf(buf + len, sizeof(buf) - len,
+                            "- has out of range critical hit type %d.\r\n",
+                                 GET_OBJ_VAL(obj, 0));
 
           if (GET_OBJ_AVG_DAM(obj)>MAX_DAM_ALLOWED && (found=1))
             len += snprintf(buf + len, sizeof(buf) - len,

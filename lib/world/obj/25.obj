@@ -148,7 +148,7 @@ a long sword~
 A long sword has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 3
+1 1 8 3
 8 1000 100 0 0
 A
 18 1
@@ -160,7 +160,7 @@ a silver dagger~
 A finely crafted dagger made of silver is on the ground here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 3 11
+1 2 6 11
 5 150 120 0 0
 A
 18 2
@@ -172,7 +172,7 @@ a curved scimitar~
 A curved scimitar is here in a jewel-covered sheath.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 2 7 3
+2 2 6 3
 10 175 19 0 0
 A
 13 3
@@ -182,7 +182,7 @@ a wooden staff~
 A wooden staff is against the wall here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 1 4 8
+0 1 6 8
 6 10 5 0 0
 #2520
 cabinet silver~
@@ -426,7 +426,7 @@ a meat cleaver~
 A meat cleaver is sticking in the wall here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 1
+1 2 6 1
 8 600 100 0 0
 #2548
 shackles chain~
@@ -446,7 +446,7 @@ a silvery dagger~
 A long dagger that seems to be made of silver is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 2 4 11
+1 1 8 11
 5 120 50 0 0
 A
 18 1
@@ -602,7 +602,7 @@ a runed chisel~
 A runed chisel is here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
-0 2 3 11
+1 1 6 11
 6 150 50 0 0
 A
 2 1
@@ -648,7 +648,7 @@ a huge spiked club~
 A huge spiked club has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-0 3 5 8
+0 3 6 8
 29 750 200 0 0
 #2573
 robe gray~
@@ -690,7 +690,7 @@ an iron shod staff~
 A gray piece of wood shod in iron has been left here.~
 ~
 5 gjk 0 0 0 an 0 0 0 0 0 0 0
-0 2 7 8
+0 2 6 8
 7 900 300 0 0
 A
 18 3
@@ -744,7 +744,7 @@ a sharp shard of obsidian~
 A piece of black glass is here.~
 ~
 5 gjl 0 0 0 an 0 0 0 0 0 0 0
-0 2 7 1
+0 2 6 1
 8 120 20 0 0
 A
 19 3
@@ -788,7 +788,7 @@ an ivory hilted dagger~
 An ivory hilted dagger has been left here~
 ~
 5 gikl 0 0 0 an 0 0 0 0 0 0 0
-0 2 6 11
+1 2 6 11
 8 120 15 0 0
 A
 18 1
@@ -858,7 +858,7 @@ the ebony kris~
 A wavy bladed knife made of ebony is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
-0 3 4 11
+1 2 6 11
 9 600 50 0 0
 A
 2 2
