@@ -445,10 +445,18 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
       act("$n recites $p.", FALSE, ch, obj, NULL, TO_ROOM);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
-    for (i = 1; i <= 3; i++)
-      if (call_magic(ch, tch, tobj, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
+    for (i = 1; i <= 3; i++) {
+      struct char_data *victim = tch;
+
+      /* Without a target, a scroll is read on its reader. A multitarget spell
+       * goes to whoever the reader is fighting instead. */
+      if (!*arg && is_spell(GET_OBJ_VAL(obj, i)) &&
+          HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, i), MAG_MULTI))
+        victim = FIGHTING(ch);
+      if (call_magic(ch, victim, tobj, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
           CAST_SCROLL) <= 0)
         break;
+    }
 
     if (obj != NULL)
       extract_obj(obj);
@@ -1002,6 +1010,18 @@ void mag_assign_spells(void) {
 
   spello(SPELL_IDENTIFY, "identify", 50, 25, 5, POS_STANDING,
   TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_SCORCHING_RAY, "scorching ray", 35, 20, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MULTI, NULL);
+
+  spello(SPELL_ICE_STORM, "ice storm", 65, 50, 3, POS_FIGHTING,
+  TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+
+  spello(SPELL_FLAME_STRIKE, "flame strike", 65, 50, 3, POS_FIGHTING,
+  TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+
+  spello(SPELL_CHAIN_LIGHTNING, "chain lightning", 70, 55, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MULTI, NULL);
 
   /* NON-castable spells should appear below here. */
 

@@ -1913,6 +1913,73 @@ See also: FIREBALL, LIGHTNING-BOLT
 
 For help on actual color, see: ANSI, COLORCODES
 #0
+SCORCHING-RAY SCORCHINGRAY
+
+Usage       : cast 'scorching ray' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Mage level 8.
+Save        : None.
+Damage      : 3 rays of 2d6+1.
+
+Three rays of fire shoot from your fingers.  The first hits your victim, and
+the others hit other monsters that are fighting you or your group.  If there are
+not enough of them, the extra rays start again at your victim, so one monster
+alone takes them all.  Monsters that are not in the fight are safe.
+
+See also: COLOR-SPRAY, BURNING-HANDS
+#0
+ICE-STORM ICESTORM
+
+Usage       : cast 'ice storm'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Mage level 19.
+Save        : None.
+Damage      : 8d6 to each monster.
+
+Great hailstones hammer down on every monster in the room.  Players, their
+pets and monsters that nobody may attack are safe.
+
+WARNING: This spell hits every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you cast it!
+
+See also: FIREBALL, SCORCHING-RAY
+#0
+FLAME-STRIKE FLAMESTRIKE
+
+Usage       : cast 'flame strike'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Cleric level 21.
+Save        : Reflex for half damage.
+Damage      : 8d8 to each monster.
+
+Holy fire roars down on every monster in the room.  Players, their pets and
+monsters that nobody may attack are safe.
+
+WARNING: This spell hits every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you cast it!
+
+See also: EARTHQUAKE, HARM
+#0
+CHAIN-LIGHTNING CHAINLIGHTNING
+
+Usage       : cast 'chain lightning' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Mage level 24.
+Save        : Reflex for half damage, rolled for each hit.
+Damage      : 5 hits of 2d10.
+
+A bolt of lightning leaps from enemy to enemy and hits five times.  The first
+hits your victim, and the others hit other monsters that are fighting you or
+your group.  If there are not enough of them, the extra hits start again at
+your victim, so one monster alone takes them all.  Monsters that are not in the
+fight are safe.
+
+See also: LIGHTNING-BOLT, COLOR-SPRAY
+#0
 COMBAT
 
    The following commands deal with combat - for more info, @RHELP KEYWORD@n 
@@ -9209,7 +9276,9 @@ SPELLS
 43) remove poison        44) sense life           45) animate dead         
 46) dispel good          47) group armor          48) group heal           
 49) group recall         50) infravision          51) waterwalk            
-52) identify
+52) identify             53) fly                  54) darkness             
+55) scorching ray        56) ice storm            57) flame strike         
+58) chain lightning
 
 #31
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -9228,24 +9297,25 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Strength             6   |   Blindness            6   |
 | Shocking Grasp       7   |   Infravision          7   |
 | Sleep                8   |   Protection from Evil 8   |
-| Lightning Bolt       9   |   Poison               8   |
-| Blindness            9   |   Group Armor          9   |
-| Detect Poison       10   |   Cure Critic          9   |
-| Color Spray         11   |   Summon              10   |
-| Energy Drain        13   |   Remove Poison       10   |
-| Curse               14   |   Identify            11   |
-| Poison              14   |   Word of Recall      12   |
-| Fireball            15   |   Darkness            12   |
-| Charm Person        16   |   Earthquake          12   |
-| Identify            20   |   Waterwalk           13   |
-| Teleport            21   |   Dispel Evil         14   |
-| Fly                 22   |   Dispel Good         14   |
-| Enchant Weapon      26   |   Sanctuary           15   |
-| Clone               30   |   Call Lightning      15   |
-|                          |   Heal                16   |
-|                          |   Sense Life          18   |
-|                          |   Harm                19   |
+| Scorching Ray        8   |   Poison               8   |
+| Lightning Bolt       9   |   Group Armor          9   |
+| Blindness            9   |   Cure Critic          9   |
+| Detect Poison       10   |   Summon              10   |
+| Color Spray         11   |   Remove Poison       10   |
+| Energy Drain        13   |   Identify            11   |
+| Curse               14   |   Word of Recall      12   |
+| Poison              14   |   Darkness            12   |
+| Fireball            15   |   Earthquake          12   |
+| Charm Person        16   |   Waterwalk           13   |
+| Ice Storm           19   |   Dispel Evil         14   |
+| Identify            20   |   Dispel Good         14   |
+| Teleport            21   |   Sanctuary           15   |
+| Fly                 22   |   Call Lightning      15   |
+| Chain Lightning     24   |   Heal                16   |
+| Enchant Weapon      26   |   Sense Life          18   |
+| Clone               30   |   Harm                19   |
 |                          |   Group Recall        20   |
+|                          |   Flame Strike        21   |
 |                          |   Group Heal          22   |
 |                          |   Remove Curse        26   |
 ----------------------------------------------------------

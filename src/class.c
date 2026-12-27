@@ -459,6 +459,7 @@ void init_spell_levels(void)
   spell_level(SPELL_STRENGTH, CLASS_MAGIC_USER, 6);
   spell_level(SPELL_SHOCKING_GRASP, CLASS_MAGIC_USER, 7);
   spell_level(SPELL_SLEEP, CLASS_MAGIC_USER, 8);
+  spell_level(SPELL_SCORCHING_RAY, CLASS_MAGIC_USER, 8);
   spell_level(SPELL_LIGHTNING_BOLT, CLASS_MAGIC_USER, 9);
   spell_level(SPELL_BLINDNESS, CLASS_MAGIC_USER, 9);
   spell_level(SPELL_DETECT_POISON, CLASS_MAGIC_USER, 10);
@@ -468,9 +469,11 @@ void init_spell_levels(void)
   spell_level(SPELL_POISON, CLASS_MAGIC_USER, 14);
   spell_level(SPELL_FIREBALL, CLASS_MAGIC_USER, 15);
   spell_level(SPELL_CHARM, CLASS_MAGIC_USER, 16);
+  spell_level(SPELL_ICE_STORM, CLASS_MAGIC_USER, 19);
   spell_level(SPELL_IDENTIFY, CLASS_MAGIC_USER, 20);
   spell_level(SPELL_TELEPORT, CLASS_MAGIC_USER, 21);
   spell_level(SPELL_FLY, CLASS_MAGIC_USER, 22);
+  spell_level(SPELL_CHAIN_LIGHTNING, CLASS_MAGIC_USER, 24);
   spell_level(SPELL_ENCHANT_WEAPON, CLASS_MAGIC_USER, 26);
   spell_level(SPELL_CLONE, CLASS_MAGIC_USER, 30);
 
@@ -506,6 +509,7 @@ void init_spell_levels(void)
   spell_level(SPELL_SENSE_LIFE, CLASS_CLERIC, 18);
   spell_level(SPELL_HARM, CLASS_CLERIC, 19);
   spell_level(SPELL_GROUP_RECALL, CLASS_CLERIC, 20);
+  spell_level(SPELL_FLAME_STRIKE, CLASS_CLERIC, 21);
   spell_level(SPELL_GROUP_HEAL, CLASS_CLERIC, 22);
   spell_level(SPELL_REMOVE_CURSE, CLASS_CLERIC, 26);
 

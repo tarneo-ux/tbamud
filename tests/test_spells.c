@@ -309,6 +309,14 @@ static void test_who_gets_the_spells_that_changed_hands(void)
   TEST_ASSERT_FALSE(is_spell(SPELL_VENTRILOQUATE));
 }
 
+static void test_who_gets_the_new_spells(void)
+{
+  TEST_ASSERT_EQUAL_INT(8, spell_info[SPELL_SCORCHING_RAY].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_EQUAL_INT(19, spell_info[SPELL_ICE_STORM].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_EQUAL_INT(24, spell_info[SPELL_CHAIN_LIGHTNING].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_EQUAL_INT(21, spell_info[SPELL_FLAME_STRIKE].min_level[CLASS_CLERIC]);
+}
+
 static void test_teleport_is_for_the_caster_alone(void)
 {
   TEST_ASSERT_TRUE(IS_SET(spell_info[SPELL_TELEPORT].targets, TAR_SELF_ONLY));
@@ -329,6 +337,7 @@ int main(void)
   RUN_TEST(test_a_known_spell_never_fails);
   RUN_TEST(test_casting_still_needs_the_mana_and_the_spell);
   RUN_TEST(test_who_gets_the_spells_that_changed_hands);
+  RUN_TEST(test_who_gets_the_new_spells);
   RUN_TEST(test_teleport_is_for_the_caster_alone);
   return UNITY_END();
 }

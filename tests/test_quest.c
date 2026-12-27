@@ -1105,6 +1105,100 @@ static void test_a_staff_casts_a_multitarget_spell_once(void)
   free(staff);
 }
 
+/* Cast a spell many times without a save and check the range of one casting. */
+static void assert_cast_damage(void (*cast)(struct char_data *, struct char_data *, int), int spellnum, int low, int high)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int i, before, dealt;
+
+  for (i = 0; i < 200; i++) {
+    before = GET_HIT(mob);
+    cast(caster, mob, spellnum);
+    dealt = before - GET_HIT(mob);
+    TEST_ASSERT_TRUE_MESSAGE(dealt >= low && dealt <= high, "damage out of range");
+  }
+}
+
+static void cast_multi(struct char_data *ch, struct char_data *mob, int spellnum)
+{
+  mag_multi(24, ch, mob, spellnum, SAVING_NONE);
+}
+
+static void cast_area(struct char_data *ch, struct char_data *mob, int spellnum)
+{
+  (void)mob;
+  mag_areas(24, ch, spellnum, SAVING_NONE);
+}
+
+static void test_scorching_ray_and_chain_lightning_do_their_damage(void)
+{
+  assert_cast_damage(cast_multi, SPELL_SCORCHING_RAY, 9, 39);
+  assert_cast_damage(cast_multi, SPELL_CHAIN_LIGHTNING, 10, 100);
+}
+
+static void test_ice_storm_does_its_damage(void)
+{
+  assert_cast_damage(cast_area, SPELL_ICE_STORM, 8, 48);
+}
+
+static void test_flame_strike_does_its_damage(void)
+{
+  assert_cast_damage(cast_area, SPELL_FLAME_STRIKE, 8, 64);
+}
+
+static void test_the_new_spells_have_the_right_saves(void)
+{
+  TEST_ASSERT_EQUAL_INT(SAVING_NONE, spell_save_type(SPELL_SCORCHING_RAY));
+  TEST_ASSERT_EQUAL_INT(SAVING_NONE, spell_save_type(SPELL_ICE_STORM));
+  TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_FLAME_STRIKE));
+  TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_CHAIN_LIGHTNING));
+}
+
+static void test_chain_lightning_spreads_over_five_enemies(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mobs[6];
+  int i, hit = 0;
+
+  for (i = 0; i < 6; i++) {
+    mobs[i] = earthquake_target(GUARD, 1000);
+    set_fighting(mobs[i], caster);
+  }
+  mag_multi(24, caster, mobs[0], SPELL_CHAIN_LIGHTNING, SAVING_NONE);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(mobs[0]));
+  for (i = 0; i < 6; i++) {
+    TEST_ASSERT_TRUE(hurt(mobs[i]) <= 20);
+    hit += hurt(mobs[i]) > 0;
+  }
+  TEST_ASSERT_EQUAL_INT(5, hit);
+}
+
+/* Reciting a scroll without a target reads it on the reader, which a spell that
+ * looks for its own targets must not do. */
+static void test_a_multitarget_scroll_never_hits_its_reader(void)
+{
+  struct char_data *reader = sturdy_player();
+  struct char_data *enemy = earthquake_target(GUARD, 1000);
+  struct obj_data *scroll = create_obj();
+  char target[] = "";
+
+  TEST_ASSERT_NOT_NULL(scroll);
+  set_fighting(reader, enemy);
+  spell_info[SPELL_SCORCHING_RAY].routines = MAG_MULTI;
+  spell_info[SPELL_SCORCHING_RAY].name = "scorching ray";
+  IN_ROOM(scroll) = NOWHERE;
+  GET_OBJ_RNUM(scroll) = NOTHING;
+  GET_OBJ_TYPE(scroll) = ITEM_SCROLL;
+  GET_OBJ_VAL(scroll, 0) = 8;
+  GET_OBJ_VAL(scroll, 1) = SPELL_SCORCHING_RAY;
+  GET_OBJ_VAL(scroll, 2) = GET_OBJ_VAL(scroll, 3) = -1;
+  mag_objectmagic(reader, scroll, target);
+  free(scroll);  /* free_obj() is stubbed in this fixture. */
+  TEST_ASSERT_EQUAL_INT(0, hurt(reader));
+  TEST_ASSERT_TRUE(hurt(enemy) >= 9 && hurt(enemy) <= 39);
+}
+
 /* Cast a damage spell over and over at a monster with the best possible save,
  * and check that every cast does between low and high damage. */
 static void assert_damage_without_save(struct char_data *caster, int level, int spellnum, int low, int high)
@@ -3414,6 +3508,12 @@ int main(void)
   RUN_TEST(test_color_spray_moves_on_when_the_target_dies);
   RUN_TEST(test_a_monsters_color_spray_hits_only_players_fighting_it);
   RUN_TEST(test_a_staff_casts_a_multitarget_spell_once);
+  RUN_TEST(test_scorching_ray_and_chain_lightning_do_their_damage);
+  RUN_TEST(test_ice_storm_does_its_damage);
+  RUN_TEST(test_flame_strike_does_its_damage);
+  RUN_TEST(test_the_new_spells_have_the_right_saves);
+  RUN_TEST(test_chain_lightning_spreads_over_five_enemies);
+  RUN_TEST(test_a_multitarget_scroll_never_hits_its_reader);
   RUN_TEST(test_missiles_and_shocking_grasp_cannot_be_resisted);
   RUN_TEST(test_magic_missile_gains_a_missile_every_five_levels);
   RUN_TEST(test_energy_drain_heals_the_caster_for_half);
