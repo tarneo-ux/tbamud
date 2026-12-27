@@ -111,7 +111,7 @@ A small squirrel frolics around.
    A chestnut brown squirrel, the is about medium size moves around in the
 woods.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 2
@@ -125,7 +125,7 @@ An ugly troll stumbles around here.
 body, and in some places it is missing skin.  He wears nothing but a loincloth,
 and a small belt.
 ~
-104 0 0 0 0 0 0 0 0 E
+3145832 0 0 0 0 0 0 0 0 E
 9 15 4 9d4+26 1d10+3
 60 450
 8 8 1
@@ -206,7 +206,7 @@ A hell hound looks at you angrily.
 ~
    This is a very large dog, his hair is messed up, and he glows a bit.
 ~
-104 0 0 0 120 0 0 0 0 E
+3145832 0 0 0 120 0 0 0 0 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0
@@ -221,7 +221,7 @@ A pretty border collie sits by the chair.
 small head.  Her head cocks sideways as you look at her, and she wears an
 expression as if asking who you are.
 ~
-74 0 0 0 0 0 0 0 0 E
+3145802 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 6 6 2

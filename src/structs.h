@@ -89,8 +89,9 @@
 #define ROOM_WORLDMAP      16   /**< World-map style maps here */
 #define ROOM_ORE           17   /**< Veins of ore turn up here */
 #define ROOM_HERB          18   /**< Herbs grow here */
+#define ROOM_FORGE         19   /**< Smiths can work here */
 /** The total number of Room Flags */
-#define NUM_ROOM_FLAGS    19
+#define NUM_ROOM_FLAGS    20
 
 /* Zone info: Used in zone_data.zone_flags */
 #define ZONE_CLOSED       0  /**< Zone is closed - players cannot enter */
@@ -248,8 +249,10 @@
 #define MOB_NOBLIND        17   /**< Mob can't be blinded */
 #define MOB_NOKILL         18   /**< Mob can't be attacked */
 #define MOB_NOTDEADYET     19   /**< (R) Mob being extracted */
+#define MOB_GIVES_HIDE     20   /**< Its corpse can be harvested for hide */
+#define MOB_GIVES_BONE     21   /**< Its corpse can be harvested for bone */
 
-#define NUM_MOB_FLAGS      19
+#define NUM_MOB_FLAGS      22
 
 /* Preference flags: used by char_data.player_specials.pref */
 #define PRF_BRIEF         0   /**< Room descs won't normally be shown */
@@ -455,8 +458,9 @@
 #define ITEM_ANTI_WARRIOR     15   /**< Not usable by warriors */
 #define ITEM_NOSELL           16   /**< Shopkeepers won't touch it */
 #define ITEM_QUEST            17   /**< Item is a quest item         */
+#define ITEM_TWO_HANDED       18   /**< No shield or second weapon with it */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    18
+#define NUM_ITEM_FLAGS    19
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -761,6 +765,14 @@ struct obj_affected_type
   sbyte modifier; /**< How much it changes by              */
 };
 
+/** What can be cut from a corpse with the harvest skill. */
+struct harvest_data
+{
+  byte tier;   /**< 1 to NUM_TIERS, or 0 if there is nothing */
+  byte hide;   /**< How much of each */
+  byte bone;
+};
+
 /** The Object structure. */
 struct obj_data
 {
@@ -769,6 +781,7 @@ struct obj_data
 
   struct obj_flag_data obj_flags;  /**< Object information            */
   struct obj_affected_type affected[MAX_OBJ_AFFECT]; /**< affects */
+  struct harvest_data harvest; /**< What a fresh corpse still has to give */
 
   char *name;        /**< Keyword reference(s) for object. */
   char *description; /**< Shown when the object is lying in a room. */
@@ -1017,6 +1030,11 @@ struct char_special_data
   struct char_special_data_saved saved; /**< Constants saved for PCs. */
 };
 
+/* Crafts, in the order of craft_names in craft.c. */
+#define CRAFT_SMITHING      0
+#define CRAFT_ALCHEMY       1
+#define NUM_CRAFTS          2
+
 /** Data only needed by PCs, and needs to be saved to disk. */
 struct player_special_data_saved
 {
@@ -1024,6 +1042,8 @@ struct player_special_data_saved
   byte feats[MAX_FEATS+1]; /**< Times each feat was chosen. Class feats are not here. */
   byte ability_raises;    /**< Ability points taken for levels gained */
   byte remorts;           /**< Times begun again at level 1 */
+  byte craft_rank[NUM_CRAFTS];       /**< Best rank reached in each craft */
+  sh_int craft_progress[NUM_CRAFTS]; /**< Half points toward the next */
   int wimp_level;         /**< Below this # of hit points, flee! */
   byte freeze_level;      /**< Level of god who froze char, if any */
   sh_int invis_level;     /**< level of invisibility */

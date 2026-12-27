@@ -1,0 +1,75 @@
+* What crafters can make, and what of: <craft> <object> <tier> <ore> <herbs> <hide> <bone>
+*
+* All the materials are of the recipe's own tier. Tier 1 is for levels 1-9, 2 for
+* 10-19, 3 for 20-29, 4 for 30-39 and 5 for 40 and up. It takes rank 5 to make
+* tier 2, 10 for tier 3, 15 for tier 4 and 20 for tier 5. The objects themselves
+* are in zone 8, and their numbers can be changed there with oedit.
+*
+* Tier 1
+* a copper dagger
+smithing 800 1 4 0 1 0
+* a copper long sword
+smithing 801 1 4 0 1 0
+* a copper mace
+smithing 802 1 4 0 1 0
+* a copper battle axe
+smithing 803 1 4 0 1 0
+* a copper greatsword
+smithing 804 1 4 0 1 0
+* a copper maul
+smithing 805 1 4 0 1 0
+* a copper breastplate
+smithing 806 1 6 0 2 0
+* a copper helm
+smithing 807 1 3 0 0 1
+* a pair of copper greaves
+smithing 808 1 3 0 0 1
+* a copper shield
+smithing 809 1 4 0 1 0
+* a rough hide jerkin
+smithing 810 1 0 0 6 1
+* a rough hide cap
+smithing 811 1 0 0 3 1
+* a pair of rough hide sleeves
+smithing 812 1 0 0 3 1
+* a pair of rough hide leggings
+smithing 813 1 0 0 3 1
+* a pair of rough hide gloves
+smithing 814 1 0 0 3 1
+* a pair of rough hide boots
+smithing 815 1 0 0 3 1
+*
+* Tier 2
+* an iron dagger
+smithing 820 2 4 0 1 0
+* an iron long sword
+smithing 821 2 4 0 1 0
+* an iron mace
+smithing 822 2 4 0 1 0
+* an iron battle axe
+smithing 823 2 4 0 1 0
+* an iron greatsword
+smithing 824 2 4 0 1 0
+* an iron maul
+smithing 825 2 4 0 1 0
+* an iron breastplate
+smithing 826 2 6 0 2 0
+* an iron helm
+smithing 827 2 3 0 0 1
+* a pair of iron greaves
+smithing 828 2 3 0 0 1
+* an iron shield
+smithing 829 2 4 0 1 0
+* a thick hide jerkin
+smithing 830 2 0 0 6 1
+* a thick hide cap
+smithing 831 2 0 0 3 1
+* a pair of thick hide sleeves
+smithing 832 2 0 0 3 1
+* a pair of thick hide leggings
+smithing 833 2 0 0 3 1
+* a pair of thick hide gloves
+smithing 834 2 0 0 3 1
+* a pair of thick hide boots
+smithing 835 2 0 0 3 1
+$

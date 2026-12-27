@@ -365,6 +365,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/random.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/craft.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_gather.c
     )
     target_compile_options(test_gather PRIVATE -ffunction-sections -fdata-sections)
@@ -372,6 +373,25 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         set_property(TARGET test_gather APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
     else()
         set_property(TARGET test_gather APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+
+    # test_craft.c includes craft.c, likewise.
+    add_mud_test(test_craft
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/d20.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/feats.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/constants.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/interpreter.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_craft.c
+    )
+    target_compile_options(test_craft PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_craft APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_craft APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
     endif()
 
     # Exercises detaching triggers while script_driver_default() or
@@ -458,6 +478,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/interpreter.c
         ${MUD_SRCDIR}/dg_mobcmd.c
         ${MUD_SRCDIR}/warlock.c
+        ${MUD_SRCDIR}/gather.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_quest.c
     )
     target_include_directories(test_quest PRIVATE ${TEST_INCLUDES})

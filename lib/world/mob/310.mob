@@ -19,7 +19,7 @@ a wolf trots by, looking for a rabbit
    The wolf looks rather hungry.  You see him trying to decide if YOU taste
 like rabbit.
 ~
-76 0 0 0 1048576 0 0 0 -300 E
+3145804 0 0 0 1048576 0 0 0 -300 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 0
@@ -32,7 +32,7 @@ A brown rabbit hops along merrily.
    The rabbit looks up at you with big brown eyes, then scoots away..  Hey..
 There goes lunch!
 ~
-200 0 0 0 0 0 0 0 400 E
+3145928 0 0 0 0 0 0 0 400 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 0

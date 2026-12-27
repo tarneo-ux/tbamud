@@ -6,7 +6,7 @@ A grass snake is coiled up in the grass.
    He really isn't very big, but he looks very mean.  He watches the surroundings
 with his yellow eyes, ready to attack.
 ~
-10 0 0 0 0 0 0 0 -250 E
+3145738 0 0 0 0 0 0 0 -250 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -48,7 +48,7 @@ A bluebird flies past you and lands on a nearby branch.
    The creature is rather small, but looks to be quite tough.  It would be a
 mistake to under estimate him.
 ~
-10 0 0 0 0 0 0 0 -225 E
+2097162 0 0 0 0 0 0 0 -225 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -62,7 +62,7 @@ A large bear is standing here.
    The creature is enormous and could very easily rip an average humanoid to
 shreds.  Maybe it would be wise to just leave him alone.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1
@@ -77,7 +77,7 @@ A small chipmunk is here looking at you.
 razor sharp and one of her ears has a small hole in it.  No doubt a battle scar.
 
 ~
-10 0 0 0 0 0 0 0 -200 E
+3145738 0 0 0 0 0 0 0 -200 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 2
@@ -105,7 +105,7 @@ A cute little mouse is here.
    The mouse looks up with his big black eyes.  He looks to be harmless, but
 looks can be deceiving.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 18 10 -1 18d4+48 2d8+6
 110 900
 8 8 1
@@ -148,7 +148,7 @@ A skeleton stands before you.
    There is not much left to this creature.  It's just a stack of bones, but its
 grinning teeth and large empty eyes seem to have a predatory gleam.
 ~
-10 0 0 0 0 0 0 0 -300 E
+2097162 0 0 0 0 0 0 0 -300 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -176,7 +176,7 @@ A rat sniffs about for food.
    This large hairy rat looks insatiably hungry, its nose twitching
 uncontrollably as it scuttles about searching for something to eat.
 ~
-10 0 0 0 0 0 0 0 -200 E
+3145738 0 0 0 0 0 0 0 -200 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 2
@@ -190,7 +190,7 @@ A beautiful redbird is sitting on the side of the bridge.
    The bird is rather simple looking.  He appears to be missing a few feathers,
 likely from previous battles.
 ~
-10 0 0 0 0 0 0 0 -200 E
+2097162 0 0 0 0 0 0 0 -200 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 1
@@ -204,7 +204,7 @@ A muskrat is here.
    She glances around warily with her mangled face.  Her face is covered in
 battle scars.  She hisses at any intruders, warning them to stay away.
 ~
-10 0 0 0 0 0 0 0 200 E
+3145738 0 0 0 0 0 0 0 200 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 2
@@ -246,7 +246,7 @@ A crow is flying around above you.
 Her claws are in bad need of clipping.  You notice she is missing a few
 feathers.
 ~
-10 0 0 0 0 0 0 0 -300 E
+2097162 0 0 0 0 0 0 0 -300 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 2
@@ -344,7 +344,7 @@ A rabbit is here.
    He looks at you curiously, watching your every move.  His fur is very fluffy
 and clean.  It doesn't look like he's ever been dirty.
 ~
-10 0 0 0 0 0 0 0 -250 E
+3145738 0 0 0 0 0 0 0 -250 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 1
@@ -358,7 +358,7 @@ A raccoon is standing here.
    The raccoon stands there watching you.  You notice her eyes start to glow as
 a low growl begins coming from within her.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 18 10 -1 18d4+48 2d8+6
 110 900
 8 8 2
@@ -373,7 +373,7 @@ A mean looking coyote is here.
 shouldn't have come here.  As he snarls at you, you see some blood dried to his
 teeth.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1
@@ -429,7 +429,7 @@ A wolf is standing here.
    He looks at you with his cold eyes, ready to attack.  Maybe if you're quiet
 and sneak past him he won't attack you.  But then again, maybe not.
 ~
-10 0 0 0 0 0 0 0 -350 E
+3145738 0 0 0 0 0 0 0 -350 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 1

@@ -809,6 +809,8 @@ static int skill_ability(struct char_data *ch, int skill)
     return GET_INT(ch);
   case SKILL_USE_PSIONIC_DEVICE:
     return GET_CHA(ch);
+  case SKILL_HARVEST:   /* only a character's own scores, as in every craft */
+    return MAX(ch->real_abils.dex, ch->real_abils.wis);
   case SKILL_CLEAR_MIND:
     return 10;   /* it is only as good as it is practiced */
   default:

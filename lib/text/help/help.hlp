@@ -3834,6 +3834,40 @@ the earthquake spell.
 
 See also: WATERWALK, EARTHQUAKE
 #0
+FORGE SMITHING SMITH SMITHY CRAFTING CRAFTS CRAFT-RANKS MASTERWORK RECIPES SALVAGE
+
+Usage: forge
+       forge <what to make>
+       salvage <item>
+
+Anyone can learn to be a smith. It costs no practices: you get better by working.
+FORGE by itself shows your rank, what you can make and what it takes. To make
+something, stand in a smithy with the materials and name it, such as FORGE LONG
+SWORD. If you know more than one, you make the best. FORGE COPPER SWORD asks for
+the simpler one. There is a smithy inside the east gate of Midgaard. The
+materials can be in an open bag that you carry.
+
+You roll a d20, and add your rank and the modifier of your strength, or of your
+dexterity to work in hide. Only your own scores count, not what your equipment or
+spells add. Fighters and paladins add 1, and dwarves add 2 when they work metal.
+
+   Tier  Levels     Rank   You need   For a masterwork
+     1    1 -  9      0       12             22
+     2   10 - 19      5       17             27
+
+A masterwork is better than others of its kind: a weapon hits and hurts for 1 more,
+and a suit has 1 more armor, or 10 hit points if it is hide. If you fail, you lose
+half of the materials. A roll of 1 always fails.
+
+Work at the best tier you can teaches the most, and a success teaches twice as much
+as a failure. The tier below teaches half as much. Your rank cannot pass half your
+level, and 25 is the highest. You keep it if you remort, but until your new level
+allows it you work at a lower one.
+
+SALVAGE takes something that was crafted apart, for half of what went into it.
+
+See also: GATHERING, HARVEST, REMORT
+#0
 FOLLOWERS UNFOLLOW
 
 Usage: follow <leader>
@@ -3942,7 +3976,8 @@ Usage: mine
 
 Veins of ore turn up in mines, and patches of herbs in fields and forests. MINE
 works a vein, and needs a pick. GATHER cuts herbs, and needs a sickle. You can
-hold the tool or just carry it. The general store in Midgaard sells both.
+hold the tool or just carry it. The smith by the east gate of Midgaard sells picks,
+and the general store sells sickles.
 
 You roll a d20 against a number that depends on what you found:
 
@@ -3953,14 +3988,15 @@ You roll a d20 against a number that depends on what you found:
    30 - 39  mithral      moonwort         22
    40 - 50  adamantine   dragonsbane      27
 
-Your strength modifier is added for ore, and your wisdom modifier for herbs. Only
-your own scores count, not what your equipment or spells add. Rangers add 1 more.
+Your strength modifier and your rank in smithing are added for ore, and your wisdom
+modifier for herbs. Only your own scores count, not what your equipment or spells
+add. Rangers add 1 more.
 A roll of 1 always fails.
 
 If you succeed, you get 2 to 4 pieces. If you fail, you get 1. Either way the vein
 or patch is used up, and another turns up somewhere else in the area after a while.
 
-See also: BUY, SHOPS
+See also: FORGE, HARVEST, BUY
 #0
 GCC
 
@@ -4274,6 +4310,23 @@ The command happyhour time will therefore stop the happyhour timer.
 
 
 #51
+HARVEST HARVESTING SKINNING HIDES BONES
+
+Usage: harvest
+       harvest corpse
+
+A skill that anyone can practice from level 5. It takes hide and bone from an animal
+or a dragon you have killed, and bone from a bird or a skeleton. People give nothing.
+You need a knife, which the smith by the east gate of Midgaard sells. A corpse gives
+one try, so loot it first or after as you like, but do not sacrifice it. AUTOSAC
+leaves you nothing to harvest.
+
+Your chance is what you have practiced, plus 5% for every point of the modifier of
+your dexterity or your wisdom, whichever is better. Rangers add 5% more. How good the
+hide and bone are depends on the level of what you killed.
+
+See also: FORGE, GATHERING, PRACTICE, AUTOSAC
+#0
 HARM
 
 Usage       : cast 'harm' <victim>
@@ -5859,6 +5912,8 @@ L) NPC Flags : @cISNPC@n
 17) NOBLIND    Mob cannot be blinded.
 18) NOKILL     Mob cannot be attacked.
 19) NOTDEADYET Mob being extracted. CAN NOT BE SET.
+20) GIVES_HIDE Its corpse can be harvested for hide. See @RHELP HARVEST@n.
+21) GIVES_BONE Its corpse can be harvested for bone.
 
 See also: MEDIT-AFF-FLAGS
 
@@ -6708,6 +6763,7 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 16)  ANTI_WARRIOR    Item cannot be used by the Warrior class.
 17)  NOSELL          Shopkeepers will not buy or sell the item.
 18)  QUEST_ITEM      Shopkeepers will only accept questpoints for this item.
+19)  TWO_HANDED      Cannot be wielded with a shield or a second weapon.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -8876,8 +8932,8 @@ These classes are clearly stronger than the four a new player can choose, and
 there is no other way into them. Four races are only for those who remort, too:
 aasimar, vampire, half-dragon and half-troll. You can also be any other race.
 
-   You keep only your name. Everything you wear and carry is lost for good, and so
-are your gold and your bank account, your house and all that is in it, and your
+   You keep only your name and your craft ranks. Everything you wear and carry is
+lost for good, and so are your gold and your bank account, your house and all that is in it, and your
 levels, race, abilities, skills, spells, feats, quest points and finished quests.
 You choose a sex, a race, a class and ability
 scores again. Your password, settings, aliases and mail stay.
@@ -9832,6 +9888,7 @@ The following room flags can be selected:
 17) WORLDMAP   - DO NOT USE. World Map style maps.
 18) ORE        - Veins of ore turn up here. See GATHERING.
 19) HERB       - Patches of herbs turn up here. See GATHERING.
+20) FORGE      - Smiths can work here. See FORGE.
 
 Never set UNUSED or DO NOT USE bits, if you find them anywhere. If you 
 do not know what a flag does, DO NOT SET IT!
@@ -9891,7 +9948,7 @@ chance to succeed.
 ----------------------------------------------------------------------
 
 Wizards and clerics have one skill besides their spells: clear mind, from level
-10.
+10. Everyone can learn to harvest from level 5. See HARVEST.
 
 | Monk    level | Paladin       level | Ranger  level | Warlock         level |
 -------------------------------------------------------------------------------

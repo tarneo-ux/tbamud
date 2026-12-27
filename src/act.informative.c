@@ -34,6 +34,7 @@
 #include "psionics.h"
 #include "race.h"
 #include "classfeat.h"
+#include "craft.h"
 
 /* prototypes of local functions */
 /* do_diagnose utility functions */
@@ -1012,7 +1013,7 @@ ACMD(do_score)
 {
   struct time_info_data playing_time;
   char class_name[64], srd[32] = "";
-  int dr;
+  int dr, i;
 
   if (IS_NPC(ch))
     return;
@@ -1042,6 +1043,9 @@ ACMD(do_score)
 
   send_to_char(ch, " Quest points %d   Quests completed %d\r\n" SCORE_RULE,
       GET_QUESTPOINTS(ch), GET_NUM_QUESTS(ch));
+  for (i = 0; i < NUM_CRAFTS; i++)
+    if (GET_CRAFT_RANK(ch, i))
+      send_to_char(ch, " Your rank in %s is %d.\r\n", craft_names[i], craft_rank(ch, i));
   if (GET_REMORTS(ch))
     send_to_char(ch, " You have begun again %d time%s.\r\n", GET_REMORTS(ch),
         GET_REMORTS(ch) == 1 ? "" : "s");

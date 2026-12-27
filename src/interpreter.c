@@ -44,6 +44,7 @@
 #include "race.h"
 #include "remort.h"
 #include "train.h"
+#include "craft.h"
 #include "gather.h"
 
 /* local (file scope) functions */
@@ -166,6 +167,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "firebreath", "fireb"  , POS_FIGHTING, do_burst    , 1, SCMD_BREATHE },
   { "file"     , "file"    , POS_SLEEPING, do_file     , LVL_GOD, 0 },
   { "flee"     , "fl"      , POS_FIGHTING, do_flee     , 1, 0 },
+  { "forge"    , "forg"    , POS_STANDING, do_craft    , 0, CRAFT_SMITHING },
   { "follow"   , "fol"     , POS_RESTING , do_follow   , 0, 0 },
   { "freeze"   , "freeze"  , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_FREEZE },
 
@@ -192,6 +194,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "hide"     , "hi"      , POS_RESTING , do_hide     , 1, 0 },
   { "hindex"   , "hind"    , POS_DEAD    , do_hindex   , 0, 0 },
   { "handbook" , "handb"   , POS_DEAD    , do_gen_ps   , LVL_IMMORT, SCMD_HANDBOOK },
+  { "harvest"  , "harv"    , POS_STANDING, do_harvest  , 0, 0 },
   { "hcontrol" , "hcontrol", POS_DEAD    , do_hcontrol , LVL_GRGOD, 0 },
   { "history"  , "history" , POS_DEAD    , do_history, 0, 0},
   { "hit"      , "hit"     , POS_FIGHTING, do_hit      , 0, SCMD_HIT },
@@ -305,6 +308,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "roomflags", "roomflags", POS_DEAD   , do_gen_tog  , LVL_IMMORT, SCMD_SHOWVNUMS },
 
   { "sacrifice", "sac"     , POS_RESTING , do_sac      , 0, 0 },
+  { "salvage"  , "salv"    , POS_STANDING, do_salvage  , 0, 0 },
   { "say"      , "s"       , POS_RESTING , do_say      , 0, 0 },
   { "score"    , "sc"      , POS_DEAD    , do_score    , 0, 0 },
   { "scan"     , "sca"     , POS_RESTING , do_scan     , 0, 0 },

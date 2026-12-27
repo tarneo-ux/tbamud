@@ -233,7 +233,7 @@ A little squirrel runs across your path.
    It stops at the edge of the path, raises up on its hind legs and twitches
 its nose at you.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -245,7 +245,7 @@ A small bird hops about on the forest floor, looking for worms or bits of seed.
 ~
    It shies away from your approach, but doesn't take to flight - yet.
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 13 12 1 13d4+36 2d6+4
 80 650
 8 8 0
@@ -258,7 +258,7 @@ A little rabbit sprints across the path just ahead of you.
    It pauses just at the fringe of the forest and wiggles its pink nose at you.
 
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 18 10 -1 18d4+48 2d8+6
 110 900
 8 8 0

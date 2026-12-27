@@ -7,7 +7,7 @@ A small squirrel scampers about.
 one, he grabs it and begins cracking it, before noticing you.  He stands stock
 still and stares, waiting for you to make a move.
 ~
-65608 0 0 0 0 0 0 0 153 E
+3211336 0 0 0 0 0 0 0 153 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -21,7 +21,7 @@ A sparrow buzzes erratically about.
    A small sparrow flies around randomly, collecting food and grass for it's
 nest.
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -51,7 +51,7 @@ A mole squints at you from the safety of its den.
    A mole with velvety brown fur and cute squinty eyes peers at you.  He tugs
 his nose a few times, then resumes staring at the sky.
 ~
-10 0 0 0 2 0 0 0 0 E
+3145738 0 0 0 2 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 6 6 1
@@ -65,7 +65,7 @@ A lanky white rabbit hops around here.
 appearance.  Standing about a foot high, the lanky white speedster expertly
 bounds around you, eluding your grasp.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -80,7 +80,7 @@ A wily red fox sprints around here.
 stops momentarily and stares at you, then continues his everlasting search for
 rabbits.
 ~
-65608 0 0 0 0 0 0 0 0 E
+3211336 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -94,7 +94,7 @@ A demonic bear with blood-red eyes snarls at you.
    A huge, 8 foot tall bear snarls menacingly.  His blood-red eyes seem to
 pulsate eerily, and it raises a blunt claw, making ready to swipe at you.
 ~
-42 0 0 0 0 0 0 0 0 E
+3145770 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 1
@@ -107,7 +107,7 @@ A black rat scurries about.
 ~
    A small black rat, about a foot long, scurries about the floor.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -122,7 +122,7 @@ The queen of all rats prepares for battle.
 light, and this monster is a full 3 foot long, maybe even longer.  Teeth working
 in a mad frenzy, it looks ready to kill.
 ~
-42 0 0 0 0 0 0 0 0 E
+3145770 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 2

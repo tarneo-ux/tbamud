@@ -5,7 +5,7 @@ A rat is chewing on an moldy piece of bread here.
 ~
    A rat is a small, black, greasy looking rodent with a tiny twitching nose.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 6 8 0
@@ -32,7 +32,7 @@ A rat is wiggling beneath the covers here.
    The rat is a fairly large black rodent with shiny black whiskers and a foul
 odor about him.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -45,7 +45,7 @@ A small rat is here, nibbling on something.
    This rat is a tiny specimen considering what else is roaming about this Keep.
 His eyes are shiny black and his coat is of a dark brown color.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -88,7 +88,7 @@ A bat is flapping about here.
 ~
    It looks like a flying rat!
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 2
@@ -101,7 +101,7 @@ A mouse is running about here, looking for a scrap of food.
    Small and gray this mouse looks a little on the thin side.  Its whiskers
 twitch quickly and it blinks rapidly.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0

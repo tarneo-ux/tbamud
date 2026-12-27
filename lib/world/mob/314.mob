@@ -112,7 +112,7 @@ A rat scurries past, its feet clicking on the stone floor.
 ~
    It looks very much like your every day typical disgusting rat.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 13 12 1 13d4+36 2d6+4
 80 650
 8 8 0
@@ -193,7 +193,7 @@ A bat dive bombs you, coming inches from your head!
    It is hard to get a good look at the little fella, but that really doesn't
 matter, just aim for the blackish-brown blur.
 ~
-104 0 0 0 0 0 0 0 0 E
+3145832 0 0 0 0 0 0 0 0 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 0

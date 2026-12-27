@@ -134,7 +134,7 @@ A brightly colored turtle is here.
    His black little eyes glare at you, giving you the feeling that maybe you
 shouldn't have come this way.
 ~
-10 0 0 0 0 0 0 0 -250 E
+3145738 0 0 0 0 0 0 0 -250 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1
@@ -148,7 +148,7 @@ A water snake is swimming through the water.
    She is black and very large.  If she got a good hold of you she could
 probably crush you.
 ~
-10 0 0 0 0 0 0 0 -1000 E
+3145738 0 0 0 0 0 0 0 -1000 E
 18 10 -1 18d4+48 2d8+6
 110 900
 8 8 2

@@ -154,8 +154,12 @@
 
 /* The rogue's stab around a foe's guard. Nobody practices it. */
 #define SKILL_CIRCLE                161
+
+/* Taking hide and bone from what was killed. Any class can practice it: see
+ * gather.c. */
+#define SKILL_HARVEST               162
 /** The last skill that can be practiced */
-#define LAST_SKILL                  160
+#define LAST_SKILL                  162
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

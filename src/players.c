@@ -25,6 +25,7 @@
 #include "spells.h" /* for TOP_SPELL_DEFINE */
 #include "class.h"
 #include "feats.h"
+#include "craft.h"
 #include "psionics.h"
 
 #define LOAD_HIT	0
@@ -42,6 +43,7 @@
 static void load_affects(FILE *fl, struct char_data *ch);
 static void load_skills(FILE *fl, struct char_data *ch);
 static void load_feats(FILE *fl, struct char_data *ch);
+static void load_craft(const char *line, struct char_data *ch);
 static void update_old_character(struct char_data *ch);
 static void load_quests(FILE *fl, struct char_data *ch);
 static void load_HMVS(struct char_data *ch, const char *line, int mode);
@@ -343,6 +345,8 @@ int load_char(const char *name, struct char_data *ch)
       GET_FEAT(ch, i) = PFDEF_FEAT;
     GET_ABILITY_RAISES(ch) = PFDEF_ABILITYRAISES;
     GET_REMORTS(ch) = PFDEF_REMORTS;
+    for (i = 0; i < NUM_CRAFTS; i++)
+      GET_CRAFT_RANK(ch, i) = GET_CRAFT_PROGRESS(ch, i) = 0;
     GET_RACE(ch) = PFDEF_RACE;
     GET_SEX(ch) = PFDEF_SEX;
     GET_CLASS(ch) = PFDEF_CLASS;
@@ -449,6 +453,7 @@ int load_char(const char *name, struct char_data *ch)
 	     if (!strcmp(tag, "Cha "))	ch->real_abils.cha	= atoi(line);
 	else if (!strcmp(tag, "Clas"))	GET_CLASS(ch)		= atoi(line);
 	else if (!strcmp(tag, "Con "))	ch->real_abils.con	= atoi(line);
+	else if (!strcmp(tag, "Crft"))	load_craft(line, ch);
 	break;
 
       case 'D':
@@ -918,6 +923,9 @@ void save_char(struct char_data * ch)
   /* Save feats, and the ability points already spent. */
   if (GET_ABILITY_RAISES(ch) != PFDEF_ABILITYRAISES)
     fprintf(fl, "AbRs: %d\n", GET_ABILITY_RAISES(ch));
+  for (i = 0; i < NUM_CRAFTS; i++)
+    if (GET_CRAFT_RANK(ch, i) || GET_CRAFT_PROGRESS(ch, i))
+      fprintf(fl, "Crft: %d %d %d\n", i, GET_CRAFT_RANK(ch, i), GET_CRAFT_PROGRESS(ch, i));
   if (GET_REMORTS(ch) != PFDEF_REMORTS)
     fprintf(fl, "Rmrt: %d\n", GET_REMORTS(ch));
   for (i = 1; i < NUM_FEATS && !GET_FEAT(ch, i); i++)
@@ -1185,6 +1193,19 @@ static void load_skills(FILE *fl, struct char_data *ch)
       log("SYSERR: load_skills: skill %d out of range in %s's pfile", num,
           GET_NAME(ch) ? GET_NAME(ch) : "a player");
   } while (num != 0);
+}
+
+static void load_craft(const char *line, struct char_data *ch)
+{
+  int craft, rank, progress;
+
+  if (sscanf(line, "%d %d %d", &craft, &rank, &progress) != 3 || craft < 0 || craft >= NUM_CRAFTS) {
+    log("SYSERR: load_craft: bad line '%s' in %s's pfile", line,
+        GET_NAME(ch) ? GET_NAME(ch) : "a player");
+    return;
+  }
+  GET_CRAFT_RANK(ch, craft) = MAX(0, MIN(rank, MAX_CRAFT_RANK));
+  GET_CRAFT_PROGRESS(ch, craft) = MAX(0, MIN(progress, 1000));
 }
 
 static void load_feats(FILE *fl, struct char_data *ch)

@@ -62,7 +62,7 @@ A seagull is here.
    The bird is filthy.  His feather that were once white are now brown from the
 dirt.
 ~
-10 0 0 0 0 0 0 0 200 E
+2097162 0 0 0 0 0 0 0 200 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 2
@@ -75,7 +75,7 @@ A water snake is at the waters edge.
    He is small and black.  He almost looks like an eel.  He appears to be
 harmless, but looks can be deceiving.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1
@@ -103,7 +103,7 @@ A beautiful parrot is here.
    The colors of the creature blend like paint on a canvas.  You wonder why
 such a beautiful bird would be on such a small island like this.
 ~
-10 0 0 0 0 0 0 0 -250 E
+2097162 0 0 0 0 0 0 0 -250 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1
@@ -146,7 +146,7 @@ A sparrow is flying around above you.
    She is a beautiful creature.  Her feathers are a light brown.  You see them
 glistening in the sunlight.
 ~
-10 0 0 0 0 0 0 0 200 E
+2097162 0 0 0 0 0 0 0 200 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 2
@@ -203,7 +203,7 @@ A coiled up rattle snake is here.
    The snake is coiled up on the ground, looking at you, ready to attack.
 Maybe you should just leave it alone.
 ~
-10 0 0 0 8 0 0 0 -400 E
+3145738 0 0 0 8 0 0 0 -400 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 1
@@ -273,7 +273,7 @@ Earth dragon is here.
    The creature is quite large.  It towers over you, drooling.  You suddenly
 feel like someone's lunch.
 ~
-10 0 0 0 0 0 0 0 -350 E
+3145738 0 0 0 0 0 0 0 -350 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -287,7 +287,7 @@ Purple dragon is here.
    The dragon is purple with glowing yellow eyes.  You are frozen in terror.
 
 ~
-10 0 0 0 0 0 0 0 -400 E
+3145738 0 0 0 0 0 0 0 -400 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -301,7 +301,7 @@ Ice dragon is here.
    The creature is white and gives off a cold mist of steam.  You can see the
 ice hanging off her scales.
 ~
-10 0 0 0 8 0 0 0 -600 E
+3145738 0 0 0 8 0 0 0 -600 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 2
@@ -315,7 +315,7 @@ A large polar bear is standing here.
    The bear looks cuddly, but as you look closer you can tell he has long fangs
 stained with blood.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1
@@ -329,7 +329,7 @@ A cute penguin is here.
    It looks like an average looking penguin.  You see nothing special about it.
 
 ~
-10 0 0 0 0 0 0 0 -100 E
+2097162 0 0 0 0 0 0 0 -100 E
 20 8 -2 20d4+53 3d6+6
 120 1000
 8 8 0
@@ -342,7 +342,7 @@ A bear is standing in front of you.
 ~
    He is mean looking.  You can hear a soft growl coming from within him.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 1
@@ -356,7 +356,7 @@ A fox is here.
    The creature is slightly larger than normal, but looks nice enough.  You
 notice a large scar down the side of its stomach.
 ~
-10 0 0 0 0 0 0 0 -200 E
+3145738 0 0 0 0 0 0 0 -200 E
 18 10 -1 18d4+48 2d8+6
 110 900
 8 8 1

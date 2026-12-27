@@ -247,6 +247,126 @@ E
 bunch herbs dragonsbane~
 An alchemist would have a use for this.
 ~
+#1040
+hide piece rough~
+a piece of rough hide~
+A piece of rough hide lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 5 0 0 0
+E
+hide piece rough~
+It has been scraped clean. A smith could make armor or a good grip out of it.
+~
+#1041
+hide piece thick~
+a piece of thick hide~
+A piece of thick hide lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 10 0 0 0
+E
+hide piece thick~
+It has been scraped clean. A smith could make armor or a good grip out of it.
+~
+#1042
+hide piece heavy~
+a piece of heavy hide~
+A piece of heavy hide lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 15 0 0 0
+E
+hide piece heavy~
+It has been scraped clean. A smith could make armor or a good grip out of it.
+~
+#1043
+hide piece great~
+a piece of great hide~
+A piece of great hide lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 20 0 0 0
+E
+hide piece great~
+It has been scraped clean. A smith could make armor or a good grip out of it.
+~
+#1044
+hide piece elder~
+a piece of elder hide~
+A piece of elder hide lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 25 0 0 0
+E
+hide piece elder~
+It has been scraped clean. A smith could make armor or a good grip out of it.
+~
+#1050
+bone piece small~
+a piece of small bone~
+A piece of small bone lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 5 0 0 0
+E
+bone piece small~
+It is dry and clean. A smith could shape it into studs and buckles.
+~
+#1051
+bone piece sturdy~
+a piece of sturdy bone~
+A piece of sturdy bone lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 10 0 0 0
+E
+bone piece sturdy~
+It is dry and clean. A smith could shape it into studs and buckles.
+~
+#1052
+bone piece dense~
+a piece of dense bone~
+A piece of dense bone lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 15 0 0 0
+E
+bone piece dense~
+It is dry and clean. A smith could shape it into studs and buckles.
+~
+#1053
+bone piece great~
+a piece of great bone~
+A piece of great bone lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 20 0 0 0
+E
+bone piece great~
+It is dry and clean. A smith could shape it into studs and buckles.
+~
+#1054
+bone piece elder~
+a piece of elder bone~
+A piece of elder bone lies here.~
+~
+12 0 0 0 0 a 0 0 0 0 0 0 0
+0 0 0 0
+1 25 0 0 0
+E
+bone piece elder~
+It is dry and clean. A smith could shape it into studs and buckles.
+~
 #1090
 pick pickaxe mining~
 a mining pick~
@@ -272,5 +392,18 @@ E
 sickle herb~
 The blade is short, curved and very sharp. GATHER with it where you find
 a patch of herbs.
+~
+#1092
+knife skinning~
+a skinning knife~
+A skinning knife has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+1 10 0 0 0
+E
+knife skinning~
+The blade is short, broad and curved. HARVEST with it when you have brought
+down an animal.
 ~
 $~

@@ -1287,6 +1287,23 @@ static void wear_message(struct char_data *ch, struct obj_data *obj, int where)
   act(wear_messages[where][1], FALSE, ch, obj, 0, TO_CHAR);
 }
 
+/* Would wearing obj at where take more than two hands? A shield or a second
+ * weapon does not go with a two-handed one. */
+static bool hands_full(struct char_data *ch, struct obj_data *obj, int where)
+{
+  struct obj_data *held = GET_EQ(ch, WEAR_HOLD);
+
+  if (where == WEAR_WIELD)
+    return OBJ_FLAGGED(obj, ITEM_TWO_HANDED) &&
+           (GET_EQ(ch, WEAR_SHIELD) || (held && GET_OBJ_TYPE(held) == ITEM_WEAPON));
+
+  if (where == WEAR_SHIELD || (where == WEAR_HOLD && GET_OBJ_TYPE(obj) == ITEM_WEAPON))
+    return OBJ_FLAGGED(obj, ITEM_TWO_HANDED) ||
+           (GET_EQ(ch, WEAR_WIELD) && OBJ_FLAGGED(GET_EQ(ch, WEAR_WIELD), ITEM_TWO_HANDED));
+
+  return FALSE;
+}
+
 static void perform_wear(struct char_data *ch, struct obj_data *obj, int where)
 {
   /*
@@ -1336,6 +1353,11 @@ static void perform_wear(struct char_data *ch, struct obj_data *obj, int where)
 
   if (GET_EQ(ch, where)) {
     send_to_char(ch, "%s", already_wearing[where]);
+    return;
+  }
+
+  if (hands_full(ch, obj, where)) {
+    act("You would need another hand to use $p.", FALSE, ch, obj, 0, TO_CHAR);
     return;
   }
 

@@ -660,6 +660,10 @@ do                                                              \
 /** Ability points ch has taken for levels gained. */
 /** Times ch has begun again at level 1. See remort.c. */
 #define GET_REMORTS(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remorts))
+/** The best rank ch has reached in a craft. craft_rank() is what they work at. */
+#define GET_CRAFT_RANK(ch, craft) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.craft_rank[(craft)]))
+/** Half points that ch has toward the next rank. */
+#define GET_CRAFT_PROGRESS(ch, craft) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.craft_progress[(craft)]))
 #define GET_ABILITY_RAISES(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.ability_raises))
 /** Attack bonus ch is trading for damage, and for armor class. */
 #define GET_POWER_ATTACK(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->power_attack))

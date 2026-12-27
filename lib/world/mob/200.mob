@@ -19,7 +19,7 @@ A cute, furry rabbit is hopping about here.
 ~
    A large, white, furry rabbit with a big bushy tail.
 ~
-72 0 0 0 0 0 0 0 500 E
+3145800 0 0 0 0 0 0 0 500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -33,7 +33,7 @@ A little fawn is standing here.
    A cute, little fawn.  It looks quite lost.  Perhaps it has lost it's mother.
 
 ~
-72 0 0 0 0 0 0 0 300 E
+3145800 0 0 0 0 0 0 0 300 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -46,7 +46,7 @@ A bear cub stares warily at your intrusion.
 ~
    A small, black bear cub.  Better hope it's mother is not around.
 ~
-72 0 0 0 0 0 0 0 300 E
+3145800 0 0 0 0 0 0 0 300 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -90,7 +90,7 @@ you can kill it, and find a fur trader.  Unfortunately, bears are not an easy
 kill.  They are even known to become aggressive when cornered or protecting
 their young.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 2
@@ -131,7 +131,7 @@ A red fox lopes along, trying to keep a safe distance from you.
 well known for their cunning and intelligence.  Usually passive and wary they
 have been known to raid local farms when food becomes sparse.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 1

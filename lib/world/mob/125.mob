@@ -113,7 +113,7 @@ A crazed troll charges anything that moves.
 ~
    This tall brown beast has gone berserk and is looking for some blood.
 ~
-65608 0 0 0 0 0 0 0 -500 E
+3211336 0 0 0 0 0 0 0 -500 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 1
@@ -178,7 +178,7 @@ A stray dog runs around the temple looking for its owners.
    The dogs fur is matted and filthy.  Its been running the streets for a while
 now.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0

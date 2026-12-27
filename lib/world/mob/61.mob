@@ -6,7 +6,7 @@ A vicious warg is here, snarling angrily at you.
    It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
 quickly from its long, white fangs.  It looks quite dangerous and very angry.
 ~
-104 0 0 0 0 0 0 0 -350 E
+3145832 0 0 0 0 0 0 0 -350 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -19,7 +19,7 @@ A ferocious warg is here, snarling angrily at you.
    It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
 quickly from its long, white fangs.  It looks quite dangerous and very angry.
 ~
-104 0 0 0 0 0 0 0 -350 E
+3145832 0 0 0 0 0 0 0 -350 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -31,7 +31,7 @@ A large, gray wolf is here, glaring hungrily at you.
 ~
    The large, gray wolf eyes you with interest while licking its lips.
 ~
-104 0 0 0 0 0 0 0 -150 E
+3145832 0 0 0 0 0 0 0 -150 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -43,7 +43,7 @@ A large, black wolf is here, glaring hungrily at you.
 ~
    The large, black wolf eyes you with interest while licking its lips.
 ~
-104 0 0 0 0 0 0 0 -150 E
+3145832 0 0 0 0 0 0 0 -150 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -86,7 +86,7 @@ colossal body.  Numerous holes in its heavy wings tell of many fights as does
 the nicks in the horns on its head.  It smells as disgusting as only dragons do.
 
 ~
-90216 0 0 0 16 0 0 0 -1000 E
+3235944 0 0 0 16 0 0 0 -1000 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 0

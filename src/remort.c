@@ -253,8 +253,8 @@ static void unlearn(struct char_data *ch)
   ch->char_specials.strike = 0;
 }
 
-/* Make ch a new level 1 character who has only their name from the old one.
- * The account goes on as it was: the password, settings and aliases, and
+/* Make ch a new level 1 character who has only their name from the old one, and
+ * what their hands have learned of a craft: see craft_rank(). The account goes on as it was: the password, settings and aliases, and
  * anything the staff have marked on it. */
 void remort_character(struct char_data *ch, const struct remort_choice *choice)
 {
@@ -343,7 +343,7 @@ static void show_warning(struct char_data *ch)
       "are, or REMORT: begin again at level 1 in a stronger class that new players\r\n"
       "cannot choose. You can also be an aasimar, a vampire, a half-dragon or a\r\n"
       "half-troll. 'help remort races' tells you about them.\r\n\r\n"
-      "\tRYou keep only your name.\tn You lose, for good:\r\n\r\n"
+      "\tRYou keep only your name and your craft ranks.\tn You lose, for good:\r\n\r\n"
       "  - everything you wear and carry, and all your gold, bank included\r\n"
       "  - your house, if you have one, and everything in it\r\n"
       "  - your levels, skills, spells, powers and feats\r\n"
@@ -392,7 +392,7 @@ static void ask_confirmation(struct descriptor_data *d)
         *ability_score(&choice->abils, i) + race->ability[i]);
   write_to_output(d,
       ".\r\n\r\n\tRTHIS CANNOT BE UNDONE.\tn You will lose your level %d %s, everything you wear and\r\n"
-      "carry, and %d gold in hand and %d in the bank.%s Only your name stays.\r\n\r\n"
+      "carry, and %d gold in hand and %d in the bank.%s Only your name and craft ranks stay.\r\n\r\n"
       "Type your name to go through with it, or 'cancel' to stay as you are: ",
       GET_LEVEL(ch), pc_class_types[(int) GET_CLASS(ch)], GET_GOLD(ch), GET_BANK_GOLD(ch),
       House_count_owned(GET_IDNUM(ch)) ? "\r\n\tRYour house and everything in it will be gone too.\tn" : "");

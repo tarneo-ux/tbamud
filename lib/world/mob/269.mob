@@ -6,7 +6,7 @@ A small rodent with armored scales slowly crosses the path.
    This wee armadillo looks fairly well-armored.  Doesn't look like he could do
 much damage, but would still be difficult to kill.
 ~
-6348 0 0 0 524288 0 0 0 0 E
+3152076 0 0 0 524288 0 0 0 0 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 1
@@ -45,7 +45,7 @@ A thin, mangy beast lurks about here.
    This dog looks like it has never been tamed.  Its fur stands on end, and it
 is full of brambles.  You don't think you should pet it.
 ~
-6364 0 0 0 524288 0 0 0 -200 E
+3152092 0 0 0 524288 0 0 0 -200 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 1
@@ -58,7 +58,7 @@ A lemming pauses here, looking for a cliff to leap off.
    This small but feisty rodent has absolutely no brains.  It is sitting here,
 just waiting to follow a crowd.
 ~
-4168 0 0 0 0 0 0 0 200 E
+3149896 0 0 0 0 0 0 0 200 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 1
@@ -75,7 +75,7 @@ A razorback boar stands here, looking angry as hell.
    This vicious-looking animal looks both angry and hungry.  Provocation would
 surely bring him to a spastic frenzy!
 ~
-38988 0 0 0 64 0 0 0 100 E
+3184716 0 0 0 64 0 0 0 100 E
 31 5 -6 31d4+81 4d6+8
 190 1550
 8 8 1
@@ -91,7 +91,7 @@ A rattler is coiled up here, trying to be invisible.
    This snake is doing its best to blend in with its surroundings.  Most of its
 victims usually bet attacked because they step on it.
 ~
-74 0 0 0 1048580 0 0 0 -400 E
+3145802 0 0 0 1048580 0 0 0 -400 E
 31 3 -6 31d4+81 4d6+10
 190 1550
 6 5 0
@@ -163,7 +163,7 @@ The Giant condor peers off into the south...
    You are amazed at this bird's size.  You are awed at its grand presence.
 You really shouldn't kill it, it might be illegal.
 ~
-137304 0 0 0 128 0 0 0 0 E
+2234456 0 0 0 128 0 0 0 0 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 2

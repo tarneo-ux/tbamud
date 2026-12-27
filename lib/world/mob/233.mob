@@ -21,7 +21,7 @@ A huge vulture is busily flying around you.
 sharp.  She appears to be blind in one eye, making it more difficult to see her
 enemies.
 ~
-200 0 0 0 0 0 0 0 -300 E
+2097352 0 0 0 0 0 0 0 -300 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 2
@@ -65,7 +65,7 @@ A large sand dragon is here.
 badly need of being cut.  Her sharp teeth are slightly discolored, dripping
 with saliva.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 2
@@ -79,7 +79,7 @@ A small snake is coiled up in an eye of one of the skulls looking at you.
    The snake must be a baby for it to be able to curl up inside an eye socket
 like it has.  It watches you with its deadly eyes, ready to attack.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 0
@@ -150,7 +150,7 @@ A giant bat is flying around in here.
    The bat is quite large.  Her wings stretch from wall to wall, making you
 feel rather small.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 2
@@ -191,7 +191,7 @@ A large red dragon is here.
    She looks at you with glowing yellow eyes.  Her nails are long and sharp and
 could easily rip you apart.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 25 6 -4 25d4+66 3d8+6
 150 1250
 8 8 2
@@ -204,7 +204,7 @@ A large blue dragon stands here, blocking your way.
 ~
    The creature is quite large.  You can smell a foul odor coming from it.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 0
@@ -218,7 +218,7 @@ A two-headed cat is here, hissing at you.
    The creature looks quite grotesque.  Drool hangs from both of its mouths,
 making it look rather unattractive.
 ~
-10 0 0 0 0 0 0 0 -325 E
+3145738 0 0 0 0 0 0 0 -325 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 0
@@ -247,7 +247,7 @@ A yellow dragon is standing here.
 and notice it has puss oozing from its eyes.  It will probably go blind soon.
 
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 0
@@ -288,7 +288,7 @@ A hawk is flying around above you.
    You see nothing special about the creature.  He looks mean and could
 probably kill you easily.
 ~
-10 0 0 0 0 0 0 0 -250 E
+2097162 0 0 0 0 0 0 0 -250 E
 26 6 -5 26d4+68 3d8+7
 160 1300
 8 8 1
@@ -302,7 +302,7 @@ A dragon is here.
    This particular dragon looks rather small, possibly due to a growth stunt.
 It could still more than likely kill you.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 2
@@ -330,7 +330,7 @@ A green dragon is standing before you.
    The dragon is completely green.  Its eyes glow yellow, making you cringe in
 fear.
 ~
-10 0 0 0 0 0 0 0 -300 E
+3145738 0 0 0 0 0 0 0 -300 E
 28 5 -5 28d4+73 3d8+8
 170 1400
 8 8 1

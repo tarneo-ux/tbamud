@@ -568,7 +568,7 @@ An ugly white cat with dirty matted hair is pawing through the garbage.
 around its ribcage.  The cat is filthy and needs a good hosing down.  It is
 extremely wary of you and shies away at your approach.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0
@@ -729,7 +729,7 @@ A mangy mutt is looking for some scraps to eat.
 your distance.  It notices you looking at it and trots towards you hoping for
 some handouts, its tail wagging.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0
@@ -1302,7 +1302,7 @@ A cat rubs up against your leg hoping for some food or affection.
 they are considered good luck.  All other cats are either served up for dinner
 or let loose outside the city.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 1
@@ -1315,7 +1315,7 @@ A small puppy has lost his way and is whimpering pathetically.
    How cute, you feel pity for him as he tries to work his way between peoples
 legs trying to find his way home.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 0
@@ -1332,7 +1332,7 @@ have evolved beyond normal animal intelligence due to Drakkar's experiments with
 animals.
 
 ~
-76 0 0 0 0 0 0 0 0 E
+3145804 0 0 0 0 0 0 0 0 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 0
@@ -1346,7 +1346,7 @@ A small delicate dove pecks at the ground.
    The dove is pure white, almost looks like an albino except it has black eyes
 instead of pink.
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -1360,7 +1360,7 @@ A mouse scurries into the gutter, trying to avoid being stepped on.
    This little rodent looks more like someone's pet than a street rat.  It is
 pure white with black eyes and seems unafraid.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -1373,7 +1373,7 @@ A cute little kitten is ready to pounce, its tail twitching back and forth
 ~
    The kitten seems intent on attacking your feet for some reason.
 ~
-72 0 0 0 0 0 0 0 900 E
+3145800 0 0 0 0 0 0 0 900 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 2

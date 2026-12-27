@@ -5,7 +5,7 @@ A huge, black doglike thing blasts from behind trees, attacking you!
 ~
    This demon dog is a Barghest, guardian of all things evil and cruel.
 ~
-108 0 0 0 0 0 0 0 -800 E
+3145836 0 0 0 0 0 0 0 -800 E
 42 -2 -11 42d4+108 5d8+9
 250 2100
 8 8 0
@@ -82,7 +82,7 @@ A buzzard spots you and heads your way, watch out!
 ~
    This nasty, dirty bird looks hungry and mean and ready to bite your face off.
 ~
-42 0 0 0 0 0 0 0 -500 E
+2097194 0 0 0 0 0 0 0 -500 E
 42 -2 -11 42d4+108 5d8+9
 250 2100
 8 8 0

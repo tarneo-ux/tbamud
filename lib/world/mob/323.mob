@@ -59,7 +59,7 @@ A large bat swoops down at you from the ceiling!
    Its eyes are shot through with red, its fangs bared as it moves in for the
 attack.
 ~
-2120 0 0 0 0 0 0 0 0 E
+3147848 0 0 0 0 0 0 0 0 E
 33 2 -7 33d4+86 4d8+7
 200 1650
 8 8 0
@@ -220,7 +220,7 @@ A huge gorgon stamps its feet and snorts, eyeing you with hunger.
    It is a huge bull-thing with horns as large as a minotaur's.  In fact, it
 almost looks like a minotaur but less humanoid.
 ~
-73738 0 0 0 0 0 0 0 -400 E
+3219466 0 0 0 0 0 0 0 -400 E
 47 -4 -13 47d4+121 5d8+12
 280 2350
 8 8 1
@@ -305,7 +305,7 @@ A Deep Dragon regards you with curiosity.
 that only a fool human would walk straight into a Deep Dragon's den and stand
 there.
 ~
-253962 0 0 0 0 0 0 0 -1000 E
+3399690 0 0 0 0 0 0 0 -1000 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 2

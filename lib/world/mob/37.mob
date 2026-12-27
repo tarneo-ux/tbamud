@@ -7,7 +7,7 @@ A large rat is scurrying about here, squeaking as you approach.
 obvious because the rat is just about ready to sink those teeth into your warm
 human flesh.
 ~
-232 0 0 0 0 0 0 0 -150 E
+3145960 0 0 0 0 0 0 0 -150 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -21,7 +21,7 @@ A large rat is here, searching for food.
    This rat doesn't look very menacing, but if you press it hard it'll certainly
 fight back.
 ~
-232 0 0 0 0 0 0 0 100 E
+3145960 0 0 0 0 0 0 0 100 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -35,7 +35,7 @@ A huge rat is here, growling as you get nearer. Careful - it bites!
    This battle-scarred rat is not going anywhere.  You, however are going to go
 right into its belly, after it's killed you.  Better get out of here.
 ~
-4202 0 0 0 0 0 0 0 -350 E
+3149930 0 0 0 0 0 0 0 -350 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -51,7 +51,7 @@ long been rumors about the magic-users using sewer animals in their experiments.
 This is the final proof.  As you study the rat closer you notice what looks like
 a small gleam of intelligence in its eyes.
 ~
-4174 0 0 0 0 0 0 0 -350 E
+3149902 0 0 0 0 0 0 0 -350 E
 11 13 3 11d4+31 2d6+3
 70 550
 5 5 0
@@ -64,7 +64,7 @@ A bat is hanging from the ceiling here.
 ~
    A small bat, getting a good days sleep.
 ~
-4330 0 0 0 0 0 0 0 0 E
+3150058 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 4 4 0
@@ -77,7 +77,7 @@ A bat is here, flying quickly about.
 ~
    A small bat, getting ready to go out of the cave, to get something to eat.
 ~
-4328 0 0 0 0 0 0 0 0 E
+3150056 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -91,7 +91,7 @@ A huge bat is here, considering you for meal.
    This giant bat makes you shiver.  Even if it just flies around you, it still
 gives you the creeps.
 ~
-4328 0 0 0 0 0 0 0 0 E
+3150056 0 0 0 0 0 0 0 0 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -105,7 +105,7 @@ A huge bat is here. You see fresh blood on its face.
    This giant bat makes you shiver.  You realize that soon your blood will be
 tasted too.
 ~
-4202 0 0 0 0 0 0 0 -500 E
+3149930 0 0 0 0 0 0 0 -500 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -162,7 +162,7 @@ A small rabbit is nibbling on some grass here.
 kid..  They're small, furry and generate extreme amounts of small black pearls
 wherever they go...
 ~
-72 0 0 0 0 0 0 0 1000 E
+3145800 0 0 0 0 0 0 0 1000 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -176,7 +176,7 @@ A small gray and black striped cat is waiting for a bird to catch..
    It's extremely nice and sweet.  If you reach out your hand to caress it, it
 only bites and scratches so HALF your fingers are missing afterwards..
 ~
-72 0 0 0 524288 0 0 0 -50 E
+3145800 0 0 0 524288 0 0 0 -50 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0
@@ -190,7 +190,7 @@ A small fox is here, prowling.
    A red, not so large canine, with pointy ears and nose - and teeth, for that
 matter..
 ~
-72 0 0 0 0 0 0 0 300 E
+3145800 0 0 0 0 0 0 0 300 E
 4 17 6 4d4+12 1d6+1
 30 200
 8 8 0

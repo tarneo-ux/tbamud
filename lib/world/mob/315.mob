@@ -35,7 +35,7 @@ A street rat is here, begging for food.
    The boy is caked in dirt, and smells of dead fish.  You may want to give him
 a few coins just to go away.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 1
@@ -653,7 +653,7 @@ A gull flits about, pecking the ground for dropped food.
    WHOOA!  The bird just tried to attack you, better give it some food
 before...  Ooops...  It just shit on your boots.
 ~
-76 0 0 0 0 0 0 0 0 E
+2097228 0 0 0 0 0 0 0 0 E
 3 17 6 3d4+10 1d4+2
 20 150
 8 8 0
@@ -666,7 +666,7 @@ An albatross rests on a nearby post.
 ~
    A large, white bird rests its wings from a long flight.
 ~
-76 0 0 0 0 0 0 0 0 E
+2097228 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 5 5 0
@@ -724,7 +724,7 @@ A fearless wildcat is waiting here patiently.
    Though this cat has a wild look in its eyes, it waits here patiently for
 something to happen.
 ~
-72 0 0 0 0 0 0 0 0 E
+3145800 0 0 0 0 0 0 0 0 E
 6 16 5 6d4+17 1d8+2
 40 300
 8 8 2
@@ -738,7 +738,7 @@ A hawk waits faithfully for an order to be given.
    This beautiful winged creature is faithful only to it's master.  Don't mess
 with it, it may decide to peck your eyes out!
 ~
-72 0 0 0 0 0 0 0 0 E
+2097224 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0

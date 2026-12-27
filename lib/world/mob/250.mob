@@ -7,7 +7,7 @@ The Copper Dragon of Time stands before you
 copper scales seems to stop time.  The Dragon does not seem happy that you are
 here.  It ATTACKS.
 ~
-2058 0 0 0 80 0 0 0 350 E
+3147786 0 0 0 80 0 0 0 350 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 1
@@ -20,7 +20,7 @@ The White Dragon of Ice stands before you
    A intimidating Dragon stands before you.  The icy glare blinds you long
 enough for the Ice Dragon to devour you.
 ~
-2058 0 0 0 80 0 0 0 -350 E
+3147786 0 0 0 80 0 0 0 -350 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 0
@@ -106,7 +106,7 @@ mountain, is completely filled by the dragon.  At the time it seems peaceful,
 but you can tell that attacking it would be the dumbest, and last thing you
 ever did.
 ~
-72 0 0 0 524372 0 0 0 0 E
+3145800 0 0 0 524372 0 0 0 0 E
 50 -7 -16 50d4+128 6d8+10
 300 2500
 8 8 0

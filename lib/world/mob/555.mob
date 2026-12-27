@@ -20,7 +20,7 @@ A black furry bat flies into your face.
    You hear a high pitch screech.  It is a black furry bat.  This annoying
 creature usually travels in flocks, so WATCH OUT.
 ~
-42 0 0 0 131072 0 0 0 -10 E
+3145770 0 0 0 131072 0 0 0 -10 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -62,7 +62,7 @@ A sheep peacefully eats grass.
    Even the sheep in New Magincia seem to exude humbleness.  The sheep has pure
 white fleece.
 ~
-138 0 0 0 0 0 0 0 0 E
+3145866 0 0 0 0 0 0 0 0 E
 1 17 6 1d4+5 1d4+0
 10 50
 8 8 0
@@ -97,7 +97,7 @@ A rat is gnawing on a book.
 a great problem in the Library because they eat and shred the books.  This rat
 seems to be rabid, so beware its teeth.
 ~
-104 0 0 0 0 0 0 0 -50 E
+3145832 0 0 0 0 0 0 0 -50 E
 8 15 5 8d4+23 1d10+2
 50 400
 8 8 0
@@ -216,7 +216,7 @@ The snake strikes.
    The green snake's tongue darts in and out tasting the air.  It senses spilled
 beer and the distinctive taste of human.
 ~
-232 0 0 0 0 0 0 0 -100 E
+3145960 0 0 0 0 0 0 0 -100 E
 15 11 0 15d4+41 2d8+4
 90 750
 8 8 1
@@ -404,7 +404,7 @@ A stony troll swings his club.
    This huge monster is immense and powerful.  Over a chest and a head taller
 then you, his meaty arms swing a club at you.
 ~
-104 0 0 0 0 0 0 0 -100 E
+3145832 0 0 0 0 0 0 0 -100 E
 21 8 -2 21d4+56 3d6+6
 130 1050
 8 8 1
@@ -909,7 +909,7 @@ A dragon lies on his heap of treasure with fire billowing out of his maw.
 Only this one doesn't have a dorky color attached to it.  And doesn't talk about
 annoying C terms.
 ~
-42 0 0 0 0 0 0 0 -1000 E
+3145770 0 0 0 0 0 0 0 -1000 E
 33 3 -7 33d4+86 4d8+6
 200 1650
 8 8 0
@@ -1086,7 +1086,7 @@ The skeleton walks around in tattered clothing.
 rusty shield and sword.  In fact the only thing completely clean on it are its
 white teeth, perhaps from its nightly meals of flesh and bone.
 ~
-104 0 0 0 0 0 0 0 -100 E
+2097256 0 0 0 0 0 0 0 -100 E
 38 2 -10 38d4+98 4d8+9
 230 1900
 8 8 0

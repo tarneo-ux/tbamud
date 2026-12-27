@@ -351,7 +351,7 @@ A crow cocks its head sideways, staring at you inquiringly.
    One of Merlin's pets, this crow is supposed to have extraordinary
 intelligence.
 ~
-10 0 0 0 0 0 0 0 0 E
+2097162 0 0 0 0 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -378,7 +378,7 @@ A cat rubs up against your leg, shedding half its fur on you.
    Another one of Merlins experimental pets, this cat looks extremely
 dangerous.  It is the largest cat you have ever seen.
 ~
-10 0 0 0 0 0 0 0 0 E
+3145738 0 0 0 0 0 0 0 0 E
 11 13 3 11d4+31 2d6+3
 70 550
 8 8 0
@@ -471,7 +471,7 @@ A wolf is chewing on something.  It looks like... someone's arm!
    The wolf is huge.  Its shoulder comes up to about your waist and it looks
 hungry.
 ~
-65608 0 0 0 524304 0 0 0 0 E
+3211336 0 0 0 524304 0 0 0 0 E
 16 11 1 16d4+43 2d8+4
 100 800
 8 8 0
@@ -484,7 +484,7 @@ A long necked, lion pawed, spotted creature is here gnawing on a femur.
 ~
    It looks hungry!
 ~
-106728 0 0 0 524308 0 0 0 0 E
+3252456 0 0 0 524308 0 0 0 0 E
 23 7 -3 23d4+61 3d8+5
 140 1150
 8 8 1

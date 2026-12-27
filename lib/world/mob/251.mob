@@ -6,7 +6,7 @@ A chimpanzee is standing here.
    This intelligent chimpanzee is one of the many inhabitants of Ape Village.
 
 ~
-200 0 0 0 0 0 0 0 0 E
+3145928 0 0 0 0 0 0 0 0 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 2
@@ -19,7 +19,7 @@ A chimpanzee is standing here.
    This intelligent chimpanzee is one of the many inhabitants of Ape Village.
 
 ~
-200 0 0 0 0 0 0 0 0 E
+3145928 0 0 0 0 0 0 0 0 E
 30 3 -6 30d4+78 4d6+9
 180 1500
 8 8 1
@@ -32,7 +32,7 @@ A regal looking Orangutan is standing here.
    The Orangutans are the rulers of the Ape Village, and they are the most
 intelligent.
 ~
-200 0 0 0 0 0 0 0 -350 E
+3145928 0 0 0 0 0 0 0 -350 E
 31 4 -6 31d4+81 4d6+9
 190 1550
 8 8 1
