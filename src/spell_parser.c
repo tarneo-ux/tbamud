@@ -209,7 +209,7 @@ int find_skill_num(char *name) {
 
 static int apply_magic(struct char_data *caster, struct char_data *cvict,
     struct obj_data *ovict, int spellnum, int level, int casttype) {
-  int savetype;
+  int savetype, dealt;
 
   if (spellnum < 1 || spellnum > TOP_SPELL_DEFINE)
     return (0);
@@ -237,9 +237,14 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
   }
   savetype = spell_save_type(spellnum);
 
-  if (IS_SET(SINFO.routines, MAG_DAMAGE))
-    if (mag_damage(level, caster, cvict, spellnum, savetype) == -1)
+  if (IS_SET(SINFO.routines, MAG_DAMAGE)) {
+    dealt = mag_damage(level, caster, cvict, spellnum, savetype);
+    if (dealt == -1)
       return (-1); /* Successful and target died, don't cast again. */
+    /* A spell attack that did not hurt its target has no other effect either. */
+    if (dealt == 0 && IS_SET(SINFO.routines, MAG_ATTACK))
+      return (1);
+  }
 
   if (IS_SET(SINFO.routines, MAG_MULTI))
     if (mag_multi(level, caster, cvict, spellnum, savetype) == -1)

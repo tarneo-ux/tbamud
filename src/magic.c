@@ -267,11 +267,35 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0,
 }
 
 
-/* How many missiles a magic missile cast at the given level fires: one, and one
+/* How many missiles a magic missile cast at the given level fires: two, and one
  * more at levels 6, 11, 16 and 21. */
 int magic_missile_count(int level)
 {
-  return MAX(1, MIN(5, 1 + (level - 1) / 5));
+  return MAX(2, MIN(6, 2 + (level - 1) / 5));
+}
+
+/* Roll ch's attack with a spell that has MAG_ATTACK. It uses the same attack
+ * bonus and armor class as a weapon. TRUE means the spell hits. */
+bool spell_attack_hits(struct char_data *ch, struct char_data *victim, int spellnum)
+{
+  int roll = rand_number(1, 20);
+  int bonus = attack_bonus(ch);
+  int armor_class = compute_armor_class(victim);
+  bool hits = !AWAKE(victim) || attack_roll_hits(roll, bonus, armor_class);
+
+  /* Show both sides the roll if debugging is on, as hit() does. */
+  if (CONFIG_DEBUG_MODE >= NRM) {
+    const char *result = !AWAKE(victim) ? "automatic hit" : hits ? "hit" : "miss";
+
+    if (ch != victim)
+      send_to_char(ch, "\t2[Your %s attack on %s: %d%+d = %d against armor class %d: %s]\tn\r\n",
+        skill_name(spellnum), GET_NAME(victim), roll, bonus, roll + bonus, armor_class, result);
+    send_to_char(victim, "\t3[%s%s %s attack on you: %d%+d = %d against your armor class %d: %s]\tn\r\n",
+      ch == victim ? "Your" : GET_NAME(ch), ch == victim ? "" : "'s",
+      skill_name(spellnum), roll, bonus, roll + bonus, armor_class, result);
+  }
+
+  return hits;
 }
 
 /* The dice a damage spell rolls. */
@@ -318,17 +342,18 @@ static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t si
 static void show_spell_damage(struct char_data *ch, struct char_data *victim, int spellnum,
 			      const char *rolled, const char *save_result, int hit, int hits)
 {
+  const char *attack = HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) ? "Attack hit" : "No attack roll";
   char count[64] = "";
 
   if (hits > 1)
     snprintf(count, sizeof(count), " (hit %d of %d)", hit, hits);
 
   if (ch != victim)
-    send_to_char(ch, "\t2[Your %s hits %s%s: %s. No attack roll, %s]\tn\r\n",
-      skill_name(spellnum), GET_NAME(victim), count, rolled, save_result);
-  send_to_char(victim, "\t3[%s%s %s hits you%s: %s. No attack roll, %s]\tn\r\n",
+    send_to_char(ch, "\t2[Your %s hits %s%s: %s. %s, %s]\tn\r\n",
+      skill_name(spellnum), GET_NAME(victim), count, rolled, attack, save_result);
+  send_to_char(victim, "\t3[%s%s %s hits you%s: %s. %s, %s]\tn\r\n",
     ch == victim ? "Your" : GET_NAME(ch), ch == victim ? "" : "'s",
-    skill_name(spellnum), count, rolled, save_result);
+    skill_name(spellnum), count, rolled, attack, save_result);
 }
 
 /* Do the damage of one hit of a spell: hit number hit out of hits. */
@@ -436,6 +461,10 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   } /* switch(spellnum) */
 
 
+  /* A miss does nothing. */
+  if (HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) && !spell_attack_hits(ch, victim, spellnum))
+    return damage(ch, victim, 0, spellnum);
+
   if (roll.rolls > 0)
     dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
 
@@ -453,7 +482,7 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
 
   /* and finally, inflict the damage */
   hit_before = GET_HIT(victim);
-  dealt = damage(ch, victim, dam, spellnum);
+  dealt = damage_with_count(ch, victim, dam, spellnum, MAX(1, roll.rolls));
 
   /* Energy drain gives the caster half of what it took, which is never more than
    * the hit points the victim had left. A killing blow answers -1. */

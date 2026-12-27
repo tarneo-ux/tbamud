@@ -31,6 +31,8 @@ extern mob_rnum top_of_mobt;
 struct aq_data *aquest_table = NULL;
 qst_rnum total_quests = 0;
 struct message_list fight_messages[MAX_MESSAGES];
+int base_attack_bonus(int class_num, int level)
+{ (void)class_num; (void)level; return 0; }
 int base_save_bonus(int class_num, int type, int level)
 { (void)class_num; (void)type; (void)level; return 0; }
 
@@ -1219,20 +1221,20 @@ static void test_missiles_and_shocking_grasp_cannot_be_resisted(void)
 {
   struct char_data *caster = new_player(CELL);
 
-  assert_damage_without_save(caster, 1, SPELL_MAGIC_MISSILE, 2, 5);
-  assert_damage_without_save(caster, 21, SPELL_MAGIC_MISSILE, 10, 25);
+  assert_damage_without_save(caster, 1, SPELL_MAGIC_MISSILE, 4, 10);
+  assert_damage_without_save(caster, 21, SPELL_MAGIC_MISSILE, 12, 30);
   assert_damage_without_save(caster, 7, SPELL_SHOCKING_GRASP, 10, 35);
 }
 
 static void test_magic_missile_gains_a_missile_every_five_levels(void)
 {
-  TEST_ASSERT_EQUAL_INT(1, magic_missile_count(0));
-  TEST_ASSERT_EQUAL_INT(1, magic_missile_count(5));
-  TEST_ASSERT_EQUAL_INT(2, magic_missile_count(6));
-  TEST_ASSERT_EQUAL_INT(3, magic_missile_count(11));
-  TEST_ASSERT_EQUAL_INT(4, magic_missile_count(20));
-  TEST_ASSERT_EQUAL_INT(5, magic_missile_count(21));
-  TEST_ASSERT_EQUAL_INT(5, magic_missile_count(50));
+  TEST_ASSERT_EQUAL_INT(2, magic_missile_count(0));
+  TEST_ASSERT_EQUAL_INT(2, magic_missile_count(5));
+  TEST_ASSERT_EQUAL_INT(3, magic_missile_count(6));
+  TEST_ASSERT_EQUAL_INT(4, magic_missile_count(11));
+  TEST_ASSERT_EQUAL_INT(5, magic_missile_count(20));
+  TEST_ASSERT_EQUAL_INT(6, magic_missile_count(21));
+  TEST_ASSERT_EQUAL_INT(6, magic_missile_count(50));
 }
 
 /* What debug mode shows one character. */
@@ -1274,7 +1276,7 @@ static void test_debug_mode_shows_every_missile(void)
 
   spell_info[SPELL_MAGIC_MISSILE].name = "magic missile";
   read_debug_text(caster, NRM);
-  mag_damage(11, caster, mob, SPELL_MAGIC_MISSILE, SAVING_NONE);
+  mag_damage(6, caster, mob, SPELL_MAGIC_MISSILE, SAVING_NONE);
   stop_reading_debug_text();
 
   rolls = strstr(debug_text, "1d4+1 for each of 3 missiles: ");
@@ -1327,6 +1329,40 @@ static void test_debug_mode_numbers_the_hits_of_a_multitarget_spell(void)
   TEST_ASSERT_NOT_NULL(strstr(debug_text, "(hit 1 of 3): 2d6+1 = "));
   TEST_ASSERT_NOT_NULL(strstr(debug_text, "(hit 2 of 3): 2d6+1 = "));
   TEST_ASSERT_NOT_NULL(strstr(debug_text, "(hit 3 of 3): 2d6+1 = "));
+}
+
+/* No spell has an attack roll yet, so give one to a spell for the test. */
+static void test_a_spell_attack_is_rolled_and_shown(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  long routines = spell_info[SPELL_SCORCHING_RAY].routines;
+  int i, before, dealt, hits = 0, misses = 0;
+
+  GET_POS(mob) = POS_STANDING;
+  spell_info[SPELL_SCORCHING_RAY].name = "scorching ray";
+  spell_info[SPELL_SCORCHING_RAY].routines = MAG_DAMAGE | MAG_ATTACK;
+  for (i = 0; i < 300; i++) {
+    before = GET_HIT(mob);
+    read_debug_text(caster, NRM);
+    mag_damage(7, caster, mob, SPELL_SCORCHING_RAY, SAVING_NONE);
+    stop_reading_debug_text();
+    dealt = before - GET_HIT(mob);
+    TEST_ASSERT_NOT_NULL(strstr(debug_text, "Your scorching ray attack on "));
+    if (strstr(debug_text, ": miss]")) {
+      TEST_ASSERT_EQUAL_INT(0, dealt);
+      TEST_ASSERT_NULL(strstr(debug_text, "2d6"));
+      misses++;
+    } else {
+      TEST_ASSERT_NOT_NULL(strstr(debug_text, ": hit]"));
+      TEST_ASSERT_NOT_NULL(strstr(debug_text, "Attack hit, no save"));
+      TEST_ASSERT_TRUE(dealt >= 3 && dealt <= 13);
+      hits++;
+    }
+  }
+  spell_info[SPELL_SCORCHING_RAY].routines = routines;
+  /* A natural 1 misses and a natural 20 hits, so both turn up. */
+  TEST_ASSERT_TRUE(hits > 0 && misses > 0);
 }
 
 static void test_brief_debug_mode_hides_spell_rolls(void)
@@ -3624,6 +3660,7 @@ int main(void)
   RUN_TEST(test_debug_mode_shows_every_missile);
   RUN_TEST(test_debug_mode_shows_the_save_against_a_spell);
   RUN_TEST(test_debug_mode_numbers_the_hits_of_a_multitarget_spell);
+  RUN_TEST(test_a_spell_attack_is_rolled_and_shown);
   RUN_TEST(test_brief_debug_mode_hides_spell_rolls);
   RUN_TEST(test_energy_drain_heals_the_caster_for_half);
   RUN_TEST(test_a_killing_energy_drain_heals_only_what_was_left);

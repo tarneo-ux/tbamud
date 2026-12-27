@@ -55,6 +55,9 @@ static struct char_data *next_combat_list = NULL;
 /* Set by hit() for the one damage() call that deals a critical hit. */
 static bool landing_critical = FALSE;
 
+/* What the next damage message shows for #N: how many missiles struck. */
+static int message_count = 1;
+
 /* local file scope utility functions */
 static void perform_group_gain(struct char_data *ch, int base, struct char_data *victim);
 static void dam_message(int dam, struct char_data *ch, struct char_data *victim, int w_type);
@@ -568,12 +571,36 @@ static void dam_message(int dam, struct char_data *ch, struct char_data *victim,
   send_to_char(victim, CCNRM(victim, C_CMP));
 }
 
+/* Put count, in words, where a combat message says #N. */
+static const char *message_with_count(const char *msg, int count, char *buf, size_t size)
+{
+  static const char *words[] = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" };
+  const char *mark = msg ? strstr(msg, "#N") : NULL;
+  char number[16];
+
+  if (!mark)
+    return msg;
+
+  if (count >= 0 && count <= 10)
+    strlcpy(number, words[count], sizeof(number));
+  else
+    snprintf(number, sizeof(number), "%d", count);
+  if (mark == msg)
+    *number = UPPER(*number);
+
+  snprintf(buf, size, "%.*s%s%s", (int)(mark - msg), msg, number, mark + 2);
+  return buf;
+}
+
 /*  message for doing damage with a spell or skill. Also used for weapon
  *  damage on miss and death blows. */
 int skill_message(int dam, struct char_data *ch, struct char_data *vict,
 		      int attacktype)
 {
   int i, j, nr;
+  /* The messages can set off triggers that do damage of their own. */
+  int count = message_count;
+  char text[MAX_STRING_LENGTH];
   struct message_type *msg;
 
   struct obj_data *weap = GET_EQ(ch, WEAR_WIELD);
@@ -587,9 +614,9 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
         msg = msg->next;
 
       if (!IS_NPC(vict) && (GET_LEVEL(vict) >= LVL_IMPL)) {
-        act(msg->god_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
-        act(msg->god_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT);
-        act(msg->god_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
+        act(message_with_count(msg->god_msg.attacker_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_CHAR);
+        act(message_with_count(msg->god_msg.victim_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_VICT);
+        act(message_with_count(msg->god_msg.room_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_NOTVICT);
       } else if (dam != 0) {
         /*
          * Don't send redundant color codes for TYPE_SUFFERING & other types
@@ -598,40 +625,40 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
         if (GET_POS(vict) == POS_DEAD) {
           if (msg->die_msg.attacker_msg) {
             send_to_char(ch, CCYEL(ch, C_CMP));
-            act(msg->die_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
+            act(message_with_count(msg->die_msg.attacker_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_CHAR);
             send_to_char(ch, CCNRM(ch, C_CMP));
           }
 
           send_to_char(vict, CCRED(vict, C_CMP));
-          act(msg->die_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
+          act(message_with_count(msg->die_msg.victim_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
           send_to_char(vict, CCNRM(vict, C_CMP));
 
-          act(msg->die_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
+          act(message_with_count(msg->die_msg.room_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_NOTVICT);
         } else {
           if (msg->hit_msg.attacker_msg) {
             send_to_char(ch, CCYEL(ch, C_CMP));
-            act(msg->hit_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
+            act(message_with_count(msg->hit_msg.attacker_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_CHAR);
             send_to_char(ch, CCNRM(ch, C_CMP));
           }
 
           send_to_char(vict, CCRED(vict, C_CMP));
-          act(msg->hit_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
+          act(message_with_count(msg->hit_msg.victim_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
           send_to_char(vict, CCNRM(vict, C_CMP));
 
-          act(msg->hit_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
+          act(message_with_count(msg->hit_msg.room_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_NOTVICT);
         }
       } else if (ch != vict) {	/* Dam == 0 */
         if (msg->miss_msg.attacker_msg) {
           send_to_char(ch, CCYEL(ch, C_CMP));
-          act(msg->miss_msg.attacker_msg, FALSE, ch, weap, vict, TO_CHAR);
+          act(message_with_count(msg->miss_msg.attacker_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_CHAR);
           send_to_char(ch, CCNRM(ch, C_CMP));
         }
 
         send_to_char(vict, CCRED(vict, C_CMP));
-        act(msg->miss_msg.victim_msg, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
+        act(message_with_count(msg->miss_msg.victim_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
         send_to_char(vict, CCNRM(vict, C_CMP));
 
-        act(msg->miss_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
+        act(message_with_count(msg->miss_msg.room_msg, count, text, sizeof(text)), FALSE, ch, weap, vict, TO_NOTVICT);
       }
       return (1);
     }
@@ -639,7 +666,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
   return (0);
 }
 
-static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype)
+static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
 {
   long local_gold = 0, happy_gold = 0;
   char local_buf[256];
@@ -761,6 +788,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
    * skill_message. If we are attacking with a weapon: If this is a miss or a
    * death blow, send a skill_message if one exists; if not, default to a
    * dam_message. Otherwise, always send a dam_message. */
+  message_count = count;
   if (!IS_WEAPON(attacktype))
     skill_message(dam, ch, victim, attacktype);
   else {
@@ -897,10 +925,17 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
  * movement or another death before its quest checks have finished. */
 int damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype)
 {
+  return damage_with_count(ch, victim, dam, attacktype, 1);
+}
+
+/* The same, for damage that is count missiles at once. A combat message can show
+ * the count with #N. */
+int damage_with_count(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
+{
   int result;
 
   begin_pet_combat_action();
-  result = apply_damage(ch, victim, dam, attacktype);
+  result = apply_damage(ch, victim, dam, attacktype, count);
   end_pet_combat_action();
   return result;
 }
