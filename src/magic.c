@@ -308,12 +308,6 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     else
       dam = dice(7, 6) + 7;
     break;
-  case SPELL_COLOR_SPRAY:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(9, 8) + 9;
-    else
-      dam = dice(9, 6) + 9;
-    break;
     /* Mostly clerics */
   case SPELL_DISPEL_EVIL:
     dam = dice(6, 8) + 6;
@@ -347,6 +341,11 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_ENERGY_DRAIN:
     dam = dice(5, 6);
+    break;
+
+    /* Multitarget spells: the damage of one hit */
+  case SPELL_COLOR_SPRAY:
+    dam = dice(4, 6);
     break;
 
     /* Area spells */
@@ -709,7 +708,8 @@ void mag_masses(int level, struct char_data *ch, int spellnum, int savetype)
   }
 }
 
-/* Whether an area spell cast by ch leaves tch alone. A player's spell, or a
+/* Whether an area spell, or the extra hits of a multitarget one, cast by ch
+ * leaves tch alone. A player's spell, or a
  * player's pet's, hits every monster except pets and the ones nobody may attack.
  * A monster's spell hits only players. */
 static bool spared_by_area_spell(struct char_data *ch, struct char_data *tch, int spellnum)
@@ -772,6 +772,86 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     mag_damage(level, ch, tch, spellnum, savetype);
   }
   end_rescue_action();
+}
+
+/* The most hits any multitarget spell has. */
+#define MAX_SPELL_HITS 5
+
+/* How many hits a multitarget spell has. No more than MAX_SPELL_HITS. */
+static int spell_hit_count(int spellnum)
+{
+  switch (spellnum) {
+  case SPELL_COLOR_SPRAY:
+    return 3;
+  }
+  return 1;
+}
+
+/* Whether two characters are the same, or in one group. A charmed follower
+ * counts as its master. */
+static bool on_same_side(struct char_data *one, struct char_data *two)
+{
+  if (AFF_FLAGGED(one, AFF_CHARM) && one->master)
+    one = one->master;
+  if (AFF_FLAGGED(two, AFF_CHARM) && two->master)
+    two = two->master;
+  return one == two || (GROUP(one) && GROUP(one) == GROUP(two));
+}
+
+/* Multitarget spells have a fixed number of hits, each with its own save. The
+ * first goes to victim and the next ones to others in the room who are fighting
+ * the caster's side. Hits left over start again at victim. Without a victim, as
+ * from a staff, only those fighting the caster's side are hit.
+ *
+ * To add one, give it a count in spell_hit_count and the damage of one hit in
+ * mag_damage. Returns -1 if victim died, otherwise 0. */
+int mag_multi(int level, struct char_data *ch, struct char_data *victim,
+	      int spellnum, int savetype)
+{
+  struct char_data *targets[MAX_SPELL_HITS], *tch;
+  int hits = spell_hit_count(spellnum), count = 0, next = 0, tries;
+  bool victim_died = FALSE;
+  room_rnum room;
+
+  if (ch == NULL)
+    return (0);
+
+  room = IN_ROOM(ch);
+  if (victim)
+    targets[count++] = victim;
+  for (tch = world[room].people; tch && count < hits; tch = tch->next_in_room)
+    if (tch != victim && FIGHTING(tch) && on_same_side(FIGHTING(tch), ch) &&
+        !on_same_side(tch, ch) && !spared_by_area_spell(ch, tch, spellnum))
+      targets[count++] = tch;
+
+  if (count == 0) {
+    send_to_char(ch, "Nobody here is fighting you.\r\n");
+    return (0);
+  }
+
+  /* A shopkeeper complains and hits back. Once is enough. */
+  if (victim && shopkeeper_is_protected(victim))
+    hits = 1;
+
+  begin_rescue_action();
+  for (; hits > 0; hits--) {
+    /* An earlier hit, or a script it set off, can kill or move anyone here. */
+    if (DEAD(ch) || IN_ROOM(ch) != room)
+      break;
+    for (tries = 0; tries < count; tries++, next = (next + 1) % count)
+      if (!DEAD(targets[next]) && IN_ROOM(targets[next]) == room)
+        break;
+    if (tries == count)
+      break;
+
+    tch = targets[next];
+    next = (next + 1) % count;
+    if (mag_damage(level, ch, tch, spellnum, savetype) == -1 && tch == victim)
+      victim_died = TRUE;
+  }
+  end_rescue_action();
+
+  return (victim_died ? -1 : 0);
 }
 
 /*----------------------------------------------------------------------------*/

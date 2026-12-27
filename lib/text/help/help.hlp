@@ -1901,11 +1901,15 @@ Usage       : cast 'color spray' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 11.
-Save        : Will for half damage.
+Save        : Will for half damage, rolled for each hit.
+Damage      : 3 hits of 4d6.
 
-This spell is more powerful than the lightning bolt spell.
+Three rays of colored light strike your enemies.  The first hits your victim,
+and the others hit other monsters that are fighting you or your group.  If there
+are fewer than three, the extra rays start again at your victim, so one monster
+alone takes all three.  Monsters that are not in the fight are safe.
 
-See also: LIGHTNING-BOLT
+See also: FIREBALL, LIGHTNING-BOLT
 
 For help on actual color, see: ANSI, COLORCODES
 #0
