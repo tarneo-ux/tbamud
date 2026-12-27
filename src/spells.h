@@ -232,6 +232,16 @@ ASPELL(spell_detect_poison);
 
 int find_skill_num(char *name);
 
+/* Learning spells */
+
+bool is_spell(int num);
+
+bool spell_in_reach(struct char_data *ch, int spellnum);
+
+int spell_learn_cost(struct char_data *ch, int spellnum);
+
+void learn_spell(struct char_data *ch, int spellnum);
+
 int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   int spellnum, int savetype);
 
@@ -284,6 +294,7 @@ void affect_update(void);
 
 /* from spell_parser.c */
 ACMD(do_cast);
+ACMD(do_study);
 void unused_spell(int spl);
 void mag_assign_spells(void);
 

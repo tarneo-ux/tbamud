@@ -56,6 +56,39 @@ static struct syllable syls[] = { { " ", " " }, { "ar", "abra" },
         "t", "h" }, { "u", "e" }, { "v", "z" }, { "w", "x" }, { "x", "n" }, {
         "y", "l" }, { "z", "k" }, { "", "" } };
 
+/* Gold a guildmaster asks for each level of a spell. Spells of level 1 are free,
+ * because a new character has no gold. */
+#define SPELL_COST_PER_LEVEL 50
+
+/* Whether num is a spell a character can learn, rather than a skill or one of
+ * the spells only monsters, items and scripts use. */
+bool is_spell(int num)
+{
+  return num > 0 && num <= MAX_SPELLS && spell_info[num].name != unused_spellname;
+}
+
+/* Whether ch's class gets this spell, and ch is high enough level for it. */
+bool spell_in_reach(struct char_data *ch, int spellnum)
+{
+  return is_spell(spellnum) && GET_LEVEL(ch) >= SINFO.min_level[(int) GET_CLASS(ch)];
+}
+
+/* What a guildmaster charges ch to learn a spell, in gold. */
+int spell_learn_cost(struct char_data *ch, int spellnum)
+{
+  int level = SINFO.min_level[(int) GET_CLASS(ch)];
+
+  return level <= 1 ? 0 : level * SPELL_COST_PER_LEVEL;
+}
+
+/* A spell is either known or not, so any number above zero means known. Players
+ * who practiced a spell part of the way before spells were learned once know it
+ * for that reason. */
+void learn_spell(struct char_data *ch, int spellnum)
+{
+  SET_SKILL(ch, spellnum, 100);
+}
+
 static int mag_manacost(struct char_data *ch, int spellnum) {
   return MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
@@ -506,9 +539,9 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
 }
 
 /* do_cast is the entry point for PC-casted spells.  It parses the arguments,
- * determines the spell number and finds a target, throws the die to see if
- * the spell can be cast, checks for sufficient mana and subtracts it, and
- * passes control to cast_spell(). */
+ * determines the spell number and finds a target, checks for sufficient mana
+ * and subtracts it, and passes control to cast_spell(). A spell the caster
+ * knows always works: mana is the only limit. */
 ACMD(do_cast) {
   struct char_data *tch = NULL;
   struct obj_data *tobj = NULL;
@@ -547,7 +580,7 @@ ACMD(do_cast) {
     return;
   }
   if (GET_SKILL(ch, spellnum) == 0) {
-    send_to_char(ch, "You are unfamiliar with that spell.\r\n");
+    send_to_char(ch, "You have not learned that spell yet.\r\n");
     return;
   }
   /* Find the target */
@@ -631,22 +664,74 @@ ACMD(do_cast) {
     return;
   }
 
-  /* You throws the dice and you takes your chances.. 101% is total failure */
-  if (rand_number(0, 101) > GET_SKILL(ch, spellnum)) {
+  /* cast spell returns 1 on success; subtract mana & set waitstate */
+  if (cast_spell(ch, tch, tobj, spellnum)) {
     WAIT_STATE(ch, PULSE_VIOLENCE);
-    if (!tch || !skill_message(0, ch, tch, spellnum))
-      send_to_char(ch, "You lost your concentration!\r\n");
     if (mana > 0)
-      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - (mana / 2)));
-    if (SINFO.violent && tch && IS_NPC(tch))
-    hit(tch, ch, TYPE_UNDEFINED);
-  } else { /* cast spell returns 1 on success; subtract mana & set waitstate */
-    if (cast_spell(ch, tch, tobj, spellnum)) {
-      WAIT_STATE(ch, PULSE_VIOLENCE);
-      if (mana > 0)
-        GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+  }
+}
+
+/* Learn every spell in a scroll that ch's class and level allow, and use the
+ * scroll up. Books are scrolls too. */
+ACMD(do_study)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *scroll;
+  int i, spellnum, learned = 0, known = 0, too_hard = 0;
+
+  if (IS_NPC(ch))
+    return;
+
+  one_argument(argument, arg);
+
+  if (!*arg) {
+    send_to_char(ch, "What do you want to study?\r\n");
+    return;
+  }
+
+  scroll = GET_EQ(ch, WEAR_HOLD);
+  if ((!scroll || !isname(arg, scroll->name)) &&
+      !(scroll = get_obj_in_list_vis(ch, arg, NULL, ch->carrying))) {
+    send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
+    return;
+  }
+  if (GET_OBJ_TYPE(scroll) != ITEM_SCROLL) {
+    send_to_char(ch, "You can only study scrolls and books of magic.\r\n");
+    return;
+  }
+
+  for (i = 1; i <= 3; i++) {
+    spellnum = GET_OBJ_VAL(scroll, i);
+
+    if (!is_spell(spellnum) || SINFO.min_level[(int) GET_CLASS(ch)] >= LVL_IMMORT)
+      continue;
+    if (GET_SKILL(ch, spellnum) > 0)
+      known++;
+    else if (!spell_in_reach(ch, spellnum)) {
+      send_to_char(ch, "You need to be level %d to learn '%s'.\r\n",
+        SINFO.min_level[(int) GET_CLASS(ch)], skill_name(spellnum));
+      too_hard++;
+    } else {
+      learn_spell(ch, spellnum);
+      send_to_char(ch, "You learn the spell '%s'!\r\n", skill_name(spellnum));
+      learned++;
     }
   }
+
+  if (!learned) {
+    if (known)
+      act("$p has nothing new to teach you.", FALSE, ch, scroll, NULL, TO_CHAR);
+    else if (!too_hard)
+      act("There is nothing in $p that you can learn.", FALSE, ch, scroll, NULL, TO_CHAR);
+    return;
+  }
+
+  act("The writing in $p fades away, and it crumbles to dust.", FALSE, ch, scroll, NULL, TO_CHAR);
+  act("$n studies $p until it crumbles to dust.", TRUE, ch, scroll, NULL, TO_ROOM);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  extract_obj(scroll);
+  save_char(ch);
 }
 
 void spell_level(int spell, int chclass, int level) {
@@ -833,6 +918,9 @@ void mag_assign_spells(void) {
   spello(SPELL_GROUP_ARMOR, "group armor", 50, 30, 2, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_GROUPS, NULL);
 
+  spello(SPELL_GROUP_RECALL, "group recall", 50, 30, 2, POS_STANDING,
+  TAR_IGNORE, FALSE, MAG_GROUPS, NULL);
+
   spello(SPELL_FIREBALL, "fireball", 40, 30, 2, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
 
@@ -901,7 +989,7 @@ void mag_assign_spells(void) {
   TAR_CHAR_WORLD | TAR_NOT_SELF, FALSE, MAG_MANUAL, NULL);
 
   spello(SPELL_TELEPORT, "teleport", 75, 50, 3, POS_STANDING,
-  TAR_CHAR_ROOM, FALSE, MAG_MANUAL, NULL);
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, NULL);
 
   spello(SPELL_WATERWALK, "waterwalk", 40, 20, 2, POS_STANDING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "Your feet seem less buoyant.");

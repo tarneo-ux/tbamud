@@ -107,6 +107,7 @@ tests/test_random
 tests/test_interpreter
 tests/test_class
 tests/test_combat
+tests/test_spells
 tests/test_flight
 tests/test_lists
 tests/test_handler
