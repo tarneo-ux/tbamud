@@ -8432,7 +8432,8 @@ kills. For the next two game hours:
   - You lose 2 strength, and 2 from your attack rolls.
 
 An antidote or the remove poison spell ends it early, but your stomach still
-remembers how much you have drunk.
+remembers how much you have drunk. Logging out does not settle it, unless you stay
+away for more than half an hour.
 
 See also: BREW, QUAFF, REMOVE-POISON
 #0

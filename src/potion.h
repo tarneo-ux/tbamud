@@ -17,6 +17,9 @@
 /** Game hours that potion poisoning lasts. */
 #define POTION_POISON_HOURS  2
 
+/** Potions stop counting for someone who stays away for longer than this. */
+#define POTION_LOGOUT_SECS  (30 * SECS_PER_REAL_MIN)
+
 bool spell_restores(int spellnum);
 bool potion_restores(struct obj_data *potion);
 int potion_tier(struct obj_data *potion);

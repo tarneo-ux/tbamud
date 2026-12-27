@@ -840,6 +840,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
             ${MUD_SRCDIR}/feats.c
             ${MUD_SRCDIR}/random.c
             ${MUD_SRCDIR}/genolc.c
+            ${MUD_SRCDIR}/potion.c
             ${CMAKE_CURRENT_SOURCE_DIR}/test_players.c
         )
         target_compile_options(test_players PRIVATE -ffunction-sections -fdata-sections)

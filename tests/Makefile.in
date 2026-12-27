@@ -67,7 +67,7 @@ test_objsave: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
 
 # test_players.c includes players.c to wrap write/flush/close/install calls.
 test_players: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
-              $(SRCDIR)/genolc.c $(SRCDIR)/players.c test_players.c
+              $(SRCDIR)/genolc.c $(SRCDIR)/potion.c $(SRCDIR)/players.c test_players.c
 	$(COMPILE) -ffunction-sections -fdata-sections $(TRIGGER_GC_LDFLAGS) -o $@ $(filter-out $(SRCDIR)/players.c,$^) $(LIBS)
 
 # test_flight.c includes act.movement.c to reach its private flight and scuba checks.

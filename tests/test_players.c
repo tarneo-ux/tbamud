@@ -810,6 +810,53 @@ static void test_race_feats_and_power_points_are_saved(void)
   free(ch.player.name);
 }
 
+static void drink_and_leave(FILE *fl, struct char_data *ch, struct player_special_data *player)
+{
+  memset(ch, 0, sizeof(*ch));
+  memset(player, 0, sizeof(*player));
+  ch->player_specials = player;
+  GET_POTION_TIME(ch, 1) = time(0) - 50;
+  GET_POTION_TIME(ch, 3) = time(0) - 10;
+  GET_POTION_TIME(ch, 4) = time(0) - 500;         /* Long since forgotten */
+  save_potions(fl, ch);
+  rewind(fl);
+}
+
+/* Read them back as if so many seconds had passed. */
+static int potions_after(FILE *fl, struct char_data *ch, long away)
+{
+  char line[256], moved[256];
+  long saved;
+  int used;
+
+  rewind(fl);
+  TEST_ASSERT_NOT_NULL(fgets(line, sizeof(line), fl));
+  TEST_ASSERT_EQUAL_INT(1, sscanf(line, "Potn: %ld%n", &saved, &used));
+  snprintf(moved, sizeof(moved), "%ld%s", saved - away, line + used);
+  memset(ch->player_specials->potions, 0, sizeof(ch->player_specials->potions));
+  load_potions(moved, ch);
+  return recent_potions(ch);
+}
+
+static void test_potions_still_count_after_logging_out(void)
+{
+  struct char_data ch;
+  struct player_special_data player;
+  FILE *fl = tmpfile();
+
+  TEST_ASSERT_NOT_NULL(fl);
+  drink_and_leave(fl, &ch, &player);
+
+  TEST_ASSERT_EQUAL_INT(2, potions_after(fl, &ch, 0));
+  TEST_ASSERT_INT_WITHIN(1, 50, (int)(time(0) - GET_POTION_TIME(&ch, 0)));
+
+  /* The time away does not make them any older, until it is half an hour. */
+  TEST_ASSERT_EQUAL_INT(2, potions_after(fl, &ch, 29 * 60));
+  TEST_ASSERT_INT_WITHIN(1, 10, (int)(time(0) - GET_POTION_TIME(&ch, 1)));
+  TEST_ASSERT_EQUAL_INT(0, potions_after(fl, &ch, 31 * 60));
+  fclose(fl);
+}
+
 int main(void)
 {
   char cwd[4096], scratch[4096];
@@ -854,6 +901,7 @@ int main(void)
   RUN_TEST(test_old_mortals_keep_their_level_and_gain_power_points);
   RUN_TEST(test_new_mortals_of_old_immortal_levels_are_left_alone);
   RUN_TEST(test_race_feats_and_power_points_are_saved);
+  RUN_TEST(test_potions_still_count_after_logging_out);
   status = UNITY_END();
 
   if (test_rmdir("plrfiles/A-E") || test_rmdir("plrfiles") ||
