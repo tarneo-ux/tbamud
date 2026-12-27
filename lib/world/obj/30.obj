@@ -458,6 +458,58 @@ E
 staff metal~
    The staff is made of metals unknown to you.
 ~
+#3056
+scroll scorching ray~
+a scroll of scorching ray~
+A scroll has carelessly been left here.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+8 55 -1 -1
+1 400 10 0 0
+E
+scroll scorching ray~
+   Three thin lines are burned into the scroll, and it is warm to the touch.
+You could study it to learn the spell.
+~
+#3057
+scroll ice storm~
+a scroll of ice storm~
+A scroll has carelessly been left here.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+19 56 -1 -1
+1 950 10 0 0
+E
+scroll ice storm~
+   Frost covers the writing on the scroll, and it never melts.  You could study
+it to learn the spell.
+~
+#3058
+scroll flame strike~
+a scroll of flame strike~
+A scroll has carelessly been left here.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+21 57 -1 -1
+1 1050 10 0 0
+E
+scroll flame strike~
+   A prayer is written on the scroll in letters of gold, below a pillar of fire.
+You could study it to learn the spell.
+~
+#3059
+scroll chain lightning~
+a scroll of chain lightning~
+A scroll has carelessly been left here.~
+~
+2 g 0 0 0 ao 0 0 0 0 0 0 0
+24 58 -1 -1
+1 1200 10 0 0
+E
+scroll chain lightning~
+   A jagged line jumps from word to word across the scroll, and your fingers
+tingle when you touch it.  You could study it to learn the spell.
+~
 #3060
 raft~
 a raft~

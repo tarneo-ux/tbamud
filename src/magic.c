@@ -37,13 +37,17 @@ int spell_save_type(int spellnum)
 {
   switch (spellnum) {
   case SPELL_ENERGY_DRAIN:
+  case SPELL_ICE_STORM:
   case SPELL_MAGIC_MISSILE:
+  case SPELL_SCORCHING_RAY:
   case SPELL_SHOCKING_GRASP:
     return SAVING_NONE;
   case SPELL_BURNING_HANDS:
   case SPELL_CALL_LIGHTNING:
+  case SPELL_CHAIN_LIGHTNING:
   case SPELL_EARTHQUAKE:
   case SPELL_FIREBALL:
+  case SPELL_FLAME_STRIKE:
   case SPELL_LIGHTNING_BOLT:
     return SAVING_REFLEX;
   case SPELL_BLINDNESS:
@@ -344,8 +348,14 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
 
     /* Multitarget spells: the damage of one hit */
+  case SPELL_SCORCHING_RAY:
+    dam = dice(2, 6) + 1;
+    break;
   case SPELL_COLOR_SPRAY:
     dam = dice(4, 6);
+    break;
+  case SPELL_CHAIN_LIGHTNING:
+    dam = dice(2, 10);
     break;
 
     /* Area spells */
@@ -354,6 +364,12 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
   case SPELL_EARTHQUAKE:
     dam = dice(2, 8) + level;
+    break;
+  case SPELL_ICE_STORM:
+    dam = dice(8, 6);
+    break;
+  case SPELL_FLAME_STRIKE:
+    dam = dice(8, 8);
     break;
 
   } /* switch(spellnum) */
@@ -750,6 +766,14 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     to_char = "You hurl a ball of fire that fills the room with flames!";
     to_room = "$n hurls a ball of fire that fills the room with flames!";
     break;
+  case SPELL_ICE_STORM:
+    to_char = "You raise your arms and great hailstones hammer down all around you!";
+    to_room = "$n raises $s arms and great hailstones hammer down all around!";
+    break;
+  case SPELL_FLAME_STRIKE:
+    to_char = "You call upon the heavens and columns of holy fire roar down!";
+    to_room = "$n calls upon the heavens and columns of holy fire roar down!";
+    break;
   }
 
   begin_rescue_action();
@@ -781,8 +805,11 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
 static int spell_hit_count(int spellnum)
 {
   switch (spellnum) {
+  case SPELL_SCORCHING_RAY:
   case SPELL_COLOR_SPRAY:
     return 3;
+  case SPELL_CHAIN_LIGHTNING:
+    return 5;
   }
   return 1;
 }
