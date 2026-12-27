@@ -2774,13 +2774,11 @@ Usage       : cast 'energy drain' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 13.
-Save        : Fortitude for half damage.
+Save        : None.
+Damage      : 5d6.
 
-This spell does not give much damage, but victims failing their
-saving throws will loose up to 40,000 XP points.  You will gain
-a quarter of this XP.
-
-Beware that this spell is evil.
+You tear the life out of your victim, and half of the damage you do comes back
+to you as hit points.
 #0
 ENTER
 
@@ -4857,10 +4855,12 @@ Usage       : cast 'magic missile' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 1.
-Save        : Reflex for half damage.
+Save        : None.
+Damage      : 1d4+1 for each missile.
 
-Causes a bolt of magical energy to be thrown from the casters hands at the
-victim.
+Missiles of magical energy fly from your hands and never miss.  You throw one
+missile at level 1, and one more at levels 6, 11, 16 and 21.  They all hit the
+same victim.
 #0
 MAGIC-USER WIZARD MAGE
 
@@ -8289,12 +8289,12 @@ SAVES SAVING-THROWS SAVING_ROLLS ROLLS FORTITUDE REFLEX WILL
    When a harmful spell is cast on you, the game rolls a 20-sided die and adds
 one of your three saving throws.  If the total is at least the difficulty of 
 the spell, you resist it.  A roll of 1 always fails, and a roll of 20 always 
-saves.  Damage spells still do half damage to someone who saves.
+saves.  Damage spells still do half damage to someone who saves.  Nothing can
+resist energy drain, magic missile or shocking grasp.
 
-   Fortitude   Constitution   Blindness, chill touch, energy drain, poison and
-                              shocking grasp
+   Fortitude   Constitution   Blindness, chill touch and poison
    Reflex      Dexterity      Burning hands, call lightning, earthquake, 
-                              fireball, lightning bolt and magic missile
+                              fireball and lightning bolt
    Will        Wisdom         Charm person, color spray, curse, dispel evil,
                               dispel good, harm, sleep and summon
 
@@ -8805,7 +8805,8 @@ Usage       : cast 'shocking grasp' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 7.
-Save        : Fortitude for half damage.
+Save        : None.
+Damage      : 5d6+5.
 
 This spell is more powerful than the burning hands spell.
 

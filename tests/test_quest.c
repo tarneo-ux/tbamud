@@ -892,6 +892,73 @@ static void test_earthquake_kills_captive_before_guard(void)
   assert_not_rescued(holder);
 }
 
+/* Cast a damage spell over and over at a monster with the best possible save,
+ * and check that every cast does between low and high damage. */
+static void assert_damage_without_save(struct char_data *caster, int level, int spellnum, int low, int high)
+{
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int i, before, dealt;
+
+  GET_SAVE(mob, SAVING_FORT) = GET_SAVE(mob, SAVING_REFLEX) = GET_SAVE(mob, SAVING_WILL) = 100;
+  for (i = 0; i < 300; i++) {
+    before = GET_HIT(mob);
+    mag_damage(level, caster, mob, spellnum, spell_save_type(spellnum));
+    dealt = before - GET_HIT(mob);
+    TEST_ASSERT_TRUE_MESSAGE(dealt >= low && dealt <= high, "damage out of range");
+  }
+}
+
+static void test_missiles_and_shocking_grasp_cannot_be_resisted(void)
+{
+  struct char_data *caster = new_player(CELL);
+
+  assert_damage_without_save(caster, 1, SPELL_MAGIC_MISSILE, 2, 5);
+  assert_damage_without_save(caster, 21, SPELL_MAGIC_MISSILE, 10, 25);
+  assert_damage_without_save(caster, 7, SPELL_SHOCKING_GRASP, 10, 35);
+}
+
+static void test_magic_missile_gains_a_missile_every_five_levels(void)
+{
+  TEST_ASSERT_EQUAL_INT(1, magic_missile_count(0));
+  TEST_ASSERT_EQUAL_INT(1, magic_missile_count(5));
+  TEST_ASSERT_EQUAL_INT(2, magic_missile_count(6));
+  TEST_ASSERT_EQUAL_INT(3, magic_missile_count(11));
+  TEST_ASSERT_EQUAL_INT(4, magic_missile_count(20));
+  TEST_ASSERT_EQUAL_INT(5, magic_missile_count(21));
+  TEST_ASSERT_EQUAL_INT(5, magic_missile_count(50));
+}
+
+static void test_energy_drain_heals_the_caster_for_half(void)
+{
+  struct char_data *caster = new_player(CELL);
+  struct char_data *mob = earthquake_target(GUARD, 1000);
+
+  GET_MAX_HIT(caster) = 500;
+  GET_HIT(caster) = 100;
+  mag_damage(13, caster, mob, SPELL_ENERGY_DRAIN, spell_save_type(SPELL_ENERGY_DRAIN));
+  TEST_ASSERT_TRUE(GET_HIT(mob) <= 995 && GET_HIT(mob) >= 970);
+  TEST_ASSERT_EQUAL_INT(100 + (1000 - GET_HIT(mob)) / 2, GET_HIT(caster));
+
+  GET_HIT(caster) = 499;  /* never above the maximum */
+  mag_damage(13, caster, mob, SPELL_ENERGY_DRAIN, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(500, GET_HIT(caster));
+}
+
+static void test_a_killing_energy_drain_heals_only_what_was_left(void)
+{
+  struct char_data *caster = new_player(CELL);
+  struct char_data *mob = earthquake_target(GUARD, 4);
+  int i;
+
+  GET_MAX_HIT(caster) = 500;
+  GET_HIT(caster) = 100;
+  /* A low roll can leave the victim dying instead of dead. */
+  for (i = 0; i < 10 && !DEAD(mob); i++)
+    mag_damage(13, caster, mob, SPELL_ENERGY_DRAIN, SAVING_NONE);
+  TEST_ASSERT_TRUE(DEAD(mob));
+  TEST_ASSERT_EQUAL_INT(102, GET_HIT(caster));
+}
+
 static void load_replacement_captive(struct char_data *victim)
 {
   if (GET_MOB_RNUM(victim) == CAPTIVE)
@@ -3122,6 +3189,10 @@ int main(void)
   RUN_TEST(test_healing_a_captive_during_a_guards_poison_death_finishes_the_rescue);
   RUN_TEST(test_a_pet_with_a_stale_combat_link_clears_pet_flag_after_nonlethal_hit);
   RUN_TEST(test_extra_mob_copies_do_not_advance_the_next_quest_stage);
+  RUN_TEST(test_missiles_and_shocking_grasp_cannot_be_resisted);
+  RUN_TEST(test_magic_missile_gains_a_missile_every_five_levels);
+  RUN_TEST(test_energy_drain_heals_the_caster_for_half);
+  RUN_TEST(test_a_killing_energy_drain_heals_only_what_was_left);
   RUN_TEST(test_multi_target_mob_find_stops_before_the_next_quest_stage);
   RUN_TEST(test_multi_target_mob_find_counts_available_copies_in_room);
   RUN_TEST(test_unchained_mob_find_completes_once_with_multiple_copies);

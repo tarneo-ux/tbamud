@@ -31,23 +31,23 @@ static void perform_mag_groups(int level, struct char_data *ch, struct char_data
 
 
 /* The saving throw that resists a spell, as in 3.5 where the spell allows one
- * there. Every stock damage spell allows a save for half, so the few that 3.5
- * gives none (magic missile, shocking grasp) have the closest fit. */
+ * there. */
 int spell_save_type(int spellnum)
 {
   switch (spellnum) {
+  case SPELL_ENERGY_DRAIN:
+  case SPELL_MAGIC_MISSILE:
+  case SPELL_SHOCKING_GRASP:
+    return SAVING_NONE;
   case SPELL_BURNING_HANDS:
   case SPELL_CALL_LIGHTNING:
   case SPELL_EARTHQUAKE:
   case SPELL_FIREBALL:
   case SPELL_LIGHTNING_BOLT:
-  case SPELL_MAGIC_MISSILE:
     return SAVING_REFLEX;
   case SPELL_BLINDNESS:
   case SPELL_CHILL_TOUCH:
-  case SPELL_ENERGY_DRAIN:
   case SPELL_POISON:
-  case SPELL_SHOCKING_GRASP:
     return SAVING_FORT;
   default:
     return SAVING_WILL;
@@ -262,13 +262,20 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0,
 }
 
 
+/* How many missiles a magic missile cast at the given level fires: one, and one
+ * more at levels 6, 11, 16 and 21. */
+int magic_missile_count(int level)
+{
+  return MAX(1, MIN(5, 1 + (level - 1) / 5));
+}
+
 /* Every spell that does damage comes through here.  This calculates the amount
  * of damage, adds in any modifiers, determines what the saves are, tests for
  * save and calls damage(). -1 = dead, otherwise the amount of damage done. */
 int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 		     int spellnum, int savetype)
 {
-  int dam = 0;
+  int dam = 0, dealt, hit_before, missiles;
 
   if (victim == NULL || ch == NULL)
     return (0);
@@ -276,6 +283,9 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   switch (spellnum) {
     /* Mostly mages */
   case SPELL_MAGIC_MISSILE:
+    missiles = magic_missile_count(level);
+    dam = dice(missiles, 4) + missiles;
+    break;
   case SPELL_CHILL_TOUCH:	/* chill touch also has an affect */
     if (IS_MAGIC_USER(ch))
       dam = dice(1, 8) + 1;
@@ -289,10 +299,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
       dam = dice(3, 6) + 3;
     break;
   case SPELL_SHOCKING_GRASP:
-    if (IS_MAGIC_USER(ch))
-      dam = dice(5, 8) + 5;
-    else
-      dam = dice(5, 6) + 5;
+    dam = dice(5, 6) + 5;
     break;
   case SPELL_LIGHTNING_BOLT:
     if (IS_MAGIC_USER(ch))
@@ -345,10 +352,7 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_ENERGY_DRAIN:
-    if (GET_LEVEL(victim) <= 2)
-      dam = 100;
-    else
-      dam = dice(1, 10);
+    dam = dice(5, 6);
     break;
 
     /* Area spells */
@@ -360,11 +364,26 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 
 
   /* divide damage by two if victim makes his saving throw */
-  if (mag_savingthrow(ch, victim, savetype, level))
+  if (savetype != SAVING_NONE && mag_savingthrow(ch, victim, savetype, level))
     dam /= 2;
 
   /* and finally, inflict the damage */
-  return (damage(ch, victim, dam, spellnum));
+  hit_before = GET_HIT(victim);
+  dealt = damage(ch, victim, dam, spellnum);
+
+  /* Energy drain gives the caster half of what it took, which is never more than
+   * the hit points the victim had left. A killing blow answers -1. */
+  if (spellnum == SPELL_ENERGY_DRAIN && ch != victim && !DEAD(ch) && GET_POS(ch) > POS_DEAD) {
+    int healed = MIN(dealt < 0 ? dam : dealt, MAX(0, hit_before)) / 2;
+
+    if (healed > 0 && GET_HIT(ch) < GET_MAX_HIT(ch)) {
+      GET_HIT(ch) = MIN(GET_MAX_HIT(ch), GET_HIT(ch) + healed);
+      update_pos(ch);
+      send_to_char(ch, "The stolen life flows into you.\r\n");
+    }
+  }
+
+  return (dealt);
 }
 
 
