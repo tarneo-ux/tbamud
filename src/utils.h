@@ -539,14 +539,41 @@ do                                                              \
 
 /** Experience points of ch. */
 #define GET_EXP(ch)	  ((ch)->points.exp)
+/** The 3.5 modifier for an ability score: 0 at 10, and 1 more every 2 points. */
+#define ABILITY_MOD(score)  ((score) / 2 - 5)
 /** Armor points of ch, before Dexterity: ten to a point of armor class, and
  * more is better. Use compute_armor_class() for the armor class itself. */
 #define GET_AC(ch)        ((ch)->points.armor)
-/** World, player and object files keep the stock tbaMUD armor scale, where
- * lower is better, so that zones and saves from other tbaMUDs still load.
- * These convert in both directions. @{ */
+/** World, player and object files keep the stock tbaMUD scales for armor and
+ * saving throws, where lower is better, so that zones and saves from other
+ * tbaMUDs still load. These convert in both directions. The apply modifier
+ * goes by the location in the file. @{ */
 #define FILE_ARMOR_POINTS(points)       (200 - (points))
-#define FILE_APPLY_MODIFIER(loc, mod)   ((loc) == APPLY_AC ? -(mod) : (mod))
+#define FILE_APPLY_MODIFIER(file_loc, mod) \
+  ((file_loc) == APPLY_AC || \
+   ((file_loc) >= FILE_APPLY_SAVING_PARA && (file_loc) <= FILE_APPLY_SAVING_SPELL) ? \
+   -(mod) : (mod))
+/** @} */
+/** Those files also number the five stock saving throws. Paralysis and
+ * petrification became Fortitude, breath became Reflex, and rods and spells
+ * became Will. @{ */
+#define FILE_APPLY_SAVING_PARA    20
+#define FILE_APPLY_SAVING_ROD     21
+#define FILE_APPLY_SAVING_PETRI   22
+#define FILE_APPLY_SAVING_BREATH  23
+#define FILE_APPLY_SAVING_SPELL   24
+/** The APPLY_ location for a location read from a file. */
+#define APPLY_FROM_FILE(file_loc) \
+  ((file_loc) == FILE_APPLY_SAVING_PARA   ? APPLY_SAVING_FORT : \
+   (file_loc) == FILE_APPLY_SAVING_PETRI  ? APPLY_SAVING_FORT : \
+   (file_loc) == FILE_APPLY_SAVING_BREATH ? APPLY_SAVING_REFLEX : \
+   (file_loc) == FILE_APPLY_SAVING_ROD    ? APPLY_SAVING_WILL : \
+   (file_loc) == FILE_APPLY_SAVING_SPELL  ? APPLY_SAVING_WILL : (file_loc))
+/** The location to write to a file for an APPLY_ location. */
+#define APPLY_TO_FILE(loc) \
+  ((loc) == APPLY_SAVING_FORT   ? FILE_APPLY_SAVING_PARA : \
+   (loc) == APPLY_SAVING_REFLEX ? FILE_APPLY_SAVING_BREATH : \
+   (loc) == APPLY_SAVING_WILL   ? FILE_APPLY_SAVING_SPELL : (loc))
 /** @} */
 /** Current hit points (health) of ch. */
 #define GET_HIT(ch)	  ((ch)->points.hit)

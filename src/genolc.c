@@ -1422,8 +1422,8 @@ static int export_save_objects(zone_rnum zrnum, const struct export_fmt *fmt)
 	if (obj->affected[i].modifier)
 	  fprintf(obj_file, "A\n"
 		            "%d %d\n",
-		  obj->affected[i].location,
-		  FILE_APPLY_MODIFIER(obj->affected[i].location, obj->affected[i].modifier));
+		  APPLY_TO_FILE(obj->affected[i].location),
+		  FILE_APPLY_MODIFIER(APPLY_TO_FILE(obj->affected[i].location), obj->affected[i].modifier));
     }
   }
 

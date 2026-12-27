@@ -149,11 +149,10 @@
 /* new attack types can be added here - up to TYPE_SUFFERING */
 #define TYPE_SUFFERING		     399
 
-#define SAVING_PARA   0
-#define SAVING_ROD    1
-#define SAVING_PETRI  2
-#define SAVING_BREATH 3
-#define SAVING_SPELL  4
+/* Saving throws */
+#define SAVING_FORT   0	/* Fortitude: toughness, from Constitution */
+#define SAVING_REFLEX 1	/* Reflex: dodging, from Dexterity */
+#define SAVING_WILL   2	/* Will: mental resistance, from Wisdom */
 
 /***
  **Possible Targets:
@@ -276,7 +275,11 @@ void init_spell_levels(void);
 const char *skill_name(int num);
 
 /* From magic.c */
-int mag_savingthrow(struct char_data *ch, int type, int modifier);
+int save_bonus(struct char_data *ch, int type);
+int spell_save_type(int spellnum);
+int spell_save_dc(struct char_data *ch, int level);
+bool save_roll_succeeds(int roll, int bonus, int dc);
+bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, int level);
 void affect_update(void);
 
 /* from spell_parser.c */

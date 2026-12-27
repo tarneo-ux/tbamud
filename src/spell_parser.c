@@ -202,21 +202,7 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
     send_to_char(caster, "This mob is protected.\r\n");
     return (0);
   }
-  /* determine the type of saving throw */
-  switch (casttype) {
-  case CAST_STAFF:
-  case CAST_SCROLL:
-  case CAST_POTION:
-  case CAST_WAND:
-    savetype = SAVING_ROD;
-    break;
-  case CAST_SPELL:
-    savetype = SAVING_SPELL;
-    break;
-  default:
-    savetype = SAVING_BREATH;
-    break;
-  }
+  savetype = spell_save_type(spellnum);
 
   if (IS_SET(SINFO.routines, MAG_DAMAGE))
     if (mag_damage(level, caster, cvict, spellnum, savetype) == -1)

@@ -1190,7 +1190,8 @@ break;
 
 So the spell does 7d8+7 damage. Simple enough. All checking for saving throws, 
 valid targets, proper mana reserves, etc. is all handled by the generic code with a 
-bit of definition for the code to operate by. 
+bit of definition for the code to operate by. Which saving throw a spell allows is 
+set in spell_save_type(). 
 
 The code fragment in the template sections can use any information about the 
 caster, target, or environment that it chooses to modify the damage, success, or 
@@ -1208,9 +1209,17 @@ af[0].location = APPLY_HITROLL;
 af[0].modifier = 2; 
 af[0].duration = 6; 
 
-af[1].location = APPLY_SAVING_SPELL; 
-af[1].modifier = -1; 
+af[1].location = APPLY_SAVING_FORT; 
+af[1].modifier = 1; 
 af[1].duration = 6; 
+
+af[2].location = APPLY_SAVING_REFLEX; 
+af[2].modifier = 1; 
+af[2].duration = 6; 
+
+af[3].location = APPLY_SAVING_WILL; 
+af[3].modifier = 1; 
+af[3].duration = 6; 
 
 accum_duration = TRUE; 
 to_vict = "You feel righteous."; 
@@ -1448,7 +1457,7 @@ classes, so only a few items of note:
 
 1. The letters used in parse_class() must be unique and should correspond to the 
 highlighted characters in the ’class_menu’ variable. 
-2. Lower saving throw values are better. 
+2. Higher base_save_bonus() values are better. 
 3. Higher base_attack_bonus() values are better. 
 
 3.6 Adding Levels 
@@ -1460,8 +1469,8 @@ remember: adjusting the secondary tables to match your new levels, making over 1
 levels requires some additional modifications, and to readjust the mobiles 
 afterward. 
 
-The secondary functions that rely on levels directly are: saving_throws, 
-backstab_mult, level_exp, title_male, and title_female. These must be changed to 
+The secondary functions that rely on levels directly are: backstab_mult, 
+level_exp, title_male, and title_female. These must be changed to 
 correctly cover the entire range of new levels for the MUD. If not, the missing 
 levels will have incomplete data and may act in unexpected ways. Fortunately, 
 you’ll receive error messages in the logs if such an event happens. 

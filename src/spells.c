@@ -144,7 +144,7 @@ ASPELL(spell_summon)
   }
 
   if (MOB_FLAGGED(victim, MOB_NOSUMMON) ||
-      (IS_NPC(victim) && mag_savingthrow(victim, SAVING_SPELL, 0))) {
+      (IS_NPC(victim) && mag_savingthrow(ch, victim, spell_save_type(SPELL_SUMMON), level))) {
     send_to_char(ch, "%s", SUMMON_FAIL);
     return;
   }
@@ -272,7 +272,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You fail - shouldn't be doing it anyway.\r\n");
   else if (circle_follow(victim, ch))
     send_to_char(ch, "Sorry, following in circles is not allowed.\r\n");
-  else if (mag_savingthrow(victim, SAVING_PARA, 0))
+  else if (mag_savingthrow(ch, victim, spell_save_type(SPELL_CHARM), level))
     send_to_char(ch, "Your victim resists!\r\n");
   else {
     if (victim->master)
@@ -378,6 +378,8 @@ ASPELL(spell_identify)
     send_to_char(ch, "Level: %d, Hits: %d, Mana: %d\r\n", GET_LEVEL(victim), GET_HIT(victim), GET_MANA(victim));
     send_to_char(ch, "AC: %d, Attack bonus: %+d, Damage bonus: %+d\r\n", compute_armor_class(victim), attack_bonus(victim),
 	damage_bonus(victim));
+    send_to_char(ch, "Saving throws: Fortitude %+d, Reflex %+d, Will %+d\r\n", save_bonus(victim, SAVING_FORT),
+	save_bonus(victim, SAVING_REFLEX), save_bonus(victim, SAVING_WILL));
     send_to_char(ch, "Str: %d/%d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
 	GET_STR(victim), GET_ADD(victim), GET_INT(victim),
 	GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_CHA(victim));

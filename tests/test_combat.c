@@ -1,6 +1,7 @@
 /**
  * @file test_combat.c
- * Unit tests for the attack roll and damage in src/fight.c.
+ * Unit tests for the attack roll and damage in src/fight.c and the saving
+ * throws in src/magic.c.
  */
 
 #include "unity.h"
@@ -12,6 +13,7 @@
 #include "class.h"
 #include "fight.h"
 #include "constants.h"
+#include "spells.h"
 
 extern FILE *logfile;
 
@@ -155,6 +157,64 @@ void test_unknown_critical_type_is_the_plain_one(void)
     TEST_ASSERT_EQUAL_STRING("20/x2", weapon_crit_type(&weapon)->name);
 }
 
+void test_player_save_bonus(void)
+{
+    GET_LEVEL(&ch) = 10;
+    ch.aff_abils.con = 14;
+    ch.aff_abils.dex = 9;
+    ch.aff_abils.wis = 11;
+    GET_SAVE(&ch, SAVING_WILL) = 2;
+    TEST_ASSERT_EQUAL_INT(7 + 2, save_bonus(&ch, SAVING_FORT));
+    TEST_ASSERT_EQUAL_INT(4 - 1, save_bonus(&ch, SAVING_REFLEX));
+    TEST_ASSERT_EQUAL_INT(4 + 2, save_bonus(&ch, SAVING_WILL));
+}
+
+void test_monster_saves_are_half_its_level(void)
+{
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    GET_LEVEL(&ch) = 30;
+    ch.aff_abils.con = ch.aff_abils.wis = 11;
+    TEST_ASSERT_EQUAL_INT(15, save_bonus(&ch, SAVING_FORT));
+    TEST_ASSERT_EQUAL_INT(15, save_bonus(&ch, SAVING_REFLEX));
+    TEST_ASSERT_EQUAL_INT(15, save_bonus(&ch, SAVING_WILL));
+}
+
+void test_spell_difficulty_uses_the_casting_ability(void)
+{
+    ch.aff_abils.intel = 16;
+    ch.aff_abils.wis = 12;
+    GET_CLASS(&ch) = CLASS_MAGIC_USER;
+    TEST_ASSERT_EQUAL_INT(10 + 5 + 3, spell_save_dc(&ch, 10));
+    GET_CLASS(&ch) = CLASS_CLERIC;
+    TEST_ASSERT_EQUAL_INT(10 + 5 + 1, spell_save_dc(&ch, 10));
+    GET_CLASS(&ch) = CLASS_WARRIOR;
+    TEST_ASSERT_EQUAL_INT(10 + 5 + 3, spell_save_dc(&ch, 10));
+}
+
+void test_save_succeeds_on_reaching_the_difficulty(void)
+{
+    TEST_ASSERT_FALSE(save_roll_succeeds(9, 5, 15));
+    TEST_ASSERT_TRUE(save_roll_succeeds(10, 5, 15));
+    TEST_ASSERT_FALSE(save_roll_succeeds(1, 100, 10));
+    TEST_ASSERT_TRUE(save_roll_succeeds(20, 0, 100));
+}
+
+/* World and player files keep the five stock saves, where lower is better. */
+void test_file_applies_convert_to_the_three_saves(void)
+{
+    int loc;
+
+    TEST_ASSERT_EQUAL_INT(APPLY_SAVING_FORT, APPLY_FROM_FILE(20));
+    TEST_ASSERT_EQUAL_INT(APPLY_SAVING_WILL, APPLY_FROM_FILE(21));
+    TEST_ASSERT_EQUAL_INT(APPLY_SAVING_FORT, APPLY_FROM_FILE(22));
+    TEST_ASSERT_EQUAL_INT(APPLY_SAVING_REFLEX, APPLY_FROM_FILE(23));
+    TEST_ASSERT_EQUAL_INT(APPLY_SAVING_WILL, APPLY_FROM_FILE(24));
+    for (loc = 0; loc < NUM_APPLIES; loc++)
+        TEST_ASSERT_EQUAL_INT(loc, APPLY_FROM_FILE(APPLY_TO_FILE(loc)));
+    TEST_ASSERT_EQUAL_INT(2, FILE_APPLY_MODIFIER(24, -2));
+    TEST_ASSERT_EQUAL_INT(2, FILE_APPLY_MODIFIER(APPLY_DAMROLL, 2));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -171,5 +231,10 @@ int main(void)
     RUN_TEST(test_damage_dice);
     RUN_TEST(test_critical_type_comes_from_the_weapon);
     RUN_TEST(test_unknown_critical_type_is_the_plain_one);
+    RUN_TEST(test_player_save_bonus);
+    RUN_TEST(test_monster_saves_are_half_its_level);
+    RUN_TEST(test_spell_difficulty_uses_the_casting_ability);
+    RUN_TEST(test_save_succeeds_on_reaching_the_difficulty);
+    RUN_TEST(test_file_applies_convert_to_the_three_saves);
     return UNITY_END();
 }

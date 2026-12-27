@@ -506,15 +506,19 @@ int load_char(const char *name, struct char_data *ch)
   else if (!strcmp(tag, "ScrW"))  GET_SCREEN_WIDTH(ch) = atoi(line);
 	else if (!strcmp(tag, "Skil"))	load_skills(fl, ch);
 	else if (!strcmp(tag, "Str "))	load_HMVS(ch, line, LOAD_STRENGTH);
+	else if (!strcmp(tag, "SvFo"))	GET_SAVE(ch, SAVING_FORT)	= atoi(line);
+	else if (!strcmp(tag, "SvRe"))	GET_SAVE(ch, SAVING_REFLEX)	= atoi(line);
+	else if (!strcmp(tag, "SvWi"))	GET_SAVE(ch, SAVING_WILL)	= atoi(line);
 	break;
 
       case 'T':
 	     if (!strcmp(tag, "Thir"))	GET_COND(ch, THIRST)	= atoi(line);
-	else if (!strcmp(tag, "Thr1"))	GET_SAVE(ch, 0)		= atoi(line);
-	else if (!strcmp(tag, "Thr2"))	GET_SAVE(ch, 1)		= atoi(line);
-	else if (!strcmp(tag, "Thr3"))	GET_SAVE(ch, 2)		= atoi(line);
-	else if (!strcmp(tag, "Thr4"))	GET_SAVE(ch, 3)		= atoi(line);
-	else if (!strcmp(tag, "Thr5"))	GET_SAVE(ch, 4)		= atoi(line);
+	else if (!strcmp(tag, "Thr1"))	GET_SAVE(ch, SAVING_FORT)	-= atoi(line);
+	/* Thr1 to Thr5 are the stock saves, where lower is better. */
+	else if (!strcmp(tag, "Thr2"))	GET_SAVE(ch, SAVING_WILL)	-= atoi(line);
+	else if (!strcmp(tag, "Thr3"))	GET_SAVE(ch, SAVING_FORT)	-= atoi(line);
+	else if (!strcmp(tag, "Thr4"))	GET_SAVE(ch, SAVING_REFLEX)	-= atoi(line);
+	else if (!strcmp(tag, "Thr5"))	GET_SAVE(ch, SAVING_WILL)	-= atoi(line);
 	else if (!strcmp(tag, "Titl"))	GET_TITLE(ch)		= strdup(line);
         else if (!strcmp(tag, "Trig") && CONFIG_SCRIPT_PLAYERS) {
           if ((t_rnum = real_trigger(atoi(line))) != NOTHING) {
@@ -761,11 +765,9 @@ void save_char(struct char_data * ch)
   sprintascii(bits4, PRF_FLAGS(ch)[3]);
   fprintf(fl, "Pref: %s %s %s %s\n", bits, bits2, bits3, bits4);
 
- if (GET_SAVE(ch, 0)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr1: %d\n", GET_SAVE(ch, 0));
-  if (GET_SAVE(ch, 1)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr2: %d\n", GET_SAVE(ch, 1));
-  if (GET_SAVE(ch, 2)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr3: %d\n", GET_SAVE(ch, 2));
-  if (GET_SAVE(ch, 3)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr4: %d\n", GET_SAVE(ch, 3));
-  if (GET_SAVE(ch, 4)	   != PFDEF_SAVETHROW)	fprintf(fl, "Thr5: %d\n", GET_SAVE(ch, 4));
+  if (GET_SAVE(ch, SAVING_FORT)	   != PFDEF_SAVETHROW)	fprintf(fl, "SvFo: %d\n", GET_SAVE(ch, SAVING_FORT));
+  if (GET_SAVE(ch, SAVING_REFLEX)  != PFDEF_SAVETHROW)	fprintf(fl, "SvRe: %d\n", GET_SAVE(ch, SAVING_REFLEX));
+  if (GET_SAVE(ch, SAVING_WILL)	   != PFDEF_SAVETHROW)	fprintf(fl, "SvWi: %d\n", GET_SAVE(ch, SAVING_WILL));
 
   if (GET_WIMP_LEV(ch)	   != PFDEF_WIMPLEV)	fprintf(fl, "Wimp: %d\n", GET_WIMP_LEV(ch));
   if (GET_FREEZE_LEV(ch)   != PFDEF_FREEZELEV)	fprintf(fl, "Frez: %d\n", GET_FREEZE_LEV(ch));
@@ -833,7 +835,7 @@ void save_char(struct char_data * ch)
       aff = &tmp_aff[i];
       if (aff->spell)
 		fprintf(fl, "%d %d %d %d %d %d %d %d\n", aff->spell, aff->duration,
-          FILE_APPLY_MODIFIER(aff->location, aff->modifier), aff->location, aff->bitvector[0], aff->bitvector[1], aff->bitvector[2], aff->bitvector[3]);
+          FILE_APPLY_MODIFIER(APPLY_TO_FILE(aff->location), aff->modifier), APPLY_TO_FILE(aff->location), aff->bitvector[0], aff->bitvector[1], aff->bitvector[2], aff->bitvector[3]);
     }
     fprintf(fl, "0 0 0 0 0 0 0 0\n");
   }
@@ -1032,7 +1034,7 @@ static void load_affects(FILE *fl, struct char_data *ch)
       af.spell = num;
       af.duration = num2;
       af.modifier = FILE_APPLY_MODIFIER(num4, num3);
-      af.location = num4;
+      af.location = APPLY_FROM_FILE(num4);
       if (n_vars == 8) {              /* New 128-bit version */
           af.bitvector[0] =  num5;
           af.bitvector[1] =  num6;

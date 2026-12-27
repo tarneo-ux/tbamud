@@ -1007,40 +1007,26 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           }
           break;
         case 's':
-          if (!str_cmp(field, "saving_breath")) {
+          if (!str_cmp(field, "saving_fort")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_BREATH) += addition;
+              GET_SAVE(c, SAVING_FORT) += addition;
             }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_BREATH));
+            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_FORT));
           }
-          else if (!str_cmp(field, "saving_para")) {
+          else if (!str_cmp(field, "saving_reflex")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_PARA) += addition;
+              GET_SAVE(c, SAVING_REFLEX) += addition;
             }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_PARA));
+            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_REFLEX));
           }
-          else if (!str_cmp(field, "saving_petri")) {
+          else if (!str_cmp(field, "saving_will")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_PETRI) += addition;
+              GET_SAVE(c, SAVING_WILL) += addition;
             }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_PETRI));
-          }
-          else if (!str_cmp(field, "saving_rod")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_ROD) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_ROD));
-          }
-          else if (!str_cmp(field, "saving_spell")) {
-            if (subfield && *subfield) {
-              int addition = atoi(subfield);
-              GET_SAVE(c, SAVING_SPELL) += addition;
-            }
-            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_SPELL));
+            snprintf(str, slen, "%d", GET_SAVE(c, SAVING_WILL));
           }
           else if (!str_cmp(field, "sex"))
             snprintf(str, slen, "%s", genders[(int)GET_SEX(c)]);
