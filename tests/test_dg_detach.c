@@ -489,6 +489,13 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
   return 0;
 }
 
+int mag_multi(int level, struct char_data *ch, struct char_data *victim,
+              int spellnum, int savetype)
+{
+  (void)level; (void)ch; (void)victim; (void)spellnum; (void)savetype;
+  return 0;
+}
+
 void mag_affects(int level, struct char_data *ch, struct char_data *victim,
                  int spellnum, int savetype)
 { (void)level; (void)ch; (void)victim; (void)spellnum; (void)savetype; }

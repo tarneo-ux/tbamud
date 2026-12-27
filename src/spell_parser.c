@@ -241,6 +241,10 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
     if (mag_damage(level, caster, cvict, spellnum, savetype) == -1)
       return (-1); /* Successful and target died, don't cast again. */
 
+  if (IS_SET(SINFO.routines, MAG_MULTI))
+    if (mag_multi(level, caster, cvict, spellnum, savetype) == -1)
+      return (-1);
+
   if (IS_SET(SINFO.routines, MAG_AFFECTS))
     mag_affects(level, caster, cvict, spellnum, savetype);
 
@@ -370,6 +374,9 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
        * once. Any other spell is cast on everyone here in turn. */
       if (HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, 3), MAG_MASSES | MAG_AREAS)) {
         call_magic(ch, NULL, NULL, GET_OBJ_VAL(obj, 3), k, CAST_STAFF);
+      } else if (HAS_SPELL_ROUTINE(GET_OBJ_VAL(obj, 3), MAG_MULTI)) {
+        /* A multitarget spell is also cast once, at whoever ch is fighting. */
+        call_magic(ch, FIGHTING(ch), NULL, GET_OBJ_VAL(obj, 3), k, CAST_STAFF);
       } else {
         for (tch = world[IN_ROOM(ch)].people; tch; tch = next_tch) {
           next_tch = tch->next_in_room;
@@ -853,8 +860,8 @@ void mag_assign_spells(void) {
   spello(SPELL_CLONE, "clone", 80, 65, 5, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_SUMMONS, NULL);
 
-  spello(SPELL_COLOR_SPRAY, "color spray", 30, 15, 3, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+  spello(SPELL_COLOR_SPRAY, "color spray", 40, 25, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MULTI, NULL);
 
   spello(SPELL_CONTROL_WEATHER, "control weather", 75, 25, 5, POS_STANDING,
   TAR_IGNORE, FALSE, MAG_MANUAL, NULL);

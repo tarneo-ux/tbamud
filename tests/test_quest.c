@@ -989,6 +989,122 @@ static void test_a_staff_casts_an_area_spell_once(void)
   free(staff);
 }
 
+/* Each hit of color spray does 4d6, 14 on average. The first two tests repeat the
+ * spell 100 times and tell the number of hits from the total. */
+static void test_color_spray_hits_a_lone_monster_three_times(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int i;
+
+  for (i = 0; i < 100; i++)
+    TEST_ASSERT_EQUAL_INT(0, mag_multi(11, caster, mob, SPELL_COLOR_SPRAY, SAVING_NONE));
+  /* 300 hits average 4200, with a standard deviation of about 59. */
+  TEST_ASSERT_INT_WITHIN(400, 4200, hurt(mob));
+}
+
+static void test_color_spray_gives_the_extra_hit_to_the_target(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *target = earthquake_target(GUARD, 30000);
+  struct char_data *other = earthquake_target(GUARD, 30000);
+  int i;
+
+  set_fighting(other, caster);
+  for (i = 0; i < 100; i++)
+    mag_multi(11, caster, target, SPELL_COLOR_SPRAY, SAVING_NONE);
+  TEST_ASSERT_INT_WITHIN(400, 2800, hurt(target));
+  TEST_ASSERT_INT_WITHIN(300, 1400, hurt(other));
+}
+
+static void test_color_spray_spares_everyone_outside_the_fight(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *stranger = sturdy_player();
+  struct char_data *pet = new_pet(caster, CELL);
+  struct char_data *target = earthquake_target(GUARD, 1000);
+  struct char_data *idle = earthquake_target(GUARD, 1000);
+  struct char_data *elsewhere = earthquake_target(GUARD, 1000);
+
+  GET_HIT(pet) = GET_MAX_HIT(pet) = 1000;
+  set_fighting(elsewhere, stranger);
+  mag_multi(11, caster, target, SPELL_COLOR_SPRAY, SAVING_NONE);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(target));
+  TEST_ASSERT_EQUAL_INT(0, hurt(idle));
+  TEST_ASSERT_EQUAL_INT(0, hurt(elsewhere));
+  TEST_ASSERT_EQUAL_INT(0, hurt(stranger));
+  TEST_ASSERT_EQUAL_INT(0, hurt(pet));
+  TEST_ASSERT_EQUAL_INT(0, hurt(caster));
+}
+
+static void test_color_spray_reaches_monsters_fighting_the_group(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *friend = sturdy_player();
+  struct char_data *pet = new_pet(friend, CELL);
+  struct char_data *target = earthquake_target(GUARD, 1000);
+  struct char_data *on_friend = earthquake_target(GUARD, 1000);
+  struct char_data *on_pet = earthquake_target(GUARD, 1000);
+
+  join_group(friend, create_group(caster));
+  set_fighting(on_friend, friend);
+  set_fighting(on_pet, pet);
+  mag_multi(11, caster, target, SPELL_COLOR_SPRAY, SAVING_NONE);
+  TEST_ASSERT_TRUE(hurt(target) >= 4 && hurt(target) <= 24);
+  TEST_ASSERT_TRUE(hurt(on_friend) >= 4 && hurt(on_friend) <= 24);
+  TEST_ASSERT_TRUE(hurt(on_pet) >= 4 && hurt(on_pet) <= 24);
+}
+
+static void test_color_spray_moves_on_when_the_target_dies(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *target = earthquake_target(GUARD, 1);
+  struct char_data *other = earthquake_target(GUARD, 1000);
+
+  set_fighting(other, caster);
+  TEST_ASSERT_EQUAL_INT(-1, mag_multi(11, caster, target, SPELL_COLOR_SPRAY, SAVING_NONE));
+  TEST_ASSERT_TRUE(DEAD(target));
+  /* Both hits that were left. */
+  TEST_ASSERT_TRUE(hurt(other) >= 8 && hurt(other) <= 48);
+}
+
+static void test_a_monsters_color_spray_hits_only_players_fighting_it(void)
+{
+  struct char_data *caster = earthquake_target(GUARD, 1000);
+  struct char_data *ally = earthquake_target(GUARD, 1000);
+  struct char_data *target = sturdy_player();
+  struct char_data *attacker = sturdy_player();
+  struct char_data *bystander = sturdy_player();
+
+  set_fighting(attacker, caster);
+  mag_multi(11, caster, target, SPELL_COLOR_SPRAY, SAVING_NONE);
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(target));
+  TEST_ASSERT_GREATER_THAN_INT(0, hurt(attacker));
+  TEST_ASSERT_EQUAL_INT(0, hurt(bystander));
+  TEST_ASSERT_EQUAL_INT(0, hurt(ally));
+}
+
+static void test_a_staff_casts_a_multitarget_spell_once(void)
+{
+  struct char_data *holder = sturdy_player();
+  struct char_data *enemy = earthquake_target(GUARD, 1000);
+  struct char_data *idle = earthquake_target(GUARD, 1000);
+  struct obj_data *staff = calloc(1, sizeof(*staff));
+  char target[] = "";
+
+  TEST_ASSERT_NOT_NULL(staff);
+  set_fighting(enemy, holder);
+  spell_info[SPELL_COLOR_SPRAY].routines = MAG_MULTI;
+  GET_OBJ_TYPE(staff) = ITEM_STAFF;
+  GET_OBJ_VAL(staff, 0) = 11;
+  GET_OBJ_VAL(staff, 1) = GET_OBJ_VAL(staff, 2) = 2;
+  GET_OBJ_VAL(staff, 3) = SPELL_COLOR_SPRAY;
+  mag_objectmagic(holder, staff, target);
+  TEST_ASSERT_TRUE(hurt(enemy) >= 6 && hurt(enemy) <= 72);
+  TEST_ASSERT_EQUAL_INT(0, hurt(idle));
+  free(staff);
+}
+
 /* Cast a damage spell over and over at a monster with the best possible save,
  * and check that every cast does between low and high damage. */
 static void assert_damage_without_save(struct char_data *caster, int level, int spellnum, int low, int high)
@@ -3291,6 +3407,13 @@ int main(void)
   RUN_TEST(test_a_pets_fireball_is_on_the_players_side);
   RUN_TEST(test_fireball_damage_stops_growing_at_level_ten);
   RUN_TEST(test_a_staff_casts_an_area_spell_once);
+  RUN_TEST(test_color_spray_hits_a_lone_monster_three_times);
+  RUN_TEST(test_color_spray_gives_the_extra_hit_to_the_target);
+  RUN_TEST(test_color_spray_spares_everyone_outside_the_fight);
+  RUN_TEST(test_color_spray_reaches_monsters_fighting_the_group);
+  RUN_TEST(test_color_spray_moves_on_when_the_target_dies);
+  RUN_TEST(test_a_monsters_color_spray_hits_only_players_fighting_it);
+  RUN_TEST(test_a_staff_casts_a_multitarget_spell_once);
   RUN_TEST(test_missiles_and_shocking_grasp_cannot_be_resisted);
   RUN_TEST(test_magic_missile_gains_a_missile_every_five_levels);
   RUN_TEST(test_energy_drain_heals_the_caster_for_half);
