@@ -92,6 +92,12 @@ static int rest_share(int pos, int max)
  * of view, the only difference the removal of these functions will make is
  * that a character's age will now only affect the HMV gain per tick, and _not_
  * the HMV maximums. */
+/* By venom, or by too many potions. */
+static bool is_poisoned(struct char_data *ch)
+{
+  return AFF_FLAGGED(ch, AFF_POISON) || affected_by_spell(ch, SPELL_POTION_POISON);
+}
+
 /* manapoint gain pr. game hour */
 int mana_gain(struct char_data *ch)
 {
@@ -131,7 +137,7 @@ int mana_gain(struct char_data *ch)
       gain /= 4;
   }
 
-  if (AFF_FLAGGED(ch, AFF_POISON))
+  if (is_poisoned(ch))
     gain /= 4;
 
   return (gain);
@@ -164,7 +170,7 @@ int psp_gain(struct char_data *ch)
 
   if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
     gain /= 4;
-  if (AFF_FLAGGED(ch, AFF_POISON))
+  if (is_poisoned(ch))
     gain /= 4;
 
   return gain;
@@ -210,7 +216,7 @@ int hit_gain(struct char_data *ch)
   if (!IS_NPC(ch) && ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0)))
     gain /= 4;
 
-  if (AFF_FLAGGED(ch, AFF_POISON))
+  if (is_poisoned(ch))
     gain /= 4;
 
   return (gain);

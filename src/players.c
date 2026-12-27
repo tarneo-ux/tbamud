@@ -26,6 +26,7 @@
 #include "class.h"
 #include "feats.h"
 #include "craft.h"
+#include "potion.h"
 #include "psionics.h"
 
 #define LOAD_HIT	0
@@ -44,6 +45,8 @@ static void load_affects(FILE *fl, struct char_data *ch);
 static void load_skills(FILE *fl, struct char_data *ch);
 static void load_feats(FILE *fl, struct char_data *ch);
 static void load_craft(const char *line, struct char_data *ch);
+static void save_potions(FILE *fl, struct char_data *ch);
+static void load_potions(const char *line, struct char_data *ch);
 static void update_old_character(struct char_data *ch);
 static void load_quests(FILE *fl, struct char_data *ch);
 static void load_HMVS(struct char_data *ch, const char *line, int mode);
@@ -539,6 +542,7 @@ int load_char(const char *name, struct char_data *ch)
 	else if (!strcmp(tag, "Plyd"))	ch->player.time.played	= atoi(line);
 	else if (!strcmp(tag, "PfIn"))	POOFIN(ch)		= strdup(line);
 	else if (!strcmp(tag, "PfOt"))	POOFOUT(ch)		= strdup(line);
+	else if (!strcmp(tag, "Potn"))	load_potions(line, ch);
 	else if (!strcmp(tag, "Psp "))	load_HMVS(ch, line, LOAD_PSP);
         else if (!strcmp(tag, "Pref")) {
           if (sscanf(line, FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT " " FLAG_FIELD_FMT, f1, f2, f3, f4) == 4) {
@@ -926,6 +930,7 @@ void save_char(struct char_data * ch)
   for (i = 0; i < NUM_CRAFTS; i++)
     if (GET_CRAFT_RANK(ch, i) || GET_CRAFT_PROGRESS(ch, i))
       fprintf(fl, "Crft: %d %d %d\n", i, GET_CRAFT_RANK(ch, i), GET_CRAFT_PROGRESS(ch, i));
+  save_potions(fl, ch);
   if (GET_REMORTS(ch) != PFDEF_REMORTS)
     fprintf(fl, "Rmrt: %d\n", GET_REMORTS(ch));
   for (i = 1; i < NUM_FEATS && !GET_FEAT(ch, i); i++)
@@ -1206,6 +1211,47 @@ static void load_craft(const char *line, struct char_data *ch)
   }
   GET_CRAFT_RANK(ch, craft) = MAX(0, MIN(rank, MAX_CRAFT_RANK));
   GET_CRAFT_PROGRESS(ch, craft) = MAX(0, MIN(progress, 1000));
+}
+
+/* The healing and mana potions that still count: when this was saved, and how
+ * many seconds before that each was drunk. */
+static void save_potions(FILE *fl, struct char_data *ch)
+{
+  time_t now = time(0);
+  int i;
+
+  if (!recent_potions(ch))
+    return;
+
+  fprintf(fl, "Potn: %ld", (long)now);
+  for (i = 0; i < POTION_MEMORY; i++)
+    if (GET_POTION_TIME(ch, i) && now - GET_POTION_TIME(ch, i) < SECS_PER_MUD_HOUR)
+      fprintf(fl, " %ld", (long)(now - GET_POTION_TIME(ch, i)));
+  fprintf(fl, "\n");
+}
+
+/* Time stands still for them while ch is away, so that nobody logs out to
+ * settle their stomach. Only a long absence does that. */
+static void load_potions(const char *line, struct char_data *ch)
+{
+  time_t now = time(0);
+  long saved, age;
+  int i, used;
+
+  if (sscanf(line, "%ld%n", &saved, &used) != 1) {
+    log("SYSERR: load_potions: bad line '%s' in %s's pfile", line,
+        GET_NAME(ch) ? GET_NAME(ch) : "a player");
+    return;
+  }
+  if (now - saved > POTION_LOGOUT_SECS)
+    return;
+
+  for (i = 0; i < POTION_MEMORY; i++) {
+    line += used;
+    if (sscanf(line, "%ld%n", &age, &used) != 1)
+      break;
+    GET_POTION_TIME(ch, i) = now - MAX(0, age);
+  }
 }
 
 static void load_feats(FILE *fl, struct char_data *ch)

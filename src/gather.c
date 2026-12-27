@@ -56,7 +56,7 @@ static const struct {
     "$n swings a pick at $p until nothing is left of it.",
     CRAFT_SMITHING },
   { ROOM_HERB, { SECT_FIELD, SECT_FOREST }, PATCH_VNUM, MATERIAL_HERB, "sickle", "Gathering",
-    "You need a sickle to gather herbs. The general store in Midgaard sells them.\r\n",
+    "You need a sickle to gather herbs. The alchemist by the west gate of Midgaard sells them.\r\n",
     "You see no herbs worth gathering here.\r\n",
     "You crush most of the herbs as you cut them.\r\n",
     "$n cuts $p down to the roots.",

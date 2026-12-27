@@ -317,7 +317,8 @@ A piece of small bone lies here.~
 1 5 0 0 0
 E
 bone piece small~
-It is dry and clean. A smith could shape it into studs and buckles.
+It is dry and clean. A smith could shape it into studs and buckles, and an
+alchemist could grind it up.
 ~
 #1051
 bone piece sturdy~
@@ -367,6 +368,119 @@ E
 bone piece elder~
 It is dry and clean. A smith could shape it into studs and buckles.
 ~
+#1060
+potion healing yarrow~
+a yarrow potion of healing~
+A yarrow potion of healing has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+10 16 16 16
+1 100 0 0 0
+E
+potion healing yarrow~
+It is pale green, with flecks of yarrow in it. It closes small wounds.
+~
+#1061
+potion healing feverfew~
+a feverfew potion of healing~
+A feverfew potion of healing has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+20 15 15 -1
+1 200 0 0 0
+E
+potion healing feverfew~
+It is a deep, clear green, and smells of feverfew. It closes bad wounds.
+~
+#1066
+potion mana feverfew~
+a feverfew potion of mana~
+A feverfew potion of mana has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+20 60 -1 -1
+1 200 0 0 0
+E
+potion mana feverfew~
+It is blue as evening, and the light in it moves by itself. It brings back
+some of the magic you have spent.
+~
+#1070
+flask oil tempering yarrow~
+a flask of yarrow tempering oil~
+A flask of yarrow tempering oil has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+1 100 0 0 0
+E
+flask oil tempering yarrow~
+A smith who quenches hot metal in this has a better chance of making something
+good of it. It suits copper and rough hide. FORGE LONG SWORD WITH OIL uses it.
+~
+#1071
+flask oil tempering feverfew~
+a flask of feverfew tempering oil~
+A flask of feverfew tempering oil has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+1 200 0 0 0
+E
+flask oil tempering feverfew~
+A smith who quenches hot metal in this has a better chance of making something
+good of it. It suits iron and thick hide. FORGE LONG SWORD WITH OIL uses it.
+~
+#1080
+potion antidote yarrow~
+a yarrow antidote~
+A yarrow antidote has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+10 43 -1 -1
+1 100 0 0 0
+E
+potion antidote yarrow~
+It is black and bitter. It drives out poison, and settles a stomach that has
+had too many potions.
+~
+#1081
+potion see invisible yarrow~
+a yarrow potion of see invisible~
+A yarrow potion of see invisible has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+10 19 -1 -1
+1 100 0 0 0
+E
+potion see invisible yarrow~
+It is so clear that the vial looks empty. It shows you what is hidden from
+plain sight.
+~
+#1082
+potion cure blindness feverfew~
+a feverfew potion of cure blindness~
+A feverfew potion of cure blindness has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+20 14 -1 -1
+1 200 0 0 0
+E
+potion cure blindness feverfew~
+It is milky white, and cool to the touch. It brings back lost sight.
+~
+#1083
+potion strength feverfew~
+a feverfew potion of strength~
+A feverfew potion of strength has been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+20 39 -1 -1
+1 200 0 0 0
+E
+potion strength feverfew~
+It is thick, red and warm. It lends you strength for a while.
+~
 #1090
 pick pickaxe mining~
 a mining pick~
@@ -405,5 +519,17 @@ E
 knife skinning~
 The blade is short, broad and curved. HARVEST with it when you have brought
 down an animal.
+~
+#1093
+vial empty~
+an empty vial~
+An empty glass vial has been left here.~
+~
+12 0 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+1 5 0 0 0
+E
+vial empty~
+It is small, plain and clean. An alchemist needs one for every BREW.
 ~
 $~

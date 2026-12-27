@@ -90,8 +90,9 @@
 #define ROOM_ORE           17   /**< Veins of ore turn up here */
 #define ROOM_HERB          18   /**< Herbs grow here */
 #define ROOM_FORGE         19   /**< Smiths can work here */
+#define ROOM_LAB           20   /**< Alchemists can work here */
 /** The total number of Room Flags */
-#define NUM_ROOM_FLAGS    20
+#define NUM_ROOM_FLAGS    21
 
 /* Zone info: Used in zone_data.zone_flags */
 #define ZONE_CLOSED       0  /**< Zone is closed - players cannot enter */
@@ -1066,6 +1067,9 @@ struct player_special_data_saved
   time_t   lastnews;            /**< Last time player read news */
 };
 
+/** How many healing and mana potions to remember, for potion poisoning. */
+#define POTION_MEMORY      8
+
 /** Specials needed only by PCs, not NPCs.  Space for this structure is
  * not allocated in memory for NPCs, but it is for PCs and the portion
  * of it labelled 'saved' is saved in the players file. */
@@ -1088,6 +1092,8 @@ struct player_special_data
   byte metamagic;        /**< META_xxx to use on spells and powers */
   bool psi_focus;        /**< Is psionically focused */
   byte focus_use;        /**< FOCUS_xxx: what to spend the focus on */
+
+  time_t potions[POTION_MEMORY];  /**< When the last healing and mana potions were drunk */
 };
 
 /** Special data used by NPCs, not PCs */

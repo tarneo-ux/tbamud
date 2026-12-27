@@ -14,6 +14,7 @@
 #include "utils.h"
 #include "interpreter.h"
 #include "spells.h"
+#include "potion.h"
 #include "handler.h"
 #include "comm.h"
 #include "db.h"
@@ -480,6 +481,8 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
   case ITEM_POTION:
     tch = ch;
 
+    if (refuses_potion(ch, obj))
+      break;
     if (!consume_otrigger(obj, ch, OCMD_QUAFF)) /* check trigger */
       break;
 
@@ -491,10 +494,14 @@ void mag_objectmagic(struct char_data *ch, struct obj_data *obj, char *argument)
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
     use_action(ch);
-    for (i = 1; i <= 3; i++)
-      if (call_magic(ch, ch, NULL, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
-          CAST_POTION) <= 0)
-        break;
+    if (keeps_potion_down(ch, obj))
+      for (i = 1; i <= 3; i++) {
+        if (spell_restores(GET_OBJ_VAL(obj, i)) && potion_sick(ch))
+          continue;
+        if (call_magic(ch, ch, NULL, GET_OBJ_VAL(obj, i), GET_OBJ_VAL(obj, 0),
+            CAST_POTION) <= 0)
+          break;
+      }
 
     if (obj != NULL)
       extract_obj(obj);
@@ -1023,6 +1030,10 @@ void mag_assign_spells(void) {
   spello(SPELL_RENEWAL, "renewal", 40, 20, 1, POS_SITTING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The warmth of renewal leaves you.");
 
+  /* No class learns this one. It is for potions. */
+  spello(SPELL_RESTORE_MANA, "restore mana", 0, 0, 0, POS_STANDING,
+  TAR_CHAR_ROOM, FALSE, MAG_POINTS, NULL);
+
   spello(SPELL_SANCTUARY, "sanctuary", 110, 85, 5, POS_STANDING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The white aura around your body fades.");
 
@@ -1060,6 +1071,9 @@ void mag_assign_spells(void) {
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/
+  spello(SPELL_POTION_POISON, "potion poisoning", 0, 0, 0, POS_SITTING,
+  TAR_IGNORE, TRUE, 0, "Your stomach settles at last.");
+
   spello(SPELL_DG_AFFECT, "Script-inflicted", 0, 0, 0, POS_SITTING,
   TAR_IGNORE, TRUE, 0, NULL);
 

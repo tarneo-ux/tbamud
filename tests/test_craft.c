@@ -111,7 +111,9 @@ static struct recipe book[] = {
   { CRAFT_SMITHING, 801, 1, { 4, 0, 1, 0 } },
   { CRAFT_SMITHING, 810, 1, { 0, 0, 6, 1 } },
   { CRAFT_SMITHING, 806, 1, { 6, 0, 2, 0 } },
-  { CRAFT_SMITHING, 821, 2, { 4, 0, 1, 0 } }
+  { CRAFT_SMITHING, 821, 2, { 4, 0, 1, 0 } },
+  { CRAFT_ALCHEMY, 1060, 1, { 0, 2, 0, 1 } },
+  { CRAFT_ALCHEMY, 1070, 1, { 0, 3, 0, 0 } }
 };
 
 static void proto(int vnum, int type, const char *name, const char *title)
@@ -148,12 +150,16 @@ void setUp(void)
   world = &room;
   top_of_world = 0;
   SET_BIT_AR(ROOM_FLAGS(0), ROOM_FORGE);
+  SET_BIT_AR(ROOM_FLAGS(0), ROOM_LAB);
   room.light = 1;
 
   proto(801, ITEM_WEAPON, "sword long copper", "a copper long sword");
   proto(806, ITEM_ARMOR, "breastplate copper", "a copper breastplate");
   proto(810, ITEM_ARMOR, "jerkin rough hide", "a rough hide jerkin");
   proto(821, ITEM_WEAPON, "sword long iron", "an iron long sword");
+  proto(1060, ITEM_POTION, "potion healing yarrow", "a yarrow potion of healing");
+  proto(1070, ITEM_OTHER, "flask oil tempering yarrow", "a flask of yarrow tempering oil");
+  proto(VIAL_VNUM, ITEM_OTHER, "vial empty", "an empty vial");
   protos[1].affected[0].location = APPLY_DAMROLL;
   protos[1].affected[0].modifier = 1;
   GET_OBJ_VAL(&protos[6], 0) = 7;
@@ -245,6 +251,12 @@ static void test_bonuses(void)
   GET_RACE(&ch) = RACE_DWARF;
   TEST_ASSERT_EQUAL_INT(6, craft_bonus(&ch, &book[0]));
   TEST_ASSERT_EQUAL_INT(2, craft_bonus(&ch, &book[1]));   /* Dwarves know metal */
+
+  ch.real_abils.intel = 14;
+  TEST_ASSERT_EQUAL_INT(2, craft_bonus(&ch, &book[4]));
+  GET_CLASS(&ch) = CLASS_CLERIC;
+  GET_RACE(&ch) = RACE_GNOME;
+  TEST_ASSERT_EQUAL_INT(5, craft_bonus(&ch, &book[4]));
 }
 
 static void test_practice_makes_ranks(void)
@@ -363,6 +375,84 @@ static void test_a_bag_of_materials_will_do(void)
   TEST_ASSERT_NULL(bag->contains);
 }
 
+static int count_of(obj_vnum vnum)
+{
+  return count_material(ch.carrying, vnum);
+}
+
+static void test_brewing_fills_vials(void)
+{
+  int i, ones = 0, twos = 0;
+
+  ch.real_abils.intel = 20;                       /* 7 to 16 make one, 17 makes two */
+  for (i = 0; i < 2000; i++) {
+    GET_CRAFT_RANK(&ch, CRAFT_ALCHEMY) = GET_CRAFT_PROGRESS(&ch, CRAFT_ALCHEMY) = 0;
+    carry(MATERIAL_HERB, 1, 2);
+    carry(MATERIAL_BONE, 1, 1);
+    do_craft(&ch, " healing", 0, CRAFT_ALCHEMY);  /* No vial, so nothing happens */
+    TEST_ASSERT_EQUAL_INT(2, carried(MATERIAL_HERB, 1));
+
+    obj_to_char(read_object(VIAL_VNUM, VIRTUAL), &ch);
+    do_craft(&ch, " healing", 0, CRAFT_ALCHEMY);
+    ones += count_of(1060) == 1;
+    twos += count_of(1060) == 2;
+    TEST_ASSERT_EQUAL_INT(count_of(1060) ? 0 : 1, count_of(VIAL_VNUM));
+    TEST_ASSERT_EQUAL_INT(count_of(1060) ? 0 : 1, carried(MATERIAL_HERB, 1));
+    TEST_ASSERT_EQUAL_INT(0, carried(MATERIAL_BONE, 1));
+    drop_everything();
+  }
+  TEST_ASSERT_INT_WITHIN(90, 1000, ones);
+  TEST_ASSERT_INT_WITHIN(80, 400, twos);
+}
+
+static void test_potions_cannot_be_salvaged(void)
+{
+  obj_to_char(read_object(1060, VIRTUAL), &ch);
+  do_salvage(&ch, " potion", 0, 0);
+  TEST_ASSERT_EQUAL_INT(1, count_of(1060));
+}
+
+static void test_a_smith_asks_for_oil(void)
+{
+  char with[] = "long sword with oil  ", plain[] = "long sword", alone[] = "sword oil", oil[] = "oil";
+
+  TEST_ASSERT_TRUE(wants_oil(with));
+  TEST_ASSERT_EQUAL_STRING("long sword", with);
+  TEST_ASSERT_FALSE(wants_oil(plain));
+  TEST_ASSERT_EQUAL_STRING("long sword", plain);
+  TEST_ASSERT_TRUE(wants_oil(alone));
+  TEST_ASSERT_EQUAL_STRING("sword", alone);
+  TEST_ASSERT_FALSE(wants_oil(oil));
+}
+
+static void test_oil_helps_and_is_used_up(void)
+{
+  int i, made = 0;
+
+  for (i = 0; i < 2000; i++) {
+    GET_CRAFT_RANK(&ch, CRAFT_SMITHING) = GET_CRAFT_PROGRESS(&ch, CRAFT_SMITHING) = 0;
+    carry(MATERIAL_ORE, 1, 4);
+    carry(MATERIAL_HIDE, 1, 1);
+    forge("copper sword with oil");               /* None yet, so nothing happens */
+    TEST_ASSERT_EQUAL_INT(4, carried(MATERIAL_ORE, 1));
+
+    obj_to_char(read_object(OIL_VNUM, VIRTUAL), &ch);
+    forge("copper sword with oil");               /* 10 or more */
+    TEST_ASSERT_EQUAL_INT(0, count_of(OIL_VNUM));
+    made += count_of(801);
+    drop_everything();
+
+    /* It stays where it is unless the smith asks for it. */
+    carry(MATERIAL_ORE, 1, 4);
+    carry(MATERIAL_HIDE, 1, 1);
+    obj_to_char(read_object(OIL_VNUM, VIRTUAL), &ch);
+    forge("copper sword");
+    TEST_ASSERT_EQUAL_INT(1, count_of(OIL_VNUM));
+    drop_everything();
+  }
+  TEST_ASSERT_INT_WITHIN(90, 1100, made);
+}
+
 static struct obj_data *masterwork(const struct recipe *recipe)
 {
   struct obj_data *obj = read_object(recipe->object, VIRTUAL);
@@ -435,6 +525,10 @@ int main(void)
   RUN_TEST(test_nothing_is_used_without_a_forge_or_the_rank_or_materials);
   RUN_TEST(test_success_and_failure);
   RUN_TEST(test_a_bag_of_materials_will_do);
+  RUN_TEST(test_brewing_fills_vials);
+  RUN_TEST(test_potions_cannot_be_salvaged);
+  RUN_TEST(test_a_smith_asks_for_oil);
+  RUN_TEST(test_oil_helps_and_is_used_up);
   RUN_TEST(test_masterworks);
   RUN_TEST(test_salvage_gives_half_back);
   return UNITY_END();

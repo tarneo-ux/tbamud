@@ -86,6 +86,7 @@ const char *room_bits[] = {
   "ORE",
   "HERB",
   "FORGE",
+  "LAB",
   "\n"
 };
 

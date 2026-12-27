@@ -2998,6 +2998,7 @@ static struct set_struct {
    { "feat",		LVL_GOD, 	PC, 	MISC },
    { "remorts",		LVL_GOD, 	PC, 	NUMBER },
    { "smithing",	LVL_GOD, 	PC, 	NUMBER },
+   { "alchemy",		LVL_GOD, 	PC, 	NUMBER },
    { "\n", 0, BOTH, MISC }
   };
 
@@ -3437,8 +3438,10 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       GET_REMORTS(vict) = RANGE(0, 100);
       break;
     case 63: /* smithing */
-      GET_CRAFT_RANK(vict, CRAFT_SMITHING) = RANGE(0, MAX_CRAFT_RANK);
-      GET_CRAFT_PROGRESS(vict, CRAFT_SMITHING) = 0;
+    case 64: /* alchemy */
+      i = (mode == 63) ? CRAFT_SMITHING : CRAFT_ALCHEMY;
+      GET_CRAFT_RANK(vict, i) = RANGE(0, MAX_CRAFT_RANK);
+      GET_CRAFT_PROGRESS(vict, i) = 0;
       break;
     default:
       send_to_char(ch, "Can't set that!\r\n");

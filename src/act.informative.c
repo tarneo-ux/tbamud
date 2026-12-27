@@ -1166,6 +1166,9 @@ ACMD(do_score)
   if (AFF_FLAGGED(ch, AFF_POISON))
     send_to_char(ch, "You are poisoned!\r\n");
 
+  if (affected_by_spell(ch, SPELL_POTION_POISON))
+    send_to_char(ch, "You are sick from too many potions!\r\n");
+
   if (AFF_FLAGGED(ch, AFF_CHARM))
     send_to_char(ch, "You have been charmed!\r\n");
 

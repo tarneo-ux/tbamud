@@ -660,6 +660,8 @@ do                                                              \
 /** Ability points ch has taken for levels gained. */
 /** Times ch has begun again at level 1. See remort.c. */
 #define GET_REMORTS(ch)	CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remorts))
+/** When ch drank one of the last healing and mana potions. See potion.c. */
+#define GET_POTION_TIME(ch, i)    CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->potions[(i)]))
 /** The best rank ch has reached in a craft. craft_rank() is what they work at. */
 #define GET_CRAFT_RANK(ch, craft) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.craft_rank[(craft)]))
 /** Half points that ch has toward the next rank. */

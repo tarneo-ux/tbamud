@@ -39,6 +39,7 @@ bool affected_by_spell(struct char_data *ch, int spell)
 static struct char_data ch;
 static struct player_special_data player;
 static struct affected_type renewal;
+static struct affected_type sick = { .spell = SPELL_POTION_POISON };
 
 static void set_scores(int intel, int wis, int con)
 {
@@ -320,6 +321,13 @@ static void test_hunger_and_poison_still_slow_it(void)
   TEST_ASSERT_EQUAL_INT(40, mana_gain(&ch));
   SET_BIT_AR(AFF_FLAGS(&ch), AFF_POISON);
   TEST_ASSERT_EQUAL_INT(10, hit_gain(&ch));
+
+  /* Too many potions do the same, but the two do not add up. */
+  ch.affected = &sick;
+  TEST_ASSERT_EQUAL_INT(10, hit_gain(&ch));
+  REMOVE_BIT_AR(AFF_FLAGS(&ch), AFF_POISON);
+  TEST_ASSERT_EQUAL_INT(10, hit_gain(&ch));
+  TEST_ASSERT_EQUAL_INT(10, mana_gain(&ch));
 }
 
 static void test_renewal_doubles_healing_off_your_feet(void)

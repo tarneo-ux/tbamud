@@ -3834,6 +3834,35 @@ the earthquake spell.
 
 See also: WATERWALK, EARTHQUAKE
 #0
+BREW BREWING ALCHEMY ALCHEMIST LABORATORY VIALS TEMPERING-OIL MANA-POTIONS
+
+Usage: brew
+       brew <what to make>
+
+Anyone can learn to be an alchemist. It costs no practices: you get better by
+working. BREW by itself shows your rank, what you can make and what it takes. To
+make something, stand in an alchemist's workshop with the materials and name it,
+such as BREW HEALING. If you know more than one, you make the best. BREW YARROW
+HEALING asks for the simpler one. There is a workshop inside the west gate of
+Midgaard, where you can also buy sickles and empty vials. The materials can be in
+an open bag that you carry.
+
+You roll a d20, and add your rank and your intelligence modifier. Only your own
+score counts, not what your equipment or spells add. Wizards and clerics add 1, and
+gnomes add 2.
+
+   Tier  Levels     Rank   You need   To make two
+     1    1 -  9      0       12          22
+     2   10 - 19      5       17          27
+
+If you fail, you lose half of the materials, but keep the vial. A roll of 1 always
+fails. Your rank grows just as it does for a smith: see HELP FORGE.
+
+Potions work at once when you QUAFF them. A flask of tempering oil gives a smith a
+better chance.
+
+See also: FORGE, GATHERING, HARVEST, QUAFF, POTION-POISONING
+#0
 FORGE SMITHING SMITH SMITHY CRAFTING CRAFTS CRAFT-RANKS MASTERWORK RECIPES SALVAGE
 
 Usage: forge
@@ -3859,14 +3888,18 @@ A masterwork is better than others of its kind: a weapon hits and hurts for 1 mo
 and a suit has 1 more armor, or 10 hit points if it is hide. If you fail, you lose
 half of the materials. A roll of 1 always fails.
 
+Tempering oil of the same tier adds 2 to your roll. Alchemists brew it. Put WITH
+OIL at the end to use it, as in FORGE LONG SWORD WITH OIL. It is used up even if
+you fail.
+
 Work at the best tier you can teaches the most, and a success teaches twice as much
 as a failure. The tier below teaches half as much. Your rank cannot pass half your
 level, and 25 is the highest. You keep it if you remort, but until your new level
 allows it you work at a lower one.
 
-SALVAGE takes something that was crafted apart, for half of what went into it.
+SALVAGE takes something that was forged apart, for half of what went into it.
 
-See also: GATHERING, HARVEST, REMORT
+See also: BREW, GATHERING, HARVEST, REMORT
 #0
 FOLLOWERS UNFOLLOW
 
@@ -3977,7 +4010,7 @@ Usage: mine
 Veins of ore turn up in mines, and patches of herbs in fields and forests. MINE
 works a vein, and needs a pick. GATHER cuts herbs, and needs a sickle. You can
 hold the tool or just carry it. The smith by the east gate of Midgaard sells picks,
-and the general store sells sickles.
+and the alchemist by the west gate sells sickles.
 
 You roll a d20 against a number that depends on what you found:
 
@@ -3989,14 +4022,14 @@ You roll a d20 against a number that depends on what you found:
    40 - 50  adamantine   dragonsbane      27
 
 Your strength modifier and your rank in smithing are added for ore, and your wisdom
-modifier for herbs. Only your own scores count, not what your equipment or spells
+modifier and your rank in alchemy for herbs. Only your own scores count, not what your equipment or spells
 add. Rangers add 1 more.
 A roll of 1 always fails.
 
 If you succeed, you get 2 to 4 pieces. If you fail, you get 1. Either way the vein
 or patch is used up, and another turns up somewhere else in the area after a while.
 
-See also: FORGE, HARVEST, BUY
+See also: FORGE, BREW, HARVEST, BUY
 #0
 GCC
 
@@ -8383,12 +8416,37 @@ To tell something to everyone on the current Quest.
 
 See also: QUEST
 #0
+POTION-POISONING POISONING STOMACH ANTIDOTES
+
+Two healing or mana potions in a game hour, which is 75 seconds, are safe. If your
+own constitution is 16 or higher, three are. Your stomach churns to warn you when
+you get there. Other potions do not count.
+
+Each one past that takes a fortitude save, against 12 and 3 for each tier of the
+potion. Add 5 for every one after the first. If you make it, the potion works. If
+not, the potion is lost, and so is a tenth of your hit points, though that never
+kills. For the next two game hours:
+
+  - Healing and mana potions do nothing for you.
+  - You recover hit points, mana and power points at a quarter of the usual speed.
+  - You lose 2 strength, and 2 from your attack rolls.
+
+An antidote or the remove poison spell ends it early, but your stomach still
+remembers how much you have drunk. Logging out does not settle it, unless you stay
+away for more than half an hour.
+
+See also: BREW, QUAFF, REMOVE-POISON
+#0
 QUAFF POTIONS
 
 Usage: quaff <potion>
 
 Quaff is used to drink a (magical) potion.  The magic will take effect
 immediately, for better or for worse...
+
+Too many healing or mana potions in a short time can make you ill.
+
+See also: BREW, POTION-POISONING
 
 #0
 QUESTIONS

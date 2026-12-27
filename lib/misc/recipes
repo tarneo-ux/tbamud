@@ -3,7 +3,8 @@
 * All the materials are of the recipe's own tier. Tier 1 is for levels 1-9, 2 for
 * 10-19, 3 for 20-29, 4 for 30-39 and 5 for 40 and up. It takes rank 5 to make
 * tier 2, 10 for tier 3, 15 for tier 4 and 20 for tier 5. The objects themselves
-* are in zone 8, and their numbers can be changed there with oedit.
+* are in zone 8, and potions and oils in zone 10. Their numbers can be changed with
+* oedit.
 *
 * Tier 1
 * a copper dagger
@@ -38,6 +39,15 @@ smithing 813 1 0 0 3 1
 smithing 814 1 0 0 3 1
 * a pair of rough hide boots
 smithing 815 1 0 0 3 1
+* Potions and oils: each also takes an empty vial
+* a yarrow potion of healing
+alchemy 1060 1 0 2 0 1
+* a yarrow antidote
+alchemy 1080 1 0 3 0 0
+* a yarrow potion of see invisible
+alchemy 1081 1 0 3 0 0
+* a flask of yarrow tempering oil
+alchemy 1070 1 0 3 0 0
 *
 * Tier 2
 * an iron dagger
@@ -72,4 +82,15 @@ smithing 833 2 0 0 3 1
 smithing 834 2 0 0 3 1
 * a pair of thick hide boots
 smithing 835 2 0 0 3 1
+* Potions and oils
+* a feverfew potion of healing
+alchemy 1061 2 0 2 0 1
+* a feverfew potion of mana
+alchemy 1066 2 0 3 0 0
+* a feverfew potion of cure blindness
+alchemy 1082 2 0 3 0 0
+* a feverfew potion of strength
+alchemy 1083 2 0 3 0 0
+* a flask of feverfew tempering oil
+alchemy 1071 2 0 3 0 0
 $
