@@ -286,6 +286,7 @@ const char *affected_bits[] =
   "HIDE",
   "UNUSED",
   "CHARM",
+  "OUTLINED",
   "\n"
 };
 

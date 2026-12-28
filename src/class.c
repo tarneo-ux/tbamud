@@ -400,6 +400,8 @@ void advance_level(struct char_data *ch)
     SET_BIT_AR(PRF_FLAGS(ch), PRF_HOLYLIGHT);
   }
 
+  announce_race_spells(ch, GET_LEVEL(ch));
+
   snoop_check(ch);
   save_char(ch);
 }

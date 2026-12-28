@@ -100,8 +100,9 @@
 #define SPELL_ICE_STORM              56
 #define SPELL_FLAME_STRIKE           57
 #define SPELL_CHAIN_LIGHTNING        58
+#define SPELL_FAERIE_FIRE            59 /* Only drow learn it. */
 /** Total Number of defined spells */
-#define NUM_SPELLS                   58
+#define NUM_SPELLS                   59
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -268,6 +269,10 @@ int find_skill_num(char *name);
 bool is_spell(int num);
 
 bool spell_in_reach(struct char_data *ch, int spellnum);
+bool class_knows_spell(struct char_data *ch, int spellnum);
+bool knows_spell(struct char_data *ch, int spellnum);
+int mag_manacost(struct char_data *ch, int spellnum);
+int faerie_fire_penalty(int level);
 
 int spell_learn_cost(struct char_data *ch, int spellnum);
 

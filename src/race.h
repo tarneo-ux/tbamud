@@ -16,6 +16,9 @@
 #define RACE_FAMILY_HALFLING  3
 #define NUM_RACE_FAMILIES     4
 
+/* The most spells any kind gets. */
+#define MAX_RACE_SPELLS       3
+
 /* Real seconds between two uses of a half-orc's last stand. */
 #define LAST_STAND_WAIT       (15 * SECS_PER_REAL_MIN)
 
@@ -52,6 +55,10 @@ int race_bash_chance(const struct char_data *vict, int chance);
 int race_mana_cost(const struct char_data *ch, int mana);
 int race_movement_loss(const struct char_data *ch, int sector);
 int race_shop_price(const struct char_data *ch, int price);
+int race_spell_level(const struct char_data *ch, int spellnum);
+bool race_knows_spell(const struct char_data *ch, int spellnum);
+int race_spell(const struct char_data *ch, int num);
+void announce_race_spells(struct char_data *ch, int level);
 bool race_resists_sleep(const struct char_data *ch);
 bool race_last_stand(struct char_data *ch, int dam);
 

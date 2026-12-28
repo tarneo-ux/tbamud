@@ -15,6 +15,7 @@
 #include "handler.h"
 #include "interpreter.h"
 #include "class.h"
+#include "race.h"
 #include "dg_scripts.h"
 #include "spells.h"
 #include "spec_procs.h"
@@ -476,6 +477,74 @@ static void test_a_failed_scroll_costs_half_the_gold(void)
   TEST_ASSERT_NULL(student.carrying);
 }
 
+/* A warrior learns no spells, so everything here comes from the race. */
+static void test_a_race_gives_any_class_its_spells(void)
+{
+  int spell = SPELL_DARKNESS;
+
+  GET_CLASS(&student) = CLASS_WARRIOR;
+  GET_RACE(&student) = RACE_DROW;
+  GET_LEVEL(&student) = 7;
+  cast(" 'darkness'");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(&student));
+
+  GET_LEVEL(&student) = 8;
+  TEST_ASSERT_TRUE(knows_spell(&student, spell));
+  TEST_ASSERT_FALSE(class_knows_spell(&student, spell));
+  cast(" 'darkness'");
+  TEST_ASSERT_EQUAL_INT(1000 - spell_info[spell].mana_max, GET_MANA(&student));
+
+  /* Another race loses it again, with nothing left behind. */
+  GET_RACE(&student) = RACE_HUMAN;
+  TEST_ASSERT_FALSE(knows_spell(&student, spell));
+}
+
+static void test_a_racial_spell_never_gets_cheaper(void)
+{
+  int spell = SPELL_INVISIBLE;
+
+  GET_RACE(&student) = RACE_DROW;
+  GET_CLASS(&student) = CLASS_WARRIOR;
+  GET_LEVEL(&student) = LVL_IMMORT - 1;
+  TEST_ASSERT_EQUAL_INT(spell_info[spell].mana_max, mag_manacost(&student, spell));
+
+  /* Learned through the class as well, it costs what it costs the class. */
+  GET_CLASS(&student) = CLASS_MAGIC_USER;
+  TEST_ASSERT_EQUAL_INT(spell_info[spell].mana_max, mag_manacost(&student, spell));
+  SET_SKILL(&student, spell, 100);
+  TEST_ASSERT_EQUAL_INT(spell_info[spell].mana_min, mag_manacost(&student, spell));
+}
+
+static void test_a_guildmaster_still_teaches_a_racial_spell(void)
+{
+  GET_RACE(&student) = RACE_DROW;
+  GET_GOLD(&student) = 100000;
+  at_guild(1, " invisibility");
+  TEST_ASSERT_TRUE(class_knows_spell(&student, SPELL_INVISIBLE));
+  TEST_ASSERT_LESS_THAN_INT(100000, GET_GOLD(&student));
+}
+
+static void test_a_racial_spell_cannot_be_scribed(void)
+{
+  student.aff_abils.str = student.aff_abils.dex = 15;
+  GET_CLASS(&student) = CLASS_CLERIC;
+  GET_RACE(&student) = RACE_DROW;
+  SET_SKILL(&student, SKILL_SCRIBE_SCROLL, 101);
+  GET_GOLD(&student) = 10000;
+  scribe(" faerie fire");
+  TEST_ASSERT_NULL(student.carrying);
+  TEST_ASSERT_EQUAL_INT(10000, GET_GOLD(&student));
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(&student));
+}
+
+static void test_no_class_learns_faerie_fire(void)
+{
+  int class;
+
+  for (class = 0; class < NUM_CLASSES; class++)
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SPELL_FAERIE_FIRE].min_level[class]);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -499,5 +568,10 @@ int main(void)
   RUN_TEST(test_teleport_is_for_the_caster_alone);
   RUN_TEST(test_scribing_writes_a_known_spell_on_a_scroll);
   RUN_TEST(test_a_failed_scroll_costs_half_the_gold);
+  RUN_TEST(test_a_race_gives_any_class_its_spells);
+  RUN_TEST(test_a_racial_spell_never_gets_cheaper);
+  RUN_TEST(test_a_guildmaster_still_teaches_a_racial_spell);
+  RUN_TEST(test_a_racial_spell_cannot_be_scribed);
+  RUN_TEST(test_no_class_learns_faerie_fire);
   return UNITY_END();
 }

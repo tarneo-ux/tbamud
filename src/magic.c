@@ -457,6 +457,13 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0,
 }
 
 
+/* How much armor class faerie fire takes away: 2 when drow learn it at level 2,
+ * and 10 at the last mortal level, whatever that is. */
+int faerie_fire_penalty(int level)
+{
+  return MAX(2, MIN(10, 2 + (level - 2) * 8 / (LVL_IMMORT - 3)));
+}
+
 /* How many missiles a magic missile cast at the given level fires: two, and one
  * more at levels 6, 11, 16 and 21. */
 int magic_missile_count(int level)
@@ -708,6 +715,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 		      int spellnum, int savetype)
 {
   struct affected_type af[MAX_SPELL_AFFECTS];
+  struct affected_type *old;
   bool accum_affect = FALSE, accum_duration = FALSE;
   const char *to_vict = NULL, *to_room = NULL;
   int i, j;
@@ -833,6 +841,43 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You float above the ground.";
     break;
 
+  case SPELL_FAERIE_FIRE:
+    if (!pk_allowed(ch, victim)) {
+      send_to_char(ch, "Player killing is not permitted.\r\n");
+      return;
+    }
+    if (shopkeeper_is_protected(victim)) {
+      send_to_char(ch, "This mob is protected.\r\n");
+      return;
+    }
+
+    af[0].location = APPLY_AC;
+    af[0].modifier = -10 * faerie_fire_penalty(level);
+    af[0].duration = 2;
+    SET_BIT_AR(af[0].bitvector, AFF_OUTLINED);
+
+    /* Casting it again starts the time over. The deeper penalty stays, and the
+     * two never add up. */
+    for (old = victim->affected; old; old = old->next)
+      if (old->spell == SPELL_FAERIE_FIRE)
+        af[0].modifier = MIN(af[0].modifier, old->modifier);
+    affect_from_char(victim, SPELL_FAERIE_FIRE);
+
+    /* Invisibility from gear, or that a monster was born with, comes back when
+     * the light fades. INVIS_OK() ignores it until then. */
+    affect_from_char(victim, SPELL_INVISIBLE);
+    REMOVE_BIT_AR(AFF_FLAGS(victim), AFF_HIDE);
+
+    affect_to_char(victim, &af[0]);
+    act("Pale light springs up around $N and outlines $M.", FALSE, ch, 0, victim, TO_CHAR);
+    act("Pale light springs up around you. Everyone can see you now!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("Pale light springs up around $N and outlines $M.", FALSE, ch, 0, victim, TO_NOTVICT);
+
+    if (IS_NPC(victim) && !FIGHTING(victim) && AWAKE(victim) &&
+        !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
+      set_fighting(victim, ch);
+    return;
+
   case SPELL_INFRAVISION:
     af[0].duration = 12 + level;
     SET_BIT_AR(af[0].bitvector, AFF_INFRAVISION);
@@ -844,6 +889,11 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_INVISIBLE:
     if (!victim)
       victim = ch;
+
+    if (AFF_FLAGGED(victim, AFF_OUTLINED)) {
+      act("The pale light around $N shines on.", FALSE, ch, 0, victim, TO_CHAR | TO_SLEEP);
+      return;
+    }
 
     af[0].duration = 12 + (GET_LEVEL(ch) / 4);
     af[0].modifier = 40;

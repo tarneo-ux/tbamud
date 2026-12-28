@@ -342,6 +342,8 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
 
     if (AFF_FLAGGED(i, AFF_SANCTUARY))
       act("...$e glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
+    if (AFF_FLAGGED(i, AFF_OUTLINED))
+      act("...$e is outlined in pale light!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
       act("...$e is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
 
@@ -400,6 +402,8 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
 
   if (AFF_FLAGGED(i, AFF_SANCTUARY))
     act("...$e glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
+  if (AFF_FLAGGED(i, AFF_OUTLINED))
+    act("...$e is outlined in pale light!", FALSE, i, 0, ch, TO_VICT);
 }
 
 static void list_char_to_char(struct char_data *list, struct char_data *ch)
@@ -496,6 +500,7 @@ void look_at_room(struct char_data *ch, int ignore_brief)
 {
   trig_data * t;
   struct room_data *rm = &world[IN_ROOM(ch)];
+  struct char_data *tch;
   room_vnum target_room;
 
   target_room = IN_ROOM(ch);
@@ -505,6 +510,10 @@ void look_at_room(struct char_data *ch, int ignore_brief)
 
   if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch, IN_ROOM(ch))){
     send_to_char(ch, "It is pitch black...\r\n");
+    /* Faerie fire shows its target even here. */
+    for (tch = rm->people; tch; tch = tch->next_in_room)
+      if (tch != ch && AFF_FLAGGED(tch, AFF_OUTLINED) && CAN_SEE(ch, tch))
+        list_one_char(tch, ch);
     return;
   }
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT) {
@@ -1036,6 +1045,9 @@ ACMD(do_score)
 
   if (AFF_FLAGGED(ch, AFF_CHARM))
     send_to_char(ch, "You have been charmed!\r\n");
+
+  if (AFF_FLAGGED(ch, AFF_OUTLINED))
+    send_to_char(ch, "Pale light outlines you, so anyone can see you.\r\n");
 
   if (affected_by_spell(ch, SPELL_ARMOR))
     send_to_char(ch, "You feel protected.\r\n");
