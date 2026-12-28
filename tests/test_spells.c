@@ -299,7 +299,7 @@ static void test_attack_skill_levels(void)
     { SKILL_DISARM, CLASS_WARRIOR, 20 },
     { SKILL_TREAT_POISON, CLASS_THIEF, 11 }, { SKILL_TREAT_POISON, CLASS_WARRIOR, 13 },
     { SKILL_POISON_BLADE, CLASS_THIEF, 16 },
-    { SKILL_SCOUT, CLASS_THIEF, 7 }, { SKILL_SCOUT, CLASS_WARRIOR, 18 },
+    { SKILL_SCOUT, CLASS_THIEF, 7 },
     { SKILL_SHARPEN_BLADE, CLASS_WARRIOR, 5 }, { SKILL_SHARPEN_BLADE, CLASS_THIEF, 8 },
     { SKILL_ARCANE_LORE, CLASS_MAGIC_USER, 6 }, { SKILL_SCRIBE_SCROLL, CLASS_MAGIC_USER, 15 }
   };
@@ -310,6 +310,7 @@ static void test_attack_skill_levels(void)
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_FOURTH_ATTACK].min_level[CLASS_THIEF]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SECOND_ATTACK].min_level[CLASS_MAGIC_USER]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_TREAT_POISON].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SCOUT].min_level[CLASS_WARRIOR]);
 }
 
 static void test_sessions_earned_each_level(void)
@@ -436,7 +437,7 @@ static void test_scribing_writes_a_known_spell_on_a_scroll(void)
   scribe(" 'fireball'");
   TEST_ASSERT_NOT_NULL(student.carrying);
   TEST_ASSERT_EQUAL_STRING("a scroll of fireball", student.carrying->short_description);
-  TEST_ASSERT_EQUAL_INT(level, GET_OBJ_VAL(student.carrying, 0));
+  TEST_ASSERT_EQUAL_INT(GET_LEVEL(&student), GET_OBJ_VAL(student.carrying, 0));
   TEST_ASSERT_EQUAL_INT(SPELL_FIREBALL, GET_OBJ_VAL(student.carrying, 1));
   TEST_ASSERT_EQUAL_INT(10000 - 25 * level, GET_GOLD(&student));
   TEST_ASSERT_LESS_THAN_INT(1000, GET_MANA(&student));

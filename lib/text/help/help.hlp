@@ -8646,7 +8646,7 @@ closed doors, or anyone who is hidden from you.  To look into a dark room you
 need a light.  A few monsters attack for reasons of their own, and scouting
 won't tell you about those.
 
-Thieves learn to scout at level 7 and warriors at level 18.
+Thieves learn to scout at level 7.
 
 See also: SCAN, SKILLS
 #0
@@ -8667,8 +8667,8 @@ and 25 gold coins for each level you need for it.  A failure costs half of the
 gold and no mana.
 
 Anyone can recite the scroll, and those who are able to learn the spell can
-study it.  The spell on it is as strong as when you first learn it, however high
-your own level.  Shops don't buy these scrolls.
+study it.  The spell on it is as strong as if you cast it yourself, at the level
+you have when you write it.  Shops don't buy these scrolls.
 
 Magic users learn to scribe scrolls at level 15.
 
@@ -9289,9 +9289,9 @@ SKILLS
 |                    |                    | Second attack 12   | Treat poison  13   |
 |                    |                    | Piercing      13   | Third attack  14   |
 |                    |                    | Evade         14   | Whirlwind     16   |
-|                    |                    | Poison blade  16   | Scout         18   |
-|                    |                    | Second stab   18   | Disarm        20   |
-|                    |                    | Third attack  24   | Fourth attack 24   |
+|                    |                    | Poison blade  16   | Disarm        20   |
+|                    |                    | Second stab   18   | Fourth attack 24   |
+|                    |                    | Third attack  24   |                    |
 -------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
@@ -13042,7 +13042,7 @@ You can improve your skills by using the practice command.
 
 Skills available to warriors: kick, rescue, slashing mastery, piercing mastery,
 bludgeoning mastery, sharpen blade, second attack, bandage, track, parry, bash, treat poison,
-third attack, whirlwind, scout, disarm, fourth attack
+third attack, whirlwind, disarm, fourth attack
 
 See also: PRACTICE
 #0

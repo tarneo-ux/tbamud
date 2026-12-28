@@ -821,8 +821,8 @@ ACMD(do_scribe)
   scroll->name = strdup(buf);
   snprintf(buf, sizeof(buf), "a scroll of %s", skill_name(spellnum));
   scroll->short_description = strdup(buf);
-  /* The spell is as strong as when it is first learned, as on any scroll. */
-  GET_OBJ_VAL(scroll, 0) = level;
+  /* The spell is as strong as if the writer cast it. */
+  GET_OBJ_VAL(scroll, 0) = GET_LEVEL(ch);
   GET_OBJ_VAL(scroll, 1) = spellnum;
   GET_OBJ_COST(scroll) = gold;
 

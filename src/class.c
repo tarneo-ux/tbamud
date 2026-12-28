@@ -555,7 +555,6 @@ void init_spell_levels(void)
   spell_level(SKILL_BASH, CLASS_WARRIOR, 12);
   spell_level(SKILL_THIRD_ATTACK, CLASS_WARRIOR, 14);
   spell_level(SKILL_WHIRLWIND, CLASS_WARRIOR, 16);
-  spell_level(SKILL_SCOUT, CLASS_WARRIOR, 18);
   spell_level(SKILL_TREAT_POISON, CLASS_WARRIOR, 13);
   spell_level(SKILL_DISARM, CLASS_WARRIOR, 20);
   spell_level(SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24);
