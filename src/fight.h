@@ -36,6 +36,7 @@ void death_cry(struct char_data *ch);
 void die(struct char_data * ch, struct char_data * killer);
 void hit(struct char_data *ch, struct char_data *victim, int type);
 void perform_violence(void);
+bool disarm(struct char_data *victim);
 int mastery_damage(int level);
 int weapon_mastery(struct obj_data *weapon);
 void raw_kill(struct char_data * ch, struct char_data * killer);

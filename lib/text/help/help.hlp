@@ -2039,9 +2039,9 @@ KILL                             - Initiate combat
 FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
-KICK BASH WHIRLWIND              - Warrior battle skills.
+KICK BASH WHIRLWIND DISARM       - Warrior battle skills.
 BACKSTAB CIRCLE                  - Thief battle skills.
-EXTRA-ATTACKS MASTERY            - Skills that work by themselves.
+EXTRA-ATTACKS MASTERY DEFENSES   - Skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
 COMMANDS MUDCOMMANDS MUD-COMMANDS
@@ -2381,6 +2381,25 @@ or connections sitting in the "Get name" state.
 
 See also: USERS
 #31
+DEFENSES EVADE PARRY SHIELD-BLOCK BLOCK
+
+These skills work by themselves when a blow would have hit you.  Only one of
+them can work on each blow.
+
+   Evade           No damage     Chance: a fifth of your skill
+                                 Magic user 12, thief 14
+   Shield block    No damage     Chance: a fifth of your skill
+                                 Cleric 8.  You need to use a shield
+   Parry           Half damage   Chance: a quarter of your skill
+                                 Warrior 10.  You need to wield a weapon
+
+At 80%, for example, a warrior parries one blow in five.
+
+You have to be on your feet.  These skills don't help against spells, or against
+a stab in the back.
+
+See also: SKILLS, PRACTICE, DISARM
+#0
 DELETE SUICIDE
 
    If you choose to give up then quit the game back to the login screen and 
@@ -2634,6 +2653,23 @@ formerly known as CircleMUD).
 For a full history of MUDs, check out: http://en.wikipedia.org/wiki/Muds
 
 Smaug Building Institute: http://zeno.biyg.org/
+#0
+DISARM
+
+Usage: disarm [target]
+
+Knock the weapon out of a monster's hands.  It fights with its bare hands for 3
+rounds, for only 1d3 damage plus its usual bonus, and then picks its weapon up
+again.  Without a target you disarm whoever you are fighting.
+
+It only works on a monster that is holding a weapon and is in a fight with you.
+
+Whether it works or not, you can't type another command for 2 rounds.  Your
+normal attacks go on in the meantime.
+
+Warriors learn disarm at level 20.
+
+See also: BASH, DEFENSES, SKILLS
 #0
 DISCLAIMER
 
@@ -9137,16 +9173,18 @@ SKILLS
 -------------------------------------------------------------------------------------
 | Meditation     3   | Bandage        2   | Sneak          1   | Kick           1   |
 | Bandage        8   | Meditation     4   | Pick lock      2   | Rescue         3   |
-|                    | Bludgeoning    6   | Backstab       3   | Slashing       4   |
-|                    | Second attack 16   | Steal          4   | Piercing       4   |
-|                    |                    | Hide           5   | Bludgeoning    4   |
+| Evade         12   | Bludgeoning    6   | Backstab       3   | Slashing       4   |
+|                    | Shield block   8   | Steal          4   | Piercing       4   |
+|                    | Second attack 16   | Hide           5   | Bludgeoning    4   |
 |                    |                    | Track          6   | Second attack  6   |
 |                    |                    | Bandage        9   | Bandage        7   |
 |                    |                    | Circle        10   | Track          9   |
-|                    |                    | Second attack 12   | Bash          12   |
-|                    |                    | Piercing      13   | Third attack  14   |
+|                    |                    | Second attack 12   | Parry         10   |
+|                    |                    | Piercing      13   | Bash          12   |
+|                    |                    | Evade         14   | Third attack  14   |
 |                    |                    | Second stab   18   | Whirlwind     16   |
-|                    |                    | Third attack  24   | Fourth attack 24   |
+|                    |                    | Third attack  24   | Disarm        20   |
+|                    |                    |                    | Fourth attack 24   |
 -------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
@@ -9155,7 +9193,7 @@ is second backstab.
 Practice your skills with a guildmaster to get better at them.
 
 See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
-BACKSTAB, CIRCLE
+BACKSTAB, CIRCLE, DISARM, DEFENSES
 
 #0
 SKILLSET SETSKILL
@@ -10629,7 +10667,8 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-bandage, circle, second attack, piercing mastery, second backstab, third attack
+bandage, circle, second attack, piercing mastery, evade, second backstab,
+third attack
 
 See the help on each skill for more information.
 
@@ -12876,8 +12915,8 @@ ability to use magic of any sort.
 You can improve your skills by using the practice command.
 
 Skills available to warriors: kick, rescue, slashing mastery, piercing mastery,
-bludgeoning mastery, second attack, bandage, track, bash, third attack,
-whirlwind, fourth attack
+bludgeoning mastery, second attack, bandage, track, parry, bash, third attack,
+whirlwind, disarm, fourth attack
 
 See also: PRACTICE
 #0
