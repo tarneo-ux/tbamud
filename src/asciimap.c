@@ -606,7 +606,7 @@ ACMD(do_map) {
     send_to_char(ch, "Sorry, the map is disabled!\r\n");
     return;
   }
-  if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch)) {
+  if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch, IN_ROOM(ch))) {
     send_to_char(ch, "It is too dark to see the map.\r\n");
     return;
   } else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT) {

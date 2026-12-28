@@ -1866,6 +1866,74 @@ tbaMUD is currently being developed by: Welcor, Wyld, and Opie.
 
 --Rumble
 #0
+RACES RACE KINDS SUBRACES
+
+   Every character has a race, and each race has kinds. You pick a race, then a
+kind, and then a class. Any race can be any class.
+
+  HUMAN       Human, Half-Elf, Half-Orc
+  DWARF       Hill Dwarf, Mountain Dwarf
+  HALFLING    Lightfoot Halfling, Deep Halfling
+
+   A race changes a few ability scores and gives you some traits. Ability scores
+stop at 18 for mortals, but a score that your race raises can reach 20. Type
+SCORE to see your race.
+
+See also: HUMAN, DWARF, HALFLING, CLASSES, SCORE
+#0
+HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
+
+   All humans learn quickly, and gain 5% more experience.
+
+Human
+  +2 to one ability score that you choose.
+  Another 5% experience, for 10% in all.
+  An extra practice session every 3 levels.
+
+Half-Elf
+  +1 to Will saves.
+  Immune to sleep spells.
+  Sees outdoors at night, but not in rooms that are always dark.
+  Shops charge 10% less.
+
+Half-Orc
+  +2 Strength, -2 Wisdom.
+  Sees in any darkness.
+  When a blow would drop you below 1 hit point, you stay up with 1 instead. This
+  works once every 15 minutes.
+
+See also: RACES
+#0
+DWARF DWARVES HILL-DWARF MOUNTAIN-DWARF
+
+   All dwarves get +2 to Fortitude saves, see in any darkness, and are bashed
+down half as often as anyone else.
+
+Hill Dwarf
+  +2 Constitution, -2 Dexterity.
+  1 extra hit point each level.
+
+Mountain Dwarf
+  +2 Strength, -2 Dexterity.
+  1 better armor class.
+
+See also: RACES
+#0
+HALFLING HALFLINGS LIGHTFOOT DEEP-HALFLING
+
+   All halflings get +1 to Fortitude, Reflex and Will saves.
+
+Lightfoot Halfling
+  +2 Dexterity, -2 Strength.
+  +10% to sneak and hide.
+
+Deep Halfling
+  +2 Constitution, -2 Strength.
+  Sees in any darkness.
+  Recovers hit points 25% faster.
+
+See also: RACES
+#0
 CLASSES
 
    There are 4 classes on Lasting Darklight. See the help files on each for
@@ -9066,6 +9134,7 @@ practices           God    PC    NUMBER
 quest               God    PC    BINARY
 questhistory        God    PC    NUMBER
 questpoints         God    PC    NUMBER
+race                Imm    PC    MISC  
 room                Imm    BOTH  NUMBER
 screenwidth         God    PC    NUMBER
 sex                 God    BOTH  MISC  
@@ -12010,7 +12079,7 @@ Tutorial Example Quest Offer - M14  --> Trigger 1 attached to mob 14.
 No Recall - R10                      --> Trigger 1201 attached to room 10.
 
 #31
-TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC RACES IMC
+TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC IMC
 
    Not implemented.
    Translation engine: http://babelfish.yahoo.com/

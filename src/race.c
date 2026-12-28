@@ -1,0 +1,351 @@
+/**
+* @file race.c
+* Player races: the creation menus, and what each kind of each race does.
+*
+* Nothing here changes a player's stored ability scores. affect_total() adds
+* the racial part on top each time, so rerolling a player or changing their
+* race needs no undoing.
+*
+* Part of the core tbaMUD source code distribution, which is a derivative
+* of, and continuation of, CircleMUD.
+*/
+
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "comm.h"
+#include "db.h"
+#include "interpreter.h"
+#include "spells.h"
+#include "race.h"
+
+/* How well a race sees without light. */
+#define SIGHT_NORMAL  0
+#define SIGHT_NIGHT   1  /* Outdoors at night, but not in a dark room. */
+#define SIGHT_DARK    2  /* Anywhere. */
+
+struct race_family_info {
+  const char *name;
+  const char *shared;   /* What every kind of the race gets, for the menu. */
+};
+
+struct race_info {
+  const char *name;
+  int family;
+  int raised;           /* APPLY_ score that gains RACE_SCORE_CHANGE, or none. */
+  int lowered;          /* APPLY_ score that loses it, or none. */
+  int fort, reflex, will;
+  int sight;
+  int exp_bonus;        /* Percent. */
+  const char *text;     /* The rest of its menu entry. */
+};
+
+#define RACE_SCORE_CHANGE  2
+
+static const struct race_family_info families[NUM_RACE_FAMILIES] = {
+  { "Human",    "Learns 5% faster. Half-elves and half-orcs are kinds of human." },
+  { "Dwarf",    "+2 Fortitude, sees in the dark, and is hard to bash down." },
+  { "Halfling", "+1 to all three saving throws." }
+};
+
+/* Indexed by the RACE_ numbers, which player files store. */
+static const struct race_info races[NUM_RACES] = {
+  { "None", -1, APPLY_NONE, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0, "" },
+  { "Human", RACE_FAMILY_HUMAN, APPLY_NONE, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 10,
+    "+2 to a score you choose.\r\n"
+    "     Learns 10% faster in all, with an extra practice every 3 levels." },
+  { "Half-Elf", RACE_FAMILY_HUMAN, APPLY_NONE, APPLY_NONE, 0, 0, 1, SIGHT_NIGHT, 5,
+    "+1 Will. Shops charge 10% less.\r\n"
+    "     Immune to sleep spells, and sees outdoors at night." },
+  { "Half-Orc", RACE_FAMILY_HUMAN, APPLY_STR, APPLY_WIS, 0, 0, 0, SIGHT_DARK, 5,
+    "+2 Strength, -2 Wisdom. Sees in the dark.\r\n"
+    "     Survives a blow that should have felled them, once every 15 minutes." },
+  { "Hill Dwarf", RACE_FAMILY_DWARF, APPLY_CON, APPLY_DEX, 2, 0, 0, SIGHT_DARK, 0,
+    "+2 Constitution, -2 Dexterity.\r\n"
+    "     1 extra hit point each level." },
+  { "Mountain Dwarf", RACE_FAMILY_DWARF, APPLY_STR, APPLY_DEX, 2, 0, 0, SIGHT_DARK, 0,
+    "+2 Strength, -2 Dexterity.\r\n"
+    "     1 better armor class." },
+  { "Lightfoot Halfling", RACE_FAMILY_HALFLING, APPLY_DEX, APPLY_STR, 1, 1, 1, SIGHT_NORMAL, 0,
+    "+2 Dexterity, -2 Strength.\r\n"
+    "     10% better at sneaking and hiding." },
+  { "Deep Halfling", RACE_FAMILY_HALFLING, APPLY_CON, APPLY_STR, 1, 1, 1, SIGHT_DARK, 0,
+    "+2 Constitution, -2 Strength. Sees in the dark.\r\n"
+    "     Recovers hit points 25% faster." }
+};
+
+/* The scores a human can raise, in menu order. */
+static const struct {
+  int apply;
+  const char *name;
+  const char *use;
+} human_scores[] = {
+  { APPLY_STR, "Strength",     "damage, chance to hit, and carrying weight" },
+  { APPLY_DEX, "Dexterity",    "armor class, Reflex saves and thief skills" },
+  { APPLY_CON, "Constitution", "hit points each level, and Fortitude saves" },
+  { APPLY_INT, "Intelligence", "makes a magic user's spells harder to resist" },
+  { APPLY_WIS, "Wisdom",       "Will saves; makes a cleric's spells harder to resist" },
+  { APPLY_CHA, "Charisma",     "almost nothing, apart from controlling charmed monsters" }
+};
+#define NUM_HUMAN_SCORES ((int) (sizeof(human_scores) / sizeof(human_scores[0])))
+
+static const struct race_info *race_of(const struct char_data *ch)
+{
+  int race = IS_NPC(ch) ? RACE_NONE : GET_RACE(ch);
+
+  return &races[race > RACE_NONE && race < NUM_RACES ? race : RACE_NONE];
+}
+
+static bool is_race(const struct char_data *ch, int race)
+{
+  return !IS_NPC(ch) && GET_RACE(ch) == race;
+}
+
+const char *race_name(int race)
+{
+  return races[race > RACE_NONE && race < NUM_RACES ? race : RACE_NONE].name;
+}
+
+int race_family(int race)
+{
+  return race > RACE_NONE && race < NUM_RACES ? races[race].family : RACE_CHOICE_NONE;
+}
+
+void show_race_menu(struct descriptor_data *d)
+{
+  int i;
+
+  write_to_output(d, "\r\nSelect a race:\r\n");
+  for (i = 0; i < NUM_RACE_FAMILIES; i++)
+    write_to_output(d, "  \t(%d\t)) %-9s %s\r\n", i + 1, families[i].name, families[i].shared);
+  write_to_output(d, "\r\nRace: ");
+}
+
+void show_race_kind_menu(struct descriptor_data *d, int family)
+{
+  int race, num = 0;
+
+  write_to_output(d, "\r\n%s: %s\r\n\r\nSelect a kind:\r\n",
+    families[family].name, families[family].shared);
+  for (race = RACE_NONE + 1; race < NUM_RACES; race++)
+    if (races[race].family == family)
+      write_to_output(d, "  \t(%d\t)) %s: %s\r\n", ++num, races[race].name, races[race].text);
+  write_to_output(d, "  \t(0\t)) Go back and pick another race.\r\n\r\nKind: ");
+}
+
+void show_human_score_menu(struct descriptor_data *d)
+{
+  int i;
+
+  write_to_output(d, "\r\nHumans add 2 to one ability score. Select a score to raise:\r\n");
+  for (i = 0; i < NUM_HUMAN_SCORES; i++)
+    write_to_output(d, "  \t(%d\t)) %-13s %s\r\n", i + 1, human_scores[i].name, human_scores[i].use);
+  write_to_output(d, "\r\nScore: ");
+}
+
+int parse_race_family(const char *arg)
+{
+  int i;
+
+  for (i = 0; i < NUM_RACE_FAMILIES; i++)
+    if (is_abbrev(arg, families[i].name) &&
+        /* Human and Halfling both start with an h. */
+        (LOWER(*arg) != 'h' || strlen(arg) > 1))
+      return i;
+
+  i = is_number(arg) ? atoi(arg) : 0;
+  return i >= 1 && i <= NUM_RACE_FAMILIES ? i - 1 : RACE_CHOICE_NONE;
+}
+
+/* The race whose name arg is, or is the start of. An abbreviation that fits
+ * more than one race names none. With a family, only its kinds count. */
+static int find_race(int family, const char *arg)
+{
+  int race, found = RACE_NONE;
+
+  for (race = RACE_NONE + 1; race < NUM_RACES; race++) {
+    if (family != RACE_CHOICE_NONE && races[race].family != family)
+      continue;
+    if (!str_cmp(arg, races[race].name))
+      return race;
+    if (is_abbrev(arg, races[race].name))
+      found = found == RACE_NONE ? race : RACE_CHOICE_NONE;
+  }
+  return found > RACE_NONE ? found : RACE_NONE;
+}
+
+int parse_race_kind(int family, const char *arg)
+{
+  int race, num;
+
+  if (!is_number(arg))
+    return find_race(family, arg);
+
+  num = atoi(arg);
+  for (race = RACE_NONE + 1; race < NUM_RACES; race++)
+    if (races[race].family == family && --num == 0)
+      return race;
+  return RACE_NONE;
+}
+
+int parse_race(const char *arg)
+{
+  return find_race(RACE_CHOICE_NONE, arg);
+}
+
+/* The APPLY_ value of the chosen score, or APPLY_NONE. */
+int parse_human_score(const char *arg)
+{
+  int i;
+
+  for (i = 0; i < NUM_HUMAN_SCORES; i++)
+    /* One letter would not tell Constitution from Charisma. */
+    if (strlen(arg) >= 3 && is_abbrev(arg, human_scores[i].name))
+      return human_scores[i].apply;
+
+  i = is_number(arg) ? atoi(arg) : 0;
+  return i >= 1 && i <= NUM_HUMAN_SCORES ? human_scores[i - 1].apply : APPLY_NONE;
+}
+
+/* A human who has not picked their score yet: anyone from before races. */
+bool needs_human_score(const struct char_data *ch)
+{
+  return is_race(ch, RACE_HUMAN) && GET_HUMAN_SCORE(ch) == APPLY_NONE;
+}
+
+/* What ch's race adds to the given APPLY_ score. */
+int race_score_bonus(const struct char_data *ch, int apply)
+{
+  const struct race_info *race = race_of(ch);
+
+  if (apply == APPLY_NONE)
+    return 0;
+  if (apply == race->raised || (is_race(ch, RACE_HUMAN) && apply == GET_HUMAN_SCORE(ch)))
+    return RACE_SCORE_CHANGE;
+  if (apply == race->lowered)
+    return -RACE_SCORE_CHANGE;
+  return 0;
+}
+
+/* The highest a mortal's score can go, with gear and spells included. */
+int mortal_score_limit(const struct char_data *ch, int apply)
+{
+  return 18 + MAX(0, race_score_bonus(ch, apply));
+}
+
+/* Add the racial part to aff_abils, fresh from real_abils. */
+void apply_race_scores(struct char_data *ch)
+{
+  /* A penalty stops at 3, the lowest anyone can roll. */
+#define ADD_RACE_SCORE(field, apply) do { \
+    int bonus = race_score_bonus(ch, (apply)); \
+    if (bonus > 0) \
+      ch->aff_abils.field += bonus; \
+    else if (bonus < 0 && ch->aff_abils.field > 3) \
+      ch->aff_abils.field = MAX(3, ch->aff_abils.field + bonus); \
+  } while (0)
+
+  ADD_RACE_SCORE(str, APPLY_STR);
+  ADD_RACE_SCORE(dex, APPLY_DEX);
+  ADD_RACE_SCORE(intel, APPLY_INT);
+  ADD_RACE_SCORE(wis, APPLY_WIS);
+  ADD_RACE_SCORE(con, APPLY_CON);
+  ADD_RACE_SCORE(cha, APPLY_CHA);
+#undef ADD_RACE_SCORE
+}
+
+int race_save_bonus(const struct char_data *ch, int type)
+{
+  const struct race_info *race = race_of(ch);
+
+  switch (type) {
+  case SAVING_FORT:   return race->fort;
+  case SAVING_REFLEX: return race->reflex;
+  case SAVING_WILL:   return race->will;
+  default:            return 0;
+  }
+}
+
+/* Can ch's own eyes make out the given dark room? */
+bool race_sees_in_dark(const struct char_data *ch, room_rnum room)
+{
+  switch (race_of(ch)->sight) {
+  case SIGHT_DARK:
+    return TRUE;
+  case SIGHT_NIGHT:
+    /* The darkness spell marks a room as dark, so it still works on them. */
+    return VALID_ROOM_RNUM(room) && !ROOM_FLAGGED(room, ROOM_INDOORS) &&
+      !ROOM_FLAGGED(room, ROOM_DARK);
+  default:
+    return FALSE;
+  }
+}
+
+/* Extra experience, in percent. */
+int race_exp_bonus(const struct char_data *ch)
+{
+  return race_of(ch)->exp_bonus;
+}
+
+int race_armor_bonus(const struct char_data *ch)
+{
+  return is_race(ch, RACE_MOUNTAIN_DWARF) ? 1 : 0;
+}
+
+/* Extra hit points for gaining any level. */
+int race_level_hit_points(const struct char_data *ch)
+{
+  return is_race(ch, RACE_HILL_DWARF) ? 1 : 0;
+}
+
+/* Extra practice sessions for reaching the given level. */
+int race_level_practices(const struct char_data *ch, int level)
+{
+  return is_race(ch, RACE_HUMAN) && level % 3 == 0 ? 1 : 0;
+}
+
+int race_skill_bonus(const struct char_data *ch, int skill)
+{
+  if (is_race(ch, RACE_LIGHTFOOT_HALFLING) && (skill == SKILL_SNEAK || skill == SKILL_HIDE))
+    return 10;
+  return 0;
+}
+
+/* Hit points recovered each game hour, given what anyone else would recover. */
+int race_hit_gain(const struct char_data *ch, int gain)
+{
+  return is_race(ch, RACE_DEEP_HALFLING) ? gain * 5 / 4 : gain;
+}
+
+/* The chance, in percent, that a bash knocks vict down. */
+int race_bash_chance(const struct char_data *vict, int chance)
+{
+  return race_of(vict)->family == RACE_FAMILY_DWARF ? chance / 2 : chance;
+}
+
+/* What a shop asks ch for something it sells for the given price. */
+int race_shop_price(const struct char_data *ch, int price)
+{
+  return is_race(ch, RACE_HALF_ELF) ? (int) ((long long) price * 9 / 10) : price;
+}
+
+bool race_resists_sleep(const struct char_data *ch)
+{
+  return is_race(ch, RACE_HALF_ELF);
+}
+
+/* Called before ch loses dam hit points. TRUE if they hold on at 1 hit point
+ * instead of dropping, which uses up the last stand for a while. */
+bool race_last_stand(struct char_data *ch, int dam)
+{
+  time_t now = time(0);
+
+  if (!is_race(ch, RACE_HALF_ORC) || GET_HIT(ch) < 1 || GET_HIT(ch) - dam >= 1)
+    return FALSE;
+  if (GET_LAST_STAND(ch) && now < GET_LAST_STAND(ch) + LAST_STAND_WAIT)
+    return FALSE;
+
+  GET_LAST_STAND(ch) = now;
+  return TRUE;
+}

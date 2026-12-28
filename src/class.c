@@ -23,6 +23,8 @@
 #include "constants.h"
 #include "act.h"
 #include "class.h"
+#include "handler.h"
+#include "race.h"
 
 /* Names first */
 const char *class_abbrevs[] = {
@@ -283,7 +285,8 @@ void roll_real_abils(struct char_data *ch)
       ch->real_abils.str_add = rand_number(0, 100);
     break;
   }
-  ch->aff_abils = ch->real_abils;
+  /* Works out aff_abils, race included. */
+  affect_total(ch);
 }
 
 /* Some initializations for characters, including initial skills */
@@ -352,7 +355,7 @@ void advance_level(struct char_data *ch)
 {
   int add_hp, add_mana = 0, add_move = 0, i;
 
-  add_hp = con_app[GET_CON(ch)].hitp;
+  add_hp = con_app[GET_CON(ch)].hitp + race_level_hit_points(ch);
 
   switch (GET_CLASS(ch)) {
 
@@ -389,7 +392,7 @@ void advance_level(struct char_data *ch)
   if (GET_LEVEL(ch) > 1)
     ch->points.max_mana += add_mana;
 
-  GET_PRACTICES(ch) += practices_per_level(ch);
+  GET_PRACTICES(ch) += practices_per_level(ch) + race_level_practices(ch, GET_LEVEL(ch));
 
   if (GET_LEVEL(ch) >= LVL_IMMORT) {
     for (i = 0; i < 3; i++)

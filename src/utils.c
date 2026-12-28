@@ -1803,6 +1803,7 @@ int calculate_exp_gain(const struct char_data *ch, int gain)
     return gain;
 
   gain = apply_happy_hour_exp_bonus(gain);
+  gain += (int) (((long long) gain * race_exp_bonus(ch) + 50) / 100);
   if (!IS_NPC(ch))
     gain = MIN(MAX(0, CONFIG_MAX_EXP_GAIN), gain);
 

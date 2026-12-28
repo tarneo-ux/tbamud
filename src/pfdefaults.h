@@ -15,6 +15,9 @@
 
 #define PFDEF_SEX		0
 #define PFDEF_CLASS		0
+#define PFDEF_RACE		RACE_HUMAN	/* Anyone saved before races. */
+#define PFDEF_HUMANSCORE	APPLY_NONE
+#define PFDEF_LASTSTAND		0
 #define PFDEF_LEVEL		0
 #define PFDEF_HEIGHT		0
 #define PFDEF_WEIGHT		0

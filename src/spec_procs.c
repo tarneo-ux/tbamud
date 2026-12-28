@@ -24,6 +24,7 @@
 #include "act.h"
 #include "spec_procs.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "modify.h"
 
@@ -684,7 +685,7 @@ SPECIAL(cityguard)
   return (FALSE);
 }
 
-#define PET_PRICE(pet) (GET_LEVEL(pet) * 300)
+#define PET_PRICE(ch, pet) race_shop_price((ch), GET_LEVEL(pet) * 300)
 SPECIAL(pet_shops)
 {
   /* one_argument() and two_arguments() copy a whole word with nothing
@@ -708,7 +709,7 @@ SPECIAL(pet_shops)
       /* No, you can't have the Implementor as a pet if he's in there. */
       if (!IS_NPC(pet))
         continue;
-      send_to_char(ch, "%8d - %s\r\n", PET_PRICE(pet), GET_NAME(pet));
+      send_to_char(ch, "%8d - %s\r\n", PET_PRICE(ch, pet), GET_NAME(pet));
     }
     return (TRUE);
   } else if (CMD_IS("buy")) {
@@ -719,11 +720,11 @@ SPECIAL(pet_shops)
       send_to_char(ch, "There is no such pet!\r\n");
       return (TRUE);
     }
-    if (GET_GOLD(ch) < PET_PRICE(pet)) {
+    if (GET_GOLD(ch) < PET_PRICE(ch, pet)) {
       send_to_char(ch, "You don't have enough gold!\r\n");
       return (TRUE);
     }
-    decrease_gold(ch, PET_PRICE(pet));
+    decrease_gold(ch, PET_PRICE(ch, pet));
 
     pet = read_mobile(GET_MOB_RNUM(pet), REAL);
     GET_EXP(pet) = 0;

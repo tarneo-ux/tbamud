@@ -20,6 +20,7 @@
 #include "constants.h"
 #include "dg_scripts.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
@@ -63,7 +64,7 @@ int spell_save_type(int spellnum)
  * or poor at a save, so half its level counts for all three. */
 int save_bonus(struct char_data *ch, int type)
 {
-  int bonus = GET_SAVE(ch, type);
+  int bonus = GET_SAVE(ch, type) + race_save_bonus(ch, type);
 
   if (IS_NPC(ch))
     bonus += GET_LEVEL(ch) / 2;
@@ -891,6 +892,12 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       return;
     if (MOB_FLAGGED(victim, MOB_NOSLEEP))
       return;
+    if (race_resists_sleep(victim)) {
+      act("$N cannot be put to sleep by magic.", FALSE, ch, 0, victim, TO_CHAR);
+      if (ch != victim)
+        act("$n tries to put you to sleep, but such magic has no hold on you.", FALSE, ch, 0, victim, TO_VICT);
+      return;
+    }
     if (mag_savingthrow(ch, victim, savetype, level))
       return;
 

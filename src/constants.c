@@ -326,6 +326,10 @@ const char *connected_types[] = {
   "IBT edit",
   "Message edit",
   "Protocol Detection",
+  "Select race",
+  "Select race kind",
+  "Select score",
+  "Select score",
   "\n"
 };
 
@@ -614,7 +618,10 @@ cpp_extern const struct crit_type crit_types[NUM_CRIT_TYPES] = {
  * The fields are hit mod, damage mod, weight carried mod, and weight wielded
  * mod. Damage is the 3.5 ability modifier: 10 or 11 gives nothing, and every 2
  * points above or below give 1. 3.5 has no 18/xx, so those rows carry on from
- * 18 in small steps. */
+ * 18 in small steps.
+ * The last four rows are for a player whose race lets Strength go past 18 while
+ * they also have a high 18/xx percentage. Each takes the better of the two rows
+ * it stands for, so that a racial bonus never makes anyone weaker. */
 cpp_extern const struct str_app_type str_app[] = {
   {-5, -5, 0, 0},	/* str = 0 */
   {-5, -5, 3, 1},	/* str = 1 */
@@ -646,7 +653,11 @@ cpp_extern const struct str_app_type str_app[] = {
   {2, 5, 305, 24},	/* str = 18/51 - 18-75 */
   {2, 6, 330, 26},	/* str = 18/76 - 18-90 */
   {2, 6, 380, 28},	/* str = 18/91 - 18-99 */
-  {3, 7, 480, 30}	/* str = 18/100 */
+  {3, 7, 480, 30},	/* str = 18/100 */
+  {3, 6, 640, 40},	/* str = 19 and 76 - 99 */
+  {3, 7, 640, 40},	/* str = 19 and 100 */
+  {3, 6, 700, 40},	/* str = 20 and 76 - 99 */
+  {3, 7, 700, 40}	/* str = 20 and 100 */
 };
 
 /** Dexterity skill modifiers for thieves.

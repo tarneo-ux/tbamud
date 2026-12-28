@@ -1,0 +1,384 @@
+/**
+ * @file test_race.c
+ * Unit tests for src/race.c, and for the race hooks in handler.c, fight.c,
+ * magic.c, limits.c, class.c and utils.c.
+ */
+
+#include "unity.h"
+
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "class.h"
+#include "constants.h"
+#include "db.h"
+#include "fight.h"
+#include "handler.h"
+#include "race.h"
+#include "spells.h"
+
+extern FILE *logfile;
+
+static struct char_data ch;
+static struct player_special_data specials;
+static struct room_data rooms[1];
+
+void setUp(void)
+{
+    logfile = stderr;
+    memset(&ch, 0, sizeof(ch));
+    memset(&specials, 0, sizeof(specials));
+    memset(rooms, 0, sizeof(rooms));
+    world = rooms;
+    top_of_world = 0;
+    ch.player_specials = &specials;
+    ch.real_abils.str = ch.real_abils.dex = ch.real_abils.con = 14;
+    ch.real_abils.intel = ch.real_abils.wis = ch.real_abils.cha = 14;
+    GET_POS(&ch) = POS_STANDING;
+    GET_CLASS(&ch) = CLASS_WARRIOR;
+    GET_LEVEL(&ch) = 1;
+    GET_AC(&ch) = 100;
+    GET_HIT(&ch) = GET_MAX_HIT(&ch) = 20;
+}
+
+void tearDown(void)
+{
+    world = NULL;
+    logfile = NULL;
+}
+
+static void become(int race)
+{
+    GET_RACE(&ch) = race;
+    affect_total(&ch);
+}
+
+static void check_scores(int race, int str, int dex, int con, int intel, int wis)
+{
+    become(race);
+    TEST_ASSERT_EQUAL_INT_MESSAGE(str, GET_STR(&ch), race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(dex, GET_DEX(&ch), race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(con, GET_CON(&ch), race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(intel, GET_INT(&ch), race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(wis, GET_WIS(&ch), race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(14, GET_CHA(&ch), race_name(race));
+}
+
+void test_each_kind_changes_its_scores(void)
+{
+    check_scores(RACE_HUMAN, 14, 14, 14, 14, 14);
+    check_scores(RACE_HALF_ELF, 14, 14, 14, 14, 14);
+    check_scores(RACE_HALF_ORC, 16, 14, 14, 14, 12);
+    check_scores(RACE_HILL_DWARF, 14, 12, 16, 14, 14);
+    check_scores(RACE_MOUNTAIN_DWARF, 16, 12, 14, 14, 14);
+    check_scores(RACE_LIGHTFOOT_HALFLING, 12, 16, 14, 14, 14);
+    check_scores(RACE_DEEP_HALFLING, 12, 14, 16, 14, 14);
+}
+
+void test_human_raises_the_score_they_choose(void)
+{
+    become(RACE_HUMAN);
+    TEST_ASSERT_TRUE(needs_human_score(&ch));
+    GET_HUMAN_SCORE(&ch) = APPLY_CON;
+    affect_total(&ch);
+    TEST_ASSERT_FALSE(needs_human_score(&ch));
+    TEST_ASSERT_EQUAL_INT(16, GET_CON(&ch));
+    TEST_ASSERT_EQUAL_INT(14, GET_STR(&ch));
+}
+
+void test_racial_part_is_not_stored_or_added_twice(void)
+{
+    become(RACE_HILL_DWARF);
+    affect_total(&ch);
+    affect_total(&ch);
+    TEST_ASSERT_EQUAL_INT(16, GET_CON(&ch));
+    TEST_ASSERT_EQUAL_INT(14, ch.real_abils.con);
+}
+
+void test_only_the_raised_score_can_pass_18(void)
+{
+    ch.real_abils.con = ch.real_abils.wis = 18;
+    become(RACE_HILL_DWARF);
+    TEST_ASSERT_EQUAL_INT(20, GET_CON(&ch));
+    TEST_ASSERT_EQUAL_INT(18, GET_WIS(&ch));
+    ch.real_abils.con = ch.real_abils.wis = 25;
+    affect_total(&ch);
+    TEST_ASSERT_EQUAL_INT(20, GET_CON(&ch));
+    TEST_ASSERT_EQUAL_INT(18, GET_WIS(&ch));
+}
+
+void test_penalty_stops_at_three(void)
+{
+    ch.real_abils.dex = 4;
+    become(RACE_HILL_DWARF);
+    TEST_ASSERT_EQUAL_INT(3, GET_DEX(&ch));
+}
+
+void test_strength_bonus_never_makes_a_warrior_weaker(void)
+{
+    int add, before, after, race;
+
+    ch.real_abils.str = 18;
+    for (add = 0; add <= 100; add++) {
+        ch.real_abils.str_add = add;
+        become(RACE_HUMAN);
+        before = STRENGTH_APPLY_INDEX(&ch);
+        for (race = RACE_HALF_ORC; race <= RACE_MOUNTAIN_DWARF; race += 2) {
+            become(race);
+            after = STRENGTH_APPLY_INDEX(&ch);
+            TEST_ASSERT_EQUAL_INT(20, GET_STR(&ch));
+            TEST_ASSERT_TRUE(str_app[after].tohit >= str_app[before].tohit);
+            TEST_ASSERT_TRUE(str_app[after].todam >= str_app[before].todam);
+            TEST_ASSERT_TRUE(str_app[after].carry_w >= str_app[before].carry_w);
+            TEST_ASSERT_TRUE(str_app[after].wield_w >= str_app[before].wield_w);
+        }
+    }
+}
+
+void test_strength_without_a_racial_bonus_still_becomes_a_percentage(void)
+{
+    ch.real_abils.str = 20;
+    become(RACE_HUMAN);
+    TEST_ASSERT_EQUAL_INT(18, GET_STR(&ch));
+    TEST_ASSERT_EQUAL_INT(20, GET_ADD(&ch));
+}
+
+void test_monsters_have_no_race(void)
+{
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    become(RACE_HALF_ORC);
+    TEST_ASSERT_EQUAL_INT(14, GET_STR(&ch));
+    TEST_ASSERT_EQUAL_INT(0, race_exp_bonus(&ch));
+    TEST_ASSERT_FALSE(race_sees_in_dark(&ch, 0));
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 100));
+}
+
+static void check_saves(int race, int fort, int reflex, int will)
+{
+    int base[3], type;
+
+    become(RACE_NONE);
+    for (type = 0; type < 3; type++)
+        base[type] = save_bonus(&ch, type);
+    /* Without the scores, so that only the race's own bonus is left. */
+    GET_RACE(&ch) = race;
+    TEST_ASSERT_EQUAL_INT_MESSAGE(fort, save_bonus(&ch, SAVING_FORT) - base[SAVING_FORT], race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(reflex, save_bonus(&ch, SAVING_REFLEX) - base[SAVING_REFLEX], race_name(race));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(will, save_bonus(&ch, SAVING_WILL) - base[SAVING_WILL], race_name(race));
+}
+
+void test_save_bonuses(void)
+{
+    check_saves(RACE_HUMAN, 0, 0, 0);
+    check_saves(RACE_HALF_ELF, 0, 0, 1);
+    check_saves(RACE_HALF_ORC, 0, 0, 0);
+    check_saves(RACE_HILL_DWARF, 2, 0, 0);
+    check_saves(RACE_MOUNTAIN_DWARF, 2, 0, 0);
+    check_saves(RACE_LIGHTFOOT_HALFLING, 1, 1, 1);
+    check_saves(RACE_DEEP_HALFLING, 1, 1, 1);
+}
+
+void test_experience_bonus(void)
+{
+    int saved = CONFIG_MAX_EXP_GAIN;
+
+    CONFIG_MAX_EXP_GAIN = 100000;
+    GET_RACE(&ch) = RACE_HUMAN;
+    TEST_ASSERT_EQUAL_INT(1100, calculate_exp_gain(&ch, 1000));
+    GET_RACE(&ch) = RACE_HALF_ELF;
+    TEST_ASSERT_EQUAL_INT(1050, calculate_exp_gain(&ch, 1000));
+    GET_RACE(&ch) = RACE_HALF_ORC;
+    TEST_ASSERT_EQUAL_INT(1050, calculate_exp_gain(&ch, 1000));
+    GET_RACE(&ch) = RACE_HILL_DWARF;
+    TEST_ASSERT_EQUAL_INT(1000, calculate_exp_gain(&ch, 1000));
+    GET_RACE(&ch) = RACE_HUMAN;
+    TEST_ASSERT_EQUAL_INT(-1000, calculate_exp_gain(&ch, -1000));
+    TEST_ASSERT_EQUAL_INT(100000, calculate_exp_gain(&ch, 100000));
+    CONFIG_MAX_EXP_GAIN = saved;
+}
+
+void test_seeing_in_the_dark(void)
+{
+    GET_RACE(&ch) = RACE_HUMAN;
+    TEST_ASSERT_FALSE(race_sees_in_dark(&ch, 0));
+    GET_RACE(&ch) = RACE_HILL_DWARF;
+    TEST_ASSERT_TRUE(race_sees_in_dark(&ch, 0));
+    GET_RACE(&ch) = RACE_HALF_ELF;
+    TEST_ASSERT_TRUE(race_sees_in_dark(&ch, 0));
+    SET_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    TEST_ASSERT_FALSE(race_sees_in_dark(&ch, 0));
+    GET_RACE(&ch) = RACE_HALF_ORC;
+    TEST_ASSERT_TRUE(race_sees_in_dark(&ch, 0));
+    REMOVE_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    SET_BIT_AR(rooms[0].room_flags, ROOM_INDOORS);
+    GET_RACE(&ch) = RACE_HALF_ELF;
+    TEST_ASSERT_FALSE(race_sees_in_dark(&ch, 0));
+    TEST_ASSERT_FALSE(race_sees_in_dark(&ch, NOWHERE));
+}
+
+void test_blindness_beats_racial_sight(void)
+{
+    SET_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    GET_RACE(&ch) = RACE_HILL_DWARF;
+    TEST_ASSERT_TRUE(LIGHT_OK(&ch));
+    SET_BIT_AR(AFF_FLAGS(&ch), AFF_BLIND);
+    TEST_ASSERT_FALSE(LIGHT_OK(&ch));
+}
+
+void test_mountain_dwarf_armor(void)
+{
+    ch.aff_abils.dex = 11;
+    GET_RACE(&ch) = RACE_HILL_DWARF;
+    TEST_ASSERT_EQUAL_INT(10, compute_armor_class(&ch));
+    GET_RACE(&ch) = RACE_MOUNTAIN_DWARF;
+    TEST_ASSERT_EQUAL_INT(11, compute_armor_class(&ch));
+}
+
+void test_small_traits(void)
+{
+    GET_RACE(&ch) = RACE_HUMAN;
+    TEST_ASSERT_EQUAL_INT(80, race_bash_chance(&ch, 80));
+    TEST_ASSERT_EQUAL_INT(1000, race_shop_price(&ch, 1000));
+    TEST_ASSERT_EQUAL_INT(0, race_skill_bonus(&ch, SKILL_SNEAK));
+    TEST_ASSERT_EQUAL_INT(20, race_hit_gain(&ch, 20));
+    TEST_ASSERT_FALSE(race_resists_sleep(&ch));
+
+    GET_RACE(&ch) = RACE_MOUNTAIN_DWARF;
+    TEST_ASSERT_EQUAL_INT(40, race_bash_chance(&ch, 80));
+    GET_RACE(&ch) = RACE_HALF_ELF;
+    TEST_ASSERT_EQUAL_INT(900, race_shop_price(&ch, 1000));
+    TEST_ASSERT_TRUE(race_resists_sleep(&ch));
+    GET_RACE(&ch) = RACE_LIGHTFOOT_HALFLING;
+    TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_SNEAK));
+    TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_HIDE));
+    TEST_ASSERT_EQUAL_INT(0, race_skill_bonus(&ch, SKILL_STEAL));
+    GET_RACE(&ch) = RACE_DEEP_HALFLING;
+    TEST_ASSERT_EQUAL_INT(25, race_hit_gain(&ch, 20));
+}
+
+/* The dice differ, so add up many levels: 1 more hit point on each. */
+void test_hill_dwarf_hit_points_each_level(void)
+{
+    int race, i, total[2] = { 0, 0 };
+
+    ch.aff_abils.con = 10;
+    for (race = 0; race < 2; race++) {
+        GET_RACE(&ch) = race ? RACE_HILL_DWARF : RACE_MOUNTAIN_DWARF;
+        circle_srandom(42);
+        for (i = 0; i < 200; i++) {
+            ch.points.max_hit = 0;
+            advance_level(&ch);
+            total[race] += ch.points.max_hit;
+        }
+    }
+    TEST_ASSERT_EQUAL_INT(200, total[1] - total[0]);
+}
+
+void test_human_practices_every_third_level(void)
+{
+    int level, race, total[2] = { 0, 0 };
+
+    for (race = 0; race < 2; race++) {
+        GET_RACE(&ch) = race ? RACE_HUMAN : RACE_HALF_ELF;
+        GET_PRACTICES(&ch) = 0;
+        for (level = 1; level <= 30; level++) {
+            GET_LEVEL(&ch) = level;
+            advance_level(&ch);
+        }
+        total[race] = GET_PRACTICES(&ch);
+    }
+    TEST_ASSERT_EQUAL_INT(10, total[1] - total[0]);
+}
+
+void test_last_stand(void)
+{
+    GET_RACE(&ch) = RACE_HALF_ORC;
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 19));   /* Leaves 1 anyway. */
+    TEST_ASSERT_TRUE(race_last_stand(&ch, 20));
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 20));   /* Used up. */
+    GET_LAST_STAND(&ch) -= LAST_STAND_WAIT - 60;
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 20));
+    GET_LAST_STAND(&ch) -= 60;
+    TEST_ASSERT_TRUE(race_last_stand(&ch, 500));
+
+    GET_LAST_STAND(&ch) = 0;
+    GET_HIT(&ch) = 0;                              /* Already down. */
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 5));
+
+    GET_HIT(&ch) = 20;
+    GET_RACE(&ch) = RACE_HUMAN;
+    TEST_ASSERT_FALSE(race_last_stand(&ch, 500));
+}
+
+void test_half_elves_resist_sleep_spells(void)
+{
+    struct char_data caster;
+    int race, tries;
+
+    memset(&caster, 0, sizeof(caster));
+    SET_BIT_AR(MOB_FLAGS(&caster), MOB_ISNPC);
+    GET_LEVEL(&caster) = 30;
+    caster.aff_abils.intel = 25;
+
+    for (race = RACE_HUMAN; race <= RACE_HALF_ELF; race++) {
+        GET_RACE(&ch) = race;
+        GET_POS(&ch) = POS_STANDING;
+        for (tries = 0; tries < 50 && GET_POS(&ch) == POS_STANDING; tries++)
+            mag_affects(30, &caster, &ch, SPELL_SLEEP, SAVING_WILL);
+        TEST_ASSERT_EQUAL_INT(race == RACE_HUMAN ? POS_SLEEPING : POS_STANDING, GET_POS(&ch));
+        while (ch.affected)
+            affect_remove(&ch, ch.affected);
+    }
+}
+
+void test_menu_answers(void)
+{
+    TEST_ASSERT_EQUAL_INT(RACE_FAMILY_HUMAN, parse_race_family("1"));
+    TEST_ASSERT_EQUAL_INT(RACE_FAMILY_HALFLING, parse_race_family("halfling"));
+    TEST_ASSERT_EQUAL_INT(RACE_FAMILY_DWARF, parse_race_family("d"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("h"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family(""));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("4"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("-1"));
+
+    TEST_ASSERT_EQUAL_INT(RACE_HALF_ORC, parse_race_kind(RACE_FAMILY_HUMAN, "3"));
+    TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race_kind(RACE_FAMILY_HUMAN, "4"));
+    TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race_kind(RACE_FAMILY_HUMAN, "half"));
+    TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race_kind(RACE_FAMILY_HUMAN, ""));
+    TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race_kind(RACE_FAMILY_HUMAN, "hill"));
+    TEST_ASSERT_EQUAL_INT(RACE_MOUNTAIN_DWARF, parse_race_kind(RACE_FAMILY_DWARF, "mountain"));
+
+    TEST_ASSERT_EQUAL_INT(RACE_DEEP_HALFLING, parse_race("deep halfling"));
+    TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race("gnome"));
+
+    TEST_ASSERT_EQUAL_INT(APPLY_CON, parse_human_score("3"));
+    TEST_ASSERT_EQUAL_INT(APPLY_WIS, parse_human_score("wis"));
+    TEST_ASSERT_EQUAL_INT(APPLY_NONE, parse_human_score("c"));
+    TEST_ASSERT_EQUAL_INT(APPLY_NONE, parse_human_score("7"));
+}
+
+int main(void)
+{
+    UNITY_BEGIN();
+    RUN_TEST(test_each_kind_changes_its_scores);
+    RUN_TEST(test_human_raises_the_score_they_choose);
+    RUN_TEST(test_racial_part_is_not_stored_or_added_twice);
+    RUN_TEST(test_only_the_raised_score_can_pass_18);
+    RUN_TEST(test_penalty_stops_at_three);
+    RUN_TEST(test_strength_bonus_never_makes_a_warrior_weaker);
+    RUN_TEST(test_strength_without_a_racial_bonus_still_becomes_a_percentage);
+    RUN_TEST(test_monsters_have_no_race);
+    RUN_TEST(test_save_bonuses);
+    RUN_TEST(test_experience_bonus);
+    RUN_TEST(test_seeing_in_the_dark);
+    RUN_TEST(test_blindness_beats_racial_sight);
+    RUN_TEST(test_mountain_dwarf_armor);
+    RUN_TEST(test_small_traits);
+    RUN_TEST(test_hill_dwarf_hit_points_each_level);
+    RUN_TEST(test_human_practices_every_third_level);
+    RUN_TEST(test_last_stand);
+    RUN_TEST(test_half_elves_resist_sleep_spells);
+    RUN_TEST(test_menu_answers);
+    return UNITY_END();
+}
