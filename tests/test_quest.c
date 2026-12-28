@@ -3065,6 +3065,122 @@ static void test_circle_needs_a_fight_and_a_piercing_weapon(void)
   unequip_char(ch, WEAR_WIELD);
 }
 
+/* How much damage 2000 blows from a monster that always does 10 add up to, with
+ * a skill at 100%. */
+static int damage_taken_with(struct char_data *ch, struct char_data *mob, int skill)
+{
+  int i, total = 0;
+
+  SET_SKILL(ch, skill, 100);
+  for (i = 0; i < 2000; i++) {
+    GET_HIT(ch) = 30000;
+    hit(mob, ch, TYPE_UNDEFINED);
+    total += 30000 - GET_HIT(ch);
+  }
+  SET_SKILL(ch, skill, 0);
+  return total;
+}
+
+static struct char_data *new_attacker(void)
+{
+  struct char_data *mob = new_opponent();
+
+  GET_HITROLL(mob) = 100;
+  mob->real_abils.str = mob->aff_abils.str = 10;
+  mob->mob_specials.damnodice = 10;
+  mob->mob_specials.damsizedice = 1;
+  return mob;
+}
+
+static void test_defenses_stop_or_halve_blows(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_attacker();
+  struct obj_data *shield = create_obj();
+  int plain, evaded, blocked, parried;
+
+  IN_ROOM(shield) = NOWHERE;
+  equip_char(ch, shield, WEAR_SHIELD);
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  plain = damage_taken_with(ch, mob, SKILL_KICK);
+  evaded = damage_taken_with(ch, mob, SKILL_EVADE);
+  blocked = damage_taken_with(ch, mob, SKILL_SHIELD_BLOCK);
+  parried = damage_taken_with(ch, mob, SKILL_PARRY);
+  unequip_char(ch, WEAR_WIELD);
+  unequip_char(ch, WEAR_SHIELD);
+
+  /* Evade and shield block stop a fifth, and parry halves a quarter. */
+  TEST_ASSERT_TRUE(plain > 17000);
+  TEST_ASSERT_INT_WITHIN(1000, plain * 4 / 5, evaded);
+  TEST_ASSERT_INT_WITHIN(1000, plain * 4 / 5, blocked);
+  TEST_ASSERT_INT_WITHIN(1000, plain * 7 / 8, parried);
+}
+
+static void test_defenses_need_the_right_gear_and_footing(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_attacker();
+  int i;
+
+  SET_SKILL(ch, SKILL_SHIELD_BLOCK, 100);
+  SET_SKILL(ch, SKILL_PARRY, 100);
+  read_debug_text(ch, NRM);
+  for (i = 0; i < 5; i++)
+    hit(mob, ch, TYPE_UNDEFINED);
+  TEST_ASSERT_NULL(strstr(debug_text, " for "));
+
+  SET_SKILL(ch, SKILL_EVADE, 100);
+  end_fight(ch, mob);
+  GET_POS(ch) = POS_SLEEPING;
+  hit(mob, ch, TYPE_UNDEFINED);
+  stop_reading_debug_text();
+  TEST_ASSERT_NULL(strstr(debug_text, " for "));
+}
+
+static void test_a_disarmed_monster_gets_its_weapon_back(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_attacker();
+  struct obj_data *weapon = arm(mob, TYPE_SLASH, CRIT_20_X2);
+  int round, num, size;
+
+  SET_SKILL(ch, SKILL_DISARM, 101);
+  do_disarm(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_PTR(weapon, GET_EQ(mob, WEAR_WIELD));
+
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  do_disarm(ch, nobody, 0, 0);
+  for (round = 1; round <= 3; round++) {
+    perform_violence();
+    TEST_ASSERT_NULL(GET_EQ(mob, WEAR_WIELD));
+    TEST_ASSERT_EQUAL_PTR(mob, weapon->carried_by);
+    damage_dice(mob, &num, &size);
+    TEST_ASSERT_EQUAL_INT(1, num);
+    TEST_ASSERT_EQUAL_INT(3, size);
+  }
+  perform_violence();
+  TEST_ASSERT_EQUAL_PTR(weapon, GET_EQ(mob, WEAR_WIELD));
+  TEST_ASSERT_NULL(mob->carrying);
+  unequip_char(mob, WEAR_WIELD);
+}
+
+static void test_a_monster_cannot_pick_up_a_weapon_it_lost(void)
+{
+  struct char_data *mob = new_attacker();
+  struct obj_data *weapon = arm(mob, TYPE_SLASH, CRIT_20_X2);
+  int round;
+
+  TEST_ASSERT_TRUE(disarm(mob));
+  TEST_ASSERT_FALSE(disarm(mob));
+  obj_from_char(weapon);
+  for (round = 1; round <= 5; round++)
+    perform_violence();
+  TEST_ASSERT_NULL(GET_EQ(mob, WEAR_WIELD));
+  TEST_ASSERT_EQUAL_INT(0, mob->char_specials.disarmed);
+}
+
 static void test_a_kick_ignores_most_armor(void)
 {
   char argument[] = "";
@@ -4139,6 +4255,10 @@ int main(void)
   RUN_TEST(test_no_second_backstab_on_the_dead);
   RUN_TEST(test_circle_does_double_damage_in_a_fight);
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);
+  RUN_TEST(test_defenses_stop_or_halve_blows);
+  RUN_TEST(test_defenses_need_the_right_gear_and_footing);
+  RUN_TEST(test_a_disarmed_monster_gets_its_weapon_back);
+  RUN_TEST(test_a_monster_cannot_pick_up_a_weapon_it_lost);
   RUN_TEST(test_a_kick_ignores_most_armor);
   RUN_TEST(test_meditating_lasts_until_the_rest_ends);
   RUN_TEST(test_an_attack_ends_meditation);

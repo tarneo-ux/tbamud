@@ -127,6 +127,10 @@
 #define SKILL_BLUDGEONING           148
 #define SKILL_CIRCLE                149
 #define SKILL_SECOND_BACKSTAB       150
+#define SKILL_EVADE                 151
+#define SKILL_SHIELD_BLOCK          152
+#define SKILL_PARRY                 153
+#define SKILL_DISARM                154
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

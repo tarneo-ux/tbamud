@@ -1057,5 +1057,9 @@ void mag_assign_spells(void) {
   skillo(SKILL_BLUDGEONING, "bludgeoning mastery");
   skillo(SKILL_CIRCLE, "circle");
   skillo(SKILL_SECOND_BACKSTAB, "second backstab");
+  skillo(SKILL_EVADE, "evade");
+  skillo(SKILL_SHIELD_BLOCK, "shield block");
+  skillo(SKILL_PARRY, "parry");
+  skillo(SKILL_DISARM, "disarm");
 }
 

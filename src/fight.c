@@ -55,6 +55,10 @@ static struct char_data *next_combat_list = NULL;
 /* Set by hit() for the one damage() call that deals a critical hit. */
 static bool landing_critical = FALSE;
 
+/* The skill, if any, that the victim of the damage about to be done has met the
+ * blow with. */
+static int defense_used = 0;
+
 /* What the next damage message shows for #N: how many missiles struck. */
 static int message_count = 1;
 
@@ -165,6 +169,8 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
 #define CIRCLE_MULTIPLIER 2
 /* The level from which monsters attack twice a round. */
 #define MOB_SECOND_ATTACK_LEVEL 15
+/* How many rounds a disarmed monster fights without its weapon. */
+#define DISARM_ROUNDS 3
 /* How long a slashing critical hit bleeds. */
 #define BLEEDING_ROUNDS 3
 
@@ -685,6 +691,30 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
   return (0);
 }
 
+/* Tell everyone how victim met a blow. */
+static void defense_message(struct char_data *ch, struct char_data *victim, int defense)
+{
+  struct obj_data *shield = GET_EQ(victim, WEAR_SHIELD);
+
+  switch (defense) {
+  case SKILL_EVADE:
+    act("$N slips away from your blow!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You slip away from $n's blow!", FALSE, ch, 0, victim, TO_VICT);
+    act("$N slips away from $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
+  case SKILL_SHIELD_BLOCK:
+    act("$N blocks your blow with $p!", FALSE, ch, shield, victim, TO_CHAR);
+    act("You block $n's blow with $p!", FALSE, ch, shield, victim, TO_VICT);
+    act("$N blocks $n's blow with $p!", FALSE, ch, shield, victim, TO_NOTVICT);
+    break;
+  case SKILL_PARRY:
+    act("$N parries, and turns aside half of your blow!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You parry, and turn aside half of $n's blow!", FALSE, ch, 0, victim, TO_VICT);
+    act("$N parries, and turns aside half of $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
+  }
+}
+
 static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
 {
   long local_gold = 0, happy_gold = 0;
@@ -693,9 +723,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
   bool attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
+  int defense = defense_used;
 
   /* The damage below can set off triggers that do damage of their own. */
   landing_critical = FALSE;
+  defense_used = 0;
 
   /* A combat or death message can trigger another hit on the same victim. */
   if (death_already_started(victim))
@@ -808,15 +840,17 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
    * death blow, send a skill_message if one exists; if not, default to a
    * dam_message. Otherwise, always send a dam_message. */
   message_count = count;
-  if (!IS_WEAPON(attacktype))
-    skill_message(dam, ch, victim, attacktype);
-  else {
-    if (GET_POS(victim) == POS_DEAD || dam == 0) {
+  if (defense)
+    defense_message(ch, victim, defense);
+  /* Any other defense stopped the blow, and its message has said so. */
+  if (!defense || defense == SKILL_PARRY) {
+    if (!IS_WEAPON(attacktype))
+      skill_message(dam, ch, victim, attacktype);
+    else if (GET_POS(victim) == POS_DEAD || dam == 0) {
       if (!skill_message(dam, ch, victim, attacktype))
-	dam_message(dam, ch, victim, attacktype);
-    } else {
+        dam_message(dam, ch, victim, attacktype);
+    } else
       dam_message(dam, ch, victim, attacktype);
-    }
   }
 
   /* Use send_to_char -- act() doesn't send message if you are DEAD. */
@@ -997,7 +1031,8 @@ int damage_bonus(struct char_data *ch)
   return str_app[STRENGTH_APPLY_INDEX(ch)].todam + GET_DAMROLL(ch);
 }
 
-/* The dice ch rolls for a hit: the weapon's, or bare hands. */
+/* The dice ch rolls for a hit: the weapon's, or bare hands. A monster's own dice
+ * can beat its weapon's, so a disarmed one gets a player's bare hands instead. */
 void damage_dice(struct char_data *ch, int *num, int *size)
 {
   struct obj_data *weapon = wielded_weapon(ch);
@@ -1005,7 +1040,7 @@ void damage_dice(struct char_data *ch, int *num, int *size)
   if (weapon) {
     *num = GET_OBJ_VAL(weapon, 1);
     *size = GET_OBJ_VAL(weapon, 2);
-  } else if (IS_NPC(ch)) {
+  } else if (IS_NPC(ch) && !ch->char_specials.disarmed) {
     *num = ch->mob_specials.damnodice;
     *size = ch->mob_specials.damsizedice;
   } else {
@@ -1089,6 +1124,40 @@ static int stab_multiplier(struct char_data *ch, int type)
   }
 }
 
+/* One chance to meet a blow, of skill / divisor percent. */
+static bool defense_works(struct char_data *ch, struct char_data *victim, int skill, int divisor)
+{
+  int chance = GET_SKILL(victim, skill) / divisor, roll;
+
+  if (!chance)
+    return FALSE;
+
+  roll = rand_number(1, 100);
+  if (CONFIG_DEBUG_MODE >= NRM) {
+    send_to_char(ch, "\t2[%s rolls %d for %s, and needs %d or less: %s]\tn\r\n",
+      GET_NAME(victim), roll, skill_name(skill), chance, roll <= chance ? "works" : "fails");
+    send_to_char(victim, "\t3[You roll %d for %s, and need %d or less: %s]\tn\r\n",
+      roll, skill_name(skill), chance, roll <= chance ? "works" : "fails");
+  }
+  return roll <= chance;
+}
+
+/* The skill victim meets a blow with, or 0. Only one can work on a blow. It takes
+ * a player on their feet. */
+static int meet_blow(struct char_data *ch, struct char_data *victim)
+{
+  if (IS_NPC(victim) || GET_POS(victim) < POS_FIGHTING)
+    return 0;
+
+  if (defense_works(ch, victim, SKILL_EVADE, 5))
+    return SKILL_EVADE;
+  if (GET_EQ(victim, WEAR_SHIELD) && defense_works(ch, victim, SKILL_SHIELD_BLOCK, 5))
+    return SKILL_SHIELD_BLOCK;
+  if (wielded_weapon(victim) && defense_works(ch, victim, SKILL_PARRY, 4))
+    return SKILL_PARRY;
+  return 0;
+}
+
 /* One attack. The penalty comes off the attack roll. Only a round's extra
  * attacks have one, and those do not set off fight and hit percentage triggers,
  * which run once a round. */
@@ -1098,7 +1167,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
   int i, num, size, times = 1, mastery = 0, mastery_bonus = 0;
-  int stab_mult = stab_multiplier(ch, type);
+  int stab_mult = stab_multiplier(ch, type), defense = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
   /* Check that the attacker and victim exist */
@@ -1119,7 +1188,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   if (wielded)
     w_type = GET_OBJ_VAL(wielded, 3) + TYPE_HIT;
   else {
-    if (IS_NPC(ch) && ch->mob_specials.attack_type != 0)
+    if (IS_NPC(ch) && ch->mob_specials.attack_type != 0 && !ch->char_specials.disarmed)
       w_type = ch->mob_specials.attack_type + TYPE_HIT;
     else
       w_type = TYPE_HIT;
@@ -1167,10 +1236,17 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     }
   }
 
-  if (!dam)
-    /* the attacker missed the victim */
+  /* There is no defense against a stab in the back. */
+  if (dam && !stab_mult)
+    defense = meet_blow(ch, victim);
+  if (defense && defense != SKILL_PARRY)
+    dam = 0;
+
+  if (!dam) {
+    /* the attacker missed the victim, or was stopped */
+    defense_used = defense;
     damage(ch, victim, 0, stab_mult ? type : w_type);
-  else {
+  } else {
     /* okay, we know the guy has been hit.  now calculate damage: the dice,
      * plus Strength and damroll. A critical hit rolls and adds it all again. */
     damage_dice(ch, &num, &size);
@@ -1196,17 +1272,20 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
     /* Mastery adds once, however much the rest is multiplied. */
     dam += mastery_bonus;
+    if (defense == SKILL_PARRY)
+      dam = MAX(1, dam / 2);
 
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d: %d]\tn\r\n",
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d: %d]\tn\r\n",
+        mastery_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, dam);
+        mastery_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
     }
 
     landing_critical = times > 1;
+    defense_used = defense;
     dam = damage(ch, victim, dam, stab_mult ? type : w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
@@ -1240,6 +1319,51 @@ static void extra_attacks(struct char_data *ch, struct char_data *victim)
   }
 }
 
+/* Knock a monster's weapon out of its hands. It goes to the monster's inventory,
+ * so that nobody can run off with it. */
+bool disarm(struct char_data *victim)
+{
+  struct obj_data *weapon = wielded_weapon(victim);
+
+  if (!IS_NPC(victim) || !weapon)
+    return FALSE;
+
+  obj_to_char(unequip_char(victim, WEAR_WIELD), victim);
+  victim->char_specials.lost_weapon = weapon;
+  /* It is counted down before each round, and the weapon comes back at 0. */
+  victim->char_specials.disarmed = DISARM_ROUNDS + 1;
+  return TRUE;
+}
+
+/* Bring every disarmed monster a round closer to getting its weapon back. */
+static void pick_up_weapons(void)
+{
+  struct char_data *ch;
+  struct obj_data *weapon;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    if (!ch->char_specials.disarmed || DEAD(ch) || IN_ROOM(ch) == NOWHERE)
+      continue;
+    if (--ch->char_specials.disarmed > 0)
+      continue;
+    if (GET_POS(ch) <= POS_SLEEPING) {
+      ch->char_specials.disarmed = 1;	/* Try again next round. */
+      continue;
+    }
+
+    for (weapon = ch->carrying; weapon; weapon = weapon->next_content)
+      if (weapon == ch->char_specials.lost_weapon)
+        break;
+    ch->char_specials.lost_weapon = NULL;
+    if (!weapon || GET_EQ(ch, WEAR_WIELD))
+      continue;
+
+    act("$n snatches up $p again!", TRUE, ch, weapon, 0, TO_ROOM);
+    obj_from_char(weapon);
+    equip_char(ch, weapon, WEAR_WIELD);
+  }
+}
+
 /* Take a round of blood from everyone with a bleeding wound. */
 static void bleed(void)
 {
@@ -1266,6 +1390,7 @@ void perform_violence(void)
   struct char_data *ch, *tch, *victim;
 
   bleed();
+  pick_up_weapons();
 
   for (ch = combat_list; ch; ch = next_combat_list) {
     next_combat_list = ch->next_fighting;

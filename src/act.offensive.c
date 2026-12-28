@@ -505,6 +505,57 @@ ACMD(do_whirlwind)
   end_rescue_action();
 }
 
+/* Only in a fight with the monster, so this never starts one. */
+ACMD(do_disarm)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+  struct obj_data *weapon;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_DISARM)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  else if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM))) {
+    send_to_char(ch, "Disarm who?\r\n");
+    return;
+  }
+  if (vict == ch) {
+    send_to_char(ch, "Try the remove command instead.\r\n");
+    return;
+  }
+  if (!IS_NPC(vict)) {
+    send_to_char(ch, "You can only disarm monsters.\r\n");
+    return;
+  }
+  if (FIGHTING(ch) != vict && FIGHTING(vict) != ch) {
+    send_to_char(ch, "You aren't fighting them!\r\n");
+    return;
+  }
+  weapon = GET_EQ(vict, WEAR_WIELD);
+  if (!weapon || GET_OBJ_TYPE(weapon) != ITEM_WEAPON) {
+    act("$N isn't holding a weapon.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) <= GET_SKILL(ch, SKILL_DISARM) && disarm(vict)) {
+    act("You knock $p out of $N's hands!", FALSE, ch, weapon, vict, TO_CHAR);
+    act("$n knocks $p out of your hands!", FALSE, ch, weapon, vict, TO_VICT);
+    act("$n knocks $p out of $N's hands!", FALSE, ch, weapon, vict, TO_NOTVICT);
+  } else {
+    act("You try to disarm $N, but $E holds on to $p.", FALSE, ch, weapon, vict, TO_CHAR);
+    act("$n tries to disarm you, but you hold on to $p.", FALSE, ch, weapon, vict, TO_VICT);
+    act("$n tries to disarm $N, who holds on to $p.", FALSE, ch, weapon, vict, TO_NOTVICT);
+  }
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+}
+
 ACMD(do_kick)
 {
   char arg[MAX_INPUT_LENGTH];
