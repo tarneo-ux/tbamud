@@ -770,6 +770,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   bool last_stand, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
   int damage_type = attack_damage_type(ch, attacktype);
+  int wound, shield; /* What gets through a shield, and what the shield had. */
   /* Who to thank or blame: ch, unless poison is doing the damage. */
   struct char_data *killer = poisoner ? poisoner : ch;
 
@@ -860,11 +861,13 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (!IS_WEAPON(attacktype))
     dam = MIN(dam, 100);
   dam = MAX(dam, 0);
-  last_stand = race_last_stand(victim, dam);
+  shield = shield_points(victim);
+  wound = shield_absorb(victim, dam);
+  last_stand = race_last_stand(victim, wound);
   if (last_stand)
     GET_HIT(victim) = 1;
   else
-    GET_HIT(victim) -= dam;
+    GET_HIT(victim) -= wound;
   update_pos(victim);
 
   /* The hit has landed. XP and combat messages may run scripts that move
@@ -877,7 +880,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
 
   /* Gain exp for the hit */
   if (killer != victim)
-    gain_exp(killer, GET_LEVEL(victim) * dam);
+    gain_exp(killer, GET_LEVEL(victim) * wound);
 
   if (critical && dam > 0) {
     act("\tYYou land a critical hit!\tn", FALSE, ch, 0, victim, TO_CHAR);
@@ -908,6 +911,15 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
       dam_message(dam, ch, victim, attacktype);
   }
 
+  if (wound < dam) {
+    if (dam < shield)
+      send_to_char(victim, "Your shield absorbs %d damage, and can take %d more.\r\n", dam, shield - dam);
+    else {
+      send_to_char(victim, "Your shield absorbs %d damage and shatters!\r\n", dam - wound);
+      act("The shield around $n shatters!", TRUE, victim, 0, 0, TO_ROOM);
+    }
+  }
+
   if (last_stand && !DEAD(victim)) {
     send_to_char(victim, "%sThat should have felled you, but you refuse to go down!%s\r\n",
       CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
@@ -934,7 +946,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     break;
 
   default:			/* >= POSITION SLEEPING */
-    if (dam > (GET_MAX_HIT(victim) / 4))
+    if (wound > (GET_MAX_HIT(victim) / 4))
       send_to_char(victim, "That really did HURT!\r\n");
 
     if (GET_HIT(victim) < (GET_MAX_HIT(victim) / 4)) {

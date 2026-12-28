@@ -698,6 +698,30 @@ __attribute__((weak)) int race_save_bonus(const struct char_data *ch, int type)
 { (void)ch; (void)type; return 0; }
 __attribute__((weak)) bool weakened_by_daylight(const struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) int race_attack_bonus(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) bool is_shield_spell(int spellnum)
+{
+    (void)spellnum;
+    return FALSE;
+}
+
+__attribute__((weak)) int shield_mana(int spellnum, int level)
+{
+    (void)spellnum; (void)level;
+    return 0;
+}
+
+__attribute__((weak)) int shield_points(struct char_data *ch)
+{
+    (void)ch;
+    return 0;
+}
+
+__attribute__((weak)) int shield_absorb(struct char_data *ch, int dam)
+{
+    (void)ch;
+    return dam;
+}
+
 __attribute__((weak)) int race_mana_cost(const struct char_data *ch, int mana)
 { (void)ch; return mana; }
 __attribute__((weak)) int race_movement_loss(const struct char_data *ch, int sector)

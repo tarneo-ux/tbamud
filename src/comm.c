@@ -1263,6 +1263,14 @@ static char *make_prompt(struct descriptor_data *d)
       }
     }
 
+    /* What a shield still absorbs, for anyone who watches their hit points. */
+    if ((PRF_FLAGGED(d->character, PRF_DISPHP) || PRF_FLAGGED(d->character, PRF_DISPAUTO)) &&
+        shield_points(d->character) > 0 && len < sizeof(prompt)) {
+      count = snprintf(prompt + len, sizeof(prompt) - len, "%dS ", shield_points(d->character));
+      if (count >= 0)
+        len += count;
+    }
+
     if (PRF_FLAGGED(d->character, PRF_BUILDWALK) && len < sizeof(prompt)) {
       count = snprintf(prompt + len, sizeof(prompt) - len, "BUILDWALKING ");
       if (count >= 0)

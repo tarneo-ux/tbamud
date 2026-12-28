@@ -305,6 +305,7 @@ void script_damage(struct char_data *vict, int dam, int damage_type)
   }
 
   dam = resisted_damage(vict, dam, damage_type);
+  dam = shield_absorb(vict, dam);
   GET_HIT(vict) -= dam;
   GET_HIT(vict) = MIN(GET_HIT(vict), GET_MAX_HIT(vict));
 

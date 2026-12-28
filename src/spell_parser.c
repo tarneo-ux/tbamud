@@ -117,6 +117,10 @@ int mag_manacost(struct char_data *ch, int spellnum) {
   if (!class_knows_spell(ch, spellnum) && race_knows_spell(ch, spellnum))
     return race_mana_cost(ch, SINFO.mana_max);
 
+  /* What a shield absorbs follows from its mana, so it never gets cheaper. */
+  if (is_shield_spell(spellnum))
+    return race_mana_cost(ch, shield_mana(spellnum, GET_LEVEL(ch)));
+
   return high_mage_cost(ch, race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
   SINFO.mana_min)));
@@ -1146,6 +1150,16 @@ void mag_assign_spells(void) {
   spello(SPELL_FAERIE_FIRE, "faerie fire", 20, 20, 0, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_AFFECTS,
       "The pale light around you fades.");
+
+  /* shield_mana() has what these cost. */
+  spello(SPELL_LESSER_MANA_SHIELD, "lesser mana shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mana shield fades away.");
+
+  spello(SPELL_MANA_SHIELD, "mana shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mana shield fades away.");
+
+  spello(SPELL_GREATER_MANA_SHIELD, "greater mana shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mana shield fades away.");
 
   /* NON-castable spells should appear below here. */
 

@@ -793,6 +793,104 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 }
 
 
+/* The spells that give temporary hit points. Only one can be on someone at a
+ * time. */
+static const struct {
+  int spellnum;
+  int base_mana;  /* What it costs, besides one mana for each level. */
+  int percent;    /* Hit points it gives, as a percentage of that mana. */
+} shields[] = {
+  { SPELL_LESSER_MANA_SHIELD,  10, 100 },
+  { SPELL_MANA_SHIELD,         20, 150 },
+  { SPELL_GREATER_MANA_SHIELD, 50, 200 }
+};
+#define NUM_SHIELDS  ((int) (sizeof(shields) / sizeof(shields[0])))
+#define SHIELD_HOURS 8
+
+static int find_shield(int spellnum)
+{
+  int i;
+
+  for (i = 0; i < NUM_SHIELDS; i++)
+    if (shields[i].spellnum == spellnum)
+      return i;
+  return -1;
+}
+
+bool is_shield_spell(int spellnum)
+{
+  return find_shield(spellnum) >= 0;
+}
+
+/* The mana a shield costs someone of the given level. */
+int shield_mana(int spellnum, int level)
+{
+  int i = find_shield(spellnum);
+
+  return i < 0 ? 0 : shields[i].base_mana + level;
+}
+
+/* The temporary hit points a shield starts with. */
+int shield_strength(int spellnum, int level)
+{
+  int i = find_shield(spellnum);
+
+  return i < 0 ? 0 : shield_mana(spellnum, level) * shields[i].percent / 100;
+}
+
+/* The shield on ch, or NULL. Its modifier is the temporary hit points left. */
+struct affected_type *shield_affect(struct char_data *ch)
+{
+  struct affected_type *af;
+
+  for (af = ch->affected; af; af = af->next)
+    if (is_shield_spell(af->spell))
+      return af;
+  return NULL;
+}
+
+int shield_points(struct char_data *ch)
+{
+  struct affected_type *af = shield_affect(ch);
+
+  return af ? af->modifier : 0;
+}
+
+/* Let ch's shield take what it can of dam. Returns the damage it lets through.
+ * A shield with nothing left is gone. */
+int shield_absorb(struct char_data *ch, int dam)
+{
+  struct affected_type *af = shield_affect(ch);
+  int absorbed;
+
+  if (!af || dam <= 0)
+    return dam;
+
+  absorbed = MIN(dam, af->modifier);
+  af->modifier -= absorbed;
+  if (af->modifier <= 0)
+    affect_remove(ch, af);
+  return dam - absorbed;
+}
+
+/* Put a shield on ch, in place of any other. */
+static void raise_shield(struct char_data *ch, int spellnum, int level)
+{
+  struct affected_type af, *old;
+
+  while ((old = shield_affect(ch)))
+    affect_remove(ch, old);
+
+  new_affect(&af);
+  af.spell = spellnum;
+  af.duration = SHIELD_HOURS;
+  af.modifier = shield_strength(spellnum, level);
+  affect_to_char(ch, &af);
+
+  send_to_char(ch, "A shimmering shield surrounds you. It will absorb %d damage.\r\n", af.modifier);
+  act("A shimmering shield surrounds $n.", TRUE, ch, 0, 0, TO_ROOM);
+}
+
 /* Every spell that does an affect comes through here.  This determines the
  * effect, whether it is added or replacement, whether it is legal or not, etc.
  * affect_join(vict, aff, add_dur, avg_dur, add_mod, avg_mod) */
@@ -1053,6 +1151,16 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       GET_POS(victim) = POS_SLEEPING;
     }
     break;
+
+  case SPELL_LESSER_MANA_SHIELD:
+  case SPELL_MANA_SHIELD:
+  case SPELL_GREATER_MANA_SHIELD:
+    /* A scroll can be pointed at someone else. */
+    if (victim != ch)
+      send_to_char(ch, "That spell can only protect the one who casts it.\r\n");
+    else
+      raise_shield(ch, spellnum, level);
+    return;
 
   case SPELL_STRENGTH:
     if (GET_ADD(victim) == 100 && !affected_by_spell(victim, SPELL_STRENGTH))

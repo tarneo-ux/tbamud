@@ -615,6 +615,58 @@ void test_armor_keeps_the_better_bonus_and_does_not_add_up(void)
     TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
 }
 
+void test_mana_shields_cost_and_absorb(void)
+{
+    static const struct { int spell, level, mana, points; } cases[] = {
+        { SPELL_LESSER_MANA_SHIELD, 5, 15, 15 }, { SPELL_LESSER_MANA_SHIELD, 50, 60, 60 },
+        { SPELL_MANA_SHIELD, 20, 40, 60 }, { SPELL_MANA_SHIELD, 50, 70, 105 },
+        { SPELL_GREATER_MANA_SHIELD, 35, 85, 170 }, { SPELL_GREATER_MANA_SHIELD, 50, 100, 200 }
+    };
+    size_t i;
+
+    for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        TEST_ASSERT_EQUAL_INT(cases[i].mana, shield_mana(cases[i].spell, cases[i].level));
+        mag_affects(cases[i].level, &ch, &ch, cases[i].spell, SAVING_WILL);
+        TEST_ASSERT_EQUAL_INT(cases[i].points, shield_points(&ch));
+        /* Each one replaced the last. */
+        TEST_ASSERT_NULL(ch.affected->next);
+        TEST_ASSERT_EQUAL_INT(8, ch.affected->duration);
+    }
+    affect_from_char(&ch, SPELL_GREATER_MANA_SHIELD);
+    TEST_ASSERT_EQUAL_INT(0, shield_points(&ch));
+}
+
+void test_shield_absorbs_until_it_is_used_up(void)
+{
+    mag_affects(5, &ch, &ch, SPELL_LESSER_MANA_SHIELD, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(0, shield_absorb(&ch, 10));
+    TEST_ASSERT_EQUAL_INT(5, shield_points(&ch));
+
+    /* What the shield cannot take gets through, and the shield is gone. */
+    TEST_ASSERT_EQUAL_INT(7, shield_absorb(&ch, 12));
+    TEST_ASSERT_NULL(ch.affected);
+
+    /* A shield used up exactly is gone too. */
+    mag_affects(5, &ch, &ch, SPELL_LESSER_MANA_SHIELD, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(0, shield_absorb(&ch, 15));
+    TEST_ASSERT_NULL(ch.affected);
+
+    /* Without one, all of it gets through, and healing scripts still heal. */
+    TEST_ASSERT_EQUAL_INT(15, shield_absorb(&ch, 15));
+    mag_affects(5, &ch, &ch, SPELL_LESSER_MANA_SHIELD, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(-5, shield_absorb(&ch, -5));
+    TEST_ASSERT_EQUAL_INT(15, shield_points(&ch));
+    affect_from_char(&ch, SPELL_LESSER_MANA_SHIELD);
+}
+
+void test_shield_protects_only_the_caster(void)
+{
+    place_mob();
+    mag_affects(5, &ch, &mob, SPELL_LESSER_MANA_SHIELD, SAVING_WILL);
+    TEST_ASSERT_NULL(mob.affected);
+    TEST_ASSERT_NULL(ch.affected);
+}
+
 void test_strength_does_not_add_up(void)
 {
     place_mob();
@@ -780,6 +832,9 @@ int main(void)
     RUN_TEST(test_armor_mirrors_faerie_fire);
     RUN_TEST(test_armor_keeps_the_better_bonus_and_does_not_add_up);
     RUN_TEST(test_faerie_fire_shows_the_target);
+    RUN_TEST(test_mana_shields_cost_and_absorb);
+    RUN_TEST(test_shield_absorbs_until_it_is_used_up);
+    RUN_TEST(test_shield_protects_only_the_caster);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
     return UNITY_END();

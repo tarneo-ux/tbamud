@@ -101,8 +101,11 @@
 #define SPELL_FLAME_STRIKE           57
 #define SPELL_CHAIN_LIGHTNING        58
 #define SPELL_FAERIE_FIRE            59 /* Only drow learn it. */
+#define SPELL_LESSER_MANA_SHIELD     60
+#define SPELL_MANA_SHIELD            61
+#define SPELL_GREATER_MANA_SHIELD    62
 /** Total Number of defined spells */
-#define NUM_SPELLS                   59
+#define NUM_SPELLS                   62
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -278,6 +281,12 @@ bool is_spell(int num);
 bool spell_in_reach(struct char_data *ch, int spellnum);
 bool class_knows_spell(struct char_data *ch, int spellnum);
 bool knows_spell(struct char_data *ch, int spellnum);
+bool is_shield_spell(int spellnum);
+int shield_mana(int spellnum, int level);
+int shield_strength(int spellnum, int level);
+struct affected_type *shield_affect(struct char_data *ch);
+int shield_points(struct char_data *ch);
+int shield_absorb(struct char_data *ch, int dam);
 int mag_manacost(struct char_data *ch, int spellnum);
 int faerie_fire_penalty(int level);
 int armor_spell_bonus(int level);
