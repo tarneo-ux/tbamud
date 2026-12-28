@@ -53,6 +53,8 @@ The King's Road~
    You stand on the King's Road, which leads east and west.  The
 skill of the builders is apparent, since it is impossible to notice
 any turn or irregularity in the road.
+   A wide dirt road joins it from the south here, rutted by wagons and horses.
+A red steel shield on a post beside it marks the land of Baron Westlawn.
 ~
 150 0 0 0 0 1
 D1
@@ -60,11 +62,21 @@ You see a castle in the far east.
 ~
 ~
 0 -1 15003
+D2
+The dirt road runs south to a wooden barrier with guards in red steel.
+~
+~
+0 -1 30900
 D3
 The King's Road continues in a straight line to the west.
 ~
 ~
 0 -1 15001
+E
+shield post~
+   Painted under the shield:  Westlawn's soldiers are a match for heroes of
+level 33 to 35.  His field hands and villagers are levels 25 to 29.
+~
 S
 #15003
 On The King's Road Outside A Castle~
