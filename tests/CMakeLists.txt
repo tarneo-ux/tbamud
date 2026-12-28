@@ -349,6 +349,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/handler.c
         ${MUD_SRCDIR}/constants.c
         ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/race.c
         ${MUD_SRCDIR}/limits.c
         ${MUD_SRCDIR}/spell_parser.c
         ${MUD_SRCDIR}/spec_procs.c

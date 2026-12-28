@@ -87,6 +87,25 @@ static const struct race_info races[NUM_RACES] = {
     "     Outdoors by day, loses the Will and Reflex bonuses, and 1 from attacks." }
 };
 
+/* The spells each kind learns by itself, in the order it learns them. Indexed
+ * by the RACE_ numbers. An empty place has spell 0. */
+static const struct {
+  int spell;
+  int level;
+} race_spells[NUM_RACES][MAX_RACE_SPELLS] = {
+  { { 0, 0 } },  /* None */
+  { { 0, 0 } },  /* Human */
+  { { SPELL_DETECT_MAGIC, 5 }, { SPELL_INVISIBLE, 15 } },  /* Half-Elf */
+  { { SPELL_STRENGTH, 8 }, { SPELL_SENSE_LIFE, 20 } },  /* Half-Orc */
+  { { SPELL_DETECT_POISON, 5 }, { SPELL_REMOVE_POISON, 15 } },  /* Hill Dwarf */
+  { { SPELL_ARMOR, 5 }, { SPELL_STRENGTH, 12 } },  /* Mountain Dwarf */
+  { { SPELL_INVISIBLE, 8 }, { SPELL_WORD_OF_RECALL, 15 } },  /* Lightfoot Halfling */
+  { { SPELL_CREATE_FOOD, 5 }, { SPELL_CURE_CRITIC, 15 } },  /* Deep Halfling */
+  { { SPELL_BLESS, 8 }, { SPELL_WORD_OF_RECALL, 15 } },  /* High Elf */
+  { { SPELL_CURE_LIGHT, 5 }, { SPELL_WATERWALK, 15 } },  /* Wood Elf */
+  { { SPELL_FAERIE_FIRE, 2 }, { SPELL_DARKNESS, 8 }, { SPELL_INVISIBLE, 15 } }  /* Drow */
+};
+
 /* The scores a human can raise, in menu order. */
 static const struct {
   int apply;
@@ -134,6 +153,18 @@ void show_race_menu(struct descriptor_data *d)
   write_to_output(d, "\r\nRace: ");
 }
 
+/* The menu line for the spells of a kind, if it has any. */
+static void show_menu_spells(struct descriptor_data *d, int race)
+{
+  int i;
+
+  for (i = 0; i < MAX_RACE_SPELLS && race_spells[race][i].spell; i++)
+    write_to_output(d, "%s%s at level %d", i ? ", " : "     Spells: ",
+      skill_name(race_spells[race][i].spell), race_spells[race][i].level);
+  if (i)
+    write_to_output(d, ".\r\n");
+}
+
 void show_race_kind_menu(struct descriptor_data *d, int family)
 {
   int race, num = 0;
@@ -141,8 +172,10 @@ void show_race_kind_menu(struct descriptor_data *d, int family)
   write_to_output(d, "\r\n%s: %s\r\n\r\nSelect a kind:\r\n",
     families[family].name, families[family].shared);
   for (race = RACE_NONE + 1; race < NUM_RACES; race++)
-    if (races[race].family == family)
+    if (races[race].family == family) {
       write_to_output(d, "  \t(%d\t)) %s: %s\r\n", ++num, races[race].name, races[race].text);
+      show_menu_spells(d, race);
+    }
   write_to_output(d, "  \t(0\t)) Go back and pick another race.\r\n\r\nKind: ");
 }
 
@@ -379,6 +412,46 @@ int race_bash_chance(const struct char_data *vict, int chance)
 int race_shop_price(const struct char_data *ch, int price)
 {
   return is_race(ch, RACE_HALF_ELF) ? (int) ((long long) price * 9 / 10) : price;
+}
+
+/* The num'th spell of ch's race, counted from 0, or 0 if there are fewer. */
+int race_spell(const struct char_data *ch, int num)
+{
+  int race = IS_NPC(ch) ? RACE_NONE : GET_RACE(ch);
+
+  if (race <= RACE_NONE || race >= NUM_RACES || num < 0 || num >= MAX_RACE_SPELLS)
+    return 0;
+  return race_spells[race][num].spell;
+}
+
+/* The level ch's race learns the given spell at, or 0 if it never does. */
+int race_spell_level(const struct char_data *ch, int spellnum)
+{
+  int i;
+
+  for (i = 0; i < MAX_RACE_SPELLS && race_spell(ch, i); i++)
+    if (race_spell(ch, i) == spellnum)
+      return race_spells[(int) GET_RACE(ch)][i].level;
+  return 0;
+}
+
+/* Worked out from race and level each time, and never stored, so changing
+ * either needs no undoing. */
+bool race_knows_spell(const struct char_data *ch, int spellnum)
+{
+  int level = race_spell_level(ch, spellnum);
+
+  return level > 0 && GET_LEVEL(ch) >= level;
+}
+
+/* Tell ch about the spells their race learns on reaching the given level. */
+void announce_race_spells(struct char_data *ch, int level)
+{
+  int i, spell;
+
+  for (i = 0; (spell = race_spell(ch, i)) != 0; i++)
+    if (race_spell_level(ch, spell) == level)
+      send_to_char(ch, "Your heritage awakens: you can now cast '%s'!\r\n", skill_name(spell));
 }
 
 bool race_resists_sleep(const struct char_data *ch)

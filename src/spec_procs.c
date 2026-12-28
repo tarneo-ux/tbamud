@@ -149,6 +149,7 @@ void list_skills(struct char_data *ch)
   const char *overflow = "\r\n**OVERFLOW**\r\n";
   size_t len, start;
   char buf2[MAX_STRING_LENGTH];
+  int i, spell;
 
   /* Skills come first: a caster's spells can fill more than one page. */
   start = snprintf(buf2, sizeof(buf2), "You have %d practice session%s remaining.\r\n"
@@ -164,6 +165,19 @@ void list_skills(struct char_data *ch)
 	"\r\nYour class can learn these spells at your level:\r\n");
     if (len < sizeof(buf2))
       len = list_known(ch, TRUE, buf2, len, sizeof(buf2));
+  }
+
+  for (i = 0; (spell = race_spell(ch, i)) != 0 && len < sizeof(buf2); i++) {
+    if (i == 0)
+      len += snprintf(buf2 + len, sizeof(buf2) - len, "\r\nYour race gives you these spells:\r\n");
+    if (len >= sizeof(buf2))
+      break;
+    if (race_knows_spell(ch, spell))
+      len += snprintf(buf2 + len, sizeof(buf2) - len, "%-20s  (%d mana)\r\n",
+        skill_name(spell), mag_manacost(ch, spell));
+    else
+      len += snprintf(buf2 + len, sizeof(buf2) - len, "%-20s  (at level %d)\r\n",
+        skill_name(spell), race_spell_level(ch, spell));
   }
 
   if (len >= sizeof(buf2))

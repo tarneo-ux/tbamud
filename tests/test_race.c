@@ -446,6 +446,155 @@ void test_menu_answers(void)
     TEST_ASSERT_EQUAL_INT(APPLY_NONE, parse_human_score("7"));
 }
 
+static void check_spell(int race, int spell, int level)
+{
+    become(race);
+    TEST_ASSERT_EQUAL_INT_MESSAGE(level, race_spell_level(&ch, spell), race_name(race));
+    GET_LEVEL(&ch) = level - 1;
+    TEST_ASSERT_FALSE_MESSAGE(race_knows_spell(&ch, spell), race_name(race));
+    GET_LEVEL(&ch) = level;
+    TEST_ASSERT_TRUE_MESSAGE(race_knows_spell(&ch, spell), race_name(race));
+}
+
+void test_each_kind_learns_its_spells(void)
+{
+    check_spell(RACE_HALF_ELF, SPELL_DETECT_MAGIC, 5);
+    check_spell(RACE_HALF_ELF, SPELL_INVISIBLE, 15);
+    check_spell(RACE_HALF_ORC, SPELL_STRENGTH, 8);
+    check_spell(RACE_HALF_ORC, SPELL_SENSE_LIFE, 20);
+    check_spell(RACE_HILL_DWARF, SPELL_DETECT_POISON, 5);
+    check_spell(RACE_HILL_DWARF, SPELL_REMOVE_POISON, 15);
+    check_spell(RACE_MOUNTAIN_DWARF, SPELL_ARMOR, 5);
+    check_spell(RACE_MOUNTAIN_DWARF, SPELL_STRENGTH, 12);
+    check_spell(RACE_LIGHTFOOT_HALFLING, SPELL_INVISIBLE, 8);
+    check_spell(RACE_LIGHTFOOT_HALFLING, SPELL_WORD_OF_RECALL, 15);
+    check_spell(RACE_DEEP_HALFLING, SPELL_CREATE_FOOD, 5);
+    check_spell(RACE_DEEP_HALFLING, SPELL_CURE_CRITIC, 15);
+    check_spell(RACE_HIGH_ELF, SPELL_BLESS, 8);
+    check_spell(RACE_HIGH_ELF, SPELL_WORD_OF_RECALL, 15);
+    check_spell(RACE_WOOD_ELF, SPELL_CURE_LIGHT, 5);
+    check_spell(RACE_WOOD_ELF, SPELL_WATERWALK, 15);
+    check_spell(RACE_DROW, SPELL_FAERIE_FIRE, 2);
+    check_spell(RACE_DROW, SPELL_DARKNESS, 8);
+    check_spell(RACE_DROW, SPELL_INVISIBLE, 15);
+
+    become(RACE_HUMAN);
+    TEST_ASSERT_EQUAL_INT(0, race_spell(&ch, 0));
+    become(RACE_NONE);
+    TEST_ASSERT_EQUAL_INT(0, race_spell(&ch, 0));
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    become(RACE_DROW);
+    TEST_ASSERT_FALSE(race_knows_spell(&ch, SPELL_FAERIE_FIRE));
+}
+
+void test_faerie_fire_penalty_grows_to_the_last_level(void)
+{
+    static const int first_level[] = { 2, 6, 9, 13, 16, 20, 23, 27, 30 };
+    int i;
+
+    TEST_ASSERT_EQUAL_INT(2, faerie_fire_penalty(1));
+    for (i = 0; i < 9; i++) {
+        TEST_ASSERT_EQUAL_INT(i + 2, faerie_fire_penalty(first_level[i]));
+        if (i)
+            TEST_ASSERT_EQUAL_INT(i + 1, faerie_fire_penalty(first_level[i] - 1));
+    }
+    TEST_ASSERT_EQUAL_INT(10, faerie_fire_penalty(LVL_IMMORT - 1));
+    TEST_ASSERT_EQUAL_INT(10, faerie_fire_penalty(LVL_IMPL));
+}
+
+/* A monster in the room with ch, for spells to land on. */
+static struct char_data mob;
+
+static void place_mob(void)
+{
+    extern struct player_special_data dummy_mob;
+
+    memset(&mob, 0, sizeof(mob));
+    SET_BIT_AR(MOB_FLAGS(&mob), MOB_ISNPC);
+    mob.player_specials = &dummy_mob;
+    GET_POS(&mob) = POS_STANDING;
+    GET_LEVEL(&mob) = 5;
+    GET_AC(&mob) = 200;
+    GET_HIT(&mob) = GET_MAX_HIT(&mob) = 50;
+    mob.next_in_room = &ch;
+    rooms[0].people = &mob;
+}
+
+void test_faerie_fire_lowers_armor_and_does_not_add_up(void)
+{
+    place_mob();
+    become(RACE_DROW);
+    mag_affects(16, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    TEST_ASSERT_TRUE(AFF_FLAGGED(&mob, AFF_OUTLINED));
+    TEST_ASSERT_EQUAL_INT(140, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_PTR(&ch, FIGHTING(&mob));
+
+    /* A weaker cast starts the time over and keeps the deeper penalty. */
+    mob.affected->duration = 1;
+    mag_affects(2, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(140, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_INT(2, mob.affected->duration);
+    TEST_ASSERT_NULL(mob.affected->next);
+
+    mag_affects(30, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(100, GET_AC(&mob));
+
+    affect_from_char(&mob, SPELL_FAERIE_FIRE);
+    TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&mob, AFF_OUTLINED));
+    stop_fighting(&mob);
+}
+
+static bool sees(struct char_data *who, struct char_data *whom)
+{
+    return CAN_SEE(who, whom);
+}
+
+void test_faerie_fire_shows_the_target(void)
+{
+    place_mob();
+    become(RACE_HUMAN);
+    mag_affects(10, &mob, &mob, SPELL_INVISIBLE, SAVING_WILL);
+    SET_BIT_AR(AFF_FLAGS(&mob), AFF_HIDE);
+    TEST_ASSERT_FALSE(sees(&ch, &mob));
+
+    mag_affects(10, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&mob, AFF_INVISIBLE));
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&mob, AFF_HIDE));
+    TEST_ASSERT_TRUE(sees(&ch, &mob));
+
+    /* Invisibility does not take hold while the light lasts. */
+    mag_affects(10, &mob, &mob, SPELL_INVISIBLE, SAVING_WILL);
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&mob, AFF_INVISIBLE));
+    SET_BIT_AR(AFF_FLAGS(&mob), AFF_INVISIBLE); /* as from gear */
+    TEST_ASSERT_TRUE(sees(&ch, &mob));
+
+    /* Darkness does not cover it, but blindness still beats it. */
+    SET_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    TEST_ASSERT_TRUE(sees(&ch, &mob));
+    TEST_ASSERT_FALSE(sees(&mob, &ch));
+    SET_BIT_AR(AFF_FLAGS(&ch), AFF_BLIND);
+    TEST_ASSERT_FALSE(sees(&ch, &mob));
+    stop_fighting(&mob);
+    affect_from_char(&mob, SPELL_FAERIE_FIRE);
+}
+
+void test_faerie_fire_obeys_the_player_killing_rule(void)
+{
+    struct player_special_data other_specials;
+    struct char_data other;
+    int saved = CONFIG_PK_SETTING;
+
+    memset(&other, 0, sizeof(other));
+    memset(&other_specials, 0, sizeof(other_specials));
+    other.player_specials = &other_specials;
+    GET_POS(&other) = POS_STANDING;
+    CONFIG_PK_SETTING = CONFIG_PK_OFF;
+    mag_affects(10, &ch, &other, SPELL_FAERIE_FIRE, SAVING_WILL);
+    CONFIG_PK_SETTING = saved;
+    TEST_ASSERT_NULL(other.affected);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -472,5 +621,10 @@ int main(void)
     RUN_TEST(test_last_stand);
     RUN_TEST(test_half_elves_resist_sleep_spells);
     RUN_TEST(test_menu_answers);
+    RUN_TEST(test_each_kind_learns_its_spells);
+    RUN_TEST(test_faerie_fire_penalty_grows_to_the_last_level);
+    RUN_TEST(test_faerie_fire_lowers_armor_and_does_not_add_up);
+    RUN_TEST(test_faerie_fire_shows_the_target);
+    RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
     return UNITY_END();
 }

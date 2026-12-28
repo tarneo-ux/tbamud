@@ -131,7 +131,7 @@ test_dg_detach: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
 # Learning spells from a guildmaster or a scroll, and casting them.
 test_spells: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
              $(SRCDIR)/lists.c $(SRCDIR)/handler.c $(SRCDIR)/constants.c \
-             $(SRCDIR)/class.c $(SRCDIR)/limits.c $(SRCDIR)/spell_parser.c \
+             $(SRCDIR)/class.c $(SRCDIR)/race.c $(SRCDIR)/limits.c $(SRCDIR)/spell_parser.c \
              $(SRCDIR)/spec_procs.c $(SRCDIR)/interpreter.c test_spells.c
 	$(COMPILE) -ffunction-sections -fdata-sections $(TRIGGER_GC_LDFLAGS) -o $@ $^ $(LIBS)
 

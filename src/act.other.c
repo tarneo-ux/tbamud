@@ -134,6 +134,11 @@ ACMD(do_hide)
     return;
   }
 
+  if (AFF_FLAGGED(ch, AFF_OUTLINED)) {
+    send_to_char(ch, "You can't hide while pale light outlines you.\r\n");
+    return;
+  }
+
   send_to_char(ch, "You attempt to hide yourself.\r\n");
 
   if (AFF_FLAGGED(ch, AFF_HIDE))

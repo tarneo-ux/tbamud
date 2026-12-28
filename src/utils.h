@@ -853,12 +853,15 @@ do                                                              \
 
 /** Defines if sub character can see the invisible obj character. */
 #define INVIS_OK(sub, obj) \
+ (AFF_FLAGGED((obj), AFF_OUTLINED) || \
  ((!AFF_FLAGGED((obj),AFF_INVISIBLE) || AFF_FLAGGED(sub,AFF_DETECT_INVIS)) && \
- (!AFF_FLAGGED((obj), AFF_HIDE) || AFF_FLAGGED(sub, AFF_SENSE_LIFE)))
+ (!AFF_FLAGGED((obj), AFF_HIDE) || AFF_FLAGGED(sub, AFF_SENSE_LIFE))))
 
 /** Defines if sub character can see obj character, assuming mortal only
  * settings. */
-#define MORT_CAN_SEE(sub, obj) (LIGHT_OK(sub) && INVIS_OK(sub, obj))
+#define MORT_CAN_SEE(sub, obj) \
+  ((LIGHT_OK(sub) || (AFF_FLAGGED((obj), AFF_OUTLINED) && !AFF_FLAGGED((sub), AFF_BLIND))) && \
+   INVIS_OK(sub, obj))
 
 /** Defines if sub character can see obj character, assuming immortal
  * and mortal settings. */

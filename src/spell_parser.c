@@ -35,7 +35,6 @@ static void say_spell(struct char_data *ch, int spellnum, struct char_data *tch,
 static void spello(int spl, const char *name, int max_mana, int min_mana,
     int mana_change, int minpos, int targets, int violent, int routines,
     const char *wearoff);
-static int mag_manacost(struct char_data *ch, int spellnum);
 
 /* Local (File Scope) Variables */
 struct syllable {
@@ -90,7 +89,23 @@ void learn_spell(struct char_data *ch, int spellnum)
   SET_SKILL(ch, spellnum, 100);
 }
 
-static int mag_manacost(struct char_data *ch, int spellnum) {
+/* Whether ch has learned the spell through their class. */
+bool class_knows_spell(struct char_data *ch, int spellnum)
+{
+  return spell_in_reach(ch, spellnum) && GET_SKILL(ch, spellnum) > 0;
+}
+
+/* Whether ch can cast the spell, through their class or their race. */
+bool knows_spell(struct char_data *ch, int spellnum)
+{
+  return class_knows_spell(ch, spellnum) || race_knows_spell(ch, spellnum);
+}
+
+int mag_manacost(struct char_data *ch, int spellnum) {
+  /* A racial spell never gets cheaper, unless ch's class knows it too. */
+  if (!class_knows_spell(ch, spellnum) && race_knows_spell(ch, spellnum))
+    return race_mana_cost(ch, SINFO.mana_max);
+
   return race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
   SINFO.mana_min));
@@ -592,12 +607,11 @@ ACMD(do_cast) {
     send_to_char(ch, "Cast what?!?\r\n");
     return;
   }
-  if (GET_LEVEL(ch) < SINFO.min_level[(int) GET_CLASS(ch)]) {
-    send_to_char(ch, "You do not know that spell!\r\n");
-    return;
-  }
-  if (GET_SKILL(ch, spellnum) == 0) {
-    send_to_char(ch, "You have not learned that spell yet.\r\n");
+  if (!knows_spell(ch, spellnum)) {
+    if (!spell_in_reach(ch, spellnum))
+      send_to_char(ch, "You do not know that spell!\r\n");
+    else
+      send_to_char(ch, "You have not learned that spell yet.\r\n");
     return;
   }
   /* Find the target */
@@ -781,8 +795,11 @@ ACMD(do_scribe)
   }
 
   spellnum = find_skill_num(name);
-  if (!spell_in_reach(ch, spellnum) || !GET_SKILL(ch, spellnum)) {
-    send_to_char(ch, "You don't know that spell.\r\n");
+  if (!class_knows_spell(ch, spellnum)) {
+    if (race_knows_spell(ch, spellnum))
+      send_to_char(ch, "That spell is part of your heritage, and you can't put it in writing.\r\n");
+    else
+      send_to_char(ch, "You don't know that spell.\r\n");
     return;
   }
 
@@ -1114,6 +1131,10 @@ void mag_assign_spells(void) {
 
   spello(SPELL_CHAIN_LIGHTNING, "chain lightning", 70, 55, 3, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_MULTI, NULL);
+
+  spello(SPELL_FAERIE_FIRE, "faerie fire", 20, 20, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_AFFECTS,
+      "The pale light around you fades.");
 
   /* NON-castable spells should appear below here. */
 

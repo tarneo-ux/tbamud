@@ -1880,6 +1880,11 @@ kind, and then a class. Any race can be any class.
 stop at 18 for mortals, but a score that your race raises can reach 20. Type
 SCORE to see your race.
 
+   Every kind except the plain human also learns a few spells. They come by
+themselves at the levels on the race pages, with no guildmaster or scroll. You
+cast them like any other spell, whatever your class. They always cost their full
+mana, unless your class learns the same spell. Type PRACTICE to see yours.
+
 See also: HUMAN, ELF, DWARF, HALFLING, CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
@@ -1896,12 +1901,14 @@ Half-Elf
   Immune to sleep spells.
   Sees outdoors at night, but not in rooms that are always dark.
   Shops charge 10% less.
+  Spells: detect magic at level 5, invisibility at 15.
 
 Half-Orc
   +2 Strength, -2 Wisdom.
   Sees in any darkness.
   When a blow would drop you below 1 hit point, you stay up with 1 instead. This
   works once every 15 minutes.
+  Spells: strength at level 8, sense life at 20.
 
 See also: RACES
 #0
@@ -1913,11 +1920,13 @@ outdoors at night, but not in rooms that are always dark.
 High Elf
   +2 Intelligence, -2 Constitution.
   Spells cost 10% less mana.
+  Spells: bless at level 8, word of recall at 15.
 
 Wood Elf
   +2 Dexterity, -2 Constitution.
   +10% to sneak, hide and track.
   Half the movement cost in forests, fields and hills.
+  Spells: cure light at level 5, waterwalk at 15.
 
 Drow
   +2 Wisdom, -2 Constitution.
@@ -1926,6 +1935,7 @@ Drow
   Outdoors by day, a drow loses the Will and Reflex bonuses and takes -1 to
   attacks. A room under a darkness spell is safe. SCORE tells you when the
   daylight is weakening you.
+  Spells: faerie fire at level 2, darkness at 8, invisibility at 15.
 
 See also: RACES, HALF-ELF
 #0
@@ -1937,10 +1947,12 @@ down half as often as anyone else.
 Hill Dwarf
   +2 Constitution, -2 Dexterity.
   1 extra hit point each level.
+  Spells: detect poison at level 5, remove poison at 15.
 
 Mountain Dwarf
   +2 Strength, -2 Dexterity.
   1 better armor class.
+  Spells: armor at level 5, strength at 12.
 
 See also: RACES
 #0
@@ -1951,11 +1963,13 @@ HALFLING HALFLINGS LIGHTFOOT DEEP-HALFLING
 Lightfoot Halfling
   +2 Dexterity, -2 Strength.
   +10% to sneak and hide.
+  Spells: invisibility at level 8, word of recall at 15.
 
 Deep Halfling
   +2 Constitution, -2 Strength.
   Sees in any darkness.
   Recovers hit points 25% faster.
+  Spells: create food at level 5, cure critic at 15.
 
 See also: RACES
 #0
@@ -2119,6 +2133,24 @@ WARNING: This spell hits every monster in the room, even the ones that are not
 fighting you.  All of them will attack you, so look around before you cast it!
 
 See also: EARTHQUAKE, HARM
+#0
+FAERIE-FIRE FAERIEFIRE
+
+Usage       : cast 'faerie fire' <victim>
+Accumulative: No
+Duration    : 2 hours
+Level       : Drow level 2.
+Save        : None.
+
+Pale light outlines the victim, who becomes easier to hit.  The victim loses 2
+armor class when the caster is level 2, and more as the caster gains levels, up
+to 10 at the highest mortal level.
+
+The light also ends invisibility and hiding, and neither works again until it
+fades.  Anyone can see the victim, even in the dark.  Casting it again starts
+the time over, but does not lower armor class further.
+
+See also: ELF, INVISIBILITY, HIDE, DARKNESS
 #0
 CHAIN-LIGHTNING CHAINLIGHTNING
 
@@ -9651,7 +9683,7 @@ SPELLS
 49) group recall         50) infravision          51) waterwalk            
 52) identify             53) fly                  54) darkness             
 55) scorching ray        56) ice storm            57) flame strike         
-58) chain lightning
+58) chain lightning      59) faerie fire            
 
 #31
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
