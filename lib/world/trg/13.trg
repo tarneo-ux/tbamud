@@ -303,7 +303,7 @@ Room Enter Damage Example~
 * First put a wait in there so the echo waits for the player to get into the room.
 wait 1
 %echo% As %actor.name% enters the room a bolt of lightning smites %actor.himher%.
-%damage% %actor% 10
+%damage% %actor% 10 lightning
 wait 5 sec
 %echo% The Gods feel sorry for %actor.name% and restore him to full health.
 %damage% %actor% -10

@@ -6,7 +6,7 @@ Pentagram Entry Half Damage~
 * Damage the actor by 1/2 of their hitpoints on entry.
 wait 1 s
 eval num_hitp %actor.hitp%/2
-%damage% %actor% %num_hitp%
+%damage% %actor% %num_hitp% fire
 %send% %actor% The searing heat is causing your skin to blister and burn.
 %echoaround% %actor% %actor.name% screams in pain as his skin begins to blister.
 %asound% You hear someone screaming in pain close by

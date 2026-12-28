@@ -666,6 +666,13 @@ __attribute__((weak)) void affect_total(struct char_data *ch)
 
 __attribute__((weak)) const char *skill_name(int num) { (void)num; return "a spell"; }
 
+__attribute__((weak)) const char *damage_types[] = { "none", "\n" };
+__attribute__((weak)) int spell_damage_type(int spellnum) { (void)spellnum; return 0; }
+__attribute__((weak)) int attack_damage_type(struct char_data *ch, int attacktype)
+{ (void)ch; (void)attacktype; return 0; }
+__attribute__((weak)) int resisted_damage(struct char_data *victim, int dam, int damage_type)
+{ (void)victim; (void)damage_type; return dam; }
+
 /* race.c: a race that changes nothing. test_race links the real ones. */
 __attribute__((weak)) void show_race_menu(struct descriptor_data *d) { (void)d; }
 __attribute__((weak)) void show_race_kind_menu(struct descriptor_data *d, int family)
@@ -714,6 +721,8 @@ __attribute__((weak)) bool race_knows_spell(const struct char_data *ch, int spel
 { (void)ch; (void)spellnum; return FALSE; }
 __attribute__((weak)) void announce_race_spells(struct char_data *ch, int level)
 { (void)ch; (void)level; }
+__attribute__((weak)) bool race_resists(const struct char_data *ch, int damage_type)
+{ (void)ch; (void)damage_type; return FALSE; }
 __attribute__((weak)) bool race_resists_sleep(const struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) bool race_last_stand(struct char_data *ch, int dam)
 { (void)ch; (void)dam; return FALSE; }

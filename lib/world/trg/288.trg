@@ -220,7 +220,7 @@ end
 %send% %actor% %self.name% breathes a cone of hot fire over you!
 %send% %actor% %self.name%'s %spellname% %vp% you!
 %echoaround% %actor% %self.name%'s %spellname% %vp% %actor.name%!
-%damage% %actor% %dmg%
+%damage% %actor% %dmg% fire
 ~
 #28804
 Acid Breath Function~

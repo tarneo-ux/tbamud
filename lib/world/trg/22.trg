@@ -27,7 +27,7 @@ Fire Damage - R2218-20~
 ~
 %send% %actor% The hot flame and smoke burns you.
 %echoaround% %actor% %actor.name% is burnt from the intense heat.
-%damage% %actor% 10
+%damage% %actor% 10 fire
 ~
 #2203
 Moaining - R2200-2~

@@ -339,6 +339,7 @@ of hell consuming it and the smell of burning flesh.
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
+DamageType: 1
 E
 #28627
 construction worker male~
@@ -395,6 +396,7 @@ covered teeth.  This is definitely a face only a mother could love.
 22 13 -3 4d4+220 3d3+3
 220 48400
 8 8 0
+DamageType: 1
 E
 #28631
 wall fire~
@@ -409,6 +411,7 @@ to various posts around the room.
 26 12 -5 5d5+260 4d4+4
 260 67600
 8 8 0
+DamageType: 1
 E
 #28632
 hell hound~
@@ -436,6 +439,7 @@ They stare intently from its bluish face as if pleading for your help.
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
+DamageType: 2
 E
 #28634
 ice devil~
@@ -452,6 +456,7 @@ nearby soul and beat the soul with it.
 29 11 -7 5d5+290 4d4+4
 290 84100
 8 8 0
+DamageType: 2
 E
 #28635
 trapped soul ice~
@@ -897,6 +902,7 @@ their flesh, as he cackles with glee at the sounds of their unending pain...
 30 10 -8 6d6+300 5d5+5
 300 90000
 8 8 0
+DamageType: 1
 E
 #28669
 frozen side beef~

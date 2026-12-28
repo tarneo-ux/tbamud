@@ -51,6 +51,9 @@ struct attack_hit_type attack_hit_text[] =
   {"stab", "stabs"}
 };
 
+/* local file scope function prototypes */
+static struct obj_data *wielded_weapon(struct char_data *ch);
+
 /* local (file scope only) variables */
 static struct char_data *next_combat_list = NULL;
 /* Set by hit() for the one damage() call that deals a critical hit. */
@@ -740,6 +743,22 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
   }
 }
 
+/* What ch's attack hurts with. A monster's own type counts only for the blows it
+ * lands without a weapon, not for its kicks and bashes. */
+int attack_damage_type(struct char_data *ch, int attacktype)
+{
+  if (IS_WEAPON(attacktype))
+    return IS_NPC(ch) && !wielded_weapon(ch) ? ch->mob_specials.damage_type : DAMAGE_NONE;
+  return spell_damage_type(attacktype);
+}
+
+/* The damage left for someone who may resist its type. Resisting halves it, down
+ * to 1 at the least. Healing scripts pass a negative number, which stays. */
+int resisted_damage(struct char_data *victim, int dam, int damage_type)
+{
+  return dam >= 2 && race_resists(victim, damage_type) ? dam / 2 : dam;
+}
+
 static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
 {
   long local_gold = 0, happy_gold = 0;
@@ -750,6 +769,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct kill_witnesses *witnesses = NULL;
   bool last_stand, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
+  int damage_type = attack_damage_type(ch, attacktype);
   /* Who to thank or blame: ch, unless poison is doing the damage. */
   struct char_data *killer = poisoner ? poisoner : ch;
 
@@ -832,6 +852,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* Cut damage in half if victim has sanct, to a minimum 1 */
   if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
     dam /= 2;
+
+  dam = resisted_damage(victim, dam, damage_type);
 
   /* Spells and skills stop at 100. Weapon hits do not, so that the limit never
    * cuts a critical hit short. */

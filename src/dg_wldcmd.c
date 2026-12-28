@@ -534,15 +534,20 @@ WCMD(do_wload)
 
 WCMD(do_wdamage) {
   char name[MAX_INPUT_LENGTH], amount[MAX_INPUT_LENGTH];
-  int dam = 0;
+  int dam = 0, type;
   char_data *ch;
 
-  two_arguments(argument, name, amount);
+  type = script_damage_type(two_arguments(argument, name, amount));
 
   /* who cares if it's a number ? if not it'll just be 0 */
   if (!*name || !*amount) {
     wld_log(room, "wdamage: bad syntax");
     return;
+  }
+
+  if (type < 0) {
+    wld_log(room, "wdamage: unknown damage type");
+    type = DAMAGE_NONE;
   }
 
   dam = atoi(amount);
@@ -553,7 +558,7 @@ WCMD(do_wdamage) {
     return;
   }
 
-  script_damage(ch, dam);
+  script_damage(ch, dam, type);
 }
 
 WCMD(do_wat)     

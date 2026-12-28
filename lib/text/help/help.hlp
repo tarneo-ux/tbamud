@@ -24,15 +24,19 @@ Example: @RTSTAT 19, 20@n
 #31
 %DAMAGE% ODAMAGE MDAMAGE WDAMAGE TRIGEDIT-DAMAGE TRIGEDIT-ROOM-DAMAGE TRIG-DAMAGE
 
-%damage% %victim% amount
+%damage% %victim% amount [type]
 
    Cause amount points of damage to victim. The amount can be negative, to 
 create a healing effect. This requires an actor to damage, so if it is a random
 trigger you must define actor.
+   The type is fire, cold, lightning, poison or death. Add it when the damage is
+one of those, so that a victim who resists it takes half. Leave it out for
+anything else.
 
 %damage% %actor% -20          - cause 20 points of healing 
 %damage% %actor% 20           - cause 20 points damage
 %damage% %actor% %random.20%  - cause 1-20 points damage randomly
+%damage% %actor% 20 fire      - cause 20 points fire damage
 
 set stunned %actor.hitp%      - evaluate all hitpoints and then damage
 %damage% %actor% %stunned%    - leaving the player stunned, but will recover 
@@ -45,7 +49,7 @@ eval num_hitp %actor.hitp%/2  - calculate half of hitpoints and then damage
 
 Example: @RTSTAT 16, 51, 3008, 1600, 1601@n
 
-See also: DAMAGE, GUNS, DEATH
+See also: DAMAGE-TYPES, DAMAGE, GUNS, DEATH
 #31
 %DOOR% WDOOR ODOOR MDOOR TRIGEDIT-EXIT TRIG-EXIT TRIGEDIT-DOORS TRIGEDIT-MENU-DOORS SECRET-DOORS TRIG-DOOR %EXIT%
 
@@ -1319,6 +1323,7 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 5.
 Save        : Reflex for half damage.
+Damage type : Fire.
 
 This spell is more powerful than the chill touch spell.
 
@@ -1397,6 +1402,7 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 15.
 Save        : Reflex for half damage.
+Damage type : Lightning.
 
 This spell will use the "force of nature" to make a lightning
 strike the victim.  It is therefore only possible to call lightning
@@ -1786,6 +1792,7 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 3.
 Save        : Fortitude for half damage.
+Damage type : Cold.
 
 This spell is more powerful than the magic missile spell.
 A victim failing its saving throw will get its strength
@@ -2092,6 +2099,7 @@ Duration    : Instantaneous
 Level       : Mage level 8.
 Save        : None.
 Damage      : 3 rays of 2d6+1.
+Damage type : Fire.
 
 Three rays of fire shoot from your fingers.  The first hits your victim, and
 the others hit other monsters that are fighting you or your group.  If there are
@@ -2108,6 +2116,7 @@ Duration    : Instantaneous
 Level       : Mage level 19.
 Save        : None.
 Damage      : 8d6 to each monster.
+Damage type : Cold.
 
 Great hailstones hammer down on every monster in the room.  Players, their
 pets and monsters that nobody may attack are safe.
@@ -2125,6 +2134,7 @@ Duration    : Instantaneous
 Level       : Cleric level 21.
 Save        : Reflex for half damage.
 Damage      : 8d8 to each monster.
+Damage type : Fire.
 
 Holy fire roars down on every monster in the room.  Players, their pets and
 monsters that nobody may attack are safe.
@@ -2160,6 +2170,7 @@ Duration    : Instantaneous
 Level       : Mage level 24.
 Save        : Reflex for half damage, rolled for each hit.
 Damage      : 5 hits of 2d10.
+Damage type : Lightning.
 
 A bolt of lightning leaps from enemy to enemy and hits five times.  The first
 hits your victim, and the others hit other monsters that are fighting you or
@@ -2692,6 +2703,22 @@ Level       : Mage level 2.
 This spell will let you see the magical aura surrounding magical
 objects.
 #0
+DAMAGE-TYPES DAMAGETYPES DAMAGE-TYPE FIRE-DAMAGE COLD-DAMAGE LIGHTNING-DAMAGE POISON-DAMAGE DEATH-DAMAGE
+
+Some damage has a type.  A character who resists a type takes half damage from
+it.
+
+  Fire        burning hands, scorching ray, fireball, flame strike
+  Cold        chill touch, ice storm
+  Lightning   shocking grasp, lightning bolt, call lightning, chain lightning
+  Poison      poison, from a spell, a blade, a bite or a meal
+  Death       energy drain, harm
+
+A few monsters hurt with a type too, such as a burning zombie, a frost demon or
+a wraith.  That goes for their own attacks, not for a weapon they carry.
+
+Weapons, skills and all other spells have no type.
+#0
 DETECT-POISON
 
 Usage       : cast 'detect poison' <victim | food | drink>
@@ -3101,6 +3128,7 @@ Duration    : Instantaneous
 Level       : Mage level 13.
 Save        : None.
 Damage      : 5d6.
+Damage type : Death.
 
 You tear the life out of your victim, and half of the damage you do comes back
 to you as hit points.
@@ -3595,6 +3623,7 @@ Duration    : Instantaneous
 Level       : Mage level 15.
 Save        : Reflex for half damage.
 Damage      : 1d6 for each of your levels, up to 10d6, to each monster.
+Damage type : Fire.
 
 A ball of fire fills the room and burns every monster in it.  Players, their
 pets and monsters that nobody may attack are safe.
@@ -4090,6 +4119,7 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 19.
 Save        : Will for half damage.
+Damage type : Death.
 
 This spell removes all but 1d4 hitpoints from the victim.  The
 maximum number of damage points is 100.  It is not possible to
@@ -4971,6 +5001,7 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 9.
 Save        : Reflex for half damage.
+Damage type : Lightning.
 
 This spell is more powerful than the shocking grasp spell.
 
@@ -5369,6 +5400,20 @@ should be one of the following numbers:
  5) bludgeon
 
 #31
+MEDIT-DAMAGE-TYPE MEDIT-DAM-TYPE
+
+C) Dam. Type : @ynone@n
+   What the mobile's own attacks hurt with. Leave it at none for ordinary fists,
+claws and bites. Use one of the others for a creature made of fire, a freezing
+touch and so on. A character who resists that type takes half damage.
+ 0) none                 2) cold                 4) poison
+ 1) fire                 3) lightning            5) death
+
+   It counts only while the mobile fights without a weapon, and not for its
+kicks, bashes or spells.
+
+See also: DAMAGE-TYPES, MEDIT-MENU
+#31
 MEDIT-EXPERIENCE MEDIT-XP MEDIT-ALIGNMENT
 
 (B) Exp Points:  [    115600]  (E) Alignment: [ 1000]
@@ -5506,6 +5551,7 @@ MEDIT-MENU MOB-MENU
 9) Stats Menu...                                   @RHELP MEDIT-STATS@n
 A) NPC Flags : @cISNPC@n                               @RHELP MEDIT-NPC@n
 B) AFF Flags : @cNOBITS@n                              @RHELP MEDIT-AFF@n
+C) Dam. Type : @ynone@n                                @RHELP MEDIT-DAMAGE-TYPE@n
 S) Script    : @cNot Set.@n                            @RHELP SCRIPT-MENU@n
 W) Copy mob
 X) Delete Mob                                      @RHELP MEDIT-DELETE@n   
@@ -7158,6 +7204,7 @@ Usage       : cast 'poison' <victim | food | drink>
 Accumulative: No
 Duration    : 3 to 15 minutes, or permanent on food and drinks.
 Level       : Cleric Level 8, Mage level 14.
+Damage type : Poison.
 
 There are four strengths of poison.  Yours depends on your level, whether you
 use the spell or a poisoned blade.  Monsters follow the same rules.
@@ -9272,6 +9319,7 @@ Duration    : Instantaneous
 Level       : Mage level 7.
 Save        : None.
 Damage      : 5d6+5.
+Damage type : Lightning.
 
 This spell is more powerful than the burning hands spell.
 
@@ -11677,6 +11725,7 @@ Variables:
 %damdealt%   - the damage about to be applied.
 %attacktype% - the skill or spell being used. UNDEFINED for an ordinary
                weapon hit, which has no skill behind it.
+%damagetype% - none, fire, cold, lightning, poison or death.
  
 The value this trigger returns IS the damage the mobile takes:
  

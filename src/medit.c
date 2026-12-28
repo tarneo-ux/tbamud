@@ -34,6 +34,7 @@ static int medit_save_to_disk(zone_vnum zone_num);
 static void medit_disp_positions(struct descriptor_data *d);
 static void medit_disp_sex(struct descriptor_data *d);
 static void medit_disp_attack_types(struct descriptor_data *d);
+static void medit_disp_damage_types(struct descriptor_data *d);
 static bool medit_illegal_mob_flag(int fl);
 static int  medit_get_mob_flag_by_number(int num);
 static void medit_disp_mob_flags(struct descriptor_data *d);
@@ -363,6 +364,19 @@ static void medit_disp_attack_types(struct descriptor_data *d)
   write_to_output(d, "Enter attack type : ");
 }
 
+/* Display damage types menu. */
+static void medit_disp_damage_types(struct descriptor_data *d)
+{
+  int i;
+
+  get_char_colors(d->character);
+  clear_screen(d);
+
+  for (i = 0; i < NUM_DAMAGE_TYPES; i++)
+    write_to_output(d, "%s%2d%s) %s\r\n", grn, i, nrm, damage_types[i]);
+  write_to_output(d, "Enter damage type : ");
+}
+
 /* Find mob flags that shouldn't be set by builders */
 static bool medit_illegal_mob_flag(int fl)
 {
@@ -466,6 +480,7 @@ static void medit_disp_menu(struct descriptor_data *d)
       "%s9%s) Stats Menu...\r\n"
 	  "%sA%s) NPC Flags : %s%s\r\n"
 	  "%sB%s) AFF Flags : %s%s\r\n"
+	  "%sC%s) Dam. Type : %s%s\r\n"
           "%sS%s) Script    : %s%s\r\n"
           "%sW%s) Copy mob\r\n"
 	  "%sX%s) Delete mob\r\n"
@@ -478,6 +493,7 @@ static void medit_disp_menu(struct descriptor_data *d)
 	  grn, nrm,
 	  grn, nrm, cyn, flags,
 	  grn, nrm, cyn, flag2,
+	  grn, nrm, yel, damage_types[(int)GET_DAMAGE_TYPE(mob)],
           grn, nrm, cyn, OLC_SCRIPT(d) ?"Set.":"Not Set.",
           grn, nrm,
 	  grn, nrm,
@@ -732,6 +748,11 @@ void medit_parse(struct descriptor_data *d, char *arg)
     case 'B':
       OLC_MODE(d) = MEDIT_AFF_FLAGS;
       medit_disp_aff_flags(d);
+      return;
+    case 'c':
+    case 'C':
+      OLC_MODE(d) = MEDIT_DAMAGE_TYPE;
+      medit_disp_damage_types(d);
       return;
     case 'w':
     case 'W':
@@ -1123,6 +1144,10 @@ void medit_parse(struct descriptor_data *d, char *arg)
 
   case MEDIT_ATTACK:
     GET_ATTACK(OLC_MOB(d)) = LIMIT(i, 0, NUM_ATTACK_TYPES - 1);
+    break;
+
+  case MEDIT_DAMAGE_TYPE:
+    GET_DAMAGE_TYPE(OLC_MOB(d)) = LIMIT(i, 0, NUM_DAMAGE_TYPES - 1);
     break;
 
   case MEDIT_LEVEL:

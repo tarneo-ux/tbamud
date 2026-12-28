@@ -76,7 +76,7 @@ while %target_char%
   * Dish out the damage.
   if %target_char.is_pc%
     %send% %target_char% The fire burns you.
-    %damage% %target_char% 10
+    %damage% %target_char% 10 fire
   end
   * Find next target
   set target_char %tmp_target%

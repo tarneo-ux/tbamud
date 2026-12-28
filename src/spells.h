@@ -273,6 +273,7 @@ bool class_knows_spell(struct char_data *ch, int spellnum);
 bool knows_spell(struct char_data *ch, int spellnum);
 int mag_manacost(struct char_data *ch, int spellnum);
 int faerie_fire_penalty(int level);
+int spell_damage_type(int spellnum);
 
 int spell_learn_cost(struct char_data *ch, int spellnum);
 
