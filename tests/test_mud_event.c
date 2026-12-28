@@ -12,6 +12,10 @@
 #include "dg_event.h"
 #include "mud_event.h"
 
+/* Stands for a character event. The game has none now, and the lookups under
+ * test only compare ids. */
+#define eCHAR_EVENT ((event_id) (eSPL_DARKNESS + 1))
+
 #include <string.h>
 
 extern FILE *logfile;
@@ -68,11 +72,11 @@ void test_char_has_mud_event_releases_cursor_on_early_exit(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
 
     make_char_with_events(&ch, ev, md, ids, 3);
 
-    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eWHIRLWIND));
+    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eCHAR_EVENT));
     TEST_ASSERT_EQUAL_size_t(0, ch.events->iIterators);
 
     free_list(ch.events);
@@ -85,7 +89,7 @@ void test_char_has_mud_event_releases_cursor_on_last_element(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
 
     make_char_with_events(&ch, ev, md, ids, 3);
 
@@ -102,7 +106,7 @@ void test_char_has_mud_event_releases_cursor_when_not_found(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
 
     make_char_with_events(&ch, ev, md, ids, 3);
 
@@ -120,7 +124,7 @@ void test_unrelated_traversal_after_early_exit(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
     struct list_data *other;
     int a = 1, b = 2;
 
@@ -130,7 +134,7 @@ void test_unrelated_traversal_after_early_exit(void)
     add_to_list(&a, other);
     add_to_list(&b, other);
 
-    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eWHIRLWIND));
+    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eCHAR_EVENT));
     TEST_ASSERT_EQUAL_size_t(0, ch.events->iIterators);
 
     TEST_ASSERT_EQUAL_PTR(&a, simple_list(other));
@@ -150,7 +154,7 @@ void test_repeated_calls_do_not_resume_mid_list(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
 
     make_char_with_events(&ch, ev, md, ids, 3);
 
@@ -158,8 +162,8 @@ void test_repeated_calls_do_not_resume_mid_list(void)
     TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eSPL_DARKNESS));
     TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eSPL_DARKNESS));
 
-    /* eWHIRLWIND is first, and a resumed cursor would never reach back to it. */
-    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eWHIRLWIND));
+    /* eCHAR_EVENT is first, and a resumed cursor would never reach back to it. */
+    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eCHAR_EVENT));
 
     free_list(ch.events);
 }
@@ -185,8 +189,8 @@ void test_early_return_leaves_an_active_traversal_alone(void)
 
     TEST_ASSERT_EQUAL_PTR(&a, simple_list(other));
 
-    TEST_ASSERT_NULL(char_has_mud_event(&no_list, eWHIRLWIND));
-    TEST_ASSERT_NULL(char_has_mud_event(&empty, eWHIRLWIND));
+    TEST_ASSERT_NULL(char_has_mud_event(&no_list, eCHAR_EVENT));
+    TEST_ASSERT_NULL(char_has_mud_event(&empty, eCHAR_EVENT));
 
     TEST_ASSERT_EQUAL_PTR(&b, simple_list(other));
     TEST_ASSERT_EQUAL_PTR(&c, simple_list(other));
@@ -205,7 +209,7 @@ void test_nested_call_reports_the_clobbered_traversal(void)
     struct char_data ch;
     struct event ev[3];
     struct mud_event_data md[3];
-    const event_id ids[3] = { eWHIRLWIND, eSPL_DARKNESS, ePROTOCOLS };
+    const event_id ids[3] = { eCHAR_EVENT, eSPL_DARKNESS, ePROTOCOLS };
     struct list_data *other;
     FILE *captured;
     char buf[2048];
@@ -223,7 +227,7 @@ void test_nested_call_reports_the_clobbered_traversal(void)
     logfile = captured;
 
     TEST_ASSERT_EQUAL_PTR(&a, simple_list(other));
-    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eWHIRLWIND));
+    TEST_ASSERT_NOT_NULL(char_has_mud_event(&ch, eCHAR_EVENT));
 
     rewind(captured);
     n = fread(buf, 1, sizeof(buf) - 1, captured);

@@ -1049,5 +1049,11 @@ void mag_assign_spells(void) {
   skillo(SKILL_WHIRLWIND, "whirlwind");
   skillo(SKILL_BANDAGE, "bandage");
   skillo(SKILL_MEDITATION, "meditation");
+  skillo(SKILL_SECOND_ATTACK, "second attack");
+  skillo(SKILL_THIRD_ATTACK, "third attack");
+  skillo(SKILL_FOURTH_ATTACK, "fourth attack");
+  skillo(SKILL_SLASHING, "slashing mastery");
+  skillo(SKILL_PIERCING, "piercing mastery");
+  skillo(SKILL_BLUDGEONING, "bludgeoning mastery");
 }
 

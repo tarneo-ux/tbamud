@@ -69,7 +69,7 @@ static void solo_gain(struct char_data *ch, struct char_data *victim);
 static char *replace_string(const char *str, const char *weapon_singular, const char *weapon_plural);
 
 
-#define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_SUFFERING))
+#define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_BLEEDING))
 /* The Fight related routines */
 void appear(struct char_data *ch)
 {
@@ -158,6 +158,14 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
 }
 
 
+/* What each extra attack in a round takes off its attack roll, on top of the one
+ * before. */
+#define EXTRA_ATTACK_PENALTY 5
+/* The level from which monsters attack twice a round. */
+#define MOB_SECOND_ATTACK_LEVEL 15
+/* How long a slashing critical hit bleeds. */
+#define BLEEDING_ROUNDS 3
+
 /* start one char fighting another (yes, it is horrible, I know... )  */
 void set_fighting(struct char_data *ch, struct char_data *vict)
 {
@@ -204,6 +212,7 @@ void stop_fighting(struct char_data *ch)
   REMOVE_FROM_LIST(ch, combat_list, next_fighting);
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
+  ch->char_specials.dazed = FALSE;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
   clear_pet_combat_if_idle(opponent);
@@ -322,6 +331,7 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   const bool victim_was_player_pet = is_player_pet_kill(ch);
 
   ch->char_specials.death_in_progress = TRUE;
+  ch->char_specials.bleeding = 0;
   if (apply_death_penalty) {
     gain_exp(ch, -(GET_EXP(ch) / 2));
     if (!IS_NPC(ch)) {
@@ -1016,19 +1026,71 @@ const struct crit_type *char_crit_type(struct char_data *ch)
   return weapon_crit_type(wielded_weapon(ch));
 }
 
-void hit(struct char_data *ch, struct char_data *victim, int type)
+/* The mastery skill that goes with a weapon's type of damage. */
+int weapon_mastery(struct obj_data *weapon)
+{
+  switch (GET_OBJ_VAL(weapon, 3) + TYPE_HIT) {
+  case TYPE_SLASH:
+  case TYPE_WHIP:
+  case TYPE_CLAW:
+    return SKILL_SLASHING;
+  case TYPE_PIERCE:
+  case TYPE_STAB:
+  case TYPE_STING:
+  case TYPE_BITE:
+    return SKILL_PIERCING;
+  default:
+    return SKILL_BLUDGEONING;
+  }
+}
+
+/* What a mastery skill adds to a hit. */
+int mastery_damage(int level)
+{
+  return 1 + level / 10;
+}
+
+/* Whether a skill that works by itself does so this time. */
+static bool skill_works(struct char_data *ch, int skill)
+{
+  return !IS_NPC(ch) && rand_number(1, 101) <= GET_SKILL(ch, skill);
+}
+
+/* What a critical hit does besides damage, for someone who has mastered the
+ * weapon. Piercing instead makes critical hits likelier. */
+static void mastery_critical(struct char_data *ch, struct char_data *victim, int mastery)
+{
+  if (mastery == SKILL_SLASHING) {
+    act("You open a bleeding wound on $N!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n opens a bleeding wound on you!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n opens a bleeding wound on $N!", FALSE, ch, 0, victim, TO_NOTVICT);
+    victim->char_specials.bleeding = BLEEDING_ROUNDS;
+    victim->char_specials.bled_by = GET_IDNUM(ch);
+  } else if (mastery == SKILL_BLUDGEONING && FIGHTING(victim)) {
+    act("Your blow leaves $N dazed!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n's blow leaves you dazed!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n's blow leaves $N dazed!", FALSE, ch, 0, victim, TO_NOTVICT);
+    victim->char_specials.dazed = TRUE;
+  }
+}
+
+/* One attack. The penalty comes off the attack roll. Only a round's extra
+ * attacks have one, and those do not set off fight and hit percentage triggers,
+ * which run once a round. */
+static void attack(struct char_data *ch, struct char_data *victim, int type, int penalty)
 {
   struct obj_data *wielded = wielded_weapon(ch);
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
-  int i, num, size, times = 1;
+  int i, num, size, times = 1, mastery = 0, mastery_bonus = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
 
   /* check if the character has a fight trigger */
-  fight_mtrigger(ch);
+  if (!penalty)
+    fight_mtrigger(ch);
 
   /* Do some sanity checking, in case someone flees, etc. */
   if (IN_ROOM(ch) != IN_ROOM(victim)) {
@@ -1048,7 +1110,7 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   }
 
   /* The attack roll is a d20 plus this, and has to reach the armor class. */
-  bonus = attack_bonus(ch);
+  bonus = attack_bonus(ch) - penalty;
   victim_ac = compute_armor_class(victim);
 
   /* roll the die and take your chances... */
@@ -1060,7 +1122,12 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   /* A high enough roll threatens a critical hit, and is one if a second attack
    * roll hits too. A backstab already multiplies its damage. */
   crit = weapon_crit_type(wielded);
-  if (dam && type != SKILL_BACKSTAB && diceroll >= crit->threat) {
+  if (dam && wielded && skill_works(ch, weapon_mastery(wielded))) {
+    mastery = weapon_mastery(wielded);
+    mastery_bonus = mastery_damage(GET_LEVEL(ch));
+  }
+  if (dam && type != SKILL_BACKSTAB &&
+      diceroll >= crit->threat - (mastery == SKILL_PIERCING ? 1 : 0)) {
     confirm = rand_number(1, 20);
     if (!AWAKE(victim) || attack_roll_hits(confirm, bonus, victim_ac))
       times = crit->multiplier;
@@ -1095,16 +1162,15 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
       dam += dice(num, size) + damage_bonus(ch);
 
     /* Include a damage multiplier if victim isn't ready to fight:
-     * Position sitting  1.33 x normal
-     * Position resting  1.66 x normal
-     * Position sleeping 2.00 x normal
-     * Position stunned  2.33 x normal
-     * Position incap    2.66 x normal
-     * Position mortally 3.00 x normal
-     * Note, this is a hack because it depends on the particular
-     * values of the POSITION_XXX constants. */
-    if (GET_POS(victim) < POS_FIGHTING)
-      dam *= 1 + (POS_FIGHTING - GET_POS(victim)) / 3;
+     * Sitting or resting 1.5 x normal
+     * Sleeping, stunned or incapacitated 2 x normal
+     * Mortally wounded 3 x normal */
+    if (GET_POS(victim) == POS_SITTING || GET_POS(victim) == POS_RESTING)
+      dam += dam / 2;
+    else if (GET_POS(victim) == POS_MORTALLYW)
+      dam *= 3;
+    else if (GET_POS(victim) < POS_RESTING)
+      dam *= 2;
 
     /* at least 1 hp damage min per hit */
     dam = MAX(1, dam);
@@ -1112,27 +1178,78 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
     if (type == SKILL_BACKSTAB)
       dam *= backstab_mult(GET_LEVEL(ch));
 
+    /* Mastery adds once, however much the rest is multiplied. */
+    dam += mastery_bonus;
+
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d%s: %d]\tn\r\n",
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d%s, mastery %+d: %d]\tn\r\n",
         num, size, damage_bonus(ch), times,
-        type == SKILL_BACKSTAB ? ", backstab" : "", dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d%s: %d]\tn\r\n",
+        type == SKILL_BACKSTAB ? ", backstab" : "", mastery_bonus, dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d%s, mastery %+d: %d]\tn\r\n",
         num, size, damage_bonus(ch), times,
-        type == SKILL_BACKSTAB ? ", backstab" : "", dam);
+        type == SKILL_BACKSTAB ? ", backstab" : "", mastery_bonus, dam);
     }
 
     landing_critical = times > 1;
-    damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+    dam = damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+    if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
+      mastery_critical(ch, victim, mastery);
   }
 
   /* check if the victim has a hitprcnt trigger */
-  hitprcnt_mtrigger(victim);
+  if (!penalty)
+    hitprcnt_mtrigger(victim);
+}
+
+void hit(struct char_data *ch, struct char_data *victim, int type)
+{
+  attack(ch, victim, type, 0);
+}
+
+/* The rest of ch's attacks this round, on the same victim, each harder to land
+ * than the one before. */
+static void extra_attacks(struct char_data *ch, struct char_data *victim)
+{
+  static const int skills[] = { SKILL_SECOND_ATTACK, SKILL_THIRD_ATTACK, SKILL_FOURTH_ATTACK };
+  int i;
+
+  for (i = 0; i < 3; i++) {
+    /* The last attack, or a script it set off, may have ended the fight. */
+    if (DEAD(ch) || DEAD(victim) || FIGHTING(ch) != victim ||
+        IN_ROOM(ch) != IN_ROOM(victim) || GET_POS(ch) < POS_FIGHTING)
+      return;
+
+    if (IS_NPC(ch) ? (i == 0 && GET_LEVEL(ch) >= MOB_SECOND_ATTACK_LEVEL) : skill_works(ch, skills[i]))
+      attack(ch, victim, TYPE_UNDEFINED, (i + 1) * EXTRA_ATTACK_PENALTY);
+  }
+}
+
+/* Take a round of blood from everyone with a bleeding wound. */
+static void bleed(void)
+{
+  struct char_data *victim, *next, *ch;
+
+  for (victim = character_list; victim; victim = next) {
+    next = victim->next;
+    if (!victim->char_specials.bleeding || DEAD(victim) || IN_ROOM(victim) == NOWHERE)
+      continue;
+    victim->char_specials.bleeding--;
+
+    /* The player who made the wound gets the credit while still in this fight.
+     * Damage from anyone else would drag them back into one. */
+    for (ch = world[IN_ROOM(victim)].people; ch; ch = ch->next_in_room)
+      if (!IS_NPC(ch) && GET_IDNUM(ch) == victim->char_specials.bled_by && FIGHTING(ch))
+        break;
+    damage(ch ? ch : victim, victim, dice(1, 6), TYPE_BLEEDING);
+  }
 }
 
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
-  struct char_data *ch, *tch;
+  struct char_data *ch, *tch, *victim;
+
+  bleed();
 
   for (ch = combat_list; ch; ch = next_combat_list) {
     next_combat_list = ch->next_fighting;
@@ -1181,7 +1298,16 @@ void perform_violence(void)
       }
     }
 
-    hit(ch, FIGHTING(ch), TYPE_UNDEFINED);
+    if (ch->char_specials.dazed) {
+      ch->char_specials.dazed = FALSE;
+      send_to_char(ch, "You are too dazed to attack!\r\n");
+      act("$n is too dazed to attack!", TRUE, ch, 0, 0, TO_ROOM);
+      continue;
+    }
+
+    victim = FIGHTING(ch);
+    hit(ch, victim, TYPE_UNDEFINED);
+    extra_attacks(ch, victim);
     if (MOB_FLAGGED(ch, MOB_SPEC) && GET_MOB_SPEC(ch) && !MOB_FLAGGED(ch, MOB_NOTDEADYET)) {
       char actbuf[MAX_INPUT_LENGTH] = "";
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);

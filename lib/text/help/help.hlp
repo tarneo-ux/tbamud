@@ -1020,7 +1020,8 @@ you lose your balance and fall.
 
 A bash makes you unable to type commands for 2 rounds of violence.
 
-Note that hitting a person who is resting/sitting will inflict 1.5 * damage.
+Hitting someone who is resting or sitting does 1.5 times the damage, so knock
+them down and make your attacks count.
 
 See also: KICK, RESCUE, WHIRLWIND
 #0
@@ -2006,7 +2007,8 @@ KILL                             - Initiate combat
 FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
-KICK BASH BACKSTAB               - Battle skills.
+KICK BASH BACKSTAB WHIRLWIND     - Battle skills.
+EXTRA-ATTACKS MASTERY            - Skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
 COMMANDS MUDCOMMANDS MUD-COMMANDS
@@ -2310,10 +2312,12 @@ times (x2), three times (x3) or four times (x4).
    20/x3             Axes, spears, bows and warhammers
    20/x4             Picks and scythes
 
+   Mastery of your weapon makes its critical hits better.  See @RHELP MASTERY@n.
+
    Monsters can land critical hits on you too.  A backstab is never a critical
 hit, since it already multiplies your damage.
 
-See also: DAMROLL, HITROLL, BACKSTAB
+See also: DAMROLL, HITROLL, BACKSTAB, MASTERY
 #0
 DARKNESS
 
@@ -2838,6 +2842,20 @@ will display:
 Rhade is feeling very sad today.
 
 See also: SOCIALS, GEMOTE
+#0
+EXTRA-ATTACKS SECOND-ATTACK THIRD-ATTACK FOURTH-ATTACK ATTACKS
+
+These skills work by themselves.  Each round of a fight, after your normal
+attack, every extra attack you know first rolls its skill.  If that works, you
+attack again, with a penalty to the attack roll:
+
+   Second attack     -5     Warrior 6, thief 12, cleric 16
+   Third attack     -10     Warrior 14, thief 24
+   Fourth attack    -15     Warrior 24
+
+Monsters of level 15 and up attack twice a round, the second time at -5.
+
+See also: HITROLL, MASTERY, PRACTICE, SKILLS
 #0
 Empty
 #31
@@ -4385,6 +4403,8 @@ level you reach the harder you kick.  There is one small catch -- whenever
 you kick (or miss) you will be unable to type any command for three 
 rounds of 'Violence' -- so be sure that you do not need to flee!
 
+Armor is little help against a kick, which ignores 80% of it.
+
 See also: BASH, RESCUE
 #0
 KILL HIT FIGHT ATTACK SLAY BATTLES SMITE STRIKE CHOP VIOLENCE
@@ -5008,6 +5028,28 @@ cast the spell you must rest until you gain enough points to cast.  Sleeping is
 faster than resting, and meditating is faster still.
 
 See also: SPELLS, MEDITATE
+#0
+MASTERY SLASHING PIERCING BLUDGEONING SLASHING-MASTERY PIERCING-MASTERY BLUDGEONING-MASTERY
+
+These skills work by themselves, each with its own kind of weapon.  Look at how
+your weapon hits to see which kind it is.
+
+   Slashing          Weapons that slash, whip or claw
+                     A critical hit also bleeds for 1d6 a round, for 3 rounds
+   Piercing          Weapons that pierce, stab, sting or bite
+                     Critical hits come one number sooner, such as 18-20
+                     instead of 19-20
+   Bludgeoning       All other weapons, such as those that pound or crush
+                     A critical hit dazes your victim, who loses their next
+                     round of attacks
+
+When you hit and the skill works, you do 1 more damage, plus 1 for every 10
+levels.  Backstab and critical hits don't multiply this bonus.
+
+Warriors learn all three at level 4.  Clerics learn bludgeoning at level 6, and
+thieves learn piercing at level 13.
+
+See also: CRITICAL, DAMROLL, PRACTICE, SKILLS
 #0
 MAXLOADED MAX-LOADED ZEDIT-MAXLOADED ZEDIT-MISTAKES 
 
@@ -9062,16 +9104,23 @@ SKILLS
 -------------------------------------------------------------------------------------
 | Meditation     3   | Bandage        2   | Sneak          1   | Kick           1   |
 | Bandage        8   | Meditation     4   | Pick lock      2   | Rescue         3   |
-|                    |                    | Backstab       3   | Bandage        7   |
-|                    |                    | Steal          4   | Track          9   |
-|                    |                    | Hide           5   | Bash          12   |
-|                    |                    | Track          6   | Whirlwind     16   |
-|                    |                    | Bandage        9   |                    |
+|                    | Bludgeoning    6   | Backstab       3   | Slashing       4   |
+|                    | Second attack 16   | Steal          4   | Piercing       4   |
+|                    |                    | Hide           5   | Bludgeoning    4   |
+|                    |                    | Track          6   | Second attack  6   |
+|                    |                    | Bandage        9   | Bandage        7   |
+|                    |                    | Second attack 12   | Track          9   |
+|                    |                    | Piercing      13   | Bash          12   |
+|                    |                    | Third attack  24   | Third attack  14   |
+|                    |                    |                    | Whirlwind     16   |
+|                    |                    |                    | Fourth attack 24   |
 -------------------------------------------------------------------------------------
+
+Slashing, piercing and bludgeoning are the three weapon masteries.
 
 Practice your skills with a guildmaster to get better at them.
 
-See also: PRACTICE, SPELLS
+See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH
 
 #0
 SKILLSET SETSKILL
@@ -10545,7 +10594,7 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-bandage
+bandage, second attack, piercing mastery, third attack
 
 See the help on each skill for more information.
 
@@ -12791,8 +12840,9 @@ ability to use magic of any sort.
 
 You can improve your skills by using the practice command.
 
-Skills available to warriors: kick, rescue, bandage, track, bash,
-whirlwind
+Skills available to warriors: kick, rescue, slashing mastery, piercing mastery,
+bludgeoning mastery, second attack, bandage, track, bash, third attack,
+whirlwind, fourth attack
 
 See also: PRACTICE
 #0
@@ -12911,10 +12961,25 @@ Mob example:  @RTSTAT 11858@n
 #31
 WHIRLWIND
 
-Whirlwind is a warrior skill available at level 16. It is a melee multi-target 
-damage attack.
+Usage: whirlwind
 
-See also: KICK, RESCUE, BASH
+Spin in a wide circle and strike every monster in the room once.  Each monster
+gets its own attack roll and damage, and you see how hard you hit each one:
+
+   You spin in a wide circle, striking at everything around you!
+   You slash the orc guard extremely hard.
+   You barely slash the cave troll.
+   You try to slash the goblin, but miss.
+
+Be careful: it starts a fight with every monster you strike at, even peaceful
+ones.  It never strikes players, pets or protected monsters.
+
+If the skill fails you strike nothing.  Either way, you can't type another
+command for 3 rounds.  Your normal attacks go on in the meantime.
+
+Warriors learn whirlwind at level 16.
+
+See also: KICK, RESCUE, BASH, EXTRA-ATTACKS
 #0
 WHO WHOINVIS
 

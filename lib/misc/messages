@@ -799,6 +799,22 @@ You stab at $N!  Too bad $E's a god, huh?
 $n stabs at you!  Lucky for you that you are immune to this kind of thing.
 You watch in pity as $n stabs towards $N missing in the most futile way possible!
 
+* bleeding 398
+M
+398
+$N bleeds to death from the wound you made!
+You bleed to death from your wound!
+$N bleeds to death!
+#
+bleeding miss victim - should never see.
+bleeding miss room - should never see.
+$N bleeds from the wound you made.
+Blood runs from your wound.
+$N bleeds from an open wound.
+#
+Your wound does not bleed for long.
+$N's wound does not bleed for long.
+
 * 399
 M
 399
