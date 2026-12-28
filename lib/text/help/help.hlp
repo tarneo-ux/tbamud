@@ -1882,17 +1882,19 @@ kind, and then a class. Any race can be any class.
   ELF         High Elf, Wood Elf, Drow
   DWARF       Hill Dwarf, Mountain Dwarf
   HALFLING    Lightfoot Halfling, Deep Halfling
+  TIEFLING    Infernal, Abyssal, Grave
+  DRAGONBORN  Red, Blue, White, Green
 
    A race changes a few ability scores and gives you some traits. Ability scores
 stop at 18 for mortals, but a score that your race raises can reach 20. Type
 SCORE to see your race.
 
-   Every kind except the plain human also learns a few spells. They come by
-themselves at the levels on the race pages, with no guildmaster or scroll. You
-cast them like any other spell, whatever your class. They always cost their full
-mana, unless your class learns the same spell. Type PRACTICE to see yours.
+   Every kind except the plain human also learns one or more spells. They come
+by themselves at the levels on the race pages, with no guildmaster or scroll.
+You cast them like any other spell, whatever your class. They always cost their
+full mana, unless your class learns the same spell. Type PRACTICE to see yours.
 
-See also: HUMAN, ELF, DWARF, HALFLING, CLASSES, SCORE
+See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
 
@@ -1962,6 +1964,69 @@ Mountain Dwarf
   Spells: armor at level 5, strength at 12.
 
 See also: RACES
+#0
+TIEFLING TIEFLINGS INFERNAL ABYSSAL GRAVE-TIEFLING
+
+   All tieflings get +1 to Will saves and see in any darkness. A different dark
+power has marked each kind, and sets what they take half damage from.
+
+Infernal Tiefling
+  +2 Intelligence, -2 Wisdom.
+  Half damage from fire.
+  Spells: burning hands at level 8, darkness at 15.
+
+Abyssal Tiefling
+  +2 Constitution, -2 Wisdom.
+  Half damage from poison.
+  Spells: strength at level 8, poison at 15.
+
+Grave Tiefling
+  +2 Wisdom, -2 Strength.
+  Half damage from death magic, which is energy drain, harm and the touch of
+  creatures such as wraiths.
+  Spells: chill touch at level 5, energy drain at 18.
+
+See also: RACES, DAMAGE-TYPES
+#0
+DRAGONBORN RED-DRAGONBORN BLUE-DRAGONBORN WHITE-DRAGONBORN GREEN-DRAGONBORN
+
+   All dragonborn get +2 Strength, -2 Dexterity and +1 to Fortitude saves. They
+take half damage from their own element, and breathe it at their enemies.
+
+  Kind    Element     Breath hits                Spell
+  Red     fire        every enemy in the room    burning hands at level 10
+  Blue    lightning   one enemy, harder          shocking grasp at level 10
+  White   cold        every enemy in the room    chill touch at level 10
+  Green   poison      every enemy in the room    poison at level 15
+
+See also: BREATH, RACES, DAMAGE-TYPES
+#0
+BREATH BREATH-WEAPON FIRE-BREATH FROST-BREATH LIGHTNING-BREATH POISON-BREATH
+
+Usage: breath
+       breath [victim]     (blue dragonborn)
+
+Every dragonborn has a breath weapon, which costs no mana and can be used once
+every 2 minutes.  It works in a fight, or starts one.  SCORE shows when it is
+ready.
+
+  Kind    Damage type   Dice   Save for half damage
+  Red     fire          d6     Reflex
+  Blue    lightning     d8     Reflex
+  White   cold          d6     Fortitude
+  Green   poison        d6     Fortitude
+
+You roll 2 dice at level 1, and 1 more at every fifth level.  The save has to
+reach 10 + half your level + your Constitution modifier.
+
+Blue breathes at one enemy: the one you name, or the one you are fighting.
+
+WARNING: The others hit every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you use it!
+
+Players, their pets and monsters that nobody may attack are safe.
+
+See also: DRAGONBORN, DAMAGE-TYPES
 #0
 HALFLING HALFLINGS LIGHTFOOT DEEP-HALFLING
 
@@ -2718,6 +2783,18 @@ A few monsters hurt with a type too, such as a burning zombie, a frost demon or
 a wraith.  That goes for their own attacks, not for a weapon they carry.
 
 Weapons, skills and all other spells have no type.
+
+These races resist a type:
+
+  Fire        Infernal Tiefling, Red Dragonborn
+  Cold        White Dragonborn
+  Lightning   Blue Dragonborn
+  Poison      Abyssal Tiefling, Green Dragonborn
+  Death       Grave Tiefling
+
+A dragonborn's breath weapon has the same type that they resist.
+
+See also: TIEFLING, DRAGONBORN, BREATH
 #0
 DETECT-POISON
 

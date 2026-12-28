@@ -50,10 +50,14 @@ int spell_save_type(int spellnum)
   case SPELL_FIREBALL:
   case SPELL_FLAME_STRIKE:
   case SPELL_LIGHTNING_BOLT:
+  case SPELL_FIRE_BREATH:
+  case SPELL_LIGHTNING_BREATH:
     return SAVING_REFLEX;
   case SPELL_BLINDNESS:
   case SPELL_CHILL_TOUCH:
   case SPELL_POISON:
+  case SPELL_FROST_BREATH:
+  case SPELL_POISON_BREATH:
     return SAVING_FORT;
   default:
     return SAVING_WILL;
@@ -503,16 +507,20 @@ int spell_damage_type(int spellnum)
   case SPELL_FIREBALL:
   case SPELL_SCORCHING_RAY:
   case SPELL_FLAME_STRIKE:
+  case SPELL_FIRE_BREATH:
     return DAMAGE_FIRE;
   case SPELL_CHILL_TOUCH:
   case SPELL_ICE_STORM:
+  case SPELL_FROST_BREATH:
     return DAMAGE_COLD;
   case SPELL_SHOCKING_GRASP:
   case SPELL_LIGHTNING_BOLT:
   case SPELL_CALL_LIGHTNING:
   case SPELL_CHAIN_LIGHTNING:
+  case SPELL_LIGHTNING_BREATH:
     return DAMAGE_LIGHTNING;
   case SPELL_POISON:
+  case SPELL_POISON_BREATH:
     return DAMAGE_POISON;
   case SPELL_ENERGY_DRAIN:
   case SPELL_HARM:

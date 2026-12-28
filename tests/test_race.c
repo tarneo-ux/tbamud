@@ -79,6 +79,13 @@ void test_each_kind_changes_its_scores(void)
     check_scores(RACE_HIGH_ELF, 14, 14, 12, 16, 14);
     check_scores(RACE_WOOD_ELF, 14, 16, 12, 14, 14);
     check_scores(RACE_DROW, 14, 14, 12, 14, 16);
+    check_scores(RACE_INFERNAL_TIEFLING, 14, 14, 14, 16, 12);
+    check_scores(RACE_ABYSSAL_TIEFLING, 14, 14, 16, 14, 12);
+    check_scores(RACE_GRAVE_TIEFLING, 12, 14, 14, 14, 16);
+    check_scores(RACE_RED_DRAGONBORN, 16, 12, 14, 14, 14);
+    check_scores(RACE_BLUE_DRAGONBORN, 16, 12, 14, 14, 14);
+    check_scores(RACE_WHITE_DRAGONBORN, 16, 12, 14, 14, 14);
+    check_scores(RACE_GREEN_DRAGONBORN, 16, 12, 14, 14, 14);
 }
 
 void test_human_raises_the_score_they_choose(void)
@@ -182,6 +189,13 @@ void test_save_bonuses(void)
     check_saves(RACE_MOUNTAIN_DWARF, 2, 0, 0);
     check_saves(RACE_LIGHTFOOT_HALFLING, 1, 1, 1);
     check_saves(RACE_DEEP_HALFLING, 1, 1, 1);
+    check_saves(RACE_INFERNAL_TIEFLING, 0, 0, 1);
+    check_saves(RACE_ABYSSAL_TIEFLING, 0, 0, 1);
+    check_saves(RACE_GRAVE_TIEFLING, 0, 0, 1);
+    check_saves(RACE_RED_DRAGONBORN, 1, 0, 0);
+    check_saves(RACE_BLUE_DRAGONBORN, 1, 0, 0);
+    check_saves(RACE_WHITE_DRAGONBORN, 1, 0, 0);
+    check_saves(RACE_GREEN_DRAGONBORN, 1, 0, 0);
     check_saves(RACE_HIGH_ELF, 0, 0, 2);
     check_saves(RACE_WOOD_ELF, 0, 0, 2);
     check_saves(RACE_DROW, 0, 2, 2);
@@ -424,8 +438,12 @@ void test_menu_answers(void)
     TEST_ASSERT_EQUAL_INT(RACE_FAMILY_DWARF, parse_race_family("d"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("h"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family(""));
-    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("5"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("7"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("-1"));
+    TEST_ASSERT_EQUAL_INT(RACE_FAMILY_TIEFLING, parse_race_family("5"));
+    TEST_ASSERT_EQUAL_INT(RACE_FAMILY_DRAGONBORN, parse_race_family("dragonborn"));
+    TEST_ASSERT_EQUAL_INT(RACE_GRAVE_TIEFLING, parse_race_kind(RACE_FAMILY_TIEFLING, "3"));
+    TEST_ASSERT_EQUAL_INT(RACE_BLUE_DRAGONBORN, parse_race_kind(RACE_FAMILY_DRAGONBORN, "blue"));
 
     TEST_ASSERT_EQUAL_INT(RACE_HALF_ORC, parse_race_kind(RACE_FAMILY_HUMAN, "3"));
     TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race_kind(RACE_FAMILY_HUMAN, "4"));
@@ -477,6 +495,16 @@ void test_each_kind_learns_its_spells(void)
     check_spell(RACE_DROW, SPELL_FAERIE_FIRE, 2);
     check_spell(RACE_DROW, SPELL_DARKNESS, 8);
     check_spell(RACE_DROW, SPELL_INVISIBLE, 15);
+    check_spell(RACE_INFERNAL_TIEFLING, SPELL_BURNING_HANDS, 8);
+    check_spell(RACE_INFERNAL_TIEFLING, SPELL_DARKNESS, 15);
+    check_spell(RACE_ABYSSAL_TIEFLING, SPELL_STRENGTH, 8);
+    check_spell(RACE_ABYSSAL_TIEFLING, SPELL_POISON, 15);
+    check_spell(RACE_GRAVE_TIEFLING, SPELL_CHILL_TOUCH, 5);
+    check_spell(RACE_GRAVE_TIEFLING, SPELL_ENERGY_DRAIN, 18);
+    check_spell(RACE_RED_DRAGONBORN, SPELL_BURNING_HANDS, 10);
+    check_spell(RACE_BLUE_DRAGONBORN, SPELL_SHOCKING_GRASP, 10);
+    check_spell(RACE_WHITE_DRAGONBORN, SPELL_CHILL_TOUCH, 10);
+    check_spell(RACE_GREEN_DRAGONBORN, SPELL_POISON, 15);
 
     become(RACE_HUMAN);
     TEST_ASSERT_EQUAL_INT(0, race_spell(&ch, 0));
@@ -595,6 +623,61 @@ void test_faerie_fire_obeys_the_player_killing_rule(void)
     TEST_ASSERT_NULL(other.affected);
 }
 
+static void check_resistance(int race, int resisted)
+{
+    int type;
+
+    GET_RACE(&ch) = race;
+    for (type = DAMAGE_NONE; type < NUM_DAMAGE_TYPES; type++)
+        TEST_ASSERT_EQUAL_INT_MESSAGE(type != DAMAGE_NONE && type == resisted,
+            race_resists(&ch, type), race_name(race));
+}
+
+void test_resistances(void)
+{
+    int race;
+
+    for (race = RACE_NONE; race <= RACE_DROW; race++)
+        check_resistance(race, DAMAGE_NONE);
+    check_resistance(RACE_INFERNAL_TIEFLING, DAMAGE_FIRE);
+    check_resistance(RACE_ABYSSAL_TIEFLING, DAMAGE_POISON);
+    check_resistance(RACE_GRAVE_TIEFLING, DAMAGE_DEATH);
+    check_resistance(RACE_RED_DRAGONBORN, DAMAGE_FIRE);
+    check_resistance(RACE_BLUE_DRAGONBORN, DAMAGE_LIGHTNING);
+    check_resistance(RACE_WHITE_DRAGONBORN, DAMAGE_COLD);
+    check_resistance(RACE_GREEN_DRAGONBORN, DAMAGE_POISON);
+}
+
+/* A dragonborn breathes the element they resist. */
+void test_breath_weapons(void)
+{
+    int race;
+
+    for (race = RACE_NONE; race < NUM_RACES; race++) {
+        GET_RACE(&ch) = race;
+        TEST_ASSERT_EQUAL_INT_MESSAGE(race_family(race) == RACE_FAMILY_DRAGONBORN,
+            race_breath(&ch) != 0, race_name(race));
+        if (race_breath(&ch))
+            TEST_ASSERT_TRUE_MESSAGE(race_resists(&ch, spell_damage_type(race_breath(&ch))), race_name(race));
+    }
+    TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_FIRE_BREATH));
+    TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_LIGHTNING_BREATH));
+    TEST_ASSERT_EQUAL_INT(SAVING_FORT, spell_save_type(SPELL_FROST_BREATH));
+    TEST_ASSERT_EQUAL_INT(SAVING_FORT, spell_save_type(SPELL_POISON_BREATH));
+
+    TEST_ASSERT_EQUAL_INT(2, breath_dice(1));
+    TEST_ASSERT_EQUAL_INT(2, breath_dice(4));
+    TEST_ASSERT_EQUAL_INT(3, breath_dice(5));
+    TEST_ASSERT_EQUAL_INT(8, breath_dice(30));
+
+    GET_RACE(&ch) = RACE_RED_DRAGONBORN;
+    TEST_ASSERT_EQUAL_INT(0, breath_wait(&ch));
+    GET_LAST_BREATH(&ch) = time(0) - 20;
+    TEST_ASSERT_INT_WITHIN(1, 100, breath_wait(&ch));
+    GET_LAST_BREATH(&ch) = time(0) - BREATH_WAIT;
+    TEST_ASSERT_EQUAL_INT(0, breath_wait(&ch));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -621,6 +704,8 @@ int main(void)
     RUN_TEST(test_last_stand);
     RUN_TEST(test_half_elves_resist_sleep_spells);
     RUN_TEST(test_menu_answers);
+    RUN_TEST(test_resistances);
+    RUN_TEST(test_breath_weapons);
     RUN_TEST(test_each_kind_learns_its_spells);
     RUN_TEST(test_faerie_fire_penalty_grows_to_the_last_level);
     RUN_TEST(test_faerie_fire_lowers_armor_and_does_not_add_up);

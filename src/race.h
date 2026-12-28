@@ -14,13 +14,18 @@
 #define RACE_FAMILY_ELF       1
 #define RACE_FAMILY_DWARF     2
 #define RACE_FAMILY_HALFLING  3
-#define NUM_RACE_FAMILIES     4
+#define RACE_FAMILY_TIEFLING  4
+#define RACE_FAMILY_DRAGONBORN 5
+#define NUM_RACE_FAMILIES     6
 
 /* The most spells any kind gets. */
 #define MAX_RACE_SPELLS       3
 
 /* Real seconds between two uses of a half-orc's last stand. */
 #define LAST_STAND_WAIT       (15 * SECS_PER_REAL_MIN)
+
+/* Real seconds between two uses of a dragonborn's breath weapon. */
+#define BREATH_WAIT           (2 * SECS_PER_REAL_MIN)
 
 /* What the race and human score menus answer when the input names nothing. */
 #define RACE_CHOICE_NONE      (-1)
@@ -62,5 +67,8 @@ void announce_race_spells(struct char_data *ch, int level);
 bool race_resists(const struct char_data *ch, int damage_type);
 bool race_resists_sleep(const struct char_data *ch);
 bool race_last_stand(struct char_data *ch, int dam);
+int race_breath(const struct char_data *ch);
+int breath_dice(int level);
+int breath_wait(const struct char_data *ch);
 
 #endif /* _RACE_H_ */

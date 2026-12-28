@@ -1142,6 +1142,15 @@ void mag_assign_spells(void) {
   spello(SPELL_LESSER_ANTIDOTE, "lesser antidote", 0, 0, 0, POS_SITTING,
   TAR_CHAR_ROOM, FALSE, MAG_UNAFFECTS, NULL);
 
+  spello(SPELL_FIRE_BREATH, "fire breath", 0, 0, 0, POS_FIGHTING,
+  TAR_IGNORE, TRUE, 0, NULL);
+  spello(SPELL_POISON_BREATH, "poison breath", 0, 0, 0, POS_FIGHTING,
+  TAR_IGNORE, TRUE, 0, NULL);
+  spello(SPELL_FROST_BREATH, "frost breath", 0, 0, 0, POS_FIGHTING,
+  TAR_IGNORE, TRUE, 0, NULL);
+  spello(SPELL_LIGHTNING_BREATH, "lightning breath", 0, 0, 0, POS_FIGHTING,
+  TAR_IGNORE, TRUE, 0, NULL);
+
   spello(SPELL_DG_AFFECT, "Script-inflicted", 0, 0, 0, POS_SITTING,
   TAR_IGNORE, TRUE, 0, NULL);
 

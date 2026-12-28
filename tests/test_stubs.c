@@ -525,6 +525,7 @@ STUB_ACMD(do_wear)
 STUB_ACMD(do_weather)
 STUB_ACMD(do_where)
 STUB_ACMD(do_whirlwind)
+STUB_ACMD(do_breath)
 STUB_ACMD(do_who)
 STUB_ACMD(do_whois)
 STUB_ACMD(do_wield)
@@ -729,3 +730,6 @@ __attribute__((weak)) bool race_last_stand(struct char_data *ch, int dam)
 
 /* dg_scripts.c */
 __attribute__((weak)) long char_script_id(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_breath(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int breath_dice(int level) { (void)level; return 0; }
+__attribute__((weak)) int breath_wait(const struct char_data *ch) { (void)ch; return 0; }
