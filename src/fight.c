@@ -161,6 +161,8 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
 /* What each extra attack in a round takes off its attack roll, on top of the one
  * before. */
 #define EXTRA_ATTACK_PENALTY 5
+/* What circle multiplies damage by, at every level. */
+#define CIRCLE_MULTIPLIER 2
 /* The level from which monsters attack twice a round. */
 #define MOB_SECOND_ATTACK_LEVEL 15
 /* How long a slashing critical hit bleeds. */
@@ -1074,6 +1076,19 @@ static void mastery_critical(struct char_data *ch, struct char_data *victim, int
   }
 }
 
+/* What a stab in the back multiplies damage by, or 0 for any other attack. */
+static int stab_multiplier(struct char_data *ch, int type)
+{
+  switch (type) {
+  case SKILL_BACKSTAB:
+    return backstab_mult(GET_LEVEL(ch));
+  case SKILL_CIRCLE:
+    return CIRCLE_MULTIPLIER;
+  default:
+    return 0;
+  }
+}
+
 /* One attack. The penalty comes off the attack roll. Only a round's extra
  * attacks have one, and those do not set off fight and hit percentage triggers,
  * which run once a round. */
@@ -1083,6 +1098,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
   int i, num, size, times = 1, mastery = 0, mastery_bonus = 0;
+  int stab_mult = stab_multiplier(ch, type);
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
   /* Check that the attacker and victim exist */
@@ -1120,13 +1136,13 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   dam = !AWAKE(victim) || attack_roll_hits(diceroll, bonus, victim_ac);
 
   /* A high enough roll threatens a critical hit, and is one if a second attack
-   * roll hits too. A backstab already multiplies its damage. */
+   * roll hits too. A backstab or circle already multiplies its damage. */
   crit = weapon_crit_type(wielded);
   if (dam && wielded && skill_works(ch, weapon_mastery(wielded))) {
     mastery = weapon_mastery(wielded);
     mastery_bonus = mastery_damage(GET_LEVEL(ch));
   }
-  if (dam && type != SKILL_BACKSTAB &&
+  if (dam && !stab_mult &&
       diceroll >= crit->threat - (mastery == SKILL_PIERCING ? 1 : 0)) {
     confirm = rand_number(1, 20);
     if (!AWAKE(victim) || attack_roll_hits(confirm, bonus, victim_ac))
@@ -1153,7 +1169,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
   if (!dam)
     /* the attacker missed the victim */
-    damage(ch, victim, 0, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+    damage(ch, victim, 0, stab_mult ? type : w_type);
   else {
     /* okay, we know the guy has been hit.  now calculate damage: the dice,
      * plus Strength and damroll. A critical hit rolls and adds it all again. */
@@ -1175,23 +1191,23 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     /* at least 1 hp damage min per hit */
     dam = MAX(1, dam);
 
-    if (type == SKILL_BACKSTAB)
-      dam *= backstab_mult(GET_LEVEL(ch));
+    if (stab_mult)
+      dam *= stab_mult;
 
     /* Mastery adds once, however much the rest is multiplied. */
     dam += mastery_bonus;
 
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d%s, mastery %+d: %d]\tn\r\n",
-        num, size, damage_bonus(ch), times,
-        type == SKILL_BACKSTAB ? ", backstab" : "", mastery_bonus, dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d%s, mastery %+d: %d]\tn\r\n",
-        num, size, damage_bonus(ch), times,
-        type == SKILL_BACKSTAB ? ", backstab" : "", mastery_bonus, dam);
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d: %d]\tn\r\n",
+        num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
+        mastery_bonus, dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d: %d]\tn\r\n",
+        num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
+        mastery_bonus, dam);
     }
 
     landing_critical = times > 1;
-    dam = damage(ch, victim, dam, type == SKILL_BACKSTAB ? SKILL_BACKSTAB : w_type);
+    dam = damage(ch, victim, dam, stab_mult ? type : w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
   }

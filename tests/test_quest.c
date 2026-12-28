@@ -2963,6 +2963,108 @@ static void test_whirlwind_strikes_each_monster_once(void)
   TEST_ASSERT_EQUAL_INT(50, GET_HIT(pet));
 }
 
+/* A thief whose stabs always hit unless a natural 1 comes up. */
+static struct char_data *new_stabber(void)
+{
+  struct char_data *ch = new_fighter(18);
+
+  arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  SET_SKILL(ch, SKILL_BACKSTAB, 101);
+  SET_SKILL(ch, SKILL_CIRCLE, 101);
+  return ch;
+}
+
+static void end_fight(struct char_data *one, struct char_data *two)
+{
+  if (FIGHTING(one))
+    stop_fighting(one);
+  if (FIGHTING(two))
+    stop_fighting(two);
+}
+
+static void test_a_second_backstab_follows_the_first(void)
+{
+  char target[] = "guard";
+  struct char_data *ch = new_stabber();
+  struct char_data *mob = new_opponent();
+  int skill, hits;
+
+  for (skill = 0; skill <= 101; skill += 101) {
+    SET_SKILL(ch, SKILL_SECOND_BACKSTAB, skill);
+    GET_HIT(mob) = 30000;
+    read_debug_text(ch, NRM);
+    do_backstab(ch, target, 0, 0);
+    stop_reading_debug_text();
+    end_fight(ch, mob);
+    TEST_ASSERT_EQUAL_INT(skill ? 2 : 1, times_in_debug_text("[You roll "));
+    hits = times_in_debug_text(": hit]");
+    TEST_ASSERT_EQUAL_INT(hits, times_in_debug_text("times 2, mastery"));
+    TEST_ASSERT_EQUAL_INT(20 * hits, hurt(mob));
+  }
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_no_second_backstab_on_the_dead(void)
+{
+  char target[] = "guard";
+  struct char_data *ch = new_stabber();
+  struct char_data *mob = new_opponent();
+
+  /* Someone asleep is always hit. */
+  GET_POS(mob) = POS_SLEEPING;
+  GET_HIT(mob) = 1;
+  SET_SKILL(ch, SKILL_SECOND_BACKSTAB, 101);
+  read_debug_text(ch, NRM);
+  do_backstab(ch, target, 0, 0);
+  stop_reading_debug_text();
+  TEST_ASSERT_TRUE(DEAD(mob));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("[You roll "));
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_circle_does_double_damage_in_a_fight(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_stabber();
+  struct char_data *mob = new_opponent();
+  int i, before, dealt, landed = 0;
+
+  set_fighting(ch, mob);
+  for (i = 0; i < 100; i++) {
+    before = GET_HIT(mob);
+    do_circle(ch, nobody, 0, 0);
+    dealt = before - GET_HIT(mob);
+    TEST_ASSERT_TRUE(dealt == 0 || dealt == 20);
+    landed += dealt > 0;
+  }
+  TEST_ASSERT_TRUE(landed > 50);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_circle_needs_a_fight_and_a_piercing_weapon(void)
+{
+  char target[] = "guard", nobody[] = "";
+  struct char_data *ch = new_stabber();
+  struct char_data *mob = new_opponent();
+  struct char_data *friend = new_player(CELL);
+  int i;
+
+  do_circle(ch, target, 0, 0);
+  TEST_ASSERT_NULL(FIGHTING(ch));
+
+  /* Someone fighting a friend will do, and brings the thief into the fight. */
+  set_fighting(mob, friend);
+  do_circle(ch, target, 0, 0);
+  TEST_ASSERT_EQUAL_PTR(mob, FIGHTING(ch));
+
+  GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) = TYPE_SLASH - TYPE_HIT;
+  GET_HIT(mob) = 30000;
+  for (i = 0; i < 20; i++)
+    do_circle(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  unequip_char(ch, WEAR_WIELD);
+}
+
 static void test_a_kick_ignores_most_armor(void)
 {
   char argument[] = "";
@@ -4033,6 +4135,10 @@ int main(void)
   RUN_TEST(test_piercing_mastery_widens_the_critical_range);
   RUN_TEST(test_sitting_victims_take_half_as_much_again);
   RUN_TEST(test_whirlwind_strikes_each_monster_once);
+  RUN_TEST(test_a_second_backstab_follows_the_first);
+  RUN_TEST(test_no_second_backstab_on_the_dead);
+  RUN_TEST(test_circle_does_double_damage_in_a_fight);
+  RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);
   RUN_TEST(test_a_kick_ignores_most_armor);
   RUN_TEST(test_meditating_lasts_until_the_rest_ends);
   RUN_TEST(test_an_attack_ends_meditation);
