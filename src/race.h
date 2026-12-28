@@ -59,6 +59,7 @@ int race_spell_level(const struct char_data *ch, int spellnum);
 bool race_knows_spell(const struct char_data *ch, int spellnum);
 int race_spell(const struct char_data *ch, int num);
 void announce_race_spells(struct char_data *ch, int level);
+bool race_resists(const struct char_data *ch, int damage_type);
 bool race_resists_sleep(const struct char_data *ch);
 bool race_last_stand(struct char_data *ch, int dam);
 

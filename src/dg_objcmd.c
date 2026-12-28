@@ -583,15 +583,20 @@ static OCMD(do_dgoload)
 
 static OCMD(do_odamage) {
   char name[MAX_INPUT_LENGTH], amount[MAX_INPUT_LENGTH];
-  int dam = 0;
+  int dam = 0, type;
   char_data *ch;
 
-  two_arguments(argument, name, amount);
+  type = script_damage_type(two_arguments(argument, name, amount));
 
   /* who cares if it's a number ? if not it'll just be 0 */
   if (!*name || !*amount) {
       obj_log(obj, "odamage: bad syntax");
       return;
+  }
+
+  if (type < 0) {
+    obj_log(obj, "odamage: unknown damage type");
+    type = DAMAGE_NONE;
   }
 
   dam = atoi(amount);
@@ -601,7 +606,7 @@ static OCMD(do_odamage) {
     obj_log(obj, "odamage: target not found");
     return;
   }
-  script_damage(ch, dam);
+  script_damage(ch, dam, type);
 }
 
 static OCMD(do_oasound)

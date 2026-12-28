@@ -11,6 +11,7 @@ their enemies to death.  Be careful!
 100 10000
 8 8 1
 BareHandAttack: 5
+DamageType: 2
 Str: 16
 Dex: 16
 Int: 16

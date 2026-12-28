@@ -166,6 +166,7 @@ hair and flesh to make you gag.  It seems oblivious to the world.
 180 32400
 8 8 0
 BareHandAttack: 10
+DamageType: 1
 E
 #2212
 algae monster~
@@ -309,6 +310,7 @@ imagination.
 180 32400
 8 8 0
 BareHandAttack: 6
+DamageType: 5
 E
 #2222
 shade~
@@ -336,6 +338,7 @@ moves even slower than normal.
 180 32400
 8 8 0
 BareHandAttack: 6
+DamageType: 2
 E
 #2224
 zombie king~

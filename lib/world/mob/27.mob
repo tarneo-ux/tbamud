@@ -165,6 +165,7 @@ of its constant digestion.
 0 22500
 8 8 0
 BareHandAttack: 12
+DamageType: 1
 E
 T 2731
 #2710
@@ -267,6 +268,7 @@ living waste disposal.
 15 18 1 3d3+150 2d2+2
 150 22500
 8 8 0
+DamageType: 1
 E
 #2716
 dark beady-eyed rat~

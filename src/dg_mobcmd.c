@@ -676,7 +676,7 @@ ACMD(do_mteleport)
 
 ACMD(do_mdamage) {
   char name[MAX_INPUT_LENGTH], amount[MAX_INPUT_LENGTH];
-  int dam = 0;
+  int dam = 0, type;
   char_data *vict;
 
   if (!MOB_OR_IMPL(ch)) {
@@ -687,12 +687,17 @@ ACMD(do_mdamage) {
   if (AFF_FLAGGED(ch, AFF_CHARM))
     return;
 
-  two_arguments(argument, name, amount);
+  type = script_damage_type(two_arguments(argument, name, amount));
 
   /* who cares if it's a number ? if not it'll just be 0 */
   if (!*name || !*amount) {
       mob_log(ch, "mdamage: bad syntax");
       return;
+  }
+
+  if (type < 0) {
+    mob_log(ch, "mdamage: unknown damage type");
+    type = DAMAGE_NONE;
   }
 
   dam = atoi(amount);
@@ -705,7 +710,7 @@ ACMD(do_mdamage) {
     mob_log(ch, "mdamage: victim (%s) does not exist", name);
     return;
   }
-  script_damage(vict, dam);
+  script_damage(vict, dam, type);
 }
 
 /* Lets the mobile force someone to do something.  must be mortal level and the 

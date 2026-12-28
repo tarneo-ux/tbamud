@@ -355,6 +355,17 @@
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
 #define LAST_OLC_STATE  CON_MSGEDIT   /**< The last CON_ state that is an OLC  */
 
+/* What a blow, spell or trap hurts with. Ordinary weapons, claws and pure magic
+ * have no type. Mob files store these numbers. */
+#define DAMAGE_NONE       0
+#define DAMAGE_FIRE       1
+#define DAMAGE_COLD       2
+#define DAMAGE_LIGHTNING  3
+#define DAMAGE_POISON     4
+#define DAMAGE_DEATH      5
+/** Total number of damage types */
+#define NUM_DAMAGE_TYPES  6
+
 /* Character equipment positions: used as index for char_data.equipment[] */
 /* NOTE: Don't confuse these constants with the ITEM_ bitvectors
  which control the valid places you can wear a piece of equipment.
@@ -1028,6 +1039,7 @@ struct mob_special_data
 {
   memory_rec *memory; /**< List of PCs to remember */
   byte attack_type;   /**< The primary attack type (bite, sting, hit, etc.) */
+  byte damage_type;   /**< DAMAGE_ type of its attacks without a weapon */
   byte default_pos;   /**< Default position (standing, sleeping, etc.) */
   byte damnodice;     /**< The number of dice to roll for damage */
   byte damsizedice;   /**< The size of each die rolled for damage. */

@@ -389,7 +389,8 @@ void do_dg_affect(void *go, struct script_data *sc, trig_data *trig,
     int type, char *cmd);
 void send_char_pos(struct char_data *ch, int dam);
 int valid_dg_target(char_data *ch, int bitvector);
-void script_damage(char_data *vict, int dam);
+void script_damage(char_data *vict, int dam, int damage_type);
+int script_damage_type(char *arg);
 
 /* from dg_mobcmd.c */
 ACMD(do_masound);

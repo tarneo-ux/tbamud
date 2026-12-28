@@ -40,6 +40,7 @@ struct race_info {
   int sight;
   int exp_bonus;        /* Percent. */
   const char *text;     /* The rest of its menu entry. */
+  int resists;          /* The DAMAGE_ type it takes half of, if any. */
 };
 
 #define RACE_SCORE_CHANGE  2
@@ -452,6 +453,12 @@ void announce_race_spells(struct char_data *ch, int level)
   for (i = 0; (spell = race_spell(ch, i)) != 0; i++)
     if (race_spell_level(ch, spell) == level)
       send_to_char(ch, "Your heritage awakens: you can now cast '%s'!\r\n", skill_name(spell));
+}
+
+/* Whether ch takes half damage from the given DAMAGE_ type. */
+bool race_resists(const struct char_data *ch, int damage_type)
+{
+  return damage_type != DAMAGE_NONE && race_of(ch)->resists == damage_type;
 }
 
 bool race_resists_sleep(const struct char_data *ch)

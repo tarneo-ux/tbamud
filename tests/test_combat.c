@@ -13,6 +13,8 @@
 #include "class.h"
 #include "fight.h"
 #include "constants.h"
+#include "db.h"
+#include "race.h"
 #include "spells.h"
 
 extern FILE *logfile;
@@ -20,11 +22,13 @@ extern FILE *logfile;
 static struct char_data ch;
 static struct player_special_data specials;
 static struct obj_data weapon;
+static int resists;   /* The DAMAGE_ type everyone resists. */
 
 void setUp(void)
 {
     logfile = stderr;
     memset(&ch, 0, sizeof(ch));
+    resists = DAMAGE_NONE;
     memset(&specials, 0, sizeof(specials));
     memset(&weapon, 0, sizeof(weapon));
     GET_OBJ_TYPE(&weapon) = ITEM_WEAPON;
@@ -256,6 +260,61 @@ void test_file_applies_convert_to_the_three_saves(void)
     TEST_ASSERT_EQUAL_INT(2, FILE_APPLY_MODIFIER(APPLY_DAMROLL, 2));
 }
 
+/* Stands in for race.c, where no race resists anything yet. */
+bool race_resists(const struct char_data *who, int damage_type)
+{
+    (void)who;
+    return damage_type != DAMAGE_NONE && damage_type == resists;
+}
+
+void test_spells_have_damage_types(void)
+{
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, spell_damage_type(SPELL_BURNING_HANDS));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, spell_damage_type(SPELL_FIREBALL));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, spell_damage_type(SPELL_SCORCHING_RAY));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, spell_damage_type(SPELL_FLAME_STRIKE));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_COLD, spell_damage_type(SPELL_CHILL_TOUCH));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_COLD, spell_damage_type(SPELL_ICE_STORM));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_LIGHTNING, spell_damage_type(SPELL_SHOCKING_GRASP));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_LIGHTNING, spell_damage_type(SPELL_LIGHTNING_BOLT));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_LIGHTNING, spell_damage_type(SPELL_CALL_LIGHTNING));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_LIGHTNING, spell_damage_type(SPELL_CHAIN_LIGHTNING));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_POISON, spell_damage_type(SPELL_POISON));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_DEATH, spell_damage_type(SPELL_ENERGY_DRAIN));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_DEATH, spell_damage_type(SPELL_HARM));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_MAGIC_MISSILE));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_COLOR_SPRAY));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_EARTHQUAKE));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_DISPEL_EVIL));
+}
+
+void test_a_monsters_type_counts_only_without_a_weapon(void)
+{
+    ch.mob_specials.damage_type = DAMAGE_FIRE;
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, attack_damage_type(&ch, TYPE_HIT)); /* A player. */
+
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, attack_damage_type(&ch, TYPE_HIT));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, attack_damage_type(&ch, TYPE_CLAW));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, attack_damage_type(&ch, SKILL_KICK));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, attack_damage_type(&ch, TYPE_BLEEDING));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_COLD, attack_damage_type(&ch, SPELL_CHILL_TOUCH));
+
+    GET_EQ(&ch, WEAR_WIELD) = &weapon;
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, attack_damage_type(&ch, TYPE_SLASH));
+}
+
+void test_resisting_a_type_halves_it(void)
+{
+    resists = DAMAGE_FIRE;
+    TEST_ASSERT_EQUAL_INT(10, resisted_damage(&ch, 21, DAMAGE_FIRE));
+    TEST_ASSERT_EQUAL_INT(21, resisted_damage(&ch, 21, DAMAGE_COLD));
+    TEST_ASSERT_EQUAL_INT(21, resisted_damage(&ch, 21, DAMAGE_NONE));
+    TEST_ASSERT_EQUAL_INT(1, resisted_damage(&ch, 1, DAMAGE_FIRE));
+    TEST_ASSERT_EQUAL_INT(0, resisted_damage(&ch, 0, DAMAGE_FIRE));
+    TEST_ASSERT_EQUAL_INT(-20, resisted_damage(&ch, -20, DAMAGE_FIRE)); /* Healing. */
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -278,5 +337,8 @@ int main(void)
     RUN_TEST(test_spell_difficulty_uses_the_casting_ability);
     RUN_TEST(test_save_succeeds_on_reaching_the_difficulty);
     RUN_TEST(test_file_applies_convert_to_the_three_saves);
+    RUN_TEST(test_spells_have_damage_types);
+    RUN_TEST(test_a_monsters_type_counts_only_without_a_weapon);
+    RUN_TEST(test_resisting_a_type_halves_it);
     return UNITY_END();
 }

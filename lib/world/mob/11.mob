@@ -11,6 +11,7 @@ darkest thing in the room.
 33 9 -9 6d6+100 5d5+5
 0 0
 8 8 0
+DamageType: 5
 E
 T 1101
 T 1104
@@ -93,6 +94,7 @@ bejewelled.
 25 12 -5 5d5+250 4d4+4
 250 62500
 8 8 2
+DamageType: 2
 E
 #1199
 tester card player dealer~

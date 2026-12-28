@@ -100,7 +100,7 @@ Efreeti Fire Breathing - 5309~
 %send% %actor% You are engulfed in fire as %self.name% breathes on you.
 %echoaround% %actor% %self.name% engulfs %actor.name% with a hot breath of fire.
 eval fire_damage %actor.level%
-%damage% %actor% %fire_damage%
+%damage% %actor% %fire_damage% fire
 ~
 #5305
 Healing Sphinx - 5313-16~

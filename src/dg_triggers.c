@@ -23,6 +23,7 @@
 #include "db.h"
 #include "oasis.h"
 #include "constants.h"
+#include "fight.h"
 #include "spells.h"  /* for skill_name() */
 #include "act.h"    /* for cmd_door[] */
 
@@ -597,6 +598,7 @@ int damage_mtrigger(char_data *actor, char_data *victim, int dam, int attacktype
       sprintf(buf, "%d", dam);
       add_var(&GET_TRIG_VARS(t), "damdealt", buf, 0);
       add_var(&GET_TRIG_VARS(t), "attacktype", skill_name(attacktype), 0);
+      add_var(&GET_TRIG_VARS(t), "damagetype", damage_types[attack_damage_type(actor, attacktype)], 0);
       return script_driver_default(&victim, t, MOB_TRIGGER, TRIG_NEW, dam);
     }
   }

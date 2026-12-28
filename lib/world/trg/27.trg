@@ -366,7 +366,7 @@ end
 2 q 100
 ~
 %send% %actor% @RThe wall of fire burns you as you attempt unsuccessfully to pass through it.@n
-%damage% %actor% 10
+%damage% %actor% 10 fire
 return 0
 ~
 #2720
@@ -407,7 +407,7 @@ spirit~
 if %cmd%==spirit
 if %arg%==gun
 if %actor.fighting%
-%damage% %actor.fighting% 100
+%damage% %actor.fighting% 100 fire
 %send% %actor% A mighty blast of fire issues forth from your bracelet, enveloping your opponent in flames.
 %echoaround% %actor% The fire bracelet sends out a stream of fire, enveloping %actor.name%'s opponent in flame.
 end
@@ -1479,7 +1479,7 @@ if %self.worn_by%
   if !%actor.has_item(2773)%
     %send% %actor% You feel a stab of pain as %self.shortdesc% burns you.
     %echoaround% %actor% %actor.name% cringes with pain as %self.shortdesc% burns %actor.himher%.
-    %damage% %actor% 15
+    %damage% %actor% 15 fire
   end
 end
 ~
@@ -1558,7 +1558,7 @@ test~
 ~
 %send% %actor% You try to take %self.shortdesc% but its fire elemental hisses and burns you.
 %echoaround% %actor% %actor.name% tries to take %self.shortdesc% but its fire elemental hisses and burns %actor.himher%.
-%damage% %actor% 10
+%damage% %actor% 10 fire
 return 0
 ~
 #2790

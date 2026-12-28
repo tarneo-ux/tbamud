@@ -1803,6 +1803,11 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
     mob_proto[i].mob_specials.attack_type = num_arg;
   }
 
+  CASE("DamageType") {
+    RANGE(0, NUM_DAMAGE_TYPES - 1);
+    mob_proto[i].mob_specials.damage_type = num_arg;
+  }
+
   CASE("Str") {
     RANGE(3, 25);
     mob_proto[i].real_abils.str = num_arg;

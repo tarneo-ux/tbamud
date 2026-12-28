@@ -63,6 +63,6 @@ The Heat Wave - attached to room 22022~
 ~
 %send% %actor% @DThe intense @Rheat @Dscalds your skin!@n
 %echoaround% %actor% @w%actor.name% is @rburnt @Dfrom the intense @Dheat.@n
-%damage% %actor% 3
+%damage% %actor% 3 fire
 ~
 $~

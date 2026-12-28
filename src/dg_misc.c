@@ -286,7 +286,17 @@ int valid_dg_target(struct char_data *ch, int bitvector)
     return FALSE;  /* The rest are gods with nohassle on... */
 }
 
-void script_damage(struct char_data *vict, int dam)
+/* The DAMAGE_ type that the end of a damage command names: DAMAGE_NONE if it
+ * names nothing, or -1 if there is no such type. */
+int script_damage_type(char *arg)
+{
+  char type[MAX_INPUT_LENGTH];
+
+  one_argument(arg, type);
+  return *type ? search_block(type, damage_types, TRUE) : DAMAGE_NONE;
+}
+
+void script_damage(struct char_data *vict, int dam, int damage_type)
 {
   if (GET_LEVEL(vict)>=LVL_IMMORT && (dam > 0)) {
     send_to_char(vict, "Being the cool immortal you are, you sidestep a trap, "
@@ -294,6 +304,7 @@ void script_damage(struct char_data *vict, int dam)
     return;
   }
 
+  dam = resisted_damage(vict, dam, damage_type);
   GET_HIT(vict) -= dam;
   GET_HIT(vict) = MIN(GET_HIT(vict), GET_MAX_HIT(vict));
 

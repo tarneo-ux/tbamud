@@ -491,7 +491,7 @@ if napalm /= %cmd%
   %echoaround% %actor% %actor.name% throws the napalm at %arg.name%. It shatters and explodes into a ball of fire consuming %arg.himher%.
   %asound% A large explosion is heard close by.
   set stunned %arg.hitp%
-  %damage% %arg% %stunned%
+  %damage% %arg% %stunned% fire
   wait 5 sec
   %echoaround% %arg% %arg.name% collapses to the ground as the flames die down. %arg.heshe% seems to still be alive, but barely.
 end

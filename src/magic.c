@@ -495,6 +495,32 @@ bool spell_attack_hits(struct char_data *ch, struct char_data *victim, int spell
   return hits;
 }
 
+/* What a spell hurts with: one of the DAMAGE_ types. */
+int spell_damage_type(int spellnum)
+{
+  switch (spellnum) {
+  case SPELL_BURNING_HANDS:
+  case SPELL_FIREBALL:
+  case SPELL_SCORCHING_RAY:
+  case SPELL_FLAME_STRIKE:
+    return DAMAGE_FIRE;
+  case SPELL_CHILL_TOUCH:
+  case SPELL_ICE_STORM:
+    return DAMAGE_COLD;
+  case SPELL_SHOCKING_GRASP:
+  case SPELL_LIGHTNING_BOLT:
+  case SPELL_CALL_LIGHTNING:
+  case SPELL_CHAIN_LIGHTNING:
+    return DAMAGE_LIGHTNING;
+  case SPELL_POISON:
+    return DAMAGE_POISON;
+  case SPELL_ENERGY_DRAIN:
+  case SPELL_HARM:
+    return DAMAGE_DEATH;
+  }
+  return DAMAGE_NONE;
+}
+
 /* The dice a damage spell rolls. */
 struct spell_dice {
   int rolls;  /* How many times the dice are rolled: once per magic missile. */
@@ -540,17 +566,18 @@ static void show_spell_damage(struct char_data *ch, struct char_data *victim, in
 			      const char *rolled, const char *save_result, int hit, int hits)
 {
   const char *attack = HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) ? "Attack hit" : "No attack roll";
+  const char *type = damage_types[spell_damage_type(spellnum)];
   char count[64] = "";
 
   if (hits > 1)
     snprintf(count, sizeof(count), " (hit %d of %d)", hit, hits);
 
   if (ch != victim)
-    send_to_char(ch, "\t2[Your %s hits %s%s: %s. %s, %s]\tn\r\n",
-      skill_name(spellnum), GET_NAME(victim), count, rolled, attack, save_result);
-  send_to_char(victim, "\t3[%s%s %s hits you%s: %s. %s, %s]\tn\r\n",
+    send_to_char(ch, "\t2[Your %s hits %s%s: %s. %s, %s, damage type %s]\tn\r\n",
+      skill_name(spellnum), GET_NAME(victim), count, rolled, attack, save_result, type);
+  send_to_char(victim, "\t3[%s%s %s hits you%s: %s. %s, %s, damage type %s]\tn\r\n",
     ch == victim ? "Your" : GET_NAME(ch), ch == victim ? "" : "'s",
-    skill_name(spellnum), count, rolled, attack, save_result);
+    skill_name(spellnum), count, rolled, attack, save_result, type);
 }
 
 /* Do the damage of one hit of a spell: hit number hit out of hits. */

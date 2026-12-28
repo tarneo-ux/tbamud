@@ -340,7 +340,7 @@ Damage Example~
 wait 1 sec
 %echo% As %actor.name% enters the room a bolt of lightning smites %actor.himher%.
 * Take away 10 hitpoints
-%damage% %actor% 10
+%damage% %actor% 10 lightning
 wait 5 sec
 %echo% The Gods feel sorry for %actor.name% and restore him to full health.
 * Restore 10 hitpoints (-# heals the actor).

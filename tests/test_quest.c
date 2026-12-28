@@ -2345,11 +2345,11 @@ static void heal_then_script_damage_from_announcement(struct char_data *victim)
 {
   death_announcement_script = NULL;
   /* The original blow left the guard at -20 HP. Bring it back just above death. */
-  script_damage(victim, -11);
+  script_damage(victim, -11, DAMAGE_NONE);
   TEST_ASSERT_EQUAL_INT(POS_MORTALLYW, GET_POS(victim));
-  script_damage(victim, 1);
+  script_damage(victim, 1, DAMAGE_NONE);
   TEST_ASSERT_FALSE(DEAD(victim));
-  script_damage(victim, 1);
+  script_damage(victim, 1, DAMAGE_NONE);
 }
 
 static void test_a_script_killing_a_revived_victim_gives_no_credit_for_the_first_hit(void)
@@ -4273,7 +4273,7 @@ int cast_wtrigger(char_data *caster, char_data *vict, obj_data *obj, int spellnu
     damage(caster, guard, 30, TYPE_HIT);
   }
   if (guard_killed_by_cast_trigger) {
-    script_damage(guard_killed_by_cast_trigger, 100);
+    script_damage(guard_killed_by_cast_trigger, 100, DAMAGE_NONE);
     guard_killed_by_cast_trigger = NULL;
   }
   return 1;
@@ -4285,7 +4285,7 @@ int cast_mtrigger(char_data *caster, char_data *vict, int spellnum) { return 1; 
 int consume_otrigger(obj_data *obj, char_data *actor, int cmd)
 {
   if (guard_killed_by_consume_trigger) {
-    script_damage(guard_killed_by_consume_trigger, 100);
+    script_damage(guard_killed_by_consume_trigger, 100, DAMAGE_NONE);
     guard_killed_by_consume_trigger = NULL;
   }
   return 1;
@@ -4539,6 +4539,56 @@ static void test_unchained_mob_find_completes_once_with_multiple_copies(void)
   TEST_ASSERT_EQUAL_INT(7, GET_QUESTPOINTS(holder));
 }
 
+/* Stands in for race.c: the damage type that everyone resists. */
+static int resisted_type = DAMAGE_NONE;
+bool race_resists(const struct char_data *ch, int damage_type)
+{
+  (void)ch;
+  return damage_type != DAMAGE_NONE && damage_type == resisted_type;
+}
+
+/* Whom a script means by a character id. */
+static struct char_data *script_target;
+struct char_data *get_char(char *name) { (void)name; return script_target; }
+
+static void script_hurts(struct char_data *mob, struct char_data *victim, const char *rest)
+{
+  char line[MAX_INPUT_LENGTH];
+
+  script_target = victim;
+  snprintf(line, sizeof(line), " %c1 %s", UID_CHAR, rest);
+  do_mdamage(mob, line, 0, 0);
+}
+
+static void test_a_resisted_type_does_half_damage(void)
+{
+  struct char_data *holder = sturdy_player(), *mob = new_opponent();
+
+  GET_HIT(mob) = GET_MAX_HIT(mob) = 1000;
+  GET_HIT(holder) = GET_MAX_HIT(holder) = 1000;
+  resisted_type = DAMAGE_FIRE;
+  TEST_ASSERT_EQUAL_INT(20, damage(holder, mob, 40, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(40, damage(holder, mob, 40, SPELL_ICE_STORM));
+  TEST_ASSERT_EQUAL_INT(40, damage(holder, mob, 40, TYPE_HIT));
+  /* Halved first, and then held to the limit of 100. */
+  TEST_ASSERT_EQUAL_INT(80, damage(holder, mob, 160, SPELL_FIREBALL));
+  /* A monster made of fire. */
+  mob->mob_specials.damage_type = DAMAGE_FIRE;
+  TEST_ASSERT_EQUAL_INT(20, damage(mob, holder, 40, TYPE_HIT));
+
+  /* Scripts name the type at the end. */
+  GET_HIT(holder) = 1000;
+  script_hurts(mob, holder, "40 fire");
+  TEST_ASSERT_EQUAL_INT(980, GET_HIT(holder));
+  script_hurts(mob, holder, "40 cold");
+  TEST_ASSERT_EQUAL_INT(940, GET_HIT(holder));
+  script_hurts(mob, holder, "40");
+  TEST_ASSERT_EQUAL_INT(900, GET_HIT(holder));
+  script_hurts(mob, holder, "-40 fire");
+  TEST_ASSERT_EQUAL_INT(940, GET_HIT(holder));
+  resisted_type = DAMAGE_NONE;
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -4751,5 +4801,6 @@ int main(void)
   RUN_TEST(test_multi_target_mob_find_stops_before_the_next_quest_stage);
   RUN_TEST(test_multi_target_mob_find_counts_available_copies_in_room);
   RUN_TEST(test_unchained_mob_find_completes_once_with_multiple_copies);
+  RUN_TEST(test_a_resisted_type_does_half_damage);
   return UNITY_END();
 }
