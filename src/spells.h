@@ -150,6 +150,13 @@
 #define SKILL_ARCANE_LORE           159
 #define SKILL_SCRIBE_SCROLL         160
 #define SKILL_DODGE                 161
+#define SKILL_ENHANCED_DAMAGE       162
+#define SKILL_TAUNT                 163
+#define SKILL_FEINT                 164
+#define SKILL_CLEAVE                165
+#define SKILL_COUNTER_ATTACK        166
+#define SKILL_SECOND_WIND           167
+#define SKILL_EXECUTE               168
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

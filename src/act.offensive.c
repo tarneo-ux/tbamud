@@ -987,3 +987,178 @@ ACMD(do_treat)
   act(weaker ? "The poison in you is weaker, but not gone." : "The poison in you is not gone.",
       FALSE, vict, 0, 0, TO_CHAR);
 }
+
+/* Whom ch is fighting here: the one named in the argument, or else the one ch
+ * attacks. Tells ch if there is nobody, and returns NULL. */
+static struct char_data *find_opponent(struct char_data *ch, char *argument, const char *what)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+
+  one_argument(argument, arg);
+  if (!*arg && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    return FIGHTING(ch);
+  if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)) || vict == ch) {
+    send_to_char(ch, "%s who?\r\n", what);
+    return NULL;
+  }
+  if (FIGHTING(ch) != vict && FIGHTING(vict) != ch) {
+    send_to_char(ch, "You aren't fighting them!\r\n");
+    return NULL;
+  }
+  return vict;
+}
+
+/* Trick an opponent into lowering their guard. */
+ACMD(do_feint)
+{
+  struct char_data *vict;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_FEINT)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (!(vict = find_opponent(ch, argument, "Feint at")))
+    return;
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) <= GET_SKILL(ch, SKILL_FEINT)) {
+    act("You feint, and $N falls for it and drops $S guard!", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n feints, and you fall for it and drop your guard!", FALSE, ch, 0, vict, TO_VICT);
+    act("$n feints, and $N falls for it and drops $S guard!", FALSE, ch, 0, vict, TO_NOTVICT);
+    vict->char_specials.feinted = FEINT_ROUNDS;
+  } else {
+    act("You feint, but $N doesn't fall for it.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n feints, but you don't fall for it.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n feints, but $N doesn't fall for it.", FALSE, ch, 0, vict, TO_NOTVICT);
+  }
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+}
+
+/* Finish off an opponent who has less than a fifth of their hit points left. */
+ACMD(do_execute)
+{
+  struct char_data *vict;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_EXECUTE)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (!(vict = find_opponent(ch, argument, "Execute")))
+    return;
+  if (GET_HIT(vict) * 5 >= GET_MAX_HIT(vict)) {
+    act("$N is not weak enough for that yet.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+  /* 101% is a complete failure */
+  if (AWAKE(vict) && rand_number(1, 101) > GET_SKILL(ch, SKILL_EXECUTE))
+    damage(ch, vict, 0, SKILL_EXECUTE);
+  else
+    hit(ch, vict, SKILL_EXECUTE);
+}
+
+/* Seconds between two uses of second wind. */
+#define SECOND_WIND_WAIT (10 * 60)
+
+/* The seconds until ch can use second wind again. */
+int second_wind_wait(struct char_data *ch)
+{
+  time_t ready = GET_LAST_SECOND_WIND(ch) + SECOND_WIND_WAIT, now = time(0);
+
+  return GET_LAST_SECOND_WIND(ch) && ready > now ? (int) (ready - now) : 0;
+}
+
+/* Recover a quarter of ch's hit points in the middle of a fight. */
+ACMD(do_second_wind)
+{
+  int wait, healed;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_SECOND_WIND)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (!FIGHTING(ch)) {
+    send_to_char(ch, "You only get a second wind in a fight.\r\n");
+    return;
+  }
+  if ((wait = second_wind_wait(ch)) > 0) {
+    send_to_char(ch, "Your second wind will be ready in %d second%s.\r\n", wait, wait == 1 ? "" : "s");
+    return;
+  }
+  healed = MIN(GET_MAX_HIT(ch) / 4, GET_MAX_HIT(ch) - GET_HIT(ch));
+  if (healed <= 0) {
+    send_to_char(ch, "You are not hurt.\r\n");
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  /* 101% is a complete failure, but leaves another try. */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_SECOND_WIND)) {
+    send_to_char(ch, "You gasp for air, but don't get your second wind yet.\r\n");
+    return;
+  }
+  GET_LAST_SECOND_WIND(ch) = time(0);
+  GET_HIT(ch) += healed;
+  send_to_char(ch, "You get your second wind, and recover %d hit points!\r\n", healed);
+  act("$n gets $s second wind!", TRUE, ch, 0, 0, TO_ROOM);
+}
+
+/* Whether ch can taunt vict away from whoever it is fighting. */
+static bool can_be_taunted(struct char_data *ch, struct char_data *vict)
+{
+  return IS_NPC(vict) && FIGHTING(vict) && FIGHTING(vict) != ch && !AFF_FLAGGED(vict, AFF_CHARM) &&
+    IN_ROOM(FIGHTING(vict)) == IN_ROOM(vict) && !MOB_FLAGGED(vict, MOB_NOKILL) &&
+    (!IS_NPC(FIGHTING(vict)) || is_player_pet(FIGHTING(vict)));
+}
+
+/* Make a monster attack ch instead of a friend. Taunt is also a social, which is
+ * what everyone else gets, and a warrior with no such monster to taunt. */
+ACMD(do_taunt)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict = NULL;
+  int i;
+  bool dazed;
+  ubyte slowed;
+
+  one_argument(argument, arg);
+  if (!IS_NPC(ch) && GET_SKILL(ch, SKILL_TAUNT) && GET_POS(ch) >= POS_FIGHTING) {
+    if (*arg)
+      vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM);
+    else
+      for (vict = world[IN_ROOM(ch)].people; vict; vict = vict->next_in_room)
+        if (can_be_taunted(ch, vict) && CAN_SEE(ch, vict))
+          break;
+  }
+  if (!vict || !can_be_taunted(ch, vict)) {
+    for (i = 0; *complete_cmd_info[i].command != '\n'; i++)
+      if (complete_cmd_info[i].command_pointer == do_action && !strcmp(complete_cmd_info[i].command, "taunt")) {
+        do_action(ch, argument, i, 0);
+        return;
+      }
+    send_to_char(ch, "There is nobody to taunt.\r\n");
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_TAUNT)) {
+    act("You taunt $N, but $E ignores you.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n taunts $N, who ignores $m.", FALSE, ch, 0, vict, TO_NOTVICT);
+    return;
+  }
+  act("You taunt $N, who turns on you!", FALSE, ch, 0, vict, TO_CHAR);
+  act("$n taunts $N, who turns on $m!", FALSE, ch, 0, vict, TO_NOTVICT);
+
+  /* It stays as dazed or slow as it was. */
+  dazed = vict->char_specials.dazed;
+  slowed = vict->char_specials.slowed;
+  stop_fighting(vict);
+  set_fighting(vict, ch);
+  vict->char_specials.dazed = dazed;
+  vict->char_specials.slowed = slowed;
+  if (!FIGHTING(ch))
+    set_fighting(ch, vict);
+}

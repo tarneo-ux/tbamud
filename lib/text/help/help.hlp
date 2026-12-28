@@ -2263,9 +2263,13 @@ FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
 KICK BASH WHIRLWIND DISARM       - Warrior battle skills.
+TAUNT SECOND-WIND EXECUTE        - More warrior battle skills.
 BACKSTAB CIRCLE                  - Thief battle skills.
+FEINT                            - A battle skill for warriors and thieves.
 POISON-BLADE TREAT-POISON        - Poison, and what to do about it.
 EXTRA-ATTACKS MASTERY DEFENSES   - Skills that work by themselves.
+CLEAVE COUNTER-ATTACK
+ENHANCED-DAMAGE                  - More skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
 COMMANDS MUDCOMMANDS MUD-COMMANDS
@@ -2626,7 +2630,7 @@ in 100 with dodge and halves another 24, and evade can still stop the rest.
 You have to be on your feet.  These skills don't help against spells, or against
 a stab in the back.
 
-See also: SKILLS, PRACTICE, DISARM
+See also: COUNTER-ATTACK, SKILLS, PRACTICE, DISARM
 #0
 DELETE SUICIDE
 
@@ -9706,21 +9710,27 @@ SKILLS
 |                    |                    | Bandage        9   | Bash          12   |
 |                    |                    | Second attack  9   | Treat poison  13   |
 |                    |                    | Treat poison  11   | Third attack  14   |
-|                    |                    | Piercing      13   | Whirlwind     16   |
-|                    |                    | Evade         14   | Disarm        20   |
-|                    |                    | Poison blade  16   | Fourth attack 24   |
-|                    |                    | Second stab   18   |                    |
-|                    |                    | Third attack  24   |                    |
+|                    |                    | Piercing      13   | Enhanced dmg  15   |
+|                    |                    | Evade         14   | Whirlwind     16   |
+|                    |                    | Poison blade  16   | Taunt         18   |
+|                    |                    | Second stab   18   | Disarm        20   |
+|                    |                    | Third attack  24   | Feint         22   |
+|                    |                    | Feint         26   | Fourth attack 24   |
+|                    |                    | Counterattack 32   | Cleave        26   |
+|                    |                    |                    | Counterattack 28   |
+|                    |                    |                    | Second wind   31   |
+|                    |                    |                    | Execute       40   |
 -------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
-is second backstab.
+is second backstab, and enhanced dmg is enhanced damage.
 
 Practice your skills with a guildmaster to get better at them.
 
 See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
 BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
-SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL
+SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL, ENHANCED-DAMAGE, TAUNT,
+FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE
 
 #0
 SKILLSET SETSKILL
@@ -13609,7 +13619,96 @@ command for 3 rounds.  Your normal attacks go on in the meantime.
 
 Warriors learn whirlwind at level 16.
 
-See also: KICK, RESCUE, BASH, EXTRA-ATTACKS
+See also: KICK, RESCUE, BASH, EXTRA-ATTACKS, CLEAVE
+#0
+CLEAVE
+
+This skill works by itself.  When one of your attacks kills a monster, your
+swing may carry on into the next monster that is fighting you, as a free attack.
+You get one free attack at a time, even if that kills a monster too.
+
+Warriors learn cleave at level 26.
+
+See also: WHIRLWIND, SKILLS, PRACTICE
+#0
+COUNTER-ATTACK COUNTERATTACK
+
+This skill works by itself.  Whenever someone attacks you in a fight, you may
+strike back at once, even if the attack missed or you dodged, evaded, blocked or
+parried it.  The chance is an eighth of your skill.
+
+You do the damage of your weapon's dice plus a tenth of your level, and always
+hit.  You have to be on your feet, and nobody can counter a counter attack.
+
+Warriors learn counter attack at level 28 and thieves at level 32.
+
+See also: DEFENSES, SKILLS, PRACTICE
+#0
+ENHANCED-DAMAGE
+
+This skill works by itself.  It adds 1 damage to every hit with a weapon, and 2
+from level 35.  It adds to weapon mastery, and it is not multiplied by a
+critical hit.
+
+Warriors learn enhanced damage at level 15.
+
+See also: MASTERY, SKILLS, PRACTICE
+#0
+EXECUTE
+
+Usage: execute [target]
+
+Strike someone you are fighting for 5 times damage.  It only works on an enemy
+with less than a fifth of their hit points left.  Without a target you strike at
+whoever you are attacking.
+
+Like a circle it can miss and is never a critical hit, but it can do more than
+100 damage.  Whether it works or not, you can't type another command for 3
+rounds.
+
+Warriors learn execute at level 40.
+
+See also: SKILLS, PRACTICE
+#0
+FEINT
+
+Usage: feint [target]
+
+Trick someone you are fighting into lowering their guard.  Their armor class is
+4 worse for 2 rounds, so everyone hits them more easily.  Another feint in that
+time starts the 2 rounds over, but doesn't lower it further.
+
+Whether it works or not, you can't type another command for a round.
+
+Warriors learn feint at level 22 and thieves at level 26.
+
+See also: SKILLS, PRACTICE
+#0
+SECOND-WIND SECONDWIND
+
+Usage: secondwind
+
+Recover a quarter of your hit points during a fight.  You can do it once every
+10 minutes, and SCORE shows when it is ready.  If the skill fails, you lose a
+round but can try again.
+
+Warriors learn second wind at level 31.
+
+See also: SKILLS, PRACTICE
+#0
+TAUNT
+
+Usage: taunt [monster]
+
+Make a monster attack you instead of a friend.  Without a name you taunt the
+first monster in the room that is fighting another player or a pet.
+
+Whether it works or not, you can't type another command for 2 rounds.
+
+Warriors learn taunt at level 18.  For everyone else, and when there is no such
+monster, taunt is only a social.
+
+See also: RESCUE, SKILLS, SOCIALS
 #0
 WHO WHOINVIS
 

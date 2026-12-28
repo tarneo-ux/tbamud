@@ -43,6 +43,7 @@ void perform_violence(void);
 void answer_blow(struct char_data *victim, struct char_data *attacker);
 bool disarm(struct char_data *victim);
 int mastery_damage(int level);
+int enhanced_damage(int level);
 int weapon_mastery(struct obj_data *weapon);
 void raw_kill(struct char_data * ch, struct char_data * killer);
 void  set_fighting(struct char_data *ch, struct char_data *victim);
@@ -54,6 +55,10 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim);
 
 /* Rounds without extra attacks after an ice shield slows someone. */
 #define SLOWED_ROUNDS 2
+
+/* How many rounds a feint lasts, and what it takes off the armor class. */
+#define FEINT_ROUNDS 2
+#define FEINT_PENALTY 4
 
 /* Global variables */
 extern struct attack_hit_type attack_hit_text[];

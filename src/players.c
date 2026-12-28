@@ -568,6 +568,7 @@ int load_char(const char *name, struct char_data *ch)
 	     if (!strcmp(tag, "Sex "))	GET_SEX(ch)		= atoi(line);
   else if (!strcmp(tag, "ScrW"))  GET_SCREEN_WIDTH(ch) = atoi(line);
 	else if (!strcmp(tag, "Skil"))	load_skills(fl, ch);
+	else if (!strcmp(tag, "SWnd"))	GET_LAST_SECOND_WIND(ch) = atol(line);
 	else if (!strcmp(tag, "Str "))	load_HMVS(ch, line, LOAD_STRENGTH);
 	else if (!strcmp(tag, "SvFo"))	GET_SAVE(ch, SAVING_FORT)	= atoi(line);
 	else if (!strcmp(tag, "SvRe"))	GET_SAVE(ch, SAVING_REFLEX)	= atoi(line);
@@ -797,6 +798,8 @@ void save_char(struct char_data * ch)
   if (GET_SEX(ch)	     != PFDEF_SEX)	fprintf(fl, "Sex : %d\n", GET_SEX(ch));
   if (GET_CLASS(ch)	   != PFDEF_CLASS)	fprintf(fl, "Clas: %d\n", GET_CLASS(ch));
   fprintf(fl, "Race: %d\n", GET_RACE(ch));
+  if (GET_LAST_SECOND_WIND(ch))
+    fprintf(fl, "SWnd: %ld\n", (long) GET_LAST_SECOND_WIND(ch));
   if (GET_HUMAN_SCORE(ch)    != PFDEF_HUMANSCORE)	fprintf(fl, "RcSc: %d\n", GET_HUMAN_SCORE(ch));
   if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));

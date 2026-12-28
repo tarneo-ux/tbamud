@@ -557,6 +557,8 @@ void init_spell_levels(void)
   spell_level(SKILL_EVADE, CLASS_THIEF, 14);
   spell_level(SKILL_SECOND_BACKSTAB, CLASS_THIEF, 18);
   spell_level(SKILL_THIRD_ATTACK, CLASS_THIEF, 24);
+  spell_level(SKILL_FEINT, CLASS_THIEF, 26);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_THIEF, 32);
 
   /* WARRIORS */
   spell_level(SKILL_KICK, CLASS_WARRIOR, 1);
@@ -575,6 +577,13 @@ void init_spell_levels(void)
   spell_level(SKILL_TREAT_POISON, CLASS_WARRIOR, 13);
   spell_level(SKILL_DISARM, CLASS_WARRIOR, 20);
   spell_level(SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24);
+  spell_level(SKILL_ENHANCED_DAMAGE, CLASS_WARRIOR, 15);
+  spell_level(SKILL_TAUNT, CLASS_WARRIOR, 18);
+  spell_level(SKILL_FEINT, CLASS_WARRIOR, 22);
+  spell_level(SKILL_CLEAVE, CLASS_WARRIOR, 26);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_WARRIOR, 28);
+  spell_level(SKILL_SECOND_WIND, CLASS_WARRIOR, 31);
+  spell_level(SKILL_EXECUTE, CLASS_WARRIOR, 40);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the

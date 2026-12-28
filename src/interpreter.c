@@ -148,9 +148,11 @@ cpp_extern const struct command_info cmd_info[] = {
   { "equipment", "eq"      , POS_SLEEPING, do_equipment, 0, 0 },
   { "exits"    , "ex"      , POS_RESTING , do_exits    , 0, 0 },
   { "examine"  , "exa"     , POS_SITTING , do_examine  , 0, 0 },
+  { "execute"  , "exec"    , POS_FIGHTING, do_execute  , 1, 0 },
   { "export"   , "export"  , POS_DEAD    , do_export_zone, LVL_IMPL, 0 },
 
   { "force"    , "force"   , POS_SLEEPING, do_force    , LVL_GOD, 0 },
+  { "feint"    , "fei"     , POS_FIGHTING, do_feint    , 1, 0 },
   { "fill"     , "fil"     , POS_STANDING, do_pour     , 0, SCMD_FILL },
   { "file"     , "file"    , POS_SLEEPING, do_file     , LVL_GOD, 0 },
   { "flee"     , "fl"      , POS_FIGHTING, do_flee     , 1, 0 },
@@ -293,6 +295,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "'"        , "'"       , POS_RESTING , do_say      , 0, 0 },
   { "save"     , "sav"     , POS_SLEEPING, do_save     , 0, 0 },
   { "saveall"  , "saveall" , POS_DEAD    , do_saveall  , LVL_BUILDER, 0},
+  { "secondwind", "sec"    , POS_FIGHTING, do_second_wind, 1, 0 },
   { "sell"     , "sell"    , POS_STANDING, do_not_here , 0, 0 },
   { "sedit"    , "sedit"   , POS_DEAD    , do_oasis_sedit, LVL_BUILDER, 0 },
   { "send"     , "send"    , POS_SLEEPING, do_send     , LVL_GOD, 0 },
@@ -319,6 +322,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "tell"     , "t"       , POS_DEAD    , do_tell     , 0, 0 },
   { "take"     , "ta"      , POS_RESTING , do_get      , 0, 0 },
   { "taste"    , "tas"     , POS_RESTING , do_eat      , 0, SCMD_TASTE },
+  { "taunt"    , "tau"     , POS_RESTING , do_taunt    , 0, 0 },
   { "teleport" , "tele"    , POS_DEAD    , do_teleport , LVL_BUILDER, 0 },
   { "tedit"    , "tedit"   , POS_DEAD    , do_tedit    , LVL_GOD, 0 },  /* XXX: Oasisify */
   { "thaw"     , "thaw"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_THAW },
