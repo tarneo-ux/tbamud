@@ -49,7 +49,9 @@ static const struct race_family_info families[NUM_RACE_FAMILIES] = {
   { "Human",    "Learns 5% faster. Half-elves and half-orcs are kinds of human." },
   { "Elf",      "+2 Will, immune to sleep spells, and sees outdoors at night." },
   { "Dwarf",    "+2 Fortitude, sees in the dark, and is hard to bash down." },
-  { "Halfling", "+1 to all three saving throws." }
+  { "Halfling", "+1 to all three saving throws." },
+  { "Tiefling", "+1 Will, sees in the dark, and resists one dark power." },
+  { "Dragonborn", "+1 Fortitude, resists one element, and breathes it." }
 };
 
 /* Indexed by the RACE_ numbers, which player files store. */
@@ -85,7 +87,35 @@ static const struct race_info races[NUM_RACES] = {
     "     Half the movement cost in forests, fields and hills." },
   { "Drow", RACE_FAMILY_ELF, APPLY_WIS, APPLY_CON, 0, 2, 2, SIGHT_DARK, 0,
     "+2 Wisdom, -2 Constitution. Sees in any darkness. Also +2 Reflex.\r\n"
-    "     Outdoors by day, loses the Will and Reflex bonuses, and 1 from attacks." }
+    "     Outdoors by day, loses the Will and Reflex bonuses, and 1 from attacks." },
+  { "Infernal Tiefling", RACE_FAMILY_TIEFLING, APPLY_INT, APPLY_WIS, 0, 0, 1, SIGHT_DARK, 0,
+    "+2 Intelligence, -2 Wisdom.\r\n"
+    "     Takes half damage from fire.",
+    DAMAGE_FIRE },
+  { "Abyssal Tiefling", RACE_FAMILY_TIEFLING, APPLY_CON, APPLY_WIS, 0, 0, 1, SIGHT_DARK, 0,
+    "+2 Constitution, -2 Wisdom.\r\n"
+    "     Takes half damage from poison.",
+    DAMAGE_POISON },
+  { "Grave Tiefling", RACE_FAMILY_TIEFLING, APPLY_WIS, APPLY_STR, 0, 0, 1, SIGHT_DARK, 0,
+    "+2 Wisdom, -2 Strength.\r\n"
+    "     Takes half damage from death magic: energy drain and harm.",
+    DAMAGE_DEATH },
+  { "Red Dragonborn", RACE_FAMILY_DRAGONBORN, APPLY_STR, APPLY_DEX, 1, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Strength, -2 Dexterity.\r\n"
+    "     Takes half damage from fire, and breathes it on every enemy in the room.",
+    DAMAGE_FIRE },
+  { "Blue Dragonborn", RACE_FAMILY_DRAGONBORN, APPLY_STR, APPLY_DEX, 1, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Strength, -2 Dexterity.\r\n"
+    "     Takes half damage from lightning, and breathes it at one enemy, with bigger dice.",
+    DAMAGE_LIGHTNING },
+  { "White Dragonborn", RACE_FAMILY_DRAGONBORN, APPLY_STR, APPLY_DEX, 1, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Strength, -2 Dexterity.\r\n"
+    "     Takes half damage from cold, and breathes it on every enemy in the room.",
+    DAMAGE_COLD },
+  { "Green Dragonborn", RACE_FAMILY_DRAGONBORN, APPLY_STR, APPLY_DEX, 1, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Strength, -2 Dexterity.\r\n"
+    "     Takes half damage from poison, and breathes it on every enemy in the room.",
+    DAMAGE_POISON }
 };
 
 /* The spells each kind learns by itself, in the order it learns them. Indexed
@@ -104,7 +134,14 @@ static const struct {
   { { SPELL_CREATE_FOOD, 5 }, { SPELL_CURE_CRITIC, 15 } },  /* Deep Halfling */
   { { SPELL_BLESS, 8 }, { SPELL_WORD_OF_RECALL, 15 } },  /* High Elf */
   { { SPELL_CURE_LIGHT, 5 }, { SPELL_WATERWALK, 15 } },  /* Wood Elf */
-  { { SPELL_FAERIE_FIRE, 2 }, { SPELL_DARKNESS, 8 }, { SPELL_INVISIBLE, 15 } }  /* Drow */
+  { { SPELL_FAERIE_FIRE, 2 }, { SPELL_DARKNESS, 8 }, { SPELL_INVISIBLE, 15 } },  /* Drow */
+  { { SPELL_BURNING_HANDS, 8 }, { SPELL_DARKNESS, 15 } },  /* Infernal Tiefling */
+  { { SPELL_STRENGTH, 8 }, { SPELL_POISON, 15 } },  /* Abyssal Tiefling */
+  { { SPELL_CHILL_TOUCH, 5 }, { SPELL_ENERGY_DRAIN, 18 } },  /* Grave Tiefling */
+  { { SPELL_BURNING_HANDS, 10 } },  /* Red Dragonborn */
+  { { SPELL_SHOCKING_GRASP, 10 } },  /* Blue Dragonborn */
+  { { SPELL_CHILL_TOUCH, 10 } },  /* White Dragonborn */
+  { { SPELL_POISON, 15 } }  /* Green Dragonborn */
 };
 
 /* The scores a human can raise, in menu order. */
@@ -150,7 +187,7 @@ void show_race_menu(struct descriptor_data *d)
 
   write_to_output(d, "\r\nSelect a race:\r\n");
   for (i = 0; i < NUM_RACE_FAMILIES; i++)
-    write_to_output(d, "  \t(%d\t)) %-9s %s\r\n", i + 1, families[i].name, families[i].shared);
+    write_to_output(d, "  \t(%d\t)) %-10s %s\r\n", i + 1, families[i].name, families[i].shared);
   write_to_output(d, "\r\nRace: ");
 }
 
@@ -479,4 +516,33 @@ bool race_last_stand(struct char_data *ch, int dam)
 
   GET_LAST_STAND(ch) = now;
   return TRUE;
+}
+
+/* The number of ch's breath weapon, or 0 for someone without one. */
+int race_breath(const struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return 0;
+
+  switch (GET_RACE(ch)) {
+  case RACE_RED_DRAGONBORN:   return SPELL_FIRE_BREATH;
+  case RACE_BLUE_DRAGONBORN:  return SPELL_LIGHTNING_BREATH;
+  case RACE_WHITE_DRAGONBORN: return SPELL_FROST_BREATH;
+  case RACE_GREEN_DRAGONBORN: return SPELL_POISON_BREATH;
+  default:                    return 0;
+  }
+}
+
+/* How many dice a breath weapon rolls: 2, and 1 more at every fifth level. */
+int breath_dice(int level)
+{
+  return 2 + level / 5;
+}
+
+/* The seconds until ch can use their breath weapon again. */
+int breath_wait(const struct char_data *ch)
+{
+  time_t ready = GET_LAST_BREATH(ch) + BREATH_WAIT, now = time(0);
+
+  return GET_LAST_BREATH(ch) && ready > now ? (int) (ready - now) : 0;
 }

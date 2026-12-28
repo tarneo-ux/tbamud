@@ -878,53 +878,53 @@ $N looks really sick and shivers uncomfortably.
 You have become poisoned somehow.
 $N has somehow become poisoned.
 
-* !UNUSED! 202
+* fire breath 202
 M
 202
-$N is killed by fire breath.
-You are burned to ash, as $n breathes on you.
-$n makes $N to ash.
-$N is missed by fire breath.
-$n breathes fire at you, but you avoids it.
-$N avoids $n's firebreath.
-$N is hit by fire breath.
-$n burns you.
-$N is partly made ash, as $n breaths fire.
-$N, being immortal, is just warmed.
-$n warms you.
-$n warms $N.
+Your fiery breath burns $N to ashes!
+$n's fiery breath burns you to ashes!
+$n's fiery breath burns $N to ashes!
+Your fiery breath misses $N.
+$n's fiery breath misses you.
+$n's fiery breath misses $N.
+Your fiery breath scorches $N!
+$n's fiery breath scorches you!
+$n's fiery breath scorches $N!
+$N stands unharmed in your fiery breath.
+$n's fiery breath washes over you without effect.
+$N stands unharmed in $n's fiery breath.
 
-* !UNUSED! 203
+* poison breath 203
 M
 203
-$N is killed by gas breath.
-You die from the gas $n breathes on you.
-$n kills $N with a gas breath.
-$N is missed by gas breath.
-$n breathes gas at you, but it has no effect.
-$N avoids $n's gas.
-$N is hit by gas breath.
-$n gasses you.
-$N is gassed by $n.
-$N is immortal, so can't be gassed.
-$n wants to gas you, but can't.
-$n tries to gas $N, but can't.
+$N chokes to death in your poisonous breath!
+You choke to death in $n's poisonous breath!
+$N chokes to death in $n's poisonous breath!
+Your poisonous breath misses $N.
+$n's poisonous breath misses you.
+$n's poisonous breath misses $N.
+$N chokes on your poisonous breath!
+You choke on $n's poisonous breath!
+$N chokes on $n's poisonous breath!
+$N stands unharmed in your poisonous breath.
+$n's poisonous breath washes over you without effect.
+$N stands unharmed in $n's poisonous breath.
 
-* !UNUSED! 204
+* frost breath 204
 M
 204
-$N is killed by frost breath.
-You are frozen to ice, as $n breathes on you.
-$n makes $N to ice.
-$N is missed by frost breath.
-$n breathes frost at you, but you avoid it.
-$N avoids $n's frost breath.
-$N is hit by frost breath.
-$n freezes you with $s breath.
-$N is partly made ice, as $n breathes frost.
-$N is immortal, and thus avoids your frost breath.
-$n supplies you with air conditioning.
-$n supplies $N with air conditioning.
+Your freezing breath turns $N to ice!
+$n's freezing breath turns you to ice!
+$n's freezing breath turns $N to ice!
+Your freezing breath misses $N.
+$n's freezing breath misses you.
+$n's freezing breath misses $N.
+Your freezing breath bites into $N!
+$n's freezing breath bites into you!
+$n's freezing breath bites into $N!
+$N stands unharmed in your freezing breath.
+$n's freezing breath washes over you without effect.
+$N stands unharmed in $n's freezing breath.
 
 * !UNUSED! 205
 M
@@ -942,19 +942,19 @@ $N is immortal, and thus is immune to acid.
 $n helps you clean your hands with a little acid.
 $n helps $N cleaning.
 
-* !UNUSED! 206
+* lightning breath 206
 M
 206
-$N is killed by your lightning breath.
-You are killed by $n's lightning breath.
-$n killes $N with a lightning breath.
-$N is missed by your lightning breath.
-$n breathes lightning at you, but you avoids it.
-$N avoids $n's lightning breath.
-$N is hit by your lightning breath.
-$n hits you with a lightning breath.
-$N is hit by $n's lightning breath.
-$N is immortal and immune to lightning breath.
-$n tries to breath lightning upon you.
-$n tries to breath lightning upon $N.
+You breathe a bolt of lightning that strikes $N dead!
+$n breathes a bolt of lightning that strikes you dead!
+$n breathes a bolt of lightning that strikes $N dead!
+You breathe a bolt of lightning, but it misses $N.
+$n breathes a bolt of lightning, but it misses you.
+$n breathes a bolt of lightning, but it misses $N.
+You breathe a bolt of lightning that sears $N!
+$n breathes a bolt of lightning that sears you!
+$n breathes a bolt of lightning that sears $N!
+$N stands unharmed in your lightning.
+$n's lightning washes over you without effect.
+$N stands unharmed in $n's lightning.
 

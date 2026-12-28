@@ -4589,6 +4589,69 @@ static void test_a_resisted_type_does_half_damage(void)
   resisted_type = DAMAGE_NONE;
 }
 
+/* Stand in for race.c: everyone breathes this, with ten dice, when not waiting. */
+static int breath_weapon = 0;
+int race_breath(const struct char_data *ch) { return IS_NPC(ch) ? 0 : breath_weapon; }
+int breath_dice(int level) { (void)level; return 10; }
+int breath_wait(const struct char_data *ch) { return GET_LAST_BREATH(ch) ? 60 : 0; }
+
+static void breathe(struct char_data *ch, const char *target)
+{
+  char line[MAX_INPUT_LENGTH];
+
+  snprintf(line, sizeof(line), " %s", target);
+  do_breath(ch, line, 0, 0);
+}
+
+static void test_fire_breath_hits_every_monster_and_then_rests(void)
+{
+  struct char_data *holder = sturdy_player(), *bystander = sturdy_player();
+  struct char_data *one = new_opponent(), *two = new_opponent();
+  int hit;
+
+  GET_HIT(one) = GET_MAX_HIT(one) = GET_HIT(two) = GET_MAX_HIT(two) = 1000;
+  hit = GET_HIT(bystander);
+  breathe(holder, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(one)); /* No breath weapon. */
+
+  breath_weapon = SPELL_FIRE_BREATH;
+  breathe(holder, "");
+  TEST_ASSERT_INT_WITHIN(28, 1000 - 32, GET_HIT(one)); /* 5 to 60 */
+  TEST_ASSERT_INT_WITHIN(28, 1000 - 32, GET_HIT(two));
+  TEST_ASSERT_EQUAL_INT(hit, GET_HIT(bystander));
+  TEST_ASSERT_EQUAL_PTR(holder, FIGHTING(one));
+
+  hit = GET_HIT(one);
+  breathe(holder, "");
+  TEST_ASSERT_EQUAL_INT(hit, GET_HIT(one));
+  breath_weapon = 0;
+}
+
+static void test_lightning_breath_hits_one_monster(void)
+{
+  struct char_data *holder = sturdy_player(), *bystander = sturdy_player();
+  struct char_data *one = new_opponent(), *two = new_opponent();
+  int hit = GET_HIT(bystander);
+
+  GET_HIT(one) = GET_MAX_HIT(one) = GET_HIT(two) = GET_MAX_HIT(two) = 1000;
+  breath_weapon = SPELL_LIGHTNING_BREATH;
+  breathe(holder, ""); /* At nobody, which uses nothing up. */
+  TEST_ASSERT_EQUAL_INT(0, GET_LAST_BREATH(holder));
+
+  set_fighting(holder, bystander); /* Never a player. */
+  breathe(holder, "");
+  TEST_ASSERT_EQUAL_INT(hit, GET_HIT(bystander));
+  TEST_ASSERT_EQUAL_INT(0, GET_LAST_BREATH(holder));
+  stop_fighting(holder);
+
+  set_fighting(holder, one);
+  breathe(holder, "");
+  TEST_ASSERT_LESS_THAN_INT(1000, GET_HIT(one));
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(two));
+  TEST_ASSERT_NOT_EQUAL(0, GET_LAST_BREATH(holder));
+  breath_weapon = 0;
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -4802,5 +4865,7 @@ int main(void)
   RUN_TEST(test_multi_target_mob_find_counts_available_copies_in_room);
   RUN_TEST(test_unchained_mob_find_completes_once_with_multiple_copies);
   RUN_TEST(test_a_resisted_type_does_half_damage);
+  RUN_TEST(test_fire_breath_hits_every_monster_and_then_rests);
+  RUN_TEST(test_lightning_breath_hits_one_monster);
   return UNITY_END();
 }

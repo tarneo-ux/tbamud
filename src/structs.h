@@ -167,7 +167,14 @@
 #define RACE_HIGH_ELF            8
 #define RACE_WOOD_ELF            9
 #define RACE_DROW                10
-#define NUM_RACES                11
+#define RACE_INFERNAL_TIEFLING   11
+#define RACE_ABYSSAL_TIEFLING    12
+#define RACE_GRAVE_TIEFLING      13
+#define RACE_RED_DRAGONBORN      14
+#define RACE_BLUE_DRAGONBORN     15
+#define RACE_WHITE_DRAGONBORN    16
+#define RACE_GREEN_DRAGONBORN    17
+#define NUM_RACES                18
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -1015,6 +1022,7 @@ struct player_special_data_saved
   time_t   lastmotd;            /**< Last time player read motd */
   time_t   lastnews;            /**< Last time player read news */
   time_t   last_stand;          /**< When a half-orc last survived a felling blow */
+  time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
 };
 
 /** Specials needed only by PCs, not NPCs.  Space for this structure is

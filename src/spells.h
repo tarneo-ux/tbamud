@@ -150,6 +150,13 @@
 
 #define SPELL_LESSER_ANTIDOTE        201 /* The potion's effect: no one can cast it. */
 
+/* A dragonborn's breath weapon. These are damage types for messages and scripts:
+ * no one can cast them. */
+#define SPELL_FIRE_BREATH            202
+#define SPELL_POISON_BREATH          203
+#define SPELL_FROST_BREATH           204
+#define SPELL_LIGHTNING_BREATH       206
+
 /* To make an affect induced by dg_affect look correct on 'stat' we need to
  * define it with a 'spellname'. */
 #define SPELL_DG_AFFECT              298

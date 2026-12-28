@@ -980,6 +980,16 @@ ACMD(do_score)
       race_name(GET_RACE(ch)), class_name);
   if (weakened_by_daylight(ch))
     send_to_char(ch, "The daylight weakens your attacks and your saving throws.\r\n");
+  for (num = DAMAGE_NONE + 1; num < NUM_DAMAGE_TYPES; num++)
+    if (race_resists(ch, num))
+      send_to_char(ch, "You take half damage from %s%s.\r\n",
+        damage_types[num], num == DAMAGE_DEATH ? " magic" : "");
+  if (race_breath(ch)) {
+    if ((num = breath_wait(ch)) > 0)
+      send_to_char(ch, "Your breath weapon will be ready in %d second%s.\r\n", num, num == 1 ? "" : "s");
+    else
+      send_to_char(ch, "Your breath weapon is ready.\r\n");
+  }
 
   switch (GET_POS(ch)) {
   case POS_DEAD:

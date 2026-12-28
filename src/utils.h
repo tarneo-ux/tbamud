@@ -665,6 +665,8 @@ do                                                              \
 #define GET_LAST_NEWS(ch)       CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.lastnews))
 /** When ch last survived a blow that should have felled them. */
 #define GET_LAST_STAND(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_stand))
+/** When ch last used a breath weapon. */
+#define GET_LAST_BREATH(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_breath))
 /** Get channel history i for ch. */
 #define GET_HISTORY(ch, i)      CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.comm_hist[i]))
 /** Return the page length (height) for ch. */

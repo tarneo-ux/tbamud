@@ -22,6 +22,7 @@
 #include "mud_event.h"
 #include "quest.h"
 #include "race.h"
+#include "constants.h"
 
 ACMD(do_assist)
 {
@@ -502,6 +503,110 @@ ACMD(do_whirlwind)
 
     if (!DEAD(tch) && !spared_by_area_attack(ch, tch, SKILL_WHIRLWIND))
       hit(ch, tch, TYPE_UNDEFINED);
+  }
+  end_rescue_action();
+}
+
+/* Do the damage of ch's breath weapon to one enemy. */
+static void breathe_on(struct char_data *ch, struct char_data *vict, int breath)
+{
+  int num = breath_dice(GET_LEVEL(ch));
+  int size = breath == SPELL_LIGHTNING_BREATH ? 8 : 6;
+  int dc = 10 + GET_LEVEL(ch) / 2 + ABILITY_MOD(GET_CON(ch));
+  int rolled = dice(num, size), dam = rolled;
+
+  if (saving_throw(ch, vict, spell_save_type(breath), dc, 0))
+    dam /= 2;
+
+  if (CONFIG_DEBUG_MODE >= NRM)
+    send_to_char(ch, "\t2[Your %s hits %s: %dd%d = %d, %s %d, damage type %s]\tn\r\n",
+      skill_name(breath), GET_NAME(vict), num, size, rolled,
+      dam < rolled ? "save halves it to" : "save failed for",
+      dam, damage_types[spell_damage_type(breath)]);
+
+  damage(ch, vict, dam, breath);
+}
+
+/* A dragonborn's breath weapon. Blue breathes a bolt at one enemy, and the
+ * others fill the room. It hits whatever a fireball would. */
+ACMD(do_breath)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *tch, *next_tch, *vict = NULL;
+  room_rnum room = IN_ROOM(ch);
+  int breath = race_breath(ch), wait;
+
+  if (!breath) {
+    send_to_char(ch, "You take a deep breath. Nothing else happens.\r\n");
+    return;
+  }
+
+  if (ROOM_FLAGGED(room, ROOM_PEACEFUL)) {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+
+  if ((wait = breath_wait(ch)) > 0) {
+    send_to_char(ch, "Your breath weapon will be ready in %d second%s.\r\n", wait, wait == 1 ? "" : "s");
+    return;
+  }
+
+  if (breath == SPELL_LIGHTNING_BREATH) {
+    one_argument(argument, arg);
+    if (*arg)
+      vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM);
+    else if (FIGHTING(ch) && IN_ROOM(FIGHTING(ch)) == room)
+      vict = FIGHTING(ch);
+    if (!vict) {
+      send_to_char(ch, "Breathe on whom?\r\n");
+      return;
+    }
+    if (spared_by_area_attack(ch, vict, breath)) {
+      send_to_char(ch, "You can't use your breath weapon on %s.\r\n", vict == ch ? "yourself" : HMHR(vict));
+      return;
+    }
+  } else {
+    for (tch = world[room].people; tch; tch = tch->next_in_room)
+      if (!spared_by_area_attack(ch, tch, breath))
+        break;
+    if (!tch) {
+      send_to_char(ch, "There is nothing here to breathe on.\r\n");
+      return;
+    }
+  }
+
+  GET_LAST_BREATH(ch) = time(0);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+
+  if (vict) {
+    breathe_on(ch, vict, breath);
+    return;
+  }
+
+  switch (breath) {
+  case SPELL_FIRE_BREATH:
+    send_to_char(ch, "You throw back your head and breathe out a roaring wave of fire!\r\n");
+    act("$n throws back $s head and breathes out a roaring wave of fire!", FALSE, ch, 0, 0, TO_ROOM);
+    break;
+  case SPELL_FROST_BREATH:
+    send_to_char(ch, "You throw back your head and breathe out a howling blast of frost!\r\n");
+    act("$n throws back $s head and breathes out a howling blast of frost!", FALSE, ch, 0, 0, TO_ROOM);
+    break;
+  case SPELL_POISON_BREATH:
+    send_to_char(ch, "You throw back your head and breathe out a choking green cloud!\r\n");
+    act("$n throws back $s head and breathes out a choking green cloud!", FALSE, ch, 0, 0, TO_ROOM);
+    break;
+  }
+
+  begin_rescue_action();
+  for (tch = world[room].people; tch; tch = next_tch) {
+    /* A script set off by the last victim can move or kill anyone here. */
+    if (DEAD(ch) || IN_ROOM(ch) != room || IN_ROOM(tch) != room)
+      break;
+    next_tch = tch->next_in_room;
+
+    if (!DEAD(tch) && !spared_by_area_attack(ch, tch, breath))
+      breathe_on(ch, tch, breath);
   }
   end_rescue_action();
 }
