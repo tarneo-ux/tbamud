@@ -32,6 +32,8 @@ void setUp(void)
     memset(rooms, 0, sizeof(rooms));
     world = rooms;
     top_of_world = 0;
+    rooms[0].sector_type = SECT_FIELD;
+    weather_info.sunlight = SUN_DARK;
     ch.player_specials = &specials;
     ch.real_abils.str = ch.real_abils.dex = ch.real_abils.con = 14;
     ch.real_abils.intel = ch.real_abils.wis = ch.real_abils.cha = 14;
@@ -74,6 +76,9 @@ void test_each_kind_changes_its_scores(void)
     check_scores(RACE_MOUNTAIN_DWARF, 16, 12, 14, 14, 14);
     check_scores(RACE_LIGHTFOOT_HALFLING, 12, 16, 14, 14, 14);
     check_scores(RACE_DEEP_HALFLING, 12, 14, 16, 14, 14);
+    check_scores(RACE_HIGH_ELF, 14, 14, 12, 16, 14);
+    check_scores(RACE_WOOD_ELF, 14, 16, 12, 14, 14);
+    check_scores(RACE_DROW, 14, 14, 12, 14, 16);
 }
 
 void test_human_raises_the_score_they_choose(void)
@@ -177,6 +182,9 @@ void test_save_bonuses(void)
     check_saves(RACE_MOUNTAIN_DWARF, 2, 0, 0);
     check_saves(RACE_LIGHTFOOT_HALFLING, 1, 1, 1);
     check_saves(RACE_DEEP_HALFLING, 1, 1, 1);
+    check_saves(RACE_HIGH_ELF, 0, 0, 2);
+    check_saves(RACE_WOOD_ELF, 0, 0, 2);
+    check_saves(RACE_DROW, 0, 2, 2);
 }
 
 void test_experience_bonus(void)
@@ -226,6 +234,78 @@ void test_blindness_beats_racial_sight(void)
     TEST_ASSERT_FALSE(LIGHT_OK(&ch));
 }
 
+static void check_daylight(bool weak)
+{
+    TEST_ASSERT_EQUAL_INT(weak, weakened_by_daylight(&ch));
+    TEST_ASSERT_EQUAL_INT(weak ? -1 : 0, race_attack_bonus(&ch));
+    TEST_ASSERT_EQUAL_INT(weak ? 0 : 2, race_save_bonus(&ch, SAVING_WILL));
+    TEST_ASSERT_EQUAL_INT(weak ? 0 : 2, race_save_bonus(&ch, SAVING_REFLEX));
+}
+
+void test_drow_are_weaker_in_daylight(void)
+{
+    int night_attack;
+
+    GET_RACE(&ch) = RACE_DROW;
+    check_daylight(FALSE);
+    night_attack = attack_bonus(&ch);
+
+    weather_info.sunlight = SUN_RISE;
+    check_daylight(TRUE);
+    weather_info.sunlight = SUN_LIGHT;
+    check_daylight(TRUE);
+    TEST_ASSERT_EQUAL_INT(night_attack - 1, attack_bonus(&ch));
+    weather_info.sunlight = SUN_SET;
+    check_daylight(FALSE);
+
+    /* Shelter: indoors, or a room that is always dark or under the spell. */
+    weather_info.sunlight = SUN_LIGHT;
+    SET_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    check_daylight(FALSE);
+    REMOVE_BIT_AR(rooms[0].room_flags, ROOM_DARK);
+    SET_BIT_AR(rooms[0].room_flags, ROOM_INDOORS);
+    check_daylight(FALSE);
+    REMOVE_BIT_AR(rooms[0].room_flags, ROOM_INDOORS);
+    rooms[0].sector_type = SECT_INSIDE;
+    check_daylight(FALSE);
+    IN_ROOM(&ch) = NOWHERE;
+    check_daylight(FALSE);
+}
+
+void test_daylight_leaves_other_elves_alone(void)
+{
+    weather_info.sunlight = SUN_LIGHT;
+    GET_RACE(&ch) = RACE_WOOD_ELF;
+    TEST_ASSERT_FALSE(weakened_by_daylight(&ch));
+    TEST_ASSERT_EQUAL_INT(2, race_save_bonus(&ch, SAVING_WILL));
+}
+
+void test_high_elf_mana(void)
+{
+    GET_RACE(&ch) = RACE_HIGH_ELF;
+    TEST_ASSERT_EQUAL_INT(90, race_mana_cost(&ch, 100));
+    TEST_ASSERT_EQUAL_INT(14, race_mana_cost(&ch, 15));
+    TEST_ASSERT_EQUAL_INT(0, race_mana_cost(&ch, 0));
+    GET_RACE(&ch) = RACE_WOOD_ELF;
+    TEST_ASSERT_EQUAL_INT(100, race_mana_cost(&ch, 100));
+}
+
+void test_wood_elf_movement(void)
+{
+    int sector, usual;
+
+    for (sector = 0; sector < NUM_ROOM_SECTORS; sector++) {
+        GET_RACE(&ch) = RACE_HIGH_ELF;
+        usual = race_movement_loss(&ch, sector);
+        TEST_ASSERT_EQUAL_INT(2 * movement_loss[sector], usual);
+        GET_RACE(&ch) = RACE_WOOD_ELF;
+        if (sector == SECT_FOREST || sector == SECT_FIELD || sector == SECT_HILLS)
+            TEST_ASSERT_EQUAL_INT(usual / 2, race_movement_loss(&ch, sector));
+        else
+            TEST_ASSERT_EQUAL_INT(usual, race_movement_loss(&ch, sector));
+    }
+}
+
 void test_mountain_dwarf_armor(void)
 {
     ch.aff_abils.dex = 11;
@@ -253,6 +333,11 @@ void test_small_traits(void)
     TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_SNEAK));
     TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_HIDE));
     TEST_ASSERT_EQUAL_INT(0, race_skill_bonus(&ch, SKILL_STEAL));
+    GET_RACE(&ch) = RACE_WOOD_ELF;
+    TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_SNEAK));
+    TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_HIDE));
+    TEST_ASSERT_EQUAL_INT(10, race_skill_bonus(&ch, SKILL_TRACK));
+    TEST_ASSERT_TRUE(race_resists_sleep(&ch));
     GET_RACE(&ch) = RACE_DEEP_HALFLING;
     TEST_ASSERT_EQUAL_INT(25, race_hit_gain(&ch, 20));
 }
@@ -339,7 +424,7 @@ void test_menu_answers(void)
     TEST_ASSERT_EQUAL_INT(RACE_FAMILY_DWARF, parse_race_family("d"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("h"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family(""));
-    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("4"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("5"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("-1"));
 
     TEST_ASSERT_EQUAL_INT(RACE_HALF_ORC, parse_race_kind(RACE_FAMILY_HUMAN, "3"));
@@ -350,6 +435,9 @@ void test_menu_answers(void)
     TEST_ASSERT_EQUAL_INT(RACE_MOUNTAIN_DWARF, parse_race_kind(RACE_FAMILY_DWARF, "mountain"));
 
     TEST_ASSERT_EQUAL_INT(RACE_DEEP_HALFLING, parse_race("deep halfling"));
+    TEST_ASSERT_EQUAL_INT(RACE_DROW, parse_race("drow"));
+    TEST_ASSERT_EQUAL_INT(RACE_HIGH_ELF, parse_race_kind(RACE_FAMILY_ELF, "1"));
+    TEST_ASSERT_EQUAL_INT(RACE_DROW, parse_race_kind(RACE_FAMILY_ELF, "3"));
     TEST_ASSERT_EQUAL_INT(RACE_NONE, parse_race("gnome"));
 
     TEST_ASSERT_EQUAL_INT(APPLY_CON, parse_human_score("3"));
@@ -373,6 +461,10 @@ int main(void)
     RUN_TEST(test_experience_bonus);
     RUN_TEST(test_seeing_in_the_dark);
     RUN_TEST(test_blindness_beats_racial_sight);
+    RUN_TEST(test_drow_are_weaker_in_daylight);
+    RUN_TEST(test_daylight_leaves_other_elves_alone);
+    RUN_TEST(test_high_elf_mana);
+    RUN_TEST(test_wood_elf_movement);
     RUN_TEST(test_mountain_dwarf_armor);
     RUN_TEST(test_small_traits);
     RUN_TEST(test_hill_dwarf_hit_points_each_level);

@@ -11,9 +11,10 @@
 
 /* The races, in menu order. */
 #define RACE_FAMILY_HUMAN     0
-#define RACE_FAMILY_DWARF     1
-#define RACE_FAMILY_HALFLING  2
-#define NUM_RACE_FAMILIES     3
+#define RACE_FAMILY_ELF       1
+#define RACE_FAMILY_DWARF     2
+#define RACE_FAMILY_HALFLING  3
+#define NUM_RACE_FAMILIES     4
 
 /* Real seconds between two uses of a half-orc's last stand. */
 #define LAST_STAND_WAIT       (15 * SECS_PER_REAL_MIN)
@@ -40,12 +41,16 @@ void apply_race_scores(struct char_data *ch);
 
 /* Traits. race_sees_in_dark() and race_exp_bonus() are declared in utils.h. */
 int race_save_bonus(const struct char_data *ch, int type);
+bool weakened_by_daylight(const struct char_data *ch);
+int race_attack_bonus(const struct char_data *ch);
 int race_armor_bonus(const struct char_data *ch);
 int race_level_hit_points(const struct char_data *ch);
 int race_level_practices(const struct char_data *ch, int level);
 int race_skill_bonus(const struct char_data *ch, int skill);
 int race_hit_gain(const struct char_data *ch, int gain);
 int race_bash_chance(const struct char_data *vict, int chance);
+int race_mana_cost(const struct char_data *ch, int mana);
+int race_movement_loss(const struct char_data *ch, int sector);
 int race_shop_price(const struct char_data *ch, int price);
 bool race_resists_sleep(const struct char_data *ch);
 bool race_last_stand(struct char_data *ch, int dam);

@@ -1043,7 +1043,7 @@ int damage_with_count(struct char_data *ch, struct char_data *victim, int dam, i
  * base attack bonus: its hitroll is the whole of it. */
 int attack_bonus(struct char_data *ch)
 {
-  int bonus = GET_HITROLL(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].tohit;
+  int bonus = GET_HITROLL(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].tohit + race_attack_bonus(ch);
 
   if (!IS_NPC(ch))
     bonus += base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
