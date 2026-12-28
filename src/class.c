@@ -529,6 +529,8 @@ void init_spell_levels(void)
   spell_level(SKILL_TRACK, CLASS_THIEF, 6);
   spell_level(SKILL_BANDAGE, CLASS_THIEF, 9);
   spell_level(SKILL_CIRCLE, CLASS_THIEF, 10);
+  spell_level(SKILL_TREAT_POISON, CLASS_THIEF, 11);
+  spell_level(SKILL_POISON_BLADE, CLASS_THIEF, 16);
   spell_level(SKILL_SECOND_ATTACK, CLASS_THIEF, 12);
   spell_level(SKILL_PIERCING, CLASS_THIEF, 13);
   spell_level(SKILL_EVADE, CLASS_THIEF, 14);
@@ -548,6 +550,7 @@ void init_spell_levels(void)
   spell_level(SKILL_BASH, CLASS_WARRIOR, 12);
   spell_level(SKILL_THIRD_ATTACK, CLASS_WARRIOR, 14);
   spell_level(SKILL_WHIRLWIND, CLASS_WARRIOR, 16);
+  spell_level(SKILL_TREAT_POISON, CLASS_WARRIOR, 13);
   spell_level(SKILL_DISARM, CLASS_WARRIOR, 20);
   spell_level(SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24);
 }

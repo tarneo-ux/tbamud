@@ -285,7 +285,9 @@ static void test_attack_skill_levels(void)
     { SKILL_CIRCLE, CLASS_THIEF, 10 }, { SKILL_SECOND_BACKSTAB, CLASS_THIEF, 18 },
     { SKILL_EVADE, CLASS_MAGIC_USER, 12 }, { SKILL_EVADE, CLASS_THIEF, 14 },
     { SKILL_SHIELD_BLOCK, CLASS_CLERIC, 8 }, { SKILL_PARRY, CLASS_WARRIOR, 10 },
-    { SKILL_DISARM, CLASS_WARRIOR, 20 }
+    { SKILL_DISARM, CLASS_WARRIOR, 20 },
+    { SKILL_TREAT_POISON, CLASS_THIEF, 11 }, { SKILL_TREAT_POISON, CLASS_WARRIOR, 13 },
+    { SKILL_POISON_BLADE, CLASS_THIEF, 16 }
   };
   size_t i;
 
@@ -293,6 +295,7 @@ static void test_attack_skill_levels(void)
     TEST_ASSERT_EQUAL_INT(levels[i][2], spell_info[levels[i][0]].min_level[levels[i][1]]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_FOURTH_ATTACK].min_level[CLASS_THIEF]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SECOND_ATTACK].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_TREAT_POISON].min_level[CLASS_MAGIC_USER]);
 }
 
 static void test_sessions_earned_each_level(void)

@@ -730,6 +730,9 @@ struct obj_data
   struct char_data *sitting_here; /**< For furniture, who is sitting in it */
   
   struct list_data *events;      /**< Used for object events */
+
+  ubyte poison_hits;  /**< Hits left before the poison on this weapon is gone. */
+  ubyte poison_level; /**< Level of whoever put that poison on it. */
 };
 
 /** Instance info for an object that gets saved to disk.
@@ -940,6 +943,8 @@ struct char_special_data
   long bled_by;     /**< Id number of the player who caused the bleeding. */
   ubyte disarmed;   /**< Rounds until a disarmed monster picks its weapon up. */
   struct obj_data *lost_weapon; /**< That weapon. Only compare it: it may be gone. */
+  ubyte poison_rounds; /**< Rounds of damage left from poison. */
+  long poisoned_by; /**< Script id of whoever poisoned them; 0 for no one. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

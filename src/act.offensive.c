@@ -691,3 +691,143 @@ ACMD(do_bandage)
   update_pos(vict);
   check_rescue_on_recovery(ch, vict, old_position);
 }
+
+/* How many hits a coat of poison on a weapon lasts for. */
+#define POISON_HITS 5
+
+ACMD(do_poison)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct obj_data *weapon;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_POISON_BLADE)) {
+    send_to_char(ch, "You know nothing about poisoning a blade.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You can't do that in the middle of a fight!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    weapon = GET_EQ(ch, WEAR_WIELD);
+  else if (!(weapon = get_obj_in_equip_vis(ch, arg, NULL, ch->equipment)))
+    weapon = get_obj_in_list_vis(ch, arg, NULL, ch->carrying);
+
+  if (!weapon) {
+    if (*arg)
+      send_to_char(ch, "You don't have that.\r\n");
+    else
+      send_to_char(ch, "Poison which weapon?\r\n");
+    return;
+  }
+  if (GET_OBJ_TYPE(weapon) != ITEM_WEAPON || weapon_mastery(weapon) == SKILL_BLUDGEONING) {
+    send_to_char(ch, "Only a slashing or piercing weapon can be poisoned.\r\n");
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_POISON_BLADE)) {
+    act("You try to coat $p with poison, but it runs off.", FALSE, ch, weapon, 0, TO_CHAR);
+    return;
+  }
+
+  weapon->poison_hits = POISON_HITS;
+  weapon->poison_level = GET_LEVEL(ch);
+  act("You coat $p with poison.", FALSE, ch, weapon, 0, TO_CHAR);
+  act("$n coats $p with poison.", TRUE, ch, weapon, 0, TO_ROOM);
+}
+
+ACMD(do_treat)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+  bool weaker;
+  int dc;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_TREAT_POISON)) {
+    send_to_char(ch, "You have no idea how to treat poison.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You can't treat poison in the middle of a fight!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg)
+    vict = ch;
+  else if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM))) {
+    send_to_char(ch, "Who do you want to treat?\r\n");
+    return;
+  }
+
+  if (DEAD(vict)) {
+    act("$N is beyond your help.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (FIGHTING(vict)) {
+    act("You can't treat $N in the middle of a fight!", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (!poison_level(vict)) {
+    if (vict == ch)
+      send_to_char(ch, "You are not poisoned.\r\n");
+    else
+      act("$N is not poisoned.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (poison_was_treated(vict)) {
+    if (vict == ch)
+      send_to_char(ch, "Your poison has been treated already.  Only a spell or an antidote can do more.\r\n");
+    else
+      act("$N has been treated already.  Only a spell or an antidote can do more.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_TREAT_POISON)) {
+    send_to_char(ch, "You fail to draw out any of the poison.\r\n");
+    if (vict == ch)
+      act("$n tries to treat $s poison, but fails.", TRUE, ch, 0, 0, TO_ROOM);
+    else {
+      act("$n tries to treat your poison, but fails.", FALSE, ch, 0, vict, TO_VICT);
+      act("$n tries to treat $N's poison, but fails.", TRUE, ch, 0, vict, TO_NOTVICT);
+    }
+    return;
+  }
+
+  if (vict == ch) {
+    send_to_char(ch, "You draw some of the poison out of your blood.\r\n");
+    act("$n treats $s own poison.", TRUE, ch, 0, 0, TO_ROOM);
+  } else {
+    act("You draw some of the poison out of $N's blood.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n draws some of the poison out of your blood.", FALSE, ch, 0, vict, TO_VICT | TO_SLEEP);
+    act("$n treats $N's poison.", TRUE, ch, 0, vict, TO_NOTVICT);
+  }
+
+  /* The save is against the poison as it was given, with the healer's help. */
+  dc = poison_dc(vict);
+  if (saving_throw(ch, vict, SAVING_FORT, dc, GET_LEVEL(ch) / 10)) {
+    cure_poison(vict);
+    if (vict != ch)
+      act("$N shakes off the rest of the poison.", FALSE, ch, 0, vict, TO_CHAR);
+    act("You shake off the rest of the poison.", FALSE, vict, 0, 0, TO_CHAR);
+    return;
+  }
+
+  weaker = weaken_poison(vict, 2);
+  mark_poison_treated(vict);
+  if (vict != ch)
+    act(weaker ? "The poison in $N is weaker, but not gone." : "The poison in $N is not gone.",
+        FALSE, ch, 0, vict, TO_CHAR);
+  act(weaker ? "The poison in you is weaker, but not gone." : "The poison in you is not gone.",
+      FALSE, vict, 0, 0, TO_CHAR);
+}

@@ -404,6 +404,39 @@ bool affected_by_spell(struct char_data *ch, int type)
   return (FALSE);
 }
 
+/* How strong the poison in ch is, or POISON_NONE. Poison from a script says
+ * nothing of its strength, and counts as weak. */
+int poison_level(struct char_data *ch)
+{
+  struct affected_type *af;
+
+  if (!AFF_FLAGGED(ch, AFF_POISON))
+    return POISON_NONE;
+
+  for (af = ch->affected; af; af = af->next)
+    if (af->spell == SPELL_POISON && af->location == APPLY_NONE &&
+        IS_SET_AR(af->bitvector, AFF_POISON))
+      return MAX(POISON_WEAK, MIN(af->modifier, POISON_DEADLY));
+
+  return POISON_WEAK;
+}
+
+const char *poison_level_name(int level)
+{
+  switch (level) {
+  case POISON_WEAK:
+    return "weak";
+  case POISON_MODERATE:
+    return "moderate";
+  case POISON_STRONG:
+    return "strong";
+  case POISON_DEADLY:
+    return "deadly";
+  default:
+    return "no";
+  }
+}
+
 void affect_join(struct char_data *ch, struct affected_type *af,
 		      bool add_dur, bool avg_dur, bool add_mod, bool avg_mod)
 {

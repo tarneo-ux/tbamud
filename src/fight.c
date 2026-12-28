@@ -59,6 +59,10 @@ static bool landing_critical = FALSE;
  * blow with. */
 static int defense_used = 0;
 
+/* Whoever put the poison in the victim that is about to be hurt by it. The
+ * victim damages itself, so that poison starts no fight, but the kill is theirs. */
+static struct char_data *poisoner = NULL;
+
 /* What the next damage message shows for #N: how many missiles struck. */
 static int message_count = 1;
 
@@ -340,6 +344,7 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
 
   ch->char_specials.death_in_progress = TRUE;
   ch->char_specials.bleeding = 0;
+  ch->char_specials.poison_rounds = 0;
   if (apply_death_penalty) {
     gain_exp(ch, -(GET_EXP(ch) / 2));
     if (!IS_NPC(ch)) {
@@ -720,14 +725,18 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   long local_gold = 0, happy_gold = 0;
   char local_buf[256];
   struct char_data *tmp_char;
+  struct char_data *looter;
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
   bool attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
+  /* Who to thank or blame: ch, unless poison is doing the damage. */
+  struct char_data *killer = poisoner ? poisoner : ch;
 
   /* The damage below can set off triggers that do damage of their own. */
   landing_critical = FALSE;
   defense_used = 0;
+  poisoner = NULL;
 
   /* A combat or death message can trigger another hit on the same victim. */
   if (death_already_started(victim))
@@ -817,12 +826,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   lethal_hit = GET_POS(victim) == POS_DEAD;
   if (lethal_hit) {
     victim->char_specials.lethal_hit_pending = TRUE;
-    witnesses = witnesses_to_death(victim, ch);
+    witnesses = witnesses_to_death(victim, killer);
   }
 
   /* Gain exp for the hit */
-  if (ch != victim)
-    gain_exp(ch, GET_LEVEL(victim) * dam);
+  if (killer != victim)
+    gain_exp(killer, GET_LEVEL(victim) * dam);
 
   if (critical && dam > 0) {
     act("\tYYou land a critical hit!\tn", FALSE, ch, 0, victim, TO_CHAR);
@@ -915,22 +924,24 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* Uh oh.  Victim died. */
   if (GET_POS(victim) == POS_DEAD) {
     if (!lethal_hit)
-      witnesses = witnesses_to_death(victim, ch);
+      witnesses = witnesses_to_death(victim, killer);
     victim->char_specials.death_in_progress = TRUE;
-    if (ch != victim && (IS_NPC(victim) || victim->desc)) {
-      if (GROUP(ch))
-	group_gain(ch, victim);
+    if (killer != victim && IN_ROOM(killer) != IN_ROOM(victim))
+      act("You sense that your poison has killed $N.", FALSE, killer, 0, victim, TO_CHAR);
+    if (killer != victim && (IS_NPC(victim) || victim->desc)) {
+      if (GROUP(killer))
+	group_gain(killer, victim);
       else
-        solo_gain(ch, victim);
+        solo_gain(killer, victim);
     }
 
     if (!IS_NPC(victim)) {
-      /* ch is whatever did the killing, and a mob has no invis level to
+      /* killer is whatever did the killing, and a mob has no invis level to
        * read: asking for one logs a SYSERR on every such death. */
-      mudlog(BRF, MAX(LVL_IMMORT, MAX(IS_NPC(ch) ? 0 : GET_INVIS_LEV(ch), GET_INVIS_LEV(victim))), 
-        TRUE, "%s killed by %s at %s", GET_NAME(victim), GET_NAME(ch), world[IN_ROOM(victim)].name);
-      if (MOB_FLAGGED(ch, MOB_MEMORY))
-	forget(ch, victim);
+      mudlog(BRF, MAX(LVL_IMMORT, MAX(IS_NPC(killer) ? 0 : GET_INVIS_LEV(killer), GET_INVIS_LEV(victim))), 
+        TRUE, "%s killed by %s at %s", GET_NAME(victim), GET_NAME(killer), world[IN_ROOM(victim)].name);
+      if (MOB_FLAGGED(killer, MOB_MEMORY))
+	forget(killer, victim);
     }
     /* Cant determine GET_GOLD on corpse, so do now and store */
     if (IS_NPC(victim)) {
@@ -944,7 +955,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
       sprintf(local_buf,"%ld", (long)local_gold);
     }
 
-    finish_kill(victim, ch, witnesses, TRUE);
+    looter = killer != victim && IN_ROOM(killer) == IN_ROOM(victim) ? killer : NULL;
+    finish_kill(victim, killer, witnesses, TRUE);
+    /* There is no taking anything from a corpse in another room. */
+    if (!looter)
+      return (-1);
+    ch = looter;
     if (GROUP(ch) && (local_gold > 0) && PRF_FLAGGED(ch, PRF_AUTOSPLIT) ) {
       generic_find("last.corpse", FIND_OBJ_ROOM, ch, &tmp_char, &corpse_obj);
       if (corpse_obj) {
@@ -1109,6 +1125,17 @@ static void mastery_critical(struct char_data *ch, struct char_data *victim, int
     act("$n's blow leaves $N dazed!", FALSE, ch, 0, victim, TO_NOTVICT);
     victim->char_specials.dazed = TRUE;
   }
+}
+
+/* One hit with a poisoned weapon uses up some of the poison on it. */
+static void poison_with_weapon(struct char_data *ch, struct char_data *victim, struct obj_data *weapon)
+{
+  int level = weapon->poison_level;
+
+  if (--weapon->poison_hits == 0)
+    act("The last of the poison is gone from $p.", FALSE, ch, weapon, 0, TO_CHAR);
+  if (poison_char(ch, victim, level, spell_save_dc(ch, level)) == POISON_TOOK_HOLD)
+    act("Your poison takes hold of $N!", FALSE, ch, 0, victim, TO_CHAR);
 }
 
 /* What a stab in the back multiplies damage by, or 0 for any other attack. */
@@ -1289,6 +1316,9 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     dam = damage(ch, victim, dam, stab_mult ? type : w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
+    if (dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim) &&
+        wielded && wielded_weapon(ch) == wielded && wielded->poison_hits)
+      poison_with_weapon(ch, victim, wielded);
   }
 
   /* check if the victim has a hitprcnt trigger */
@@ -1384,12 +1414,44 @@ static void bleed(void)
   }
 }
 
+/* Whoever poisoned ch, or ch if they are gone or it was nobody's doing. */
+static struct char_data *poisoner_of(struct char_data *ch)
+{
+  struct char_data *who;
+
+  if (!ch->char_specials.poisoned_by)
+    return ch;
+  who = find_char(ch->char_specials.poisoned_by);
+  return who && !DEAD(who) && IN_ROOM(who) != NOWHERE ? who : ch;
+}
+
+/* Take a round of poison from everyone who still has damage to come. */
+static void poison_everyone(void)
+{
+  struct char_data *victim, *next;
+
+  for (victim = character_list; victim; victim = next) {
+    next = victim->next;
+    if (!victim->char_specials.poison_rounds || DEAD(victim) || IN_ROOM(victim) == NOWHERE)
+      continue;
+    /* Something other than a cure may have taken the poison away. */
+    if (!affected_by_spell(victim, SPELL_POISON)) {
+      victim->char_specials.poison_rounds = 0;
+      continue;
+    }
+    victim->char_specials.poison_rounds--;
+    poisoner = poisoner_of(victim);
+    damage(victim, victim, roll_poison_damage(victim), SPELL_POISON);
+  }
+}
+
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
   struct char_data *ch, *tch, *victim;
 
   bleed();
+  poison_everyone();
   pick_up_weapons();
 
   for (ch = combat_list; ch; ch = next_combat_list) {
@@ -1443,6 +1505,12 @@ void perform_violence(void)
       ch->char_specials.dazed = FALSE;
       send_to_char(ch, "You are too dazed to attack!\r\n");
       act("$n is too dazed to attack!", TRUE, ch, 0, 0, TO_ROOM);
+      continue;
+    }
+
+    if (poison_level(ch) == POISON_DEADLY && rand_number(1, 4) == 1) {
+      send_to_char(ch, "The poison doubles you over, and you can't attack!\r\n");
+      act("$n doubles over from the poison, and can't attack!", TRUE, ch, 0, 0, TO_ROOM);
       continue;
     }
 

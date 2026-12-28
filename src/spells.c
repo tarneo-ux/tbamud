@@ -427,13 +427,18 @@ ASPELL(spell_detect_poison)
   if (victim) {
     if (victim == ch) {
       if (AFF_FLAGGED(victim, AFF_POISON))
-        send_to_char(ch, "You can sense poison in your blood.\r\n");
+        send_to_char(ch, "You can sense %s poison in your blood.\r\n",
+          poison_level_name(poison_level(victim)));
       else
         send_to_char(ch, "You feel healthy.\r\n");
     } else {
-      if (AFF_FLAGGED(victim, AFF_POISON))
-        act("You sense that $E is poisoned.", FALSE, ch, 0, victim, TO_CHAR);
-      else
+      if (AFF_FLAGGED(victim, AFF_POISON)) {
+        char buf[MAX_STRING_LENGTH];
+
+        snprintf(buf, sizeof(buf), "You sense that $E is poisoned. The poison is %s.",
+          poison_level_name(poison_level(victim)));
+        act(buf, FALSE, ch, 0, victim, TO_CHAR);
+      } else
         act("You sense that $E is healthy.", FALSE, ch, 0, victim, TO_CHAR);
     }
   }

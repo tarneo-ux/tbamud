@@ -397,7 +397,9 @@ void point_update(void)
       GET_HIT(i) = MIN(GET_HIT(i) + hit_gain(i), GET_MAX_HIT(i));
       GET_MANA(i) = MIN(GET_MANA(i) + mana_gain(i), GET_MAX_MANA(i));
       GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
-      if (AFF_FLAGGED(i, AFF_POISON))
+      /* Poison from anyone does its damage in poison_everyone(), round by round.
+       * A script's has nothing but the flag. */
+      if (AFF_FLAGGED(i, AFF_POISON) && !affected_by_spell(i, SPELL_POISON))
 	if (damage(i, i, 2, SPELL_POISON) == -1)
 	  continue;	/* Oops, they died. -gg 6/24/98 */
       if (GET_POS(i) <= POS_STUNNED)
