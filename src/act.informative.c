@@ -170,6 +170,9 @@ static void show_obj_modifiers(struct obj_data *obj, struct char_data *ch)
 
   if (OBJ_FLAGGED(obj, ITEM_HUM))
     send_to_char(ch, " ..It emits a faint humming sound!");
+
+  if (obj->poison_hits)
+    send_to_char(ch, " ..It glistens with poison!");
 }
 
 static void list_obj_to_char(struct obj_data *list, struct char_data *ch, int mode, int show)
@@ -1018,7 +1021,7 @@ ACMD(do_score)
     send_to_char(ch, "You are protected by Sanctuary.\r\n");
 
   if (AFF_FLAGGED(ch, AFF_POISON))
-    send_to_char(ch, "You are poisoned!\r\n");
+    send_to_char(ch, "You are poisoned! The poison is %s.\r\n", poison_level_name(poison_level(ch)));
 
   if (AFF_FLAGGED(ch, AFF_CHARM))
     send_to_char(ch, "You have been charmed!\r\n");

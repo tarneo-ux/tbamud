@@ -857,7 +857,6 @@ ACMD(do_drink)
 {
   char arg[MAX_INPUT_LENGTH];
   struct obj_data *temp;
-  struct affected_type af;
   int amount, weight;
   int on_ground = 0;
   char *name;
@@ -977,11 +976,7 @@ ACMD(do_drink)
     send_to_char(ch, "Oops, it tasted rather strange!\r\n");
     act("$n chokes and utters some strange sounds.", TRUE, ch, 0, 0, TO_ROOM);
 
-    new_affect(&af);
-    af.spell = SPELL_POISON;
-    af.duration = amount * 3;
-    SET_BIT_AR(af.bitvector, AFF_POISON);
-    affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    poison_from_food(ch);
   }
   /* Empty the container (unless unlimited), and no longer poison. */
   if (LIMITED_DRINK_CONTAINER(temp)) {
@@ -1000,7 +995,6 @@ ACMD(do_eat)
 {
   char arg[MAX_INPUT_LENGTH];
   struct obj_data *food;
-  struct affected_type af;
   int amount;
 
   one_argument(argument, arg);
@@ -1053,11 +1047,7 @@ ACMD(do_eat)
     send_to_char(ch, "Oops, that tasted rather strange!\r\n");
     act("$n coughs and utters some strange sounds.", FALSE, ch, 0, 0, TO_ROOM);
 
-    new_affect(&af);
-    af.spell = SPELL_POISON;
-    af.duration = amount * 2;
-    SET_BIT_AR(af.bitvector, AFF_POISON);
-    affect_join(ch, &af, FALSE, FALSE, FALSE, FALSE);
+    poison_from_food(ch);
   }
   if (subcmd == SCMD_EAT)
     extract_obj(food);

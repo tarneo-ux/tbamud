@@ -40,7 +40,15 @@ int base_save_bonus(int class_num, int type, int level)
  * gold, experience or object, so none of them is reached. */
 obj_rnum real_object(obj_vnum vnum) { (void)vnum; return NOTHING; }
 struct obj_data *read_object(obj_vnum nr, int type) { (void)nr; (void)type; return NULL; }
-void gain_exp(struct char_data *ch, int gain) { (void)ch; (void)gain; }
+static struct char_data *exp_gainer = NULL;
+static int exp_gained = 0;
+void gain_exp(struct char_data *ch, int gain)
+{
+  if (gain > 0) {
+    exp_gainer = ch;
+    exp_gained = gain;
+  }
+}
 int increase_gold(struct char_data *ch, int amt) { (void)ch; return amt; }
 
 /* The fixture controls scripts and movement, and stubs shops and mobile memory. */
@@ -3137,6 +3145,310 @@ static void test_defenses_need_the_right_gear_and_footing(void)
   TEST_ASSERT_NULL(strstr(debug_text, " for "));
 }
 
+/* Someone with scores that poison can lower, and who never makes a save. */
+static struct char_data *poison_target(int hit)
+{
+  struct char_data *mob = earthquake_target(GUARD, hit);
+
+  GET_POS(mob) = POS_STANDING;
+  mob->real_abils.str = mob->aff_abils.str = 12;
+  mob->real_abils.dex = mob->aff_abils.dex = 12;
+  return mob;
+}
+
+/* A difficulty nobody reaches, except with a natural 20. */
+#define NO_SAVE 100
+
+static void poison_for_sure(struct char_data *ch, struct char_data *victim, int level)
+{
+  int tries;
+
+  for (tries = 0; tries < 1000; tries++)
+    if (poison_char(ch, victim, level, NO_SAVE) != POISON_RESISTED)
+      return;
+  TEST_FAIL_MESSAGE("the poison was always resisted");
+}
+
+static void test_poison_strength_depends_on_level(void)
+{
+  static const int levels[][2] = {
+    { 1, POISON_WEAK }, { 9, POISON_WEAK }, { 10, POISON_MODERATE }, { 17, POISON_MODERATE },
+    { 18, POISON_STRONG }, { 24, POISON_STRONG }, { 25, POISON_DEADLY }, { 30, POISON_DEADLY }
+  };
+  size_t i;
+
+  for (i = 0; i < sizeof(levels) / sizeof(levels[0]); i++)
+    TEST_ASSERT_EQUAL_INT(levels[i][1], poison_strength(levels[i][0]));
+}
+
+static void test_each_poison_does_what_it_should(void)
+{
+  static const struct { int level, num, size, rounds, str, dex, hitroll; } expected[] = {
+    { 5, 1, 4, 5, 10, 12, -2 }, { 10, 1, 6, 6, 10, 12, -3 },
+    { 20, 2, 6, 7, 8, 6, -4 }, { 25, 2, 8, 8, 6, 4, -5 }
+  };
+  size_t i;
+  int round, before, lost;
+
+  for (i = 0; i < sizeof(expected) / sizeof(expected[0]); i++) {
+    struct char_data *ch = new_fighter(20);
+    struct char_data *mob = poison_target(30000);
+
+    poison_for_sure(ch, mob, expected[i].level);
+    TEST_ASSERT_TRUE(AFF_FLAGGED(mob, AFF_POISON));
+    TEST_ASSERT_EQUAL_INT((int) i + 1, poison_level(mob));
+    TEST_ASSERT_EQUAL_INT(expected[i].str, GET_STR(mob));
+    TEST_ASSERT_EQUAL_INT(expected[i].dex, GET_DEX(mob));
+    TEST_ASSERT_EQUAL_INT(expected[i].hitroll, GET_HITROLL(mob));
+
+    for (round = 1; round <= expected[i].rounds + 1; round++) {
+      before = GET_HIT(mob);
+      perform_violence();
+      lost = before - GET_HIT(mob);
+      if (round > expected[i].rounds)
+        TEST_ASSERT_EQUAL_INT(0, lost);
+      else
+        TEST_ASSERT_TRUE(lost >= expected[i].num && lost <= expected[i].num * expected[i].size);
+    }
+    /* The damage is over, but the penalties last, and nobody is fighting. */
+    TEST_ASSERT_TRUE(AFF_FLAGGED(mob, AFF_POISON));
+    TEST_ASSERT_NULL(FIGHTING(ch));
+    TEST_ASSERT_NULL(FIGHTING(mob));
+
+    TEST_ASSERT_TRUE(cure_poison(mob));
+    TEST_ASSERT_FALSE(AFF_FLAGGED(mob, AFF_POISON));
+    TEST_ASSERT_EQUAL_INT(12, GET_STR(mob));
+    TEST_ASSERT_EQUAL_INT(12, GET_DEX(mob));
+    TEST_ASSERT_EQUAL_INT(0, GET_HITROLL(mob));
+  }
+}
+
+static void test_poison_takes_no_score_below_three(void)
+{
+  struct char_data *mob = poison_target(1000);
+
+  mob->real_abils.str = mob->aff_abils.str = 5;
+  mob->real_abils.dex = mob->aff_abils.dex = 2;
+  poison_for_sure(mob, mob, 30);
+  TEST_ASSERT_EQUAL_INT(3, GET_STR(mob));
+  TEST_ASSERT_EQUAL_INT(2, GET_DEX(mob));
+}
+
+static void test_only_a_stronger_poison_replaces_one_at_work(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = poison_target(1000);
+
+  poison_for_sure(ch, mob, 10);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(5, mob->char_specials.poison_rounds);
+  TEST_ASSERT_EQUAL_INT(POISON_NO_EFFECT, poison_char(ch, mob, 17, NO_SAVE));
+  TEST_ASSERT_EQUAL_INT(POISON_NO_EFFECT, poison_char(ch, mob, 1, NO_SAVE));
+  TEST_ASSERT_EQUAL_INT(5, mob->char_specials.poison_rounds);
+
+  poison_for_sure(ch, mob, 18);
+  TEST_ASSERT_EQUAL_INT(POISON_STRONG, poison_level(mob));
+  TEST_ASSERT_EQUAL_INT(8, GET_STR(mob));
+
+  /* The same strength works again once the first has done its damage. */
+  while (mob->char_specials.poison_rounds)
+    perform_violence();
+  poison_for_sure(ch, mob, 18);
+  TEST_ASSERT_EQUAL_INT(7, mob->char_specials.poison_rounds);
+  TEST_ASSERT_EQUAL_INT(8, GET_STR(mob));
+}
+
+static void test_a_fortitude_save_stops_poison(void)
+{
+  struct char_data *mob = poison_target(1000);
+  int i, resisted = 0;
+
+  for (i = 0; i < 100; i++)
+    if (poison_char(mob, mob, 25, -100) == POISON_RESISTED)
+      resisted++;
+    else
+      cure_poison(mob);
+  /* Only a natural 1 fails. */
+  TEST_ASSERT_TRUE(resisted > 70);
+  TEST_ASSERT_EQUAL_INT(POISON_NONE, poison_level(mob));
+}
+
+static void test_a_poison_kill_goes_to_the_poisoner(void)
+{
+  int room;
+
+  /* In the room, and after leaving it. */
+  for (room = CELL; room <= HALL; room++) {
+    struct char_data *ch = new_fighter(20);
+    struct char_data *mob = poison_target(1);
+
+    GET_EXP(mob) = 3000;
+    exp_gainer = NULL;
+    CONFIG_MAX_EXP_GAIN = 100000;
+    poison_for_sure(ch, mob, 25);
+    GET_HIT(mob) = -8;
+    update_pos(mob);
+    if (room != CELL) {
+      char_from_room(ch);
+      char_to_room(ch, room);
+    }
+    while (!DEAD(mob) && mob->char_specials.poison_rounds)
+      perform_violence();
+    TEST_ASSERT_TRUE(DEAD(mob));
+    /* The last thing gained is the share for the kill. */
+    TEST_ASSERT_EQUAL_PTR(ch, exp_gainer);
+    TEST_ASSERT_TRUE(exp_gained >= 1000);
+    CONFIG_MAX_EXP_GAIN = 0;
+    TEST_ASSERT_NULL(FIGHTING(ch));
+  }
+}
+
+static void test_the_poison_spell_makes_a_monster_fight_back(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = poison_target(1000);
+
+  mag_affects(20, ch, mob, SPELL_POISON, SAVING_FORT);
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(mob));
+  end_fight(ch, mob);
+}
+
+static void test_a_poisoned_blade_lasts_five_hits(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(16);
+  struct char_data *mob = poison_target(30000);
+  struct obj_data *weapon = arm(ch, TYPE_BLUDGEON, CRIT_20_X2);
+  int i, before, hits;
+
+  SET_SKILL(ch, SKILL_POISON_BLADE, 101);
+  do_poison(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, weapon->poison_hits);
+
+  GET_OBJ_VAL(weapon, 3) = TYPE_PIERCE - TYPE_HIT;
+  set_fighting(ch, mob);
+  do_poison(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, weapon->poison_hits);
+  stop_fighting(ch);
+
+  do_poison(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(5, weapon->poison_hits);
+  TEST_ASSERT_EQUAL_INT(16, weapon->poison_level);
+
+  GET_SAVE(mob, SAVING_FORT) = -100;
+  for (i = hits = 0; i < 1000 && hits < 5; i++) {
+    before = GET_HIT(mob);
+    hit(ch, mob, TYPE_UNDEFINED);
+    if (GET_HIT(mob) < before)
+      hits++;
+    TEST_ASSERT_EQUAL_INT(5 - hits, weapon->poison_hits);
+  }
+  TEST_ASSERT_EQUAL_INT(5, hits);
+  TEST_ASSERT_EQUAL_INT(POISON_MODERATE, poison_level(mob));
+  hit(ch, mob, TYPE_UNDEFINED);
+  TEST_ASSERT_EQUAL_INT(0, weapon->poison_hits);
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_treating_poison_works_once(void)
+{
+  char nobody[] = "";
+  static const int after[] = { 0, POISON_WEAK, POISON_WEAK, POISON_WEAK, POISON_MODERATE };
+  static const int levels[] = { 0, 1, 10, 18, 25 };
+  int strength, tries;
+
+  for (strength = POISON_WEAK; strength <= POISON_DEADLY; strength++) {
+    struct char_data *ch = new_fighter(20);
+
+    ch->real_abils.dex = ch->aff_abils.dex = 12;
+    ch->real_abils.str = ch->aff_abils.str = 12;
+    /* A natural 20 on the save ends the poison: poison them again. */
+    for (tries = 0; tries < 1000 && !poison_was_treated(ch); tries++) {
+      cure_poison(ch);
+      poison_for_sure(ch, ch, levels[strength]);
+      SET_SKILL(ch, SKILL_TREAT_POISON, 101);
+      do_treat(ch, nobody, 0, 0);
+    }
+    TEST_ASSERT_EQUAL_INT(after[strength], poison_level(ch));
+    TEST_ASSERT_EQUAL_INT(NO_SAVE, poison_dc(ch));
+    TEST_ASSERT_EQUAL_INT(10, GET_STR(ch));
+    TEST_ASSERT_EQUAL_INT(12, GET_DEX(ch));
+    TEST_ASSERT_TRUE(ch->char_specials.poison_rounds <= (after[strength] == POISON_WEAK ? 5 : 6));
+
+    /* The second time does nothing, not even a save. */
+    for (tries = 0; tries < 100; tries++)
+      do_treat(ch, nobody, 0, 0);
+    TEST_ASSERT_EQUAL_INT(after[strength], poison_level(ch));
+  }
+}
+
+static void test_treating_poison_can_end_it_but_not_in_a_fight(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = poison_target(1000);
+
+  SET_SKILL(ch, SKILL_TREAT_POISON, 101);
+  poison_for_sure(ch, ch, 25);
+  GET_SAVE(ch, SAVING_FORT) = 120;
+
+  set_fighting(ch, mob);
+  do_treat(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(POISON_DEADLY, poison_level(ch));
+  TEST_ASSERT_FALSE(poison_was_treated(ch));
+  stop_fighting(ch);
+
+  /* A natural 1 fails even so. */
+  while (poison_level(ch)) {
+    cure_poison(ch);
+    poison_for_sure(ch, ch, 25);
+    do_treat(ch, nobody, 0, 0);
+  }
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.poison_rounds);
+}
+
+static void test_antidotes(void)
+{
+  static const int levels[] = { 0, 1, 10, 18, 25 };
+  static const int after[] = { 0, 0, 0, POISON_WEAK, POISON_MODERATE };
+  int strength;
+
+  for (strength = POISON_WEAK; strength <= POISON_DEADLY; strength++) {
+    struct char_data *mob = poison_target(1000);
+
+    poison_for_sure(mob, mob, levels[strength]);
+    mag_unaffects(10, mob, mob, SPELL_LESSER_ANTIDOTE, 0);
+    TEST_ASSERT_EQUAL_INT(after[strength], poison_level(mob));
+
+    poison_for_sure(mob, mob, 25);
+    mag_unaffects(10, mob, mob, SPELL_REMOVE_POISON, 0);
+    TEST_ASSERT_EQUAL_INT(POISON_NONE, poison_level(mob));
+    TEST_ASSERT_EQUAL_INT(0, mob->char_specials.poison_rounds);
+  }
+}
+
+static void test_deadly_poison_costs_a_quarter_of_the_attacks(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = poison_target(30000);
+  int i, lost = 0;
+
+  poison_for_sure(ch, ch, 25);
+  GET_HITROLL(ch) = 100;
+  set_fighting(ch, mob);
+  read_debug_text(ch, NRM);
+  for (i = 0; i < 2000; i++) {
+    *debug_text = '\0';
+    perform_violence();
+    if (strstr(debug_text, "doubles you over"))
+      lost++;
+  }
+  stop_reading_debug_text();
+  TEST_ASSERT_TRUE(lost > 400 && lost < 600);
+  end_fight(ch, mob);
+}
+
 static void test_a_disarmed_monster_gets_its_weapon_back(void)
 {
   char nobody[] = "";
@@ -3841,6 +4153,25 @@ static void test_a_dying_captive_is_not_rescued_by_a_kill_during_its_death(void)
   assert_not_rescued(holder);
 }
 
+/* Poison remembers who did it by script id, from dg_scripts.c. */
+static long last_script_id = 0;
+
+long char_script_id(struct char_data *ch)
+{
+  if (!ch->script_id)
+    ch->script_id = ++last_script_id;
+  return ch->script_id;
+}
+
+struct char_data *find_char(long n)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch && ch->script_id != n; ch = ch->next)
+    ;
+  return ch;
+}
+
 /* Other spell routines referenced by call_magic() are outside this fixture. */
 ASPELL(spell_charm) {}
 ASPELL(spell_create_water) {}
@@ -4258,6 +4589,18 @@ int main(void)
   RUN_TEST(test_defenses_stop_or_halve_blows);
   RUN_TEST(test_defenses_need_the_right_gear_and_footing);
   RUN_TEST(test_a_disarmed_monster_gets_its_weapon_back);
+  RUN_TEST(test_poison_strength_depends_on_level);
+  RUN_TEST(test_each_poison_does_what_it_should);
+  RUN_TEST(test_poison_takes_no_score_below_three);
+  RUN_TEST(test_only_a_stronger_poison_replaces_one_at_work);
+  RUN_TEST(test_a_fortitude_save_stops_poison);
+  RUN_TEST(test_a_poison_kill_goes_to_the_poisoner);
+  RUN_TEST(test_the_poison_spell_makes_a_monster_fight_back);
+  RUN_TEST(test_a_poisoned_blade_lasts_five_hits);
+  RUN_TEST(test_treating_poison_works_once);
+  RUN_TEST(test_treating_poison_can_end_it_but_not_in_a_fight);
+  RUN_TEST(test_antidotes);
+  RUN_TEST(test_deadly_poison_costs_a_quarter_of_the_attacks);
   RUN_TEST(test_a_monster_cannot_pick_up_a_weapon_it_lost);
   RUN_TEST(test_a_kick_ignores_most_armor);
   RUN_TEST(test_meditating_lasts_until_the_rest_ends);

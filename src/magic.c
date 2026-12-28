@@ -107,14 +107,13 @@ bool save_roll_succeeds(int roll, int bonus, int dc)
   return roll + bonus >= dc;
 }
 
-/* Roll victim's saving throw against a spell ch cast at the given level. TRUE
- * means victim resists. */
-bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, int level)
+/* Roll victim's saving throw against the given difficulty, with extra added to
+ * the roll. ch is whoever caused it. TRUE means victim resists. */
+bool saving_throw(struct char_data *ch, struct char_data *victim, int type, int dc, int extra)
 {
   static const char *save_names[NUM_OF_SAVING_THROWS] = { "Fortitude", "Reflex", "Will" };
   int roll = rand_number(1, 20);
-  int bonus = save_bonus(victim, type);
-  int dc = spell_save_dc(ch, level);
+  int bonus = save_bonus(victim, type) + extra;
   bool immortal = !IS_NPC(victim) && GET_LEVEL(victim) >= LVL_IMMORT;
   bool saved = immortal || save_roll_succeeds(roll, bonus, dc);
 
@@ -130,6 +129,196 @@ bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, i
   }
 
   return saved;
+}
+
+/* Roll victim's saving throw against a spell ch cast at the given level. */
+bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, int level)
+{
+  return saving_throw(ch, victim, type, spell_save_dc(ch, level), 0);
+}
+
+/* What each strength of poison does. */
+static const struct {
+  int dice_num;		/* Damage each round ... */
+  int dice_size;
+  int rounds;		/* ... for this many rounds */
+  int str, dex, hitroll;	/* What the scores lose ... */
+  int hours;		/* ... for this many game hours, and part of one more */
+  const char *to_vict, *to_room;
+} poisons[] = {
+  { 0, 0, 0, 0, 0, 0, 0, NULL, NULL },
+  { 1, 4, 5, 2, 0, 2, 2, "You feel sick.", "$n looks a little sick." },
+  { 1, 6, 6, 2, 0, 3, 4, "You feel very sick.", "$n gets violently ill!" },
+  { 2, 6, 7, 4, 6, 4, 8, "You feel horribly sick, and your limbs grow heavy.",
+    "$n gets violently ill, and sways on $s feet!" },
+  { 2, 8, 8, 6, 8, 5, 12, "Deadly venom burns through your veins!",
+    "$n turns grey as deadly venom burns through $s veins!" },
+};
+
+/* Poison takes no score below this. */
+#define POISON_LOWEST_SCORE 3
+/* The save against poison of unknown origin, such as a script's or a meal's. */
+#define POISON_DEFAULT_DC 14
+
+/* The strength of poison from someone of the given level. */
+int poison_strength(int level)
+{
+  if (level < 10)
+    return POISON_WEAK;
+  if (level < 18)
+    return POISON_MODERATE;
+  if (level < 25)
+    return POISON_STRONG;
+  return POISON_DEADLY;
+}
+
+/* Poison is a set of affects, so that it is saved with a player. The one with
+ * the flag has the strength as its modifier, and a second without a location
+ * has the difficulty of the save, made negative once it has been treated. */
+static struct affected_type *poison_dc_affect(struct char_data *ch)
+{
+  struct affected_type *af;
+
+  for (af = ch->affected; af; af = af->next)
+    if (af->spell == SPELL_POISON && af->location == APPLY_NONE &&
+        !IS_SET_AR(af->bitvector, AFF_POISON))
+      return af;
+  return NULL;
+}
+
+int poison_dc(struct char_data *ch)
+{
+  struct affected_type *af = poison_dc_affect(ch);
+
+  return af ? abs(af->modifier) : POISON_DEFAULT_DC;
+}
+
+bool poison_was_treated(struct char_data *ch)
+{
+  struct affected_type *af = poison_dc_affect(ch);
+
+  return af && af->modifier < 0;
+}
+
+void mark_poison_treated(struct char_data *ch)
+{
+  struct affected_type *af = poison_dc_affect(ch);
+
+  if (af)
+    af->modifier = -abs(af->modifier);
+}
+
+/* Whatever put poison in ch, take it out. */
+bool cure_poison(struct char_data *ch)
+{
+  struct affected_type *af, *next;
+  bool cured = FALSE;
+
+  for (af = ch->affected; af; af = next) {
+    next = af->next;
+    if (af->spell == SPELL_POISON || IS_SET_AR(af->bitvector, AFF_POISON)) {
+      affect_remove(ch, af);
+      cured = TRUE;
+    }
+  }
+  ch->char_specials.poison_rounds = 0;
+  return cured;
+}
+
+static void add_poison_affect(struct char_data *ch, int location, int modifier, int hours, bool flag)
+{
+  struct affected_type af;
+
+  new_affect(&af);
+  af.spell = SPELL_POISON;
+  af.duration = hours;
+  af.location = location;
+  af.modifier = modifier;
+  if (flag)
+    SET_BIT_AR(af.bitvector, AFF_POISON);
+  affect_to_char(ch, &af);
+}
+
+/* How much of a penalty a score can take. */
+static int poison_penalty(int score, int penalty)
+{
+  return MAX(0, MIN(penalty, score - POISON_LOWEST_SCORE));
+}
+
+/* Replace any poison in ch. dc is as poison_dc_affect() has it. */
+static void set_poison(struct char_data *ch, int strength, int dc, int hours)
+{
+  int str, dex;
+
+  cure_poison(ch);
+  str = poison_penalty(GET_STR(ch), poisons[strength].str);
+  dex = poison_penalty(GET_DEX(ch), poisons[strength].dex);
+
+  add_poison_affect(ch, APPLY_NONE, dc, hours, FALSE);
+  add_poison_affect(ch, APPLY_HITROLL, -poisons[strength].hitroll, hours, FALSE);
+  if (str)
+    add_poison_affect(ch, APPLY_STR, -str, hours, FALSE);
+  if (dex)
+    add_poison_affect(ch, APPLY_DEX, -dex, hours, FALSE);
+  add_poison_affect(ch, APPLY_NONE, strength, hours, TRUE);
+}
+
+/* Lower the strength of the poison in ch, but not below weak. What it still has
+ * to do is no more than the weaker poison would. Returns whether it changed. */
+bool weaken_poison(struct char_data *ch, int levels)
+{
+  struct affected_type *af = poison_dc_affect(ch);
+  int strength = poison_level(ch), rounds = ch->char_specials.poison_rounds;
+  int hours;
+
+  if (!af || strength <= POISON_WEAK)
+    return FALSE;
+
+  strength = MAX(POISON_WEAK, strength - levels);
+  hours = MIN(af->duration, poisons[strength].hours);
+  set_poison(ch, strength, af->modifier, hours);
+  ch->char_specials.poison_rounds = MIN(rounds, poisons[strength].rounds);
+  return TRUE;
+}
+
+/* Someone of the given level tries to poison victim, who can resist with a
+ * Fortitude save against dc. ch is who did it, and gets the credit if it kills.
+ * That is victim for poison that is nobody's doing. */
+int poison_char(struct char_data *ch, struct char_data *victim, int level, int dc)
+{
+  int strength = poison_strength(level), current = poison_level(victim);
+
+  /* Poisons do not add up. The same one can be given again once the first has
+   * done its damage. */
+  if (strength < current || (strength == current && victim->char_specials.poison_rounds))
+    return POISON_NO_EFFECT;
+  if (saving_throw(ch, victim, SAVING_FORT, dc, 0))
+    return POISON_RESISTED;
+
+  set_poison(victim, strength, dc, poisons[strength].hours);
+  victim->char_specials.poison_rounds = poisons[strength].rounds;
+  /* The stand-in that casts for a script is gone right after. */
+  victim->char_specials.poisoned_by =
+    ch == victim || (IS_NPC(ch) && GET_MOB_VNUM(ch) == DG_CASTER_PROXY) ? 0 : char_script_id(ch);
+
+  act(poisons[strength].to_vict, FALSE, victim, 0, 0, TO_CHAR);
+  act(poisons[strength].to_room, TRUE, victim, 0, 0, TO_ROOM);
+  return POISON_TOOK_HOLD;
+}
+
+/* Food and drink hold weak poison, whoever poisoned them. */
+void poison_from_food(struct char_data *ch)
+{
+  if (poison_char(ch, ch, 1, POISON_DEFAULT_DC) == POISON_RESISTED)
+    send_to_char(ch, "Your stomach turns, but you keep the poison from taking hold.\r\n");
+}
+
+/* The damage poison does to ch this round. */
+int roll_poison_damage(struct char_data *ch)
+{
+  int strength = poison_level(ch);
+
+  return dice(poisons[strength].dice_num, poisons[strength].dice_size);
 }
 
 /* affect_update: called from comm.c (causes spells to wear off) */
@@ -665,18 +854,21 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_POISON:
-    if (mag_savingthrow(ch, victim, savetype, level)) {
-      send_to_char(ch, "%s", CONFIG_NOEFFECT);
+    if (!pk_allowed(ch, victim)) {
+      send_to_char(ch, "Player killing is not permitted.\r\n");
       return;
     }
-
-    af[0].location = APPLY_STR;
-    af[0].duration = GET_LEVEL(ch);
-    af[0].modifier = -2;
-    SET_BIT_AR(af[0].bitvector, AFF_POISON);
-    to_vict = "You feel very sick.";
-    to_room = "$n gets violently ill!";
-    break;
+    switch (poison_char(ch, victim, level, spell_save_dc(ch, level))) {
+    case POISON_NO_EFFECT:
+    case POISON_RESISTED:
+      send_to_char(ch, "%s", CONFIG_NOEFFECT);
+      break;
+    }
+    /* A monster knows who did this, whether or not it worked. */
+    if (IS_NPC(victim) && !IS_NPC(ch) && !FIGHTING(victim) && AWAKE(victim) &&
+        !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
+      set_fighting(victim, ch);
+    return;
 
   case SPELL_PROT_FROM_EVIL:
     af[0].duration = 24;
@@ -1156,6 +1348,19 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     check_rescue_on_recovery(ch, victim, old_position);
 }
 
+/* A lesser antidote cures weak and moderate poison. Anything stronger only gets
+ * weaker, and then this returns TRUE. */
+static bool weaken_poison_for_antidote(struct char_data *ch)
+{
+  if (poison_level(ch) < POISON_STRONG || !weaken_poison(ch, 2))
+    return FALSE;
+
+  act("A warm feeling spreads through your body, and the poison loses some of its grip.",
+      FALSE, ch, 0, 0, TO_CHAR);
+  act("$n looks a little better.", TRUE, ch, 0, 0, TO_ROOM);
+  return TRUE;
+}
+
 void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
 		        int spellnum, int type)
 {
@@ -1177,10 +1382,16 @@ void mag_unaffects(int level, struct char_data *ch, struct char_data *victim,
     to_room = "There's a momentary gleam in $n's eyes.";
     break;
   case SPELL_REMOVE_POISON:
-    spell = SPELL_POISON;
-    to_vict = "A warm feeling runs through your body!";
-    to_room = "$n looks better.";
-    break;
+  case SPELL_LESSER_ANTIDOTE:
+    if (spellnum == SPELL_LESSER_ANTIDOTE && weaken_poison_for_antidote(victim))
+      return;
+    if (!cure_poison(victim)) {
+      send_to_char(ch, "%s", CONFIG_NOEFFECT);
+      return;
+    }
+    act("A warm feeling runs through your body!", FALSE, victim, 0, ch, TO_CHAR);
+    act("$n looks better.", TRUE, victim, 0, ch, TO_ROOM);
+    return;
   case SPELL_REMOVE_CURSE:
     spell = SPELL_CURSE;
     to_vict = "You don't feel so unlucky.";

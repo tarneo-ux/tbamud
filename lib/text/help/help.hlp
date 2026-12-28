@@ -2041,6 +2041,7 @@ ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
 KICK BASH WHIRLWIND DISARM       - Warrior battle skills.
 BACKSTAB CIRCLE                  - Thief battle skills.
+POISON-BLADE TREAT-POISON        - Poison, and what to do about it.
 EXTRA-ATTACKS MASTERY DEFENSES   - Skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
@@ -2560,7 +2561,7 @@ Cast on food or drinks (drink containers) you will be able to
 sense if it is poisoned.
 
 Cast on a person you will be able to see if that person is
-poisoned.
+poisoned, and how strong the poison is.
 #0
 DETTA
 
@@ -7004,21 +7005,59 @@ DEAD       - Player being extracted.
 
 See also: FLAGS, PRF
 #31
-POISON
+POISON POISONED VENOM ANTIDOTE LESSER-ANTIDOTE
 
 Usage       : cast 'poison' <victim | food | drink>
-Accumulative: Yes on persons.
-Duration    : Level hours, or permanent on food and drinks.
+Accumulative: No
+Duration    : 3 to 15 minutes, or permanent on food and drinks.
 Level       : Cleric Level 8, Mage level 14.
 
-Casting poison on food or drink (containers) will poison it.  Eating
-poisoned food/drinks will poison the person eating or drinking.
+There are four strengths of poison.  Yours depends on your level, whether you
+use the spell or a poisoned blade.  Monsters follow the same rules.
 
-A person who is poisoned will suffer damage every hour, lose strength, and
-gain fewer points than usual.
+  Poison    Level   Damage each round   Penalties                     Lasts
+  ---------------------------------------------------------------------------
+  Weak      1-9     1d4 for 5 rounds    -2 Str, -2 attack              3 min
+  Moderate  10-17   1d6 for 6 rounds    -2 Str, -3 attack              6 min
+  Strong    18-24   2d6 for 7 rounds    -4 Str, -6 Dex, -4 attack     10 min
+  Deadly    25+     2d8 for 8 rounds    -6 Str, -8 Dex, -5 attack     15 min
 
+Deadly poison also has a 1 in 4 chance each round to cost you your attacks.  No
+score drops below 3 from poison.  While poisoned you recover hit points, mana
+and movement at a quarter of the usual rate.
 
-See also: REMOVE-POISON, DETECT-POISON
+A Fortitude save stops poison completely.  Poisons do not add up: a stronger
+one replaces a weaker one, and another dose of the same strength does nothing
+until the first has stopped hurting.  Poison can kill, and the kill goes to
+whoever used it.
+
+Poisoned food and drink hold weak poison.
+
+What helps:
+
+  Remove poison     This spell cures any poison, but not during a fight.
+  Antidote          Potions that cure any poison, even during a fight.
+  Lesser antidote   Cures weak and moderate poison, and lowers strong and
+                    deadly by two levels, even during a fight.  The magic shop
+                    in Midgaard sells it.
+  Treat poison      This skill lowers poison by two levels, and may end it.
+
+See also: REMOVE-POISON, DETECT-POISON, POISON-BLADE, TREAT-POISON, SAVING-THROWS
+#0
+POISON-BLADE POISONBLADE POISON-WEAPON
+
+Usage: poison [weapon]
+
+Coats a slashing or piercing weapon with poison, which lasts for its next 5
+hits.  Each of those can poison whoever is hit.  Without a name you coat the
+weapon you are wielding.
+
+You can't do this during a fight.  The poison is as strong as your level makes
+it, and is lost when you leave the game.
+
+Thieves learn poison blade at level 16.
+
+See also: POISON, SKILLS, BACKSTAB, CIRCLE
 #0
 POLICIES INFO NEWS POLICY VERSION UPDATES RULES
 
@@ -8298,9 +8337,10 @@ Accumulative: No
 Duration    : Instantaneous
 Level       : Cleric level 10.
 
-Will remove the affects of poison from a victim or an object.
+Cures any poison in someone, or takes the poison out of food or drink.  You
+can't cast it during a fight.
 
-See also: POISON
+See also: POISON, TREAT-POISON
 #0
 REPLY
 
@@ -9179,12 +9219,13 @@ SKILLS
 |                    |                    | Track          6   | Second attack  6   |
 |                    |                    | Bandage        9   | Bandage        7   |
 |                    |                    | Circle        10   | Track          9   |
-|                    |                    | Second attack 12   | Parry         10   |
-|                    |                    | Piercing      13   | Bash          12   |
+|                    |                    | Treat poison  11   | Parry         10   |
+|                    |                    | Second attack 12   | Bash          12   |
+|                    |                    | Piercing      13   | Treat poison  13   |
 |                    |                    | Evade         14   | Third attack  14   |
-|                    |                    | Second stab   18   | Whirlwind     16   |
-|                    |                    | Third attack  24   | Disarm        20   |
-|                    |                    |                    | Fourth attack 24   |
+|                    |                    | Poison blade  16   | Whirlwind     16   |
+|                    |                    | Second stab   18   | Disarm        20   |
+|                    |                    | Third attack  24   | Fourth attack 24   |
 -------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
@@ -9193,7 +9234,7 @@ is second backstab.
 Practice your skills with a guildmaster to get better at them.
 
 See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
-BACKSTAB, CIRCLE, DISARM, DEFENSES
+BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE
 
 #0
 SKILLSET SETSKILL
@@ -10667,8 +10708,8 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-bandage, circle, second attack, piercing mastery, evade, second backstab,
-third attack
+bandage, circle, treat poison, second attack, piercing mastery, evade,
+poison blade, second backstab, third attack
 
 See the help on each skill for more information.
 
@@ -10809,6 +10850,24 @@ Sets whether or not players can track through doors.
 
 See also: TOGGLE, TRACK
 #31
+TREAT-POISON TREAT TREATING
+
+Usage: treat [self | person]
+
+Draws poison out of yourself or someone else in the room.  Neither of you can
+be in a fight.  You can try again if you fail.
+
+When it works, the poison drops by two levels, though never below weak.  Your
+patient also gets a new Fortitude save against the poison as it was at first,
+with a bonus of a tenth of your level.  If that succeeds, the poison is gone.
+
+Each poisoning can be treated successfully only once.  If the save fails, the
+weaker poison runs its course unless a spell or an antidote ends it.
+
+Thieves learn to treat poison at level 11 and warriors at level 13.
+
+See also: POISON, REMOVE-POISON, BANDAGE, SKILLS
+#0
 TRIAL-ROOM TRIAL-VNUM TRIALVNUM INTRO TRIALROOM TRIALS TRAILROOM APPROVAL VNUM-APPROVAL TRAIL-VNUM TESTROOMS WIZNUMBER TRAINING-VNUM TEST-ROOM TRAIL-ROOM TRAILROOM AUTHORIZE
 
    During your initial training you will be able to edit a single trial Vnum.
@@ -12915,8 +12974,8 @@ ability to use magic of any sort.
 You can improve your skills by using the practice command.
 
 Skills available to warriors: kick, rescue, slashing mastery, piercing mastery,
-bludgeoning mastery, second attack, bandage, track, parry, bash, third attack,
-whirlwind, disarm, fourth attack
+bludgeoning mastery, second attack, bandage, track, parry, bash, treat poison,
+third attack, whirlwind, disarm, fourth attack
 
 See also: PRACTICE
 #0

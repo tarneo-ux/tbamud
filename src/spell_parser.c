@@ -1031,6 +1031,9 @@ void mag_assign_spells(void) {
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/
+  spello(SPELL_LESSER_ANTIDOTE, "lesser antidote", 0, 0, 0, POS_SITTING,
+  TAR_CHAR_ROOM, FALSE, MAG_UNAFFECTS, NULL);
+
   spello(SPELL_DG_AFFECT, "Script-inflicted", 0, 0, 0, POS_SITTING,
   TAR_IGNORE, TRUE, 0, NULL);
 
@@ -1061,5 +1064,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_SHIELD_BLOCK, "shield block");
   skillo(SKILL_PARRY, "parry");
   skillo(SKILL_DISARM, "disarm");
+  skillo(SKILL_TREAT_POISON, "treat poison");
+  skillo(SKILL_POISON_BLADE, "poison blade");
 }
 

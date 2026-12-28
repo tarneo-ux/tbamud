@@ -131,6 +131,8 @@
 #define SKILL_SHIELD_BLOCK          152
 #define SKILL_PARRY                 153
 #define SKILL_DISARM                154
+#define SKILL_TREAT_POISON          155
+#define SKILL_POISON_BLADE          156
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -139,6 +141,8 @@
  * intended use is for spells and skills associated with objects (such as
  * SPELL_IDENTIFY used with scrolls of identify) or non-players (such as NPC
  * only spells). */
+
+#define SPELL_LESSER_ANTIDOTE        201 /* The potion's effect: no one can cast it. */
 
 /* To make an affect induced by dg_affect look correct on 'stat' we need to
  * define it with a 'spellname'. */
@@ -319,6 +323,29 @@ int spell_save_type(int spellnum);
 int spell_save_dc(struct char_data *ch, int level);
 bool save_roll_succeeds(int roll, int bonus, int dc);
 bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, int level);
+bool saving_throw(struct char_data *ch, struct char_data *victim, int type, int dc, int extra);
+
+/* Poison, from magic.c. Its strength depends on the level of whoever poisons. */
+#define POISON_NONE     0
+#define POISON_WEAK     1
+#define POISON_MODERATE 2
+#define POISON_STRONG   3
+#define POISON_DEADLY   4
+
+/* What became of an attempt to poison someone. */
+#define POISON_NO_EFFECT 0	/* A poison at least as strong is at work. */
+#define POISON_RESISTED  1
+#define POISON_TOOK_HOLD 2
+
+int poison_strength(int level);
+int poison_char(struct char_data *ch, struct char_data *victim, int level, int dc);
+void poison_from_food(struct char_data *ch);
+bool cure_poison(struct char_data *ch);
+bool weaken_poison(struct char_data *ch, int levels);
+int poison_dc(struct char_data *ch);
+bool poison_was_treated(struct char_data *ch);
+void mark_poison_treated(struct char_data *ch);
+int roll_poison_damage(struct char_data *ch);
 void affect_update(void);
 
 /* from spell_parser.c */

@@ -534,6 +534,19 @@ E
 canoe~
    The canoe is fairly light.
 ~
+#3062
+potion lesser antidote~
+a lesser antidote~
+A small vial of murky green liquid has carelessly been left here.~
+~
+10 g 0 0 0 ao 0 0 0 0 0 0 0
+10 201 -1 -1
+1 131 10 0 0
+E
+potion lesser antidote vial~
+   The label reads 'For stings, bites and bad meals.  May not be enough for
+worse.'
+~
 #3070
 gauntlets bronze~
 a pair of bronze gauntlets~
