@@ -171,6 +171,9 @@ static void show_obj_modifiers(struct obj_data *obj, struct char_data *ch)
   if (OBJ_FLAGGED(obj, ITEM_HUM))
     send_to_char(ch, " ..It emits a faint humming sound!");
 
+  if (obj->sharp_hits)
+    send_to_char(ch, " ..It has a keen edge!");
+
   if (obj->poison_hits)
     send_to_char(ch, " ..It glistens with poison!");
 }
@@ -2932,3 +2935,137 @@ ACMD(do_scan)
     send_to_char(ch, "You don't see anything nearby!\r\n");
   }
 } // end of do_scan
+
+/* A look into the next room, without going there. A failed look says so, and
+ * never that the room is safe. */
+ACMD(do_scout)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct room_direction_data *exit;
+  struct char_data *tch;
+  struct obj_data *light;
+  room_rnum room;
+  int door, seen = 0;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_SCOUT)) {
+    send_to_char(ch, "You have no idea how to scout ahead.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You are too busy fighting!\r\n");
+    return;
+  }
+  if (AFF_FLAGGED(ch, AFF_BLIND)) {
+    send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg) {
+    send_to_char(ch, "Scout in which direction?\r\n");
+    return;
+  }
+  if ((door = search_block(arg, dirs, FALSE)) < 0 &&
+      (door = search_block(arg, autoexits, FALSE)) < 0) {
+    send_to_char(ch, "That is not a direction.\r\n");
+    return;
+  }
+
+  exit = door < DIR_COUNT ? EXIT(ch, door) : NULL;
+  if (!exit || exit->to_room == NOWHERE || EXIT_FLAGGED(exit, EX_HIDDEN)) {
+    send_to_char(ch, "There is no way to go in that direction.\r\n");
+    return;
+  }
+  if (EXIT_FLAGGED(exit, EX_CLOSED)) {
+    send_to_char(ch, "The way is closed, and you can't see past it.\r\n");
+    return;
+  }
+
+  room = exit->to_room;
+  act("$n peers carefully ahead.", TRUE, ch, 0, 0, TO_ROOM);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_SCOUT)) {
+    send_to_char(ch, "You can't get a good look.\r\n");
+    return;
+  }
+  /* A light of your own shines in there too. */
+  light = GET_EQ(ch, WEAR_LIGHT);
+  if (IS_DARK(room) && !CAN_SEE_IN_DARK(ch) &&
+      !(light && GET_OBJ_TYPE(light) == ITEM_LIGHT && GET_OBJ_VAL(light, 2))) {
+    send_to_char(ch, "It is too dark there to get a good look.\r\n");
+    return;
+  }
+
+  send_to_char(ch, "You scout %s: %s\r\n", dirs[door], world[room].name);
+  if (ROOM_FLAGGED(room, ROOM_TRAP) || ROOM_FLAGGED(room, ROOM_DEATH))
+    send_to_char(ch, "%sIt is a trap!  Going there could kill you.%s\r\n",
+      CCRED(ch, C_NRM), CCNRM(ch, C_NRM));
+  else
+    send_to_char(ch, "You see no sign of a trap.\r\n");
+
+  for (tch = world[room].people; tch; tch = tch->next_in_room) {
+    if (!CAN_SEE(ch, tch))
+      continue;
+    seen++;
+    send_to_char(ch, "  %s%s%s%s\r\n", GET_NAME(tch),
+      mob_would_attack(tch, ch) ? CCRED(ch, C_NRM) : "",
+      mob_would_attack(tch, ch) ? " would attack you on sight!" : "",
+      CCNRM(ch, C_NRM));
+  }
+  if (!seen)
+    send_to_char(ch, "You see nobody there.\r\n");
+}
+
+/* What anyone with an eye for it can tell about an item. The magic in it takes
+ * the identify spell. */
+ACMD(do_lore)
+{
+  char arg[MAX_INPUT_LENGTH], type[MAX_STRING_LENGTH];
+  struct char_data *tmp;
+  struct obj_data *obj;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_ARCANE_LORE)) {
+    send_to_char(ch, "You don't know enough about such things.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You have no time to study anything in the middle of a fight!\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg) {
+    send_to_char(ch, "What do you want to know more about?\r\n");
+    return;
+  }
+  if (!generic_find(arg, FIND_OBJ_INV | FIND_OBJ_EQUIP | FIND_OBJ_ROOM, ch, &tmp, &obj) || !obj) {
+    send_to_char(ch, "You don't see that here.\r\n");
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_ARCANE_LORE)) {
+    act("You can't recall anything useful about $p.", FALSE, ch, obj, 0, TO_CHAR);
+    return;
+  }
+
+  sprinttype(GET_OBJ_TYPE(obj), item_types, type, sizeof(type));
+  act("You recall what you know about $p:", FALSE, ch, obj, 0, TO_CHAR);
+  send_to_char(ch, "Type: %s, Weight: %d, Value: %d\r\n", type, GET_OBJ_WEIGHT(obj), GET_OBJ_COST(obj));
+
+  if (GET_OBJ_TYPE(obj) == ITEM_WEAPON) {
+    int mastery = weapon_mastery(obj);
+
+    send_to_char(ch, "Damage: %dd%d, %s, average %.1f\r\n", GET_OBJ_VAL(obj, 1), GET_OBJ_VAL(obj, 2),
+      mastery == SKILL_SLASHING ? "slashing" : mastery == SKILL_PIERCING ? "piercing" : "bludgeoning",
+      ((GET_OBJ_VAL(obj, 2) + 1) / 2.0) * GET_OBJ_VAL(obj, 1));
+    send_to_char(ch, "Critical hit: %s\r\n", weapon_crit_type(obj)->name);
+  } else if (GET_OBJ_TYPE(obj) == ITEM_ARMOR)
+    send_to_char(ch, "Armor: %d\r\n", GET_OBJ_VAL(obj, 0));
+}

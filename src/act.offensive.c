@@ -695,19 +695,12 @@ ACMD(do_bandage)
 /* How many hits a coat of poison on a weapon lasts for. */
 #define POISON_HITS 5
 
-ACMD(do_poison)
+/* The slashing or piercing weapon ch names, or wields if there is no name. If
+ * there is none, tell ch what is wrong with trying to do this to it. */
+static struct obj_data *find_blade(struct char_data *ch, char *argument, const char *verb)
 {
   char arg[MAX_INPUT_LENGTH];
   struct obj_data *weapon;
-
-  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_POISON_BLADE)) {
-    send_to_char(ch, "You know nothing about poisoning a blade.\r\n");
-    return;
-  }
-  if (FIGHTING(ch)) {
-    send_to_char(ch, "You can't do that in the middle of a fight!\r\n");
-    return;
-  }
 
   one_argument(argument, arg);
 
@@ -720,13 +713,31 @@ ACMD(do_poison)
     if (*arg)
       send_to_char(ch, "You don't have that.\r\n");
     else
-      send_to_char(ch, "Poison which weapon?\r\n");
-    return;
+      send_to_char(ch, "Which weapon do you want to %s?\r\n", verb);
+    return NULL;
   }
   if (GET_OBJ_TYPE(weapon) != ITEM_WEAPON || weapon_mastery(weapon) == SKILL_BLUDGEONING) {
-    send_to_char(ch, "Only a slashing or piercing weapon can be poisoned.\r\n");
+    send_to_char(ch, "You can only %s a slashing or piercing weapon.\r\n", verb);
+    return NULL;
+  }
+  return weapon;
+}
+
+ACMD(do_poison)
+{
+  struct obj_data *weapon;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_POISON_BLADE)) {
+    send_to_char(ch, "You know nothing about poisoning a blade.\r\n");
     return;
   }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You can't do that in the middle of a fight!\r\n");
+    return;
+  }
+
+  if (!(weapon = find_blade(ch, argument, "poison")))
+    return;
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 
@@ -740,6 +751,44 @@ ACMD(do_poison)
   weapon->poison_level = GET_LEVEL(ch);
   act("You coat $p with poison.", FALSE, ch, weapon, 0, TO_CHAR);
   act("$n coats $p with poison.", TRUE, ch, weapon, 0, TO_ROOM);
+}
+
+/* How many hits a sharp edge lasts for. */
+#define SHARP_HITS 50
+
+ACMD(do_sharpen)
+{
+  struct obj_data *weapon;
+  int bonus = GET_LEVEL(ch) >= 25 ? 3 : GET_LEVEL(ch) >= 15 ? 2 : 1;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_SHARPEN_BLADE)) {
+    send_to_char(ch, "You would only ruin the blade.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You can't do that in the middle of a fight!\r\n");
+    return;
+  }
+  if (!(weapon = find_blade(ch, argument, "sharpen")))
+    return;
+  if (weapon->sharp_hits && (weapon->sharp_bonus > bonus ||
+      (weapon->sharp_bonus == bonus && weapon->sharp_hits == SHARP_HITS))) {
+    act("$p is already as sharp as you can make it.", FALSE, ch, weapon, 0, TO_CHAR);
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_SHARPEN_BLADE)) {
+    act("You work on $p, but it gets no sharper.", FALSE, ch, weapon, 0, TO_CHAR);
+    return;
+  }
+
+  weapon->sharp_hits = SHARP_HITS;
+  weapon->sharp_bonus = bonus;
+  act("You put a keen edge on $p.", FALSE, ch, weapon, 0, TO_CHAR);
+  act("$n sharpens $p.", TRUE, ch, weapon, 0, TO_ROOM);
 }
 
 ACMD(do_treat)

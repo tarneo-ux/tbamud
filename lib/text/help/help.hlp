@@ -634,6 +634,19 @@ and fill out the application.
 See also: OLC, REDIT, MEDIT, OEDIT, ZEDIT, SEDIT, TRIGEDIT, AEDIT
 
 #0
+ARCANE-LORE LORE
+
+Usage: lore <item>
+
+Tells you an item's type, weight and value, the damage and critical hits of a
+weapon, and the armor of a piece of armor.  The item can be with you or in the
+room.  Lore costs no mana, but the magic in an item still takes the identify
+spell.
+
+Magic users learn arcane lore at level 6.
+
+See also: IDENTIFY, SKILLS
+#0
 AREAS 
 
 Usage: areas [level-range] 
@@ -5710,6 +5723,7 @@ NORTH SOUTH EAST WEST UP DOWN   - Most world all go one of these ways.
 ENTER LEAVE SNEAK HIDE          - Move inside/outside/undetected.
 FOLLOW GROUP UNGROUP            - Follow someone, group or ungroup a follower
 LOOK EXITS AUTOEXIT             - Look at the room, see the exits, 
+SCOUT SCAN                      - Look ahead before you go there.
 TRACK                           - Look around.
 RECALL                          - Recall to / set / reset your recall base.
 SLEEP WAKE REST SIT STAND       - Change your position (or others').
@@ -8620,6 +8634,22 @@ you've been playing, and your level. Your money can be viewed with the
 
 See also: ARMOR-CLASS, EXPERIENCE, GOLD
 #0
+SCOUT SCOUTING
+
+Usage: scout <direction>
+
+A careful look into the next room without going there.  You learn its name, who
+is there, who would attack you on sight, and whether the room is a trap.
+
+If you fail you are told so, and nothing about the room.  You can't see through
+closed doors, or anyone who is hidden from you.  To look into a dark room you
+need a light.  A few monsters attack for reasons of their own, and scouting
+won't tell you about those.
+
+Thieves learn to scout at level 7 and warriors at level 18.
+
+See also: SCAN, SKILLS
+#0
 SCREENWIDTHS SCREEN_WIDTHS
 
 Usage: toggle screenwidth [#]
@@ -8627,6 +8657,22 @@ Usage: toggle screenwidth [#]
    Sets how many characters your client can see in one line (40-200).
 
 See also: TOGGLE, PAGELENGTH
+#0
+SCRIBE-SCROLL SCRIBE SCRIBING
+
+Usage: scribe <spell>
+
+Writes a spell you know on a scroll.  It costs the mana of casting the spell,
+and 25 gold coins for each level you need for it.  A failure costs half of the
+gold and no mana.
+
+Anyone can recite the scroll, and those who are able to learn the spell can
+study it.  The spell on it is as strong as when you first learn it, however high
+your own level.  Shops don't buy these scrolls.
+
+Magic users learn to scribe scrolls at level 15.
+
+See also: RECITE, STUDY, SPELLS, SKILLS
 #0
 SCRIPT-MENU MEDIT-SCRIPT-MENU OEDIT-SCRIPT-MENU REDIT-SCRIPT-MENU REDIT-SCRIPTS OEDIT-SCRIPTS MEDIT-SCRIPTS ROOM-SCRIPTS SCRIPTMENUS 
 
@@ -9069,6 +9115,21 @@ page me if you really need something, if I don't respond I'm probably sleeping
 or in class or just don't want to be bothered :-)
 
 #0
+SHARPEN-BLADE SHARPEN
+
+Usage: sharpen [weapon]
+
+Puts a keen edge on a slashing or piercing weapon.  Its next 50 hits do 1 more
+damage, 2 more from level 15, and 3 more from level 25.  Without a name you
+sharpen the weapon you are wielding.
+
+You can't do this during a fight, and the edge is lost when you leave the game.
+The extra damage isn't multiplied by critical hits or backstabs.
+
+Warriors learn to sharpen blades at level 5 and thieves at level 8.
+
+See also: MASTERY, POISON-BLADE, SKILLS
+#0
 SHOCKING-GRASP
 
 Usage       : cast 'shocking grasp' <victim>
@@ -9170,6 +9231,9 @@ The following room flags can be selected:
 15) OLC        - DO NOT USE. Is room modifiable.
 16) *          - DO NOT USE. Breadth-first search mark used by track and hunt.
 17) WORLDMAP   - DO NOT USE. World Map style maps.
+18) TRAP       - Tells players who scout the room that it is a trap. It does
+                 nothing else. Set it on every room with a script that kills or
+                 nearly kills whoever enters, because scout can't read scripts.
 
 Never set UNUSED or DO NOT USE bits, if you find them anywhere. If you 
 do not know what a flag does, DO NOT SET IT!
@@ -9212,18 +9276,20 @@ SKILLS
 | Magic user   level | Cleric       level | Thief        level | Warrior      level |
 -------------------------------------------------------------------------------------
 | Meditation     3   | Bandage        2   | Sneak          1   | Kick           1   |
-| Bandage        8   | Meditation     4   | Pick lock      2   | Rescue         3   |
-| Evade         12   | Bludgeoning    6   | Backstab       3   | Slashing       4   |
-|                    | Shield block   8   | Steal          4   | Piercing       4   |
-|                    | Second attack 16   | Hide           5   | Bludgeoning    4   |
-|                    |                    | Track          6   | Second attack  6   |
-|                    |                    | Bandage        9   | Bandage        7   |
-|                    |                    | Circle        10   | Track          9   |
-|                    |                    | Treat poison  11   | Parry         10   |
-|                    |                    | Second attack 12   | Bash          12   |
-|                    |                    | Piercing      13   | Treat poison  13   |
-|                    |                    | Evade         14   | Third attack  14   |
-|                    |                    | Poison blade  16   | Whirlwind     16   |
+| Arcane lore    6   | Meditation     4   | Pick lock      2   | Rescue         3   |
+| Bandage        8   | Bludgeoning    6   | Backstab       3   | Slashing       4   |
+| Evade         12   | Shield block   8   | Steal          4   | Piercing       4   |
+| Scribe scroll 15   | Second attack 16   | Hide           5   | Bludgeoning    4   |
+|                    |                    | Track          6   | Sharpen blade  5   |
+|                    |                    | Scout          7   | Second attack  6   |
+|                    |                    | Sharpen blade  8   | Bandage        7   |
+|                    |                    | Bandage        9   | Track          9   |
+|                    |                    | Circle        10   | Parry         10   |
+|                    |                    | Treat poison  11   | Bash          12   |
+|                    |                    | Second attack 12   | Treat poison  13   |
+|                    |                    | Piercing      13   | Third attack  14   |
+|                    |                    | Evade         14   | Whirlwind     16   |
+|                    |                    | Poison blade  16   | Scout         18   |
 |                    |                    | Second stab   18   | Disarm        20   |
 |                    |                    | Third attack  24   | Fourth attack 24   |
 -------------------------------------------------------------------------------------
@@ -9234,7 +9300,8 @@ is second backstab.
 Practice your skills with a guildmaster to get better at them.
 
 See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
-BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE
+BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
+SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL
 
 #0
 SKILLSET SETSKILL
@@ -10708,7 +10775,7 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-bandage, circle, treat poison, second attack, piercing mastery, evade,
+scout, sharpen blade, bandage, circle, treat poison, second attack, piercing mastery, evade,
 poison blade, second backstab, third attack
 
 See the help on each skill for more information.
@@ -12974,8 +13041,8 @@ ability to use magic of any sort.
 You can improve your skills by using the practice command.
 
 Skills available to warriors: kick, rescue, slashing mastery, piercing mastery,
-bludgeoning mastery, second attack, bandage, track, parry, bash, treat poison,
-third attack, whirlwind, disarm, fourth attack
+bludgeoning mastery, sharpen blade, second attack, bandage, track, parry, bash, treat poison,
+third attack, whirlwind, scout, disarm, fourth attack
 
 See also: PRACTICE
 #0

@@ -173,11 +173,102 @@ static void test_map_area_hides_disabled_diagonal_exit_and_room(void)
   TEST_ASSERT_EQUAL_INT(SECT_FOREST, map[centre + dx_room][centre + dy_room]);
 }
 
+/* The monster in the next room, if it has made up its mind. */
+static bool attacks_on_sight;
+
+bool mob_would_attack(struct char_data *ch, struct char_data *vict)
+{
+  (void)ch;
+  (void)vict;
+  return attacks_on_sight;
+}
+
+static const char *scout(const char *direction, int skill)
+{
+  char arg[MAX_INPUT_LENGTH];
+
+  strlcpy(arg, direction, sizeof(arg));
+  output_buf[0] = '\0';
+  CONFIG_DIAGONAL_DIRS = YES;
+  SET_SKILL(&actor, SKILL_SCOUT, skill);
+  do_scout(&actor, arg, 0, 0);
+  return output_buf;
+}
+
+static void test_scouting_shows_traps_and_who_attacks(void)
+{
+  struct char_data mob;
+  struct player_special_data mob_specials;
+
+  memset(&mob, 0, sizeof(mob));
+  memset(&mob_specials, 0, sizeof(mob_specials));
+  mob.player_specials = &mob_specials;
+  SET_BIT_AR(MOB_FLAGS(&mob), MOB_ISNPC);
+  mob.player.short_descr = "a big spider";
+  IN_ROOM(&mob) = 2;
+  rooms[2].name = "The Web";
+  rooms[2].light = 1;
+  rooms[1].light = 1;
+
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 101), "The Web"));
+  TEST_ASSERT_NOT_NULL(strstr(output_buf, "no sign of a trap"));
+  TEST_ASSERT_NOT_NULL(strstr(output_buf, "nobody there"));
+
+  rooms[2].people = &mob;
+  attacks_on_sight = FALSE;
+  scout("northeast", 101);
+  TEST_ASSERT_NOT_NULL(strstr(output_buf, "a big spider"));
+  TEST_ASSERT_NULL(strstr(output_buf, "would attack"));
+
+  attacks_on_sight = TRUE;
+  SET_BIT_AR(ROOM_FLAGS(2), ROOM_TRAP);
+  scout("northeast", 101);
+  TEST_ASSERT_NOT_NULL(strstr(output_buf, "would attack you on sight!"));
+  TEST_ASSERT_NOT_NULL(strstr(output_buf, "It is a trap!"));
+  TEST_ASSERT_EQUAL_INT(1, IN_ROOM(&actor));
+}
+
+static void test_scouting_never_guesses(void)
+{
+  struct obj_data lantern;
+
+  rooms[2].name = "The Web";
+  rooms[2].light = 1;
+  SET_BIT_AR(ROOM_FLAGS(2), ROOM_TRAP);
+
+  /* A skill of 0 is not having it, and a negative one always fails. */
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 0), "no idea"));
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", -1), "can't get a good look"));
+  TEST_ASSERT_NULL(strstr(output_buf, "trap"));
+  TEST_ASSERT_NULL(strstr(output_buf, "The Web"));
+
+  SET_BIT(ne_exit.exit_info, EX_CLOSED);
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 101), "closed"));
+  TEST_ASSERT_NULL(strstr(output_buf, "trap"));
+  TEST_ASSERT_NOT_NULL(strstr(scout("west", 101), "no way to go"));
+
+  REMOVE_BIT(ne_exit.exit_info, EX_CLOSED);
+  rooms[2].light = 0;
+  SET_BIT_AR(ROOM_FLAGS(2), ROOM_DARK);
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 101), "too dark"));
+  TEST_ASSERT_NULL(strstr(output_buf, "trap"));
+
+  /* Carrying a light helps, as long as it burns. */
+  memset(&lantern, 0, sizeof(lantern));
+  GET_OBJ_TYPE(&lantern) = ITEM_LIGHT;
+  GET_EQ(&actor, WEAR_LIGHT) = &lantern;
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 101), "too dark"));
+  GET_OBJ_VAL(&lantern, 2) = -1;
+  TEST_ASSERT_NOT_NULL(strstr(scout("northeast", 101), "It is a trap!"));
+}
+
 int main(void)
 {
   UNITY_BEGIN();
   RUN_TEST(test_door_command_ignores_disabled_diagonal_exit);
   RUN_TEST(test_look_in_direction_hides_disabled_diagonal_exit);
   RUN_TEST(test_map_area_hides_disabled_diagonal_exit_and_room);
+  RUN_TEST(test_scouting_shows_traps_and_who_attacks);
+  RUN_TEST(test_scouting_never_guesses);
   return UNITY_END();
 }

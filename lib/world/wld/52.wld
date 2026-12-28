@@ -949,7 +949,7 @@ On The Second Floor~
 The old rotted floorboards suddenly give way and you fall down, impaling
 yourself on jagged boards below.
 ~
-52 12 0 0 0 1
+52 131084 0 0 0 1
 S
 T 5200
 #5246
@@ -998,7 +998,7 @@ Under A Watchtower~
    As you descend the ladder, the rotted rungs break, sending you quickly to
 your demise far below.  Splat.
 ~
-52 12 0 0 0 1
+52 131084 0 0 0 1
 S
 T 5200
 #5250

@@ -38,6 +38,34 @@ void assign_mobact_command_indices(void)
   snarl_cmd = find_command("snarl");
 }
 
+/* Whether ch is the kind of monster that attacks anyone like vict. */
+static bool is_aggressive_to(struct char_data *ch, struct char_data *vict)
+{
+  return MOB_FLAGGED(ch, MOB_AGGRESSIVE) ||
+    (MOB_FLAGGED(ch, MOB_AGGR_EVIL) && IS_EVIL(vict)) ||
+    (MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL) && IS_NEUTRAL(vict)) ||
+    (MOB_FLAGGED(ch, MOB_AGGR_GOOD) && IS_GOOD(vict));
+}
+
+/* Whether mobile_activity() would have ch attack vict, awake, on walking in. */
+bool mob_would_attack(struct char_data *ch, struct char_data *vict)
+{
+  memory_rec *names;
+
+  if (!IS_NPC(ch) || IS_NPC(vict) || !AWAKE(ch) || AFF_FLAGGED(ch, AFF_CHARM) ||
+      ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL) ||
+      !CAN_SEE(ch, vict) || PRF_FLAGGED(vict, PRF_NOHASSLE))
+    return FALSE;
+
+  if (MOB_FLAGGED(ch, MOB_MEMORY))
+    for (names = MEMORY(ch); names; names = names->next)
+      if (names->id == GET_IDNUM(vict))
+        return TRUE;
+
+  return !MOB_FLAGGED(ch, MOB_HELPER) && !AFF_FLAGGED(ch, AFF_BLIND) &&
+    !MOB_FLAGGED(ch, MOB_WIMPY) && is_aggressive_to(ch, vict);
+}
+
 void mobile_activity(void)
 {
   struct char_data *ch, *next_ch, *vict;
@@ -117,10 +145,7 @@ void mobile_activity(void)
 	if (MOB_FLAGGED(ch, MOB_WIMPY) && AWAKE(vict))
 	  continue;
 
-	if (MOB_FLAGGED(ch, MOB_AGGRESSIVE  ) ||
-	   (MOB_FLAGGED(ch, MOB_AGGR_EVIL   ) && IS_EVIL(vict)) ||
-	   (MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL) && IS_NEUTRAL(vict)) ||
-	   (MOB_FLAGGED(ch, MOB_AGGR_GOOD   ) && IS_GOOD(vict))) {
+	if (is_aggressive_to(ch, vict)) {
 
           /* Can a master successfully control the charmed monster? */
           if (aggressive_mob_on_a_leash(ch, ch->master, vict))

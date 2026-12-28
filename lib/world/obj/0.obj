@@ -1072,6 +1072,18 @@ A
 1 -5
 A
 3 -5
+#72
+scroll~
+a scroll~
+A scroll covered in careful handwriting has been left here.~
+~
+2 gq 0 0 0 ao 0 0 0 0 0 0 0
+1 -1 -1 -1
+1 25 0 0 0
+E
+scroll writing handwriting~
+   The ink is hardly dry.  You could recite it, or study it to learn the spell.
+~
 #80
 paintball gun red~
 a red paintball gun~
