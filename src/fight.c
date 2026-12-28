@@ -54,6 +54,9 @@ struct attack_hit_type attack_hit_text[] =
 /* local file scope function prototypes */
 static struct obj_data *wielded_weapon(struct char_data *ch);
 
+/* Who is attacking with the weapon in their other hand right now, if anyone. */
+static struct char_data *off_hand_attacker = NULL;
+
 /* local (file scope only) variables */
 static struct char_data *next_combat_list = NULL;
 /* Set by hit() for the one damage() call that deals a critical hit. */
@@ -112,6 +115,8 @@ int compute_armor_class(struct char_data *ch)
 
   if (ch->char_specials.feinted)
     armorclass -= FEINT_PENALTY;
+  if (ch->char_specials.blinded)
+    armorclass -= TRICK_PENALTY;
 
   return (MAX(0, armorclass));
 }
@@ -179,6 +184,8 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
 /* What each extra attack in a round takes off its attack roll, on top of the one
  * before. */
 #define EXTRA_ATTACK_PENALTY 5
+/* What the weapon in the other hand takes off its attack roll. */
+#define OFF_HAND_PENALTY 10
 /* What circle multiplies damage by, at every level. */
 #define CIRCLE_MULTIPLIER 2
 #define EXECUTE_MULTIPLIER 5
@@ -646,7 +653,7 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
   char text[MAX_STRING_LENGTH];
   struct message_type *msg;
 
-  struct obj_data *weap = GET_EQ(ch, WEAR_WIELD);
+  struct obj_data *weap = GET_EQ(ch, ch == off_hand_attacker ? WEAR_HOLD : WEAR_WIELD);
 
   /* @todo restructure the messages library to a pointer based system as
    * opposed to the current cyclic location system. */
@@ -1108,6 +1115,8 @@ int attack_bonus(struct char_data *ch)
 
   if (!IS_NPC(ch))
     bonus += base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
+  if (ch->char_specials.blinded)
+    bonus -= TRICK_PENALTY;
 
   return bonus;
 }
@@ -1124,10 +1133,11 @@ bool attack_roll_hits(int roll, int bonus, int armor_class)
   return roll + bonus >= armor_class;
 }
 
-/* The weapon ch fights with, or NULL for bare hands. */
+/* The weapon ch fights with, or NULL for bare hands. During the attack from two-
+ * weapon fighting it is the one in the other hand. */
 static struct obj_data *wielded_weapon(struct char_data *ch)
 {
-  struct obj_data *wielded = GET_EQ(ch, WEAR_WIELD);
+  struct obj_data *wielded = GET_EQ(ch, ch == off_hand_attacker ? WEAR_HOLD : WEAR_WIELD);
 
   return (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON) ? wielded : NULL;
 }
@@ -1221,6 +1231,13 @@ int mastery_damage(int level)
 }
 
 /* Whether a skill that works by itself does so this time. */
+/* Whether a weapon can go in the other hand for two-weapon fighting. */
+bool is_light_weapon(struct obj_data *obj)
+{
+  return GET_OBJ_TYPE(obj) == ITEM_WEAPON && CAN_WEAR(obj, ITEM_WEAR_WIELD) &&
+    GET_OBJ_WEIGHT(obj) <= LIGHT_WEAPON_WEIGHT;
+}
+
 /* What the skill enhanced damage adds to every hit with a weapon. */
 int enhanced_damage(int level)
 {
@@ -1384,6 +1401,20 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
 }
 
 static void attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
+
+/* A stab in the back that landed may make victim hit less hard for a while.
+ * Circle does it half as often. */
+static void crippling_strike(struct char_data *ch, struct char_data *victim, int type)
+{
+  if (IS_NPC(ch) ||
+      rand_number(1, 101) > GET_SKILL(ch, SKILL_CRIPPLING_STRIKE) / (type == SKILL_CIRCLE ? 2 : 1))
+    return;
+
+  act("Your stab cripples $N!", FALSE, ch, 0, victim, TO_CHAR);
+  act("$n's stab cripples you!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+  act("$n's stab cripples $N!", FALSE, ch, 0, victim, TO_NOTVICT);
+  victim->char_specials.crippled = CRIPPLED_ROUNDS;
+}
 
 /* A blow that attacker aimed at victim, landed or not, may bring one back. It
  * is no attack of its own, so nobody can counter it. */
@@ -1552,6 +1583,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     }
     if (defense_halves(defense))
       dam = MAX(1, dam / 2);
+    if (ch->char_specials.crippled)
+      dam = MAX(1, dam * 3 / 4);
 
     if (debug) {
       send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d%s: %d]\tn\r\n",
@@ -1567,6 +1600,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     dam = damage(ch, victim, dam, w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
+    if (stab_mult && type != SKILL_EXECUTE && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
+      crippling_strike(ch, victim, type);
     if (sharp_bonus && dam > 0 && wielded_weapon(ch) == wielded &&
         wielded->sharp_hits && --wielded->sharp_hits == 0)
       act("The edge you put on $p is worn down.", FALSE, ch, wielded, 0, TO_CHAR);
@@ -1592,6 +1627,14 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
   attack(ch, victim, type, 0);
 }
 
+/* Whether ch can go on attacking victim this round. The last attack, or a script
+ * it set off, may have ended the fight. */
+static bool still_fighting(struct char_data *ch, struct char_data *victim)
+{
+  return !DEAD(ch) && !DEAD(victim) && FIGHTING(ch) == victim &&
+    IN_ROOM(ch) == IN_ROOM(victim) && GET_POS(ch) >= POS_FIGHTING;
+}
+
 /* The rest of ch's attacks this round, on the same victim, each harder to land
  * than the one before. */
 static void extra_attacks(struct char_data *ch, struct char_data *victim)
@@ -1600,13 +1643,18 @@ static void extra_attacks(struct char_data *ch, struct char_data *victim)
   int i;
 
   for (i = 0; i < 3; i++) {
-    /* The last attack, or a script it set off, may have ended the fight. */
-    if (DEAD(ch) || DEAD(victim) || FIGHTING(ch) != victim ||
-        IN_ROOM(ch) != IN_ROOM(victim) || GET_POS(ch) < POS_FIGHTING)
+    if (!still_fighting(ch, victim))
       return;
 
     if (IS_NPC(ch) ? (i == 0 && GET_LEVEL(ch) >= MOB_SECOND_ATTACK_LEVEL) : skill_works(ch, skills[i]))
       attack(ch, victim, TYPE_UNDEFINED, (i + 1) * EXTRA_ATTACK_PENALTY);
+  }
+
+  if (still_fighting(ch, victim) && wielded_weapon(ch) && GET_EQ(ch, WEAR_HOLD) &&
+      is_light_weapon(GET_EQ(ch, WEAR_HOLD)) && skill_works(ch, SKILL_TWO_WEAPON)) {
+    off_hand_attacker = ch;
+    attack(ch, victim, TYPE_UNDEFINED, OFF_HAND_PENALTY);
+    off_hand_attacker = NULL;
   }
 }
 
@@ -1727,16 +1775,28 @@ static void regenerate(void)
   }
 }
 
-/* Bring everyone fooled by a feint a round closer to raising their guard. */
-static void end_feints(void)
+/* Bring everyone hampered by a feint, a dirty trick or a crippling strike a round
+ * closer to getting over it. */
+static void end_tricks(void)
 {
   struct char_data *ch;
 
-  for (ch = character_list; ch; ch = ch->next)
-    if (ch->char_specials.feinted && --ch->char_specials.feinted == 0 && !DEAD(ch) && IN_ROOM(ch) != NOWHERE) {
+  for (ch = character_list; ch; ch = ch->next) {
+    if (DEAD(ch) || IN_ROOM(ch) == NOWHERE)
+      continue;
+    if (ch->char_specials.feinted && --ch->char_specials.feinted == 0) {
       send_to_char(ch, "You raise your guard again.\r\n");
       act("$n raises $s guard again.", TRUE, ch, 0, 0, TO_ROOM);
     }
+    if (ch->char_specials.blinded && --ch->char_specials.blinded == 0) {
+      send_to_char(ch, "You blink the sand out of your eyes.\r\n");
+      act("$n blinks the sand out of $s eyes.", TRUE, ch, 0, 0, TO_ROOM);
+    }
+    if (ch->char_specials.crippled && --ch->char_specials.crippled == 0) {
+      send_to_char(ch, "Your strength returns.\r\n");
+      act("$n shakes off the pain of the stab.", TRUE, ch, 0, 0, TO_ROOM);
+    }
+  }
 }
 
 /* control the fights going on.  Called every 2 seconds from comm.c. */
@@ -1823,5 +1883,5 @@ void perform_violence(void)
     }
   }
 
-  end_feints();
+  end_tricks();
 }

@@ -3443,6 +3443,160 @@ static void test_taunt_pulls_a_monster_off_a_friend(void)
   stop_fighting(friend);
 }
 
+static void test_a_dirty_trick_blinds_for_two_rounds(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(30);
+  struct char_data *mob = new_opponent();
+  int armor, bonus, i;
+
+  GET_AC(mob) = 200;
+  armor = compute_armor_class(mob);
+  bonus = attack_bonus(mob);
+  SET_SKILL(ch, SKILL_DIRTY_TRICK, 101);
+  set_fighting(ch, mob);
+
+  GET_SAVE(mob, SAVING_REFLEX) = -100;
+  for (i = 0; i < 20 && !mob->char_specials.blinded; i++)
+    do_trick(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(armor - 4, compute_armor_class(mob));
+  TEST_ASSERT_EQUAL_INT(bonus - 4, attack_bonus(mob));
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(armor - 4, compute_armor_class(mob));
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(armor, compute_armor_class(mob));
+  TEST_ASSERT_EQUAL_INT(bonus, attack_bonus(mob));
+
+  SET_BIT_AR(MOB_FLAGS(mob), MOB_NOBLIND);
+  for (i = 0; i < 20; i++)
+    do_trick(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, mob->char_specials.blinded);
+  end_fight(ch, mob);
+}
+
+static void test_a_crippling_strike_weakens_for_three_rounds(void)
+{
+  struct char_data *ch = new_stabber();
+  struct char_data *mob = new_opponent();
+  int i, type, count, before, dealt;
+
+  SET_SKILL(ch, SKILL_CRIPPLING_STRIKE, 80);
+  for (type = 0; type < 2; type++) {
+    for (i = count = 0; i < 2000; i++) {
+      GET_HIT(mob) = 20000;
+      mob->char_specials.crippled = 0;
+      hit(ch, mob, type ? SKILL_CIRCLE : SKILL_BACKSTAB);
+      count += mob->char_specials.crippled > 0;
+      /* Only a stab that landed cripples. */
+      TEST_ASSERT_TRUE(!mob->char_specials.crippled || GET_HIT(mob) < 20000);
+    }
+    /* About 75% and 38%: a natural 1 misses. */
+    TEST_ASSERT_TRUE(type ? count > 650 && count < 870 : count > 1420 && count < 1600);
+  }
+  end_fight(ch, mob);
+
+  mob->char_specials.crippled = 3;
+  arm(mob, TYPE_SLASH, CRIT_20_X2);
+  GET_HITROLL(mob) = 100;
+  for (i = 0; i < 4; i++) {
+    do {
+      GET_HIT(ch) = before = 20000;
+      hit(mob, ch, TYPE_UNDEFINED);
+      dealt = before - GET_HIT(ch);
+    } while (!dealt);
+    /* What its weapon does, or twice that. */
+    if (i < 3)
+      TEST_ASSERT_TRUE(dealt == (10 + damage_bonus(mob)) * 3 / 4 || dealt == 2 * (10 + damage_bonus(mob)) * 3 / 4);
+    else
+      TEST_ASSERT_TRUE(dealt == 10 + damage_bonus(mob) || dealt == 2 * (10 + damage_bonus(mob)));
+    end_fight(ch, mob);
+    perform_violence();
+  }
+  unequip_char(ch, WEAR_WIELD);
+  unequip_char(mob, WEAR_WIELD);
+}
+
+static void test_vanish_ends_the_fight_and_hides(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(35);
+  struct char_data *mob = new_opponent(), *other = new_opponent();
+
+  SET_SKILL(ch, SKILL_VANISH, 101);
+  do_vanish(ch, nobody, 0, 0);
+  TEST_ASSERT_FALSE(AFF_FLAGGED(ch, AFF_HIDE));
+
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  set_fighting(other, ch);
+  do_vanish(ch, nobody, 0, 0);
+  TEST_ASSERT_NULL(FIGHTING(ch));
+  TEST_ASSERT_NULL(FIGHTING(mob));
+  TEST_ASSERT_NULL(FIGHTING(other));
+  TEST_ASSERT_TRUE(AFF_FLAGGED(ch, AFF_HIDE));
+
+  /* Not again for 3 minutes. */
+  REMOVE_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
+  set_fighting(ch, mob);
+  do_vanish(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_PTR(mob, FIGHTING(ch));
+  GET_LAST_VANISH(ch) = time(0) - 181;
+  do_vanish(ch, nobody, 0, 0);
+  TEST_ASSERT_NULL(FIGHTING(ch));
+}
+
+static void test_a_second_weapon_attacks_at_minus_ten(void)
+{
+  struct char_data *ch = new_fighter(40);
+  struct char_data *mob = new_opponent();
+  struct obj_data *weapon;
+  int round, main_hand = 0, off_hand = 0;
+
+  /* arm() wields, so move the first weapon to the other hand. */
+  weapon = arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  SET_BIT_AR(GET_OBJ_WEAR(weapon), ITEM_WEAR_WIELD);
+  GET_OBJ_VAL(weapon, 1) = 7;
+  GET_OBJ_WEIGHT(weapon) = LIGHT_WEAPON_WEIGHT;
+  equip_char(ch, unequip_char(ch, WEAR_WIELD), WEAR_HOLD);
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  GET_HITROLL(ch) = 50;
+  set_fighting(ch, mob);
+
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("[You roll "));
+
+  SET_SKILL(ch, SKILL_TWO_WEAPON, 101);
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(2, times_in_debug_text("[You roll "));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("+40 = "));
+
+  /* Each attack has the dice of its own weapon. One in 20 misses. */
+  for (round = 0; round < 20; round++) {
+    GET_HIT(mob) = 20000;
+    read_debug_text(ch, NRM);
+    perform_violence();
+    stop_reading_debug_text();
+    main_hand += times_in_debug_text("[Damage 10d");
+    off_hand += times_in_debug_text("[Damage 7d");
+  }
+  TEST_ASSERT_TRUE(main_hand > 10 && main_hand <= 20);
+  TEST_ASSERT_TRUE(off_hand > 10 && off_hand <= 20);
+
+  /* Too heavy for the other hand. */
+  GET_OBJ_WEIGHT(weapon) = LIGHT_WEAPON_WEIGHT + 1;
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("[You roll "));
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+  unequip_char(ch, WEAR_HOLD);
+}
+
 static void test_no_second_backstab_on_the_dead(void)
 {
   char target[] = "guard";
@@ -5216,6 +5370,10 @@ int main(void)
   RUN_TEST(test_execute_needs_a_weak_enemy);
   RUN_TEST(test_second_wind_heals_a_quarter_every_ten_minutes);
   RUN_TEST(test_taunt_pulls_a_monster_off_a_friend);
+  RUN_TEST(test_a_dirty_trick_blinds_for_two_rounds);
+  RUN_TEST(test_a_crippling_strike_weakens_for_three_rounds);
+  RUN_TEST(test_vanish_ends_the_fight_and_hides);
+  RUN_TEST(test_a_second_weapon_attacks_at_minus_ten);
   RUN_TEST(test_no_second_backstab_on_the_dead);
   RUN_TEST(test_circle_does_double_damage_in_a_fight);
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);

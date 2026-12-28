@@ -1019,6 +1019,13 @@ ACMD(do_score)
       send_to_char(ch, "Your second wind is ready.\r\n");
   }
 
+  if (GET_SKILL(ch, SKILL_VANISH)) {
+    if ((num = vanish_wait(ch)) > 0)
+      send_to_char(ch, "You can vanish again in %d second%s.\r\n", num, num == 1 ? "" : "s");
+    else
+      send_to_char(ch, "You are ready to vanish.\r\n");
+  }
+
   switch (GET_POS(ch)) {
   case POS_DEAD:
     send_to_char(ch, "You are DEAD!\r\n");

@@ -17,6 +17,7 @@
 #include "db.h"
 #include "interpreter.h"
 #include "spells.h"
+#include "fight.h"
 #include "act.h"
 #include "class.h"
 #include "config.h"
@@ -251,6 +252,8 @@ static void auto_equip(struct char_data *ch, struct obj_data *obj, int location)
       if (CAN_WEAR(obj, ITEM_WEAR_HOLD))
         break;
       if (IS_WARRIOR(ch) && CAN_WEAR(obj, ITEM_WEAR_WIELD) && GET_OBJ_TYPE(obj) == ITEM_WEAPON)
+        break;
+      if (GET_SKILL(ch, SKILL_TWO_WEAPON) && is_light_weapon(obj))
         break;
       location = LOC_INVENTORY;
       break;

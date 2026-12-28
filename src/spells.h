@@ -157,6 +157,10 @@
 #define SKILL_COUNTER_ATTACK        166
 #define SKILL_SECOND_WIND           167
 #define SKILL_EXECUTE               168
+#define SKILL_DIRTY_TRICK           169
+#define SKILL_CRIPPLING_STRIKE      170
+#define SKILL_VANISH                171
+#define SKILL_TWO_WEAPON            172
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
