@@ -946,6 +946,7 @@ struct char_special_data
   long bled_by;     /**< Id number of the player who caused the bleeding. */
   ubyte disarmed;   /**< Rounds until a disarmed monster picks its weapon up. */
   struct obj_data *lost_weapon; /**< That weapon. Only compare it: it may be gone. */
+  int armed_level_damage; /**< Its level_damage() with that weapon. */
   ubyte poison_rounds; /**< Rounds of damage left from poison. */
   long poisoned_by; /**< Script id of whoever poisoned them; 0 for no one. */
 

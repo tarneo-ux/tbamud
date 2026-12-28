@@ -26,6 +26,7 @@ void check_killer(struct char_data *ch, struct char_data *vict);
 int compute_armor_class(struct char_data *ch);
 int attack_bonus(struct char_data *ch);
 bool attack_roll_hits(int roll, int bonus, int armor_class);
+int level_damage(struct char_data *ch);
 int damage_bonus(struct char_data *ch);
 void damage_dice(struct char_data *ch, int *num, int *size);
 const struct crit_type *char_crit_type(struct char_data *ch);

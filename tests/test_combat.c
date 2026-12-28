@@ -127,6 +127,47 @@ void test_damroll_adds_to_damage(void)
     TEST_ASSERT_EQUAL_INT(5, damage_bonus(&ch));
 }
 
+/* A monster's level brings its average hit up to 0.8 times the level, or 16. */
+void test_level_damage(void)
+{
+    static const int expected[][2] = { { 1, 0 }, { 5, 1 }, { 10, 5 }, { 20, 13 }, { 34, 13 } };
+    struct affected_type curse;
+    int i;
+
+    ch.real_abils.str = ch.aff_abils.str = 11;
+    GET_LEVEL(&ch) = 20;
+    TEST_ASSERT_EQUAL_INT(0, level_damage(&ch));
+
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    ch.mob_specials.damnodice = 1;
+    ch.mob_specials.damsizedice = 5;
+    for (i = 0; i < 5; i++) {
+        GET_LEVEL(&ch) = expected[i][0];
+        TEST_ASSERT_EQUAL_INT(expected[i][1], level_damage(&ch));
+        TEST_ASSERT_EQUAL_INT(expected[i][1], damage_bonus(&ch));
+    }
+
+    /* What a monster has already counts, but a curse or weakness still hurts. */
+    GET_DAMROLL(&ch) = 3;
+    TEST_ASSERT_EQUAL_INT(10, level_damage(&ch));
+    memset(&curse, 0, sizeof(curse));
+    curse.location = APPLY_DAMROLL;
+    curse.modifier = -1;
+    ch.affected = &curse;
+    GET_DAMROLL(&ch) = 2;
+    ch.aff_abils.str = 9;
+    TEST_ASSERT_EQUAL_INT(10, level_damage(&ch));
+    TEST_ASSERT_EQUAL_INT(11, damage_bonus(&ch));
+    ch.affected = NULL;
+
+    GET_DAMROLL(&ch) = 30;
+    TEST_ASSERT_EQUAL_INT(0, level_damage(&ch));
+
+    GET_DAMROLL(&ch) = 0;
+    SET_BIT_AR(AFF_FLAGS(&ch), AFF_CHARM);
+    TEST_ASSERT_EQUAL_INT(0, level_damage(&ch));
+}
+
 void test_damage_dice(void)
 {
     int num, size;
@@ -228,6 +269,7 @@ int main(void)
     RUN_TEST(test_natural_one_misses_and_twenty_hits);
     RUN_TEST(test_strength_damage);
     RUN_TEST(test_damroll_adds_to_damage);
+    RUN_TEST(test_level_damage);
     RUN_TEST(test_damage_dice);
     RUN_TEST(test_critical_type_comes_from_the_weapon);
     RUN_TEST(test_unknown_critical_type_is_the_plain_one);

@@ -846,9 +846,9 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 	  attack_bonus(k), GET_HITROLL(k), str_app[STRENGTH_APPLY_INDEX(k)].tohit);
 
   damage_dice(k, &num, &size);
-  send_to_char(ch, "Damage: [%dd%d%+d] (Damroll %+d, Str %+d), Critical: [%s]\r\n",
+  send_to_char(ch, "Damage: [%dd%d%+d] (Damroll %+d, Str %+d, Level %+d), Critical: [%s]\r\n",
 	  num, size, damage_bonus(k), GET_DAMROLL(k),
-	  str_app[STRENGTH_APPLY_INDEX(k)].todam, char_crit_type(k)->name);
+	  str_app[STRENGTH_APPLY_INDEX(k)].todam, level_damage(k), char_crit_type(k)->name);
 
   send_to_char(ch, "Saving throws: Fort [%+d] (bonus %+d), Reflex [%+d] (bonus %+d), Will [%+d] (bonus %+d)\r\n",
 	  save_bonus(k, SAVING_FORT), GET_SAVE(k, SAVING_FORT),
