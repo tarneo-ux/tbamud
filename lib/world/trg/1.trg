@@ -1371,7 +1371,7 @@ questpoints~
 * Make sure name matches a player, purge mobs or use 0.name if you have
 * troubles.
 * Usage: questpoints <player> <#>
-if !%actor.is_pc% || %actor.level% < 32
+if !%actor.is_pc% || %actor.level% < 52
   %send% %actor% Only human staff can use this.
 else
   set victim %arg.car%

@@ -568,10 +568,16 @@
  * LVL_IMPL should always be the HIGHEST possible immortal level, and
  * LVL_IMMORT should always be the LOWEST immortal level.  The number of
  * mortal levels will always be LVL_IMMORT - 1. */
-#define LVL_IMPL    34  /**< Level of Implementors */
-#define LVL_GRGOD   33  /**< Level of Greater Gods */
-#define LVL_GOD     32  /**< Level of Gods */
-#define LVL_IMMORT	31  /**< Level of Immortals */
+#define LVL_IMPL    54  /**< Level of Implementors */
+#define LVL_GRGOD   53  /**< Level of Greater Gods */
+#define LVL_GOD     52  /**< Level of Gods */
+#define LVL_IMMORT	51  /**< Level of Immortals */
+
+/** Player files and lib/etc/config from before there were 50 mortal levels
+ * have immortals from 31 to 34. Those levels move up by LVL_SHIFT when read. */
+#define OLD_LVL_IMMORT  31
+#define OLD_LVL_IMPL    34
+#define LVL_SHIFT       (LVL_IMMORT - OLD_LVL_IMMORT)
 
 /** Minimum level to build and to run the saveall command */
 #define LVL_BUILDER	LVL_IMMORT

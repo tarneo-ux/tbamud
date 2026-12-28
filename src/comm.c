@@ -2991,8 +2991,8 @@ static void msdp_update( void )
        * score stops at LVL_IMMORT because immortal levels are not earned
        * with experience: above LVL_IMMORT level_exp() returns a fixed
        * offset from EXP_MAX rather than a total anyone works toward, so
-       * reporting it would tell a level 31 immortal they are two million
-       * exp short of a level 32 that no amount of exp reaches -- once a
+       * reporting it would tell a level 51 immortal they are two million
+       * exp short of a level 52 that no amount of exp reaches -- once a
        * second, for as long as they are online. An immortal is told their
        * own total and nothing left to earn, which is what score implies
        * by printing nothing at all.

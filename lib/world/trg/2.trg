@@ -300,7 +300,7 @@ Holiday Decorations by Interior Design - M218~
 decorate~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * A trigger to make decorating for holidays easier. Just say "decorate <holiday>"
-if %actor.level% > 31
+if %actor.level% > 51
   switch %speech.cdr%
     case christmas
       say decorating for Christmas, how fun

@@ -1462,8 +1462,8 @@ highlighted characters in the ’class_menu’ variable.
 
 3.6 Adding Levels 
 
-Some people feel the standard 34 levels aren’t enough and want to add more. Others 
-feel 34 is too many and want to reduce it. Fortunately, changing the number of 
+Some people feel the standard 54 levels aren’t enough and want to add more. Others 
+feel 54 is too many and want to reduce it. Fortunately, changing the number of 
 levels in the MUD is fairly painless. There are only three important things to 
 remember: adjusting the secondary tables to match your new levels, making over 127 
 levels requires some additional modifications, and to readjust the mobiles 

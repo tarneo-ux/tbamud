@@ -4360,7 +4360,8 @@ void load_config( void )
   FILE *fl;
   char line[READ_SIZE - 2]; // to make sure there's room for readding \r\n
   char tag[MAX_INPUT_LENGTH];
-  int  num;
+  int  num, file_idle_level = -1, file_wizlist_level = -1;
+  bool has_top_level = FALSE;
   char buf[MAX_INPUT_LENGTH];
 
   load_default_config();
@@ -4463,7 +4464,7 @@ void load_config( void )
         else if (!str_cmp(tag, "idle_rent_time"))
           CONFIG_IDLE_RENT_TIME = num;
         else if (!str_cmp(tag, "idle_max_level"))
-          CONFIG_IDLE_MAX_LEVEL = num;
+          CONFIG_IDLE_MAX_LEVEL = file_idle_level = num;
         else if (!str_cmp(tag, "immort_start_room"))
           CONFIG_IMMORTAL_START = num;
         else if (!str_cmp(tag, "ibt_autosave"))
@@ -4511,7 +4512,7 @@ void load_config( void )
         } else if (!str_cmp(tag, "min_rent_cost"))
           CONFIG_MIN_RENT_COST = num;
         else if (!str_cmp(tag, "min_wizlist_lev"))
-          CONFIG_MIN_WIZLIST_LEV = num;
+          CONFIG_MIN_WIZLIST_LEV = file_wizlist_level = num;
         else if (!str_cmp(tag, "mortal_start_room"))
           CONFIG_MORTAL_START = num;
         else if (!str_cmp(tag, "map_option"))
@@ -4581,7 +4582,9 @@ void load_config( void )
         break;
 
       case 't':
-        if (!str_cmp(tag, "tunnel_size"))
+        if (!str_cmp(tag, "top_mortal_level"))
+          has_top_level = TRUE;
+        else if (!str_cmp(tag, "tunnel_size"))
           CONFIG_TUNNEL_SIZE = num;
         else if (!str_cmp(tag, "track_through_doors"))
           CONFIG_TRACK_T_DOORS = num;
@@ -4609,4 +4612,12 @@ void load_config( void )
   }
 
   fclose(fl);
+
+  /* A file from before there were 50 mortal levels has the old immortal ones. */
+  if (!has_top_level) {
+    if (file_idle_level >= OLD_LVL_IMMORT)
+      CONFIG_IDLE_MAX_LEVEL += LVL_SHIFT;
+    if (file_wizlist_level >= OLD_LVL_IMMORT)
+      CONFIG_MIN_WIZLIST_LEV += LVL_SHIFT;
+  }
 }

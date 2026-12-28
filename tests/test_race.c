@@ -517,7 +517,7 @@ void test_each_kind_learns_its_spells(void)
 
 void test_faerie_fire_penalty_grows_to_the_last_level(void)
 {
-    static const int first_level[] = { 2, 12, 21, 30 };
+    static const int first_level[] = { 2, 18, 34, 50 };
     int i;
 
     TEST_ASSERT_EQUAL_INT(2, faerie_fire_penalty(1));
@@ -552,7 +552,7 @@ void test_faerie_fire_lowers_armor_and_does_not_add_up(void)
 {
     place_mob();
     become(RACE_DROW);
-    mag_affects(16, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    mag_affects(18, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
     TEST_ASSERT_TRUE(AFF_FLAGGED(&mob, AFF_OUTLINED));
     TEST_ASSERT_EQUAL_INT(170, GET_AC(&mob));
     TEST_ASSERT_EQUAL_PTR(&ch, FIGHTING(&mob));
@@ -564,7 +564,7 @@ void test_faerie_fire_lowers_armor_and_does_not_add_up(void)
     TEST_ASSERT_EQUAL_INT(2, mob.affected->duration);
     TEST_ASSERT_NULL(mob.affected->next);
 
-    mag_affects(30, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+    mag_affects(50, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
     TEST_ASSERT_EQUAL_INT(150, GET_AC(&mob));
 
     affect_from_char(&mob, SPELL_FAERIE_FIRE);
@@ -594,7 +594,7 @@ void test_armor_mirrors_faerie_fire(void)
 void test_armor_keeps_the_better_bonus_and_does_not_add_up(void)
 {
     place_mob();
-    mag_affects(30, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    mag_affects(50, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
     TEST_ASSERT_EQUAL_INT(250, GET_AC(&mob));
 
     /* A weaker cast adds time and takes nothing away. */
@@ -608,7 +608,7 @@ void test_armor_keeps_the_better_bonus_and_does_not_add_up(void)
     /* A stronger one replaces a weaker one. */
     mag_affects(1, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
     TEST_ASSERT_EQUAL_INT(220, GET_AC(&mob));
-    mag_affects(12, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    mag_affects(18, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
     TEST_ASSERT_EQUAL_INT(230, GET_AC(&mob));
     TEST_ASSERT_NULL(mob.affected->next);
     affect_from_char(&mob, SPELL_ARMOR);

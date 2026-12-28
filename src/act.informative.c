@@ -1231,7 +1231,7 @@ int search_help(const char *argument, int level)
        * depended on the shape of the search, and moving `top` by one moved
        * it. With `help sco`, master landed on `score` (min_level 0) and
        * answered; bounding at the corrected mid landed on `scopy`
-       * (min_level 31) with nowhere to advance to, and a mortal got
+       * (min_level 51) with nowhere to advance to, and a mortal got
        * "There is no help on that word." Thirty-odd abbreviations changed
        * that way, in both directions.
        *
