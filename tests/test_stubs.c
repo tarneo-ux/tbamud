@@ -704,6 +704,18 @@ __attribute__((weak)) bool is_shield_spell(int spellnum)
     return FALSE;
 }
 
+__attribute__((weak)) bool is_elemental_shield(int spellnum)
+{
+    (void)spellnum;
+    return FALSE;
+}
+
+__attribute__((weak)) struct affected_type *shield_affect(struct char_data *ch)
+{
+    (void)ch;
+    return NULL;
+}
+
 __attribute__((weak)) int shield_mana(int spellnum, int level)
 {
     (void)spellnum; (void)level;

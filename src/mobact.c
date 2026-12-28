@@ -193,7 +193,9 @@ void mobile_activity(void)
       if (!aggressive_mob_on_a_leash(ch, ch->master, ch->master)) {
         if (CAN_SEE(ch, ch->master) && !PRF_FLAGGED(ch->master, PRF_NOHASSLE))
           hit(ch, ch->master, TYPE_UNDEFINED);
-        stop_follower(ch);
+        /* The master may have answered the blow, which ends it too. */
+        if (ch->master)
+          stop_follower(ch);
       }
     }
 

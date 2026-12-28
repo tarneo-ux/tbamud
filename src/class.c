@@ -488,6 +488,9 @@ void init_spell_levels(void)
   spell_level(SPELL_LESSER_MANA_SHIELD, CLASS_MAGIC_USER, 5);
   spell_level(SPELL_MANA_SHIELD, CLASS_MAGIC_USER, 20);
   spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_MAGIC_USER, 35);
+  spell_level(SPELL_FIRE_SHIELD, CLASS_MAGIC_USER, 23);
+  spell_level(SPELL_ICE_SHIELD, CLASS_MAGIC_USER, 27);
+  spell_level(SPELL_STORM_SHIELD, CLASS_MAGIC_USER, 32);
 
   /* CLERICS */
   spell_level(SPELL_CURE_LIGHT, CLASS_CLERIC, 1);
@@ -519,6 +522,7 @@ void init_spell_levels(void)
   spell_level(SPELL_DISPEL_EVIL, CLASS_CLERIC, 14);
   spell_level(SPELL_DISPEL_GOOD, CLASS_CLERIC, 14);
   spell_level(SPELL_SANCTUARY, CLASS_CLERIC, 15);
+  spell_level(SPELL_SPIRIT_GUARDIANS, CLASS_CLERIC, 24);
   spell_level(SPELL_CALL_LIGHTNING, CLASS_CLERIC, 15);
   spell_level(SPELL_HEAL, CLASS_CLERIC, 16);
   spell_level(SKILL_SECOND_ATTACK, CLASS_CLERIC, 16);

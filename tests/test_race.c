@@ -620,7 +620,9 @@ void test_mana_shields_cost_and_absorb(void)
     static const struct { int spell, level, mana, points; } cases[] = {
         { SPELL_LESSER_MANA_SHIELD, 5, 15, 15 }, { SPELL_LESSER_MANA_SHIELD, 50, 60, 60 },
         { SPELL_MANA_SHIELD, 20, 40, 60 }, { SPELL_MANA_SHIELD, 50, 70, 105 },
-        { SPELL_GREATER_MANA_SHIELD, 35, 85, 170 }, { SPELL_GREATER_MANA_SHIELD, 50, 100, 200 }
+        { SPELL_GREATER_MANA_SHIELD, 35, 85, 170 }, { SPELL_GREATER_MANA_SHIELD, 50, 100, 200 },
+        { SPELL_FIRE_SHIELD, 50, 60, 45 }, { SPELL_ICE_SHIELD, 50, 70, 45 },
+        { SPELL_STORM_SHIELD, 50, 75, 45 }
     };
     size_t i;
 
@@ -632,7 +634,7 @@ void test_mana_shields_cost_and_absorb(void)
         TEST_ASSERT_NULL(ch.affected->next);
         TEST_ASSERT_EQUAL_INT(8, ch.affected->duration);
     }
-    affect_from_char(&ch, SPELL_GREATER_MANA_SHIELD);
+    affect_from_char(&ch, SPELL_STORM_SHIELD);
     TEST_ASSERT_EQUAL_INT(0, shield_points(&ch));
 }
 
@@ -657,6 +659,35 @@ void test_shield_absorbs_until_it_is_used_up(void)
     TEST_ASSERT_EQUAL_INT(-5, shield_absorb(&ch, -5));
     TEST_ASSERT_EQUAL_INT(15, shield_points(&ch));
     affect_from_char(&ch, SPELL_LESSER_MANA_SHIELD);
+}
+
+void test_elemental_shield_outlasts_its_hit_points(void)
+{
+    mag_affects(50, &ch, &ch, SPELL_FIRE_SHIELD, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(5, shield_absorb(&ch, 50));
+    TEST_ASSERT_NOT_NULL(shield_affect(&ch));
+    TEST_ASSERT_EQUAL_INT(0, shield_points(&ch));
+    TEST_ASSERT_EQUAL_INT(7, shield_absorb(&ch, 7));
+    affect_from_char(&ch, SPELL_FIRE_SHIELD);
+}
+
+void test_spirit_guardians_and_sanctuary_end_each_other(void)
+{
+    mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
+    mag_affects(50, &ch, &ch, SPELL_SPIRIT_GUARDIANS, SAVING_WILL);
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&ch, AFF_SANCTUARY));
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+
+    mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
+    TEST_ASSERT_TRUE(AFF_FLAGGED(&ch, AFF_SANCTUARY));
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+    affect_from_char(&ch, SPELL_SANCTUARY);
+
+    /* A sanctuary from an item keeps the guardians away. */
+    SET_BIT_AR(AFF_FLAGS(&ch), AFF_SANCTUARY);
+    mag_affects(50, &ch, &ch, SPELL_SPIRIT_GUARDIANS, SAVING_WILL);
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+    REMOVE_BIT_AR(AFF_FLAGS(&ch), AFF_SANCTUARY);
 }
 
 void test_shield_protects_only_the_caster(void)
@@ -834,6 +865,8 @@ int main(void)
     RUN_TEST(test_faerie_fire_shows_the_target);
     RUN_TEST(test_mana_shields_cost_and_absorb);
     RUN_TEST(test_shield_absorbs_until_it_is_used_up);
+    RUN_TEST(test_elemental_shield_outlasts_its_hit_points);
+    RUN_TEST(test_spirit_guardians_and_sanctuary_end_each_other);
     RUN_TEST(test_shield_protects_only_the_caster);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);

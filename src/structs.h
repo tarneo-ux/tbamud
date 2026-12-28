@@ -370,8 +370,9 @@
 #define DAMAGE_LIGHTNING  3
 #define DAMAGE_POISON     4
 #define DAMAGE_DEATH      5
+#define DAMAGE_HOLY       6
 /** Total number of damage types */
-#define NUM_DAMAGE_TYPES  6
+#define NUM_DAMAGE_TYPES  7
 
 /* Character equipment positions: used as index for char_data.equipment[] */
 /* NOTE: Don't confuse these constants with the ITEM_ bitvectors
@@ -988,6 +989,7 @@ struct char_special_data
   bool meditating;  /**< Rest is meditation; see IS_MEDITATING(). */
   time_t bandaged;  /**< When a bandage last healed them; 0 for never. */
   bool dazed;       /**< Loses the next round of attacks. */
+  ubyte slowed;     /**< Rounds left without extra attacks. */
   ubyte bleeding;   /**< Rounds of bleeding left from a slashing critical hit. */
   long bled_by;     /**< Id number of the player who caused the bleeding. */
   ubyte disarmed;   /**< Rounds until a disarmed monster picks its weapon up. */

@@ -39,6 +39,7 @@ void death_cry(struct char_data *ch);
 void die(struct char_data * ch, struct char_data * killer);
 void hit(struct char_data *ch, struct char_data *victim, int type);
 void perform_violence(void);
+void answer_blow(struct char_data *victim, struct char_data *attacker);
 bool disarm(struct char_data *victim);
 int mastery_damage(int level);
 int weapon_mastery(struct obj_data *weapon);
@@ -49,6 +50,9 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
 void  stop_fighting(struct char_data *ch);
 bool pk_allowed(struct char_data *ch, struct char_data *victim);
 
+
+/* Rounds without extra attacks after an ice shield slows someone. */
+#define SLOWED_ROUNDS 2
 
 /* Global variables */
 extern struct attack_hit_type attack_hit_text[];

@@ -150,6 +150,7 @@ const char *damage_types[] = {
   "lightning",
   "poison",
   "death",
+  "holy",
   "\n"
 };
 

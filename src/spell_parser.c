@@ -1161,6 +1161,18 @@ void mag_assign_spells(void) {
   spello(SPELL_GREATER_MANA_SHIELD, "greater mana shield", 0, 0, 0, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mana shield fades away.");
 
+  spello(SPELL_FIRE_SHIELD, "fire shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "The flames around you die down.");
+
+  spello(SPELL_ICE_SHIELD, "ice shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "The ice around you melts away.");
+
+  spello(SPELL_STORM_SHIELD, "storm shield", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "The storm around you blows over.");
+
+  spello(SPELL_SPIRIT_GUARDIANS, "spirit guardians", 60, 45, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your spirit guardians return to where they came from.");
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/

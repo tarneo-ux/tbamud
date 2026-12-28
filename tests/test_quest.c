@@ -2987,6 +2987,128 @@ static void test_a_bludgeoning_critical_costs_a_round_of_attacks(void)
   unequip_char(ch, WEAR_WIELD);
 }
 
+/* A level 50 player who has just cast spellnum, and never hits back. */
+static struct char_data *guarded_player(int spellnum)
+{
+  struct char_data *ch = new_fighter(50);
+
+  GET_HITROLL(ch) = -100;
+  mag_affects(50, ch, ch, spellnum, SAVING_WILL);
+  return ch;
+}
+
+static void test_a_landed_blow_is_answered(void)
+{
+  static const struct { int spell, least, most; } cases[] = {
+    { SPELL_FIRE_SHIELD, 11, 16 }, { SPELL_ICE_SHIELD, 11, 16 },
+    { SPELL_STORM_SHIELD, 11, 16 }, { SPELL_SPIRIT_GUARDIANS, 6, 13 }
+  };
+  size_t c;
+  int i, before, hurt, landed;
+
+  for (c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+    struct char_data *ch = guarded_player(cases[c].spell);
+    struct char_data *mob = new_opponent();
+
+    for (i = 0; i < 200; i++) {
+      GET_HIT(mob) = before = 20000;
+      GET_HIT(ch) = 20000;
+      GET_HITROLL(mob) = i % 2 ? 100 : -100;
+      mag_affects(50, ch, ch, cases[c].spell, SAVING_WILL);
+      landed = shield_points(ch) + GET_HIT(ch);
+      hit(mob, ch, TYPE_UNDEFINED);
+      landed -= shield_points(ch) + GET_HIT(ch);
+      hurt = before - GET_HIT(mob);
+      if (landed)
+        TEST_ASSERT_TRUE(hurt >= cases[c].least && hurt <= cases[c].most);
+      else
+        TEST_ASSERT_EQUAL_INT(0, hurt);
+    }
+    /* A spell is not a blow. */
+    before = GET_HIT(mob);
+    damage(mob, ch, 10, SPELL_FIREBALL);
+    TEST_ASSERT_EQUAL_INT(before, GET_HIT(mob));
+    stop_fighting(mob);
+    if (FIGHTING(ch))
+      stop_fighting(ch);
+  }
+}
+
+static void test_an_answered_blow_can_kill_the_attacker(void)
+{
+  struct char_data *ch = guarded_player(SPELL_FIRE_SHIELD);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  GET_LEVEL(mob) = 20;  /* It has a second attack. */
+  GET_HITROLL(mob) = 100;
+  GET_HIT(mob) = 1;
+  set_fighting(mob, ch);
+  for (i = 0; i < 100 && !DEAD(mob); i++)
+    perform_violence();
+  TEST_ASSERT_TRUE(DEAD(mob));
+  TEST_ASSERT_NULL(FIGHTING(mob));
+}
+
+static void test_an_ice_shield_slows_for_two_rounds(void)
+{
+  struct char_data *ch = guarded_player(SPELL_ICE_SHIELD);
+  struct char_data *mob = new_opponent();
+  int i, round, slows = 0;
+
+  GET_LEVEL(mob) = 20;
+  GET_HITROLL(mob) = 100;
+  set_fighting(mob, ch);
+  for (i = 0; i < 2000; i++) {
+    GET_HIT(ch) = GET_HIT(mob) = 20000;
+    mob->char_specials.slowed = 0;
+    answer_blow(ch, mob);
+    slows += mob->char_specials.slowed > 0;
+  }
+  /* 12%, give or take. */
+  TEST_ASSERT_TRUE(slows > 160 && slows < 330);
+
+  affect_from_char(ch, SPELL_ICE_SHIELD);
+  if (FIGHTING(ch))
+    stop_fighting(ch);
+  mob->char_specials.slowed = SLOWED_ROUNDS;
+  for (round = 1; round <= 3; round++) {
+    GET_HIT(ch) = 20000;
+    if (FIGHTING(ch))
+      stop_fighting(ch);
+    read_debug_text(ch, NRM);
+    GET_POS(ch) = POS_STUNNED;  /* so that only the monster attacks */
+    perform_violence();
+    stop_reading_debug_text();
+    TEST_ASSERT_EQUAL_INT(round <= SLOWED_ROUNDS ? 1 : 2, times_in_debug_text("against your armor class"));
+  }
+  stop_fighting(mob);
+}
+
+static void test_a_storm_shield_dazes_those_who_fail_a_save(void)
+{
+  struct char_data *ch = guarded_player(SPELL_STORM_SHIELD);
+  struct char_data *mob = new_opponent();
+  int i, tough, dazes;
+
+  set_fighting(mob, ch);
+  for (tough = 0; tough < 2; tough++) {
+    GET_SAVE(mob, SAVING_FORT) = tough ? 100 : -100;
+    for (i = dazes = 0; i < 2000; i++) {
+      GET_HIT(ch) = GET_HIT(mob) = 20000;
+      mob->char_specials.dazed = FALSE;
+      answer_blow(ch, mob);
+      dazes += mob->char_specials.dazed;
+    }
+    /* 15%, less the natural 20s, or only the natural 1s. */
+    if (tough)
+      TEST_ASSERT_TRUE(dazes < 50);
+    else
+      TEST_ASSERT_TRUE(dazes > 200 && dazes < 380);
+  }
+  stop_fighting(mob);
+}
+
 static void test_piercing_mastery_widens_the_critical_range(void)
 {
   struct char_data *ch = new_fighter(20);
@@ -4850,6 +4972,10 @@ int main(void)
   RUN_TEST(test_mastery_damage_grows_every_ten_levels);
   RUN_TEST(test_a_slashing_critical_bleeds_for_three_rounds);
   RUN_TEST(test_a_bludgeoning_critical_costs_a_round_of_attacks);
+  RUN_TEST(test_a_landed_blow_is_answered);
+  RUN_TEST(test_an_answered_blow_can_kill_the_attacker);
+  RUN_TEST(test_an_ice_shield_slows_for_two_rounds);
+  RUN_TEST(test_a_storm_shield_dazes_those_who_fail_a_save);
   RUN_TEST(test_piercing_mastery_widens_the_critical_range);
   RUN_TEST(test_sitting_victims_take_half_as_much_again);
   RUN_TEST(test_whirlwind_strikes_each_monster_once);
