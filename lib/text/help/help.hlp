@@ -918,10 +918,23 @@ Backstab is a way to sneak up on a person and attempt to place your dagger
 in his back, at exactly the point where it does most damage.  A successful
 backstab gives a damage multiplier, depending on your level:
 
+   Level  1-7    2 times          Level 21-28   5 times
+   Level  8-13   3 times          Level 29-30   6 times
+   Level 14-20   4 times
+
+One stab never does more than 100 damage.
+
 The chance of successfully backstabbing a person depends on how well you
 have practiced backstab at your guild.  You can always backstab sleeping
 people.
 
+From level 18, thieves can learn second backstab.  It works by itself: after a
+backstab, if the skill works, you stab again for the same multiplied damage.
+Each stab has its own attack roll.
+
+You can't backstab someone who is fighting.  Use circle for that.
+
+See also: CIRCLE, SKILLS
 #0
 BANDAGE BANDAGING WOUNDS FIRST-AID
 
@@ -1775,6 +1788,25 @@ CHMOD
 0 stands for "no permission."
 So 7 is the combination of permissions 4+2+1 (read, write, and execute), 5 is 4+0+1 (read, no write, and execute), and 4 is 4+0+0 (read, no write, and no execute).
 #31
+CIRCLE
+
+Usage: circle [target]
+
+Slip behind someone during a fight and stab them in the back for 2 times
+damage.  You need to wield a piercing weapon.  Without a target you circle
+whoever you are fighting, and you can also circle someone who is fighting a
+friend of yours.
+
+Like a backstab, a circle can miss, is never a critical hit and never does more
+than 100 damage.
+
+Whether it works or not, you can't type another command for 3 rounds.  Your
+normal attacks go on in the meantime.
+
+Thieves learn circle at level 10.
+
+See also: BACKSTAB, SKILLS, PRACTICE
+#0
 CIRCLEMUD CREDITS
 
 tbaMUD (formerly known as CircleMUD) was developed from DikuMUD (Gamma 0.0) by 
@@ -2007,7 +2039,8 @@ KILL                             - Initiate combat
 FLEE WIMPY                       - Leave combat
 ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
-KICK BASH BACKSTAB WHIRLWIND     - Battle skills.
+KICK BASH WHIRLWIND              - Warrior battle skills.
+BACKSTAB CIRCLE                  - Thief battle skills.
 EXTRA-ATTACKS MASTERY            - Skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
@@ -9109,18 +9142,20 @@ SKILLS
 |                    |                    | Hide           5   | Bludgeoning    4   |
 |                    |                    | Track          6   | Second attack  6   |
 |                    |                    | Bandage        9   | Bandage        7   |
-|                    |                    | Second attack 12   | Track          9   |
-|                    |                    | Piercing      13   | Bash          12   |
-|                    |                    | Third attack  24   | Third attack  14   |
-|                    |                    |                    | Whirlwind     16   |
-|                    |                    |                    | Fourth attack 24   |
+|                    |                    | Circle        10   | Track          9   |
+|                    |                    | Second attack 12   | Bash          12   |
+|                    |                    | Piercing      13   | Third attack  14   |
+|                    |                    | Second stab   18   | Whirlwind     16   |
+|                    |                    | Third attack  24   | Fourth attack 24   |
 -------------------------------------------------------------------------------------
 
-Slashing, piercing and bludgeoning are the three weapon masteries.
+Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
+is second backstab.
 
 Practice your skills with a guildmaster to get better at them.
 
-See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH
+See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
+BACKSTAB, CIRCLE
 
 #0
 SKILLSET SETSKILL
@@ -10594,7 +10629,7 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-bandage, second attack, piercing mastery, third attack
+bandage, circle, second attack, piercing mastery, second backstab, third attack
 
 See the help on each skill for more information.
 

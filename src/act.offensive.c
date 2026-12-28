@@ -125,6 +125,14 @@ ACMD(do_kill)
   }
 }
 
+/* Whether ch wields something that can stab a back. */
+static bool wields_backstabber(struct char_data *ch)
+{
+  struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
+
+  return weapon && GET_OBJ_VAL(weapon, 3) == TYPE_PIERCE - TYPE_HIT;
+}
+
 ACMD(do_backstab)
 {
   char buf[MAX_INPUT_LENGTH];
@@ -150,7 +158,7 @@ ACMD(do_backstab)
     send_to_char(ch, "You need to wield a weapon to make it a success.\r\n");
     return;
   }
-  if (GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 3) != TYPE_PIERCE - TYPE_HIT) {
+  if (!wields_backstabber(ch)) {
     send_to_char(ch, "Only piercing weapons can be used for backstabbing.\r\n");
     return;
   }
@@ -175,7 +183,59 @@ ACMD(do_backstab)
   else
     hit(ch, vict, SKILL_BACKSTAB);
 
+  /* The second stab comes by itself, unless the first one, or a script it set
+   * off, ended the fight. */
+  if (!DEAD(ch) && !DEAD(vict) && IN_ROOM(ch) == IN_ROOM(vict) && FIGHTING(ch) == vict &&
+      GET_POS(ch) >= POS_FIGHTING && wields_backstabber(ch) &&
+      rand_number(1, 101) <= GET_SKILL(ch, SKILL_SECOND_BACKSTAB)) {
+    act("You twist around $N and stab again!", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n twists around you and stabs again!", FALSE, ch, 0, vict, TO_VICT | TO_SLEEP);
+    act("$n twists around $N and stabs again!", FALSE, ch, 0, vict, TO_NOTVICT);
+    hit(ch, vict, SKILL_BACKSTAB);
+  }
+
   WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
+}
+
+/* A backstab during a fight, on whoever ch fights or on someone else fighting. */
+ACMD(do_circle)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_CIRCLE)) {
+    send_to_char(ch, "You have no idea how to do that.\r\n");
+    return;
+  }
+
+  one_argument(argument, arg);
+
+  if (!*arg && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  else if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM))) {
+    send_to_char(ch, "Circle who?\r\n");
+    return;
+  }
+  if (vict == ch) {
+    send_to_char(ch, "You turn in a circle, but your back stays behind you.\r\n");
+    return;
+  }
+  if (!wields_backstabber(ch)) {
+    send_to_char(ch, "You need to wield a piercing weapon to circle someone.\r\n");
+    return;
+  }
+  if (!FIGHTING(vict) && FIGHTING(ch) != vict) {
+    send_to_char(ch, "You can only circle someone during a fight.  Try a backstab.\r\n");
+    return;
+  }
+
+  /* 101% is a complete failure */
+  if (AWAKE(vict) && rand_number(1, 101) > GET_SKILL(ch, SKILL_CIRCLE))
+    damage(ch, vict, 0, SKILL_CIRCLE);
+  else
+    hit(ch, vict, SKILL_CIRCLE);
+
+  WAIT_STATE(ch, 3 * PULSE_VIOLENCE);
 }
 
 ACMD(do_order)

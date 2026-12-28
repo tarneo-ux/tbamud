@@ -125,6 +125,8 @@
 #define SKILL_SLASHING              146
 #define SKILL_PIERCING              147
 #define SKILL_BLUDGEONING           148
+#define SKILL_CIRCLE                149
+#define SKILL_SECOND_BACKSTAB       150
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

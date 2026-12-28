@@ -303,6 +303,22 @@ Your effort to bash $N sends YOU sprawling on the ground.
 $n fruitlessly tries to bash you and is sent sprawling.
 $n dares a bash at $N and is sent sprawling without touching $M.
 
+* circle 149
+M
+149
+You circle behind $N and drive $p into $S back.  $E drops dead!
+$n circles behind you and stabs you in the back.  All goes black...
+$n circles behind $N and drives $p into $S back.  $N drops dead!
+You try to circle behind $N, but $E turns with you!
+$n tries to circle behind you, but you turn with $m!
+$n tries to circle behind $N, who turns with $m!
+You circle behind $N and stab $M in the back!
+$n circles behind you and stabs you in the back!
+$n circles behind $N and stabs $M in the back!
+$N sends you a look that makes you forget all about circling.
+$n tries to circle behind you, but changes $s mind.
+$n tries to circle behind $N, but changes $s mind.
+
 * kick 134
 M
 134
