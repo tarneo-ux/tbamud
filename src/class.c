@@ -506,7 +506,7 @@ void init_spell_levels(void)
   spell_level(SPELL_IDENTIFY, CLASS_CLERIC, 11);
   spell_level(SPELL_WORD_OF_RECALL, CLASS_CLERIC, 12);
   spell_level(SPELL_DARKNESS, CLASS_CLERIC, 12);
-  spell_level(SPELL_EARTHQUAKE, CLASS_CLERIC, 12);
+  spell_level(SPELL_EARTHQUAKE, CLASS_CLERIC, 8);
   spell_level(SPELL_WATERWALK, CLASS_CLERIC, 13);
   spell_level(SPELL_DISPEL_EVIL, CLASS_CLERIC, 14);
   spell_level(SPELL_DISPEL_GOOD, CLASS_CLERIC, 14);
@@ -531,11 +531,12 @@ void init_spell_levels(void)
   spell_level(SKILL_TRACK, CLASS_THIEF, 6);
   spell_level(SKILL_SCOUT, CLASS_THIEF, 7);
   spell_level(SKILL_SHARPEN_BLADE, CLASS_THIEF, 8);
+  spell_level(SKILL_DODGE, CLASS_THIEF, 8);
   spell_level(SKILL_BANDAGE, CLASS_THIEF, 9);
-  spell_level(SKILL_CIRCLE, CLASS_THIEF, 10);
+  spell_level(SKILL_CIRCLE, CLASS_THIEF, 7);
   spell_level(SKILL_TREAT_POISON, CLASS_THIEF, 11);
   spell_level(SKILL_POISON_BLADE, CLASS_THIEF, 16);
-  spell_level(SKILL_SECOND_ATTACK, CLASS_THIEF, 12);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_THIEF, 9);
   spell_level(SKILL_PIERCING, CLASS_THIEF, 13);
   spell_level(SKILL_EVADE, CLASS_THIEF, 14);
   spell_level(SKILL_SECOND_BACKSTAB, CLASS_THIEF, 18);

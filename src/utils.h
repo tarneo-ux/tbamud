@@ -703,12 +703,15 @@ do                                                              \
 #define GET_INNATE_AFF(ch)	((ch)->mob_specials.innate_aff)
 
 /** Return the equivalent strength of ch if ch has level 18 strength. */
-#define STRENGTH_APPLY_INDEX(ch) \
-        ( ((GET_ADD(ch) ==0) || (GET_STR(ch) != 18)) ? GET_STR(ch) :\
-          (GET_ADD(ch) <= 50) ? 26 :( \
-          (GET_ADD(ch) <= 75) ? 27 :( \
-          (GET_ADD(ch) <= 90) ? 28 :( \
-          (GET_ADD(ch) <= 99) ? 29 :  30 ) ) )                   \
+#define STRENGTH_APPLY_INDEX(ch) STRENGTH_INDEX(GET_STR(ch), GET_ADD(ch))
+
+/** The same for any Strength and 18/xx percentage. */
+#define STRENGTH_INDEX(str, add) \
+        ( (((add) == 0) || ((str) != 18)) ? (str) :\
+          ((add) <= 50) ? 26 :( \
+          ((add) <= 75) ? 27 :( \
+          ((add) <= 90) ? 28 :( \
+          ((add) <= 99) ? 29 :  30 ) ) )                   \
         )
 
 /** Return how much weight ch can carry. */

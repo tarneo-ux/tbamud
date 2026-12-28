@@ -59,6 +59,9 @@ static bool landing_critical = FALSE;
  * blow with. */
 static int defense_used = 0;
 
+/* A dodge that only halves a blow. SKILL_DODGE itself is one that avoids it. */
+#define PARTIAL_DODGE (MAX_SKILLS + 1)
+
 /* Whoever put the poison in the victim that is about to be hurt by it. The
  * victim damages itself, so that poison starts no fight, but the kill is theirs. */
 static struct char_data *poisoner = NULL;
@@ -696,6 +699,12 @@ int skill_message(int dam, struct char_data *ch, struct char_data *vict,
   return (0);
 }
 
+/* Whether a defense leaves half of a blow's damage. The others stop it all. */
+static bool defense_halves(int defense)
+{
+  return defense == SKILL_PARRY || defense == PARTIAL_DODGE;
+}
+
 /* Tell everyone how victim met a blow. */
 static void defense_message(struct char_data *ch, struct char_data *victim, int defense)
 {
@@ -706,6 +715,16 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
     act("$N slips away from your blow!", FALSE, ch, 0, victim, TO_CHAR);
     act("You slip away from $n's blow!", FALSE, ch, 0, victim, TO_VICT);
     act("$N slips away from $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
+  case SKILL_DODGE:
+    act("$N dodges your blow!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You dodge $n's blow!", FALSE, ch, 0, victim, TO_VICT);
+    act("$N dodges $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
+  case PARTIAL_DODGE:
+    act("$N almost dodges, and takes only half of your blow!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You almost dodge, and take only half of $n's blow!", FALSE, ch, 0, victim, TO_VICT);
+    act("$N almost dodges, and takes only half of $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
     break;
   case SKILL_SHIELD_BLOCK:
     act("$N blocks your blow with $p!", FALSE, ch, shield, victim, TO_CHAR);
@@ -852,7 +871,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (defense)
     defense_message(ch, victim, defense);
   /* Any other defense stopped the blow, and its message has said so. */
-  if (!defense || defense == SKILL_PARRY) {
+  if (!defense || defense_halves(defense)) {
     if (!IS_WEAPON(attacktype))
       skill_message(dam, ch, victim, attacktype);
     else if (GET_POS(victim) == POS_DEAD || dam == 0) {
@@ -1041,10 +1060,36 @@ static struct obj_data *wielded_weapon(struct char_data *ch)
   return (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON) ? wielded : NULL;
 }
 
-/* What Strength and damroll add to every hit. */
+/* What a monster's level adds to every hit, to bring its average up to 0.8 times
+ * its level, or to 16 from level 20 up. One that hits harder anyway gets nothing.
+ * Spells on it don't count, or this would undo a curse. Charmed monsters fight
+ * for a player, and get nothing either. */
+int level_damage(struct char_data *ch)
+{
+  struct affected_type *af;
+  int num, size, missing;
+
+  if (!IS_NPC(ch) || AFF_FLAGGED(ch, AFF_CHARM))
+    return 0;
+  /* Losing its weapon has to cost a monster something. */
+  if (ch->char_specials.disarmed)
+    return ch->char_specials.armed_level_damage;
+
+  /* In tenths, for the 0.8 and the halves in the average of the dice. */
+  damage_dice(ch, &num, &size);
+  missing = MIN(8 * GET_LEVEL(ch), 160) - 5 * num * (size + 1) -
+    10 * (str_app[STRENGTH_INDEX(ch->real_abils.str, ch->real_abils.str_add)].todam + GET_DAMROLL(ch));
+  for (af = ch->affected; af; af = af->next)
+    if (af->location == APPLY_DAMROLL)
+      missing += 10 * af->modifier;
+
+  return missing > 0 ? (missing + 5) / 10 : 0;
+}
+
+/* What Strength, damroll and a monster's level add to every hit. */
 int damage_bonus(struct char_data *ch)
 {
-  return str_app[STRENGTH_APPLY_INDEX(ch)].todam + GET_DAMROLL(ch);
+  return str_app[STRENGTH_APPLY_INDEX(ch)].todam + GET_DAMROLL(ch) + level_damage(ch);
 }
 
 /* The dice ch rolls for a hit: the weapon's, or bare hands. A monster's own dice
@@ -1144,6 +1189,8 @@ static int stab_multiplier(struct char_data *ch, int type)
   switch (type) {
   case SKILL_BACKSTAB:
     return backstab_mult(GET_LEVEL(ch));
+  case SKILL_SECOND_BACKSTAB:
+    return GET_LEVEL(ch) >= 25 ? 3 : 2;
   case SKILL_CIRCLE:
     return CIRCLE_MULTIPLIER;
   default:
@@ -1169,13 +1216,40 @@ static bool defense_works(struct char_data *ch, struct char_data *victim, int sk
   return roll <= chance;
 }
 
-/* The skill victim meets a blow with, or 0. Only one can work on a blow. It takes
- * a player on their feet. */
+/* One roll to dodge a blow: SKILL_DODGE avoids it, PARTIAL_DODGE halves it, and
+ * 0 is a failure. */
+static int dodge(struct char_data *ch, struct char_data *victim)
+{
+  int avoid = GET_SKILL(victim, SKILL_DODGE) / 5, halve = GET_SKILL(victim, SKILL_DODGE) / 2;
+  int roll, result;
+
+  if (!halve)
+    return 0;
+
+  roll = rand_number(1, 100);
+  result = roll <= avoid ? SKILL_DODGE : roll <= halve ? PARTIAL_DODGE : 0;
+  if (CONFIG_DEBUG_MODE >= NRM) {
+    const char *text = result == SKILL_DODGE ? "avoids it" : result ? "halves it" : "fails";
+
+    send_to_char(ch, "\t2[%s rolls %d for dodge, and needs %d or less to avoid, %d to halve: %s]\tn\r\n",
+      GET_NAME(victim), roll, avoid, halve, text);
+    send_to_char(victim, "\t3[You roll %d for dodge, and need %d or less to avoid, %d to halve: %s]\tn\r\n",
+      roll, avoid, halve, text);
+  }
+  return result;
+}
+
+/* The defense victim meets a blow with, or 0. Only one can work on a blow. It
+ * takes a player on their feet. */
 static int meet_blow(struct char_data *ch, struct char_data *victim)
 {
+  int dodged;
+
   if (IS_NPC(victim) || GET_POS(victim) < POS_FIGHTING)
     return 0;
 
+  if ((dodged = dodge(ch, victim)))
+    return dodged;
   if (defense_works(ch, victim, SKILL_EVADE, 5))
     return SKILL_EVADE;
   if (GET_EQ(victim, WEAR_SHIELD) && defense_works(ch, victim, SKILL_SHIELD_BLOCK, 5))
@@ -1220,6 +1294,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     else
       w_type = TYPE_HIT;
   }
+  if (stab_mult)
+    w_type = type == SKILL_SECOND_BACKSTAB ? SKILL_BACKSTAB : type;
 
   /* The attack roll is a d20 plus this, and has to reach the armor class. */
   bonus = attack_bonus(ch) - penalty;
@@ -1266,13 +1342,13 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   /* There is no defense against a stab in the back. */
   if (dam && !stab_mult)
     defense = meet_blow(ch, victim);
-  if (defense && defense != SKILL_PARRY)
+  if (defense && !defense_halves(defense))
     dam = 0;
 
   if (!dam) {
     /* the attacker missed the victim, or was stopped */
     defense_used = defense;
-    damage(ch, victim, 0, stab_mult ? type : w_type);
+    damage(ch, victim, 0, w_type);
   } else {
     /* okay, we know the guy has been hit.  now calculate damage: the dice,
      * plus Strength and damroll. A critical hit rolls and adds it all again. */
@@ -1303,21 +1379,21 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       sharp_bonus = wielded->sharp_bonus;
       dam += sharp_bonus;
     }
-    if (defense == SKILL_PARRY)
+    if (defense_halves(defense))
       dam = MAX(1, dam / 2);
 
     if (debug) {
       send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
+        mastery_bonus, sharp_bonus, defense_halves(defense) ? ", halved" : "", dam);
       send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
+        mastery_bonus, sharp_bonus, defense_halves(defense) ? ", halved" : "", dam);
     }
 
     landing_critical = times > 1;
     defense_used = defense;
-    dam = damage(ch, victim, dam, stab_mult ? type : w_type);
+    dam = damage(ch, victim, dam, w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
     if (sharp_bonus && dam > 0 && wielded_weapon(ch) == wielded &&
@@ -1365,6 +1441,7 @@ bool disarm(struct char_data *victim)
   if (!IS_NPC(victim) || !weapon)
     return FALSE;
 
+  victim->char_specials.armed_level_damage = level_damage(victim);
   obj_to_char(unequip_char(victim, WEAR_WIELD), victim);
   victim->char_specials.lost_weapon = weapon;
   /* It is counted down before each round, and the weapon comes back at 0. */

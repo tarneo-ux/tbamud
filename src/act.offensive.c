@@ -191,7 +191,7 @@ ACMD(do_backstab)
     act("You twist around $N and stab again!", FALSE, ch, 0, vict, TO_CHAR);
     act("$n twists around you and stabs again!", FALSE, ch, 0, vict, TO_VICT | TO_SLEEP);
     act("$n twists around $N and stabs again!", FALSE, ch, 0, vict, TO_NOTVICT);
-    hit(ch, vict, SKILL_BACKSTAB);
+    hit(ch, vict, SKILL_SECOND_BACKSTAB);
   }
 
   WAIT_STATE(ch, 2 * PULSE_VIOLENCE);

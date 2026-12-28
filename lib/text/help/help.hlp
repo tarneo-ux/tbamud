@@ -942,8 +942,8 @@ have practiced backstab at your guild.  You can always backstab sleeping
 people.
 
 From level 18, thieves can learn second backstab.  It works by itself: after a
-backstab, if the skill works, you stab again for the same multiplied damage.
-Each stab has its own attack roll.
+backstab, if the skill works, you stab again for 2 times damage, or 3 times from
+level 25.  Each stab has its own attack roll.
 
 You can't backstab someone who is fighting.  Use circle for that.
 
@@ -1816,7 +1816,7 @@ than 100 damage.
 Whether it works or not, you can't type another command for 3 rounds.  Your
 normal attacks go on in the meantime.
 
-Thieves learn circle at level 10.
+Thieves learn circle at level 7.
 
 See also: BACKSTAB, SKILLS, PRACTICE
 #0
@@ -2395,11 +2395,14 @@ or connections sitting in the "Get name" state.
 
 See also: USERS
 #31
-DEFENSES EVADE PARRY SHIELD-BLOCK BLOCK
+DEFENSES DODGE EVADE PARRY SHIELD-BLOCK BLOCK
 
 These skills work by themselves when a blow would have hit you.  Only one of
 them can work on each blow.
 
+   Dodge           No damage     Chance: a fifth of your skill
+                   Half damage   Chance: a further three tenths of your skill
+                                 Thief 8
    Evade           No damage     Chance: a fifth of your skill
                                  Magic user 12, thief 14
    Shield block    No damage     Chance: a fifth of your skill
@@ -2407,7 +2410,8 @@ them can work on each blow.
    Parry           Half damage   Chance: a quarter of your skill
                                  Warrior 10.  You need to wield a weapon
 
-At 80%, for example, a warrior parries one blow in five.
+At 80%, for example, a warrior parries one blow in five.  A thief avoids 16 blows
+in 100 with dodge and halves another 24, and evade can still stop the rest.
 
 You have to be on your feet.  These skills don't help against spells, or against
 a stab in the back.
@@ -2827,7 +2831,7 @@ EARTHQUAKE
 Usage       : cast 'earthquake'
 Accumulative: -
 Duration    : Instantaneous
-Level       : Cleric level 12.
+Level       : Cleric level 8.
 Save        : Reflex for half damage.
 Damage      : 2d8 + your level, to each monster.
 
@@ -2932,7 +2936,7 @@ These skills work by themselves.  Each round of a fight, after your normal
 attack, every extra attack you know first rolls its skill.  If that works, you
 attack again, with a penalty to the attack roll:
 
-   Second attack     -5     Warrior 6, thief 12, cleric 16
+   Second attack     -5     Warrior 6, thief 9, cleric 16
    Third attack     -10     Warrior 14, thief 24
    Fourth attack    -15     Warrior 24
 
@@ -5294,6 +5298,10 @@ a monster with a BHD of 1d4+10 will do between 11 and 14 hit points each
 round without a weapon. If the monster picks up and wields a tiny stick 
 which gives 1d2 damage, then the monster will do 1d2 + 10 points of damage 
 per round with the stick.
+
+   A mob's level can add to this.  Whatever you set here, its hits average at
+least 0.8 times its level, or 16 from level 20 up.  The range shown in medit
+includes that, and so does STAT.  Charmed mobs don't get it.
 
 See also: AUTOROLL
 #31
@@ -9281,16 +9289,17 @@ SKILLS
 | Evade         12   | Shield block   8   | Steal          4   | Piercing       4   |
 | Scribe scroll 15   | Second attack 16   | Hide           5   | Bludgeoning    4   |
 |                    |                    | Track          6   | Sharpen blade  5   |
-|                    |                    | Scout          7   | Second attack  6   |
-|                    |                    | Sharpen blade  8   | Bandage        7   |
-|                    |                    | Bandage        9   | Track          9   |
-|                    |                    | Circle        10   | Parry         10   |
-|                    |                    | Treat poison  11   | Bash          12   |
-|                    |                    | Second attack 12   | Treat poison  13   |
-|                    |                    | Piercing      13   | Third attack  14   |
-|                    |                    | Evade         14   | Whirlwind     16   |
-|                    |                    | Poison blade  16   | Disarm        20   |
-|                    |                    | Second stab   18   | Fourth attack 24   |
+|                    |                    | Circle         7   | Second attack  6   |
+|                    |                    | Scout          7   | Bandage        7   |
+|                    |                    | Dodge          8   | Track          9   |
+|                    |                    | Sharpen blade  8   | Parry         10   |
+|                    |                    | Bandage        9   | Bash          12   |
+|                    |                    | Second attack  9   | Treat poison  13   |
+|                    |                    | Treat poison  11   | Third attack  14   |
+|                    |                    | Piercing      13   | Whirlwind     16   |
+|                    |                    | Evade         14   | Disarm        20   |
+|                    |                    | Poison blade  16   | Fourth attack 24   |
+|                    |                    | Second stab   18   |                    |
 |                    |                    | Third attack  24   |                    |
 -------------------------------------------------------------------------------------
 
@@ -9568,14 +9577,14 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Shocking Grasp       7   |   Infravision          7   |
 | Sleep                8   |   Protection from Evil 8   |
 | Scorching Ray        8   |   Poison               8   |
-| Lightning Bolt       9   |   Group Armor          9   |
-| Blindness            9   |   Cure Critic          9   |
-| Detect Poison       10   |   Summon              10   |
-| Color Spray         11   |   Remove Poison       10   |
-| Energy Drain        13   |   Identify            11   |
-| Curse               14   |   Word of Recall      12   |
-| Poison              14   |   Darkness            12   |
-| Fireball            15   |   Earthquake          12   |
+| Lightning Bolt       9   |   Earthquake           8   |
+| Blindness            9   |   Group Armor          9   |
+| Detect Poison       10   |   Cure Critic          9   |
+| Color Spray         11   |   Summon              10   |
+| Energy Drain        13   |   Remove Poison       10   |
+| Curse               14   |   Identify            11   |
+| Poison              14   |   Word of Recall      12   |
+| Fireball            15   |   Darkness            12   |
 | Charm Person        16   |   Waterwalk           13   |
 | Ice Storm           19   |   Dispel Evil         14   |
 | Identify            20   |   Dispel Good         14   |
@@ -10775,7 +10784,7 @@ qualities can come in handy in many situations, such as picking locks.
 You can improve you skills by using the practice command.
 
 Skills available to thieves: sneak, hide, steal, backstab, pick lock, track,
-scout, sharpen blade, bandage, circle, treat poison, second attack, piercing mastery, evade,
+circle, scout, dodge, sharpen blade, bandage, second attack, treat poison, piercing mastery, evade,
 poison blade, second backstab, third attack
 
 See the help on each skill for more information.
@@ -12001,7 +12010,7 @@ Tutorial Example Quest Offer - M14  --> Trigger 1 attached to mob 14.
 No Recall - R10                      --> Trigger 1201 attached to room 10.
 
 #31
-TRIGEDIT-OBJ-ACT TRANSLATE DODGE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC RACES IMC
+TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC RACES IMC
 
    Not implemented.
    Translation engine: http://babelfish.yahoo.com/

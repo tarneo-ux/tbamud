@@ -1156,5 +1156,6 @@ void mag_assign_spells(void) {
   skillo(SKILL_SHARPEN_BLADE, "sharpen blade");
   skillo(SKILL_ARCANE_LORE, "arcane lore");
   skillo(SKILL_SCRIBE_SCROLL, "scribe scroll");
+  skillo(SKILL_DODGE, "dodge");
 }
 

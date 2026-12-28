@@ -59,7 +59,7 @@ int damage_mtrigger(struct char_data *ch, struct char_data *victim, int dam, int
 { (void)ch; (void)victim; (void)attacktype; return dam; }
 void fight_mtrigger(struct char_data *ch) { (void)ch; }
 void hitprcnt_mtrigger(struct char_data *ch) { (void)ch; }
-int backstab_mult(int level) { (void)level; return 2; }
+int backstab_mult(int level) { (void)level; return 4; }
 static room_rnum death_script_room;
 static room_rnum death_script_killer_room;
 static void (*death_script)(struct char_data *victim);
@@ -2995,19 +2995,22 @@ static void test_a_second_backstab_follows_the_first(void)
   char target[] = "guard";
   struct char_data *ch = new_stabber();
   struct char_data *mob = new_opponent();
-  int skill, hits;
+  int skill, first, second;
 
-  for (skill = 0; skill <= 101; skill += 101) {
-    SET_SKILL(ch, SKILL_SECOND_BACKSTAB, skill);
+  for (skill = 0; skill <= 202; skill += 101) {
+    /* Double damage at first, and triple from level 25. */
+    GET_LEVEL(ch) = skill > 101 ? 25 : 24;
+    SET_SKILL(ch, SKILL_SECOND_BACKSTAB, MIN(skill, 101));
     GET_HIT(mob) = 30000;
     read_debug_text(ch, NRM);
     do_backstab(ch, target, 0, 0);
     stop_reading_debug_text();
     end_fight(ch, mob);
     TEST_ASSERT_EQUAL_INT(skill ? 2 : 1, times_in_debug_text("[You roll "));
-    hits = times_in_debug_text(": hit]");
-    TEST_ASSERT_EQUAL_INT(hits, times_in_debug_text("times 2, mastery"));
-    TEST_ASSERT_EQUAL_INT(20 * hits, hurt(mob));
+    first = times_in_debug_text("times 4, mastery");
+    second = times_in_debug_text(skill > 101 ? "times 3, mastery" : "times 2, mastery");
+    TEST_ASSERT_EQUAL_INT(times_in_debug_text(": hit]"), first + second);
+    TEST_ASSERT_EQUAL_INT(40 * first + (skill > 101 ? 30 : 20) * second, hurt(mob));
   }
   unequip_char(ch, WEAR_WIELD);
 }
@@ -3105,12 +3108,13 @@ static void test_defenses_stop_or_halve_blows(void)
   struct char_data *ch = new_fighter(20);
   struct char_data *mob = new_attacker();
   struct obj_data *shield = create_obj();
-  int plain, evaded, blocked, parried;
+  int plain, dodged, evaded, blocked, parried;
 
   IN_ROOM(shield) = NOWHERE;
   equip_char(ch, shield, WEAR_SHIELD);
   arm(ch, TYPE_SLASH, CRIT_20_X2);
   plain = damage_taken_with(ch, mob, SKILL_KICK);
+  dodged = damage_taken_with(ch, mob, SKILL_DODGE);
   evaded = damage_taken_with(ch, mob, SKILL_EVADE);
   blocked = damage_taken_with(ch, mob, SKILL_SHIELD_BLOCK);
   parried = damage_taken_with(ch, mob, SKILL_PARRY);
@@ -3119,6 +3123,8 @@ static void test_defenses_stop_or_halve_blows(void)
 
   /* Evade and shield block stop a fifth, and parry halves a quarter. */
   TEST_ASSERT_TRUE(plain > 17000);
+  /* Dodge stops a fifth and halves another three tenths. */
+  TEST_ASSERT_INT_WITHIN(1000, plain * 13 / 20, dodged);
   TEST_ASSERT_INT_WITHIN(1000, plain * 4 / 5, evaded);
   TEST_ASSERT_INT_WITHIN(1000, plain * 4 / 5, blocked);
   TEST_ASSERT_INT_WITHIN(1000, plain * 7 / 8, parried);
@@ -3506,6 +3512,20 @@ static void test_deadly_poison_costs_a_quarter_of_the_attacks(void)
   stop_reading_debug_text();
   TEST_ASSERT_TRUE(lost > 400 && lost < 600);
   end_fight(ch, mob);
+}
+
+/* Losing a weapon costs a monster the difference in dice, and no more. */
+static void test_a_disarmed_monster_keeps_its_level_damage(void)
+{
+  struct char_data *mob = new_attacker();
+  int before;
+
+  GET_LEVEL(mob) = 20;
+  arm(mob, TYPE_SLASH, CRIT_20_X2);
+  before = damage_bonus(mob);
+  TEST_ASSERT_EQUAL_INT(6, before);
+  TEST_ASSERT_TRUE(disarm(mob));
+  TEST_ASSERT_EQUAL_INT(before, damage_bonus(mob));
 }
 
 static void test_a_disarmed_monster_gets_its_weapon_back(void)
@@ -4647,6 +4667,7 @@ int main(void)
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);
   RUN_TEST(test_defenses_stop_or_halve_blows);
   RUN_TEST(test_defenses_need_the_right_gear_and_footing);
+  RUN_TEST(test_a_disarmed_monster_keeps_its_level_damage);
   RUN_TEST(test_a_disarmed_monster_gets_its_weapon_back);
   RUN_TEST(test_a_sharpened_blade_does_more_damage_for_fifty_hits);
   RUN_TEST(test_a_better_edge_is_not_replaced_by_a_worse_one);

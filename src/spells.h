@@ -137,6 +137,7 @@
 #define SKILL_SHARPEN_BLADE         158
 #define SKILL_ARCANE_LORE           159
 #define SKILL_SCRIBE_SCROLL         160
+#define SKILL_DODGE                 161
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
