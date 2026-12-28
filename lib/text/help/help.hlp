@@ -674,9 +674,14 @@ Accumulative: No
 Duration    : 24 Hours
 Level       : Mage level 4, Cleric level 1.
 
-The Armor spell will improve your AC by 20 points or up to 10%.
+The target becomes harder to hit.  The spell adds 2 to armor class when the
+caster is low level, and more as the caster gains levels: 3 at level 12, 4 at
+level 21 and 5 at level 30.
 
-See also: AC
+Casting it again adds more time and keeps the better bonus, but the bonuses do
+not add up.  It does not add to GROUP ARMOR either.
+
+See also: AC, GROUP-ARMOR, FAERIE-FIRE
 #0
 ASCII-ART ART
 
@@ -4121,10 +4126,12 @@ Accumulative: No
 Duration    : 24 Hours
 Level       : Cleric level 9.
 
-The Group Armor spell will improve the AC of everyone in your group by 20 
-points or up to 10%.
+This casts the armor spell on everyone in your group who is in the room.  Each
+of them gains 2 armor class when the caster is low level, and more as the caster
+gains levels, up to 5 at level 30.  It does not add to an ARMOR spell the person
+already has.
 
-See also: AC
+See also: AC, ARMOR-SPELL
 #0
 GSAY GTELL
 
