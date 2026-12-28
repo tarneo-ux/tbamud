@@ -1961,7 +1961,7 @@ Hill Dwarf
 Mountain Dwarf
   +2 Strength, -2 Dexterity.
   1 better armor class.
-  Spells: armor at level 5, strength at 12.
+  Spells: detect invisibility at level 5, strength at 12.
 
 See also: RACES
 #0
@@ -2219,7 +2219,7 @@ Save        : None.
 
 Pale light outlines the victim, who becomes easier to hit.  The victim loses 2
 armor class when the caster is level 2, and more as the caster gains levels, up
-to 10 at the highest mortal level.
+to 5 at the highest mortal level.
 
 The light also ends invisibility and hiding, and neither works again until it
 fades.  Anyone can see the victim, even in the dark.  Casting it again starts
@@ -9395,10 +9395,10 @@ Accumulative: -
 Duration    : Instantaneous
 Level       : Mage level 7.
 Save        : None.
-Damage      : 5d6+5.
+Damage      : 5d6+5 for a mage, 3d6+3 for anyone else.
 Damage type : Lightning.
 
-This spell is more powerful than the burning hands spell.
+A mage's shocking grasp is more powerful than the burning hands spell.
 
 See also: BURNING-HANDS
 #0
@@ -10092,12 +10092,13 @@ See also: AREAS
 STRENGTH
 
 Usage       : cast 'strength' <victim>
-Accumulative: Yes
+Accumulative: No
 Duration    : Level/2 + 4
 Level       : Mage level 6.
 
-A person will gain 1 strength point per spell (2 points if level of
-caster is greater than 18).  Maximum strength is 18/100.
+A person will gain 1 strength point (2 points if level of caster is greater
+than 18).  Casting it again starts the time over, but adds no more strength.
+Maximum strength is 18/100, or 20 for a race that raises Strength.
 #0
 STYLISTICS ELASETH STYLE
 

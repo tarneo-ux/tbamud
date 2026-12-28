@@ -129,7 +129,7 @@ static const struct {
   { { SPELL_DETECT_MAGIC, 5 }, { SPELL_INVISIBLE, 15 } },  /* Half-Elf */
   { { SPELL_STRENGTH, 8 }, { SPELL_SENSE_LIFE, 20 } },  /* Half-Orc */
   { { SPELL_DETECT_POISON, 5 }, { SPELL_REMOVE_POISON, 15 } },  /* Hill Dwarf */
-  { { SPELL_ARMOR, 5 }, { SPELL_STRENGTH, 12 } },  /* Mountain Dwarf */
+  { { SPELL_DETECT_INVIS, 5 }, { SPELL_STRENGTH, 12 } },  /* Mountain Dwarf */
   { { SPELL_INVISIBLE, 8 }, { SPELL_WORD_OF_RECALL, 15 } },  /* Lightfoot Halfling */
   { { SPELL_CREATE_FOOD, 5 }, { SPELL_CURE_CRITIC, 15 } },  /* Deep Halfling */
   { { SPELL_BLESS, 8 }, { SPELL_WORD_OF_RECALL, 15 } },  /* High Elf */
