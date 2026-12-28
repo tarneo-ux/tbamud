@@ -575,6 +575,28 @@ static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t si
   return total;
 }
 
+/* Magic users learn no stronger damage spell after level 30, so above it their
+ * damage spells grow by this many tenths of a percent for each level. */
+#define MAGE_GROWTH_LEVEL  30
+#define MAGE_GROWTH_RATE   35
+
+/* Add a high level magic user's bonus to a spell's damage, and to the
+ * description of the roll in buf. */
+static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, size_t size)
+{
+  int grown;
+  size_t len = strlen(buf);
+
+  if (IS_NPC(ch) || !IS_MAGIC_USER(ch) || level <= MAGE_GROWTH_LEVEL)
+    return dam;
+
+  grown = dam + dam * (level - MAGE_GROWTH_LEVEL) * MAGE_GROWTH_RATE / 1000;
+  if (len < size)
+    snprintf(buf + len, size - len, ", raised to %d by level %d", grown, level);
+
+  return grown;
+}
+
 /* Show both sides a spell's damage if debugging is on, as hit() does for a
  * weapon. hit is the number of this hit out of hits, for a multitarget spell. */
 static void show_spell_damage(struct char_data *ch, struct char_data *victim, int spellnum,
@@ -707,8 +729,10 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   if (HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) && !spell_attack_hits(ch, victim, spellnum))
     return damage(ch, victim, 0, spellnum);
 
-  if (roll.rolls > 0)
+  if (roll.rolls > 0) {
     dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
+    dam = add_mage_growth(level, ch, dam, rolled, sizeof(rolled));
+  }
 
   /* divide damage by two if victim makes his saving throw */
   if (savetype != SAVING_NONE) {

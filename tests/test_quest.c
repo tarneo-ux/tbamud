@@ -1331,6 +1331,46 @@ static void test_debug_mode_shows_the_save_against_a_spell(void)
   TEST_ASSERT_TRUE(saves > 0 && fails > 0);
 }
 
+/* Cast a lightning bolt with debug mode on. Returns the damage dealt, and the
+ * rolled damage in rolled. */
+static int debug_lightning_bolt(struct char_data *caster, struct char_data *mob, int level, int *rolled)
+{
+  int before = GET_HIT(mob);
+  char *text;
+
+  read_debug_text(caster, NRM);
+  mag_damage(level, caster, mob, SPELL_LIGHTNING_BOLT, SAVING_NONE);
+  stop_reading_debug_text();
+  text = strstr(debug_text, "+7 = ");
+  TEST_ASSERT_NOT_NULL(text);
+  TEST_ASSERT_EQUAL_INT(1, sscanf(text, "+7 = %d", rolled));
+  return before - GET_HIT(mob);
+}
+
+static void test_mage_spells_grow_above_level_30(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int rolled, dealt;
+
+  spell_info[SPELL_LIGHTNING_BOLT].name = "lightning bolt";
+  GET_CLASS(caster) = CLASS_MAGIC_USER;
+  dealt = debug_lightning_bolt(caster, mob, 30, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled, dealt);
+  TEST_ASSERT_NULL(strstr(debug_text, "raised to"));
+
+  dealt = debug_lightning_bolt(caster, mob, 40, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled * 135 / 100, dealt);
+  dealt = debug_lightning_bolt(caster, mob, 50, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled * 170 / 100, dealt);
+  TEST_ASSERT_NOT_NULL(strstr(debug_text, "raised to"));
+
+  /* Other classes keep the damage they had. */
+  GET_CLASS(caster) = CLASS_CLERIC;
+  dealt = debug_lightning_bolt(caster, mob, 50, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled, dealt);
+}
+
 static void test_debug_mode_numbers_the_hits_of_a_multitarget_spell(void)
 {
   struct char_data *caster = sturdy_player();
@@ -4859,6 +4899,7 @@ int main(void)
   RUN_TEST(test_magic_missile_gains_a_missile_every_five_levels);
   RUN_TEST(test_debug_mode_shows_every_missile);
   RUN_TEST(test_debug_mode_shows_the_save_against_a_spell);
+  RUN_TEST(test_mage_spells_grow_above_level_30);
   RUN_TEST(test_debug_mode_numbers_the_hits_of_a_multitarget_spell);
   RUN_TEST(test_a_spell_attack_is_rolled_and_shown);
   RUN_TEST(test_brief_debug_mode_hides_spell_rolls);
