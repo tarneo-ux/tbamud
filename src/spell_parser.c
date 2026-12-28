@@ -1244,5 +1244,9 @@ void mag_assign_spells(void) {
   skillo(SKILL_COUNTER_ATTACK, "counter attack");
   skillo(SKILL_SECOND_WIND, "second wind");
   skillo(SKILL_EXECUTE, "execute");
+  skillo(SKILL_DIRTY_TRICK, "dirty trick");
+  skillo(SKILL_CRIPPLING_STRIKE, "crippling strike");
+  skillo(SKILL_VANISH, "vanish");
+  skillo(SKILL_TWO_WEAPON, "two-weapon fighting");
 }
 

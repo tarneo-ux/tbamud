@@ -2264,12 +2264,13 @@ ASSIST RESCUE                    - Assist a friend in battle
 CONSIDER                         - Take a quick look at your opponent.
 KICK BASH WHIRLWIND DISARM       - Warrior battle skills.
 TAUNT SECOND-WIND EXECUTE        - More warrior battle skills.
-BACKSTAB CIRCLE                  - Thief battle skills.
+BACKSTAB CIRCLE TRICK VANISH     - Thief battle skills.
 FEINT                            - A battle skill for warriors and thieves.
 POISON-BLADE TREAT-POISON        - Poison, and what to do about it.
 EXTRA-ATTACKS MASTERY DEFENSES   - Skills that work by themselves.
 CLEAVE COUNTER-ATTACK
-ENHANCED-DAMAGE                  - More skills that work by themselves.
+ENHANCED-DAMAGE CRIPPLING-STRIKE
+TWO-WEAPON-FIGHTING              - More skills that work by themselves.
 CAST                             - Used for spellcasting.
 #0
 COMMANDS MUDCOMMANDS MUD-COMMANDS
@@ -9714,23 +9715,26 @@ SKILLS
 |                    |                    | Evade         14   | Whirlwind     16   |
 |                    |                    | Poison blade  16   | Taunt         18   |
 |                    |                    | Second stab   18   | Disarm        20   |
-|                    |                    | Third attack  24   | Feint         22   |
-|                    |                    | Feint         26   | Fourth attack 24   |
-|                    |                    | Counterattack 32   | Cleave        26   |
-|                    |                    |                    | Counterattack 28   |
-|                    |                    |                    | Second wind   31   |
-|                    |                    |                    | Execute       40   |
+|                    |                    | Dirty trick   22   | Feint         22   |
+|                    |                    | Third attack  24   | Fourth attack 24   |
+|                    |                    | Feint         26   | Cleave        26   |
+|                    |                    | Crippling     28   | Counterattack 28   |
+|                    |                    | Counterattack 32   | Second wind   31   |
+|                    |                    | Vanish        35   | Execute       40   |
+|                    |                    | Two-weapon    38   |                    |
 -------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
-is second backstab, and enhanced dmg is enhanced damage.
+is second backstab, enhanced dmg is enhanced damage, crippling is crippling
+strike, and two-weapon is two-weapon fighting.
 
 Practice your skills with a guildmaster to get better at them.
 
 See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
 BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
 SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL, ENHANCED-DAMAGE, TAUNT,
-FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE
+FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE, DIRTY-TRICK,
+CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING
 
 #0
 SKILLSET SETSKILL
@@ -13630,6 +13634,60 @@ You get one free attack at a time, even if that kills a monster too.
 Warriors learn cleave at level 26.
 
 See also: WHIRLWIND, SKILLS, PRACTICE
+#0
+CRIPPLING-STRIKE
+
+This skill works by itself.  When you land a backstab, your victim may do a
+quarter less damage with every blow for 3 rounds.  A circle does it half as
+often as a backstab, and a second backstab as often as the first.
+
+Thieves learn crippling strike at level 28.
+
+See also: BACKSTAB, CIRCLE, SKILLS, PRACTICE
+#0
+DIRTY-TRICK TRICK
+
+Usage: trick [target]
+
+Throw sand in the eyes of someone you are fighting.  For 2 rounds they get -4 to
+their attack rolls and their armor class.  A Reflex save prevents it, and has to
+reach 10 + half your level + your Dexterity modifier.  Some monsters can't be
+blinded at all.
+
+Whether it works or not, you can't type another command for a round.
+
+Thieves learn dirty trick at level 22.
+
+See also: FEINT, SAVING-THROWS, SKILLS, PRACTICE
+#0
+TWO-WEAPON-FIGHTING TWO-WEAPON OFF-HAND
+
+This skill works by itself while you wield one weapon and hold another.  It
+gives you one more attack each round, with the weapon you hold, at -10 to the
+attack roll.
+
+The weapon you hold has to be light, which means a weight of 5 or less.  Use
+HOLD to take it in your other hand, which works once you have learned the skill.
+
+Thieves learn two-weapon fighting at level 38.
+
+See also: EXTRA-ATTACKS, HOLD, SKILLS, PRACTICE
+#0
+VANISH
+
+Usage: vanish
+
+Slip out of a fight and hide in the same room.  Everyone who was fighting you
+stops, so you can backstab them again.  Monsters that sense hidden life still
+see you, and so does everyone while pale light outlines you.
+
+You can do it once every 3 minutes, and SCORE shows when you are ready.  Whether
+it works or not, you can't type another command for a round, but after a failure
+you can try again.
+
+Thieves learn vanish at level 35.
+
+See also: BACKSTAB, HIDE, FLEE, SKILLS, PRACTICE
 #0
 COUNTER-ATTACK COUNTERATTACK
 

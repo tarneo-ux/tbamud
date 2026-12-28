@@ -332,6 +332,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "track"    , "track"   , POS_STANDING, do_track    , 0, 0 },
   { "transfer" , "transfer", POS_SLEEPING, do_trans    , LVL_GOD, 0 },
   { "treat"    , "tre"     , POS_STANDING, do_treat    , 1, 0 },
+  { "trick"    , "tri"     , POS_FIGHTING, do_trick    , 1, 0 },
   { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
   { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
   { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
@@ -347,6 +348,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "users"    , "users"   , POS_DEAD    , do_users    , LVL_GOD, 0 },
 
   { "value"    , "val"     , POS_STANDING, do_not_here , 0, 0 },
+  { "vanish"   , "van"     , POS_FIGHTING, do_vanish   , 1, 0 },
   { "version"  , "ver"     , POS_DEAD    , do_gen_ps   , 0, SCMD_VERSION },
   { "visible"  , "vis"     , POS_RESTING , do_visible  , 1, 0 },
   { "vnum"     , "vnum"    , POS_DEAD    , do_vnum     , LVL_IMMORT, 0 },

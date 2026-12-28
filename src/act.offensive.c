@@ -1035,6 +1035,41 @@ ACMD(do_feint)
   WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
+/* Throw sand in an opponent's eyes. */
+ACMD(do_trick)
+{
+  struct char_data *vict;
+  int dc = 10 + GET_LEVEL(ch) / 2 + ABILITY_MOD(GET_DEX(ch));
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_DIRTY_TRICK)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (!(vict = find_opponent(ch, argument, "Trick")))
+    return;
+  if (AFF_FLAGGED(vict, AFF_BLIND)) {
+    act("$N can't see anything already.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_DIRTY_TRICK)) {
+    act("You throw sand at $N, but miss $S eyes.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n throws sand at you, but misses your eyes.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n throws sand at $N, but misses $S eyes.", FALSE, ch, 0, vict, TO_NOTVICT);
+  } else if (MOB_FLAGGED(vict, MOB_NOBLIND) || saving_throw(ch, vict, SAVING_REFLEX, dc, 0)) {
+    act("You throw sand at $N, but $E shields $S eyes.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n throws sand at you, but you shield your eyes.", FALSE, ch, 0, vict, TO_VICT);
+    act("$n throws sand at $N, who shields $S eyes.", FALSE, ch, 0, vict, TO_NOTVICT);
+  } else {
+    act("You throw sand in $N's eyes!", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n throws sand in your eyes!  You can hardly see!", FALSE, ch, 0, vict, TO_VICT);
+    act("$n throws sand in $N's eyes!", FALSE, ch, 0, vict, TO_NOTVICT);
+    vict->char_specials.blinded = TRICK_ROUNDS;
+  }
+}
+
 /* Finish off an opponent who has less than a fifth of their hit points left. */
 ACMD(do_execute)
 {
@@ -1062,12 +1097,27 @@ ACMD(do_execute)
 /* Seconds between two uses of second wind. */
 #define SECOND_WIND_WAIT (10 * 60)
 
+/* Seconds between two times ch vanishes. */
+#define VANISH_WAIT (3 * 60)
+
+/* The seconds left of a wait that began at last, or 0. */
+static int wait_left(time_t last, int wait)
+{
+  time_t ready = last + wait, now = time(0);
+
+  return last && ready > now ? (int) (ready - now) : 0;
+}
+
 /* The seconds until ch can use second wind again. */
 int second_wind_wait(struct char_data *ch)
 {
-  time_t ready = GET_LAST_SECOND_WIND(ch) + SECOND_WIND_WAIT, now = time(0);
+  return wait_left(GET_LAST_SECOND_WIND(ch), SECOND_WIND_WAIT);
+}
 
-  return GET_LAST_SECOND_WIND(ch) && ready > now ? (int) (ready - now) : 0;
+/* The seconds until ch can vanish again. */
+int vanish_wait(struct char_data *ch)
+{
+  return wait_left(GET_LAST_VANISH(ch), VANISH_WAIT);
 }
 
 /* Recover a quarter of ch's hit points in the middle of a fight. */
@@ -1103,6 +1153,46 @@ ACMD(do_second_wind)
   GET_HIT(ch) += healed;
   send_to_char(ch, "You get your second wind, and recover %d hit points!\r\n", healed);
   act("$n gets $s second wind!", TRUE, ch, 0, 0, TO_ROOM);
+}
+
+/* Slip out of a fight and hide in the same room. */
+ACMD(do_vanish)
+{
+  struct char_data *tch;
+  int wait;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_VANISH)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  if (!FIGHTING(ch)) {
+    send_to_char(ch, "You can only vanish from a fight.  Try to hide.\r\n");
+    return;
+  }
+  if (AFF_FLAGGED(ch, AFF_OUTLINED)) {
+    send_to_char(ch, "You can't vanish while pale light outlines you.\r\n");
+    return;
+  }
+  if ((wait = vanish_wait(ch)) > 0) {
+    send_to_char(ch, "You can vanish again in %d second%s.\r\n", wait, wait == 1 ? "" : "s");
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  /* 101% is a complete failure, but leaves another try. */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_VANISH)) {
+    send_to_char(ch, "You look for a way out of the fight, but find none.\r\n");
+    return;
+  }
+
+  send_to_char(ch, "You slip out of the fight and into hiding.\r\n");
+  act("$n suddenly vanishes from the fight!", TRUE, ch, 0, 0, TO_ROOM);
+  GET_LAST_VANISH(ch) = time(0);
+  stop_fighting(ch);
+  for (tch = world[IN_ROOM(ch)].people; tch; tch = tch->next_in_room)
+    if (FIGHTING(tch) == ch)
+      stop_fighting(tch);
+  SET_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);
 }
 
 /* Whether ch can taunt vict away from whoever it is fighting. */

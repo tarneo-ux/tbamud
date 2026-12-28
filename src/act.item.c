@@ -17,6 +17,7 @@
 #include "handler.h"
 #include "db.h"
 #include "spells.h"
+#include "fight.h"
 #include "constants.h"
 #include "dg_scripts.h"
 #include "oasis.h"
@@ -1493,7 +1494,7 @@ ACMD(do_grab)
     send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
   else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
     send_to_char(ch, "You are not experienced enough to use that.\r\n");
-  else if (!can_hold_obj(obj))
+  else if (!can_hold_obj(obj) && !(GET_SKILL(ch, SKILL_TWO_WEAPON) && is_light_weapon(obj)))
     send_to_char(ch, "You can't hold that.\r\n");
   else
     perform_wear(ch, obj, GET_OBJ_TYPE(obj) == ITEM_LIGHT ? WEAR_LIGHT : WEAR_HOLD);

@@ -353,6 +353,8 @@ STUB_ACMD(do_execute)
 STUB_ACMD(do_feint)
 STUB_ACMD(do_second_wind)
 STUB_ACMD(do_taunt)
+STUB_ACMD(do_trick)
+STUB_ACMD(do_vanish)
 STUB_ACMD(do_poison)
 STUB_ACMD(do_sharpen)
 STUB_ACMD(do_treat)
@@ -707,6 +709,8 @@ __attribute__((weak)) bool is_shield_spell(int spellnum)
     (void)spellnum;
     return FALSE;
 }
+
+__attribute__((weak)) bool is_light_weapon(struct obj_data *obj) { (void)obj; return FALSE; }
 
 __attribute__((weak)) bool is_elemental_shield(int spellnum)
 {

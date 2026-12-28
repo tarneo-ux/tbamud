@@ -559,6 +559,10 @@ void init_spell_levels(void)
   spell_level(SKILL_THIRD_ATTACK, CLASS_THIEF, 24);
   spell_level(SKILL_FEINT, CLASS_THIEF, 26);
   spell_level(SKILL_COUNTER_ATTACK, CLASS_THIEF, 32);
+  spell_level(SKILL_DIRTY_TRICK, CLASS_THIEF, 22);
+  spell_level(SKILL_CRIPPLING_STRIKE, CLASS_THIEF, 28);
+  spell_level(SKILL_VANISH, CLASS_THIEF, 35);
+  spell_level(SKILL_TWO_WEAPON, CLASS_THIEF, 38);
 
   /* WARRIORS */
   spell_level(SKILL_KICK, CLASS_WARRIOR, 1);
