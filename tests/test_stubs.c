@@ -686,6 +686,12 @@ __attribute__((weak)) bool race_sees_in_dark(const struct char_data *ch, room_rn
 __attribute__((weak)) int race_exp_bonus(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int race_save_bonus(const struct char_data *ch, int type)
 { (void)ch; (void)type; return 0; }
+__attribute__((weak)) bool weakened_by_daylight(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) int race_attack_bonus(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_mana_cost(const struct char_data *ch, int mana)
+{ (void)ch; return mana; }
+__attribute__((weak)) int race_movement_loss(const struct char_data *ch, int sector)
+{ (void)ch; (void)sector; return 2; }
 __attribute__((weak)) int race_armor_bonus(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int race_level_hit_points(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int race_level_practices(const struct char_data *ch, int level)

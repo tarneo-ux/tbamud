@@ -20,6 +20,7 @@
 #include "act.h" /* for the do_say command */
 #include "constants.h"
 #include "graph.h"
+#include "race.h"
 #include "fight.h"
 
 /* local functions */
@@ -166,7 +167,7 @@ ACMD(do_track)
   }
 
   /* 101 is a complete failure, no matter what the proficiency. */
-  if (rand_number(0, 101) >= GET_SKILL(ch, SKILL_TRACK)) {
+  if (rand_number(0, 101) >= MIN(101, GET_SKILL(ch, SKILL_TRACK) + race_skill_bonus(ch, SKILL_TRACK))) {
     int tries = 10;
     /* Find a random direction. :) */
     do {

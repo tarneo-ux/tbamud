@@ -20,6 +20,7 @@
 #include "dg_scripts.h"
 #include "fight.h"  /* for hit() */
 #include "quest.h"
+#include "race.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -90,9 +91,9 @@ void learn_spell(struct char_data *ch, int spellnum)
 }
 
 static int mag_manacost(struct char_data *ch, int spellnum) {
-  return MAX(SINFO.mana_max - (SINFO.mana_change *
+  return race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
-  SINFO.mana_min);
+  SINFO.mana_min));
 }
 
 static char *obfuscate_spell(const char *unobfuscated) {

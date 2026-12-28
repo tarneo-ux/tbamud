@@ -164,7 +164,10 @@
 #define RACE_MOUNTAIN_DWARF      5
 #define RACE_LIGHTFOOT_HALFLING  6
 #define RACE_DEEP_HALFLING       7
-#define NUM_RACES                8
+#define RACE_HIGH_ELF            8
+#define RACE_WOOD_ELF            9
+#define RACE_DROW                10
+#define NUM_RACES                11
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */

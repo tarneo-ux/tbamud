@@ -969,6 +969,8 @@ ACMD(do_score)
   sprinttype(GET_CLASS(ch), pc_class_types, class_name, sizeof(class_name));
   send_to_char(ch, "Your race is %s and your class is %s.\r\n",
       race_name(GET_RACE(ch)), class_name);
+  if (weakened_by_daylight(ch))
+    send_to_char(ch, "The daylight weakens your attacks and your saving throws.\r\n");
 
   switch (GET_POS(ch)) {
   case POS_DEAD:

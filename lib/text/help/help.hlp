@@ -1872,6 +1872,7 @@ RACES RACE KINDS SUBRACES
 kind, and then a class. Any race can be any class.
 
   HUMAN       Human, Half-Elf, Half-Orc
+  ELF         High Elf, Wood Elf, Drow
   DWARF       Hill Dwarf, Mountain Dwarf
   HALFLING    Lightfoot Halfling, Deep Halfling
 
@@ -1879,7 +1880,7 @@ kind, and then a class. Any race can be any class.
 stop at 18 for mortals, but a score that your race raises can reach 20. Type
 SCORE to see your race.
 
-See also: HUMAN, DWARF, HALFLING, CLASSES, SCORE
+See also: HUMAN, ELF, DWARF, HALFLING, CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
 
@@ -1903,6 +1904,30 @@ Half-Orc
   works once every 15 minutes.
 
 See also: RACES
+#0
+ELF ELVES HIGH-ELF WOOD-ELF DROW DARK-ELF
+
+   All elves get +2 to Will saves and are immune to sleep spells. They see
+outdoors at night, but not in rooms that are always dark.
+
+High Elf
+  +2 Intelligence, -2 Constitution.
+  Spells cost 10% less mana.
+
+Wood Elf
+  +2 Dexterity, -2 Constitution.
+  +10% to sneak, hide and track.
+  Half the movement cost in forests, fields and hills.
+
+Drow
+  +2 Wisdom, -2 Constitution.
+  +2 to Reflex saves, as well as Will.
+  Sees in any darkness, not only outdoors at night.
+  Outdoors by day, a drow loses the Will and Reflex bonuses and takes -1 to
+  attacks. A room under a darkness spell is safe. SCORE tells you when the
+  daylight is weakening you.
+
+See also: RACES, HALF-ELF
 #0
 DWARF DWARVES HILL-DWARF MOUNTAIN-DWARF
 

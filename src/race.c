@@ -15,6 +15,7 @@
 #include "structs.h"
 #include "utils.h"
 #include "comm.h"
+#include "constants.h"
 #include "db.h"
 #include "interpreter.h"
 #include "spells.h"
@@ -45,6 +46,7 @@ struct race_info {
 
 static const struct race_family_info families[NUM_RACE_FAMILIES] = {
   { "Human",    "Learns 5% faster. Half-elves and half-orcs are kinds of human." },
+  { "Elf",      "+2 Will, immune to sleep spells, and sees outdoors at night." },
   { "Dwarf",    "+2 Fortitude, sees in the dark, and is hard to bash down." },
   { "Halfling", "+1 to all three saving throws." }
 };
@@ -72,7 +74,17 @@ static const struct race_info races[NUM_RACES] = {
     "     10% better at sneaking and hiding." },
   { "Deep Halfling", RACE_FAMILY_HALFLING, APPLY_CON, APPLY_STR, 1, 1, 1, SIGHT_DARK, 0,
     "+2 Constitution, -2 Strength. Sees in the dark.\r\n"
-    "     Recovers hit points 25% faster." }
+    "     Recovers hit points 25% faster." },
+  { "High Elf", RACE_FAMILY_ELF, APPLY_INT, APPLY_CON, 0, 0, 2, SIGHT_NIGHT, 0,
+    "+2 Intelligence, -2 Constitution.\r\n"
+    "     Spells cost 10% less mana." },
+  { "Wood Elf", RACE_FAMILY_ELF, APPLY_DEX, APPLY_CON, 0, 0, 2, SIGHT_NIGHT, 0,
+    "+2 Dexterity, -2 Constitution.\r\n"
+    "     10% better at sneaking, hiding and tracking.\r\n"
+    "     Half the movement cost in forests, fields and hills." },
+  { "Drow", RACE_FAMILY_ELF, APPLY_WIS, APPLY_CON, 0, 2, 2, SIGHT_DARK, 0,
+    "+2 Wisdom, -2 Constitution. Sees in any darkness. Also +2 Reflex.\r\n"
+    "     Outdoors by day, loses the Will and Reflex bonuses, and 1 from attacks." }
 };
 
 /* The scores a human can raise, in menu order. */
@@ -259,6 +271,9 @@ int race_save_bonus(const struct char_data *ch, int type)
 {
   const struct race_info *race = race_of(ch);
 
+  if (weakened_by_daylight(ch))
+    return 0;
+
   switch (type) {
   case SAVING_FORT:   return race->fort;
   case SAVING_REFLEX: return race->reflex;
@@ -288,6 +303,23 @@ int race_exp_bonus(const struct char_data *ch)
   return race_of(ch)->exp_bonus;
 }
 
+/* Is ch a drow out in the sun? A darkness spell marks its room as dark, which
+ * shelters them. */
+bool weakened_by_daylight(const struct char_data *ch)
+{
+  room_rnum room = IN_ROOM(ch);
+
+  return is_race(ch, RACE_DROW) && VALID_ROOM_RNUM(room) &&
+    (weather_info.sunlight == SUN_RISE || weather_info.sunlight == SUN_LIGHT) &&
+    SECT(room) != SECT_INSIDE &&
+    !ROOM_FLAGGED(room, ROOM_INDOORS) && !ROOM_FLAGGED(room, ROOM_DARK);
+}
+
+int race_attack_bonus(const struct char_data *ch)
+{
+  return weakened_by_daylight(ch) ? -1 : 0;
+}
+
 int race_armor_bonus(const struct char_data *ch)
 {
   return is_race(ch, RACE_MOUNTAIN_DWARF) ? 1 : 0;
@@ -309,7 +341,26 @@ int race_skill_bonus(const struct char_data *ch, int skill)
 {
   if (is_race(ch, RACE_LIGHTFOOT_HALFLING) && (skill == SKILL_SNEAK || skill == SKILL_HIDE))
     return 10;
+  if (is_race(ch, RACE_WOOD_ELF) &&
+      (skill == SKILL_SNEAK || skill == SKILL_HIDE || skill == SKILL_TRACK))
+    return 10;
   return 0;
+}
+
+/* What ch pays for a spell that costs anyone else the given mana. */
+int race_mana_cost(const struct char_data *ch, int mana)
+{
+  return is_race(ch, RACE_HIGH_ELF) ? (mana * 9 + 5) / 10 : mana;
+}
+
+/* Twice the movement ch loses in the given sector. Doubled so that half of an
+ * odd number is not rounded before the two rooms of a step are averaged. */
+int race_movement_loss(const struct char_data *ch, int sector)
+{
+  if (is_race(ch, RACE_WOOD_ELF) &&
+      (sector == SECT_FOREST || sector == SECT_FIELD || sector == SECT_HILLS))
+    return movement_loss[sector];
+  return 2 * movement_loss[sector];
 }
 
 /* Hit points recovered each game hour, given what anyone else would recover. */
@@ -332,7 +383,7 @@ int race_shop_price(const struct char_data *ch, int price)
 
 bool race_resists_sleep(const struct char_data *ch)
 {
-  return is_race(ch, RACE_HALF_ELF);
+  return is_race(ch, RACE_HALF_ELF) || race_of(ch)->family == RACE_FAMILY_ELF;
 }
 
 /* Called before ch loses dam hit points. TRUE if they hold on at 1 hit point
