@@ -690,6 +690,45 @@ void test_spirit_guardians_and_sanctuary_end_each_other(void)
     REMOVE_BIT_AR(AFF_FLAGS(&ch), AFF_SANCTUARY);
 }
 
+void test_greater_sanctuary_replaces_the_normal_one(void)
+{
+    mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
+    mag_affects(50, &ch, &ch, SPELL_GREATER_SANCTUARY, SAVING_WILL);
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SANCTUARY));
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_GREATER_SANCTUARY));
+    TEST_ASSERT_TRUE(AFF_FLAGGED(&ch, AFF_SANCTUARY));
+
+    /* The normal one has nothing to add. */
+    mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SANCTUARY));
+
+    mag_affects(50, &ch, &ch, SPELL_SPIRIT_GUARDIANS, SAVING_WILL);
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_GREATER_SANCTUARY));
+    TEST_ASSERT_FALSE(AFF_FLAGGED(&ch, AFF_SANCTUARY));
+    mag_affects(50, &ch, &ch, SPELL_GREATER_SANCTUARY, SAVING_WILL);
+    TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+    affect_from_char(&ch, SPELL_GREATER_SANCTUARY);
+}
+
+void test_protection_from_elements_halves_three_types(void)
+{
+    int type;
+
+    mag_affects(50, &ch, &ch, SPELL_PROT_FROM_ELEMENTS, SAVING_WILL);
+    for (type = DAMAGE_NONE; type < NUM_DAMAGE_TYPES; type++) {
+        bool halved = type == DAMAGE_FIRE || type == DAMAGE_COLD || type == DAMAGE_LIGHTNING;
+
+        TEST_ASSERT_EQUAL_INT(halved ? 10 : 20, resisted_damage(&ch, 20, type));
+    }
+
+    /* A race that resists fire too still takes half, not a quarter. */
+    GET_RACE(&ch) = RACE_RED_DRAGONBORN;
+    TEST_ASSERT_EQUAL_INT(10, resisted_damage(&ch, 20, DAMAGE_FIRE));
+    GET_RACE(&ch) = RACE_NONE;
+    affect_from_char(&ch, SPELL_PROT_FROM_ELEMENTS);
+    TEST_ASSERT_EQUAL_INT(20, resisted_damage(&ch, 20, DAMAGE_COLD));
+}
+
 void test_shield_protects_only_the_caster(void)
 {
     place_mob();
@@ -867,6 +906,8 @@ int main(void)
     RUN_TEST(test_shield_absorbs_until_it_is_used_up);
     RUN_TEST(test_elemental_shield_outlasts_its_hit_points);
     RUN_TEST(test_spirit_guardians_and_sanctuary_end_each_other);
+    RUN_TEST(test_greater_sanctuary_replaces_the_normal_one);
+    RUN_TEST(test_protection_from_elements_halves_three_types);
     RUN_TEST(test_shield_protects_only_the_caster);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);

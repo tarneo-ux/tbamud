@@ -1173,6 +1173,18 @@ void mag_assign_spells(void) {
   spello(SPELL_SPIRIT_GUARDIANS, "spirit guardians", 60, 45, 3, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your spirit guardians return to where they came from.");
 
+  spello(SPELL_GREATER_SANCTUARY, "greater sanctuary", 130, 110, 5, POS_STANDING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The bright white aura around your body fades.");
+
+  spello(SPELL_LESSER_REGENERATION, "lesser regeneration", 40, 25, 2, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_GREATER_REGENERATION, "greater regeneration", 75, 50, 5, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_PROT_FROM_ELEMENTS, "protection from elements", 50, 35, 3, POS_STANDING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You feel less protected from the elements.");
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/

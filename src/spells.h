@@ -108,8 +108,12 @@
 #define SPELL_ICE_SHIELD             64
 #define SPELL_STORM_SHIELD           65
 #define SPELL_SPIRIT_GUARDIANS       66
+#define SPELL_GREATER_SANCTUARY      67
+#define SPELL_LESSER_REGENERATION    68
+#define SPELL_GREATER_REGENERATION   69
+#define SPELL_PROT_FROM_ELEMENTS     70
 /** Total Number of defined spells */
-#define NUM_SPELLS                   66
+#define NUM_SPELLS                   70
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -285,6 +289,7 @@ bool is_spell(int num);
 bool spell_in_reach(struct char_data *ch, int spellnum);
 bool class_knows_spell(struct char_data *ch, int spellnum);
 bool knows_spell(struct char_data *ch, int spellnum);
+int regeneration_points(int spellnum, int level);
 bool is_shield_spell(int spellnum);
 int shield_mana(int spellnum, int level);
 int shield_strength(int spellnum, int level);
