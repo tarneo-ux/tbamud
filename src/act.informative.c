@@ -902,6 +902,7 @@ ACMD(do_gold)
 ACMD(do_score)
 {
   struct time_info_data playing_time;
+  struct affected_type *shield;
   char class_name[64];
   int num, size;
 
@@ -918,6 +919,9 @@ ACMD(do_score)
   send_to_char(ch, "You have %d(%d) hit, %d(%d) mana and %d(%d) movement points.\r\n",
       GET_HIT(ch), GET_MAX_HIT(ch), GET_MANA(ch), GET_MAX_MANA(ch),
       GET_MOVE(ch), GET_MAX_MOVE(ch));
+  if ((shield = shield_affect(ch)))
+    send_to_char(ch, "Your %s will absorb %d more damage.\r\n",
+        skill_name(shield->spell), shield->modifier);
 
   send_to_char(ch, "Your armor class is %d, your attack bonus is %+d, and your alignment is %d.\r\n",
       compute_armor_class(ch), attack_bonus(ch), GET_ALIGNMENT(ch));

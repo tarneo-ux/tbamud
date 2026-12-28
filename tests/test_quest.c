@@ -1390,6 +1390,23 @@ static void test_monsters_can_shrug_off_spell_damage(void)
   TEST_ASSERT_NULL(strstr(debug_text, "reduced by"));
 }
 
+static void test_shield_takes_damage_before_hit_points(void)
+{
+  struct char_data *player = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 1000);
+  int hit = GET_HIT(player);
+
+  mag_affects(20, player, player, SPELL_MANA_SHIELD, SAVING_WILL);
+  TEST_ASSERT_EQUAL_INT(40, damage(mob, player, 40, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(hit, GET_HIT(player));
+  TEST_ASSERT_EQUAL_INT(20, shield_points(player));
+
+  /* What the shield cannot take gets through. */
+  damage(mob, player, 30, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(hit - 10, GET_HIT(player));
+  TEST_ASSERT_NULL(shield_affect(player));
+}
+
 static void test_debug_mode_numbers_the_hits_of_a_multitarget_spell(void)
 {
   struct char_data *caster = sturdy_player();
@@ -4920,6 +4937,7 @@ int main(void)
   RUN_TEST(test_debug_mode_shows_the_save_against_a_spell);
   RUN_TEST(test_mage_spells_grow_above_level_30);
   RUN_TEST(test_monsters_can_shrug_off_spell_damage);
+  RUN_TEST(test_shield_takes_damage_before_hit_points);
   RUN_TEST(test_debug_mode_numbers_the_hits_of_a_multitarget_spell);
   RUN_TEST(test_a_spell_attack_is_rolled_and_shown);
   RUN_TEST(test_brief_debug_mode_hides_spell_rolls);

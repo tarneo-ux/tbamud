@@ -2999,6 +2999,10 @@ Modify your prompt to show your hit points, mana, and/or movement points.
 
   > prompt auto     A separate toggle that will only display your selected 
                     prompt if the values drop below 30% of max.
+
+With a magical shield up, a prompt that shows your hit points also shows how
+much damage the shield can still absorb, as in 85H 60S.
+
 See also: TOGGLE
 #0
 DONATE
@@ -8829,6 +8833,32 @@ alias away title is gone, send a tell to leave a message.
  
 See Also: ALIASES, RUMBLE
 #51
+LESSER-MANA-SHIELD MANA-SHIELD GREATER-MANA-SHIELD MANASHIELD TEMPORARY-HIT-POINTS
+
+Usage       : cast 'lesser mana shield'
+              cast 'mana shield'
+              cast 'greater mana shield'
+Accumulative: No.  A new shield replaces the old one.
+Duration    : 8 hours, or until it shatters
+Level       : Mage level 5 (lesser), 20 (mana shield) and 35 (greater).
+
+A shield gives you temporary hit points.  Damage uses them up first, and only
+what is left over hurts you.  Healing does not bring them back, but casting the
+spell again raises a fresh shield.  You can only protect yourself.
+
+  Spell                  Mana            Damage it absorbs
+  lesser mana shield     10 + level      the mana it costs
+  mana shield            20 + level      1.5 times that mana
+  greater mana shield    50 + level      2 times that mana
+
+SCORE shows how much your shield can still absorb.  If your prompt shows your
+hit points, it also shows the shield, as in 85H 60S.
+
+Casting takes a round, like any other spell, so the best time to raise a shield
+is before the fight.
+
+See also: ARMOR, PROMPT, SPELLS
+#0
 SANCTUARY
 
 Usage       : cast 'sanctuary' [self]
@@ -9835,7 +9865,8 @@ SPELLS
 49) group recall         50) infravision          51) waterwalk            
 52) identify             53) fly                  54) darkness             
 55) scorching ray        56) ice storm            57) flame strike         
-58) chain lightning      59) faerie fire            
+58) chain lightning      59) faerie fire          60) lesser mana shield   
+61) mana shield          62) greater mana shield    
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -9850,30 +9881,30 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Invisibility         4   |   Detect Alignment     4   |
 | Armor                4   |   Cure Blind           4   |
 | Burning Hands        5   |   Bless                5   |
-| Locate Object        6   |   Detect Invisibility  6   |
-| Strength             6   |   Blindness            6   |
-| Shocking Grasp       7   |   Infravision          7   |
-| Sleep                8   |   Protection from Evil 8   |
-| Scorching Ray        8   |   Poison               8   |
-| Lightning Bolt       9   |   Earthquake           8   |
-| Blindness            9   |   Group Armor          9   |
-| Detect Poison       10   |   Cure Critic          9   |
-| Color Spray         11   |   Summon              10   |
-| Energy Drain        13   |   Remove Poison       10   |
-| Curse               14   |   Identify            11   |
-| Poison              14   |   Word of Recall      12   |
-| Fireball            15   |   Darkness            12   |
-| Charm Person        16   |   Waterwalk           13   |
-| Ice Storm           19   |   Dispel Evil         14   |
-| Identify            20   |   Dispel Good         14   |
-| Teleport            21   |   Sanctuary           15   |
-| Fly                 22   |   Call Lightning      15   |
-| Chain Lightning     24   |   Heal                16   |
-| Enchant Weapon      26   |   Sense Life          18   |
-| Clone               30   |   Harm                19   |
-|                          |   Group Recall        20   |
-|                          |   Flame Strike        21   |
-|                          |   Group Heal          22   |
+| Lesser Mana Shield   5   |   Detect Invisibility  6   |
+| Locate Object        6   |   Blindness            6   |
+| Strength             6   |   Infravision          7   |
+| Shocking Grasp       7   |   Protection from Evil 8   |
+| Sleep                8   |   Poison               8   |
+| Scorching Ray        8   |   Earthquake           8   |
+| Lightning Bolt       9   |   Group Armor          9   |
+| Blindness            9   |   Cure Critic          9   |
+| Detect Poison       10   |   Summon              10   |
+| Color Spray         11   |   Remove Poison       10   |
+| Energy Drain        13   |   Identify            11   |
+| Curse               14   |   Word of Recall      12   |
+| Poison              14   |   Darkness            12   |
+| Fireball            15   |   Waterwalk           13   |
+| Charm Person        16   |   Dispel Evil         14   |
+| Ice Storm           19   |   Dispel Good         14   |
+| Identify            20   |   Sanctuary           15   |
+| Mana Shield         20   |   Call Lightning      15   |
+| Teleport            21   |   Heal                16   |
+| Fly                 22   |   Sense Life          18   |
+| Chain Lightning     24   |   Harm                19   |
+| Enchant Weapon      26   |   Group Recall        20   |
+| Clone               30   |   Flame Strike        21   |
+| Greater Mana Shield 35   |   Group Heal          22   |
 |                          |   Remove Curse        26   |
 ----------------------------------------------------------
 
