@@ -27,6 +27,7 @@
 #include "act.h" /* ACMDs located within the act*.c files */
 #include "ban.h"
 #include "class.h"
+#include "race.h"
 #include "graph.h"
 #include "hedit.h"
 #include "house.h"
@@ -1284,7 +1285,8 @@ static bool perform_new_char_dupe_check(struct descriptor_data *d)
     /* Do the player names match? */
     if (!str_cmp(GET_NAME(k->character), GET_NAME(d->character))) {
       /* Check the other character is still in creation? */
-      if ((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) {
+      if (((STATE(k) > CON_PLAYING) && (STATE(k) <= CON_QCLASS)) ||
+          STATE(k) == CON_QRACE || STATE(k) == CON_QRACE_KIND || STATE(k) == CON_QSCORE) {
         /* Boot the older one; keep k->character attached so close_socket frees it */
         k->original = NULL;
         write_to_output(k, "\r\nMultiple login detected -- disconnecting.\r\n");
@@ -1410,6 +1412,47 @@ EVENTFUNC(get_protocols)
   write_to_output(d, "%s", GREETINGS);
   STATE(d) = CON_GET_NAME;
   return 0;
+}
+
+/* Save a new player once every question is answered, and show them the motd. */
+static void finish_new_character(struct descriptor_data *d)
+{
+  if (d->olc) {
+    free(d->olc);
+    d->olc = NULL;
+  }
+  if (GET_PFILEPOS(d->character) < 0)
+    GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
+  /* Now GET_NAME() will work properly. */
+  init_char(d->character);
+  save_char(d->character);
+  save_player_index();
+  write_to_output(d, "%s\r\n*** PRESS RETURN: ", motd);
+  STATE(d) = CON_RMOTD;
+  /* make sure the last log is updated correctly. */
+  GET_PREF(d->character)= rand_number(1, 128000);
+  GET_HOST(d->character)= strdup(d->host);
+
+  mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
+
+  /* Add to the list of 'recent' players (since last reboot) */
+  if (AddRecentPlayer(GET_NAME(d->character), d->host, TRUE, FALSE) == FALSE)
+  {
+    mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "Failure to AddRecentPlayer (returned FALSE).");
+  }
+}
+
+/* The menu a player sees after the motd. */
+static void show_login_menu(struct descriptor_data *d)
+{
+  write_to_output(d, "%s", CONFIG_MENU);
+  if (IS_HAPPYHOUR > 0){
+    write_to_output(d, "\r\n");
+    write_to_output(d, "\tyThere is currently a Happyhour!\tn\r\n");
+    write_to_output(d, "\r\n");
+  }
+  add_llog_entry(d->character, LAST_CONNECT);
+  STATE(d) = CON_MENU;
 }
 
 /* deal with newcomers and other non-playing sockets */
@@ -1705,6 +1748,35 @@ void nanny(struct descriptor_data *d, char *arg)
       return;
     }
 
+    show_race_menu(d);
+    STATE(d) = CON_QRACE;
+    break;
+
+  case CON_QRACE:
+    load_result = parse_race_family(arg);
+    if (load_result == RACE_CHOICE_NONE) {
+      write_to_output(d, "\r\nThat's not a race.\r\nRace: ");
+      return;
+    }
+    /* The first kind stands for the race until they pick one. */
+    GET_RACE(d->character) = parse_race_kind(load_result, "1");
+    show_race_kind_menu(d, load_result);
+    STATE(d) = CON_QRACE_KIND;
+    break;
+
+  case CON_QRACE_KIND:
+    if (*arg == '0') {
+      show_race_menu(d);
+      STATE(d) = CON_QRACE;
+      return;
+    }
+    load_result = parse_race_kind(race_family(GET_RACE(d->character)), arg);
+    if (load_result == RACE_NONE) {
+      write_to_output(d, "\r\nThat's not one of the kinds.\r\nKind: ");
+      return;
+    }
+    GET_RACE(d->character) = load_result;
+    GET_HUMAN_SCORE(d->character) = APPLY_NONE;
     write_to_output(d, "%s\r\nClass: ", class_menu);
     STATE(d) = CON_QCLASS;
     break;
@@ -1714,44 +1786,41 @@ void nanny(struct descriptor_data *d, char *arg)
     if (load_result == CLASS_UNDEFINED) {
       write_to_output(d, "\r\nThat's not a class.\r\nClass: ");
       return;
-    } else {
-      GET_CLASS(d->character) = load_result;
     }
+    GET_CLASS(d->character) = load_result;
 
-      if (d->olc) {
-        free(d->olc);
-        d->olc = NULL;
-      }
-      if (GET_PFILEPOS(d->character) < 0)
-      GET_PFILEPOS(d->character) = create_entry(GET_PC_NAME(d->character));
-    /* Now GET_NAME() will work properly. */
-    init_char(d->character);
-    save_char(d->character);
-    save_player_index();
-    write_to_output(d, "%s\r\n*** PRESS RETURN: ", motd);
-    STATE(d) = CON_RMOTD;
-    /* make sure the last log is updated correctly. */
-    GET_PREF(d->character)= rand_number(1, 128000);
-    GET_HOST(d->character)= strdup(d->host);
+    if (needs_human_score(d->character)) {
+      show_human_score_menu(d);
+      STATE(d) = CON_QSCORE;
+    } else
+      finish_new_character(d);
+    break;
 
-    mudlog(NRM, LVL_GOD, TRUE, "%s [%s] new player.", GET_NAME(d->character), d->host);
+  case CON_QSCORE:
+  case CON_QSCORE_LOGIN:
+    load_result = parse_human_score(arg);
+    if (load_result == APPLY_NONE) {
+      write_to_output(d, "\r\nThat's not one of the scores.\r\nScore: ");
+      return;
+    }
+    GET_HUMAN_SCORE(d->character) = load_result;
 
-    /* Add to the list of 'recent' players (since last reboot) */
-    if (AddRecentPlayer(GET_NAME(d->character), d->host, TRUE, FALSE) == FALSE)
-    {
-      mudlog(BRF, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE, "Failure to AddRecentPlayer (returned FALSE).");
+    if (STATE(d) == CON_QSCORE)
+      finish_new_character(d);
+    else {
+      affect_total(d->character);
+      save_char(d->character);
+      show_login_menu(d);
     }
     break;
 
   case CON_RMOTD:		/* read CR after printing motd   */
-    write_to_output(d, "%s", CONFIG_MENU);
-    if (IS_HAPPYHOUR > 0){
-      write_to_output(d, "\r\n");
-      write_to_output(d, "\tyThere is currently a Happyhour!\tn\r\n");
-      write_to_output(d, "\r\n");
-    }
-    add_llog_entry(d->character, LAST_CONNECT);
-    STATE(d) = CON_MENU;
+    if (needs_human_score(d->character)) {
+      write_to_output(d, "\r\nThis world now has races, and you are a human. See HELP RACES in the game.\r\n");
+      show_human_score_menu(d);
+      STATE(d) = CON_QSCORE_LOGIN;
+    } else
+      show_login_menu(d);
     break;
 
   case CON_MENU: {		/* get selection from main menu  */

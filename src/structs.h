@@ -154,6 +154,18 @@
 /** Total number of available PC Classes */
 #define NUM_CLASSES	  4
 
+/* A player's race and kind. Player files store these numbers, so add new ones
+ * at the end. race.c has what each one does. */
+#define RACE_NONE                0  /**< Every NPC */
+#define RACE_HUMAN               1
+#define RACE_HALF_ELF            2
+#define RACE_HALF_ORC            3
+#define RACE_HILL_DWARF          4
+#define RACE_MOUNTAIN_DWARF      5
+#define RACE_LIGHTFOOT_HALFLING  6
+#define RACE_DEEP_HALFLING       7
+#define NUM_RACES                8
+
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
 #define CLASS_UNDEAD      1    /**< NPC Class Undead */
@@ -330,6 +342,10 @@
 #define CON_IBTEDIT      30 /**< OLC mode - idea/bug/typo edit */
 #define CON_MSGEDIT      31 /**< OLC mode - message editor */
 #define CON_GET_PROTOCOL 32 /**< Used at log-in while attempting to get protocols > */
+#define CON_QRACE        33 /**< Choose character race */
+#define CON_QRACE_KIND   34 /**< Choose a kind of that race */
+#define CON_QSCORE       35 /**< New human choosing a score to raise */
+#define CON_QSCORE_LOGIN 36 /**< The same, for a character from before races */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
@@ -876,6 +892,8 @@ struct char_player_data
   byte sex;                      /**< PC / NPC sex */
   byte chclass;                  /**< PC / NPC class */
   byte level;                    /**< PC / NPC level */
+  byte race;                     /**< PC race and kind, RACE_x. RACE_NONE for NPCs. */
+  byte human_score;              /**< APPLY_x score a human raised, or APPLY_NONE. */
   struct time_data time;         /**< PC AGE in days */
   ubyte weight;                  /**< PC / NPC weight */
   ubyte height;                  /**< PC / NPC height */
@@ -981,6 +999,7 @@ struct player_special_data_saved
   int    quest_counter;         /**< Count of targets left to get  */
   time_t   lastmotd;            /**< Last time player read motd */
   time_t   lastnews;            /**< Last time player read news */
+  time_t   last_stand;          /**< When a half-orc last survived a felling blow */
 };
 
 /** Specials needed only by PCs, not NPCs.  Space for this structure is

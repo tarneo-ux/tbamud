@@ -24,6 +24,7 @@
 #include "act.h"
 #include "spec_procs.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "mail.h"  /* for has_mail() */
 #include "shop.h"
@@ -113,7 +114,8 @@ ACMD(do_sneak)
 
   percent = rand_number(1, 101);	/* 101% is a complete failure */
 
-  if (percent > GET_SKILL(ch, SKILL_SNEAK) + dex_app_skill[GET_DEX(ch)].sneak)
+  if (percent > GET_SKILL(ch, SKILL_SNEAK) + dex_app_skill[GET_DEX(ch)].sneak +
+      race_skill_bonus(ch, SKILL_SNEAK))
     return;
 
   new_affect(&af);
@@ -139,7 +141,8 @@ ACMD(do_hide)
 
   percent = rand_number(1, 101);	/* 101% is a complete failure */
 
-  if (percent > GET_SKILL(ch, SKILL_HIDE) + dex_app_skill[GET_DEX(ch)].hide)
+  if (percent > GET_SKILL(ch, SKILL_HIDE) + dex_app_skill[GET_DEX(ch)].hide +
+      race_skill_bonus(ch, SKILL_HIDE))
     return;
 
   SET_BIT_AR(AFF_FLAGS(ch), AFF_HIDE);

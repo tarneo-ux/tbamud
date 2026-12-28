@@ -659,3 +659,48 @@ __attribute__((weak)) const struct crit_type *weapon_crit_type(struct obj_data *
   (void)weapon;
   return &plain;
 }
+
+/* handler.c. The real one also adds race, gear and spells. */
+__attribute__((weak)) void affect_total(struct char_data *ch)
+{ ch->aff_abils = ch->real_abils; }
+
+/* race.c: a race that changes nothing. test_race links the real ones. */
+__attribute__((weak)) void show_race_menu(struct descriptor_data *d) { (void)d; }
+__attribute__((weak)) void show_race_kind_menu(struct descriptor_data *d, int family)
+{ (void)d; (void)family; }
+__attribute__((weak)) void show_human_score_menu(struct descriptor_data *d) { (void)d; }
+__attribute__((weak)) int parse_race_family(const char *arg) { (void)arg; return -1; }
+__attribute__((weak)) int parse_race_kind(int family, const char *arg)
+{ (void)family; (void)arg; return RACE_NONE; }
+__attribute__((weak)) int parse_human_score(const char *arg) { (void)arg; return APPLY_NONE; }
+__attribute__((weak)) int race_family(int race) { (void)race; return -1; }
+__attribute__((weak)) const char *race_name(int race) { (void)race; return "None"; }
+__attribute__((weak)) bool needs_human_score(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) int race_score_bonus(const struct char_data *ch, int apply)
+{ (void)ch; (void)apply; return 0; }
+__attribute__((weak)) int mortal_score_limit(const struct char_data *ch, int apply)
+{ (void)ch; (void)apply; return 18; }
+__attribute__((weak)) void apply_race_scores(struct char_data *ch) { (void)ch; }
+__attribute__((weak)) bool race_sees_in_dark(const struct char_data *ch, room_rnum room)
+{ (void)ch; (void)room; return FALSE; }
+__attribute__((weak)) int race_exp_bonus(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_save_bonus(const struct char_data *ch, int type)
+{ (void)ch; (void)type; return 0; }
+__attribute__((weak)) int race_armor_bonus(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_level_hit_points(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_level_practices(const struct char_data *ch, int level)
+{ (void)ch; (void)level; return 0; }
+__attribute__((weak)) int race_skill_bonus(const struct char_data *ch, int skill)
+{ (void)ch; (void)skill; return 0; }
+__attribute__((weak)) int race_hit_gain(const struct char_data *ch, int gain)
+{ (void)ch; return gain; }
+__attribute__((weak)) int race_bash_chance(const struct char_data *vict, int chance)
+{ (void)vict; return chance; }
+__attribute__((weak)) int race_shop_price(const struct char_data *ch, int price)
+{ (void)ch; return price; }
+__attribute__((weak)) bool race_resists_sleep(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool race_last_stand(struct char_data *ch, int dam)
+{ (void)ch; (void)dam; return FALSE; }
+
+/* dg_scripts.c */
+__attribute__((weak)) long char_script_id(struct char_data *ch) { (void)ch; return 0; }

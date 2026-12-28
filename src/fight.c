@@ -22,6 +22,7 @@
 #include "dg_scripts.h"
 #include "act.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -101,7 +102,7 @@ void appear(struct char_data *ch)
  * higher is better. */
 int compute_armor_class(struct char_data *ch)
 {
-  int armorclass = GET_AC(ch) / 10;
+  int armorclass = GET_AC(ch) / 10 + race_armor_bonus(ch);
 
   if (AWAKE(ch))
     armorclass += dex_app[GET_DEX(ch)].defensive;
@@ -747,7 +748,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct char_data *looter;
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
-  bool attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
+  bool last_stand, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
   /* Who to thank or blame: ch, unless poison is doing the damage. */
   struct char_data *killer = poisoner ? poisoner : ch;
@@ -837,7 +838,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (!IS_WEAPON(attacktype))
     dam = MIN(dam, 100);
   dam = MAX(dam, 0);
-  GET_HIT(victim) -= dam;
+  last_stand = race_last_stand(victim, dam);
+  if (last_stand)
+    GET_HIT(victim) = 1;
+  else
+    GET_HIT(victim) -= dam;
   update_pos(victim);
 
   /* The hit has landed. XP and combat messages may run scripts that move
@@ -879,6 +884,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
         dam_message(dam, ch, victim, attacktype);
     } else
       dam_message(dam, ch, victim, attacktype);
+  }
+
+  if (last_stand && !DEAD(victim)) {
+    send_to_char(victim, "%sThat should have felled you, but you refuse to go down!%s\r\n",
+      CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
+    act("$n should have fallen, but refuses to go down!", TRUE, victim, 0, 0, TO_ROOM);
   }
 
   /* Use send_to_char -- act() doesn't send message if you are DEAD. */

@@ -25,6 +25,7 @@
 #include "act.h"
 #include "oasis.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "modify.h"
 #include "asciimap.h"
@@ -414,7 +415,7 @@ static void list_char_to_char(struct char_data *list, struct char_data *ch)
       send_to_char(ch, "%s", CCYEL(ch, C_NRM));
       if (CAN_SEE(ch, i))
         list_one_char(i, ch);
-      else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch) &&
+      else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch, IN_ROOM(ch)) &&
            AFF_FLAGGED(i, AFF_INFRAVISION))
         send_to_char(ch, "You see a pair of glowing red eyes looking your way.\r\n");
       send_to_char(ch, "%s", CCNRM(ch, C_NRM));
@@ -484,7 +485,7 @@ ACMD(do_exits)
     else
     {
       send_to_char(ch, "%-5s - %s\r\n", dirs[door], IS_DARK(EXIT(ch, door)->to_room) &&
-        !CAN_SEE_IN_DARK(ch) ? "Too dark to tell." : world[EXIT(ch, door)->to_room].name);
+        !CAN_SEE_IN_DARK(ch, EXIT(ch, door)->to_room) ? "Too dark to tell." : world[EXIT(ch, door)->to_room].name);
     }
   }
     if (!len)
@@ -502,7 +503,7 @@ void look_at_room(struct char_data *ch, int ignore_brief)
   if (!ch->desc)
     return;
 
-  if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch)){
+  if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch, IN_ROOM(ch))){
     send_to_char(ch, "It is pitch black...\r\n");
     return;
   }
@@ -809,7 +810,7 @@ ACMD(do_look)
     send_to_char(ch, "You can't see anything but stars!\r\n");
   else if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
     send_to_char(ch, "You can't see a damned thing, you're blind!\r\n");
-  else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch)) {
+  else if (IS_DARK(IN_ROOM(ch)) && !CAN_SEE_IN_DARK(ch, IN_ROOM(ch))) {
     send_to_char(ch, "It is pitch black...\r\n");
     list_char_to_char(world[IN_ROOM(ch)].people, ch);    /* glowing red eyes */
   } else {
@@ -892,6 +893,7 @@ ACMD(do_gold)
 ACMD(do_score)
 {
   struct time_info_data playing_time;
+  char class_name[64];
   int num, size;
 
   if (IS_NPC(ch))
@@ -963,6 +965,10 @@ ACMD(do_score)
 
   send_to_char(ch, "This ranks you as %s %s (level %d).\r\n",
       GET_NAME(ch), GET_TITLE(ch), GET_LEVEL(ch));
+
+  sprinttype(GET_CLASS(ch), pc_class_types, class_name, sizeof(class_name));
+  send_to_char(ch, "Your race is %s and your class is %s.\r\n",
+      race_name(GET_RACE(ch)), class_name);
 
   switch (GET_POS(ch)) {
   case POS_DEAD:
@@ -2914,7 +2920,7 @@ ACMD(do_scan)
        !IS_SET(world[scanned_room].dir_option[door]->exit_info, EX_CLOSED) &&
        !IS_SET(world[scanned_room].dir_option[door]->exit_info, EX_HIDDEN)) {
         scanned_room = world[scanned_room].dir_option[door]->to_room;
-        if (IS_DARK(scanned_room) && !CAN_SEE_IN_DARK(ch)) {
+        if (IS_DARK(scanned_room) && !CAN_SEE_IN_DARK(ch, scanned_room)) {
           if (world[scanned_room].people)
             send_to_char(ch, "%s: It's too dark to see, but you can hear shuffling.\r\n", dirs[door]);
           else
@@ -2993,7 +2999,7 @@ ACMD(do_scout)
   }
   /* A light of your own shines in there too. */
   light = GET_EQ(ch, WEAR_LIGHT);
-  if (IS_DARK(room) && !CAN_SEE_IN_DARK(ch) &&
+  if (IS_DARK(room) && !CAN_SEE_IN_DARK(ch, room) &&
       !(light && GET_OBJ_TYPE(light) == ITEM_LIGHT && GET_OBJ_VAL(light, 2))) {
     send_to_char(ch, "It is too dark there to get a good look.\r\n");
     return;

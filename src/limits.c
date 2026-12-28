@@ -19,6 +19,7 @@
 #include "interpreter.h"
 #include "dg_scripts.h"
 #include "class.h"
+#include "race.h"
 #include "fight.h"
 #include "screen.h"
 #include "mud_event.h"
@@ -130,6 +131,8 @@ int hit_gain(struct char_data *ch)
 
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
       gain /= 2;	/* Ouch. */
+
+    gain = race_hit_gain(ch, gain);
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;

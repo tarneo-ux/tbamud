@@ -91,6 +91,9 @@ char *right_trim_whitespace(const char *string);
 void remove_from_string(char *string, const char *to_remove);
 int apply_happy_hour_exp_bonus(int gain);
 int calculate_exp_gain(const struct char_data *ch, int gain);
+/* In race.c. Declared here for the macros below and for utils.c. */
+bool race_sees_in_dark(const struct char_data *ch, room_rnum room);
+int race_exp_bonus(const struct char_data *ch);
 
 /* Public functions made available form weather.c */
 void weather_and_time(int mode);
@@ -515,6 +518,10 @@ do                                                              \
 
 /** Class of ch. */
 #define GET_CLASS(ch)   ((ch)->player.chclass)
+/** The race and kind of a player, RACE_x. */
+#define GET_RACE(ch)    ((ch)->player.race)
+/** The score a human chose to raise, APPLY_x. */
+#define GET_HUMAN_SCORE(ch) ((ch)->player.human_score)
 /** Height of ch. */
 #define GET_HEIGHT(ch)	((ch)->player.height)
 /** Weight of ch. */
@@ -656,6 +663,8 @@ do                                                              \
 #define GET_HOST(ch)		CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->host))
 #define GET_LAST_MOTD(ch)       CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.lastmotd))
 #define GET_LAST_NEWS(ch)       CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.lastnews))
+/** When ch last survived a blow that should have felled them. */
+#define GET_LAST_STAND(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_stand))
 /** Get channel history i for ch. */
 #define GET_HISTORY(ch, i)      CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.comm_hist[i]))
 /** Return the page length (height) for ch. */
@@ -707,7 +716,9 @@ do                                                              \
 
 /** The same for any Strength and 18/xx percentage. */
 #define STRENGTH_INDEX(str, add) \
-        ( (((add) == 0) || ((str) != 18)) ? (str) :\
+        ( (((str) == 19 || (str) == 20) && (add) > 75) ? \
+          31 + ((str) - 19) * 2 + ((add) >= 100) : \
+          (((add) == 0) || ((str) != 18)) ? (str) :\
           ((add) <= 50) ? 26 :( \
           ((add) <= 75) ? 27 :( \
           ((add) <= 90) ? 28 :( \
@@ -720,9 +731,9 @@ do                                                              \
 #define CAN_CARRY_N(ch) (5 + (GET_DEX(ch) >> 1) + (GET_LEVEL(ch) >> 1))
 /** Return whether or not ch is awake. */
 #define AWAKE(ch) (GET_POS(ch) > POS_SLEEPING)
-/** Defines if ch can see in general in the dark. */
-#define CAN_SEE_IN_DARK(ch) \
-   (AFF_FLAGGED(ch, AFF_INFRAVISION) || (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_HOLYLIGHT)))
+/** Defines if ch can see into the given room when it is dark. */
+#define CAN_SEE_IN_DARK(ch, room) \
+   (AFF_FLAGGED(ch, AFF_INFRAVISION) || race_sees_in_dark(ch, room) || (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_HOLYLIGHT)))
 
 /** Defines if ch is good. */
 #define IS_GOOD(ch)    (GET_ALIGNMENT(ch) >= 350)
@@ -837,6 +848,7 @@ do                                                              \
 /** Defines if there is enough light for sub to see in. */
 #define LIGHT_OK(sub)	(!AFF_FLAGGED(sub, AFF_BLIND) && \
    (IS_LIGHT(IN_ROOM(sub)) || AFF_FLAGGED((sub), AFF_INFRAVISION) || \
+   race_sees_in_dark((sub), IN_ROOM(sub)) || \
    GET_LEVEL(sub) >= LVL_IMMORT))
 
 /** Defines if sub character can see the invisible obj character. */

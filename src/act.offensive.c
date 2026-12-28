@@ -21,6 +21,7 @@
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
+#include "race.h"
 
 ACMD(do_assist)
 {
@@ -366,7 +367,7 @@ ACMD(do_bash)
   }
 
   percent = rand_number(1, 101);	/* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_BASH);
+  prob = race_bash_chance(vict, GET_SKILL(ch, SKILL_BASH));
 
   if (MOB_FLAGGED(vict, MOB_NOBASH))
     percent = 101;

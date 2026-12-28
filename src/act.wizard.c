@@ -26,6 +26,7 @@
 #include "act.h"
 #include "genzon.h" /* for real_zone_by_thing */
 #include "class.h"
+#include "race.h"
 #include "spec_procs.h"
 #include "genolc.h"
 #include "genobj.h"
@@ -788,6 +789,8 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "D-Des: %s", k->player.description ? k->player.description : "<None>\r\n");
 
   sprinttype(k->player.chclass, pc_class_types, buf, sizeof(buf));
+  if (!IS_NPC(k))
+    send_to_char(ch, "Race: %s, ", race_name(GET_RACE(k)));
   send_to_char(ch, "%s%s, Lev: [%s%2d%s], XP: [%s%7d%s], Align: [%4d]\r\n",
 	IS_NPC(k) ? "Mobile" : "Class: ", IS_NPC(k) ? "" : buf, CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
 	CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM), GET_ALIGNMENT(k));
@@ -2973,8 +2976,17 @@ static struct set_struct {
    { "wis", 		LVL_BUILDER, 	BOTH, 	NUMBER }, /* 55 */
    { "questpoints",     LVL_GOD,        PC,     NUMBER },
    { "questhistory",    LVL_GOD,        PC,   NUMBER },
+   { "race",		LVL_BUILDER,	PC,	MISC },
    { "\n", 0, BOTH, MISC }
   };
+
+/* The highest value set takes for an ability score, race included. */
+static int set_score_limit(struct char_data *vict, int apply)
+{
+  if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
+    return 25;
+  return mortal_score_limit(vict, apply);
+}
 
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg)
 {
@@ -3045,11 +3057,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), PRF_BRIEF);
       break;
     case 6:  /* cha */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.cha = value;
+      RANGE(3, set_score_limit(vict, APPLY_CHA));
+      vict->real_abils.cha = MAX(0, value - race_score_bonus(vict, APPLY_CHA));
       affect_total(vict);
       break;
     case 7: /* class */
@@ -3064,11 +3073,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), (PRF_COLOR_2));
       break;
     case 9: /* con */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.con = value;
+      RANGE(3, set_score_limit(vict, APPLY_CON));
+      vict->real_abils.con = MAX(0, value - race_score_bonus(vict, APPLY_CON));
       affect_total(vict);
       break;
     case 10:  /* damroll */
@@ -3079,11 +3085,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_DELETED);
       break;
     case 12: /* dex */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.dex = value;
+      RANGE(3, set_score_limit(vict, APPLY_DEX));
+      vict->real_abils.dex = MAX(0, value - race_score_bonus(vict, APPLY_DEX));
       affect_total(vict);
       break;
     case 13: /* drunk */
@@ -3140,11 +3143,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
        }
        break;
    case 21: /* int */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.intel = value;
+      RANGE(3, set_score_limit(vict, APPLY_INT));
+      vict->real_abils.intel = MAX(0, value - race_score_bonus(vict, APPLY_INT));
       affect_total(vict);
       break;
     case 22: /* invis */
@@ -3323,11 +3323,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_SITEOK);
       break;
     case 48: /* str */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.str = value;
+      RANGE(3, set_score_limit(vict, APPLY_STR));
+      vict->real_abils.str = MAX(0, value - race_score_bonus(vict, APPLY_STR));
       vict->real_abils.str_add = 0;
       affect_total(vict);
       break;
@@ -3365,11 +3362,8 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       affect_total(vict);
       break;
     case 55: /* wis */
-      if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-        RANGE(3, 25);
-      else
-        RANGE(3, 18);
-      vict->real_abils.wis = value;
+      RANGE(3, set_score_limit(vict, APPLY_WIS));
+      vict->real_abils.wis = MAX(0, value - race_score_bonus(vict, APPLY_WIS));
       affect_total(vict);
       break;
     case 56: /* questpoints */
@@ -3392,6 +3386,20 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
         }
         break;
       }
+    case 58: /* race */
+      if ((i = parse_race(val_arg)) == RACE_NONE) {
+        send_to_char(ch, "That is not a race. The choices are:");
+        for (i = RACE_NONE + 1; i < NUM_RACES; i++)
+          send_to_char(ch, "%s %s", i == RACE_NONE + 1 ? "" : ",", race_name(i));
+        send_to_char(ch, ".\r\n");
+        return (0);
+      }
+      GET_RACE(vict) = i;
+      GET_HUMAN_SCORE(vict) = APPLY_NONE;
+      affect_total(vict);
+      if (needs_human_score(vict))
+        send_to_char(ch, "%s will pick a score to raise at their next login.\r\n", GET_NAME(vict));
+      break;
     default:
       send_to_char(ch, "Can't set that!\r\n");
       return (0);

@@ -22,6 +22,7 @@
 #include "config.h" /* for pclean_criteria[] */
 #include "dg_scripts.h" /* To enable saving of player variables to disk */
 #include "quest.h"
+#include "race.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
 
 #define LOAD_HIT	0
@@ -298,6 +299,9 @@ int load_char(const char *name, struct char_data *ch)
       GET_SKILL(ch, i) = 0;
     GET_SEX(ch) = PFDEF_SEX;
     GET_CLASS(ch) = PFDEF_CLASS;
+    GET_RACE(ch) = PFDEF_RACE;
+    GET_HUMAN_SCORE(ch) = PFDEF_HUMANSCORE;
+    GET_LAST_STAND(ch) = PFDEF_LASTSTAND;
     GET_LEVEL(ch) = PFDEF_LEVEL;
     GET_HEIGHT(ch) = PFDEF_HEIGHT;
     GET_WEIGHT(ch) = PFDEF_WEIGHT;
@@ -498,7 +502,16 @@ int load_char(const char *name, struct char_data *ch)
         break;
 
       case 'R':
-	     if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
+	     if (!strcmp(tag, "Race")) {
+	       i = atoi(line);
+	       GET_RACE(ch) = i > RACE_NONE && i < NUM_RACES ? i : PFDEF_RACE;
+	     }
+	else if (!strcmp(tag, "RcSc")) {
+	  i = atoi(line);
+	  GET_HUMAN_SCORE(ch) = i >= APPLY_STR && i <= APPLY_CHA ? i : PFDEF_HUMANSCORE;
+	}
+	else if (!strcmp(tag, "RcLs"))	GET_LAST_STAND(ch)	= atol(line);
+	else if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
 	break;
 
       case 'S':
@@ -729,6 +742,9 @@ void save_char(struct char_data * ch)
   if (POOFOUT(ch))				fprintf(fl, "PfOt: %s\n", POOFOUT(ch));
   if (GET_SEX(ch)	     != PFDEF_SEX)	fprintf(fl, "Sex : %d\n", GET_SEX(ch));
   if (GET_CLASS(ch)	   != PFDEF_CLASS)	fprintf(fl, "Clas: %d\n", GET_CLASS(ch));
+  fprintf(fl, "Race: %d\n", GET_RACE(ch));
+  if (GET_HUMAN_SCORE(ch)    != PFDEF_HUMANSCORE)	fprintf(fl, "RcSc: %d\n", GET_HUMAN_SCORE(ch));
+  if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));
 
   fprintf(fl, "Id  : %ld\n", GET_IDNUM(ch));
@@ -866,6 +882,8 @@ void save_char(struct char_data * ch)
           obj_to_char(char_eq[i], ch);
 #endif
   }
+  /* With no spells or gear to put back, nothing above added the race. */
+  affect_total(ch);
   /* end char_to_store code */
 
   if (!save_ok) {

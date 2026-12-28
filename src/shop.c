@@ -26,6 +26,7 @@
 #include "spells.h"  /* for skill_name() */
 #include "screen.h"
 #include "fight.h"
+#include "race.h"
 
 /* Global variables definitions used externally */
 /* Constant list for printing out who we sell to */
@@ -457,8 +458,8 @@ static struct obj_data *get_purchase_obj(struct char_data *ch, char *arg, struct
    having a 3. */
 static int buy_price(struct obj_data *obj, int shop_nr, struct char_data *keeper, struct char_data *buyer)
 {
-  return (int) (GET_OBJ_COST(obj) * SHOP_BUYPROFIT(shop_nr)
-	* (1 + (GET_CHA(keeper) - GET_CHA(buyer)) / (float)70));
+  return race_shop_price(buyer, (int) (GET_OBJ_COST(obj) * SHOP_BUYPROFIT(shop_nr)
+	* (1 + (GET_CHA(keeper) - GET_CHA(buyer)) / (float)70)));
 }
 
 /* What the buyer pays: quest items cost their listed value in quest points,
@@ -480,7 +481,8 @@ static int sell_price(struct obj_data *obj, int shop_nr, struct char_data *keepe
   if (sell_cost_modifier > buy_cost_modifier)
     sell_cost_modifier = buy_cost_modifier;
 
-  return (int) (GET_OBJ_COST(obj) * sell_cost_modifier);
+  /* The limit above does not know about a racial discount. */
+  return MIN((int) (GET_OBJ_COST(obj) * sell_cost_modifier), buy_price(obj, shop_nr, keeper, seller));
 }
 
 static void shopping_buy(char *arg, struct char_data *ch, struct char_data *keeper, int shop_nr)

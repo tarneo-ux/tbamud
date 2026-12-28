@@ -82,6 +82,7 @@
 #include "quest.h"
 #include "ibt.h" /* for free_ibt_lists */
 #include "class.h" /* for level_exp, in the MSDP experience variables */
+#include "race.h"
 #include "mud_event.h"
 
 #ifndef INVALID_SOCKET
@@ -2948,6 +2949,7 @@ static void msdp_update( void )
 
       sprinttype( ch->player.chclass, pc_class_types, buf, sizeof(buf) );
       MSDPSetString( d, eMSDP_CLASS, buf );
+      MSDPSetString( d, eMSDP_RACE, race_name(GET_RACE(ch)) );
 
       MSDPSetNumber( d, eMSDP_MANA, GET_MANA(ch) );
       MSDPSetNumber( d, eMSDP_MANA_MAX, GET_MAX_MANA(ch) );
@@ -2968,7 +2970,7 @@ static void msdp_update( void )
       MSDPSetNumber( d, eMSDP_PRACTICE, GET_PRACTICES(ch) );
 
       /* GET_STR() and friends read aff_abils, real_abils holds the scores
-       * without modifiers, and that is exactly the split MSDP asks for with
+       * without gear or race, and that (with the race added back) is exactly the split MSDP asks for with
        * its plain and _PERM pair. tbaMUD's exceptional strength lives in a
        * separate GET_ADD() that MSDP has no variable for, so STR reports the
        * whole number a player sees on their sheet and nothing reports the
@@ -2979,11 +2981,11 @@ static void msdp_update( void )
       MSDPSetNumber( d, eMSDP_WIS,      GET_WIS(ch) );
       MSDPSetNumber( d, eMSDP_DEX,      GET_DEX(ch) );
       MSDPSetNumber( d, eMSDP_CON,      GET_CON(ch) );
-      MSDPSetNumber( d, eMSDP_STR_PERM, ch->real_abils.str );
-      MSDPSetNumber( d, eMSDP_INT_PERM, ch->real_abils.intel );
-      MSDPSetNumber( d, eMSDP_WIS_PERM, ch->real_abils.wis );
-      MSDPSetNumber( d, eMSDP_DEX_PERM, ch->real_abils.dex );
-      MSDPSetNumber( d, eMSDP_CON_PERM, ch->real_abils.con );
+      MSDPSetNumber( d, eMSDP_STR_PERM, ch->real_abils.str + race_score_bonus(ch, APPLY_STR) );
+      MSDPSetNumber( d, eMSDP_INT_PERM, ch->real_abils.intel + race_score_bonus(ch, APPLY_INT) );
+      MSDPSetNumber( d, eMSDP_WIS_PERM, ch->real_abils.wis + race_score_bonus(ch, APPLY_WIS) );
+      MSDPSetNumber( d, eMSDP_DEX_PERM, ch->real_abils.dex + race_score_bonus(ch, APPLY_DEX) );
+      MSDPSetNumber( d, eMSDP_CON_PERM, ch->real_abils.con + race_score_bonus(ch, APPLY_CON) );
 
       /* The same sum score prints, and cut off where score cuts it off.
        * score stops at LVL_IMMORT because immortal levels are not earned
@@ -3049,11 +3051,6 @@ static void msdp_update( void )
       MSDPSetString( d, eMSDP_SERVER_ID,   MUD_NAME );
       MSDPSetNumber( d, eMSDP_SERVER_TIME, (int) time(0) );
       MSDPSetNumber( d, eMSDP_WORLD_TIME,  time_info.hours );
-
-      /* RACE is left alone deliberately. It is the one advertised variable
-       * with nothing behind it: stock tbaMUD has no race, only class, and
-       * answering with an invented value would be worse than the silence.
-       */
 
       /* This would be better moved elsewhere */
       if ( pOpponent != NULL )
