@@ -935,6 +935,9 @@ struct char_special_data
   bool death_in_progress; /**< Death processing has started and extraction is still pending. */
   bool meditating;  /**< Rest is meditation; see IS_MEDITATING(). */
   time_t bandaged;  /**< When a bandage last healed them; 0 for never. */
+  bool dazed;       /**< Loses the next round of attacks. */
+  ubyte bleeding;   /**< Rounds of bleeding left from a slashing critical hit. */
+  long bled_by;     /**< Id number of the player who caused the bleeding. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

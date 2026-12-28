@@ -273,6 +273,24 @@ static void test_every_class_practices_skills_up_to_its_own_limit(void)
   }
 }
 
+static void test_attack_skill_levels(void)
+{
+  static const int levels[][3] = {
+    { SKILL_SECOND_ATTACK, CLASS_WARRIOR, 6 }, { SKILL_SECOND_ATTACK, CLASS_THIEF, 12 },
+    { SKILL_SECOND_ATTACK, CLASS_CLERIC, 16 }, { SKILL_THIRD_ATTACK, CLASS_WARRIOR, 14 },
+    { SKILL_THIRD_ATTACK, CLASS_THIEF, 24 }, { SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24 },
+    { SKILL_SLASHING, CLASS_WARRIOR, 4 }, { SKILL_PIERCING, CLASS_WARRIOR, 4 },
+    { SKILL_BLUDGEONING, CLASS_WARRIOR, 4 }, { SKILL_PIERCING, CLASS_THIEF, 13 },
+    { SKILL_BLUDGEONING, CLASS_CLERIC, 6 }
+  };
+  size_t i;
+
+  for (i = 0; i < sizeof(levels) / sizeof(levels[0]); i++)
+    TEST_ASSERT_EQUAL_INT(levels[i][2], spell_info[levels[i][0]].min_level[levels[i][1]]);
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_FOURTH_ATTACK].min_level[CLASS_THIEF]);
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SECOND_ATTACK].min_level[CLASS_MAGIC_USER]);
+}
+
 static void test_sessions_earned_each_level(void)
 {
   student.aff_abils.wis = 18;
@@ -384,6 +402,7 @@ int main(void)
   RUN_TEST(test_skills_still_take_practice_sessions);
   RUN_TEST(test_every_class_practices_skills_up_to_its_own_limit);
   RUN_TEST(test_sessions_earned_each_level);
+  RUN_TEST(test_attack_skill_levels);
   RUN_TEST(test_meditating_doubles_the_mana_of_resting);
   RUN_TEST(test_studying_a_scroll_teaches_it_and_uses_it_up);
   RUN_TEST(test_a_scroll_with_nothing_to_teach_is_kept);

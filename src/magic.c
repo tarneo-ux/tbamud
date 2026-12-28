@@ -834,15 +834,15 @@ void mag_masses(int level, struct char_data *ch, int spellnum, int savetype)
   }
 }
 
-/* Whether an area spell, or the extra hits of a multitarget one, cast by ch
- * leaves tch alone. A player's spell, or a
- * player's pet's, hits every monster except pets and the ones nobody may attack.
- * A monster's spell hits only players. */
-static bool spared_by_area_spell(struct char_data *ch, struct char_data *tch, int spellnum)
+/* Whether an area spell or skill, or the extra hits of a multitarget spell,
+ * used by ch leaves tch alone. A player's, or a player's pet's, hits every
+ * monster except pets and the ones nobody may attack. A monster's hits only
+ * players. */
+bool spared_by_area_attack(struct char_data *ch, struct char_data *tch, int attacknum)
 {
   if (tch == ch)
     return TRUE;
-  if (spellnum == SPELL_EARTHQUAKE && AFF_FLAGGED(tch, AFF_FLYING))
+  if (attacknum == SPELL_EARTHQUAKE && AFF_FLAGGED(tch, AFF_FLYING))
     return TRUE;
 
   if (IS_NPC(ch) && !is_player_pet(ch))
@@ -900,7 +900,7 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
       break;
     next_tch = tch->next_in_room;
 
-    if (spared_by_area_spell(ch, tch, spellnum))
+    if (spared_by_area_attack(ch, tch, spellnum))
       continue;
     /* Doesn't matter if they die here so we don't check. -gg 6/24/98 */
     mag_damage(level, ch, tch, spellnum, savetype);
@@ -958,7 +958,7 @@ int mag_multi(int level, struct char_data *ch, struct char_data *victim,
     targets[count++] = victim;
   for (tch = world[room].people; tch && count < hits; tch = tch->next_in_room)
     if (tch != victim && FIGHTING(tch) && on_same_side(FIGHTING(tch), ch) &&
-        !on_same_side(tch, ch) && !spared_by_area_spell(ch, tch, spellnum))
+        !on_same_side(tch, ch) && !spared_by_area_attack(ch, tch, spellnum))
       targets[count++] = tch;
 
   if (count == 0) {

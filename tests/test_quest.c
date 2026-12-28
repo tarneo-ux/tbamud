@@ -49,6 +49,9 @@ int ok_damage_shopkeeper(struct char_data *ch, struct char_data *victim)
 { (void)ch; (void)victim; return TRUE; }
 int damage_mtrigger(struct char_data *ch, struct char_data *victim, int dam, int attacktype)
 { (void)ch; (void)victim; (void)attacktype; return dam; }
+void fight_mtrigger(struct char_data *ch) { (void)ch; }
+void hitprcnt_mtrigger(struct char_data *ch) { (void)ch; }
+int backstab_mult(int level) { (void)level; return 2; }
 static room_rnum death_script_room;
 static room_rnum death_script_killer_room;
 static void (*death_script)(struct char_data *victim);
@@ -2694,6 +2697,292 @@ static void test_wounds_hurt_players_where_player_killing_is_off(void)
   TEST_ASSERT_EQUAL_INT(-7, GET_HIT(patient));
 }
 
+/* A fighter and a monster that is always hit unless a natural 1 comes up, and is
+ * too tough to die. */
+static struct char_data *new_fighter(int level)
+{
+  struct char_data *ch = sturdy_player();
+
+  GET_LEVEL(ch) = level;
+  GET_HITROLL(ch) = 100;
+  ch->real_abils.str = 10;  /* what equipping recalculates from */
+  ch->aff_abils.str = 10;
+  GET_MAX_HIT(ch) = 30000;
+  GET_HIT(ch) = 30000;
+  return ch;
+}
+
+static struct char_data *new_opponent(void)
+{
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+
+  GET_POS(mob) = POS_STANDING;
+  return mob;
+}
+
+/* Give ch a weapon that does exactly 10 damage. */
+static struct obj_data *arm(struct char_data *ch, int attack_type, int crit_type)
+{
+  struct obj_data *weapon = create_obj();
+
+  IN_ROOM(weapon) = NOWHERE;
+  GET_OBJ_TYPE(weapon) = ITEM_WEAPON;
+  GET_OBJ_VAL(weapon, 0) = crit_type;
+  GET_OBJ_VAL(weapon, 1) = 10;
+  GET_OBJ_VAL(weapon, 2) = 1;
+  GET_OBJ_VAL(weapon, 3) = attack_type - TYPE_HIT;
+  equip_char(ch, weapon, WEAR_WIELD);
+  return weapon;
+}
+
+static int times_in_debug_text(const char *words)
+{
+  const char *at = debug_text;
+  int count = 0;
+
+  while ((at = strstr(at, words))) {
+    count++;
+    at += strlen(words);
+  }
+  return count;
+}
+
+static void test_extra_attacks_get_harder_to_land(void)
+{
+  struct char_data *ch = new_fighter(24);
+  struct char_data *mob = new_opponent();
+
+  GET_HITROLL(ch) = 50;
+  SET_SKILL(ch, SKILL_SECOND_ATTACK, 101);
+  SET_SKILL(ch, SKILL_THIRD_ATTACK, 101);
+  SET_SKILL(ch, SKILL_FOURTH_ATTACK, 101);
+  set_fighting(ch, mob);
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(4, times_in_debug_text("[You roll "));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("+50 = "));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("+45 = "));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("+40 = "));
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("+35 = "));
+}
+
+static void test_without_the_skills_there_is_one_attack(void)
+{
+  struct char_data *ch = new_fighter(30);
+
+  set_fighting(ch, new_opponent());
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("[You roll "));
+}
+
+static void test_monsters_attack_twice_from_level_fifteen(void)
+{
+  struct char_data *ch = new_fighter(30);
+  struct char_data *mob = new_opponent();
+
+  set_fighting(mob, ch);
+  GET_LEVEL(mob) = 14;
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("against your armor class"));
+
+  GET_LEVEL(mob) = 15;
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(2, times_in_debug_text("against your armor class"));
+}
+
+static void test_extra_attacks_stop_when_the_victim_dies(void)
+{
+  struct char_data *ch = new_fighter(24);
+  struct char_data *mob = new_opponent(), *other = new_opponent();
+
+  SET_SKILL(ch, SKILL_SECOND_ATTACK, 101);
+  SET_SKILL(ch, SKILL_THIRD_ATTACK, 101);
+  SET_SKILL(ch, SKILL_FOURTH_ATTACK, 101);
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  GET_DAMROLL(ch) = 100;
+  GET_HIT(mob) = 1;
+  set_fighting(ch, mob);
+  read_debug_text(ch, NRM);
+  while (!DEAD(mob)) {
+    *debug_text = '\0';
+    perform_violence();
+  }
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text(": hit]"));
+  TEST_ASSERT_EQUAL_INT(0, hurt(other));
+}
+
+static void test_mastery_adds_to_its_own_weapons_only(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  struct obj_data *weapon = arm(ch, TYPE_WHIP, CRIT_20_X2);
+  int i, before, dealt;
+
+  SET_SKILL(ch, SKILL_SLASHING, 101);
+  for (i = 0; i < 300; i++) {
+    before = GET_HIT(mob);
+    GET_OBJ_VAL(weapon, 3) = (i % 2 ? TYPE_WHIP : TYPE_CRUSH) - TYPE_HIT;
+    hit(ch, mob, TYPE_UNDEFINED);
+    dealt = before - GET_HIT(mob);
+    /* 3 more at level 20, which a critical hit does not double. */
+    if (i % 2)
+      TEST_ASSERT_TRUE(dealt == 0 || dealt == 13 || dealt == 23);
+    else
+      TEST_ASSERT_TRUE(dealt == 0 || dealt == 10 || dealt == 20);
+  }
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_mastery_damage_grows_every_ten_levels(void)
+{
+  TEST_ASSERT_EQUAL_INT(1, mastery_damage(9));
+  TEST_ASSERT_EQUAL_INT(2, mastery_damage(10));
+  TEST_ASSERT_EQUAL_INT(3, mastery_damage(20));
+  TEST_ASSERT_EQUAL_INT(4, mastery_damage(30));
+}
+
+static void test_a_slashing_critical_bleeds_for_three_rounds(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, round, before;
+
+  arm(ch, TYPE_SLASH, CRIT_18_X2);
+  SET_SKILL(ch, SKILL_SLASHING, 101);
+  for (i = 0; i < 1000 && !mob->char_specials.bleeding; i++)
+    hit(ch, mob, TYPE_UNDEFINED);
+  TEST_ASSERT_EQUAL_INT(3, mob->char_specials.bleeding);
+
+  /* The wound bleeds on after the fight. */
+  if (FIGHTING(ch))
+    stop_fighting(ch);
+  if (FIGHTING(mob))
+    stop_fighting(mob);
+  for (round = 1; round <= 4; round++) {
+    before = GET_HIT(mob);
+    perform_violence();
+    if (round <= 3)
+      TEST_ASSERT_TRUE(before - GET_HIT(mob) >= 1 && before - GET_HIT(mob) <= 6);
+    else
+      TEST_ASSERT_EQUAL_INT(before, GET_HIT(mob));
+  }
+  TEST_ASSERT_NULL(FIGHTING(ch));
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_a_bludgeoning_critical_costs_a_round_of_attacks(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  GET_LEVEL(mob) = 20;
+  arm(ch, TYPE_POUND, CRIT_18_X2);
+  SET_SKILL(ch, SKILL_BLUDGEONING, 101);
+  for (i = 0; i < 1000 && !mob->char_specials.dazed; i++)
+    hit(ch, mob, TYPE_UNDEFINED);
+  TEST_ASSERT_TRUE(mob->char_specials.dazed);
+  stop_fighting(ch);
+  read_debug_text(ch, NRM);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(0, times_in_debug_text("against your armor class"));
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(2, times_in_debug_text("against your armor class"));
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_piercing_mastery_widens_the_critical_range(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, roll, seen = 0;
+
+  arm(ch, TYPE_STAB, CRIT_20_X2);
+  SET_SKILL(ch, SKILL_PIERCING, 101);
+  for (i = 0; i < 600; i++) {
+    GET_HIT(mob) = 30000;
+    read_debug_text(ch, NRM);
+    hit(ch, mob, TYPE_UNDEFINED);
+    stop_reading_debug_text();
+    TEST_ASSERT_EQUAL_INT(1, sscanf(strstr(debug_text, "You roll "), "You roll %d", &roll));
+    TEST_ASSERT_EQUAL_INT(roll >= 19, strstr(debug_text, "To confirm") != NULL);
+    seen += roll == 19;
+  }
+  TEST_ASSERT_TRUE(seen > 0);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_sitting_victims_take_half_as_much_again(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, dealt;
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  for (i = 0; i < 100; i++) {
+    GET_HIT(mob) = 30000;
+    GET_POS(mob) = POS_SITTING;
+    hit(ch, mob, TYPE_UNDEFINED);
+    dealt = 30000 - GET_HIT(mob);
+    TEST_ASSERT_TRUE(dealt == 0 || dealt == 15 || dealt == 30);
+    if (FIGHTING(mob))
+      stop_fighting(mob);
+  }
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_whirlwind_strikes_each_monster_once(void)
+{
+  char argument[] = "";
+  struct char_data *ch = new_fighter(20);
+  struct char_data *friend = new_player(CELL);
+  struct char_data *pet = new_pet(friend, CELL);
+  struct char_data *first = new_opponent(), *second = new_opponent(), *safe = new_opponent();
+
+  SET_BIT_AR(MOB_FLAGS(safe), MOB_NOKILL);
+  GET_HIT(friend) = 50;
+  GET_HIT(pet) = 50;
+  SET_SKILL(ch, SKILL_WHIRLWIND, 101);
+  read_debug_text(ch, NRM);
+  do_whirlwind(ch, argument, 0, 0);
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(2, times_in_debug_text("[You roll "));
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(first));
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(second));
+  TEST_ASSERT_NULL(FIGHTING(safe));
+  TEST_ASSERT_EQUAL_INT(50, GET_HIT(friend));
+  TEST_ASSERT_EQUAL_INT(50, GET_HIT(pet));
+}
+
+static void test_a_kick_ignores_most_armor(void)
+{
+  char argument[] = "";
+  struct char_data *ch = new_fighter(30);
+  struct char_data *mob = new_opponent();
+  int i, landed = 0;
+
+  /* Armor class 30 is worth 8% against a kick, down from 40%. */
+  GET_AC(mob) = 300;
+  mob->aff_abils.dex = 10;
+  SET_SKILL(ch, SKILL_KICK, 80);
+  set_fighting(ch, mob);
+  for (i = 0; i < 1500; i++) {
+    GET_HIT(mob) = 30000;
+    do_kick(ch, argument, 0, 0);
+    landed += GET_HIT(mob) < 30000;
+  }
+  TEST_ASSERT_INT_WITHIN(90, 1070, landed);
+}
+
 static void test_meditating_lasts_until_the_rest_ends(void)
 {
   struct char_data *thinker = new_player(CELL);
@@ -3733,6 +4022,18 @@ int main(void)
   RUN_TEST(test_a_bandage_never_heals_past_the_maximum);
   RUN_TEST(test_a_failed_bandage_only_hurts_the_dying);
   RUN_TEST(test_wounds_hurt_players_where_player_killing_is_off);
+  RUN_TEST(test_extra_attacks_get_harder_to_land);
+  RUN_TEST(test_without_the_skills_there_is_one_attack);
+  RUN_TEST(test_monsters_attack_twice_from_level_fifteen);
+  RUN_TEST(test_extra_attacks_stop_when_the_victim_dies);
+  RUN_TEST(test_mastery_adds_to_its_own_weapons_only);
+  RUN_TEST(test_mastery_damage_grows_every_ten_levels);
+  RUN_TEST(test_a_slashing_critical_bleeds_for_three_rounds);
+  RUN_TEST(test_a_bludgeoning_critical_costs_a_round_of_attacks);
+  RUN_TEST(test_piercing_mastery_widens_the_critical_range);
+  RUN_TEST(test_sitting_victims_take_half_as_much_again);
+  RUN_TEST(test_whirlwind_strikes_each_monster_once);
+  RUN_TEST(test_a_kick_ignores_most_armor);
   RUN_TEST(test_meditating_lasts_until_the_rest_ends);
   RUN_TEST(test_an_attack_ends_meditation);
   RUN_TEST(test_a_groupmates_heal_does_not_reward_a_dead_holder);

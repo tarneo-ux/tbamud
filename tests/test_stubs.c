@@ -293,12 +293,6 @@ __attribute__((weak))
 void look_at_room(struct char_data *ch, int ignore_brief)
 { (void)ch; (void)ignore_brief; }
 
-/* ---------- act.offensive.c ---------- */
-/* Referenced as a mud_event_index[] callback in mud_event.c. */
-__attribute__((weak))
-EVENTFUNC(event_whirlwind)
-{ (void)event_obj; return 0; }
-
 /* ---------- protocol.c ---------- */
 __attribute__((weak))
 void MXPSendTag(descriptor_t *apDescriptor, const char *apTag)

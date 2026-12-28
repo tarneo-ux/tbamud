@@ -25,7 +25,6 @@
 typedef enum {
     eNULL,
     ePROTOCOLS, /* The Protocol Detection Event */
-    eWHIRLWIND, /* The Whirlwind Attack */
     eSPL_DARKNESS, /* Darkness Spell */
 } event_id;
 
@@ -56,6 +55,5 @@ void clear_char_event_list(struct char_data * ch);
 /* Events */
 EVENTFUNC(event_countdown);
 EVENTFUNC(get_protocols);
-EVENTFUNC(event_whirlwind);
 
 #endif /* _MUD_EVENT_H_ */

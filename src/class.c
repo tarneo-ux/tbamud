@@ -486,6 +486,7 @@ void init_spell_levels(void)
   spell_level(SPELL_CREATE_WATER, CLASS_CLERIC, 2);
   spell_level(SPELL_DETECT_POISON, CLASS_CLERIC, 3);
   spell_level(SKILL_MEDITATION, CLASS_CLERIC, 4);
+  spell_level(SKILL_BLUDGEONING, CLASS_CLERIC, 6);
   spell_level(SPELL_DETECT_ALIGN, CLASS_CLERIC, 4);
   spell_level(SPELL_CURE_BLIND, CLASS_CLERIC, 4);
   spell_level(SPELL_BLESS, CLASS_CLERIC, 5);
@@ -508,6 +509,7 @@ void init_spell_levels(void)
   spell_level(SPELL_SANCTUARY, CLASS_CLERIC, 15);
   spell_level(SPELL_CALL_LIGHTNING, CLASS_CLERIC, 15);
   spell_level(SPELL_HEAL, CLASS_CLERIC, 16);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_CLERIC, 16);
   /* Control weather is left out until it has an effect. */
   spell_level(SPELL_SENSE_LIFE, CLASS_CLERIC, 18);
   spell_level(SPELL_HARM, CLASS_CLERIC, 19);
@@ -524,14 +526,23 @@ void init_spell_levels(void)
   spell_level(SKILL_HIDE, CLASS_THIEF, 5);
   spell_level(SKILL_TRACK, CLASS_THIEF, 6);
   spell_level(SKILL_BANDAGE, CLASS_THIEF, 9);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_THIEF, 12);
+  spell_level(SKILL_PIERCING, CLASS_THIEF, 13);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_THIEF, 24);
 
   /* WARRIORS */
   spell_level(SKILL_KICK, CLASS_WARRIOR, 1);
   spell_level(SKILL_RESCUE, CLASS_WARRIOR, 3);
+  spell_level(SKILL_SLASHING, CLASS_WARRIOR, 4);
+  spell_level(SKILL_PIERCING, CLASS_WARRIOR, 4);
+  spell_level(SKILL_BLUDGEONING, CLASS_WARRIOR, 4);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_WARRIOR, 6);
   spell_level(SKILL_BANDAGE, CLASS_WARRIOR, 7);
   spell_level(SKILL_TRACK, CLASS_WARRIOR, 9);
   spell_level(SKILL_BASH, CLASS_WARRIOR, 12);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_WARRIOR, 14);
   spell_level(SKILL_WHIRLWIND, CLASS_WARRIOR, 16);
+  spell_level(SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the

@@ -119,6 +119,12 @@
 #define SKILL_TRACK                 140 /* Reserved Skill[] DO NOT CHANGE */
 #define SKILL_BANDAGE               141 /* Reserved Skill[] DO NOT CHANGE */
 #define SKILL_MEDITATION            142
+#define SKILL_SECOND_ATTACK         143
+#define SKILL_THIRD_ATTACK          144
+#define SKILL_FOURTH_ATTACK         145
+#define SKILL_SLASHING              146
+#define SKILL_PIERCING              147
+#define SKILL_BLUDGEONING           148
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -154,7 +160,8 @@
 /** The total number of attack types */
 #define NUM_ATTACK_TYPES  15
 
-/* new attack types can be added here - up to TYPE_SUFFERING */
+/* new attack types can be added here - up to TYPE_BLEEDING */
+#define TYPE_BLEEDING		     398
 #define TYPE_SUFFERING		     399
 
 /* Saving throws */
@@ -261,6 +268,7 @@ void mag_groups(int level, struct char_data *ch, int spellnum, int savetype);
 
 void mag_masses(int level, struct char_data *ch, int spellnum, int savetype);
 
+bool spared_by_area_attack(struct char_data *ch, struct char_data *tch, int attacknum);
 void mag_areas(int level, struct char_data *ch, int spellnum, int savetype);
 
 int mag_multi(int level, struct char_data *ch, struct char_data *victim,

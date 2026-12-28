@@ -52,7 +52,7 @@ and experienced programmers.
   typedef enum {
     eNULL,
     ePROTOCOLS, /* The Protocol Detection Event */
-    eWHIRLWIND, /* The Whirlwind Attack */
+    eSPL_DARKNESS, /* Darkness Spell */
 
     eNEWEVENT   /* A NEW EVENT */
   } event_id; 
@@ -80,7 +80,7 @@ and experienced programmers.
   struct mud_event_list mud_event_index[] = {
     { "Null"         , NULL           , -1          },  /* eNULL */
     { "Protocol"     , get_protocols  , EVENT_DESC  },  /* ePROTOCOLS */
-    { "Whirlwind"    , event_whirlwind, EVENT_CHAR  }   /* eWHIRLWIND */
+    { "Spell:Darkness",event_countdown, EVENT_ROOM  },  /* eSPL_DARKNESS */
 
     { "A New Event"  , new_event      , EVENT_CHAR  }   /* eNEWEVENT */ 
   };
