@@ -5023,6 +5023,35 @@ static void test_zedit_conditional_edit_deep_in_foreign_chain_saves(void)
   TEST_ASSERT_EQUAL_CHAR('O', zone_table[1].cmd[3].command);
 }
 
+/* Auto Set Stats gives longer fights above level 30, with more hit points and
+ * an average hit of about two thirds of the level. */
+static void check_autoroll(int level, int hit_bonus, int dice, int size, int damroll)
+{
+  struct descriptor_data d;
+  struct char_data mob;
+
+  memset(&d, 0, sizeof(d));
+  memset(&mob, 0, sizeof(mob));
+  CREATE(d.olc, struct oasis_olc_data, 1);
+  OLC_MOB(&d) = &mob;
+  GET_LEVEL(&mob) = level;
+  medit_autoroll_stats(&d);
+  TEST_ASSERT_EQUAL_INT(hit_bonus, GET_MOVE(&mob));
+  TEST_ASSERT_EQUAL_INT(dice, GET_NDD(&mob));
+  TEST_ASSERT_EQUAL_INT(size, GET_SDD(&mob));
+  TEST_ASSERT_EQUAL_INT(damroll, GET_DAMROLL(&mob));
+  free(d.olc);
+}
+
+static void test_medit_autoroll_above_level_30(void)
+{
+  check_autoroll(5, 50, 1, 2, 0);
+  check_autoroll(30, 300, 5, 5, 5);
+  check_autoroll(33, 379, 5, 5, 5);
+  check_autoroll(40, 600, 6, 5, 6);
+  check_autoroll(50, 750, 8, 5, 8);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -5119,5 +5148,6 @@ int main(void)
   RUN_TEST(test_zedit_row0_dead_live_slot_clears_if_flag_on_save);
   RUN_TEST(test_zedit_uncond_chain_hint_only_when_conditional_would_save);
   RUN_TEST(test_zedit_conditional_edit_deep_in_foreign_chain_saves);
+  RUN_TEST(test_medit_autoroll_above_level_30);
   return UNITY_END();
 }

@@ -2077,7 +2077,8 @@ blessing and healing, though it is possible to learn more violent spells.
 You learn each spell once, from a guildmaster, a scroll or a book.
 
 Above level 30 your damage spells grow stronger by 3.5% with each level, so at
-level 50 they do 70% more damage.
+level 50 they do 70% more damage.  The spells of your class also cost
+less mana with each level, down to two thirds of the usual cost at level 40.
 
 See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
 skills.
@@ -5612,14 +5613,15 @@ command, and when gaining experience.
 
 Here is our autoroll standard, entering mob level will calculate the following:
       GET_LEVEL(OLC_MOB(d))   = LIMIT(i, 1, 54);
-      GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus         */
+      GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus, plus 5%
+                       for each level above 30, up to 50% more at level 40      */
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
       GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
       GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-9             */
       GET_AC(OLC_MOB(d))      = 10+(mob_lev*6+9)/10; /* AC 11 to 43             */
       GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-9  */
-      GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-9 */
+      GET_SDD(OLC_MOB(d))     = LIMIT(mob_lev/6,2,5);/* size of damage dice 2-5 */
       GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
       GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
 
