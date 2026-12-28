@@ -1002,7 +1002,7 @@ ACMD(do_score)
   if (weakened_by_daylight(ch))
     send_to_char(ch, "The daylight weakens your attacks and your saving throws.\r\n");
   for (num = DAMAGE_NONE + 1; num < NUM_DAMAGE_TYPES; num++)
-    if (race_resists(ch, num))
+    if (resists_damage(ch, num))
       send_to_char(ch, "You take half damage from %s%s.\r\n",
         damage_types[num], num == DAMAGE_DEATH ? " magic" : "");
   if (race_breath(ch)) {
@@ -1068,8 +1068,13 @@ ACMD(do_score)
   if (AFF_FLAGGED(ch, AFF_DETECT_INVIS))
     send_to_char(ch, "You are sensitive to the presence of invisible things.\r\n");
 
-  if (AFF_FLAGGED(ch, AFF_SANCTUARY))
+  if (affected_by_spell(ch, SPELL_GREATER_SANCTUARY))
+    send_to_char(ch, "You are protected by Greater Sanctuary.\r\n");
+  else if (AFF_FLAGGED(ch, AFF_SANCTUARY))
     send_to_char(ch, "You are protected by Sanctuary.\r\n");
+
+  if (ch->char_specials.regen_rounds)
+    send_to_char(ch, "Your wounds are closing by themselves.\r\n");
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     send_to_char(ch, "You are poisoned! The poison is %s.\r\n", poison_level_name(poison_level(ch)));

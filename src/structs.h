@@ -995,6 +995,8 @@ struct char_special_data
   ubyte disarmed;   /**< Rounds until a disarmed monster picks its weapon up. */
   struct obj_data *lost_weapon; /**< That weapon. Only compare it: it may be gone. */
   int armed_level_damage; /**< Its level_damage() with that weapon. */
+  ubyte regen_rounds; /**< Rounds left of a regeneration spell. */
+  ubyte regen_points; /**< What it heals each round. */
   ubyte poison_rounds; /**< Rounds of damage left from poison. */
   long poisoned_by; /**< Script id of whoever poisoned them; 0 for no one. */
 

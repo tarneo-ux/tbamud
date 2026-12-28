@@ -353,6 +353,7 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   ch->char_specials.death_in_progress = TRUE;
   ch->char_specials.bleeding = 0;
   ch->char_specials.poison_rounds = 0;
+  ch->char_specials.regen_rounds = 0;
   if (apply_death_penalty) {
     gain_exp(ch, -(GET_EXP(ch) / 2));
     if (!IS_NPC(ch)) {
@@ -753,11 +754,30 @@ int attack_damage_type(struct char_data *ch, int attacktype)
   return spell_damage_type(attacktype);
 }
 
+/* Whether ch takes half damage of the given type, by race or by a spell. The two
+ * do not add up. */
+bool resists_damage(struct char_data *ch, int damage_type)
+{
+  if (race_resists(ch, damage_type))
+    return TRUE;
+  return (damage_type == DAMAGE_FIRE || damage_type == DAMAGE_COLD || damage_type == DAMAGE_LIGHTNING) &&
+    affected_by_spell(ch, SPELL_PROT_FROM_ELEMENTS);
+}
+
+/* What someone's sanctuary blocks, in percent. The two kinds do not add up. A
+ * monster or an item can only give the weaker one. */
+static int sanctuary_percent(struct char_data *ch)
+{
+  if (affected_by_spell(ch, SPELL_GREATER_SANCTUARY))
+    return 50;
+  return AFF_FLAGGED(ch, AFF_SANCTUARY) ? 30 : 0;
+}
+
 /* The damage left for someone who may resist its type. Resisting halves it, down
  * to 1 at the least. Healing scripts pass a negative number, which stays. */
 int resisted_damage(struct char_data *victim, int dam, int damage_type)
 {
-  return dam >= 2 && race_resists(victim, damage_type) ? dam / 2 : dam;
+  return dam >= 2 && resists_damage(victim, damage_type) ? dam / 2 : dam;
 }
 
 static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
@@ -851,9 +871,9 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(ch, AFF_INVISIBLE) || AFF_FLAGGED(ch, AFF_HIDE))
     appear(ch);
 
-  /* Cut damage in half if victim has sanct, to a minimum 1 */
-  if (AFF_FLAGGED(victim, AFF_SANCTUARY) && dam >= 2)
-    dam /= 2;
+  /* A sanctuary blocks part of the damage, down to 1 at the least. */
+  if (dam >= 2)
+    dam = MAX(1, dam * (100 - sanctuary_percent(victim)) / 100);
 
   dam = resisted_damage(victim, dam, damage_type);
 
@@ -1627,6 +1647,26 @@ static void poison_everyone(void)
   }
 }
 
+/* Heal everyone with a regeneration spell for a round. */
+static void regenerate(void)
+{
+  struct char_data *ch;
+  int healed;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    if (!ch->char_specials.regen_rounds || DEAD(ch) || IN_ROOM(ch) == NOWHERE)
+      continue;
+    healed = MIN(ch->char_specials.regen_points, GET_MAX_HIT(ch) - GET_HIT(ch));
+    if (healed > 0) {
+      GET_HIT(ch) += healed;
+      update_pos(ch);
+      send_to_char(ch, "Your wounds close, and you regain %d hit point%s.\r\n", healed, healed == 1 ? "" : "s");
+    }
+    if (--ch->char_specials.regen_rounds == 0)
+      send_to_char(ch, "Your wounds stop closing by themselves.\r\n");
+  }
+}
+
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
@@ -1635,6 +1675,7 @@ void perform_violence(void)
 
   bleed();
   poison_everyone();
+  regenerate();
   pick_up_weapons();
 
   for (ch = combat_list; ch; ch = next_combat_list) {

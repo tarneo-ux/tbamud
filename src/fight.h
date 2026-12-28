@@ -33,6 +33,7 @@ const struct crit_type *char_crit_type(struct char_data *ch);
 const struct crit_type *weapon_crit_type(struct obj_data *weapon);
 int damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype);
 int attack_damage_type(struct char_data *ch, int attacktype);
+bool resists_damage(struct char_data *ch, int damage_type);
 int resisted_damage(struct char_data *victim, int dam, int damage_type);
 int damage_with_count(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count);
 void death_cry(struct char_data *ch);

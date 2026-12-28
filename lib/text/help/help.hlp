@@ -2795,6 +2795,8 @@ a wraith.  That goes for their own attacks, not for a weapon they carry.
 
 Weapons, skills and all other spells have no type.
 
+The spell protection from elements halves fire, cold and lightning damage.
+
 These races resist a type:
 
   Fire        Infernal Tiefling, Red Dragonborn
@@ -4270,7 +4272,7 @@ Heal will heal all the hitpoints from a person, except 1d4 points.
 Maximum 100 points can be healed.  A victim who is blinded will also
 be cured by the heal spell.
 
-See also: CURE-BLIND
+See also: CURE-BLIND, REGENERATION
 #0
 HEALERS HEALING REGENERATE REGENROOM
 
@@ -5446,7 +5448,8 @@ M) AFF Flags : @cNOBITS@n
 5)  DET-MAGIC      Mob is sensitive to magical presence.
 6)  SENSE-LIFE     Mob can sense hidden life.
 7)  WATWALK        Mob can traverse unswimmable water sectors.
-8)  SANCT          Mob is protected by sanctuary (takes half damage).
+8)  SANCT          Mob is protected by sanctuary (takes 30% less
+                   damage).
                    Adds text ...it glows with a bright light! to l-desc.
 9)  GROUP          Reserved for internal use.  Do not set.
 10) CURSE          Mob is cursed.
@@ -8917,12 +8920,58 @@ Accumulative: Yes (Duration)
 Duration    : 4 hours
 Level       : Cleric level 15.
 
-When protected by sanctuary you will only receive 1/2 the normal damage
-caused by a particular blow.
+A sanctuary blocks 30% of all damage, from blows and from spells.  Some monsters
+and items have a sanctuary of their own, which blocks as much.
 
 A sanctuary ends spirit guardians.  You cannot have both.
 
-See also: ARMOR, BLESS, SPIRIT-GUARDIANS
+See also: ARMOR, BLESS, GREATER-SANCTUARY, SPIRIT-GUARDIANS
+#0
+GREATER-SANCTUARY
+
+Usage       : cast 'greater sanctuary' [victim]
+Accumulative: Yes (Duration)
+Duration    : 4 hours
+Level       : Cleric level 35.
+
+A greater sanctuary blocks half of all damage, from blows and from spells.  It
+takes the place of a normal sanctuary, and the two never add up.
+
+It also ends spirit guardians.  You cannot have both.
+
+See also: SANCTUARY, SPIRIT-GUARDIANS
+#0
+LESSER-REGENERATION GREATER-REGENERATION REGENERATION
+
+Usage       : cast 'lesser regeneration' [victim]
+              cast 'greater regeneration' [victim]
+Accumulative: No.  The stronger spell counts.
+Duration    : 10 rounds
+Level       : Cleric level 18 (lesser) and 38 (greater).
+
+Wounds close by themselves for 10 rounds, in or out of a fight.  You can cast it
+on yourself or on anyone in the room.
+
+  Spell                   Hit points each round
+  lesser regeneration     3, plus a tenth of your level
+  greater regeneration    a third of your level
+
+Casting the same spell again starts the 10 rounds over.
+
+See also: HEAL
+#0
+PROTECTION-FROM-ELEMENTS PROT-ELEMENTS
+
+Usage       : cast 'protection from elements' [victim]
+Accumulative: Yes (Duration)
+Duration    : 24 hours
+Level       : Cleric level 25.
+
+Halves all fire, cold and lightning damage, from spells, breath weapons and
+monsters that hurt with those.  It does not add up with a race that resists one
+of them already.
+
+See also: DAMAGE-TYPES
 #0
 SAVEALL AUTOSAVE SAVE-ALL REDIT-SAVE ZSAVE
 
@@ -9921,6 +9970,8 @@ SPELLS
 58) chain lightning      59) faerie fire          60) lesser mana shield   
 61) mana shield          62) greater mana shield  63) fire shield          
 64) ice shield           65) storm shield         66) spirit guardians     
+67) greater sanctuary    68) lesser regeneration  69) greater regeneration 
+70) protection from elements
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -9955,13 +10006,16 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Mana Shield         20   |   Call Lightning      15   |
 | Teleport            21   |   Heal                16   |
 | Fly                 22   |   Sense Life          18   |
-| Fire Shield         23   |   Harm                19   |
-| Chain Lightning     24   |   Group Recall        20   |
-| Enchant Weapon      26   |   Flame Strike        21   |
-| Ice Shield          27   |   Group Heal          22   |
-| Clone               30   |   Spirit Guardians    24   |
-| Storm Shield        32   |   Remove Curse        26   |
-| Greater Mana Shield 35   |                            |
+| Fire Shield         23   |   Lesser Regen.       18   |
+| Chain Lightning     24   |   Harm                19   |
+| Enchant Weapon      26   |   Group Recall        20   |
+| Ice Shield          27   |   Flame Strike        21   |
+| Clone               30   |   Group Heal          22   |
+| Storm Shield        32   |   Spirit Guardians    24   |
+| Greater Mana Shield 35   |   Prot. from Elements 25   |
+|                          |   Remove Curse        26   |
+|                          |   Greater Sanctuary   35   |
+|                          |   Greater Regen.      38   |
 ----------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS

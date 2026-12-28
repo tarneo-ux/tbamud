@@ -3109,6 +3109,54 @@ static void test_a_storm_shield_dazes_those_who_fail_a_save(void)
   stop_fighting(mob);
 }
 
+static void test_sanctuaries_block_30_and_50_percent(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(100, damage(ch, mob, 100, TYPE_HIT));
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_SANCTUARY);
+  TEST_ASSERT_EQUAL_INT(70, damage(ch, mob, 100, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(1, damage(ch, mob, 2, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(1, damage(ch, mob, 1, TYPE_HIT));
+  REMOVE_BIT_AR(AFF_FLAGS(mob), AFF_SANCTUARY);
+
+  mag_affects(50, ch, mob, SPELL_GREATER_SANCTUARY, SAVING_WILL);
+  TEST_ASSERT_EQUAL_INT(50, damage(ch, mob, 100, TYPE_HIT));
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
+static void test_regeneration_heals_for_ten_rounds(void)
+{
+  struct char_data *ch = new_fighter(50);
+  int round;
+
+  TEST_ASSERT_EQUAL_INT(4, regeneration_points(SPELL_LESSER_REGENERATION, 18));
+  TEST_ASSERT_EQUAL_INT(8, regeneration_points(SPELL_LESSER_REGENERATION, 50));
+  TEST_ASSERT_EQUAL_INT(12, regeneration_points(SPELL_GREATER_REGENERATION, 38));
+  TEST_ASSERT_EQUAL_INT(16, regeneration_points(SPELL_GREATER_REGENERATION, 50));
+
+  GET_HIT(ch) = 100;
+  mag_affects(50, ch, ch, SPELL_LESSER_REGENERATION, SAVING_WILL);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(108, GET_HIT(ch));
+
+  /* The stronger spell takes over, and the weaker one cannot take it back. */
+  mag_affects(50, ch, ch, SPELL_GREATER_REGENERATION, SAVING_WILL);
+  mag_affects(50, ch, ch, SPELL_LESSER_REGENERATION, SAVING_WILL);
+  for (round = 1; round <= 12; round++) {
+    perform_violence();
+    TEST_ASSERT_EQUAL_INT(108 + 16 * MIN(round, 10), GET_HIT(ch));
+  }
+
+  /* It never heals past the maximum. */
+  GET_HIT(ch) = GET_MAX_HIT(ch) - 3;
+  mag_affects(50, ch, ch, SPELL_GREATER_REGENERATION, SAVING_WILL);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(GET_MAX_HIT(ch), GET_HIT(ch));
+}
+
 static void test_piercing_mastery_widens_the_critical_range(void)
 {
   struct char_data *ch = new_fighter(20);
@@ -4976,6 +5024,8 @@ int main(void)
   RUN_TEST(test_an_answered_blow_can_kill_the_attacker);
   RUN_TEST(test_an_ice_shield_slows_for_two_rounds);
   RUN_TEST(test_a_storm_shield_dazes_those_who_fail_a_save);
+  RUN_TEST(test_sanctuaries_block_30_and_50_percent);
+  RUN_TEST(test_regeneration_heals_for_ten_rounds);
   RUN_TEST(test_piercing_mastery_widens_the_critical_range);
   RUN_TEST(test_sitting_victims_take_half_as_much_again);
   RUN_TEST(test_whirlwind_strikes_each_monster_once);

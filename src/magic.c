@@ -798,6 +798,28 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 }
 
 
+#define REGENERATION_ROUNDS 10
+
+/* What a regeneration spell heals each round. */
+int regeneration_points(int spellnum, int level)
+{
+  return spellnum == SPELL_GREATER_REGENERATION ? level / 3 : 3 + level / 10;
+}
+
+/* Let victim heal for some rounds. A stronger spell takes the place of a weaker
+ * one, and the same one starts over. */
+static void start_regeneration(struct char_data *ch, struct char_data *victim, int points)
+{
+  if (victim->char_specials.regen_rounds && victim->char_specials.regen_points > points) {
+    send_to_char(ch, "A stronger spell is already at work there.\r\n");
+    return;
+  }
+  victim->char_specials.regen_points = points;
+  victim->char_specials.regen_rounds = REGENERATION_ROUNDS;
+  send_to_char(victim, "Your wounds begin to close by themselves.\r\n");
+  act("$n's wounds begin to close by themselves.", TRUE, victim, 0, 0, TO_ROOM);
+}
+
 /* The spells that give temporary hit points. Only one can be on someone at a
  * time. */
 static const struct {
@@ -927,6 +949,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   struct affected_type af[MAX_SPELL_AFFECTS];
   struct affected_type *old;
   bool accum_affect = FALSE, accum_duration = FALSE;
+  bool marker = FALSE; /* It changes no flag or score, but counts by itself. */
   const char *to_vict = NULL, *to_room = NULL;
   int i, j;
 
@@ -1144,6 +1167,18 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel invulnerable!";
     break;
 
+  case SPELL_LESSER_REGENERATION:
+  case SPELL_GREATER_REGENERATION:
+    start_regeneration(ch, victim, regeneration_points(spellnum, level));
+    return;
+
+  case SPELL_PROT_FROM_ELEMENTS:
+    marker = TRUE;
+    af[0].duration = 24;
+    accum_duration = TRUE;
+    to_vict = "Fire, cold and lightning seem to keep their distance from you.";
+    break;
+
   case SPELL_SPIRIT_GUARDIANS:
     if (victim != ch) {
       send_to_char(ch, "The spirits will only guard the one who calls them.\r\n");
@@ -1151,19 +1186,26 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     }
     /* Nobody has guardians and a sanctuary at once. One from an item stays. */
     affect_from_char(victim, SPELL_SANCTUARY);
+    affect_from_char(victim, SPELL_GREATER_SANCTUARY);
     if (AFF_FLAGGED(victim, AFF_SANCTUARY)) {
       send_to_char(ch, "The spirits cannot reach you through your sanctuary.\r\n");
       return;
     }
-    /* It changes no flag or score, so the loop below would skip it. */
+    marker = TRUE;
     af[0].duration = 4;
-    affect_join(victim, &af[0], TRUE, FALSE, FALSE, FALSE);
     accum_duration = TRUE;
     to_vict = "Spirits rise up and circle around you.";
     to_room = "Spirits rise up and circle around $n.";
     break;
 
   case SPELL_SANCTUARY:
+  case SPELL_GREATER_SANCTUARY:
+    if (spellnum == SPELL_SANCTUARY && affected_by_spell(victim, SPELL_GREATER_SANCTUARY)) {
+      send_to_char(ch, "A greater sanctuary is already there.\r\n");
+      return;
+    }
+    if (spellnum == SPELL_GREATER_SANCTUARY)
+      affect_from_char(victim, SPELL_SANCTUARY);
     if (affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS)) {
       affect_from_char(victim, SPELL_SPIRIT_GUARDIANS);
       send_to_char(victim, "Your spirit guardians make way for the sanctuary.\r\n");
@@ -1172,8 +1214,13 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
 
     accum_duration = TRUE;
-    to_vict = "A white aura momentarily surrounds you.";
-    to_room = "$n is surrounded by a white aura.";
+    if (spellnum == SPELL_GREATER_SANCTUARY) {
+      to_vict = "A bright white aura momentarily surrounds you.";
+      to_room = "$n is surrounded by a bright white aura.";
+    } else {
+      to_vict = "A white aura momentarily surrounds you.";
+      to_room = "$n is surrounded by a white aura.";
+    }
     break;
 
   case SPELL_SLEEP:
@@ -1271,7 +1318,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   for (i = 0; i < MAX_SPELL_AFFECTS; i++)
     if (af[i].bitvector[0] || af[i].bitvector[1] ||
         af[i].bitvector[2] || af[i].bitvector[3] ||
-        (af[i].location != APPLY_NONE))
+        (af[i].location != APPLY_NONE) || (marker && i == 0))
       affect_join(victim, af+i, accum_duration, FALSE, accum_affect, FALSE);
 
   if (to_vict != NULL)
