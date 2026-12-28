@@ -8,9 +8,10 @@ Seeing that you wear no colors for any of the Barons, he is not sure what to
 make of you.
 ~
 6170 0 0 0 0 0 0 0 500 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+33 9 -10 6d6+379 5d5+8
+330 108900
 8 8 1
+SpellReduction: 6
 E
 #30901
 tradesman man~
@@ -145,9 +146,10 @@ way.  He is certainly not one of the serfs of the area, and does not wear the
 red of Baron Westlawn.
 ~
 90122 0 0 0 0 0 0 0 -400 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+34 9 -11 6d6+408 5d5+5
+340 115600
 8 8 1
+SpellReduction: 8
 E
 #30911
 woman servant serf~
@@ -266,9 +268,10 @@ the lands around the keep.  If this man fails in his job, many people could
 die.
 ~
 124954 0 0 0 0 0 0 0 500 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+34 9 -11 6d6+408 5d5+5
+340 115600
 8 8 1
+SpellReduction: 8
 E
 #30920
 soldier man~
@@ -279,9 +282,10 @@ A soldier tromps about the keep, stepping in clean rhythm even though he is alon
 in formation even when there is no formation.
 ~
 6220 0 0 0 0 0 0 0 500 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+33 9 -10 6d6+379 5d5+8
+330 108900
 8 8 1
+SpellReduction: 6
 E
 #30921
 soldier guard finest~
@@ -293,9 +297,10 @@ folk alike.  They have been trained in the arts of battle to such a degree as
 to be masters, respected as the best in nearly every fight.
 ~
 71768 0 0 0 0 0 0 0 700 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+34 9 -11 6d6+408 5d5+11
+340 115600
 8 8 1
+SpellReduction: 8
 E
 #30922
 jerrod swordsman elite captain~
@@ -310,9 +315,10 @@ men are legendary - thus the reason for the wide berth that people give when he
 passes.
 ~
 14408 0 0 0 0 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+35 9 -11 7d7+500 5d5+9
+350 122500
 8 8 1
+SpellReduction: 10
 E
 #30923
 raggedy commoner~
@@ -350,9 +356,10 @@ of the area.  He looks up at you without stopping his pounding, winks with a sly
 smile, and goes back to concentrating on his anvil.
 ~
 124938 0 0 0 0 0 0 0 800 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+34 9 -11 6d6+408 5d5+8
+340 115600
 8 8 1
+SpellReduction: 8
 E
 #30926
 Westlawn Baron~
@@ -364,9 +371,10 @@ better than average looking, about six foot even in height and carries himself
 with a strong dignity.
 ~
 2058 0 0 0 0 0 0 0 750 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+35 9 -11 7d7+600 6d5+7
+350 122500
 8 8 1
+SpellReduction: 10
 E
 #30927
 serving wench~
@@ -472,9 +480,10 @@ Roscoe, the chief stablemaster and horsebreaker, leans on the fence.
 newest of the steeds trot about the field.
 ~
 10 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+33 9 -10 6d6+379 5d5+5
+330 108900
 8 8 1
+SpellReduction: 6
 E
 #30935
 lounging soldier~
@@ -485,9 +494,10 @@ A soldier lounges on a cot, taking a break before he goes on watch.
 all.
 ~
 10 0 0 0 0 0 0 0 200 E
-28 11 -6 5d5+280 4d4+4
-280 78400
+33 9 -10 6d6+379 5d5+5
+330 108900
 8 8 1
+SpellReduction: 6
 E
 #30936
 child mischievous~
@@ -511,9 +521,10 @@ A noble whispers quietly to the others gathered around him.
 great import and groundbreaking news.
 ~
 10 0 0 0 0 0 0 0 -200 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+33 9 -10 6d6+379 5d5+5
+330 108900
 8 8 1
+SpellReduction: 6
 E
 #30938
 young noble~
