@@ -2076,6 +2076,9 @@ blessing and healing, though it is possible to learn more violent spells.
 
 You learn each spell once, from a guildmaster, a scroll or a book.
 
+Above level 30 your damage spells grow stronger by 3.5% with each level, so at
+level 50 they do 70% more damage.
+
 See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
 skills.
 
