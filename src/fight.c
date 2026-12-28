@@ -110,6 +110,9 @@ int compute_armor_class(struct char_data *ch)
   if (AWAKE(ch))
     armorclass += dex_app[GET_DEX(ch)].defensive;
 
+  if (ch->char_specials.feinted)
+    armorclass -= FEINT_PENALTY;
+
   return (MAX(0, armorclass));
 }
 
@@ -178,6 +181,7 @@ bool pk_allowed(struct char_data *ch, struct char_data *victim)
 #define EXTRA_ATTACK_PENALTY 5
 /* What circle multiplies damage by, at every level. */
 #define CIRCLE_MULTIPLIER 2
+#define EXECUTE_MULTIPLIER 5
 /* The level from which monsters attack twice a round. */
 #define MOB_SECOND_ATTACK_LEVEL 15
 /* How many rounds a disarmed monster fights without its weapon. */
@@ -878,8 +882,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   dam = resisted_damage(victim, dam, damage_type);
 
   /* Spells and skills stop at 100. Weapon hits do not, so that the limit never
-   * cuts a critical hit short. */
-  if (!IS_WEAPON(attacktype))
+   * cuts a critical hit short, and neither does an execution. */
+  if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE)
     dam = MIN(dam, 100);
   dam = MAX(dam, 0);
   shield = shield_points(victim);
@@ -1217,6 +1221,12 @@ int mastery_damage(int level)
 }
 
 /* Whether a skill that works by itself does so this time. */
+/* What the skill enhanced damage adds to every hit with a weapon. */
+int enhanced_damage(int level)
+{
+  return level >= 35 ? 2 : 1;
+}
+
 static bool skill_works(struct char_data *ch, int skill)
 {
   return !IS_NPC(ch) && rand_number(1, 101) <= GET_SKILL(ch, skill);
@@ -1251,7 +1261,7 @@ static void poison_with_weapon(struct char_data *ch, struct char_data *victim, s
     act("Your poison takes hold of $N!", FALSE, ch, 0, victim, TO_CHAR);
 }
 
-/* What a stab in the back multiplies damage by, or 0 for any other attack. */
+/* What a stab in the back or an execution multiplies damage by, or 0 for any other attack. */
 static int stab_multiplier(struct char_data *ch, int type)
 {
   switch (type) {
@@ -1261,6 +1271,8 @@ static int stab_multiplier(struct char_data *ch, int type)
     return GET_LEVEL(ch) >= 25 ? 3 : 2;
   case SKILL_CIRCLE:
     return CIRCLE_MULTIPLIER;
+  case SKILL_EXECUTE:
+    return EXECUTE_MULTIPLIER;
   default:
     return 0;
   }
@@ -1371,6 +1383,48 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
     damage(victim, attacker, dice(1, 8) + level / 10, SPELL_SPIRIT_GUARDIANS);
 }
 
+static void attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
+
+/* A blow that attacker aimed at victim, landed or not, may bring one back. It
+ * is no attack of its own, so nobody can counter it. */
+static void counter_attack(struct char_data *victim, struct char_data *attacker)
+{
+  int num, size;
+
+  if (IS_NPC(victim) || !can_answer(victim, attacker) || GET_POS(victim) < POS_FIGHTING ||
+      victim->char_specials.dazed || !defense_works(attacker, victim, SKILL_COUNTER_ATTACK, 8))
+    return;
+
+  damage_dice(victim, &num, &size);
+  if (damage(victim, attacker, dice(num, size) + GET_LEVEL(victim) / 10, SKILL_COUNTER_ATTACK) > 0)
+    answer_blow(attacker, victim);
+}
+
+/* Ch has just killed victim, and may strike the next monster that is fighting
+ * ch. That attack cannot lead to another. */
+static void cleave(struct char_data *ch, struct char_data *victim)
+{
+  static bool cleaving = FALSE;
+  struct char_data *next;
+
+  if (cleaving || !IS_NPC(victim) || DEAD(ch) || GET_POS(ch) < POS_FIGHTING || IN_ROOM(ch) == NOWHERE)
+    return;
+  for (next = world[IN_ROOM(ch)].people; next; next = next->next_in_room)
+    if (next != victim && IS_NPC(next) && !DEAD(next) && FIGHTING(next) == ch)
+      break;
+  if (!next || !skill_works(ch, SKILL_CLEAVE))
+    return;
+
+  if (FIGHTING(ch) && DEAD(FIGHTING(ch)))
+    stop_fighting(ch);
+  act("Your swing carries on into $N!", FALSE, ch, 0, next, TO_CHAR);
+  act("$n's swing carries on into you!", FALSE, ch, 0, next, TO_VICT);
+  act("$n's swing carries on into $N!", FALSE, ch, 0, next, TO_NOTVICT);
+  cleaving = TRUE;
+  attack(ch, next, TYPE_UNDEFINED, 0);
+  cleaving = FALSE;
+}
+
 /* One attack. The penalty comes off the attack roll. Only a round's extra
  * attacks have one, and those do not set off fight and hit percentage triggers,
  * which run once a round. */
@@ -1379,7 +1433,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   struct obj_data *wielded = wielded_weapon(ch);
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
-  int i, num, size, times = 1, mastery = 0, mastery_bonus = 0, sharp_bonus = 0;
+  int i, num, size, times = 1, mastery = 0, mastery_bonus = 0, sharp_bonus = 0, enhanced = 0;
   int stab_mult = stab_multiplier(ch, type), defense = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
@@ -1429,6 +1483,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     mastery = weapon_mastery(wielded);
     mastery_bonus = mastery_damage(GET_LEVEL(ch));
   }
+  if (dam && wielded && skill_works(ch, SKILL_ENHANCED_DAMAGE))
+    enhanced = enhanced_damage(GET_LEVEL(ch));
   if (dam && !stab_mult &&
       diceroll >= crit->threat - (mastery == SKILL_PIERCING ? 1 : 0)) {
     confirm = rand_number(1, 20);
@@ -1489,7 +1545,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       dam *= stab_mult;
 
     /* Mastery and a sharp edge add once, however much the rest is multiplied. */
-    dam += mastery_bonus;
+    dam += mastery_bonus + enhanced;
     if (wielded && wielded->sharp_hits) {
       sharp_bonus = wielded->sharp_bonus;
       dam += sharp_bonus;
@@ -1498,12 +1554,12 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       dam = MAX(1, dam / 2);
 
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, defense_halves(defense) ? ", halved" : "", dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
+        mastery_bonus, sharp_bonus, enhanced, defense_halves(defense) ? ", halved" : "", dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, defense_halves(defense) ? ", halved" : "", dam);
+        mastery_bonus, sharp_bonus, enhanced, defense_halves(defense) ? ", halved" : "", dam);
     }
 
     landing_critical = times > 1;
@@ -1525,6 +1581,10 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
   if (dam > 0)
     answer_blow(victim, ch);
+  if (!stab_mult)
+    counter_attack(victim, ch);
+  if (dam < 0 && DEAD(victim))
+    cleave(ch, victim);
 }
 
 void hit(struct char_data *ch, struct char_data *victim, int type)
@@ -1667,6 +1727,18 @@ static void regenerate(void)
   }
 }
 
+/* Bring everyone fooled by a feint a round closer to raising their guard. */
+static void end_feints(void)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch; ch = ch->next)
+    if (ch->char_specials.feinted && --ch->char_specials.feinted == 0 && !DEAD(ch) && IN_ROOM(ch) != NOWHERE) {
+      send_to_char(ch, "You raise your guard again.\r\n");
+      act("$n raises $s guard again.", TRUE, ch, 0, 0, TO_ROOM);
+    }
+}
+
 /* control the fights going on.  Called every 2 seconds from comm.c. */
 void perform_violence(void)
 {
@@ -1750,4 +1822,6 @@ void perform_violence(void)
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);
     }
   }
+
+  end_feints();
 }

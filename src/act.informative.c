@@ -1012,6 +1012,13 @@ ACMD(do_score)
       send_to_char(ch, "Your breath weapon is ready.\r\n");
   }
 
+  if (GET_SKILL(ch, SKILL_SECOND_WIND)) {
+    if ((num = second_wind_wait(ch)) > 0)
+      send_to_char(ch, "Your second wind will be ready in %d second%s.\r\n", num, num == 1 ? "" : "s");
+    else
+      send_to_char(ch, "Your second wind is ready.\r\n");
+  }
+
   switch (GET_POS(ch)) {
   case POS_DEAD:
     send_to_char(ch, "You are DEAD!\r\n");

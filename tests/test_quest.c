@@ -3264,6 +3264,185 @@ static void test_a_second_backstab_follows_the_first(void)
   unequip_char(ch, WEAR_WIELD);
 }
 
+static void test_enhanced_damage_adds_one_and_then_two(void)
+{
+  struct char_data *ch = new_fighter(34);
+  struct char_data *mob = new_opponent();
+  int i, before, dealt, most;
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  SET_SKILL(ch, SKILL_ENHANCED_DAMAGE, 101);
+  for (GET_LEVEL(ch) = 34; GET_LEVEL(ch) <= 35; GET_LEVEL(ch)++) {
+    most = 0;
+    for (i = 0; i < 200; i++) {
+      GET_HIT(mob) = before = 30000;
+      hit(ch, mob, TYPE_UNDEFINED);
+      dealt = before - GET_HIT(mob);
+      most = MAX(most, dealt);
+      /* It adds once, also to a critical hit. */
+      TEST_ASSERT_TRUE(dealt == 0 || dealt == 10 + GET_LEVEL(ch) - 33 || dealt == 20 + GET_LEVEL(ch) - 33);
+    }
+    TEST_ASSERT_TRUE(most > 0);
+  }
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_a_feint_lowers_armor_class_for_two_rounds(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(30);
+  struct char_data *mob = new_opponent();
+  int normal;
+
+  GET_AC(mob) = 200;
+  normal = compute_armor_class(mob);
+  SET_SKILL(ch, SKILL_FEINT, 101);
+  do_feint(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, mob->char_specials.feinted);
+
+  set_fighting(ch, mob);
+  do_feint(ch, nobody, 0, 0);
+  do_feint(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(normal - 4, compute_armor_class(mob));
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(normal - 4, compute_armor_class(mob));
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(normal, compute_armor_class(mob));
+  end_fight(ch, mob);
+}
+
+static void test_a_counter_attack_answers_even_a_miss(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+  int i, before, dealt, answered = 0;
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  SET_SKILL(ch, SKILL_COUNTER_ATTACK, 80);
+  GET_HITROLL(mob) = -100;
+  set_fighting(ch, mob);
+  for (i = 0; i < 3000; i++) {
+    GET_HIT(mob) = before = GET_HIT(ch) = 20000;
+    hit(mob, ch, TYPE_UNDEFINED);
+    dealt = before - GET_HIT(mob);
+    TEST_ASSERT_TRUE(dealt == 0 || dealt == 15);  /* 10 from the weapon. */
+    answered += dealt > 0;
+  }
+  /* 10%, give or take. */
+  TEST_ASSERT_TRUE(answered > 210 && answered < 400);
+
+  /* Nobody counters while dazed. */
+  ch->char_specials.dazed = TRUE;
+  GET_HIT(mob) = 20000;
+  for (i = 0; i < 200; i++)
+    hit(mob, ch, TYPE_UNDEFINED);
+  TEST_ASSERT_EQUAL_INT(20000, GET_HIT(mob));
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_cleave_strikes_the_next_monster_once(void)
+{
+  struct char_data *ch = new_fighter(30);
+  struct char_data *first = new_opponent(), *second = new_opponent(), *third = new_opponent();
+  struct char_data *bystander = new_opponent();
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  SET_SKILL(ch, SKILL_CLEAVE, 101);
+  /* Someone asleep is always hit. */
+  GET_POS(first) = POS_SLEEPING;
+  GET_HIT(first) = 1;
+  set_fighting(second, ch);
+  set_fighting(third, ch);
+  GET_POS(second) = GET_POS(third) = POS_SLEEPING;
+  GET_HIT(second) = GET_HIT(third) = 1;
+  hit(ch, first, TYPE_UNDEFINED);
+  TEST_ASSERT_TRUE(DEAD(first));
+  /* The free attack killed one more, and stopped there. */
+  TEST_ASSERT_EQUAL_INT(1, (DEAD(second) != 0) + (DEAD(third) != 0));
+  TEST_ASSERT_EQUAL_INT(30000, GET_HIT(bystander));
+  if (FIGHTING(ch))
+    stop_fighting(ch);
+  end_fight(second, third);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_execute_needs_a_weak_enemy(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(40);
+  struct char_data *mob = new_opponent();
+  int i, landed = 0;
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  GET_OBJ_VAL(GET_EQ(ch, WEAR_WIELD), 1) = 30;  /* 30 dice, at least 150 damage. */
+  SET_SKILL(ch, SKILL_EXECUTE, 101);
+  GET_MAX_HIT(mob) = 30000;
+  GET_HIT(mob) = 6000;
+  set_fighting(ch, mob);
+  do_execute(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(6000, GET_HIT(mob));
+
+  for (i = 0; i < 20; i++) {
+    GET_HIT(mob) = 5999;
+    do_execute(ch, nobody, 0, 0);
+    if (GET_HIT(mob) < 5999) {
+      /* It is not held to the 100 of other skills. */
+      TEST_ASSERT_TRUE(5999 - GET_HIT(mob) >= 150);
+      landed++;
+    }
+  }
+  TEST_ASSERT_TRUE(landed > 10);
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_second_wind_heals_a_quarter_every_ten_minutes(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(31);
+  struct char_data *mob = new_opponent();
+
+  SET_SKILL(ch, SKILL_SECOND_WIND, 101);
+  GET_MAX_HIT(ch) = 1000;
+  GET_HIT(ch) = 100;
+  do_second_wind(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(100, GET_HIT(ch));  /* Only in a fight. */
+
+  set_fighting(ch, mob);
+  do_second_wind(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(350, GET_HIT(ch));
+  do_second_wind(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(350, GET_HIT(ch));
+
+  GET_LAST_SECOND_WIND(ch) = time(0) - 601;
+  GET_HIT(ch) = 900;
+  do_second_wind(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(ch));
+  end_fight(ch, mob);
+}
+
+static void test_taunt_pulls_a_monster_off_a_friend(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(20);
+  struct char_data *friend = sturdy_player();
+  struct char_data *mob = new_opponent();
+
+  SET_SKILL(ch, SKILL_TAUNT, 101);
+  set_fighting(mob, friend);
+  set_fighting(friend, mob);
+  mob->char_specials.slowed = 2;
+  do_taunt(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(mob));
+  TEST_ASSERT_EQUAL_PTR(mob, FIGHTING(ch));
+  TEST_ASSERT_EQUAL_PTR(mob, FIGHTING(friend));
+  TEST_ASSERT_EQUAL_INT(2, mob->char_specials.slowed);
+  end_fight(ch, mob);
+  stop_fighting(friend);
+}
+
 static void test_no_second_backstab_on_the_dead(void)
 {
   char target[] = "guard";
@@ -5030,6 +5209,13 @@ int main(void)
   RUN_TEST(test_sitting_victims_take_half_as_much_again);
   RUN_TEST(test_whirlwind_strikes_each_monster_once);
   RUN_TEST(test_a_second_backstab_follows_the_first);
+  RUN_TEST(test_enhanced_damage_adds_one_and_then_two);
+  RUN_TEST(test_a_feint_lowers_armor_class_for_two_rounds);
+  RUN_TEST(test_a_counter_attack_answers_even_a_miss);
+  RUN_TEST(test_cleave_strikes_the_next_monster_once);
+  RUN_TEST(test_execute_needs_a_weak_enemy);
+  RUN_TEST(test_second_wind_heals_a_quarter_every_ten_minutes);
+  RUN_TEST(test_taunt_pulls_a_monster_off_a_friend);
   RUN_TEST(test_no_second_backstab_on_the_dead);
   RUN_TEST(test_circle_does_double_damage_in_a_fight);
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);

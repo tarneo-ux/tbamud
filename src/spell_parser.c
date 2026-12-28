@@ -1237,5 +1237,12 @@ void mag_assign_spells(void) {
   skillo(SKILL_ARCANE_LORE, "arcane lore");
   skillo(SKILL_SCRIBE_SCROLL, "scribe scroll");
   skillo(SKILL_DODGE, "dodge");
+  skillo(SKILL_ENHANCED_DAMAGE, "enhanced damage");
+  skillo(SKILL_TAUNT, "taunt");
+  skillo(SKILL_FEINT, "feint");
+  skillo(SKILL_CLEAVE, "cleave");
+  skillo(SKILL_COUNTER_ATTACK, "counter attack");
+  skillo(SKILL_SECOND_WIND, "second wind");
+  skillo(SKILL_EXECUTE, "execute");
 }
 

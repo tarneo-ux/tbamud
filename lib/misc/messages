@@ -383,6 +383,38 @@ $N sends you a look that makes you forget all about circling.
 $n tries to circle behind you, but changes $s mind.
 $n tries to circle behind $N, but changes $s mind.
 
+* counter attack 166
+M
+166
+You strike back at $N, who drops dead!
+$n strikes back at you, and all goes black...
+$n strikes back at $N, who drops dead!
+You strike back at $N, but miss.
+$n strikes back at you, but misses.
+$n strikes back at $N, but misses.
+You strike back at $N!
+$n strikes back at you!
+$n strikes back at $N!
+You strike back at $N, but do no harm.
+$n strikes back at you, but does no harm.
+$n strikes back at $N, but does no harm.
+
+* execute 168
+M
+168
+You put an end to $N with one mighty blow!
+$n puts an end to you with one mighty blow!
+$n puts an end to $N with one mighty blow!
+You raise your arms for a killing blow, but $N gets out of the way!
+$n tries to land a killing blow on you, but you get out of the way!
+$n tries to land a killing blow on $N, who gets out of the way!
+You land a mighty blow on $N, but $E is still standing!
+$n lands a mighty blow on you, but you are still standing!
+$n lands a mighty blow on $N, who is still standing!
+Your mighty blow does nothing to $N.
+$n's mighty blow does nothing to you.
+$n's mighty blow does nothing to $N.
+
 * kick 134
 M
 134

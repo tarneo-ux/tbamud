@@ -995,6 +995,7 @@ struct char_special_data
   ubyte disarmed;   /**< Rounds until a disarmed monster picks its weapon up. */
   struct obj_data *lost_weapon; /**< That weapon. Only compare it: it may be gone. */
   int armed_level_damage; /**< Its level_damage() with that weapon. */
+  ubyte feinted;    /**< Rounds left with a feint's penalty to armor class. */
   ubyte regen_rounds; /**< Rounds left of a regeneration spell. */
   ubyte regen_points; /**< What it heals each round. */
   ubyte poison_rounds; /**< Rounds of damage left from poison. */
@@ -1032,6 +1033,7 @@ struct player_special_data_saved
   time_t   lastmotd;            /**< Last time player read motd */
   time_t   lastnews;            /**< Last time player read news */
   time_t   last_stand;          /**< When a half-orc last survived a felling blow */
+  time_t   last_second_wind;    /**< When a warrior last used their second wind */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
 };
 
