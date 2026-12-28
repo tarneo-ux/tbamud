@@ -87,8 +87,9 @@
 #define ROOM_OLC           14   /**< (R) Modifyable/!compress */
 #define ROOM_BFS_MARK      15   /**< (R) breath-first srch mrk */
 #define ROOM_WORLDMAP      16   /**< World-map style maps here */
+#define ROOM_TRAP          17   /**< Has a trap that scouting shows */
 /** The total number of Room Flags */
-#define NUM_ROOM_FLAGS    17
+#define NUM_ROOM_FLAGS    18
 
 /* Zone info: Used in zone_data.zone_flags */
 #define ZONE_CLOSED       0  /**< Zone is closed - players cannot enter */
@@ -733,6 +734,8 @@ struct obj_data
 
   ubyte poison_hits;  /**< Hits left before the poison on this weapon is gone. */
   ubyte poison_level; /**< Level of whoever put that poison on it. */
+  ubyte sharp_hits;   /**< Hits left before the edge on this weapon is gone. */
+  ubyte sharp_bonus;  /**< Damage that edge adds to each hit. */
 };
 
 /** Instance info for an object that gets saved to disk.

@@ -750,6 +750,92 @@ ACMD(do_study)
   save_char(ch);
 }
 
+/* Write a spell ch knows on a scroll, for its mana and some gold. */
+ACMD(do_scribe)
+{
+  char name[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
+  struct obj_data *scroll;
+  int spellnum, level, mana, gold;
+  size_t len;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_SCRIBE_SCROLL)) {
+    send_to_char(ch, "You don't know how to write a scroll.\r\n");
+    return;
+  }
+  if (FIGHTING(ch)) {
+    send_to_char(ch, "You can't write in the middle of a fight!\r\n");
+    return;
+  }
+
+  /* Take the name with quotes, as cast does, or without. */
+  while (*argument == ' ' || *argument == '\'')
+    argument++;
+  strlcpy(name, argument, sizeof(name));
+  for (len = strlen(name); len > 0 && (name[len - 1] == ' ' || name[len - 1] == '\''); )
+    name[--len] = '\0';
+
+  if (!*name) {
+    send_to_char(ch, "Which spell do you want to write down?\r\n");
+    return;
+  }
+
+  spellnum = find_skill_num(name);
+  if (!spell_in_reach(ch, spellnum) || !GET_SKILL(ch, spellnum)) {
+    send_to_char(ch, "You don't know that spell.\r\n");
+    return;
+  }
+
+  level = SINFO.min_level[(int) GET_CLASS(ch)];
+  mana = mag_manacost(ch, spellnum);
+  gold = level * SCRIBE_COST_PER_LEVEL;
+
+  if (GET_LEVEL(ch) < LVL_IMMORT && GET_MANA(ch) < mana) {
+    send_to_char(ch, "You need %d mana to write that down.\r\n", mana);
+    return;
+  }
+  if (GET_GOLD(ch) < gold) {
+    send_to_char(ch, "You need %d gold coins for the ink and parchment.\r\n", gold);
+    return;
+  }
+  if (IS_CARRYING_N(ch) >= CAN_CARRY_N(ch)) {
+    send_to_char(ch, "Your hands are full.\r\n");
+    return;
+  }
+
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_SCRIBE_SCROLL)) {
+    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+    decrease_gold(ch, gold / 2);
+    send_to_char(ch, "The ink runs, and the scroll is ruined.  You lose %d gold coins.\r\n", gold / 2);
+    act("$n ruins a scroll.", TRUE, ch, 0, 0, TO_ROOM);
+    return;
+  }
+
+  if (!(scroll = read_object(SCRIBED_SCROLL_VNUM, VIRTUAL))) {
+    log("SYSERR: do_scribe() has no object %d to write on.", SCRIBED_SCROLL_VNUM);
+    send_to_char(ch, "You can't find any parchment.\r\n");
+    return;
+  }
+
+  snprintf(buf, sizeof(buf), "scroll %s", skill_name(spellnum));
+  scroll->name = strdup(buf);
+  snprintf(buf, sizeof(buf), "a scroll of %s", skill_name(spellnum));
+  scroll->short_description = strdup(buf);
+  /* The spell is as strong as if the writer cast it. */
+  GET_OBJ_VAL(scroll, 0) = GET_LEVEL(ch);
+  GET_OBJ_VAL(scroll, 1) = spellnum;
+  GET_OBJ_COST(scroll) = gold;
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  decrease_gold(ch, gold);
+  if (GET_LEVEL(ch) < LVL_IMMORT)
+    GET_MANA(ch) -= mana;
+  obj_to_char(scroll, ch);
+  act("You write $p.", FALSE, ch, scroll, 0, TO_CHAR);
+  act("$n writes $p.", TRUE, ch, scroll, 0, TO_ROOM);
+  save_char(ch);
+}
+
 void spell_level(int spell, int chclass, int level) {
   int bad = 0;
 
@@ -1066,5 +1152,9 @@ void mag_assign_spells(void) {
   skillo(SKILL_DISARM, "disarm");
   skillo(SKILL_TREAT_POISON, "treat poison");
   skillo(SKILL_POISON_BLADE, "poison blade");
+  skillo(SKILL_SCOUT, "scout");
+  skillo(SKILL_SHARPEN_BLADE, "sharpen blade");
+  skillo(SKILL_ARCANE_LORE, "arcane lore");
+  skillo(SKILL_SCRIBE_SCROLL, "scribe scroll");
 }
 

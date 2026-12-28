@@ -3145,6 +3145,65 @@ static void test_defenses_need_the_right_gear_and_footing(void)
   TEST_ASSERT_NULL(strstr(debug_text, " for "));
 }
 
+static void test_a_sharpened_blade_does_more_damage_for_fifty_hits(void)
+{
+  static const int bonuses[][2] = { { 14, 1 }, { 15, 2 }, { 24, 2 }, { 25, 3 } };
+  char nobody[] = "";
+  struct char_data *ch, *mob;
+  struct obj_data *weapon;
+  int i, j, before, hits;
+
+  for (i = 0; i < 4; i++) {
+    ch = new_fighter(bonuses[i][0]);
+    mob = new_opponent();
+    weapon = arm(ch, TYPE_BLUDGEON, CRIT_20_X2);
+    SET_SKILL(ch, SKILL_SHARPEN_BLADE, 101);
+    do_sharpen(ch, nobody, 0, 0);
+    TEST_ASSERT_EQUAL_INT(0, weapon->sharp_hits);
+
+    GET_OBJ_VAL(weapon, 3) = TYPE_SLASH - TYPE_HIT;
+    do_sharpen(ch, nobody, 0, 0);
+    TEST_ASSERT_EQUAL_INT(50, weapon->sharp_hits);
+    TEST_ASSERT_EQUAL_INT(bonuses[i][1], weapon->sharp_bonus);
+
+    /* 10d1, twice that for a critical hit, and the edge only once. */
+    for (j = hits = 0; j < 2000 && hits < 50; j++) {
+      before = GET_HIT(mob);
+      hit(ch, mob, TYPE_UNDEFINED);
+      if (GET_HIT(mob) == before)
+        continue;
+      hits++;
+      TEST_ASSERT_EQUAL_INT(bonuses[i][1], (before - GET_HIT(mob)) % 10);
+      TEST_ASSERT_EQUAL_INT(50 - hits, weapon->sharp_hits);
+    }
+    TEST_ASSERT_EQUAL_INT(50, hits);
+    do
+      before = GET_HIT(mob), hit(ch, mob, TYPE_UNDEFINED);
+    while (GET_HIT(mob) == before);
+    TEST_ASSERT_EQUAL_INT(0, (before - GET_HIT(mob)) % 10);
+    end_fight(ch, mob);
+    unequip_char(ch, WEAR_WIELD);
+  }
+}
+
+static void test_a_better_edge_is_not_replaced_by_a_worse_one(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(10);
+  struct obj_data *weapon = arm(ch, TYPE_STAB, CRIT_20_X2);
+
+  SET_SKILL(ch, SKILL_SHARPEN_BLADE, 101);
+  weapon->sharp_hits = 7;
+  weapon->sharp_bonus = 2;
+  do_sharpen(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(7, weapon->sharp_hits);
+  TEST_ASSERT_EQUAL_INT(2, weapon->sharp_bonus);
+  weapon->sharp_bonus = 1;
+  do_sharpen(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(50, weapon->sharp_hits);
+  unequip_char(ch, WEAR_WIELD);
+}
+
 /* Someone with scores that poison can lower, and who never makes a save. */
 static struct char_data *poison_target(int hit)
 {
@@ -4589,6 +4648,8 @@ int main(void)
   RUN_TEST(test_defenses_stop_or_halve_blows);
   RUN_TEST(test_defenses_need_the_right_gear_and_footing);
   RUN_TEST(test_a_disarmed_monster_gets_its_weapon_back);
+  RUN_TEST(test_a_sharpened_blade_does_more_damage_for_fifty_hits);
+  RUN_TEST(test_a_better_edge_is_not_replaced_by_a_worse_one);
   RUN_TEST(test_poison_strength_depends_on_level);
   RUN_TEST(test_each_poison_does_what_it_should);
   RUN_TEST(test_poison_takes_no_score_below_three);

@@ -133,6 +133,10 @@
 #define SKILL_DISARM                154
 #define SKILL_TREAT_POISON          155
 #define SKILL_POISON_BLADE          156
+#define SKILL_SCOUT                 157
+#define SKILL_SHARPEN_BLADE         158
+#define SKILL_ARCANE_LORE           159
+#define SKILL_SCRIBE_SCROLL         160
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -351,6 +355,10 @@ void affect_update(void);
 /* from spell_parser.c */
 ACMD(do_cast);
 ACMD(do_study);
+ACMD(do_scribe);
+/* What do_scribe() writes on: a scroll with no spell of its own. */
+#define SCRIBED_SCROLL_VNUM 72
+#define SCRIBE_COST_PER_LEVEL 25
 void unused_spell(int spl);
 void mag_assign_spells(void);
 

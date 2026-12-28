@@ -169,6 +169,17 @@ static struct obj_data *give_scroll(int first, int second, int third)
   return scroll;
 }
 
+/* The blank scroll that scribing writes on. */
+struct obj_data *read_object(obj_vnum nr, int type)
+{
+  struct obj_data *scroll = give_scroll(-1, -1, -1);
+
+  (void)type;
+  TEST_ASSERT_EQUAL_INT(SCRIBED_SCROLL_VNUM, nr);
+  obj_from_char(scroll);
+  return scroll;
+}
+
 static void study(void)
 {
   char buf[] = "scroll";
@@ -287,7 +298,10 @@ static void test_attack_skill_levels(void)
     { SKILL_SHIELD_BLOCK, CLASS_CLERIC, 8 }, { SKILL_PARRY, CLASS_WARRIOR, 10 },
     { SKILL_DISARM, CLASS_WARRIOR, 20 },
     { SKILL_TREAT_POISON, CLASS_THIEF, 11 }, { SKILL_TREAT_POISON, CLASS_WARRIOR, 13 },
-    { SKILL_POISON_BLADE, CLASS_THIEF, 16 }
+    { SKILL_POISON_BLADE, CLASS_THIEF, 16 },
+    { SKILL_SCOUT, CLASS_THIEF, 7 },
+    { SKILL_SHARPEN_BLADE, CLASS_WARRIOR, 5 }, { SKILL_SHARPEN_BLADE, CLASS_THIEF, 8 },
+    { SKILL_ARCANE_LORE, CLASS_MAGIC_USER, 6 }, { SKILL_SCRIBE_SCROLL, CLASS_MAGIC_USER, 15 }
   };
   size_t i;
 
@@ -296,6 +310,7 @@ static void test_attack_skill_levels(void)
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_FOURTH_ATTACK].min_level[CLASS_THIEF]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SECOND_ATTACK].min_level[CLASS_MAGIC_USER]);
   TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_TREAT_POISON].min_level[CLASS_MAGIC_USER]);
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(LVL_IMMORT, spell_info[SKILL_SCOUT].min_level[CLASS_WARRIOR]);
 }
 
 static void test_sessions_earned_each_level(void)
@@ -397,6 +412,68 @@ static void test_teleport_is_for_the_caster_alone(void)
   TEST_ASSERT_TRUE(IS_SET(spell_info[SPELL_TELEPORT].targets, TAR_SELF_ONLY));
 }
 
+static void scribe(const char *argument)
+{
+  char buf[MAX_INPUT_LENGTH];
+
+  strlcpy(buf, argument, sizeof(buf));
+  do_scribe(&student, buf, 0, 0);
+}
+
+static void test_scribing_writes_a_known_spell_on_a_scroll(void)
+{
+  int level = spell_info[SPELL_FIREBALL].min_level[CLASS_MAGIC_USER];
+
+  student.aff_abils.str = student.aff_abils.dex = 15;
+  SET_SKILL(&student, SKILL_SCRIBE_SCROLL, 101);
+  GET_GOLD(&student) = 10000;
+
+  /* Not a spell the student knows. */
+  scribe(" fireball");
+  TEST_ASSERT_NULL(student.carrying);
+  TEST_ASSERT_EQUAL_INT(10000, GET_GOLD(&student));
+
+  SET_SKILL(&student, SPELL_FIREBALL, 100);
+  scribe(" 'fireball'");
+  TEST_ASSERT_NOT_NULL(student.carrying);
+  TEST_ASSERT_EQUAL_STRING("a scroll of fireball", student.carrying->short_description);
+  TEST_ASSERT_EQUAL_INT(GET_LEVEL(&student), GET_OBJ_VAL(student.carrying, 0));
+  TEST_ASSERT_EQUAL_INT(SPELL_FIREBALL, GET_OBJ_VAL(student.carrying, 1));
+  TEST_ASSERT_EQUAL_INT(10000 - 25 * level, GET_GOLD(&student));
+  TEST_ASSERT_LESS_THAN_INT(1000, GET_MANA(&student));
+
+  /* Whoever gets it can learn the spell from it. */
+  SET_SKILL(&student, SPELL_FIREBALL, 0);
+  study();
+  TEST_ASSERT_GREATER_THAN_INT(0, GET_SKILL(&student, SPELL_FIREBALL));
+  TEST_ASSERT_NULL(student.carrying);
+}
+
+static void test_a_failed_scroll_costs_half_the_gold(void)
+{
+  int level = spell_info[SPELL_FIREBALL].min_level[CLASS_MAGIC_USER];
+
+  student.aff_abils.str = student.aff_abils.dex = 15;
+  SET_SKILL(&student, SPELL_FIREBALL, 100);
+  SET_SKILL(&student, SKILL_SCRIBE_SCROLL, -1);
+  GET_GOLD(&student) = 10000;
+  scribe(" fireball");
+  TEST_ASSERT_NULL(student.carrying);
+  TEST_ASSERT_EQUAL_INT(10000 - 25 * level / 2, GET_GOLD(&student));
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(&student));
+
+  /* Too little gold or mana costs nothing. */
+  SET_SKILL(&student, SKILL_SCRIBE_SCROLL, 101);
+  GET_GOLD(&student) = 25 * level - 1;
+  scribe(" fireball");
+  TEST_ASSERT_EQUAL_INT(25 * level - 1, GET_GOLD(&student));
+  GET_GOLD(&student) = 10000;
+  GET_MANA(&student) = 0;
+  scribe(" fireball");
+  TEST_ASSERT_EQUAL_INT(10000, GET_GOLD(&student));
+  TEST_ASSERT_NULL(student.carrying);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -418,5 +495,7 @@ int main(void)
   RUN_TEST(test_who_gets_the_spells_that_changed_hands);
   RUN_TEST(test_who_gets_the_new_spells);
   RUN_TEST(test_teleport_is_for_the_caster_alone);
+  RUN_TEST(test_scribing_writes_a_known_spell_on_a_scroll);
+  RUN_TEST(test_a_failed_scroll_costs_half_the_gold);
   return UNITY_END();
 }

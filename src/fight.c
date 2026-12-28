@@ -1193,7 +1193,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   struct obj_data *wielded = wielded_weapon(ch);
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
-  int i, num, size, times = 1, mastery = 0, mastery_bonus = 0;
+  int i, num, size, times = 1, mastery = 0, mastery_bonus = 0, sharp_bonus = 0;
   int stab_mult = stab_multiplier(ch, type), defense = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
@@ -1297,18 +1297,22 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     if (stab_mult)
       dam *= stab_mult;
 
-    /* Mastery adds once, however much the rest is multiplied. */
+    /* Mastery and a sharp edge add once, however much the rest is multiplied. */
     dam += mastery_bonus;
+    if (wielded && wielded->sharp_hits) {
+      sharp_bonus = wielded->sharp_bonus;
+      dam += sharp_bonus;
+    }
     if (defense == SKILL_PARRY)
       dam = MAX(1, dam / 2);
 
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d%s: %d]\tn\r\n",
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d%s: %d]\tn\r\n",
+        mastery_bonus, sharp_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
+        mastery_bonus, sharp_bonus, defense == SKILL_PARRY ? ", halved" : "", dam);
     }
 
     landing_critical = times > 1;
@@ -1316,6 +1320,9 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     dam = damage(ch, victim, dam, stab_mult ? type : w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
+    if (sharp_bonus && dam > 0 && wielded_weapon(ch) == wielded &&
+        wielded->sharp_hits && --wielded->sharp_hits == 0)
+      act("The edge you put on $p is worn down.", FALSE, ch, wielded, 0, TO_CHAR);
     if (dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim) &&
         wielded && wielded_weapon(ch) == wielded && wielded->poison_hits)
       poison_with_weapon(ch, victim, wielded);
