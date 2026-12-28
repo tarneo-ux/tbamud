@@ -1371,6 +1371,25 @@ static void test_mage_spells_grow_above_level_30(void)
   TEST_ASSERT_EQUAL_INT(rolled, dealt);
 }
 
+static void test_monsters_can_shrug_off_spell_damage(void)
+{
+  struct char_data *caster = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+  int rolled, dealt;
+
+  spell_info[SPELL_LIGHTNING_BOLT].name = "lightning bolt";
+  GET_CLASS(caster) = CLASS_CLERIC;
+  mob->mob_specials.spell_reduction = 20;
+  dealt = debug_lightning_bolt(caster, mob, 50, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled - rolled * 20 / 100, dealt);
+  TEST_ASSERT_NOT_NULL(strstr(debug_text, "reduced by 20% to "));
+
+  mob->mob_specials.spell_reduction = 0;
+  dealt = debug_lightning_bolt(caster, mob, 50, &rolled);
+  TEST_ASSERT_EQUAL_INT(rolled, dealt);
+  TEST_ASSERT_NULL(strstr(debug_text, "reduced by"));
+}
+
 static void test_debug_mode_numbers_the_hits_of_a_multitarget_spell(void)
 {
   struct char_data *caster = sturdy_player();
@@ -4900,6 +4919,7 @@ int main(void)
   RUN_TEST(test_debug_mode_shows_every_missile);
   RUN_TEST(test_debug_mode_shows_the_save_against_a_spell);
   RUN_TEST(test_mage_spells_grow_above_level_30);
+  RUN_TEST(test_monsters_can_shrug_off_spell_damage);
   RUN_TEST(test_debug_mode_numbers_the_hits_of_a_multitarget_spell);
   RUN_TEST(test_a_spell_attack_is_rolled_and_shown);
   RUN_TEST(test_brief_debug_mode_hides_spell_rolls);

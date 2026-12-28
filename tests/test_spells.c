@@ -512,7 +512,25 @@ static void test_a_racial_spell_never_gets_cheaper(void)
   GET_CLASS(&student) = CLASS_MAGIC_USER;
   TEST_ASSERT_EQUAL_INT(spell_info[spell].mana_max, mag_manacost(&student, spell));
   SET_SKILL(&student, spell, 100);
+  GET_LEVEL(&student) = 30;
   TEST_ASSERT_EQUAL_INT(spell_info[spell].mana_min, mag_manacost(&student, spell));
+}
+
+static void test_mage_spells_get_cheaper_above_level_30(void)
+{
+  int spell = SPELL_INVISIBLE, cost = spell_info[SPELL_INVISIBLE].mana_min;
+
+  GET_RACE(&student) = RACE_HUMAN;
+  GET_CLASS(&student) = CLASS_MAGIC_USER;
+  SET_SKILL(&student, spell, 100);
+  GET_LEVEL(&student) = 30;
+  TEST_ASSERT_EQUAL_INT(cost, mag_manacost(&student, spell));
+  GET_LEVEL(&student) = 35;
+  TEST_ASSERT_EQUAL_INT(cost * 100 / 125, mag_manacost(&student, spell));
+  GET_LEVEL(&student) = 40;
+  TEST_ASSERT_EQUAL_INT(cost * 100 / 150, mag_manacost(&student, spell));
+  GET_LEVEL(&student) = 50;
+  TEST_ASSERT_EQUAL_INT(cost * 100 / 150, mag_manacost(&student, spell));
 }
 
 static void test_a_guildmaster_still_teaches_a_racial_spell(void)
@@ -570,6 +588,7 @@ int main(void)
   RUN_TEST(test_a_failed_scroll_costs_half_the_gold);
   RUN_TEST(test_a_race_gives_any_class_its_spells);
   RUN_TEST(test_a_racial_spell_never_gets_cheaper);
+  RUN_TEST(test_mage_spells_get_cheaper_above_level_30);
   RUN_TEST(test_a_guildmaster_still_teaches_a_racial_spell);
   RUN_TEST(test_a_racial_spell_cannot_be_scribed);
   RUN_TEST(test_no_class_learns_faerie_fire);

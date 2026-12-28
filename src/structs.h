@@ -1048,12 +1048,16 @@ struct player_special_data
   int buildwalk_sector;  /**< Default sector type for buildwalk */
 };
 
+/** The most spell damage a mob can shrug off, in percent. */
+#define MAX_SPELL_REDUCTION 90
+
 /** Special data used by NPCs, not PCs */
 struct mob_special_data
 {
   memory_rec *memory; /**< List of PCs to remember */
   byte attack_type;   /**< The primary attack type (bite, sting, hit, etc.) */
   byte damage_type;   /**< DAMAGE_ type of its attacks without a weapon */
+  byte spell_reduction; /**< Percent taken off the damage of spells that hit it */
   byte default_pos;   /**< Default position (standing, sleeping, etc.) */
   byte damnodice;     /**< The number of dice to roll for damage */
   byte damsizedice;   /**< The size of each die rolled for damage. */

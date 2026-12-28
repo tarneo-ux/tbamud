@@ -39,5 +39,6 @@ int write_mobile_mobprog(mob_vnum mvnum, struct char_data *mob, FILE *fd);
 #define GET_DDESC(mob)	((mob)->player.description)
 #define GET_ATTACK(mob)	((mob)->mob_specials.attack_type)
 #define GET_DAMAGE_TYPE(mob)	((mob)->mob_specials.damage_type)
+#define GET_SPELL_REDUCTION(mob)	((mob)->mob_specials.spell_reduction)
 
 #endif /* _GENMOB_H_ */

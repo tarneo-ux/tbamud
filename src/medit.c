@@ -481,6 +481,7 @@ static void medit_disp_menu(struct descriptor_data *d)
 	  "%sA%s) NPC Flags : %s%s\r\n"
 	  "%sB%s) AFF Flags : %s%s\r\n"
 	  "%sC%s) Dam. Type : %s%s\r\n"
+	  "%sD%s) Spell red.: %s%d%%\r\n"
           "%sS%s) Script    : %s%s\r\n"
           "%sW%s) Copy mob\r\n"
 	  "%sX%s) Delete mob\r\n"
@@ -494,6 +495,7 @@ static void medit_disp_menu(struct descriptor_data *d)
 	  grn, nrm, cyn, flags,
 	  grn, nrm, cyn, flag2,
 	  grn, nrm, yel, damage_types[(int)GET_DAMAGE_TYPE(mob)],
+	  grn, nrm, yel, GET_SPELL_REDUCTION(mob),
           grn, nrm, cyn, OLC_SCRIPT(d) ?"Set.":"Not Set.",
           grn, nrm,
 	  grn, nrm,
@@ -753,6 +755,11 @@ void medit_parse(struct descriptor_data *d, char *arg)
     case 'C':
       OLC_MODE(d) = MEDIT_DAMAGE_TYPE;
       medit_disp_damage_types(d);
+      return;
+    case 'd':
+    case 'D':
+      OLC_MODE(d) = MEDIT_SPELL_REDUCTION;
+      write_to_output(d, "Percent taken off spell damage (0-%d) : ", MAX_SPELL_REDUCTION);
       return;
     case 'w':
     case 'W':
@@ -1150,6 +1157,10 @@ void medit_parse(struct descriptor_data *d, char *arg)
     GET_DAMAGE_TYPE(OLC_MOB(d)) = LIMIT(i, 0, NUM_DAMAGE_TYPES - 1);
     break;
 
+  case MEDIT_SPELL_REDUCTION:
+    GET_SPELL_REDUCTION(OLC_MOB(d)) = LIMIT(i, 0, MAX_SPELL_REDUCTION);
+    break;
+
   case MEDIT_LEVEL:
     GET_LEVEL(OLC_MOB(d)) = LIMIT(i, 1, LVL_IMPL);
     OLC_VAL(d) = TRUE;
@@ -1239,12 +1250,17 @@ void medit_autoroll_stats(struct descriptor_data *d)
   mob_lev = GET_LEVEL(OLC_MOB(d)) = LIMIT(mob_lev, 1, LVL_IMPL);
 
   GET_MOVE(OLC_MOB(d))    = mob_lev*10;          /* hit point bonus (mobs don't use movement points */
+  if (mob_lev > 30)                              /* 5% more a level, up to 50%, for longer fights */
+    GET_MOVE(OLC_MOB(d))  = mob_lev*10 * (100 + 5*MIN(10, mob_lev - 30)) / 100;
   GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
   GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
 
   GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-9  */
-  GET_SDD(OLC_MOB(d))     = MAX(2, mob_lev/6);   /* size of damage dice 2-9 */
+  GET_SDD(OLC_MOB(d))     = LIMIT(mob_lev/6, 2, 5); /* size of damage dice 2-5 */
   GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-9 */
+
+  /* 2% a level above 30, up to 20%: casters win faster than fighters do */
+  GET_SPELL_REDUCTION(OLC_MOB(d)) = 2*LIMIT(mob_lev - 30, 0, 10);
 
   GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);

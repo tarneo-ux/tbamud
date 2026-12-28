@@ -1808,6 +1808,11 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
     mob_proto[i].mob_specials.damage_type = num_arg;
   }
 
+  CASE("SpellReduction") {
+    RANGE(0, MAX_SPELL_REDUCTION);
+    mob_proto[i].mob_specials.spell_reduction = num_arg;
+  }
+
   CASE("Str") {
     RANGE(3, 25);
     mob_proto[i].real_abils.str = num_arg;
