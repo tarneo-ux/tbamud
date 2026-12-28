@@ -933,6 +933,8 @@ struct char_special_data
   byte position; /**< Standing, fighting, sleeping, etc. */
   bool lethal_hit_pending; /**< A lethal hit is still running combat messages. */
   bool death_in_progress; /**< Death processing has started and extraction is still pending. */
+  bool meditating;  /**< Rest is meditation; see IS_MEDITATING(). */
+  time_t bandaged;  /**< When a bandage last healed them; 0 for never. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

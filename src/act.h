@@ -159,6 +159,7 @@ ACMD(do_follow);
 ACMD(do_leave);
 ACMD(do_move);
 ACMD(do_rest);
+ACMD(do_meditate);
 ACMD(do_sit);
 ACMD(do_sleep);
 ACMD(do_stand);

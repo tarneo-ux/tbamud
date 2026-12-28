@@ -250,6 +250,56 @@ static void test_skills_still_take_practice_sessions(void)
   TEST_ASSERT_EQUAL_INT(0, GET_SKILL(&student, SKILL_BASH));
 }
 
+static void test_every_class_practices_skills_up_to_its_own_limit(void)
+{
+  const int limits[][2] = {
+    { CLASS_MAGIC_USER, 75 }, { CLASS_CLERIC, 75 }, { CLASS_THIEF, 85 }, { CLASS_WARRIOR, 80 }
+  };
+  size_t i;
+  int session;
+
+  for (i = 0; i < sizeof(limits) / sizeof(limits[0]); i++) {
+    GET_CLASS(&student) = limits[i][0];
+    GET_PRACTICES(&student) = 10;
+    SET_SKILL(&student, SKILL_BANDAGE, 0);
+
+    at_guild(0, " bandage");
+    TEST_ASSERT_EQUAL_INT(15, GET_SKILL(&student, SKILL_BANDAGE));
+    for (session = 0; session < 9; session++)
+      at_guild(0, " bandage");
+    TEST_ASSERT_EQUAL_INT(limits[i][1], GET_SKILL(&student, SKILL_BANDAGE));
+    /* A session is only used while there is something left to learn. */
+    TEST_ASSERT_EQUAL_INT(10 - (limits[i][1] + 14) / 15, GET_PRACTICES(&student));
+  }
+}
+
+static void test_sessions_earned_each_level(void)
+{
+  student.aff_abils.wis = 18;
+  TEST_ASSERT_EQUAL_INT(5, practices_per_level(&student));
+  student.aff_abils.wis = 8;
+  TEST_ASSERT_EQUAL_INT(2, practices_per_level(&student));
+  GET_CLASS(&student) = CLASS_WARRIOR;
+  TEST_ASSERT_EQUAL_INT(3, practices_per_level(&student));
+  GET_CLASS(&student) = CLASS_THIEF;
+  TEST_ASSERT_EQUAL_INT(3, practices_per_level(&student));
+}
+
+static void test_meditating_doubles_the_mana_of_resting(void)
+{
+  int resting;
+
+  GET_COND(&student, HUNGER) = GET_COND(&student, THIRST) = 24;
+  GET_POS(&student) = POS_RESTING;
+  resting = mana_gain(&student);
+  student.char_specials.meditating = TRUE;
+  TEST_ASSERT_EQUAL_INT(2 * resting, mana_gain(&student));
+
+  /* The mark means nothing once up. */
+  GET_POS(&student) = POS_STANDING;
+  TEST_ASSERT_LESS_THAN_INT(resting, mana_gain(&student));
+}
+
 static void test_studying_a_scroll_teaches_it_and_uses_it_up(void)
 {
   give_scroll(SPELL_FIREBALL, SPELL_BLESS, SPELL_CLONE);
@@ -332,6 +382,9 @@ int main(void)
   RUN_TEST(test_a_known_spell_is_not_charged_for_again);
   RUN_TEST(test_guildmaster_refuses_spells_out_of_reach);
   RUN_TEST(test_skills_still_take_practice_sessions);
+  RUN_TEST(test_every_class_practices_skills_up_to_its_own_limit);
+  RUN_TEST(test_sessions_earned_each_level);
+  RUN_TEST(test_meditating_doubles_the_mana_of_resting);
   RUN_TEST(test_studying_a_scroll_teaches_it_and_uses_it_up);
   RUN_TEST(test_a_scroll_with_nothing_to_teach_is_kept);
   RUN_TEST(test_a_known_spell_never_fails);

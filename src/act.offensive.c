@@ -531,11 +531,18 @@ ACMD(do_kick)
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
 }
 
+/* Seconds before a bandage can heal the same person again. */
+#define BANDAGE_DELAY 60
+
+/* Heals wounds outside a fight. Someone dying is brought back to 0 hit points
+ * first, and that much works at any time. */
 ACMD(do_bandage)
 {
   char arg[MAX_INPUT_LENGTH];
   struct char_data * vict;
   int percent, prob, old_position;
+  bool dying, too_soon;
+  time_t now = time(0);
 
   if (!GET_SKILL(ch, SKILL_BANDAGE))
   {
@@ -555,9 +562,33 @@ ACMD(do_bandage)
     return;
   }
 
-  if (GET_HIT(vict) >= 0) {
-    send_to_char(ch, "You can only bandage someone who is close to death.\r\n");
+  if (DEAD(vict)) {
+    act("$N is beyond your help.", FALSE, ch, 0, vict, TO_CHAR);
     return;
+  }
+
+  dying = GET_HIT(vict) < 0;
+  too_soon = vict->char_specials.bandaged && now < vict->char_specials.bandaged + BANDAGE_DELAY;
+
+  if (!dying) {
+    if (GET_HIT(vict) >= GET_MAX_HIT(vict)) {
+      if (vict == ch)
+        send_to_char(ch, "You have no wounds to bandage.\r\n");
+      else
+        act("$N has no wounds to bandage.", FALSE, ch, 0, vict, TO_CHAR);
+      return;
+    }
+    if (FIGHTING(vict)) {
+      act("You can't bandage $N in the middle of a fight!", FALSE, ch, 0, vict, TO_CHAR);
+      return;
+    }
+    if (too_soon) {
+      if (vict == ch)
+        send_to_char(ch, "Your wounds were bandaged only a moment ago.\r\n");
+      else
+        act("$N was bandaged only a moment ago.", FALSE, ch, 0, vict, TO_CHAR);
+      return;
+    }
   }
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
@@ -567,19 +598,33 @@ ACMD(do_bandage)
 
   if (percent > prob) {
     act("Your attempt to bandage fails.", FALSE, ch, 0, 0, TO_CHAR);
-    act("$n tries to bandage $N, but fails miserably.", TRUE, ch, 
-      0, vict, TO_NOTVICT);
-    damage(vict, vict, 2, TYPE_SUFFERING);
+    if (vict == ch)
+      act("$n tries to bandage $mself, but fails miserably.", TRUE, ch, 0, 0, TO_ROOM);
+    else
+      act("$n tries to bandage $N, but fails miserably.", TRUE, ch,
+        0, vict, TO_NOTVICT);
+    if (dying)
+      damage(vict, vict, 2, TYPE_SUFFERING);
     return;
   }
 
-  act("You successfully bandage $N.", FALSE, ch, 0, vict, TO_CHAR);
-  act("$n bandages $N, who looks a bit better now.", TRUE, ch, 0, 
-    vict, TO_NOTVICT);
-  act("Someone bandages you, and you feel a bit better now.",
-         FALSE, ch, 0, vict, TO_VICT);
+  if (vict == ch) {
+    send_to_char(ch, "You bandage your wounds, and feel a bit better.\r\n");
+    act("$n bandages $s wounds, and looks a bit better now.", TRUE, ch, 0, 0, TO_ROOM);
+  } else {
+    act("You successfully bandage $N.", FALSE, ch, 0, vict, TO_CHAR);
+    act("$n bandages $N, who looks a bit better now.", TRUE, ch, 0,
+      vict, TO_NOTVICT);
+    act("Someone bandages you, and you feel a bit better now.",
+           FALSE, ch, 0, vict, TO_VICT);
+  }
   old_position = GET_POS(vict);
-  GET_HIT(vict) = 0;
+  if (dying)
+    GET_HIT(vict) = 0;
+  if (!too_soon) {
+    GET_HIT(vict) = MIN(GET_MAX_HIT(vict), GET_HIT(vict) + dice(1, 8) + GET_LEVEL(ch));
+    vict->char_specials.bandaged = now;
+  }
   update_pos(vict);
   check_rescue_on_recovery(ch, vict, old_position);
 }

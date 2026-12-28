@@ -445,6 +445,7 @@ void char_from_room(struct char_data *ch)
   if (FIGHTING(ch) != NULL)
     stop_fighting(ch);
 
+  ch->char_specials.meditating = FALSE;
   char_from_furniture(ch);
 
   if (GET_EQ(ch, WEAR_LIGHT) != NULL)

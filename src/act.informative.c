@@ -975,7 +975,7 @@ ACMD(do_score)
     send_to_char(ch, "You are sleeping.\r\n");
     break;
   case POS_RESTING:
-    send_to_char(ch, "You are resting.\r\n");
+    send_to_char(ch, "You are %s.\r\n", IS_MEDITATING(ch) ? "meditating" : "resting");
     break;
   case POS_SITTING:
     if (!SITTING(ch))
