@@ -468,6 +468,13 @@ int faerie_fire_penalty(int level)
   return MAX(2, MIN(5, 2 + (level - 2) * 3 / (LVL_IMMORT - 3)));
 }
 
+/* How much armor class the armor spell adds. It is faerie fire in reverse, so the
+ * two cancel out when their casters are the same level. */
+int armor_spell_bonus(int level)
+{
+  return faerie_fire_penalty(level);
+}
+
 /* How many missiles a magic missile cast at the given level fires: two, and one
  * more at levels 6, 11, 16 and 21. */
 int magic_missile_count(int level)
@@ -782,9 +789,15 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_ARMOR:
     af[0].location = APPLY_AC;
-    af[0].modifier = 20;
+    af[0].modifier = 10 * armor_spell_bonus(level);
     af[0].duration = 24;
     accum_duration = TRUE;
+
+    /* Casting it again adds time. The better bonus stays, and the two never add
+     * up. */
+    for (old = victim->affected; old; old = old->next)
+      if (old->spell == SPELL_ARMOR && old->location == APPLY_AC)
+        af[0].modifier = MAX(af[0].modifier, old->modifier);
     to_vict = "You feel someone protecting you.";
     break;
 

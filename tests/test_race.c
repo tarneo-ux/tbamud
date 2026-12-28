@@ -573,6 +573,48 @@ void test_faerie_fire_lowers_armor_and_does_not_add_up(void)
     stop_fighting(&mob);
 }
 
+void test_armor_mirrors_faerie_fire(void)
+{
+    int level;
+
+    for (level = 1; level <= LVL_IMPL; level++) {
+        place_mob();
+        mag_affects(level, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+        TEST_ASSERT_EQUAL_INT(200 + 10 * faerie_fire_penalty(level), GET_AC(&mob));
+        mag_affects(level, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
+        TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
+        affect_from_char(&mob, SPELL_FAERIE_FIRE);
+        affect_from_char(&mob, SPELL_ARMOR);
+        TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
+        if (FIGHTING(&mob))
+            stop_fighting(&mob);
+    }
+}
+
+void test_armor_keeps_the_better_bonus_and_does_not_add_up(void)
+{
+    place_mob();
+    mag_affects(30, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(250, GET_AC(&mob));
+
+    /* A weaker cast adds time and takes nothing away. */
+    mag_affects(1, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(250, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_INT(48, mob.affected->duration);
+    TEST_ASSERT_NULL(mob.affected->next);
+    affect_from_char(&mob, SPELL_ARMOR);
+    TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
+
+    /* A stronger one replaces a weaker one. */
+    mag_affects(1, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(220, GET_AC(&mob));
+    mag_affects(12, &ch, &mob, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(230, GET_AC(&mob));
+    TEST_ASSERT_NULL(mob.affected->next);
+    affect_from_char(&mob, SPELL_ARMOR);
+    TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
+}
+
 void test_strength_does_not_add_up(void)
 {
     place_mob();
@@ -735,6 +777,8 @@ int main(void)
     RUN_TEST(test_each_kind_learns_its_spells);
     RUN_TEST(test_faerie_fire_penalty_grows_to_the_last_level);
     RUN_TEST(test_faerie_fire_lowers_armor_and_does_not_add_up);
+    RUN_TEST(test_armor_mirrors_faerie_fire);
+    RUN_TEST(test_armor_keeps_the_better_bonus_and_does_not_add_up);
     RUN_TEST(test_faerie_fire_shows_the_target);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
