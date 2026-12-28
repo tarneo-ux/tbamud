@@ -3,8 +3,8 @@ An Ancient Path through the dense forest~
    This path appears to be very old, and well travelled.  It amazes you that
 you have never noticed it was here before.  That is until you look back and
 realize that the clay road is completely invisible to you from here.  To the
-east, the path continues.  It appears that the western opening you entered
-through is now impassible.  You are here whether you like it or not....
+east, the path continues.  The gap between the trees that you came in by is to
+the south.
 ~
 250 0 0 0 0 3
 D1
@@ -12,11 +12,16 @@ An Ancient Path through the dense forest
 ~
 ~
 0 0 25001
+D2
+Clay Road
+~
+~
+0 0 12066
 E
 credits info~
    Builder      :
    Zone         : 250 Dragonspyre
-   Player Level : 28-30
+   Player Level : 31-33
    Rooms        : 100
    Mobs         : 10
    Objects      : 22
@@ -742,7 +747,7 @@ D1
 Walking through DragonSpyre
 ~
 door oaken~
-2 25002 25003
+2 25002 25038
 D3
 Walking through DragonSpyre
 ~
@@ -757,11 +762,16 @@ oaken door.  There is a ladder leading up here.  "Dragons aren't THAT scary.
 "
 ~
 250 8 0 0 0 0
-D0
+D3
 Walking through DragonSpyre
 ~
 door oaken~
 2 25002 25037
+D4
+Walking through DragonSpyre
+~
+~
+0 0 25043
 S
 #25039
 Walking through DragonSpyre~
@@ -836,6 +846,11 @@ body, and burns the skin from the muscle, then the muscle from the bone.  You
 have never experienced this much pain in your entire life.
 ~
 250 131597 0 0 0 0
+D3
+Walking through DragonSpyre
+~
+~
+0 0 25041
 S
 T 25000
 #25043
@@ -851,6 +866,11 @@ Walking through DragonSpyre
 ~
 door~
 2 25002 25041
+D5
+Walking through DragonSpyre
+~
+~
+0 0 25038
 S
 #25044
 Walking through DragonSpyre~
@@ -1630,7 +1650,7 @@ D0
 Walking through DragonSpyre
 ~
 ~
-0 0 25082
+0 0 25081
 S
 #25083
 Walking through DragonSpyre~
@@ -1793,7 +1813,7 @@ D1
 Walking through DragonSpyre
 ~
 door~
-2 25005 25087
+2 25005 25089
 S
 #25091
 Walking through DragonSpyre~

@@ -1718,9 +1718,14 @@ S
 #12066
 Clay Road~
    You travel upon an East-West road wide enough for 30 men to march
-abreast.
+abreast.  An old path, almost hidden by the trees, leads north.
 ~
 120 8 0 0 0 1
+D0
+An old path leads into a dense forest.
+~
+~
+0 -1 25000
 D1
 ~
 ~
