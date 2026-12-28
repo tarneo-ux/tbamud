@@ -482,7 +482,7 @@ void test_each_kind_learns_its_spells(void)
     check_spell(RACE_HALF_ORC, SPELL_SENSE_LIFE, 20);
     check_spell(RACE_HILL_DWARF, SPELL_DETECT_POISON, 5);
     check_spell(RACE_HILL_DWARF, SPELL_REMOVE_POISON, 15);
-    check_spell(RACE_MOUNTAIN_DWARF, SPELL_ARMOR, 5);
+    check_spell(RACE_MOUNTAIN_DWARF, SPELL_DETECT_INVIS, 5);
     check_spell(RACE_MOUNTAIN_DWARF, SPELL_STRENGTH, 12);
     check_spell(RACE_LIGHTFOOT_HALFLING, SPELL_INVISIBLE, 8);
     check_spell(RACE_LIGHTFOOT_HALFLING, SPELL_WORD_OF_RECALL, 15);
@@ -517,17 +517,17 @@ void test_each_kind_learns_its_spells(void)
 
 void test_faerie_fire_penalty_grows_to_the_last_level(void)
 {
-    static const int first_level[] = { 2, 6, 9, 13, 16, 20, 23, 27, 30 };
+    static const int first_level[] = { 2, 12, 21, 30 };
     int i;
 
     TEST_ASSERT_EQUAL_INT(2, faerie_fire_penalty(1));
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < 4; i++) {
         TEST_ASSERT_EQUAL_INT(i + 2, faerie_fire_penalty(first_level[i]));
         if (i)
             TEST_ASSERT_EQUAL_INT(i + 1, faerie_fire_penalty(first_level[i] - 1));
     }
-    TEST_ASSERT_EQUAL_INT(10, faerie_fire_penalty(LVL_IMMORT - 1));
-    TEST_ASSERT_EQUAL_INT(10, faerie_fire_penalty(LVL_IMPL));
+    TEST_ASSERT_EQUAL_INT(5, faerie_fire_penalty(LVL_IMMORT - 1));
+    TEST_ASSERT_EQUAL_INT(5, faerie_fire_penalty(LVL_IMPL));
 }
 
 /* A monster in the room with ch, for spells to land on. */
@@ -554,23 +554,49 @@ void test_faerie_fire_lowers_armor_and_does_not_add_up(void)
     become(RACE_DROW);
     mag_affects(16, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
     TEST_ASSERT_TRUE(AFF_FLAGGED(&mob, AFF_OUTLINED));
-    TEST_ASSERT_EQUAL_INT(140, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_INT(170, GET_AC(&mob));
     TEST_ASSERT_EQUAL_PTR(&ch, FIGHTING(&mob));
 
     /* A weaker cast starts the time over and keeps the deeper penalty. */
     mob.affected->duration = 1;
     mag_affects(2, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
-    TEST_ASSERT_EQUAL_INT(140, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_INT(170, GET_AC(&mob));
     TEST_ASSERT_EQUAL_INT(2, mob.affected->duration);
     TEST_ASSERT_NULL(mob.affected->next);
 
     mag_affects(30, &ch, &mob, SPELL_FAERIE_FIRE, SAVING_WILL);
-    TEST_ASSERT_EQUAL_INT(100, GET_AC(&mob));
+    TEST_ASSERT_EQUAL_INT(150, GET_AC(&mob));
 
     affect_from_char(&mob, SPELL_FAERIE_FIRE);
     TEST_ASSERT_EQUAL_INT(200, GET_AC(&mob));
     TEST_ASSERT_FALSE(AFF_FLAGGED(&mob, AFF_OUTLINED));
     stop_fighting(&mob);
+}
+
+void test_strength_does_not_add_up(void)
+{
+    place_mob();
+    mob.real_abils.str = mob.aff_abils.str = 12;
+    mag_affects(10, &ch, &mob, SPELL_STRENGTH, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(13, GET_STR(&mob));
+
+    /* A second cast only starts the time over. */
+    mob.affected->duration = 1;
+    mag_affects(10, &ch, &mob, SPELL_STRENGTH, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(13, GET_STR(&mob));
+    TEST_ASSERT_EQUAL_INT(GET_LEVEL(&ch) / 2 + 4, mob.affected->duration);
+    TEST_ASSERT_NULL(mob.affected->next);
+
+    /* A stronger one replaces it, and a weaker one takes nothing away. */
+    mag_affects(19, &ch, &mob, SPELL_STRENGTH, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(14, GET_STR(&mob));
+    mob.affected->duration = 90;
+    mag_affects(10, &ch, &mob, SPELL_STRENGTH, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(14, GET_STR(&mob));
+    TEST_ASSERT_EQUAL_INT(90, mob.affected->duration);
+
+    affect_from_char(&mob, SPELL_STRENGTH);
+    TEST_ASSERT_EQUAL_INT(12, GET_STR(&mob));
 }
 
 static bool sees(struct char_data *who, struct char_data *whom)
@@ -710,6 +736,7 @@ int main(void)
     RUN_TEST(test_faerie_fire_penalty_grows_to_the_last_level);
     RUN_TEST(test_faerie_fire_lowers_armor_and_does_not_add_up);
     RUN_TEST(test_faerie_fire_shows_the_target);
+    RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
     return UNITY_END();
 }

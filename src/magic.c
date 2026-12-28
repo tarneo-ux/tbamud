@@ -462,10 +462,10 @@ static int mag_materials(struct char_data *ch, IDXTYPE item0,
 
 
 /* How much armor class faerie fire takes away: 2 when drow learn it at level 2,
- * and 10 at the last mortal level, whatever that is. */
+ * and 5 at the last mortal level, whatever that is. */
 int faerie_fire_penalty(int level)
 {
-  return MAX(2, MIN(10, 2 + (level - 2) * 8 / (LVL_IMMORT - 3)));
+  return MAX(2, MIN(5, 2 + (level - 2) * 3 / (LVL_IMMORT - 3)));
 }
 
 /* How many missiles a magic missile cast at the given level fires: two, and one
@@ -618,7 +618,10 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
       roll = one_roll(3, 6, 3);
     break;
   case SPELL_SHOCKING_GRASP:
-    roll = one_roll(5, 6, 5);
+    if (IS_MAGIC_USER(ch))
+      roll = one_roll(5, 6, 5);
+    else
+      roll = one_roll(3, 6, 3);
     break;
   case SPELL_LIGHTNING_BOLT:
     if (IS_MAGIC_USER(ch))
@@ -997,14 +1000,21 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     break;
 
   case SPELL_STRENGTH:
-    if (GET_ADD(victim) == 100)
+    if (GET_ADD(victim) == 100 && !affected_by_spell(victim, SPELL_STRENGTH))
       return;
 
     af[0].location = APPLY_STR;
     af[0].duration = (GET_LEVEL(ch) / 2) + 4;
     af[0].modifier = 1 + (level > 18);
-    accum_duration = TRUE;
-    accum_affect = TRUE;
+
+    /* Casting it again starts the time over. A weaker cast takes nothing away
+     * from a stronger one, and the two never add up. */
+    for (old = victim->affected; old; old = old->next)
+      if (old->spell == SPELL_STRENGTH) {
+        af[0].duration = MAX(af[0].duration, old->duration);
+        af[0].modifier = MAX(af[0].modifier, MIN(old->modifier, 2));
+      }
+    affect_from_char(victim, SPELL_STRENGTH);
     to_vict = "You feel stronger!";
     break;
 

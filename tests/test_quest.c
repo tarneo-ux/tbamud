@@ -1234,7 +1234,10 @@ static void test_missiles_and_shocking_grasp_cannot_be_resisted(void)
 
   assert_damage_without_save(caster, 1, SPELL_MAGIC_MISSILE, 4, 10);
   assert_damage_without_save(caster, 21, SPELL_MAGIC_MISSILE, 12, 30);
+  GET_CLASS(caster) = CLASS_MAGIC_USER;
   assert_damage_without_save(caster, 7, SPELL_SHOCKING_GRASP, 10, 35);
+  GET_CLASS(caster) = CLASS_WARRIOR;
+  assert_damage_without_save(caster, 10, SPELL_SHOCKING_GRASP, 6, 21);
 }
 
 static void test_magic_missile_gains_a_missile_every_five_levels(void)
