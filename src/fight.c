@@ -232,6 +232,7 @@ void stop_fighting(struct char_data *ch)
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
   ch->char_specials.dazed = FALSE;
+  ch->char_specials.slowed = 0;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
   clear_pet_combat_if_idle(opponent);
@@ -914,6 +915,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (wound < dam) {
     if (dam < shield)
       send_to_char(victim, "Your shield absorbs %d damage, and can take %d more.\r\n", dam, shield - dam);
+    else if (shield_affect(victim))
+      send_to_char(victim, "Your shield absorbs %d damage, and can take no more.\r\n", dam - wound);
     else {
       send_to_char(victim, "Your shield absorbs %d damage and shatters!\r\n", dam - wound);
       act("The shield around $n shatters!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1304,6 +1307,50 @@ static int meet_blow(struct char_data *ch, struct char_data *victim)
   return 0;
 }
 
+/* Whether a blow can still be answered. */
+static bool can_answer(struct char_data *victim, struct char_data *attacker)
+{
+  return attacker != victim && !DEAD(victim) && !DEAD(attacker) &&
+    IN_ROOM(victim) == IN_ROOM(attacker);
+}
+
+/* Attacker has landed a blow on victim. An elemental shield and spirit guardians
+ * hurt the attacker for it. This may kill the attacker. */
+void answer_blow(struct char_data *victim, struct char_data *attacker)
+{
+  struct affected_type *shield;
+  int level = GET_LEVEL(victim), spellnum;
+
+  if (!can_answer(victim, attacker))
+    return;
+
+  shield = shield_affect(victim);
+  if (shield && is_elemental_shield(shield->spell)) {
+    /* Damage can set off scripts, which may end the spell. */
+    spellnum = shield->spell;
+    if (damage(victim, attacker, dice(1, 6) + level / 5, spellnum) > 0 && can_answer(victim, attacker)) {
+      if (spellnum == SPELL_ICE_SHIELD && rand_number(1, 100) <= 12) {
+        act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_CHAR);
+        act("The cold slows you down!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
+        act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_NOTVICT);
+        attacker->char_specials.slowed = SLOWED_ROUNDS;
+      } else if (spellnum == SPELL_STORM_SHIELD && FIGHTING(attacker) && !attacker->char_specials.dazed &&
+          rand_number(1, 100) <= 15 &&
+          !saving_throw(victim, attacker, SAVING_FORT, spell_save_dc(victim, level), -4)) {
+        act("The shock leaves $N dazed!", FALSE, victim, 0, attacker, TO_CHAR);
+        act("The shock leaves you dazed!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
+        act("The shock leaves $N dazed!", FALSE, victim, 0, attacker, TO_NOTVICT);
+        attacker->char_specials.dazed = TRUE;
+      }
+    }
+  }
+
+  /* The guardians hold back while something worn gives a sanctuary. */
+  if (can_answer(victim, attacker) && affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS) &&
+      !AFF_FLAGGED(victim, AFF_SANCTUARY))
+    damage(victim, attacker, dice(1, 8) + level / 10, SPELL_SPIRIT_GUARDIANS);
+}
+
 /* One attack. The penalty comes off the attack roll. Only a round's extra
  * attacks have one, and those do not set off fight and hit percentage triggers,
  * which run once a round. */
@@ -1318,6 +1365,9 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
   /* Check that the attacker and victim exist */
   if (!ch || !victim) return;
+
+  /* Someone whose last attack was answered with a killing blow. */
+  if (DEAD(ch)) return;
 
   /* check if the character has a fight trigger */
   if (!penalty)
@@ -1452,6 +1502,9 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   /* check if the victim has a hitprcnt trigger */
   if (!penalty)
     hitprcnt_mtrigger(victim);
+
+  if (dam > 0)
+    answer_blow(victim, ch);
 }
 
 void hit(struct char_data *ch, struct char_data *victim, int type)
@@ -1578,6 +1631,7 @@ static void poison_everyone(void)
 void perform_violence(void)
 {
   struct char_data *ch, *tch, *victim;
+  bool slowed;
 
   bleed();
   poison_everyone();
@@ -1644,8 +1698,12 @@ void perform_violence(void)
     }
 
     victim = FIGHTING(ch);
+    slowed = ch->char_specials.slowed > 0;
+    if (slowed)
+      ch->char_specials.slowed--;
     hit(ch, victim, TYPE_UNDEFINED);
-    extra_attacks(ch, victim);
+    if (!slowed)
+      extra_attacks(ch, victim);
     if (MOB_FLAGGED(ch, MOB_SPEC) && GET_MOB_SPEC(ch) && !MOB_FLAGGED(ch, MOB_NOTDEADYET)) {
       char actbuf[MAX_INPUT_LENGTH] = "";
       (GET_MOB_SPEC(ch)) (ch, ch, 0, actbuf);

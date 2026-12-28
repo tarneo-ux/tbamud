@@ -387,6 +387,7 @@ ACMD(do_bash)
       WAIT_STATE(vict, PULSE_VIOLENCE);
       if (IN_ROOM(ch) == IN_ROOM(vict) && GET_POS(vict) > POS_STUNNED)
         GET_POS(vict) = POS_SITTING;
+      answer_blow(vict, ch);
     }
   }
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
@@ -694,8 +695,8 @@ ACMD(do_kick)
 
   if (percent > prob) {
     damage(ch, vict, 0, SKILL_KICK);
-  } else
-    damage(ch, vict, GET_LEVEL(ch) / 2, SKILL_KICK);
+  } else if (damage(ch, vict, GET_LEVEL(ch) / 2, SKILL_KICK) > 0)
+    answer_blow(vict, ch);
 
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
 }

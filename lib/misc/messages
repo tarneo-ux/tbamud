@@ -95,6 +95,70 @@ Your holy fire parts around $N and leaves $M untouched.
 $n's holy fire parts around you and leaves you untouched.
 $n's holy fire parts around $N and leaves $M untouched.
 
+* fire shield 63
+M
+63
+Your flames burn $N to death!
+$n's flames burn you to death!
+$n's flames burn $N to death!
+Your flames miss $N.
+$n's flames miss you.
+$n's flames miss $N.
+Your flames burn $N!
+$n's flames burn you!
+$n's flames burn $N!
+Your flames do not hurt $N.
+$n's flames do not hurt you.
+$n's flames do not hurt $N.
+
+* ice shield 64
+M
+64
+Your jagged ice freezes $N to death!
+$n's jagged ice freezes you to death!
+$n's jagged ice freezes $N to death!
+Your jagged ice misses $N.
+$n's jagged ice misses you.
+$n's jagged ice misses $N.
+Your jagged ice freezes $N!
+$n's jagged ice freezes you!
+$n's jagged ice freezes $N!
+Your jagged ice does not hurt $N.
+$n's jagged ice does not hurt you.
+$n's jagged ice does not hurt $N.
+
+* storm shield 65
+M
+65
+Your storm strikes $N dead with a bolt of lightning!
+$n's storm strikes you dead with a bolt of lightning!
+$n's storm strikes $N dead with a bolt of lightning!
+Your storm misses $N.
+$n's storm misses you.
+$n's storm misses $N.
+Your storm jolts $N with lightning!
+$n's storm jolts you with lightning!
+$n's storm jolts $N with lightning!
+Your storm does not hurt $N.
+$n's storm does not hurt you.
+$n's storm does not hurt $N.
+
+* spirit guardians 66
+M
+66
+Your spirit guardians strike $N down!
+$n's spirit guardians strike you down!
+$n's spirit guardians strike $N down!
+Your spirit guardians miss $N.
+$n's spirit guardians miss you.
+$n's spirit guardians miss $N.
+Your spirit guardians tear at $N with holy light!
+$n's spirit guardians tear at you with holy light!
+$n's spirit guardians tear at $N with holy light!
+Your spirit guardians do not hurt $N.
+$n's spirit guardians do not hurt you.
+$n's spirit guardians do not hurt $N.
+
 * chain lightning 58
 M
 58

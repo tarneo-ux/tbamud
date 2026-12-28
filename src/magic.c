@@ -515,16 +515,19 @@ int spell_damage_type(int spellnum)
   case SPELL_SCORCHING_RAY:
   case SPELL_FLAME_STRIKE:
   case SPELL_FIRE_BREATH:
+  case SPELL_FIRE_SHIELD:
     return DAMAGE_FIRE;
   case SPELL_CHILL_TOUCH:
   case SPELL_ICE_STORM:
   case SPELL_FROST_BREATH:
+  case SPELL_ICE_SHIELD:
     return DAMAGE_COLD;
   case SPELL_SHOCKING_GRASP:
   case SPELL_LIGHTNING_BOLT:
   case SPELL_CALL_LIGHTNING:
   case SPELL_CHAIN_LIGHTNING:
   case SPELL_LIGHTNING_BREATH:
+  case SPELL_STORM_SHIELD:
     return DAMAGE_LIGHTNING;
   case SPELL_POISON:
   case SPELL_POISON_BREATH:
@@ -532,6 +535,8 @@ int spell_damage_type(int spellnum)
   case SPELL_ENERGY_DRAIN:
   case SPELL_HARM:
     return DAMAGE_DEATH;
+  case SPELL_SPIRIT_GUARDIANS:
+    return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
 }
@@ -798,11 +803,22 @@ int mag_damage(int level, struct char_data *ch, struct char_data *victim,
 static const struct {
   int spellnum;
   int base_mana;  /* What it costs, besides one mana for each level. */
-  int percent;    /* Hit points it gives, as a percentage of that mana. */
+  int base_points; /* Its hit points: this and the level, ... */
+  int percent;    /* ... times this percentage. */
+  const char *to_char, *to_room;
 } shields[] = {
-  { SPELL_LESSER_MANA_SHIELD,  10, 100 },
-  { SPELL_MANA_SHIELD,         20, 150 },
-  { SPELL_GREATER_MANA_SHIELD, 50, 200 }
+  { SPELL_LESSER_MANA_SHIELD,  10, 10, 100,
+    "A shimmering shield surrounds you.", "A shimmering shield surrounds $n." },
+  { SPELL_MANA_SHIELD,         20, 20, 150,
+    "A shimmering shield surrounds you.", "A shimmering shield surrounds $n." },
+  { SPELL_GREATER_MANA_SHIELD, 50, 50, 200,
+    "A shimmering shield surrounds you.", "A shimmering shield surrounds $n." },
+  { SPELL_FIRE_SHIELD,         10, 10, 75,
+    "Flames leap up around you.", "Flames leap up around $n." },
+  { SPELL_ICE_SHIELD,          20, 10, 75,
+    "Jagged ice forms around you.", "Jagged ice forms around $n." },
+  { SPELL_STORM_SHIELD,        25, 10, 75,
+    "A crackling storm whirls up around you.", "A crackling storm whirls up around $n." }
 };
 #define NUM_SHIELDS  ((int) (sizeof(shields) / sizeof(shields[0])))
 #define SHIELD_HOURS 8
@@ -822,6 +838,14 @@ bool is_shield_spell(int spellnum)
   return find_shield(spellnum) >= 0;
 }
 
+/* A shield that also hurts whoever lands a blow. That goes on until the spell
+ * ends, even with no hit points left. */
+bool is_elemental_shield(int spellnum)
+{
+  return spellnum == SPELL_FIRE_SHIELD || spellnum == SPELL_ICE_SHIELD ||
+    spellnum == SPELL_STORM_SHIELD;
+}
+
 /* The mana a shield costs someone of the given level. */
 int shield_mana(int spellnum, int level)
 {
@@ -835,7 +859,7 @@ int shield_strength(int spellnum, int level)
 {
   int i = find_shield(spellnum);
 
-  return i < 0 ? 0 : shield_mana(spellnum, level) * shields[i].percent / 100;
+  return i < 0 ? 0 : (shields[i].base_points + level) * shields[i].percent / 100;
 }
 
 /* The shield on ch, or NULL. Its modifier is the temporary hit points left. */
@@ -857,7 +881,7 @@ int shield_points(struct char_data *ch)
 }
 
 /* Let ch's shield take what it can of dam. Returns the damage it lets through.
- * A shield with nothing left is gone. */
+ * A mana shield with nothing left is gone. */
 int shield_absorb(struct char_data *ch, int dam)
 {
   struct affected_type *af = shield_affect(ch);
@@ -868,7 +892,7 @@ int shield_absorb(struct char_data *ch, int dam)
 
   absorbed = MIN(dam, af->modifier);
   af->modifier -= absorbed;
-  if (af->modifier <= 0)
+  if (af->modifier <= 0 && !is_elemental_shield(af->spell))
     affect_remove(ch, af);
   return dam - absorbed;
 }
@@ -877,6 +901,7 @@ int shield_absorb(struct char_data *ch, int dam)
 static void raise_shield(struct char_data *ch, int spellnum, int level)
 {
   struct affected_type af, *old;
+  int i = find_shield(spellnum);
 
   while ((old = shield_affect(ch)))
     affect_remove(ch, old);
@@ -887,8 +912,8 @@ static void raise_shield(struct char_data *ch, int spellnum, int level)
   af.modifier = shield_strength(spellnum, level);
   affect_to_char(ch, &af);
 
-  send_to_char(ch, "A shimmering shield surrounds you. It will absorb %d damage.\r\n", af.modifier);
-  act("A shimmering shield surrounds $n.", TRUE, ch, 0, 0, TO_ROOM);
+  send_to_char(ch, "%s Your shield will absorb %d damage.\r\n", shields[i].to_char, af.modifier);
+  act(shields[i].to_room, TRUE, ch, 0, 0, TO_ROOM);
 }
 
 /* Every spell that does an affect comes through here.  This determines the
@@ -1119,7 +1144,30 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel invulnerable!";
     break;
 
+  case SPELL_SPIRIT_GUARDIANS:
+    if (victim != ch) {
+      send_to_char(ch, "The spirits will only guard the one who calls them.\r\n");
+      return;
+    }
+    /* Nobody has guardians and a sanctuary at once. One from an item stays. */
+    affect_from_char(victim, SPELL_SANCTUARY);
+    if (AFF_FLAGGED(victim, AFF_SANCTUARY)) {
+      send_to_char(ch, "The spirits cannot reach you through your sanctuary.\r\n");
+      return;
+    }
+    /* It changes no flag or score, so the loop below would skip it. */
+    af[0].duration = 4;
+    affect_join(victim, &af[0], TRUE, FALSE, FALSE, FALSE);
+    accum_duration = TRUE;
+    to_vict = "Spirits rise up and circle around you.";
+    to_room = "Spirits rise up and circle around $n.";
+    break;
+
   case SPELL_SANCTUARY:
+    if (affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS)) {
+      affect_from_char(victim, SPELL_SPIRIT_GUARDIANS);
+      send_to_char(victim, "Your spirit guardians make way for the sanctuary.\r\n");
+    }
     af[0].duration = 4;
     SET_BIT_AR(af[0].bitvector, AFF_SANCTUARY);
 
@@ -1155,6 +1203,9 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_LESSER_MANA_SHIELD:
   case SPELL_MANA_SHIELD:
   case SPELL_GREATER_MANA_SHIELD:
+  case SPELL_FIRE_SHIELD:
+  case SPELL_ICE_SHIELD:
+  case SPELL_STORM_SHIELD:
     /* A scroll can be pointed at someone else. */
     if (victim != ch)
       send_to_char(ch, "That spell can only protect the one who casts it.\r\n");

@@ -104,8 +104,12 @@
 #define SPELL_LESSER_MANA_SHIELD     60
 #define SPELL_MANA_SHIELD            61
 #define SPELL_GREATER_MANA_SHIELD    62
+#define SPELL_FIRE_SHIELD            63
+#define SPELL_ICE_SHIELD             64
+#define SPELL_STORM_SHIELD           65
+#define SPELL_SPIRIT_GUARDIANS       66
 /** Total Number of defined spells */
-#define NUM_SPELLS                   62
+#define NUM_SPELLS                   66
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -287,6 +291,7 @@ int shield_strength(int spellnum, int level);
 struct affected_type *shield_affect(struct char_data *ch);
 int shield_points(struct char_data *ch);
 int shield_absorb(struct char_data *ch, int dam);
+bool is_elemental_shield(int spellnum);
 int mag_manacost(struct char_data *ch, int spellnum);
 int faerie_fire_penalty(int level);
 int armor_spell_bonus(int level);

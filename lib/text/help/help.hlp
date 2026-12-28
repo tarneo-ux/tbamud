@@ -29,9 +29,9 @@ Example: @RTSTAT 19, 20@n
    Cause amount points of damage to victim. The amount can be negative, to 
 create a healing effect. This requires an actor to damage, so if it is a random
 trigger you must define actor.
-   The type is fire, cold, lightning, poison or death. Add it when the damage is
-one of those, so that a victim who resists it takes half. Leave it out for
-anything else.
+   The type is fire, cold, lightning, poison, death or holy. Add it when the
+damage is one of those, so that a victim who resists it takes half. Leave it
+out for anything else.
 
 %damage% %actor% -20          - cause 20 points of healing 
 %damage% %actor% 20           - cause 20 points damage
@@ -2777,16 +2777,18 @@ Level       : Mage level 2.
 This spell will let you see the magical aura surrounding magical
 objects.
 #0
-DAMAGE-TYPES DAMAGETYPES DAMAGE-TYPE FIRE-DAMAGE COLD-DAMAGE LIGHTNING-DAMAGE POISON-DAMAGE DEATH-DAMAGE
+DAMAGE-TYPES DAMAGETYPES DAMAGE-TYPE FIRE-DAMAGE COLD-DAMAGE LIGHTNING-DAMAGE POISON-DAMAGE DEATH-DAMAGE HOLY-DAMAGE
 
 Some damage has a type.  A character who resists a type takes half damage from
 it.
 
-  Fire        burning hands, scorching ray, fireball, flame strike
-  Cold        chill touch, ice storm
-  Lightning   shocking grasp, lightning bolt, call lightning, chain lightning
+  Fire        burning hands, scorching ray, fireball, flame strike, fire shield
+  Cold        chill touch, ice storm, ice shield
+  Lightning   shocking grasp, lightning bolt, call lightning, chain lightning,
+              storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
   Death       energy drain, harm
+  Holy        spirit guardians
 
 A few monsters hurt with a type too, such as a burning zombie, a frost demon or
 a wraith.  That goes for their own attacks, not for a weapon they carry.
@@ -5502,6 +5504,7 @@ claws and bites. Use one of the others for a creature made of fire, a freezing
 touch and so on. A character who resists that type takes half damage.
  0) none                 2) cold                 4) poison
  1) fire                 3) lightning            5) death
+ 6) holy
 
    It counts only while the mobile fights without a weapon, and not for its
 kicks, bashes or spells.
@@ -8857,7 +8860,55 @@ hit points, it also shows the shield, as in 85H 60S.
 Casting takes a round, like any other spell, so the best time to raise a shield
 is before the fight.
 
-See also: ARMOR, PROMPT, SPELLS
+See also: ARMOR, FIRE-SHIELD, PROMPT, SPELLS
+#0
+FIRE-SHIELD ICE-SHIELD STORM-SHIELD ELEMENTAL-SHIELDS
+
+Usage       : cast 'fire shield'
+              cast 'ice shield'
+              cast 'storm shield'
+Accumulative: No.  A new shield replaces the old one.
+Duration    : 8 hours
+Level       : Mage level 23 (fire), 27 (ice) and 32 (storm).
+
+An elemental shield absorbs less damage than a mana shield, but it hurts every
+enemy who lands a blow on you.  That goes on until the spell ends, even when the
+shield can absorb no more.  You can only protect yourself.
+
+  Spell          Mana          Also
+  fire shield    10 + level    nothing
+  ice shield     20 + level    12% chance to slow the attacker for 2 rounds
+  storm shield   25 + level    15% chance to daze the attacker for a round
+
+Each of them absorbs three quarters of (10 + level) damage.  Each blow that
+lands costs the attacker 1d6 damage plus a fifth of your level, as fire, cold or
+lightning damage.  A blow counts even if the shield absorbs all of it.  Misses
+and spells do not count.
+
+Someone who is slowed gets no extra attacks.  Someone who is dazed cannot attack
+at all, but a Fortitude save at -4 prevents it.
+
+You can have only one shield, so an elemental shield replaces a mana shield and
+the other way around.
+
+See also: DAMAGE-TYPES, MANA-SHIELD, SAVING-THROWS, SPELLS
+#0
+SPIRIT-GUARDIANS GUARDIANS
+
+Usage       : cast 'spirit guardians'
+Accumulative: Yes (Duration)
+Duration    : 4 hours
+Level       : Cleric level 24.
+
+Spirits circle around you.  Every enemy who lands a blow on you takes 1d8 damage
+plus a tenth of your level, as holy damage.  Misses and spells do not count.
+You can only call the spirits for yourself.
+
+You cannot have spirit guardians and a sanctuary at the same time.  Casting one
+ends the other, whoever casts it.  If something you wear gives you a sanctuary,
+the spirits cannot reach you.
+
+See also: DAMAGE-TYPES, SANCTUARY, SPELLS
 #0
 SANCTUARY
 
@@ -8869,7 +8920,9 @@ Level       : Cleric level 15.
 When protected by sanctuary you will only receive 1/2 the normal damage
 caused by a particular blow.
 
-See also: ARMOR, BLESS
+A sanctuary ends spirit guardians.  You cannot have both.
+
+See also: ARMOR, BLESS, SPIRIT-GUARDIANS
 #0
 SAVEALL AUTOSAVE SAVE-ALL REDIT-SAVE ZSAVE
 
@@ -9866,7 +9919,8 @@ SPELLS
 52) identify             53) fly                  54) darkness             
 55) scorching ray        56) ice storm            57) flame strike         
 58) chain lightning      59) faerie fire          60) lesser mana shield   
-61) mana shield          62) greater mana shield    
+61) mana shield          62) greater mana shield  63) fire shield          
+64) ice shield           65) storm shield         66) spirit guardians     
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -9901,11 +9955,13 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Mana Shield         20   |   Call Lightning      15   |
 | Teleport            21   |   Heal                16   |
 | Fly                 22   |   Sense Life          18   |
-| Chain Lightning     24   |   Harm                19   |
-| Enchant Weapon      26   |   Group Recall        20   |
-| Clone               30   |   Flame Strike        21   |
-| Greater Mana Shield 35   |   Group Heal          22   |
-|                          |   Remove Curse        26   |
+| Fire Shield         23   |   Harm                19   |
+| Chain Lightning     24   |   Group Recall        20   |
+| Enchant Weapon      26   |   Flame Strike        21   |
+| Ice Shield          27   |   Group Heal          22   |
+| Clone               30   |   Spirit Guardians    24   |
+| Storm Shield        32   |   Remove Curse        26   |
+| Greater Mana Shield 35   |                            |
 ----------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS
@@ -11861,7 +11917,7 @@ Variables:
 %damdealt%   - the damage about to be applied.
 %attacktype% - the skill or spell being used. UNDEFINED for an ordinary
                weapon hit, which has no skill behind it.
-%damagetype% - none, fire, cold, lightning, poison or death.
+%damagetype% - none, fire, cold, lightning, poison, death or holy.
  
 The value this trigger returns IS the damage the mobile takes:
  

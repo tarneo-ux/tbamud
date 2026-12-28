@@ -291,6 +291,21 @@ static void look_at_char(struct char_data *i, struct char_data *ch)
   }
 }
 
+/* Show ch what will hurt anyone who hits i. */
+static void show_guard(struct char_data *i, struct char_data *ch)
+{
+  struct affected_type *shield = shield_affect(i);
+
+  if (shield && shield->spell == SPELL_FIRE_SHIELD)
+    act("...$e is wreathed in flames!", FALSE, i, 0, ch, TO_VICT);
+  if (shield && shield->spell == SPELL_ICE_SHIELD)
+    act("...$e is encased in jagged ice!", FALSE, i, 0, ch, TO_VICT);
+  if (shield && shield->spell == SPELL_STORM_SHIELD)
+    act("...$e is surrounded by a crackling storm!", FALSE, i, 0, ch, TO_VICT);
+  if (affected_by_spell(i, SPELL_SPIRIT_GUARDIANS))
+    act("...$e is circled by guardian spirits!", FALSE, i, 0, ch, TO_VICT);
+}
+
 static void list_one_char(struct char_data *i, struct char_data *ch)
 {
   struct obj_data *furniture;
@@ -344,6 +359,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
       act("...$e glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
     if (AFF_FLAGGED(i, AFF_OUTLINED))
       act("...$e is outlined in pale light!", FALSE, i, 0, ch, TO_VICT);
+    show_guard(i, ch);
     if (AFF_FLAGGED(i, AFF_BLIND) && GET_LEVEL(i) < LVL_IMMORT)
       act("...$e is groping around blindly!", FALSE, i, 0, ch, TO_VICT);
 
@@ -404,6 +420,7 @@ static void list_one_char(struct char_data *i, struct char_data *ch)
     act("...$e glows with a bright light!", FALSE, i, 0, ch, TO_VICT);
   if (AFF_FLAGGED(i, AFF_OUTLINED))
     act("...$e is outlined in pale light!", FALSE, i, 0, ch, TO_VICT);
+  show_guard(i, ch);
 }
 
 static void list_char_to_char(struct char_data *list, struct char_data *ch)
