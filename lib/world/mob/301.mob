@@ -598,7 +598,7 @@ The clock ghost flits about randomly here.
    The ghost resembles the late Grant Hall.  It seems to be somewhat
 transparent though.
 ~
-14 0 0 0 20 0 0 0 -100 E
+524302 0 0 0 20 0 0 0 -100 E
 15 15 1 3d3+150 2d2+2
 150 22500
 8 8 0
@@ -610,7 +610,7 @@ An ethereal wraith-like shape is here.
 ~
    This ghostly creature is gray in color and has an amorphous shape.
 ~
-10 0 0 0 16 0 0 0 -400 E
+524298 0 0 0 16 0 0 0 -400 E
 15 15 1 3d3+150 2d2+2
 150 22500
 8 8 0

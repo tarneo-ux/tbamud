@@ -383,6 +383,54 @@ $N sends you a look that makes you forget all about circling.
 $n tries to circle behind you, but changes $s mind.
 $n tries to circle behind $N, but changes $s mind.
 
+* disintegrate 74
+M
+74
+Your thin green ray strikes $N, who crumbles to dust!
+$n's thin green ray strikes you, and you crumble to dust!
+$n's thin green ray strikes $N, who crumbles to dust!
+Your thin green ray shoots past $N.
+$n's thin green ray shoots past you.
+$n's thin green ray shoots past $N.
+Your thin green ray eats away at $N!
+$n's thin green ray eats away at you!
+$n's thin green ray eats away at $N!
+Your thin green ray does nothing to $N.
+$n's thin green ray does nothing to you.
+$n's thin green ray does nothing to $N.
+
+* holy word 75
+M
+75
+Your holy word strikes $N dead!
+$n's holy word strikes you dead!
+$n's holy word strikes $N dead!
+$N does not heed your holy word.
+You do not heed $n's holy word.
+$N does not heed $n's holy word.
+Your holy word sears $N!
+$n's holy word sears you!
+$n's holy word sears $N!
+Your holy word does nothing to $N.
+$n's holy word does nothing to you.
+$n's holy word does nothing to $N.
+
+* turn undead 174
+M
+174
+Holy light burns $N to ashes!
+$n's holy light burns you to ashes!
+$n's holy light burns $N to ashes!
+$N shrugs off your holy light.
+You shrug off $n's holy light.
+$N shrugs off $n's holy light.
+$N stands $S ground, and holy light burns $M!
+You stand your ground, and $n's holy light burns you!
+$N stands $S ground, and $n's holy light burns $M!
+Your holy light does nothing to $N.
+$n's holy light does nothing to you.
+$n's holy light does nothing to $N.
+
 * counter attack 166
 M
 166

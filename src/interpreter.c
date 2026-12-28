@@ -334,6 +334,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "treat"    , "tre"     , POS_STANDING, do_treat    , 1, 0 },
   { "trick"    , "tri"     , POS_FIGHTING, do_trick    , 1, 0 },
   { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
+  { "turn"     , "tur"     , POS_FIGHTING, do_turn     , 1, 0 },
   { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
   { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
   { "tcopy"    , "tcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_TRIGEDIT },

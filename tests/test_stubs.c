@@ -354,6 +354,7 @@ STUB_ACMD(do_feint)
 STUB_ACMD(do_second_wind)
 STUB_ACMD(do_taunt)
 STUB_ACMD(do_trick)
+STUB_ACMD(do_turn)
 STUB_ACMD(do_vanish)
 STUB_ACMD(do_poison)
 STUB_ACMD(do_sharpen)
@@ -735,6 +736,9 @@ __attribute__((weak)) int shield_points(struct char_data *ch)
     (void)ch;
     return 0;
 }
+
+__attribute__((weak)) int mirror_images(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) bool image_takes_blow(struct char_data *ch) { (void)ch; return FALSE; }
 
 __attribute__((weak)) int shield_absorb(struct char_data *ch, int dam)
 {

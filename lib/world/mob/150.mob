@@ -33,7 +33,7 @@ You hear a frightening wail, and see a horrible ghost approaching.
 ~
    The ghost is almost translucent, and looks really SCARY!
 ~
-254014 0 0 0 524304 0 0 0 -700 E
+778302 0 0 0 524304 0 0 0 -700 E
 15 15 1 3d3+150 2d2+2
 150 22500
 8 8 0
@@ -410,7 +410,7 @@ A zombie is shambling over some corpses here, moving quite silently.
 Townsbridge who has been brought to an undead life by a fuelling desire for
 revenge.
 ~
-172090 0 0 0 524368 0 0 0 0 E
+696378 0 0 0 524368 0 0 0 0 E
 11 17 3 2d2+110 1d2+1
 110 12100
 8 8 0
@@ -424,7 +424,7 @@ A skeleton is moving about with a loud clatter here, climbing over corpses.
 Townsbridge who has been brought to an undead life by a fuelling desire for
 revenge.
 ~
-172090 0 0 0 80 0 0 0 0 E
+696378 0 0 0 80 0 0 0 0 E
 10 17 4 2d2+100 1d2+1
 100 10000
 8 8 0

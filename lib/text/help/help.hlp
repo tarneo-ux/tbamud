@@ -2076,10 +2076,6 @@ blessing and healing, though it is possible to learn more violent spells.
 
 You learn each spell once, from a guildmaster, a scroll or a book.
 
-Above level 30 your damage spells grow stronger by 3.5% with each level, so at
-level 50 they do 70% more damage.  The spells of your class also cost
-less mana with each level, down to two thirds of the usual cost at level 40.
-
 See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
 skills.
 
@@ -2793,12 +2789,12 @@ it.
               storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
   Death       energy drain, harm
-  Holy        spirit guardians
+  Holy        spirit guardians, holy word, turn undead
 
 A few monsters hurt with a type too, such as a burning zombie, a frost demon or
 a wraith.  That goes for their own attacks, not for a weapon they carry.
 
-Weapons, skills and all other spells have no type.
+Weapons, other skills and all other spells have no type.
 
 The spell protection from elements halves fire, cold and lightning damage.
 
@@ -5335,6 +5331,11 @@ control the nature, and can therefore not bless and such.
 
 You learn each spell once, from a guildmaster, a scroll or a book.
 
+Above level 30 your damage spells grow stronger by 3.5% with each level, so at
+level 50 they do 70% more damage.  Your spells also cost less mana
+with each level, down to two thirds of the usual cost at level 40, except for
+shields and mirror image.
+
 See @RHELP SPELLS@n for a list of spells available, and @RHELP SKILLS@n for your
 skills.
 
@@ -5716,7 +5717,8 @@ L) NPC Flags : @cISNPC@n
 16) NOBASH     Mob cannot be bashed.
 17) NOBLIND    Mob cannot be blinded.
 18) NOKILL     Mob cannot be attacked.
-19) NOTDEADYET Mob being extracted. CAN NOT BE SET.
+19) UNDEAD     Mob is undead, so clerics can turn it. @RHELP TURN-UNDEAD@n.
+20) NOTDEADYET Mob being extracted. CAN NOT BE SET.
 
 See also: MEDIT-AFF-FLAGS
 
@@ -6992,7 +6994,7 @@ Examples:
 
 See also: CHARM
 #0
-ORDINAL-DIRECTIONS NORTHWEST NORTHEAST SOUTHWEST SOUTHEAST NW SW SE NE STATLIST GEDIT TRUST MOUNTS RIDE TAME PARALYZE PARALYSE HASTE BLOCKING IGNORE COOK CAMPFIRES HORSES IMC LINKLOAD INTERMUD
+ORDINAL-DIRECTIONS NORTHWEST NORTHEAST SOUTHWEST SOUTHEAST NW SW SE NE STATLIST GEDIT TRUST MOUNTS RIDE TAME PARALYZE PARALYSE BLOCKING IGNORE COOK CAMPFIRES HORSES IMC LINKLOAD INTERMUD
 
    Not implemented.
 
@@ -7830,7 +7832,7 @@ Level       : Cleric level 8.
 
 The meaning of this spell is not yet fully defined.
 #0
-PURGE DESTROY SACRIFICE UNLOAD DELETE-MOBILE DISINTEGRATE DECOMPOSE CLEANUP 
+PURGE DESTROY SACRIFICE UNLOAD DELETE-MOBILE DECOMPOSE CLEANUP 
 
 Usage: purge [target]
 
@@ -8899,7 +8901,86 @@ at all, but a Fortitude save at -4 prevents it.
 You can have only one shield, so an elemental shield replaces a mana shield and
 the other way around.
 
-See also: DAMAGE-TYPES, MANA-SHIELD, SAVING-THROWS, SPELLS
+See also: DAMAGE-TYPES, MANA-SHIELD, MIRROR-IMAGE, SAVING-THROWS, SPELLS
+#0
+MIRROR-IMAGE MIRROR-IMAGES MIRRORIMAGE
+
+Usage       : cast 'mirror image'
+Accumulative: No.  New images replace the old ones.
+Duration    : 8 hours, or until the last image bursts
+Level       : Mage level 18.
+
+Copies of you appear around you, and move as you do.  There are 2 of them, 3
+from level 30 and 4 from level 42.  You can only copy yourself.
+
+A blow that would land may strike a copy instead, which does you no harm but
+bursts the copy.  Each copy is as likely to be struck as you are, so with 3
+copies that happens to 3 blows in 4.  Spells always find the real you.
+
+SCORE shows how many copies are left.  Mirror image counts as a shield, so it
+replaces a mana shield or an elemental shield, and the other way around.
+
+See also: FIRE-SHIELD, MANA-SHIELD, SPELLS
+#0
+SLOW
+
+Usage       : cast 'slow' [victim]
+Accumulative: No.  Casting it again starts the time over.
+Duration    : 5 rounds
+Level       : Mage level 26.
+Save        : Will prevents it.
+
+The victim gets no extra attacks for 5 rounds.  A monster has a second attack
+from level 15, so slowing a weaker one does little.  The spell also ends when
+the fight does.
+
+See also: EXTRA-ATTACKS, HASTE, ICE-SHIELD, SPELLS
+#0
+HASTE
+
+Usage       : cast 'haste' [victim]
+Accumulative: Yes (Duration)
+Duration    : 2 hours
+Level       : Mage level 34.
+
+You or a friend in the same room gets one more attack each round, at -5 to hit.
+It comes on top of any other extra attacks.  Someone who is slowed loses it
+until the slowness ends.
+
+See also: EXTRA-ATTACKS, SLOW, SPELLS
+#0
+DISINTEGRATE
+
+Usage       : cast 'disintegrate' [victim]
+Accumulative: -
+Duration    : Instantaneous
+Level       : Mage level 42.
+Save        : Fortitude for half damage.
+Damage      : 20d6, and more with your level.  No spell does more than 100.
+Damage type : None, so nobody resists it by race or with a spell.
+
+A thin green ray eats away at one victim.
+
+See also: CHAIN-LIGHTNING, SPELLS
+#0
+HOLY-WORD HOLYWORD
+
+Usage       : cast 'holy word'
+Accumulative: -
+Duration    : Instantaneous
+Level       : Cleric level 44.
+Save        : Will for half damage.
+Damage      : 10d8 to each monster.
+Damage type : Holy.
+
+Your word sears every monster in the room.  Those that are 5 or more levels
+below you also lose their next round, whether they save or not.  Players, their
+pets and monsters that nobody may attack are safe.
+
+WARNING: This spell hits every monster in the room, even the ones that are not
+fighting you.  All of them will attack you, so look around before you cast it!
+
+See also: FLAME-STRIKE, TURN-UNDEAD
 #0
 SPIRIT-GUARDIANS GUARDIANS
 
@@ -9703,7 +9784,7 @@ SKILLS
 | Bandage        8   | Bludgeoning    6   | Backstab       3   | Slashing       4   |
 | Evade         12   | Shield block   8   | Steal          4   | Piercing       4   |
 | Scribe scroll 15   | Second attack 16   | Hide           5   | Bludgeoning    4   |
-|                    |                    | Track          6   | Sharpen blade  5   |
+| Arcane focus  31   | Turn undead   28   | Track          6   | Sharpen blade  5   |
 |                    |                    | Circle         7   | Second attack  6   |
 |                    |                    | Scout          7   | Bandage        7   |
 |                    |                    | Dodge          8   | Track          9   |
@@ -9734,7 +9815,7 @@ See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
 BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
 SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL, ENHANCED-DAMAGE, TAUNT,
 FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE, DIRTY-TRICK,
-CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING
+CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING, ARCANE-FOCUS, TURN-UNDEAD
 
 #0
 SKILLSET SETSKILL
@@ -9986,6 +10067,8 @@ SPELLS
 64) ice shield           65) storm shield         66) spirit guardians     
 67) greater sanctuary    68) lesser regeneration  69) greater regeneration 
 70) protection from elements
+71) mirror image         72) slow                 73) haste                
+74) disintegrate         75) holy word            
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -10015,21 +10098,22 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Poison              14   |   Darkness            12   |
 | Fireball            15   |   Waterwalk           13   |
 | Charm Person        16   |   Dispel Evil         14   |
-| Ice Storm           19   |   Dispel Good         14   |
-| Identify            20   |   Sanctuary           15   |
-| Mana Shield         20   |   Call Lightning      15   |
-| Teleport            21   |   Heal                16   |
-| Fly                 22   |   Sense Life          18   |
-| Fire Shield         23   |   Lesser Regen.       18   |
-| Chain Lightning     24   |   Harm                19   |
-| Enchant Weapon      26   |   Group Recall        20   |
-| Ice Shield          27   |   Flame Strike        21   |
-| Clone               30   |   Group Heal          22   |
-| Storm Shield        32   |   Spirit Guardians    24   |
-| Greater Mana Shield 35   |   Prot. from Elements 25   |
-|                          |   Remove Curse        26   |
-|                          |   Greater Sanctuary   35   |
-|                          |   Greater Regen.      38   |
+| Mirror Image        18   |   Dispel Good         14   |
+| Ice Storm           19   |   Sanctuary           15   |
+| Identify            20   |   Call Lightning      15   |
+| Mana Shield         20   |   Heal                16   |
+| Teleport            21   |   Sense Life          18   |
+| Fly                 22   |   Lesser Regen.       18   |
+| Fire Shield         23   |   Harm                19   |
+| Chain Lightning     24   |   Group Recall        20   |
+| Enchant Weapon      26   |   Flame Strike        21   |
+| Slow                26   |   Group Heal          22   |
+| Ice Shield          27   |   Spirit Guardians    24   |
+| Clone               30   |   Prot. from Elements 25   |
+| Storm Shield        32   |   Remove Curse        26   |
+| Haste               34   |   Greater Sanctuary   35   |
+| Greater Mana Shield 35   |   Greater Regen.      38   |
+| Disintegrate        42   |   Holy Word           44   |
 ----------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS
@@ -13688,6 +13772,29 @@ you can try again.
 Thieves learn vanish at level 35.
 
 See also: BACKSTAB, HIDE, FLEE, SKILLS, PRACTICE
+#0
+TURN-UNDEAD TURNUNDEAD
+
+Usage: turn [monster]
+
+Command one of the undead to leave.  If it fails a Will save, it flees.  If it
+saves, or has nowhere to go, it takes 2d8 holy damage plus your level.
+
+Without a name you turn whoever you are fighting.  You can also start a fight
+with it.  Whether it works or not, you can't type another command for 3 rounds.
+
+Clerics learn turn undead at level 28.
+
+See also: HOLY-WORD, SAVING-THROWS, SKILLS, PRACTICE
+#0
+ARCANE-FOCUS ARCANEFOCUS
+
+This skill works by itself.  Each round of a fight, you recover mana equal to a
+fifth of your level.
+
+Magic users learn arcane focus at level 31.
+
+See also: MEDITATION, SKILLS, PRACTICE
 #0
 COUNTER-ATTACK COUNTERATTACK
 

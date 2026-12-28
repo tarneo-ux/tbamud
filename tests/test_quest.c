@@ -1160,8 +1160,16 @@ static void test_flame_strike_does_its_damage(void)
   assert_cast_damage(cast_area, SPELL_FLAME_STRIKE, 8, 64);
 }
 
+static void test_holy_word_does_its_damage(void)
+{
+  assert_cast_damage(cast_area, SPELL_HOLY_WORD, 10, 80);
+}
+
 static void test_the_new_spells_have_the_right_saves(void)
 {
+  TEST_ASSERT_EQUAL_INT(SAVING_FORT, spell_save_type(SPELL_DISINTEGRATE));
+  TEST_ASSERT_EQUAL_INT(SAVING_WILL, spell_save_type(SPELL_HOLY_WORD));
+  TEST_ASSERT_EQUAL_INT(SAVING_WILL, spell_save_type(SPELL_SLOW));
   TEST_ASSERT_EQUAL_INT(SAVING_NONE, spell_save_type(SPELL_SCORCHING_RAY));
   TEST_ASSERT_EQUAL_INT(SAVING_NONE, spell_save_type(SPELL_ICE_STORM));
   TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_FLAME_STRIKE));
@@ -4667,6 +4675,215 @@ static void test_a_same_room_teleport_keeps_a_former_pet_in_its_fight(void)
   assert_not_cleared(holder);
 }
 
+static void test_mirror_images_take_blows_and_burst(void)
+{
+  struct char_data *ch = new_fighter(42);
+  struct char_data *mob = new_opponent();
+  int i, blow, struck[4] = { 0 };
+
+  TEST_ASSERT_EQUAL_INT(2, mirror_image_count(18));
+  TEST_ASSERT_EQUAL_INT(3, mirror_image_count(30));
+  TEST_ASSERT_EQUAL_INT(4, mirror_image_count(42));
+
+  for (i = 0; i < 2000; i++) {
+    affect_from_char(ch, SPELL_MIRROR_IMAGE);
+    mag_affects(30, ch, ch, SPELL_MIRROR_IMAGE, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(3, mirror_images(ch));
+    for (blow = 0; blow < 3 && image_takes_blow(ch); blow++)
+      TEST_ASSERT_EQUAL_INT(2 - blow, mirror_images(ch));
+    struck[blow]++;
+  }
+  /* 3 of 4 blows, then 2 of 3, then 1 of 2. */
+  TEST_ASSERT_TRUE(struck[0] > 400 && struck[0] < 600);
+  TEST_ASSERT_TRUE(struck[3] > 400 && struck[3] < 600);
+
+  /* A blow that strikes an image does no damage, and one that does not, does. */
+  GET_HITROLL(mob) = 100;
+  arm(mob, TYPE_SLASH, CRIT_20_X2);
+  for (i = 0; i < 200; i++) {
+    int images, before = GET_HIT(ch) = 30000;
+
+    if (!mirror_images(ch))
+      mag_affects(42, ch, ch, SPELL_MIRROR_IMAGE, SAVING_WILL);
+    images = mirror_images(ch);
+    hit(mob, ch, TYPE_UNDEFINED);
+    if (mirror_images(ch) < images)
+      TEST_ASSERT_EQUAL_INT(before, GET_HIT(ch));
+  }
+  end_fight(ch, mob);
+
+  /* Spells are not fooled. */
+  affect_from_char(ch, SPELL_MIRROR_IMAGE);
+  mag_affects(42, ch, ch, SPELL_MIRROR_IMAGE, SAVING_WILL);
+  TEST_ASSERT_EQUAL_INT(0, shield_points(ch));
+  TEST_ASSERT_EQUAL_INT(50, damage(mob, ch, 50, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(4, mirror_images(ch));
+  end_fight(ch, mob);
+  affect_from_char(ch, SPELL_MIRROR_IMAGE);
+  unequip_char(mob, WEAR_WIELD);
+}
+
+static void test_mirror_images_and_shields_replace_each_other(void)
+{
+  struct char_data *ch = new_fighter(42);
+
+  mag_affects(42, ch, ch, SPELL_FIRE_SHIELD, SAVING_WILL);
+  mag_affects(42, ch, ch, SPELL_MIRROR_IMAGE, SAVING_WILL);
+  TEST_ASSERT_FALSE(affected_by_spell(ch, SPELL_FIRE_SHIELD));
+  TEST_ASSERT_EQUAL_INT(4, mirror_images(ch));
+  mag_affects(42, ch, ch, SPELL_MANA_SHIELD, SAVING_WILL);
+  TEST_ASSERT_EQUAL_INT(0, mirror_images(ch));
+  TEST_ASSERT_GREATER_THAN_INT(0, shield_points(ch));
+  affect_from_char(ch, SPELL_MANA_SHIELD);
+}
+
+static void test_slow_stops_extra_attacks_for_five_rounds(void)
+{
+  struct char_data *ch = new_fighter(26);
+  struct char_data *mob = new_opponent();
+  int round;
+
+  GET_LEVEL(mob) = 20;
+  GET_SAVE(mob, SAVING_WILL) = 100;
+  do
+    mag_affects(26, ch, mob, SPELL_SLOW, SAVING_WILL);
+  while (mob->char_specials.slowed);
+  /* Even a spell that failed starts the fight. */
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(mob));
+
+  GET_SAVE(mob, SAVING_WILL) = -100;
+  while (!mob->char_specials.slowed)
+    mag_affects(26, ch, mob, SPELL_SLOW, SAVING_WILL);
+  for (round = 1; round <= 6; round++) {
+    read_debug_text(mob, NRM);
+    perform_violence();
+    stop_reading_debug_text();
+    TEST_ASSERT_EQUAL_INT(round <= 5 ? 1 : 2, times_in_debug_text("[You roll "));
+  }
+  end_fight(ch, mob);
+}
+
+static void test_haste_adds_an_attack_at_minus_five(void)
+{
+  struct char_data *ch = new_fighter(34);
+  struct char_data *mob = new_opponent();
+
+  GET_HITROLL(ch) = 50;
+  mag_affects(34, ch, ch, SPELL_HASTE, SAVING_WILL);
+  TEST_ASSERT_TRUE(affected_by_spell(ch, SPELL_HASTE));
+  set_fighting(ch, mob);
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(2, times_in_debug_text("[You roll "));
+  {
+    int first = attack_bonus(ch);
+    char wanted[32];
+
+    snprintf(wanted, sizeof(wanted), "%+d = ", first - 5);
+    TEST_ASSERT_NOT_NULL(strstr(debug_text, wanted));
+  }
+
+  /* Slowness takes it away. */
+  ch->char_specials.slowed = 1;
+  read_debug_text(ch, NRM);
+  perform_violence();
+  stop_reading_debug_text();
+  TEST_ASSERT_EQUAL_INT(1, times_in_debug_text("[You roll "));
+  end_fight(ch, mob);
+  affect_from_char(ch, SPELL_HASTE);
+}
+
+static void test_arcane_focus_recovers_mana_in_a_fight(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+
+  GET_MAX_MANA(ch) = 100;
+  GET_MANA(ch) = 0;
+  SET_SKILL(ch, SKILL_ARCANE_FOCUS, 101);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(0, GET_MANA(ch));
+  set_fighting(ch, mob);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(10, GET_MANA(ch));
+  GET_MANA(ch) = 95;
+  perform_violence();
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(100, GET_MANA(ch));
+  end_fight(ch, mob);
+}
+
+static void test_disintegrate_does_at_most_100(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+  int i, dam, most = 0;
+
+  GET_CLASS(ch) = CLASS_MAGIC_USER;
+  for (i = 0; i < 300; i++) {
+    dam = mag_damage(50, ch, mob, SPELL_DISINTEGRATE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam >= 34 && dam <= 100);
+    most = MAX(most, dam);
+  }
+  TEST_ASSERT_EQUAL_INT(100, most);
+  end_fight(ch, mob);
+}
+
+static void test_holy_word_dazes_weaker_monsters(void)
+{
+  struct char_data *ch = new_fighter(44);
+  struct char_data *weak = new_opponent(), *strong = new_opponent();
+
+  GET_LEVEL(weak) = 39;
+  GET_LEVEL(strong) = 40;
+  mag_areas(44, ch, SPELL_HOLY_WORD, SAVING_WILL);
+  TEST_ASSERT_TRUE(hurt(weak) > 0 && hurt(strong) > 0);
+  TEST_ASSERT_TRUE(weak->char_specials.dazed);
+  TEST_ASSERT_FALSE(strong->char_specials.dazed);
+  end_fight(ch, weak);
+  end_fight(ch, strong);
+}
+
+static void test_turned_undead_flee_or_are_hurt(void)
+{
+  char nobody[] = "";
+  struct char_data *ch = new_fighter(28);
+  struct char_data *mob = new_opponent();
+  struct room_direction_data exit_to_hall = {0};
+  int i;
+
+  SET_SKILL(ch, SKILL_TURN_UNDEAD, 101);
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  do_turn(ch, nobody, 0, 0);
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+
+  SET_BIT_AR(MOB_FLAGS(mob), MOB_UNDEAD);
+  /* Only a natural 1 fails this, and then it has nowhere to go. */
+  GET_SAVE(mob, SAVING_WILL) = 100;
+  for (i = 0; i < 100; i++) {
+    int before = GET_HIT(mob);
+
+    do_turn(ch, nobody, 0, 0);
+    TEST_ASSERT_TRUE(before - GET_HIT(mob) >= 30 && before - GET_HIT(mob) <= 44);
+  }
+
+  fleeing_mob = mob;
+  exit_to_hall.to_room = HALL;
+  rooms[CELL].dir_option[NORTH] = &exit_to_hall;
+  GET_SAVE(mob, SAVING_WILL) = -100;
+  for (i = 0; i < 50 && IN_ROOM(mob) == CELL; i++) {
+    if (!FIGHTING(ch))
+      set_fighting(ch, mob);
+    do_turn(ch, nobody, 0, 0);
+  }
+  rooms[CELL].dir_option[NORTH] = NULL;
+  TEST_ASSERT_EQUAL_INT(HALL, IN_ROOM(mob));
+  TEST_ASSERT_NULL(FIGHTING(ch));
+  TEST_ASSERT_NULL(FIGHTING(mob));
+}
+
 static void test_a_rejected_move_keeps_a_former_pet_in_its_fight(void)
 {
   struct char_data *owner = new_player(CELL);
@@ -5374,6 +5591,14 @@ int main(void)
   RUN_TEST(test_a_crippling_strike_weakens_for_three_rounds);
   RUN_TEST(test_vanish_ends_the_fight_and_hides);
   RUN_TEST(test_a_second_weapon_attacks_at_minus_ten);
+  RUN_TEST(test_mirror_images_take_blows_and_burst);
+  RUN_TEST(test_mirror_images_and_shields_replace_each_other);
+  RUN_TEST(test_slow_stops_extra_attacks_for_five_rounds);
+  RUN_TEST(test_haste_adds_an_attack_at_minus_five);
+  RUN_TEST(test_arcane_focus_recovers_mana_in_a_fight);
+  RUN_TEST(test_disintegrate_does_at_most_100);
+  RUN_TEST(test_holy_word_dazes_weaker_monsters);
+  RUN_TEST(test_turned_undead_flee_or_are_hurt);
   RUN_TEST(test_no_second_backstab_on_the_dead);
   RUN_TEST(test_circle_does_double_damage_in_a_fight);
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);
@@ -5448,6 +5673,7 @@ int main(void)
   RUN_TEST(test_scorching_ray_and_chain_lightning_do_their_damage);
   RUN_TEST(test_ice_storm_does_its_damage);
   RUN_TEST(test_flame_strike_does_its_damage);
+  RUN_TEST(test_holy_word_does_its_damage);
   RUN_TEST(test_the_new_spells_have_the_right_saves);
   RUN_TEST(test_chain_lightning_spreads_over_five_enemies);
   RUN_TEST(test_a_multitarget_scroll_never_hits_its_reader);

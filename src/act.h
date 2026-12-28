@@ -189,6 +189,7 @@ ACMD(do_feint);
 ACMD(do_second_wind);
 ACMD(do_taunt);
 ACMD(do_trick);
+ACMD(do_turn);
 ACMD(do_vanish);
 int vanish_wait(struct char_data *ch);
 int second_wind_wait(struct char_data *ch);

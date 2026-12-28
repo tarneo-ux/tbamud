@@ -222,7 +222,7 @@ A DeathKnight wanders about, staggering in a daze.
 drool running from the left corner of his mouth.  His eyes hold a faraway,
 dazed look in them.
 ~
-72 0 0 0 0 0 0 0 -600 E
+524360 0 0 0 0 0 0 0 -600 E
 21 13 -2 4d4+210 3d3+3
 210 44100
 8 8 1
@@ -247,7 +247,7 @@ A humanoid is hunched over the corpse, hands and face dripping with blood.
    This awful scavenger looks up at you with a snarl and spits some blood on
 you.  It goes back to its feast without another glance.
 ~
-10 0 0 0 0 0 0 0 -800 E
+524298 0 0 0 0 0 0 0 -800 E
 27 11 -6 5d5+270 4d4+4
 270 72900
 8 8 0

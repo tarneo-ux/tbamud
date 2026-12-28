@@ -6,7 +6,7 @@ A putrid zombie is here.
    It is a prime example of the undead: sickly green skin, sunken eyes with a
 yellowish tinge, and sharp, dirt-encrusted claws.
 ~
-10 0 0 0 0 0 0 0 0 E
+524298 0 0 0 0 0 0 0 0 E
 13 16 2 2d2+130 2d2+2
 130 16900
 8 8 0
@@ -48,7 +48,7 @@ Lazarus, Assassin and Guild Physician, is here.
 soothing balms and poisons.  Even death could not release him...  The
 necromancers just reanimated him.
 ~
-10 0 0 0 0 0 0 0 -900 E
+524298 0 0 0 0 0 0 0 -900 E
 19 14 -1 3d3+190 3d3+3
 190 36100
 8 8 1
@@ -61,7 +61,7 @@ An undead riding beetle is parked here.
    A fine example of Necromancy, this giant beast can travel for miles with no
 need for food nor water.  A most economical mount -- and sporty too!
 ~
-10 0 0 0 0 0 0 0 -300 E
+524298 0 0 0 0 0 0 0 -300 E
 11 17 3 2d2+110 1d2+1
 110 12100
 8 8 1
@@ -75,7 +75,7 @@ A wraith knight stands a silent watch here.
 got their hold on him.  Now he just awaits, blade drawn, like some ethereal
 beefeater.
 ~
-42 0 0 0 0 0 0 0 -800 E
+524330 0 0 0 0 0 0 0 -800 E
 15 15 1 3d3+150 2d2+2
 150 22500
 8 8 1
@@ -89,7 +89,7 @@ The Crypt Keeper, grinning at you maliciously, is here.
 He twitches from excitement so much that his scraggly hair jostles as he
 flashes his dull yellow teeth.
 ~
-10 0 0 0 16 0 0 0 20 E
+524298 0 0 0 16 0 0 0 20 E
 25 12 -5 5d5+250 4d4+4
 250 62500
 8 8 1

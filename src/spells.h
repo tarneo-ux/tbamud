@@ -112,8 +112,13 @@
 #define SPELL_LESSER_REGENERATION    68
 #define SPELL_GREATER_REGENERATION   69
 #define SPELL_PROT_FROM_ELEMENTS     70
+#define SPELL_MIRROR_IMAGE           71
+#define SPELL_SLOW                   72
+#define SPELL_HASTE                  73
+#define SPELL_DISINTEGRATE           74
+#define SPELL_HOLY_WORD              75
 /** Total Number of defined spells */
-#define NUM_SPELLS                   70
+#define NUM_SPELLS                   75
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -161,6 +166,8 @@
 #define SKILL_CRIPPLING_STRIKE      170
 #define SKILL_VANISH                171
 #define SKILL_TWO_WEAPON            172
+#define SKILL_ARCANE_FOCUS          173
+#define SKILL_TURN_UNDEAD           174
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -308,6 +315,9 @@ struct affected_type *shield_affect(struct char_data *ch);
 int shield_points(struct char_data *ch);
 int shield_absorb(struct char_data *ch, int dam);
 bool is_elemental_shield(int spellnum);
+int mirror_image_count(int level);
+int mirror_images(struct char_data *ch);
+bool image_takes_blow(struct char_data *ch);
 int mag_manacost(struct char_data *ch, int spellnum);
 int faerie_fire_penalty(int level);
 int armor_spell_bonus(int level);

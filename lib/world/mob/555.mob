@@ -1037,7 +1037,7 @@ The spirit of a peaceful man floats around here.
    This ghost seems peaceful, even though he is chained to the earth through
 some responsibility.
 ~
-72 0 0 0 0 0 0 0 100 E
+524360 0 0 0 0 0 0 0 100 E
 25 12 -5 5d5+250 4d4+4
 250 62500
 8 8 1
@@ -1061,7 +1061,7 @@ This ghost was an evil man in a past life.
    Even on its transparent face, you can see a grimace of evil as it swoops over
 to you.
 ~
-104 0 0 0 0 0 0 0 -100 E
+524392 0 0 0 0 0 0 0 -100 E
 25 12 -5 5d5+250 4d4+4
 250 62500
 8 8 1
@@ -1086,7 +1086,7 @@ The skeleton walks around in tattered clothing.
 rusty shield and sword.  In fact the only thing completely clean on it are its
 white teeth, perhaps from its nightly meals of flesh and bone.
 ~
-104 0 0 0 0 0 0 0 -100 E
+524392 0 0 0 0 0 0 0 -100 E
 23 13 -3 4d4+230 3d3+3
 230 52900
 8 8 0
@@ -1111,7 +1111,7 @@ The daemon unfurls his wings and swoops towards you.
 beast can use all magics, is strong and hardy.  Right now he seems to be busy...
 Killing you.
 ~
-104 0 0 0 0 0 0 0 -500 E
+524392 0 0 0 0 0 0 0 -500 E
 23 13 -3 4d4+230 3d3+3
 230 52900
 8 8 1
