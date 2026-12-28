@@ -895,9 +895,9 @@ trigger followed by the attached trigger number. This is the same format for
 rooms and objects also.
 
 4.6 E-Spec Keywords Valid in tbaMUD 
-The only keywords supported are BareHandAttack, DamageType, Str, StrAdd, Int, 
-Wis, Dex, Con, Cha, SaveFort, SaveReflex and SaveWill. However, the E-Specs 
-have been designed such that new ones are quite easy to add.
+The only keywords supported are BareHandAttack, DamageType, SpellReduction, 
+Str, StrAdd, Int, Wis, Dex, Con, Cha, SaveFort, SaveReflex and SaveWill. 
+However, the E-Specs have been designed such that new ones are quite easy to add.
 
 BareHandAttack This controls the description of violence given during battles,
 in messages such as “The Beastly fido bites you very hard.” BareHandAttack 
@@ -921,6 +921,9 @@ Coding Manual for more information).
 DamageType What the mobile's attacks without a weapon hurt with: 0 for none, 1 
 for fire, 2 for cold, 3 for lightning, 4 for poison or 5 for death. A character 
 who resists that type takes half damage.
+
+SpellReduction The percentage taken off the damage of every spell that hits the 
+mobile, from 0 to 90.
 
 Str, Int, Wis, Dex, Con, Cha The mobile’s Strength, Intelligence, Wisdom, 
 Dexterity, Constitution and Charisma, respectively. These values should be 

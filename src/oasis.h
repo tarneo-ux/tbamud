@@ -332,6 +332,7 @@ static inline int zedit_is_editing_command(int mode)
 #define MEDIT_REFLEX                    36
 #define MEDIT_WILL                      37
 #define MEDIT_DAMAGE_TYPE               38
+#define MEDIT_SPELL_REDUCTION           39
 
 /* Submodes of SEDIT connectedness. */
 #define SEDIT_MAIN_MENU              	0

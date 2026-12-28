@@ -463,6 +463,8 @@ int write_mobile_espec(mob_vnum mvnum, struct char_data *mob, FILE *fd)
     fprintf(fd, "BareHandAttack: %d\n", GET_ATTACK(mob));
   if (GET_DAMAGE_TYPE(mob) != DAMAGE_NONE)
     fprintf(fd, "DamageType: %d\n", GET_DAMAGE_TYPE(mob));
+  if (GET_SPELL_REDUCTION(mob) != 0)
+    fprintf(fd, "SpellReduction: %d\n", GET_SPELL_REDUCTION(mob));
   if (GET_STR(mob) != 11)
     fprintf(fd, "Str: %d\n", GET_STR(mob));
   if (GET_ADD(mob) != 0)

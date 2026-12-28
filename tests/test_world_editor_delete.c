@@ -5023,9 +5023,9 @@ static void test_zedit_conditional_edit_deep_in_foreign_chain_saves(void)
   TEST_ASSERT_EQUAL_CHAR('O', zone_table[1].cmd[3].command);
 }
 
-/* Auto Set Stats gives longer fights above level 30, with more hit points and
- * an average hit of about two thirds of the level. */
-static void check_autoroll(int level, int hit_bonus, int dice, int size, int damroll)
+/* Auto Set Stats gives longer fights above level 30, with more hit points, less
+ * spell damage taken, and an average hit of about two thirds of the level. */
+static void check_autoroll(int level, int hit_bonus, int dice, int size, int damroll, int reduction)
 {
   struct descriptor_data d;
   struct char_data mob;
@@ -5040,16 +5040,17 @@ static void check_autoroll(int level, int hit_bonus, int dice, int size, int dam
   TEST_ASSERT_EQUAL_INT(dice, GET_NDD(&mob));
   TEST_ASSERT_EQUAL_INT(size, GET_SDD(&mob));
   TEST_ASSERT_EQUAL_INT(damroll, GET_DAMROLL(&mob));
+  TEST_ASSERT_EQUAL_INT(reduction, GET_SPELL_REDUCTION(&mob));
   free(d.olc);
 }
 
 static void test_medit_autoroll_above_level_30(void)
 {
-  check_autoroll(5, 50, 1, 2, 0);
-  check_autoroll(30, 300, 5, 5, 5);
-  check_autoroll(33, 379, 5, 5, 5);
-  check_autoroll(40, 600, 6, 5, 6);
-  check_autoroll(50, 750, 8, 5, 8);
+  check_autoroll(5, 50, 1, 2, 0, 0);
+  check_autoroll(30, 300, 5, 5, 5, 0);
+  check_autoroll(33, 379, 5, 5, 5, 6);
+  check_autoroll(40, 600, 6, 5, 6, 20);
+  check_autoroll(50, 750, 8, 5, 8, 20);
 }
 
 int main(void)

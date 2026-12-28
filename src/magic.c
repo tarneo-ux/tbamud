@@ -597,6 +597,23 @@ static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, 
   return grown;
 }
 
+/* Take off the part of a spell's damage that a monster shrugs off, and add it to
+ * the description of the roll in buf. */
+static int reduce_spell_damage(struct char_data *victim, int dam, char *buf, size_t size)
+{
+  size_t len = strlen(buf);
+
+  if (!IS_NPC(victim) || victim->mob_specials.spell_reduction <= 0)
+    return dam;
+
+  dam -= dam * victim->mob_specials.spell_reduction / 100;
+  if (len < size)
+    snprintf(buf + len, size - len, ", reduced by %d%% to %d",
+      victim->mob_specials.spell_reduction, dam);
+
+  return dam;
+}
+
 /* Show both sides a spell's damage if debugging is on, as hit() does for a
  * weapon. hit is the number of this hit out of hits, for a multitarget spell. */
 static void show_spell_damage(struct char_data *ch, struct char_data *victim, int spellnum,
@@ -732,6 +749,7 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   if (roll.rolls > 0) {
     dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
     dam = add_mage_growth(level, ch, dam, rolled, sizeof(rolled));
+    dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
   }
 
   /* divide damage by two if victim makes his saving throw */

@@ -11,6 +11,7 @@ here.  It ATTACKS.
 33 9 -10 6d6+379 5d5+5
 330 108900
 8 8 1
+SpellReduction: 6
 E
 #25001
 White Dragon~
@@ -24,6 +25,7 @@ enough for the Ice Dragon to devour you.
 33 9 -10 6d6+379 5d5+5
 330 108900
 8 8 0
+SpellReduction: 6
 E
 #25002
 Pixie~
@@ -37,6 +39,7 @@ travelers, and guess what....  It's your turn :).
 31 10 -9 6d6+325 5d5+5
 310 96100
 8 8 0
+SpellReduction: 2
 E
 #25003
 Time Dragon Spirit~
@@ -51,6 +54,7 @@ SOUL!!!!!!!
 32 10 -10 6d6+352 5d5+5
 320 102400
 8 8 0
+SpellReduction: 4
 E
 #25004
 Ice Dragon Spirit~
@@ -66,6 +70,7 @@ dragon guardians.  The Spirit attempts to leech you life blood from your body.
 320 102400
 8 8 0
 DamageType: 2
+SpellReduction: 4
 E
 #25005
 Pixie King~
@@ -80,6 +85,7 @@ The King loves to frolic and play, especially with new friends.  He asks you
 32 10 -10 6d6+352 5d5+5
 320 102400
 8 8 1
+SpellReduction: 4
 E
 #25006
 gate keeper gatekeeper~
@@ -94,6 +100,7 @@ have the key that you need to continue on through the cave.
 31 10 -9 6d6+325 5d5+5
 310 96100
 8 8 1
+SpellReduction: 2
 E
 #25007
 eternity dragon~
@@ -111,6 +118,7 @@ ever did.
 33 9 -10 6d6+379 5d5+5
 330 108900
 8 8 0
+SpellReduction: 6
 E
 #25008
 pixie guard~
@@ -125,6 +133,7 @@ Pixies.
 31 10 -9 6d6+325 5d5+5
 310 96100
 8 8 1
+SpellReduction: 2
 E
 #25009
 mage pixie master~
@@ -140,5 +149,6 @@ from where you remember it.
 32 10 -10 6d6+352 5d5+5
 320 102400
 8 8 1
+SpellReduction: 4
 E
 $

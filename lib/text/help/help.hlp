@@ -5504,6 +5504,17 @@ kicks, bashes or spells.
 
 See also: DAMAGE-TYPES, MEDIT-MENU
 #51
+MEDIT-SPELL-REDUCTION SPELL-REDUCTION SPELL-DAMAGE-REDUCTION
+
+D) Spell red.: @y0%@n
+   How much of a spell's damage the mobile shrugs off, from 0 to 90 percent.  It
+counts against every spell that does damage, whoever casts it, and before any
+saving throw.  Weapons, kicks and breath weapons are not affected.
+
+   Auto Set Stats gives 2% for each level above 30, up to 20% from level 40.
+
+See also: MEDIT-MENU, MEDIT-STANDARDS
+#51
 MEDIT-EXPERIENCE MEDIT-XP MEDIT-ALIGNMENT
 
 (B) Exp Points:  [    115600]  (E) Alignment: [ 1000]
@@ -5617,6 +5628,7 @@ Here is our autoroll standard, entering mob level will calculate the following:
                        for each level above 30, up to 50% more at level 40      */
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
+      GET_SPELL_REDUCTION(OLC_MOB(d)) = 2 for each level above 30, up to 20;
       GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
       GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-9             */
       GET_AC(OLC_MOB(d))      = 10+(mob_lev*6+9)/10; /* AC 11 to 43             */
@@ -5643,6 +5655,7 @@ MEDIT-MENU MOB-MENU
 A) NPC Flags : @cISNPC@n                               @RHELP MEDIT-NPC@n
 B) AFF Flags : @cNOBITS@n                              @RHELP MEDIT-AFF@n
 C) Dam. Type : @ynone@n                                @RHELP MEDIT-DAMAGE-TYPE@n
+D) Spell red.: @y0%@n                                  @RHELP MEDIT-SPELL-REDUCTION@n
 S) Script    : @cNot Set.@n                            @RHELP SCRIPT-MENU@n
 W) Copy mob
 X) Delete Mob                                      @RHELP MEDIT-DELETE@n   
