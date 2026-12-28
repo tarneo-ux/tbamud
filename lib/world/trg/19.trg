@@ -188,7 +188,7 @@ end
 (1968)~
 2 c 100
 *~
-if %actor.level% >= 31
+if %actor.level% >= 51
   return 0
 elseif %cmd% == wriggle
   %at% 1993 %echo% The cocoon wriggles frantically.

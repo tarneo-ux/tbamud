@@ -1590,7 +1590,7 @@ xxtestxx
 test~
 2 c 100
 xxhealxx~
-if %actor.level% > 30
+if %actor.level% > 50
   return 0
   halt
 else

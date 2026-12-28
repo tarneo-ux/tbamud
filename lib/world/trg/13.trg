@@ -5,7 +5,7 @@ entered reconnected~
 if %actor.is_pc% && %actor.level% == 1
   wait 1 sec
   if %actor.varexists(mortal_greeting_for_TBA)%
-    say Welcome back %actor.name%. Tell someone level 32 or above when you complete the application.
+    say Welcome back %actor.name%. Tell someone level 52 or above when you complete the application.
   else
     say Welcome to The Builder Academy %actor.name%.
     wait 2 sec
@@ -99,7 +99,7 @@ tbalim~
 * Make sure name matches a player, purge mobs or use 0.name if you have
 * troubles. They are given an assigner in the mortal start room.
 * Usage: tbalim player vnum | purge
-if !%actor.is_pc% || %actor.level% < 32
+if !%actor.is_pc% || %actor.level% < 52
   %send% %actor% Only human staff can use this limiter.
 else
   set victim %arg.car%
@@ -1816,7 +1816,7 @@ Trial Vnum Assigner - 1332~
 *~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * Player must have nohassle off! To junk assigner use tbalim purge player.
-if %actor.level% > 30 && %actor.varexists(TBA_trial_vnum)%
+if %actor.level% > 50 && %actor.varexists(TBA_trial_vnum)%
   set actor %self.carried_by%
   * We set completed trial vnums to -#. So if negative abort.
   if %actor.TBA_trial_vnum% < 0
@@ -1864,7 +1864,7 @@ end
 1 his 100
 ~
 * By Rumble of The Builder Academy    tbamud.com 9091
-if %actor.level% < 32
+if %actor.level% < 52
   %send% %actor% You can't get rid of %self.shortdesc%.
   return 0
 end

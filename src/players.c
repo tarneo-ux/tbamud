@@ -22,6 +22,7 @@
 #include "config.h" /* for pclean_criteria[] */
 #include "dg_scripts.h" /* To enable saving of player variables to disk */
 #include "quest.h"
+#include "class.h"
 #include "race.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
 
@@ -44,6 +45,41 @@ static void load_HMVS(struct char_data *ch, const char *line, int mode);
 static void write_aliases_ascii(FILE *file, struct char_data *ch);
 static void read_aliases_ascii(FILE *file, struct char_data *ch, int count);
 
+/* TRUE if the player file was written since there were 50 mortal levels. */
+static bool pfile_has_top_level(const char *name)
+{
+  char filename[MAX_INPUT_LENGTH], line[MAX_INPUT_LENGTH + 1];
+  bool found = FALSE;
+  FILE *fl;
+
+  if (!get_filename(filename, sizeof(filename), PLR_FILE, name) ||
+      !(fl = fopen(filename, "r")))
+    return FALSE;
+
+  while (!found && get_line(fl, line, sizeof(line)))
+    found = !strncmp(line, "TopL:", 5);
+  fclose(fl);
+
+  return found;
+}
+
+/* A level saved before there were 50 mortal levels: immortals move up. */
+static int shift_old_level(int level)
+{
+  return (level >= OLD_LVL_IMMORT && level <= OLD_LVL_IMPL) ? level + LVL_SHIFT : level;
+}
+
+/* Bring a character saved before there were 50 mortal levels up to date. */
+static void update_old_levels(struct char_data *ch)
+{
+  GET_LEVEL(ch) = shift_old_level(GET_LEVEL(ch));
+  GET_INVIS_LEV(ch) = shift_old_level(GET_INVIS_LEV(ch));
+  GET_FREEZE_LEV(ch) = shift_old_level(GET_FREEZE_LEV(ch));
+
+  if (GET_LEVEL(ch) >= LVL_IMMORT)
+    GET_EXP(ch) = MAX(GET_EXP(ch), level_exp(GET_CLASS(ch), GET_LEVEL(ch)));
+}
+
 /* New version to build player index for ASCII Player Files. Generate index
  * table for the player file. */
 void build_player_index(void)
@@ -53,6 +89,7 @@ void build_player_index(void)
   char index_name[40], line[256], bits[WORLD_FLAG_FIELD + 1];
   char arg2[PLR_INDEX_NAME_FIELD + 1];
   long last;
+  bool shifted = FALSE;
 
   sprintf(index_name, "%s%s", LIB_PLRFILES, INDEX_FILE);
   if (!(plr_index = fopen(index_name, "r"))) {
@@ -94,11 +131,23 @@ void build_player_index(void)
     CREATE(player_table[i].name, char, strlen(arg2) + 1);
     strcpy(player_table[i].name, arg2);
     player_table[i].flags = asciiflag_conv(bits);
+    /* The index doesn't say which levels it was written with, but the player
+     * file does, and only the old immortal levels are in doubt. */
+    if (shift_old_level(player_table[i].level) != player_table[i].level &&
+        !pfile_has_top_level(player_table[i].name)) {
+      player_table[i].level = shift_old_level(player_table[i].level);
+      shifted = TRUE;
+    }
     top_idnum = MAX(top_idnum, player_table[i].id);
   }
 
   fclose(plr_index);
   top_of_p_file = top_of_p_table = i - 1;
+
+  if (shifted) {
+    log("   Moved immortals in the player index up to levels %d to %d.", LVL_IMMORT, LVL_IMPL);
+    save_player_index();
+  }
 }
 
 /* Create a new entry in the in-memory index table for the player file. If the
@@ -275,6 +324,7 @@ char *get_name_by_id(long id)
 int load_char(const char *name, struct char_data *ch)
 {
   int id, i;
+  bool has_top_level = FALSE;
   FILE *fl;
   char filename[40];
   char buf2[128], line[MAX_INPUT_LENGTH + 1], tag[6];
@@ -526,6 +576,7 @@ int load_char(const char *name, struct char_data *ch)
 
       case 'T':
 	     if (!strcmp(tag, "Thir"))	GET_COND(ch, THIRST)	= atoi(line);
+	else if (!strcmp(tag, "TopL"))	has_top_level		= TRUE;
 	else if (!strcmp(tag, "Thr1"))	GET_SAVE(ch, SAVING_FORT)	-= atoi(line);
 	/* Thr1 to Thr5 are the stock saves, where lower is better. */
 	else if (!strcmp(tag, "Thr2"))	GET_SAVE(ch, SAVING_WILL)	-= atoi(line);
@@ -561,6 +612,9 @@ int load_char(const char *name, struct char_data *ch)
       }
     }
   }
+
+  if (!has_top_level)
+    update_old_levels(ch);
 
   affect_total(ch);
 
@@ -746,6 +800,7 @@ void save_char(struct char_data * ch)
   if (GET_HUMAN_SCORE(ch)    != PFDEF_HUMANSCORE)	fprintf(fl, "RcSc: %d\n", GET_HUMAN_SCORE(ch));
   if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));
+  fprintf(fl, "TopL: %d\n", LVL_IMMORT - 1);
 
   fprintf(fl, "Id  : %ld\n", GET_IDNUM(ch));
   fprintf(fl, "Brth: %ld\n", (long)ch->player.time.birth);

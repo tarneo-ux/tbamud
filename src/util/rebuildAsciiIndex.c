@@ -92,8 +92,8 @@ int parseadminlevel(FILE *plr_file, int level) {
 	if (fromFile != NULL)
 		return atoi(fromFile);
 
-	if (level >= 30)
-		return level-30;
+	if (level >= 50)
+		return level-50;
 	else
 		return 0;
 }
@@ -179,8 +179,8 @@ int walkdir(FILE *index_file, char *dir) {
 
 			int adminlevel = parseadminlevel(plr_file, level);
 
-			if (level > 30)
-				level = 30;
+			if (level > 50)
+				level = 50;
 
 			fprintf(index_file,
 			        "%ld %s %d %d 0 %ld\n",

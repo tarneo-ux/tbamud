@@ -177,7 +177,7 @@ case 6
 Imm Check~
 0 gi 100
 ~
-if %actor.level% > 30
+if %actor.level% > 50
 say GREETINGS HOLINESS!
 bow
 else

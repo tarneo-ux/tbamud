@@ -175,6 +175,16 @@ int save_config(IDXTYPE nowhere) { (void)nowhere; return FALSE; }
 int save_quests(zone_rnum zone_num) { (void)zone_num; return FALSE; }
 int save_triggers(zone_rnum zrnum) { (void)zrnum; return FALSE; }
 
+/* What load_char() needs for parts of a player file these tests leave out. */
+trig_rnum real_trigger(trig_vnum vnum) { (void)vnum; return NOTHING; }
+trig_data *read_trigger(int nr) { (void)nr; return NULL; }
+void add_trigger(struct script_data *sc, trig_data *t, int loc) { (void)sc; (void)t; (void)loc; }
+void read_saved_vars_ascii(FILE *file, struct char_data *ch, int count) { (void)file; (void)ch; (void)count; }
+void add_completed_quest(struct char_data *ch, qst_vnum vnum) { (void)ch; (void)vnum; }
+char *fread_string(FILE *fl, const char *error) { (void)fl; (void)error; return NULL; }
+void affect_to_char(struct char_data *ch, struct affected_type *af) { (void)ch; (void)af; }
+int level_exp(int chclass, int level) { (void)chclass; return level * 1000000; }
+
 struct index_spec {
   long id;
   const char *name;
@@ -663,6 +673,69 @@ static void test_failed_install_preserves_existing_index_and_retries(void)
   assert_table_matches(updated_names, updated_ids, ARRAY_LEN(updated_names));
 }
 
+/* Write a player file and index line for name, as an old or a new game would. */
+static void write_player(const char *name, const char *fields, int index_level)
+{
+  char filename[MAX_STRING_LENGTH];
+  FILE *fl;
+
+  TEST_ASSERT_TRUE(get_filename(filename, sizeof(filename), PLR_FILE, name));
+  TEST_ASSERT_NOT_NULL(fl = fopen(filename, "w"));
+  fprintf(fl, "Name: %s\n%s", name, fields);
+  fclose(fl);
+  TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
+  fprintf(fl, "1 %s %d 0 1\n", name, index_level);
+  fclose(fl);
+}
+
+static void load_player(const char *name, struct char_data *ch, struct player_special_data *specials)
+{
+  memset(ch, 0, sizeof(*ch));
+  memset(specials, 0, sizeof(*specials));
+  ch->player_specials = specials;
+  TEST_ASSERT_GREATER_OR_EQUAL_INT(0, load_char(name, ch));
+}
+
+static void test_old_levels_move_up_once(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  FILE *fl;
+
+  write_player("adam", "Levl: 34\nInvs: 33\nFrez: 30\nExp : 10000000\n", 34);
+  write_player("beth", "Levl: 30\nExp : 7500000\n", 30);
+  /* A mortal of level 32 in the new game. */
+  write_player("cara", "Levl: 32\nTopL: 50\nExp : 9000000\n", 32);
+  TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
+  fprintf(fl, "~\n");
+  fclose(fl);
+
+  build_player_index();
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, player_table[0].level);
+  TEST_ASSERT_EQUAL_INT(30, player_table[1].level);
+  TEST_ASSERT_EQUAL_INT(32, player_table[2].level);
+
+  load_player("adam", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(LVL_GRGOD, GET_INVIS_LEV(&ch));
+  TEST_ASSERT_EQUAL_INT(30, GET_FREEZE_LEV(&ch));
+  TEST_ASSERT_EQUAL_INT(level_exp(GET_CLASS(&ch), LVL_IMPL), GET_EXP(&ch));
+
+  load_player("beth", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(30, GET_LEVEL(&ch));
+  TEST_ASSERT_EQUAL_INT(7500000, GET_EXP(&ch));
+
+  load_player("cara", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(32, GET_LEVEL(&ch));
+
+  /* The index was saved with the new levels, and stays put from then on. */
+  free_player_index();
+  top_of_p_table = -1;
+  build_player_index();
+  TEST_ASSERT_EQUAL_INT(LVL_IMPL, player_table[0].level);
+  TEST_ASSERT_EQUAL_INT(32, player_table[2].level);
+}
+
 int main(void)
 {
   char cwd[4096], scratch[4096];
@@ -698,6 +771,7 @@ int main(void)
   RUN_TEST(test_clean_pfiles_preserves_nodelete_active_and_order);
   RUN_TEST(test_clean_pfiles_empties_table_when_all_removed);
   RUN_TEST(test_clean_pfiles_handles_missing_index);
+  RUN_TEST(test_old_levels_move_up_once);
   RUN_TEST(test_empty_index_closes_file_and_allows_saving_first_player);
   RUN_TEST(test_failed_fprintf_preserves_existing_index_and_retries);
   RUN_TEST(test_failed_terminator_fflush_and_fclose_preserve_existing_index);

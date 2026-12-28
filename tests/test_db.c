@@ -282,9 +282,9 @@ void test_autowiz_matches_db_flag_reader_and_keeps_wizard_with_G_flag(void)
   char wizlist[1024];
   int i;
   const char *index_text =
-    "1 merlin 34 G 1000\n"
-    "2 gone 34 a 1000\n"
-    "3 hidden 34 d 1000\n"
+    "1 merlin 54 G 1000\n"
+    "2 gone 54 a 1000\n"
+    "3 hidden 54 d 1000\n"
     "~\n";
 
   for (i = 0; flag_letters[i]; i++) {

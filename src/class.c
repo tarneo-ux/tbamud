@@ -568,11 +568,21 @@ void init_spell_levels(void)
 
 /* This is the exp given to implementors -- it must always be greater than the
  * exp required for immortality, plus at least 20,000 or so. */
-#define EXP_MAX  10000000
+#define EXP_MAX  40000000
+
+/* The last level with its own number in the tables below. */
+#define LAST_TABLE_LEVEL  30
+
+/* From LAST_TABLE_LEVEL up, going from a level to the next costs every class
+ * this times the level squared. A monster's exp also goes by its level squared,
+ * so each level takes about 16 kills of monsters of that level, fought alone. */
+#define HIGH_LEVEL_EXP  700
 
 /* Function to return the exp required for each class/level */
 int level_exp(int chclass, int level)
 {
+  int n, exp;
+
   if (level > LVL_IMPL || level < 0) {
     log("SYSERR: Requesting exp for invalid level %d!", level);
     return 0;
@@ -583,6 +593,13 @@ int level_exp(int chclass, int level)
    if (level > LVL_IMMORT) {
      return EXP_MAX - ((LVL_IMPL - level) * 1000);
    }
+
+  if (level > LAST_TABLE_LEVEL) {
+    exp = level_exp(chclass, LAST_TABLE_LEVEL);
+    for (n = LAST_TABLE_LEVEL; n < level; n++)
+      exp += HIGH_LEVEL_EXP * n * n;
+    return exp;
+  }
 
   /* Exp required for normal mortals is below */
   switch (chclass) {
@@ -620,8 +637,6 @@ int level_exp(int chclass, int level)
       case 28: return 6400000;
       case 29: return 6850000;
       case 30: return 7400000;
-      /* add new levels here */
-      case LVL_IMMORT: return 8000000;
     }
     break;
 
@@ -658,8 +673,6 @@ int level_exp(int chclass, int level)
       case 28: return 5600000;
       case 29: return 6000000;
       case 30: return 6400000;
-      /* add new levels here */
-      case LVL_IMMORT: return 7000000;
     }
     break;
 
@@ -696,8 +709,6 @@ int level_exp(int chclass, int level)
       case 28: return 5900000;
       case 29: return 6300000;
       case 30: return 6650000;
-      /* add new levels here */
-      case LVL_IMMORT: return 7000000;
     }
     break;
 
@@ -734,8 +745,6 @@ int level_exp(int chclass, int level)
       case 28: return 6400000;
       case 29: return 6850000;
       case 30: return 7400000;
-      /* add new levels here */
-      case LVL_IMMORT: return 8000000;
     }
     break;
   }
@@ -817,7 +826,7 @@ const char *title_male(int chclass, int level)
       case 18: return "the Bishop";
       case 19: return "the Arch Bishop";
       case 20: return "the Patriarch";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Cardinal";
       case LVL_GOD: return "the Inquisitor";
       case LVL_GRGOD: return "the God of Good and Evil";
@@ -846,7 +855,7 @@ const char *title_male(int chclass, int level)
       case 18: return "the Killer";
       case 19: return "the Brigand";
       case 20: return "the Cut-Throat";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Assassin";
       case LVL_GOD: return "the Demi God of Thieves";
       case LVL_GRGOD: return "the God of Thieves and Tradesmen";
@@ -875,7 +884,7 @@ const char *title_male(int chclass, int level)
       case 18: return "the Dragoon";
       case 19: return "the Cavalier";
       case 20: return "the Knight";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Warlord";
       case LVL_GOD: return "the Extirpator";
       case LVL_GRGOD: return "the God of War";
@@ -957,7 +966,7 @@ const char *title_female(int chclass, int level)
       case 18: return "the Bishop";
       case 19: return "the Arch Lady of the Church";
       case 20: return "the Matriarch";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Priestess";
       case LVL_GOD: return "the Inquisitress";
       case LVL_GRGOD: return "the Goddess of Good and Evil";
@@ -986,7 +995,7 @@ const char *title_female(int chclass, int level)
       case 18: return "the Murderess";
       case 19: return "the Brigand";
       case 20: return "the Cut-Throat";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Assassin";
       case LVL_GOD: return "the Demi Goddess of Thieves";
       case LVL_GRGOD: return "the Goddess of Thieves and Tradesmen";
@@ -1015,7 +1024,7 @@ const char *title_female(int chclass, int level)
       case 18: return "the Lady Dragoon";
       case 19: return "the Cavalier";
       case 20: return "the Lady Knight";
-      /* no one ever thought up these titles 21-30 */
+      /* no one ever thought up these titles 21-50 */
       case LVL_IMMORT: return "the Immortal Lady of War";
       case LVL_GOD: return "the Queen of Destruction";
       case LVL_GRGOD: return "the Goddess of War";

@@ -134,7 +134,7 @@ void test_damroll_adds_to_damage(void)
 /* A monster's level brings its average hit up to 0.8 times the level, or 16. */
 void test_level_damage(void)
 {
-    static const int expected[][2] = { { 1, 0 }, { 5, 1 }, { 10, 5 }, { 20, 13 }, { 34, 13 } };
+    static const int expected[][2] = { { 1, 0 }, { 5, 1 }, { 10, 5 }, { 20, 13 }, { 50, 13 } };
     struct affected_type curse;
     int i;
 

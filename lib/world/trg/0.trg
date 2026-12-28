@@ -108,7 +108,7 @@ Obj Command Magic Eight Ball - O47~
 shake~
 * By Rumble of The Builder Academy    tbamud.com 9091
 * Numeric Arg: 2 means in character's carried inventory.
-* Command trigs do not work for level 33 and above.
+* Command trigs do not work for level 53 and above.
 * There are 20 possible answers that the Magic Eight Ball can give.
 * Of these, nine are full positive, two are full negative, one is
 * mostly positive, three are mostly negative, and five are abstentions.
@@ -325,7 +325,7 @@ done
 Restorative Comfy Bed 1401 - Wake~
 1 c 100
 wa~
-* does not work for level 33 and above.
+* does not work for level 53 and above.
 if %cmd.mudcommand% == wake
   %force% %actor% wake
   rdelete laying_in_comfy_bed_14 %actor.id%
@@ -1845,7 +1845,7 @@ Mob Command Example~
 0 c 100
 l~
 * By Rumble of The Builder Academy    tbamud.com 9091
-* does not work for level 32 and above.
+* does not work for level 52 and above.
 * Make sure the command is look, check for any abbrev of orb
 if %cmd.mudcommand% == look && orb /= %arg%
   %send% %actor% As you look at the orb a feeling of peace and serenity comes over you.
@@ -2234,7 +2234,7 @@ end
 Obj Drop Example~
 1 h 100
 ~
-if %actor.level% < 31
+if %actor.level% < 51
   %send% %actor% You fail to drop %self.shortdesc%.
   return 0
 else
