@@ -1,7 +1,7 @@
 #250
 Unknown~
 DragonSpyre~
-25000 25099 12 2 d 0 0 0 28 30
+25000 25099 12 2 d 0 0 0 31 33
 M 0 25002 20 25022 	(a Pixie)
 G 1 25013 99 -1 	(a can of spraypaint)
 M 0 25002 20 25018 	(a Pixie)
@@ -70,6 +70,7 @@ D 0 25044 3 2 	(Walking through DragonSpyre)
 D 0 25049 1 2 	(Walking through DragonSpyre)
 D 0 25050 3 2 	(Treasure Room)
 D 0 25037 1 2 	(Walking through DragonSpyre)
+D 0 25038 3 2 	(Walking through DragonSpyre)
 D 0 25065 2 2 	(Walking through DragonSpyre)
 D 0 25066 0 2 	(Walking through DragonSpyre)
 D 0 25070 3 2 	(Walking through DragonSpyre)
