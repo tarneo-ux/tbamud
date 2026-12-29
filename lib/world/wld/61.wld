@@ -1,663 +1,692 @@
 #6100
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a narrow trail winding its way between the enormous, gray
-trunks.  The crowns of the trees must be very dense, as they leave the
-forest floor in utter darkness.  The trail leads east and west.
+Under The Roof~
+   The light stops here as if somebody had shut a door.  Enormous gray trunks
+stand on both sides of the trail, and their crowns have grown together into a
+roof without a single hole in it.  It is noon, or it was.  The trail leads
+east and west, and a shadowy path goes off to the north.
 ~
 61 9 0 0 0 3
 D0
-A small shadowy path leads away to the north.
+A small, shadowy path.  You can see strips of white cloth on it.
 ~
 ~
 0 -1 6064
 D1
-The narrow trail leads east to a somewhat lighter part of the forest.
+It is lighter that way.  There are ferns.
 ~
 ~
 0 -1 6004
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on into the dark.
 ~
 ~
 0 -1 6101
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+tree trees trunk trunks notches~
+   A hunter has cut a list into the nearest trunk.  'BRING A LANTERN. WOLVES
+3. WARGS 5. SPIDERS 8, and don't walk under the ropes.  ELDER DRUID 19. GREEN
+DRAGON 20. The BIG TREES won't hurt you if you don't hurt them.'  The bark is
+trying to close over it.
 ~
 E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+roof crowns crown~
+   An old forest is full of holes, where trees have come down and the sun
+gets in.  You look for one.  You look for quite a long time.
 ~
 S
 #6101
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way east-west between huge,
-ancient trees whose gray trunks remind you of ancient pillars in a
-enormous, deserted hall.  To the south, a frail path leads away from
-the trail.
+The Hall Of Trunks~
+   The trail runs between two rows of huge trunks here, like the hall of a
+king who has gone away.  You catch yourself walking in the middle and holding
+your hat.  The trail leads east and west, and a frail path goes south.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on.  There is a bit of gray light at the end.
 ~
 ~
 0 -1 6100
 D2
-The path leads south - away from the trail.
+A frail path, away from the trail.
 ~
 ~
 0 -1 6104
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on.  It is very quiet there.
 ~
 ~
 0 -1 6102
 E
 tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+   They are lindens, or they were, before they got to be this size.  Somebody
+carved a heart into one, with two names in it.  It is forty feet up by now,
+and the two of them must have been old for a long time.
 ~
 E
 path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   It is covered in leaves.  They are all green.
 ~
 S
 #6102
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way east-west between huge,
-ancient trees that stand close on all sides.  Not a sound is to be
-heard - everything is ominously quiet.
+The Leaning Beech~
+   Not a sound is to be heard here, and that is because you have stopped to
+listen.  Then you hear it: a long, slow creak, somewhere over your head, like
+an old man who wants to sit down.  The trail leads east and west.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on, between two rows of trunks.
 ~
 ~
 0 -1 6101
 D3
-The narrow, dusty trail leads west through the forest.
+The trail bends in front of something very big.
 ~
 ~
 0 -1 6103
 E
 tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+   This one is a beech, and she leans.  She has been leaning for years.  She
+ought to have come down in the first storm of last autumn.  You can see where
+the roots have let go of the earth on one side, and still she stands there at
+that angle, with nothing under her.
 ~
 E
-path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+creak~
+   There are words in it, if you wait for long enough.  It takes her most of
+a minute.  'Is... it... windy... yet?'
 ~
 S
 #6103
-A Narrow Trail Through The Deep, Dark Forest~
-   You are where the dusty trail bends, as to avoid conflict with a
-colossal trunk to the west.  Not a sound is to be heard - everything
-is ominously quiet.  The trail leads east and south and there is a
-small path leading off the trail to the north.
+The Bend At The Colossal Tree~
+   A colossal tree stands right in the way here, and the trail bends around
+it, as you would around a sleeping bull.  The trail leads east and south.  A
+small path leads north, and it looks as if a lot of soft shoes had been using
+it.
 ~
 61 9 0 0 0 3
 D0
-A small path leads north off the trail.
+A small path.  Somebody has swept it.
 ~
 ~
 0 -1 6150
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on.  It creaks there.
 ~
 ~
 0 -1 6102
 D2
-The narrow, dusty trail leads south through the forest.
+The trail goes on around the big tree.
 ~
 ~
 0 -1 6108
 E
-trees trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+trees trunks trunk~
+   It would take twenty people to put their arms around this one.  Somebody
+has tried it, from the look of the moss.  It was about hugging height.
 ~
 E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+path shoes~
+   White pebbles have been laid along both sides of it.  A little board says,
+'TO THE GREAT TREE. ALL ARE WELCOME. NOTHING IS LOST.'
 ~
 S
 #6104
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  You
-feel as if the ancient trees observe you in watchful silence.  The path
-continues north and south.
+The Deer Path~
+   This path was made by deer, and there are a great many deer in the rings
+around the trees where the saplings ought to be, eating nothing.  There
+aren't any saplings.  The path leads north and south.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path comes out on a wider trail.
 ~
 ~
 0 -1 6101
 D2
-The narrow path winds its way through the trees to the south.
+The path goes on.  You can hear some muttering.
 ~
 ~
 0 -1 6105
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+path deer~
+   A fawn looks at you from between two trunks.  It is very small, and its
+spots have faded, and its eyes are old.
 ~
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+tree trees trunk trunks saplings rings~
+   You can see where the acorns fell.  They lie there in heaps, brown and
+shiny and whole.  None of them has had enough light to begin.
 ~
 S
 #6105
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Ancient
-gray trees loom all around you.  The path continues north and west.
+The Muttering Roots~
+   The path squeezes past the roots of one of the oldest trees, and you have
+to climb over them like steps.  It is muttering something, very low down,
+where you feel it in your knees.  The path leads north and west.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+A deer path, under the trees.
 ~
 ~
 0 -1 6104
 D3
-The narrow path winds its way through the trees to the west.
+The path leads down to a crossing.
 ~
 ~
 0 -1 6106
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+path roots root~
+   The roots are pulled tight, like the ropes of a tent.  It is trying to let
+go of the ground.
 ~
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+tree trees trunk trunks bark~
+   Woodpeckers have been here before you.  Between their holes the bark has
+grown into lines that look a bit like writing.  It looks a bit like 'please'.
 ~
 S
 #6106
-A Junction In The Deep, Dark Forest~
-   You are by a junction where three paths meet.  Ancient gray trees tower
-above you on all sides.  Paths lead east, south and west.
+The Last Stump~
+   Three paths meet here around a stump.  It is as wide as a table and as
+smooth as glass, and it is the only stump that you have seen in this whole
+forest.  The paths lead east, south and west.
 ~
 61 9 0 0 0 3
 D1
-The narrow path winds its way through the trees to the east.
+The path climbs over some big roots.
 ~
 ~
 0 -1 6105
 D2
-The narrow path winds its way through the trees to the south.
+The path leads to another crossing.
 ~
 ~
 0 -1 6117
 D3
-The narrow path winds its way through the trees to the west.
+The path leads up towards the trail.
 ~
 ~
 0 -1 6107
 E
-path paths~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+stump table rings~
+   You count the rings.  The outermost ones are so thin that you can't get a
+fingernail between them.  Someone has put a wreath of flowers here, and a
+wooden board: 'HE WAS THE LAST ONE TO FALL. HE WAS SO PLEASED.'
 ~
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+path paths~
+   There are deer tracks on all three of them, and wolf tracks on top of the
+deer tracks.  Nobody seems to have been in a hurry.
 ~
 S
 #6107
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Ancient
-gray trees loom all around you.  The path continues north and east.
+The Ivy Path~
+   Ivy has climbed every tree along this path, all the way to the roof.  It
+got there first and then it found out that there was nowhere else to go.  The
+path leads north and east.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+A wider trail.  It smells of wolf.
 ~
 ~
 0 -1 6108
 D1
-The narrow path winds its way through the trees to the east.
+The path leads down to a crossing with a stump in it.
 ~
 ~
 0 -1 6106
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+ivy path~
+   The end of it hangs down again, forty feet long, like a bell rope.  You
+give it a pull.  High up something shifts, and a single green leaf comes
+down.  It takes its time about it.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   You can't see any of the bark under all that ivy.  The tree is wearing it
+like a coat that somebody else picked out.
 ~
 S
 #6108
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads north and west and to the
-south, a frail path leads away from the trail.
+The Wolves' Beds~
+   Wolves have made their beds in the leaves on both sides of the trail here,
+and some of the beds are still warm.  The trail leads north and west, and a
+frail path goes south.
 ~
 61 9 0 0 0 3
 D0
-The narrow, dusty trail leads north through the forest.
+The trail bends around a colossal tree.
 ~
 ~
 0 -1 6103
 D2
-The path leads south - away from the trail.
+A path with a lot of ivy on it.
 ~
 ~
 0 -1 6107
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on.  Something very old is standing there.
 ~
 ~
 0 -1 6109
 E
+beds bed leaves wolves~
+   There are eleven beds.  Nine are big, and two are small ones that have
+never been slept in.  The wolves have been keeping them ready.
+~
+E
 tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
-~
-E
-path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   The trunks have been rubbed smooth at shoulder height.  It is the shoulder
+height of something that you wouldn't like to meet.
 ~
 S
 #6109
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way east-west between huge, ancient
-trees that stand close on all sides.  Not a sound is to be heard - everything
-is ominously quiet.
+The Tree That Ate The Farm~
+   One of the great old trees stands beside the trail here.  It has got so
+big that it has swallowed a fence, a milestone and most of a plow.  It moans
+now and then, deep down, like a ship at anchor.  The trail leads east and
+west.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on.  There are hollows in the leaves.
 ~
 ~
 0 -1 6108
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on.  There is something shiny in the trees.
 ~
 ~
 0 -1 6110
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+fence milestone plow~
+   They stick out of the bark a little.  There was a farm here once, in a
+clearing, with the sun on it.  The milestone says that Midgaard is four miles
+away.  You can only read the 'gaard'.
 ~
 E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+tree trees trunk trunks~
+   It has a face, a bit, if you stand over here.  It's the face of somebody
+who has stayed at a party for much too long, and can't find the host to say
+good night.
 ~
 S
 #6110
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way between huge, ancient trees that
-stand close on all sides.  The trail leads east and south.  To the west, a
-narrow path leads away from the trail.
+The Shining Threads~
+   Something is shining between the trunks to the west, as fine as hair.  The
+trail bends here, and leads east and south.  A narrow path goes west, towards
+the shine, and somebody has tried to block it with a branch.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on, past a very old tree.
 ~
 ~
 0 -1 6109
 D2
-The narrow, dusty trail leads south through the forest.
+The trail goes on to the south.
 ~
 ~
 0 -1 6111
 D3
-The narrow path leads west between the giant trees.
+A narrow path leads between the giant trees, and there are threads over it.
 ~
 ~
 0 -1 6130
 E
-tree trees trunk trunks~
+tree trees trunk trunks threads thread~
    Some of the trunks to the west are covered in a thin, almost transparent
-substance.  It looks like small threads woven carefully together.
+substance.  It looks like small threads woven carefully together.  You touch
+one.  A long way off, something else feels you do it.
 ~
 E
-path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+branch path~
+   A strip of cloth is tied to it.  'SPIDERS. LEVEL EIGHT, by the dozen.  The
+queen is FIFTEEN. She has a guest who is TWENTY.'
 ~
 S
 #6111
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way north-south between huge, ancient
-trees that loom ominously above you.
+The Old Birches~
+   The trail runs through a stand of birches here, and they are the only pale
+thing in this forest that you are glad to see.  They are as thick as towers.
+Birches don't live for long.  It is supposed to be what they are good at.
+The trail leads north and south.
 ~
 61 9 0 0 0 3
 D0
-The narrow, dusty trail leads north through the forest.
+The trail bends to the east.
 ~
 ~
 0 -1 6110
 D2
-The narrow, dusty trail leads south through the forest.
+The trail goes on to a fork.
 ~
 ~
 0 -1 6112
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+tree trees trunk trunks birches birch~
+   The bark is peeling off in sheets, like the pages of a letter that
+somebody has started again and again.  Every page says the same thing.  It is
+quite blank.
 ~
 S
 #6112
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads north and west and to the
-east, a frail path leads away from the trail.
+The Heap Of Stones~
+   A fork in the trail has been marked here with a heap of stones, and every
+traveler has added one.  The heap is taller than you are.  The trail leads
+north and west, and a frail path goes east.
 ~
 61 9 0 0 0 3
 D0
-The narrow, dusty trail leads north through the forest.
+The trail goes on.  The trees are paler there.
 ~
 ~
 0 -1 6111
 D1
-The path leads east - away from the trail.
+A frail path, away from the trail.
 ~
 ~
 0 -1 6113
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on to a bend.
 ~
 ~
 0 -1 6127
 E
+stones stone heap~
+   You add one of your own.  Under the last few there is a slip of paper: 'If
+you are reading this then you have been walking in a circle.  EAST and then
+down to the river.  WEST for the dragon and the orcs.  NORTH for home.'
+~
+E
 tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
-~
-E
-path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   They are elms.  You had heard that there weren't any big elms left.
 ~
 S
 #6113
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Ancient
-gray trees loom in all directions.  The path continues south and west.
+The Dropped Branch~
+   A long, gray branch has come down across this path, and it lies there as
+if it had been put down with care.  The forest goes on for a long way above
+it.  The path leads south and west.
 ~
 61 9 0 0 0 3
 D2
-The narrow path winds its way through the trees to the south.
+The path leads down to a crossing.
 ~
 ~
 0 -1 6114
 D3
-The narrow path winds its way through the trees to the west.
+The path leads to a heap of stones beside the trail.
 ~
 ~
 0 -1 6112
 E
 path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   It goes around the branch in a big loop.  There wasn't any need for that.
+Whoever made it wanted to be polite.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   The tree above you has let go of all its lower branches, one after
+another.  It couldn't fall down, and so it has been trying to do it in small
+pieces.
 ~
 S
 #6114
-A Junction In The Deep, Dark Forest~
-   You are by a junction where three paths meet.  Ancient gray trees tower
-above you on all sides.  Paths lead north, east and west.
+The Holly Ring~
+   Three paths meet here in a ring of holly bushes, dark and glossy and hung
+with red berries.  The birds have eaten none of them.  The paths lead north,
+east and west.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path leads up, around a branch.
 ~
 ~
 0 -1 6113
 D1
-The narrow path winds its way through the trees to the east.
+The path goes on into some fog.
 ~
 ~
 0 -1 6115
 D3
-The narrow path winds its way through the trees to the west.
+The path leads down.  You can smell water.
 ~
 ~
 0 -1 6122
 E
+holly berries berry bushes birds~
+   A robin is sitting in it with his beak open.  After a while he sings four
+notes, and stops, and seems to be trying to remember what the song was for.
+It was for spring.
+~
+E
 path paths~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   Somebody has laid out sticks in the shape of an arrow.  It points west,
+and next to it is a drawing of a river.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   They stand well back from the holly.  It has a sharp tongue.
 ~
 S
 #6115
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  You feel
-as if the ancient trees observe you in watchful silence.  The path continues
-north and west.
+The Standing Fog~
+   Fog lies on the ground here, up to your knees, and it doesn't move when
+you walk through it.  You leave a path behind you, like in snow.  The path
+leads north and west.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path climbs up out of the fog.
 ~
 ~
 0 -1 6116
 D3
-The narrow path winds its way through the trees to the west.
+The path leads to a ring of holly bushes.
 ~
 ~
 0 -1 6114
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+fog path~
+   There are other tracks in it.  One of them is a rabbit's.  It goes to the
+middle, and sits down, and it hasn't come out again.  You go and look, and
+there is a rabbit.  It is fine.  It is only thinking.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   You can't see their roots at all, only the trunks, coming up out of white.
+They look like the legs of something.
 ~
 S
 #6116
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Giant,
-gray trees loom ominously on all sides.  The path continues east and south.
+The Wargs' Rock~
+   The ground is trodden flat around a big flat rock here, and there is black
+fur on it.  The wargs lie here, when they aren't doing something worse.  The
+path leads east and south.
 ~
 61 9 0 0 0 3
 D1
-The narrow path winds its way through the trees to the east.
+The path leads to a crossing.
 ~
 ~
 0 -1 6117
 D2
-The narrow path winds its way through the trees to the south.
+The path goes down into some fog.
 ~
 ~
 0 -1 6115
 E
+rock fur~
+   It is a good place to lie in the sun.  You can see that it was, from the
+way the hollow has been worn.  Now they lie here out of habit, with their
+noses pointing up, and wait.
+~
+E
 path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   It has been made by feet that are bigger than yours, and there are more of
+them.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   All the bark is gone up to the height of your head.  It has been chewed
+off out of temper.
 ~
 S
 #6117
-A Junction In The Deep, Dark Forest~
-   You are by a junction where three paths meet.  Ancient, gray trees seem
-to observe you silently you from all sides.  Paths lead north, east and west.
+The Oak With The Swing~
+   Three paths meet here under an oak with a swing on it.  The ropes are as
+thick as your arm by now, because the bark has grown down over them.  The
+paths lead north, east and west.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path leads to a crossing with a stump in it.
 ~
 ~
 0 -1 6106
 D1
-The narrow path winds its way through the trees to the east.
+The path goes on.  It is thick with ferns there.
 ~
 ~
 0 -1 6118
 D3
-The narrow path winds its way through the trees to the west.
+The path leads to a big flat rock.
 ~
 ~
 0 -1 6116
 E
-path paths~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+swing ropes rope seat~
+   The seat hangs twelve feet above the ground.  The tree has gone on
+growing, and it has taken the swing with it.  It is swaying a little, in case
+anybody comes.
 ~
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+path paths~
+   The ground under the swing has two grooves in it, from small heels.
+~
+E
+tree trees trunk trunks oak~
+   It is a kind old oak, and very tired.  It remembers every one of them.
 ~
 S
 #6118
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Ancient,
-gray trees loom everywhere.  The path continues south and west.
+The Black Ferns~
+   Black ferns grow over this path, higher than your head, and you have to
+push your way through them with your arms in front of your face.  They close
+behind you without a sound.  The path leads south and west.
 ~
 61 9 0 0 0 3
 D2
-The narrow path winds its way through the trees to the south.
+The path comes out of the ferns there.
 ~
 ~
 0 -1 6119
 D3
-The narrow path winds its way through the trees to the west.
+The path leads to an oak with something hanging from it.
 ~
 ~
 0 -1 6117
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+ferns fern~
+   Ferns like the dark.  These have done so well that they have started to
+look down on you.  A small sign has been tied to one: 'If you hear breathing,
+it is only you.  If it stops when you stop, that's all right.  If it doesn't,
+RUN.'
 ~
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+tree trees trunk trunks path~
+   You can't see them.  You walk into one and say sorry.
 ~
 S
 #6119
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Huge,
-ancient trees are on all sides.  The path continues north and south.
+The Hungry Mushrooms~
+   Mushrooms grow on everything here: the ground, the stones and an old boot.
+It is their job to clear away what is dead, and they have run out of it, and
+they are trying whatever else they can find.  The path leads north and south.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path goes into a lot of black ferns.
 ~
 ~
 0 -1 6118
 D2
-The narrow path winds its way through the trees to the south.
+The path leads down to the river.
 ~
 ~
 0 -1 6120
 E
+mushrooms mushroom boot stones toadstools~
+   You have stood still for about a minute, and there is a small one on your
+bootlace.
+~
+E
 path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   It is soft, and it bounces.  You decide not to think about what it is made
+of.
 ~
 E
 tree trees trunk trunks~
-   You feel as if they are watching you.
+   They have rings of mushrooms around them, like people around a coach that
+is late.
 ~
 S
 #6120
-On The River Bank In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  To the
-south a fast river is flowing westward through the forest.  Ancient gray
-trees loom on both banks.  The path continues north and west.
+On The River Bank~
+   You come out on the bank of a fast, dark river, and even here there isn't
+any sky.  The trees on both sides have reached across and taken hold of each
+other.  One of the very old ones stands with its feet in the water.  The path
+leads north and west, and to the south you could wade in.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path goes up into the forest.
 ~
 ~
 0 -1 6119
 D2
-It looks as if you can enter the fast flowing river just to the
-south.
+It looks as if you can enter the fast flowing river just to the south.  You
+would need a boat.
 ~
 ~
 0 -1 901
 D3
-The narrow path winds its way through the trees to the west.
+The path goes on along the bank, into some mist.
 ~
 ~
 0 -1 6121
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
-~
-E
 bank banks tree trees trunk trunks~
-   The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
+   The old one by the water is a willow.  Rivers eat the ground from under a
+willow, a little every year, until one night it goes in with a splash.
+That's how a willow travels.  This one has been ready for ages.  It has all
+its leaves packed.
 ~
 E
 river~
-   The river flows fast and strong.  It is black or looks so in the gloom.
+   The river flows fast and strong, to the west.  It is black, or looks so in
+the gloom.  Far down it there is an island, and people say that whoever lives
+there built his house so that nobody could ever find the way out.
+~
+E
+path~
+   The river has nibbled at the edge of it.
 ~
 S
 #6121
-A Dead End Path On The River Bank In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  The
-ancient trees stand so close that the path disappears between the dusty
-roots.  To the south a dark river flows from east to west.  The path leads
-back east.  To the west the trees give way to a bare mound wrapped in mist, and
-a weathered signpost leans beside it.
+The End Of The Path~
+   The path stops here between the dusty roots, as if it had lost its nerve.
+To the south the dark river flows by.  To the west the trees give way to a
+bare mound wrapped in mist, and a weathered signpost leans beside it.  The
+only sensible way is back to the east.
 ~
 61 9 0 0 0 3
 D1
-The narrow path winds its way through the trees to the east.
+The path goes back along the river bank.
 ~
 ~
 0 -1 6120
@@ -668,93 +697,97 @@ A bare mound rises out of the mist there.  Nothing grows on it.
 0 -1 28400
 E
 path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   Yours are the only footprints that go this far.  There are some others,
+that come FROM there.
 ~
 E
 bank banks tree trees trunk trunks~
-   The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
+   None of the trees here leans to the west.  They lean every other way.
 ~
 E
 river~
-   The river flows fast and strong.  It is black or looks so in the gloom.
+   The river flows fast and strong.  It gets a bit faster just as it passes
+the mound.
 ~
 E
 sign post signpost weathered~
-   Under the barrow mound to the west lies Ghenna, the fallen city.  Only heroes
-of level 46 to 50 should go there.  The thing that guards the mound has the key.
+   Under the barrow mound to the west lies Ghenna, the fallen city.  Only
+heroes of level 46 to 50 should go there.  The thing that guards the mound
+has the key.
 ~
 S
 #6122
-A Small Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  Giant,
-gray trees loom ominously all around.  The path continues east and south.
+The Moss Bank~
+   This path runs down a bank of moss, so deep and soft that you sink in to
+your ankles.  The river is somewhere below.  The path leads east and south.
 ~
 61 9 0 0 0 3
 D1
-The narrow path winds its way through the trees to the east.
+The path leads to a ring of holly bushes.
 ~
 ~
 0 -1 6114
 D2
-The narrow path winds its way through the trees to the south.
+The path leads down to the river.
 ~
 ~
 0 -1 6123
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+moss path bank~
+   Somebody has lain down here for a nap.  You can see the shape of a person,
+very clear, with the arms behind the head.  There is no one in it, but the
+moss is still warm.
 ~
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   The moss has climbed up them, like a blanket that somebody has pulled up
+to their chin.
 ~
 S
 #6123
-A Junction On The River Bank In The Deep, Dark Forest~
-   You are by a junction where three paths meet.  Ancient, gray trees seem
-to observe you silently you from all around.  To the south a dark river
-flows from east to west through the forest.  Paths lead north, east and west.
+The Ferry Post~
+   Three paths meet here on the river bank, where a very old tree leans out
+over the dark water.  The paths lead north, east and west.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path climbs up a mossy bank.
 ~
 ~
 0 -1 6122
 D1
-The narrow path winds its way through the trees to the east.
+The path goes on along the river.  There are paving stones there.
 ~
 ~
 0 -1 6124
 D3
-The narrow path winds its way through the trees to the west.
+The path goes on along the river.
 ~
 ~
 0 -1 6125
 E
 path paths~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+   There used to be a ferry here.  The post is still standing, with a bell on
+it that has turned green.
 ~
 E
 bank banks tree trees trunk trunks~
-   The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
+   It leans right out over its own reflection.  The one in the water is lying
+down, with its branches spread and its eyes shut.  The real one can't stop
+looking at it.
 ~
 E
 river~
-   The river flows fast and strong.  It is black or looks so in the gloom.
+   The river flows fast and strong, to the west.  The leaves that fall into
+it are the only things here that are going anywhere.
 ~
 S
 #6124
-An Old Path In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.  The
-ancient trees stand so close that the path disappears between the dusty
-roots.  To the south a dark river flows from east to west.  The path leads
-back west, and an old stone road begins to the north beside a mossy signpost.
+The Old Stone Road~
+   Old paving stones begin here under the roots, and a mossy signpost stands
+beside them.  A stone road leads north, straight as a ruler, to some large,
+dark building.  The river flows by to the south, and the path along the bank
+leads west.
 ~
 61 9 0 0 0 3
 D0
@@ -763,255 +796,257 @@ The old stone road leads north toward a large, dark building.
 ~
 0 -1 29955
 D3
-The narrow path winds its way through the trees to the west.
+The path goes back along the river.
 ~
 ~
 0 -1 6123
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+path road stones paving~
+   Bells used to ring at the end of this road.  You feel that you can very
+nearly hear them, and you very nearly wish that you couldn't.
 ~
 E
 bank banks tree trees trunk trunks~
-   The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
+   The trees have stayed off the stone road.  It isn't out of respect.
 ~
 E
 river~
-   The river flows fast and strong.  It is black or looks so in the gloom.
+   The river flows fast and strong.  It is black, or looks so in the gloom.
 ~
 E
 sign post signpost mossy~
-   The abandoned cathedral lies to the north.  The dead walk in it, and so does
-their master.  Only heroes of level 40 to 43 should pass its gate.
+   The abandoned cathedral lies to the north.  The dead walk in it, and so
+does their master.  Only heroes of level 40 to 43 should pass its gate.
 ~
 S
 #6125
-A Small Path On The River Bank In The Deep, Dark Forest~
-   You are on a narrow path leading through the deep, dark forest.
-Ancient gray trees loom everywhere.  To the south a dark river flows
-westward through the forest.  The path continues north and east.
+The Beavers' Tree~
+   A good straight branch lies beside the path here, as heavy as an anvil.
+The river runs by to the south, and beavers have been busy on its bank.  The
+path leads north and east.
 ~
 61 9 0 0 0 3
 D0
-The narrow path winds its way through the trees to the north.
+The path leads up to the trail.
 ~
 ~
 0 -1 6126
 D1
-The narrow path winds its way through the trees to the east.
+The path goes on along the river.
 ~
 ~
 0 -1 6123
 E
-path~
-   The path seems all too frail.  One of the giant roots could probably crush it
-in a single blow.
+beavers beaver teeth marks~
+   They have gnawed one of the big trees nearly the whole way through.  You
+can see daylight, or you could, if there were any.  It ought to have come
+down years ago.  The beavers are sitting in a row and looking up at it.
 ~
 E
 bank banks tree trees trunk trunks~
-   The ancient crowns of trees on both banks reach together forming a dense roof
-above the dark river.
+   It stands on a bit of wood as thin as your wrist.  It isn't even swaying.
+'THANK YOU FOR TRYING', says the bark.
+~
+E
+path~
+   It is covered in wood chips.  They are still white.
 ~
 E
 river~
-   The river flows fast and strong.  It is black or looks so in the gloom.
+   The river flows fast and strong, to the west.
 ~
 S
 #6126
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads north and west, and to the
-south a frail path leads away from the trail.
+The Lightning Pine~
+   The trail comes to a place where lightning has struck, and struck, and
+struck again.  The air smells of tin.  The trail leads north and west, and a
+frail path goes south.
 ~
 61 9 0 0 0 3
 D0
-The narrow, dusty trail leads north through the forest.
+The trail goes on to a bend.
 ~
 ~
 0 -1 6127
 D2
-The path leads south - away from the trail.
+A frail path.  You can hear the river.
 ~
 ~
 0 -1 6125
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on into the west.
 ~
 ~
 0 -1 6128
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+tree trees trunk trunks lightning~
+   It is a pine, and it has been split from top to bottom seven times.  Every
+time it has healed.  It has grown an iron spike at the top all by itself, out
+of an old weathercock, and it holds that up as high as it can whenever there
+is a storm.
 ~
 E
 path~
-   The path seems fragile and unsafe compared to the enormous trunks that loom
-around it.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   The path to the south leads down to the river.
 ~
 S
 #6127
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way between huge, ancient trees
-standing close on all sides.  The trail leads east and south.
+The Warm Patch~
+   Two wargs have fought here over something, and it wasn't food.  The leaves
+are torn up all around a small round patch of moss, just big enough for one
+of them to lie on.  The trail leads east and south.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail leads to a heap of stones.
 ~
 ~
 0 -1 6112
 D2
-The narrow, dusty trail leads south through the forest.
+The trail goes on.  It smells of tin there.
 ~
 ~
 0 -1 6126
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+moss patch leaves~
+   You put your hand on it.  It's warm.  Once, a long time ago, a bit of sun
+used to get through here for ten minutes in the afternoon.  They are still
+fighting about whose turn it is.
 ~
 E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+tree trees trunk trunks~
+   Oaks and ashes, hand in hand over your head.  They would let go if they
+knew how.
 ~
 S
 #6128
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way east-west between huge, ancient
-trees that stand close on all sides.  Not a sound is to be heard - everything
-is ominously quiet.
+The Tagged Trees~
+   Something with a great deal of patience has hung little wooden tags on all
+the trees here, on green string.  They stir a bit when you go by, like
+leaves.  The trail leads east and west.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on.  A tall, black pine is standing there.
 ~
 ~
 0 -1 6126
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on.  The trees stand closer there.
 ~
 ~
 0 -1 6129
 E
-tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
+tags tag string~
+   They are from the druids of the Standing Wood.  'Ash, 412 years.  SAVED.'
+'Oak, 780 years.  SAVED.' 'Oak, 1,020 years.  SAVED.' On the back of the last
+one some sap has run down, and it has dried into letters: 'ask me'.
 ~
 E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+tree trees trunk trunks~
+   They all wear their tags on the lowest branch, and they hold it a little
+away from themselves.
 ~
 S
 #6129
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way east-west between huge, ancient
-trees that stand close on all sides.  Not a sound is to be heard - everything
-is ominously quiet.
+The Narrow Place~
+   The trunks stand so close here that you have to go sideways.  They have
+all grown towards one another over the years, a finger's breadth at a time,
+for company.  The trail leads east and west.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The trail goes on.  Something is hanging from the trees there.
 ~
 ~
 0 -1 6128
 D3
-The narrow, dusty trail leads west through the forest.
+The trail goes on, and it gets dusty.
 ~
 ~
 0 -1 6135
 E
 tree trees trunk trunks~
-   These ancient trees must have been here for many, many years.  It is
-impossible to catch even a glimpse of anything above the lowest branches.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   Halfway through you stop, because you can feel them.  There is a pulse in
+the wood on both sides of you, very slow.  One beat.  You count to ninety.
+One beat.  You are glad when you are out again, and then you are a bit sorry.
 ~
 S
 #6130
-A Narrow Trail Through The Deep, Dark Forest~
-   You are on a dusty trail winding its way westward between huge, ancient
-trees that stand close on all sides.  The tree trunks seem to be covered in
-some sticky substance which gets much stickier towards the west!  Beware!
+Under The Sticky Ropes~
+   Sticky white ropes hang between the trees here, and they get thicker
+towards the west, where they hang right over the path.  Somebody has nailed a
+wooden sign to a trunk.  You could climb up one of the sticky trees.  The
+path leads east, and it is a good time to think about that.
 ~
 61 9 0 0 0 3
 D1
-The narrow, dusty trail leads east through the forest.
+The path leads back to the trail.
 ~
 ~
 0 -1 6110
 D3
-The sticky substance is hanging like ropes between the trees just above the
-path.  To the west the path seems to be covered with these giant threads
-covered with glue.  You can sense the forces of evil coming from the west
-and your bones tell you it may not be such a good idea to proceed.
+The sticky ropes hang between the trees just above the path.  The path to the
+west leads right under them.  IT IS A TRAP.
 ~
 ~
 0 -1 6131
 D4
+You could climb up the sticky trunk.  There is a web up there as big as a
+field.
 ~
 ~
 0 -1 6132
 E
 tree trees trunk trunks~
-   The sticky substance is hanging like ropes between the ancient trees,
-crossing the path just out of reach.  It might be possible to climb one of the
-sticky trunks.
-~
-E
-trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   The sticky ropes hang between the ancient trees, and cross the path just
+out of reach.  It might be possible to climb one of the sticky trunks.
 ~
 E
 substance rope ropes thread threads~
-   The substance reminds you of giant threads covered with glue.  If it hadn't
-been for the size you could have sworn it was part of a spider web.
+   They are giant threads covered with glue.  If it weren't for the size, you
+could have sworn that they were part of a spider web.  Look at it this way:
+they are part of a spider web.
+~
+E
+path~
+   There are a lot of boot prints that go west.  You look for the ones that
+come back.  They are there, but they are very far apart, and there is
+something odd about them.  They were made by hands.
 ~
 S
 #6131
 The Deadly Spider Web~
-   You are walking along the narrow path, ducking under the sticky ropes
-as you advance...
->
-A huge, poisonous spider drops from above!
-A huge, poisonous spider drops from above!
-A huge, poisonous spider drops from above!
->
-The huge, poisonous spider stings you!  You resist the poison!
-The huge, poisonous spider stings you!  You are poisoned!
-The huge, poisonous spider stings you!  You are poisoned!
+   You walk along the narrow path, and duck under the sticky ropes as you go.
+Then you step on one.  A huge, poisonous spider drops from above!  And
+another one!  And one more, who doesn't want to miss it!  You did see the
+sign, didn't you?  The only way out is up.
 ~
 61 131084 0 0 0 3
 D4
+Up, and back to the path.  Climb!
 ~
 ~
 0 0 6130
+E
+ropes rope spider spiders~
+   They have hung up everyone they caught, in neat white parcels, with a
+label on each one.  Nothing that they put away for the winter spoils any
+more.  They have got enough for the next two hundred years, and they still
+can't help themselves.
+~
 S
 T 6100
 #6132
 Up In The Tree~
-   You are hanging on the outside of a huge tree trunk covered in a sticky
-substance.  Directly to the west is an immense spider web suspended between
-numerous of the giant trees including the one you are hanging on.  To the
-north is what looks like a large webbed entrance.
+   You are holding on to the outside of a huge tree trunk, and it is so
+sticky that it is holding on to you as well.  To the west is an immense web,
+stretched between the giant trees.  To the north there is a gap in it, like a
+gate, with a notice on it.  The forest path is below you.
 ~
 61 13 0 0 0 6
 D0
-To the north is what looks like a large expanse of webbing which extends
-very far into the trees.
+A gate in the web, and miles of webbing behind it.
 ~
 ~
 0 -1 6301
@@ -1027,15 +1062,26 @@ Downwards is the narrow forest path.
 0 -1 6130
 E
 web~
-   The spider web stretches out to the west.  It looks as if it is possible to
-walk on it.
+   The spider web stretches out to the west.  It looks as if it is possible
+to walk on it.
+~
+E
+notice gate gap~
+   It has been spun into the web, in small, neat, round letters.  'ARACHNOS.
+Visitors are always welcome, up to LEVEL 26. Please wriggle at the gate, and
+somebody will come.'
+~
+E
+tree trunk~
+   It says something under your ear, through the bark.  'They... tickle.'
 ~
 S
 #6133
-On The spider web~
-   You are balancing carefully on the giant sticky threads that holds the
-giant web in place.  To the east is a giant tree trunk and to the west is
-an entrance to a cave-like structure made from many layers of spider web.
+On The Spider Web~
+   You balance on threads as thick as ship's ropes, high up over the forest
+floor.  The whole web hums under your feet, and every step that you take is
+news to somebody.  A giant tree trunk is to the east.  To the west is the
+entrance of something like a cave, all made of silk.
 ~
 61 9 0 0 0 6
 D1
@@ -1049,21 +1095,23 @@ To the west is the entrance to the cave-like structure.
 ~
 0 -1 6134
 E
-cave structure~
-   It covers a ground area corresponding to an irregular circle with a diameter
-of about 20 feet and is nearly 10 feet tall.  It looks very old.
+cave structure entrance~
+   It covers a circle about twenty feet across, and it is nearly ten feet
+tall.  It looks very old.  A tiny lantern hangs over the entrance, with a
+glow-worm in it, and it is rather elegant.
 ~
 E
-web~
-   The immense spider web moves softly.
+web threads thread~
+   The immense spider web moves softly.  There are drops of dew all along it.
+It hasn't been morning here for years, and they have never dried.
 ~
 S
 #6134
 The Den Of The Queen Spider~
-   You are inside a cave-like structure that seems to be made entirely
-from countless layers of spider web.  Temperature and humidity is very
-high making it hard to breathe the foul air that lingers here.  The walls
-are covered with open cocoons.
+   It is hot and damp in the den of the queen spider, and hard to breathe.
+The walls are made of layer upon layer of silk, and they are covered with
+open cocoons.  Two tea cups stand on a low table.  It looks as if you have
+come in during a conversation.  The way out is to the east.
 ~
 61 9 0 0 0 6
 D1
@@ -1073,77 +1121,89 @@ Compared to this place the east exit looks inviting.
 0 -1 6133
 E
 cocoon cocoons~
-   The cocoons are burst open as if something inside really wanted to get out.
-They are at the size of a human head.
+   The cocoons have burst open, as if something inside really wanted to get
+out.  They are the size of a human head.  The queen has had eleven thousand
+children, and all of them lived.  It isn't supposed to go like that.  She is
+very proud, and she would like to lie down.
 ~
 E
 web wall walls~
    The sticky walls are covered with open cocoons.
 ~
+E
+table cups cup tea~
+   One of the cups is full of tea.  The other one is full of something that
+was alive this morning.  There is a map between them, of a city under the
+ground.  'THE WEBBED CITY', it says, in a script like silver wire, and
+somebody has marked all the doors that used to be locked.
+~
 S
 #6135
-A Dusty Trail In The Deep, Dark Forest~
-   You are on a dusty trail leading through the deep, dark forest.  Ancient
-gray trees loom all around you.  The trail continues north and east.
+The Dusty Bend~
+   A dusty bend in the trail, where nobody has walked for so long that small
+gray cobwebs stand in the footprints.  The trees all lean a little to the
+east here, away from something.  The trail leads north and east.
 ~
 61 9 0 0 0 3
 D0
-The dusty trail leads north through the trees.
+The trail goes on.  The trees there have been hurt.
 ~
 ~
 0 -1 6136
 D1
-The dusty trail leads east through the trees.
+The trail goes on through a narrow place.
 ~
 ~
 0 -1 6129
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   They aren't frightened of what is up ahead.  They have seen that it can
+knock a tree down, or nearly, and they are all trying to be next.
 ~
 S
 #6136
-A Dusty Trail In The Deep, Dark Forest~
-   You are on a dusty trail leading through the deep, dark forest.  Ancient,
-gray trees loom everywhere.  The trail continues south and west.  A broad
-irregular path leads eastward away from the trail.
+The Clawed Trees~
+   The trees along the east side have been torn to ribbons here, up to the
+height of a house.  A broad path goes that way, with a scorched signpost
+beside it.  The dusty trail leads south and west.
 ~
 61 9 0 0 0 3
 D1
-The trees standing on the sides of the path have scratch marks on them.
+A broad path.  The trees on both sides of it have been clawed.
 ~
 ~
 0 -1 6142
 D2
-The dusty trail leads south through the trees.
+The dusty trail leads south, to a bend.
 ~
 ~
 0 -1 6135
 D3
-The dusty trail leads west through the trees.
+The dusty trail goes on.  It comes to an end there.
 ~
 ~
 0 -1 6137
 E
 trail~
-   The dark and dusty trail seems fragile compared to the massive trunks, and in
-some places, giant gray roots have broken up through its surface.
+   You could follow it with your eyes shut.  That would also save you from
+having to look to the east.
 ~
 E
-path~
-   The trees standing on the sides of the path have scratch marks on them.
+path signpost sign post~
+   'GREEN DRAGON. LEVEL TWENTY. She isn't hungry.  She is just in a TERRIBLE
+mood.'
 ~
 E
-tree trees trunk trunks~
-   To the east the ancient gray giants have many marks as if something with huge
-claws has been tearing at them in rage.
+tree trees trunk trunks marks~
+   Something with huge claws has been tearing at them in rage.  The marks
+close up again overnight, and in the morning it starts from the beginning.
 ~
 S
 #6137
-At The End Of The Trail Through The Deep, Dark Forest~
-   You are on a dusty trail leading through the deep, dark forest.  Ancient
-gray trees loom all around you.  A small trail leads northwards and the only
-other exit is east, along the main trail.
+The End Of The Trail~
+   The dusty trail gives up here.  It has been coming this way for miles, and
+it has only just noticed that there isn't any west left.  A smaller trail
+goes north through the underbrush, and the main one leads back to the east.
 ~
 61 9 0 0 0 3
 D0
@@ -1158,41 +1218,44 @@ The dusty trail leads east through the trees.
 0 -1 6136
 E
 tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+   Behind the last tree there is another tree.  Someone has walked out to
+check, and come back, and cut a mark into the bark for each day.  He got to
+thirty.  'IT'S TREES', he has written.
+~
+E
+trail~
+   The small one to the north has got orc boots on it, all going the one way.
 ~
 S
 #6138
-On The Narrow Trail~
-   The trail continues to the north and south as it leads through
-the heavy underbrush of this part of the Haon-Dor Forest.  Ancient
-gray trees loom all around you.  The brush seems to be bending
-closely over the path in a somewhat ominous manner, but you easily
-shrug it off.  The trail looks to open up somewhat a short distance
-to the south.
+The Bramble Trail~
+   Thorns and brambles close in on both sides of this little trail, and hold
+on to your sleeves.  They aren't being unfriendly.  They don't get many
+visitors.  The trail leads north and south.
 ~
 61 9 0 0 0 3
 D0
-The narrow trail continues northwards through the underbrush.
+The trail goes on through the brambles.
 ~
 ~
 0 -1 6139
 D2
-The dusty trail leads east through the trees.
+The narrow trail leads south, to the end of the big one.
 ~
 ~
 0 -1 6137
 E
-tree trees trunk trunks~
-   The ancient gray giants seem to observe you silently.
+tree trees trunk trunks thorns brambles~
+   There are bits of cloth on the thorns, from a lot of rough gray shirts.  A
+child's drawing has been caught there, too.  It shows a green family in front
+of a white wall.  They all have tusks, and they are all waving.
 ~
 S
 #6139
-On The Narrow Trail~
-   The trail continues to the north and south as it leads through
-the heavy underbrush of this part of the Haon-Dor Forest.  The
-trail looks surprisingly well trodden along this part.  The brush
-seems to be bending closely over the path in a somewhat ominous
-manner, but you easily shrug it off.
+The Bramble Trail~
+   The brambles have been cut back here, and the ground has been stamped flat
+by a great many boots.  Something is shining to the north, between the last
+of the trees, and it isn't the sun.  The trail leads north and south.
 ~
 61 9 0 0 0 3
 D0
@@ -1201,20 +1264,29 @@ A short distance to the north, you can see something shimmering.
 ~
 0 -1 6203
 D2
-The path leads southwards through the underbrush.
+The path leads southwards through the brambles.
 ~
 ~
 0 -1 6138
+E
+boots ground~
+   They stood here for a long time, a few hundred orcs with everything they
+owned on their backs, and they looked at the light.  Then they went to see if
+it was any good for living behind.  'IT IS SAFE', somebody has scratched on a
+stone.  'YOU CAN'T GET OUT.'
+~
 S
 #6142
-Outside A Cave In The Deep, Dark Forest~
-   You are at the end of a broad, irregular path.  To the north is a very
-large ominous-looking cave opening.  The trees here have many marks as if
-something with huge claws has been tearing at them in rage.
+Outside The Dragon's Cave~
+   The broad path ends in front of a very large cave, and the smell of it
+makes your eyes water.  All the trees around the opening are leaning
+outwards, with their backs to you, and with claw marks from top to bottom.
+The path leads back to the west, and the cave is to the north.
 ~
 61 9 0 0 0 3
 D0
-The disgusting smell of a large reptile emanates from the cave opening.
+The disgusting smell of a large reptile comes from the cave opening.  So does
+a lot of grumbling.
 ~
 ~
 0 -1 6143
@@ -1225,19 +1297,22 @@ The path winds its way westward.
 0 -1 6136
 E
 cave opening~
-   The disgusting smell of a large reptile emanates from the cave opening.
+   It has been made bigger from the inside.  A flat stone in front of it has
+been polished by somebody's belly.  It was her sunbathing stone.
 ~
 E
-tree trees~
-   The ancient gray giants have many marks as if something with huge claws has
-been tearing at them in rage.
+tree trees marks~
+   She has pushed, and pulled, and bitten, and breathed on them.  All she
+wanted was ONE hole in the roof, about as big as a dragon.  The trees have
+really done their best to help.
 ~
 S
 #6143
 The Cave Of The Green Dragon~
-   You are in a big natural cave.  The floor is littered with bones of
-all sorts and the stench is so massive that you could cut it with a
-knife.  The only exit is to the south.
+   This is a big natural cave, and the stench in it is so thick that you
+could cut it with a knife.  Bones cover the floor.  A yellow sun has been
+painted on the ceiling, with a claw, by somebody who had nobody to ask how it
+goes.  The only exit is to the south.
 ~
 61 9 0 0 0 3
 D2
@@ -1247,14 +1322,23 @@ The exit leads out into the forest.
 0 -1 6142
 E
 bone bones floor~
-   Most of the bones on the floor appear to be of human origin.
+   Most of the bones on the floor appear to be human.  A few of them have
+axes.  She had hired those.  It is hard to say what went wrong.  They may
+have asked for money.
+~
+E
+sun ceiling painting~
+   A dragon needs a good long lie in the sun, every day, or it can't get
+warm.  She has been cold since the roof closed.  She has painted it as well
+as she could, with a big smile on it, and she lies under it anyway.
 ~
 S
 #6150
-The Narrow Trail~
-   This trail looks much spookier than any other that's you have seen.  The
-usual animal claw marks and bites on the trees are becoming few and far
-between.  The trail continues north.
+The Raked Trail~
+   White pebbles run along both sides of this trail, and somebody has raked
+it.  There aren't any claw marks on the trees here, or any birds' nests, or a
+single leaf out of place.  You can hear singing, quite a long way off.  The
+trail leads north and south.
 ~
 61 9 0 0 0 3
 D0
@@ -1263,52 +1347,82 @@ The narrow trail continues north.
 ~
 0 -1 6151
 D2
-The trail intersects the main forest path.
+The trail meets the big one, beside a colossal tree.
 ~
 ~
 0 -1 6103
+E
+pebbles pebble leaf leaves~
+   Each of the pebbles has a word painted on it.  You walk along and read
+them.  'Stay.'  'Stay.'  'Stay.'  'Stay.'
+~
+E
+tree trees trunk trunks~
+   They have been bandaged, wherever they had a scratch.  It has been done
+with a lot of love, and it is much too tight.
+~
 S
 #6151
-The Narrow Trail~
-   This area of the trail is also very peculiar.  You can see no signs of
-animal life what so ever.  The structure of the surrounding trees forces
-the path to make a sharp turn to the east.
+The Turning Trail~
+   The trees stand shoulder to shoulder here and make the trail turn, as if
+they were showing you to your seat.  The singing is nearer now.  It is really
+quite beautiful, and it never seems to breathe in.  The trail leads east and
+south.
 ~
 61 9 0 0 0 3
 D1
-The trail bends east.
+The trail bends to the east, towards an enormous tree.
 ~
 ~
 0 -1 6152
 D2
-The start of the trail.
+The trail leads back to the start.
 ~
 ~
 0 -1 6150
+E
+tree trees trunk trunks~
+   You put your ear to one.  The song is in the wood, too, going around and
+around.  Behind it is something else, much lower, that would like to say a
+word if it could only get one in.
+~
 S
 #6152
 The Circle Of Trees~
-   The trees here seem to form a circle around the enormous tree in
-the center.  You notice a wooden door carved into the huge tree to
-the east.  The trail that you followed to get here seems to end at
-the base of the tree.
+   A circle of trees stands around the biggest tree in all of Haon-Dor, and
+you feel as if you had walked into a church in your muddy boots.  A wooden
+door has been carved into the great trunk to the east, with a notice on it.
+The trail leads back to the west.
 ~
 61 9 0 0 0 3
 D1
-The tree door is carved beautifully.
+The door in the tree is carved beautifully.
 ~
 door~
 1 -1 6153
 D3
-The bend on the trail.
+The trail leads to a bend.
 ~
 ~
 0 -1 6151
+E
+tree trees trunk circle~
+   The Great Tree goes up, and up, and through the roof.  It is the only one
+here that has its head in the sun.  It has seen the city built, twice.  You
+feel it notice you, in the way that a hill might.
+~
+E
+notice door~
+   'THE DRUIDS OF THE STANDING WOOD. We have promised the forest that nothing
+in it will ever fall again.  Come in and be glad with us!  PS: Please don't
+bring an axe.  Our ELDER is a dear old man, but he is LEVEL NINETEEN.'
+~
 S
 #6153
 Inside The Great Tree~
-   You have stepped inside of this hollowed tree.  From here steps lead down
-into darkness or you can exit the tree by going west.
+   The Great Tree is hollow, and you are standing inside it.  The walls are
+polished heartwood, as red as a fox, and coats and garlands hang on them in
+rows.  Steps lead down into the dark.  The door is to the west.
 ~
 61 9 0 0 0 3
 D3
@@ -1317,35 +1431,60 @@ The door is carved beautifully.
 door~
 1 -1 6152
 D5
-The steps look appear like they will hold your weight.
+The steps look as if they will hold your weight.
 ~
 ~
 0 -1 6154
+E
+walls wall heartwood~
+   You can see all the rings from in here.  There is a wide one for each good
+summer, and a black one for the great fire.  In the last few years they don't
+get wider or thinner.  They are all exactly the same.
+~
+E
+coats coat garlands garland~
+   They are green, and homemade.  Each has a pocket with a trowel and an
+apple in it.  These aren't bad people.  You would have liked to be able to
+say that they were.
+~
 S
 #6154
 The Underground Hallway~
-   This hallway is apparently one of the roots of the tree hollowed out.
-The hall leads south to a room where you hear strange noises or you can
-go up the steps.
+   This hallway is one of the Great Tree's own roots, hollowed out and hung
+with little lamps.  The singing fills it from end to end.  The steps lead up,
+and to the south there is a bigger room.
 ~
 61 9 0 0 0 3
 D2
-The hallway looks quite grand.
+The hallway looks quite grand.  The singing comes from there.
 ~
 ~
 0 -1 6155
 D4
-The steps appear like they will hold your weight.
+The steps look as if they will hold your weight.
 ~
 ~
 0 -1 6153
+E
+root walls wall~
+   Down here, where the lamps don't reach, somebody has cut words into the
+living root.  No, nobody has cut them.  They have grown.  'THEY ASKED ME IF I
+WAS AFRAID TO FALL. I SAID YES. WHO ISN'T? THEY NEVER ASKED ME ANYTHING
+ELSE.'
+~
+E
+lamps lamp~
+   They are white, and they don't flicker.  There is a crate behind the steps
+that they came in.  'A gift, from friends.'  There is a stamp on it, of an
+eye that is shut.
+~
 S
 #6155
-The Cultist Temple~
-   This temple, built to a god you don't worship, is a nice place to
-visit but you feel very uncomfortable about spending any amount of
-time here.  The wooden altar seems to almost glow as you enter the
-room.  The only exit is the way you came in.
+The Temple Of The Standing Wood~
+   The druids of the Standing Wood sing in this round room under the Great
+Tree, day and night, by turns.  A wooden altar stands in the middle, and it
+glows, white and steady.  It is a nice place to visit, but you don't feel
+that you ought to stay for very long.  The only exit is the way you came in.
 ~
 61 9 0 0 0 3
 D0
@@ -1353,5 +1492,19 @@ The hallway to the north looks quite grand.
 ~
 ~
 0 -1 6154
+E
+altar glow light~
+   It was only a table, until somebody brought them the light.  An
+inscription runs around the edge: 'We were not the first to be given this,
+and we will not be the last.  The first one was given in the far north, to
+somebody who couldn't bear to say good-bye.'  It doesn't say to whom.
+~
+E
+room druids ceiling roots~
+   The small roots of the tree hang down from the ceiling like hair.  While
+they sing, the ends of them move a little, over a patch of bare earth.  They
+are writing: 'LET THE SMALL ONES HAVE THE SUN.' Then somebody comes along
+with a rake, and makes it nice and smooth again.
+~
 S
 $~
