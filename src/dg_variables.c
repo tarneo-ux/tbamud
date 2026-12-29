@@ -639,9 +639,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "cha")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
               c->real_abils.cha += addition;
-              if (c->real_abils.cha > max) c->real_abils.cha = max;
+              if (c->real_abils.cha > MAX_BASE_SCORE) c->real_abils.cha = MAX_BASE_SCORE;
               if (c->real_abils.cha < 3) c->real_abils.cha = 3;
               affect_total(c);
             }
@@ -662,9 +661,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "con")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
               c->real_abils.con += addition;
-              if (c->real_abils.con > max) c->real_abils.con = max;
+              if (c->real_abils.con > MAX_BASE_SCORE) c->real_abils.con = MAX_BASE_SCORE;
               if (c->real_abils.con < 3) c->real_abils.con = 3;
               affect_total(c);
             }
@@ -681,9 +679,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
             } else if (!str_cmp(field, "dex")) {
               if (subfield && *subfield) {
                 int addition = atoi(subfield);
-                int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
                 c->real_abils.dex += addition;
-                if (c->real_abils.dex > max) c->real_abils.dex = max;
+                if (c->real_abils.dex > MAX_BASE_SCORE) c->real_abils.dex = MAX_BASE_SCORE;
                 if (c->real_abils.dex < 3) c->real_abils.dex = 3;
                 affect_total(c);
               }
@@ -806,9 +803,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "int")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
               c->real_abils.intel += addition;
-              if (c->real_abils.intel > max) c->real_abils.intel = max;
+              if (c->real_abils.intel > MAX_BASE_SCORE) c->real_abils.intel = MAX_BASE_SCORE;
               if (c->real_abils.intel < 3) c->real_abils.intel = 3;
               affect_total(c);
             }
@@ -1054,25 +1050,12 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "str")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
               c->real_abils.str += addition;
-              if (c->real_abils.str > max) c->real_abils.str = max;
+              if (c->real_abils.str > MAX_BASE_SCORE) c->real_abils.str = MAX_BASE_SCORE;
               if (c->real_abils.str < 3) c->real_abils.str = 3;
               affect_total(c);
             }
             snprintf(str, slen, "%d", GET_STR(c));
-          }
-          else if (!str_cmp(field, "stradd")) {
-            if (GET_STR(c) >= 18) {
-              if (subfield && *subfield) {
-                int addition = atoi(subfield);
-                c->real_abils.str_add += addition;
-                if (c->real_abils.str_add > 100) c->real_abils.str_add = 100;
-                if (c->real_abils.str_add < 0) c->real_abils.str_add = 0;
-                affect_total(c);
-              }
-              snprintf(str, slen, "%d", GET_ADD(c));
-            }
           }
           break;
         case 't':
@@ -1128,9 +1111,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
           else if (!str_cmp(field, "wis")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);
-              int max = (IS_NPC(c) || GET_LEVEL(c) >= LVL_GRGOD) ? 25 : 18;
               c->real_abils.wis += addition;
-              if (c->real_abils.wis > max) c->real_abils.wis = max;
+              if (c->real_abils.wis > MAX_BASE_SCORE) c->real_abils.wis = MAX_BASE_SCORE;
               if (c->real_abils.wis < 3) c->real_abils.wis = 3;
               affect_total(c);
             }

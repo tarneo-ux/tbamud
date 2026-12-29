@@ -822,9 +822,9 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
     }
     send_to_char(ch, "\r\n");
   }
-  send_to_char(ch, "Str: [%s%d/%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
+  send_to_char(ch, "Str: [%s%d%s]  Int: [%s%d%s]  Wis: [%s%d%s]  "
 	  "Dex: [%s%d%s]  Con: [%s%d%s]  Cha: [%s%d%s]\r\n",
-	  CCCYN(ch, C_NRM), GET_STR(k), GET_ADD(k), CCNRM(ch, C_NRM),
+	  CCCYN(ch, C_NRM), GET_STR(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_INT(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_WIS(k), CCNRM(ch, C_NRM),
 	  CCCYN(ch, C_NRM), GET_DEX(k), CCNRM(ch, C_NRM),
@@ -846,12 +846,12 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 
   send_to_char(ch, "AC: [%d] (armor points %d, Dex %+d), Attack: [%+d] (Hitroll %+d, Str %+d)\r\n",
 	  compute_armor_class(k), GET_AC(k), dex_app[GET_DEX(k)].defensive,
-	  attack_bonus(k), GET_HITROLL(k), str_app[STRENGTH_APPLY_INDEX(k)].tohit);
+	  attack_bonus(k), GET_HITROLL(k), str_app[GET_STR(k)].tohit);
 
   damage_dice(k, &num, &size);
   send_to_char(ch, "Damage: [%dd%d%+d] (Damroll %+d, Str %+d, Level %+d), Critical: [%s]\r\n",
 	  num, size, damage_bonus(k), GET_DAMROLL(k),
-	  str_app[STRENGTH_APPLY_INDEX(k)].todam, level_damage(k), char_crit_type(k)->name);
+	  str_app[GET_STR(k)].todam, level_damage(k), char_crit_type(k)->name);
 
   send_to_char(ch, "Saving throws: Fort [%+d] (bonus %+d), Reflex [%+d] (bonus %+d), Will [%+d] (bonus %+d)\r\n",
 	  save_bonus(k, SAVING_FORT), GET_SAVE(k, SAVING_FORT),
@@ -1627,13 +1627,12 @@ ACMD(do_restore)
           SET_SKILL(vict, i, 100);
 
       if (GET_LEVEL(vict) >= LVL_GRGOD) {
-	vict->real_abils.str_add = 100;
-	vict->real_abils.intel = 25;
-	vict->real_abils.wis = 25;
-	vict->real_abils.dex = 25;
-	vict->real_abils.str = 25;
-	vict->real_abils.con = 25;
-	vict->real_abils.cha = 25;
+	vict->real_abils.intel = MAX_BASE_SCORE;
+	vict->real_abils.wis = MAX_BASE_SCORE;
+	vict->real_abils.dex = MAX_BASE_SCORE;
+	vict->real_abils.str = MAX_BASE_SCORE;
+	vict->real_abils.con = MAX_BASE_SCORE;
+	vict->real_abils.cha = MAX_BASE_SCORE;
       }
     }
     update_pos(vict);
@@ -2404,8 +2403,8 @@ ACMD(do_wizutil)
       send_to_char(ch, "Rerolled...\r\n");
       roll_real_abils(vict);
       log("(GC) %s has rerolled %s.", GET_NAME(ch), GET_NAME(vict));
-      send_to_char(ch, "New stats: Str %d/%d, Int %d, Wis %d, Dex %d, Con %d, Cha %d\r\n",
-	      GET_STR(vict), GET_ADD(vict), GET_INT(vict), GET_WIS(vict),
+      send_to_char(ch, "New stats: Str %d, Int %d, Wis %d, Dex %d, Con %d, Cha %d\r\n",
+	      GET_STR(vict), GET_INT(vict), GET_WIS(vict),
 	      GET_DEX(vict), GET_CON(vict), GET_CHA(vict));
       break;
     case SCMD_PARDON:
@@ -2970,26 +2969,17 @@ static struct set_struct {
    { "showvnums",  LVL_BUILDER,  PC, BINARY },
    { "siteok",   LVL_GOD,  PC,   BINARY },
    { "str",		LVL_BUILDER, 	BOTH, 	NUMBER },
-   { "stradd",		LVL_BUILDER, 	BOTH, 	NUMBER },
-   { "thief",		LVL_GOD, 	PC, 	BINARY }, /* 50 */
-   { "thirst",		LVL_BUILDER, 	BOTH, 	MISC },
+   { "thief",		LVL_GOD, 	PC, 	BINARY },
+   { "thirst",		LVL_BUILDER, 	BOTH, 	MISC }, /* 50 */
    { "title",		LVL_GOD, 	PC, 	MISC   },
    { "variable",        LVL_GRGOD,	PC,	MISC },
    { "weight",		LVL_BUILDER,	BOTH,	NUMBER },
-   { "wis", 		LVL_BUILDER, 	BOTH, 	NUMBER }, /* 55 */
-   { "questpoints",     LVL_GOD,        PC,     NUMBER },
+   { "wis", 		LVL_BUILDER, 	BOTH, 	NUMBER },
+   { "questpoints",     LVL_GOD,        PC,     NUMBER }, /* 55 */
    { "questhistory",    LVL_GOD,        PC,   NUMBER },
    { "race",		LVL_BUILDER,	PC,	MISC },
    { "\n", 0, BOTH, MISC }
   };
-
-/* The highest value set takes for an ability score, race included. */
-static int set_score_limit(struct char_data *vict, int apply)
-{
-  if (IS_NPC(vict) || GET_LEVEL(vict) >= LVL_GRGOD)
-    return 25;
-  return mortal_score_limit(vict, apply);
-}
 
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg)
 {
@@ -3060,7 +3050,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), PRF_BRIEF);
       break;
     case 6:  /* cha */
-      RANGE(3, set_score_limit(vict, APPLY_CHA));
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.cha = MAX(0, value - race_score_bonus(vict, APPLY_CHA));
       affect_total(vict);
       break;
@@ -3076,7 +3066,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PRF_FLAGS(vict), (PRF_COLOR_2));
       break;
     case 9: /* con */
-      RANGE(3, set_score_limit(vict, APPLY_CON));
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.con = MAX(0, value - race_score_bonus(vict, APPLY_CON));
       affect_total(vict);
       break;
@@ -3088,7 +3078,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_DELETED);
       break;
     case 12: /* dex */
-      RANGE(3, set_score_limit(vict, APPLY_DEX));
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.dex = MAX(0, value - race_score_bonus(vict, APPLY_DEX));
       affect_total(vict);
       break;
@@ -3146,7 +3136,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
        }
        break;
    case 21: /* int */
-      RANGE(3, set_score_limit(vict, APPLY_INT));
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.intel = MAX(0, value - race_score_bonus(vict, APPLY_INT));
       affect_total(vict);
       break;
@@ -3326,21 +3316,14 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_SITEOK);
       break;
     case 48: /* str */
-      RANGE(3, set_score_limit(vict, APPLY_STR));
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.str = MAX(0, value - race_score_bonus(vict, APPLY_STR));
-      vict->real_abils.str_add = 0;
       affect_total(vict);
       break;
-    case 49: /* stradd */
-      vict->real_abils.str_add = RANGE(0, 100);
-      if (value > 0)
-        vict->real_abils.str = 18;
-      affect_total(vict);
-      break;
-    case 50: /* thief */
+    case 49: /* thief */
       SET_OR_REMOVE(PLR_FLAGS(vict), PLR_THIEF);
       break;
-    case 51: /* thirst */
+    case 50: /* thirst */
       if (!str_cmp(val_arg, "off")) {
         GET_COND(vict, THIRST) = -1;
         send_to_char(ch, "%s's thirst is now off.\r\n", GET_NAME(vict));
@@ -3354,25 +3337,25 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
         return (0);
       }
       break;
-    case 52: /* title */
+    case 51: /* title */
       set_title(vict, val_arg);
       send_to_char(ch, "%s's title is now: %s\r\n", GET_NAME(vict), GET_TITLE(vict));
       break;
-    case 53: /* variable */
+    case 52: /* variable */
       return perform_set_dg_var(ch, vict, val_arg);
-    case 54: /* weight */
+    case 53: /* weight */
       GET_WEIGHT(vict) = value;
       affect_total(vict);
       break;
-    case 55: /* wis */
-      RANGE(3, set_score_limit(vict, APPLY_WIS));
+    case 54: /* wis */
+      RANGE(3, MAX_BASE_SCORE);
       vict->real_abils.wis = MAX(0, value - race_score_bonus(vict, APPLY_WIS));
       affect_total(vict);
       break;
-    case 56: /* questpoints */
+    case 55: /* questpoints */
       GET_QUESTPOINTS(vict) = RANGE(0, 100000000);
       break;
-    case 57: /* questhistory */
+    case 56: /* questhistory */
       qvnum = atoi(val_arg);
       if (real_quest(qvnum) == NOTHING) {
         send_to_char(ch, "That quest doesn't exist.\r\n");
@@ -3389,7 +3372,7 @@ static int perform_set(struct char_data *ch, struct char_data *vict, int mode, c
         }
         break;
       }
-    case 58: /* race */
+    case 57: /* race */
       if ((i = parse_race(val_arg)) == RACE_NONE) {
         send_to_char(ch, "That is not a race. The choices are:");
         for (i = RACE_NONE + 1; i < NUM_RACES; i++)

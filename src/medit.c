@@ -553,13 +553,13 @@ static void medit_disp_stats_menu(struct descriptor_data *d)
   if (CONFIG_MEDIT_ADVANCED) {
     /* Bottom section - non-standard stats, togglable in cedit */
     write_to_output(d,
-    "(%sF%s) Str: %s[%s%2d/%3d%s]%s   Saving Throw Bonuses\r\n"
+    "(%sF%s) Str: %s[%s%3d%s]%s      Saving Throw Bonuses\r\n"
     "(%sG%s) Int: %s[%s%3d%s]%s      (%sL%s) Fortitude %s[%s%3d%s]%s (total %+d)\r\n"
     "(%sH%s) Wis: %s[%s%3d%s]%s      (%sM%s) Reflex    %s[%s%3d%s]%s (total %+d)\r\n"
     "(%sI%s) Dex: %s[%s%3d%s]%s      (%sN%s) Will      %s[%s%3d%s]%s (total %+d)\r\n"
     "(%sJ%s) Con: %s[%s%3d%s]%s\r\n"
     "(%sK%s) Cha: %s[%s%3d%s]%s\r\n\r\n",
-        cyn, nrm, cyn, yel, GET_STR(mob), GET_ADD(mob), cyn, nrm,
+        cyn, nrm, cyn, yel, GET_STR(mob), cyn, nrm,
         cyn, nrm, cyn, yel, GET_INT(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_FORT), cyn, nrm, save_bonus(mob, SAVING_FORT),
         cyn, nrm, cyn, yel, GET_WIS(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_REFLEX), cyn, nrm, save_bonus(mob, SAVING_REFLEX),
         cyn, nrm, cyn, yel, GET_DEX(mob), cyn, nrm,   cyn, nrm, cyn, yel, GET_SAVE(mob, SAVING_WILL), cyn, nrm, save_bonus(mob, SAVING_WILL),

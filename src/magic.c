@@ -1413,7 +1413,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     return;
 
   case SPELL_STRENGTH:
-    if (GET_ADD(victim) == 100 && !affected_by_spell(victim, SPELL_STRENGTH))
+    if (GET_STR(victim) >= MAX_SCORE && !affected_by_spell(victim, SPELL_STRENGTH))
       return;
 
     af[0].location = APPLY_STR;

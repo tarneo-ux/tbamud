@@ -1824,8 +1824,9 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
   }
 
   CASE("StrAdd") {
+    /* From before Strength went from 18 straight to 19. Always follows Str. */
     RANGE(0, 100);
-    mob_proto[i].real_abils.str_add = num_arg;
+    mob_proto[i].real_abils.str = convert_exceptional_strength(mob_proto[i].real_abils.str, num_arg);
   }
 
   CASE("Int") {
@@ -3889,7 +3890,6 @@ void init_char(struct char_data *ch)
   ch->real_abils.wis = 25;
   ch->real_abils.dex = 25;
   ch->real_abils.str = 25;
-  ch->real_abils.str_add = 100;
   ch->real_abils.con = 25;
   ch->real_abils.cha = 25;
 

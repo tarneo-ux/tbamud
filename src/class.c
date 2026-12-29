@@ -18,6 +18,7 @@
 #include "structs.h"
 #include "utils.h"
 #include "db.h"
+#include "comm.h"
 #include "spells.h"
 #include "interpreter.h"
 #include "constants.h"
@@ -247,8 +248,6 @@ void roll_real_abils(struct char_data *ch)
       }
   }
 
-  ch->real_abils.str_add = 0;
-
   switch (GET_CLASS(ch)) {
   case CLASS_MAGIC_USER:
     ch->real_abils.intel = table[0];
@@ -281,10 +280,12 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.wis = table[3];
     ch->real_abils.intel = table[4];
     ch->real_abils.cha = table[5];
-    if (ch->real_abils.str == 18)
-      ch->real_abils.str_add = rand_number(0, 100);
     break;
   }
+  /* New scores hold no points from levels, so those can be spent again. */
+  if (!IS_NPC(ch))
+    GET_STAT_POINTS_USED(ch) = 0;
+
   /* Works out aff_abils, race included. */
   affect_total(ch);
 }
@@ -344,32 +345,46 @@ void do_start(struct char_data *ch)
 int practices_per_level(struct char_data *ch)
 {
   if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
-    return MAX(2, wis_app[GET_WIS(ch)].bonus);
+    return MAX(2, wis_app[base_score(ch, APPLY_WIS)].bonus);
 
   return 3;
 }
 
+/* The points ch has earned from levels and not yet put into a score. */
+int stat_points_left(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return 0;
+
+  return MAX(0, MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / LEVELS_PER_STAT_POINT - GET_STAT_POINTS_USED(ch));
+}
+
 /* This function controls the change to maxmove, maxmana, and maxhp for each
- * class every time they gain a level. */
+ * class every time they gain a level. What lasts comes from scores without gear
+ * and spells, or wearing something just to gain a level would pay off for good. */
 void advance_level(struct char_data *ch)
 {
-  int add_hp, add_mana = 0, add_move = 0, i;
+  int add_hp, add_mana = 0, add_move = 0, mana_score, i;
 
-  add_hp = con_app[GET_CON(ch)].hitp + race_level_hit_points(ch);
+  add_hp = con_app[base_score(ch, APPLY_CON)].hitp + race_level_hit_points(ch);
+
+  /* The score that a caster's magic comes from adds mana at the rate that
+   * Constitution adds hit points. */
+  mana_score = base_score(ch, IS_CLERIC(ch) ? APPLY_WIS : APPLY_INT);
 
   switch (GET_CLASS(ch)) {
 
   case CLASS_MAGIC_USER:
     add_hp += rand_number(3, 8);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
     add_move = rand_number(0, 2);
     break;
 
   case CLASS_CLERIC:
     add_hp += rand_number(5, 10);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
     add_move = rand_number(0, 2);
     break;
 
@@ -401,6 +416,9 @@ void advance_level(struct char_data *ch)
   }
 
   announce_race_spells(ch, GET_LEVEL(ch));
+
+  if (GET_LEVEL(ch) < LVL_IMMORT && GET_LEVEL(ch) % LEVELS_PER_STAT_POINT == 0)
+    send_to_char(ch, "You have gained a stat point!  Type 'improve' to use it.\r\n");
 
   snoop_check(ch);
   save_char(ch);

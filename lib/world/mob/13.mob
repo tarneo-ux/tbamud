@@ -30,7 +30,7 @@ Sophroniscus, a sculptor, and Phaenarete, a midwife, he received the regular
 elementary education in literature
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -59,7 +59,7 @@ The Builder Academy librarian sorts through her inventory.
 available to anyone who needs them.
 ~
 10 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 2
 E
@@ -136,7 +136,7 @@ gloves and matching white shoes.  The only part of his body that is visible are
 the eyes.  Very disturbing eyes.
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -185,7 +185,7 @@ the local government and the miserable wages has corrupted most of the
 gateguards.  A simple bribe of about 10 gold is all it takes to get past them.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -281,7 +281,7 @@ The variable questmaster is waiting to set you.
 or not you have done his quest.  This way you can only do this quest once.
 ~
 10 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -307,7 +307,7 @@ on this day.
 Six more weeks of winter for 2003!
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 0
 E
@@ -388,7 +388,7 @@ the hidden mob~
    This mob is hiding. You shouldn't be reading this.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 0
 E

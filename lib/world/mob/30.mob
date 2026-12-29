@@ -125,7 +125,7 @@ Uncle Juan is here ready to take your order.
    He looks like he may or may not have a green card.
 ~
 26635 0 0 0 0 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -222,7 +222,7 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing, and
 you notice that she is surrounded by a blue shimmering aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+4745 12d8+106
+53 -1 -22 10d10+5225 12d8+106
 530 337080
 8 8 2
 WeaponReduction: 45
@@ -236,7 +236,7 @@ Your guildmaster is praying to your God here.
 a peaceful, loving look.  You notice that he is surrounded by a white aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+3545 12d8+101
+53 -1 -22 10d10+3905 12d8+101
 530 337080
 8 8 1
 SpellReduction: 6
@@ -252,7 +252,7 @@ way of the true thief.  She is to be dressed in poor clothing, having the
 appearance of a beggar.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+5445 12d8+106
+53 -1 -22 10d10+5995 12d8+106
 530 337080
 8 8 2
 SpellReduction: 20
@@ -268,7 +268,7 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 59419 0 0 0 0 0 0 0 1000 E
-53 0 -22 10d10+5445 12d8+111
+53 -1 -22 10d10+5995 12d8+111
 530 337080
 8 8 1
 SpellReduction: 20
@@ -284,7 +284,7 @@ He is here to guard the Mage's Guild and his superior knowledge of offensive as
 well as defensive spells make him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 900 E
-53 0 -21 10d10+4145 10d8+105
+53 -1 -21 10d10+4565 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -302,7 +302,7 @@ and his religious devotion combined with his superior skill makes him a deadly
 opponent.
 ~
 256010 0 0 0 80 0 0 0 1000 E
-53 0 -21 10d10+4145 10d8+105
+53 -1 -21 10d10+4565 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -320,7 +320,7 @@ to use them combined with his extraordinary stealth makes him a deadly opponent.
 
 ~
 256010 0 0 0 1572944 0 0 0 400 E
-53 0 -21 10d10+4145 10d8+105
+53 -1 -21 10d10+4565 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -337,7 +337,7 @@ chivalrous deeds.  His duty is to protect the Guild of Swordsmen and his extreme
 skill combined with his experience in warfare makes him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 800 E
-53 0 -21 10d10+4145 10d8+105
+53 -1 -21 10d10+4565 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -428,7 +428,7 @@ Filthy is standing here, eager to serve you a special drink.
 not mess with him or else he'll get upset.
 ~
 26650 0 0 0 16 0 0 0 600 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E

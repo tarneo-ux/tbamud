@@ -153,8 +153,8 @@ static const struct {
   { APPLY_STR, "Strength",     "damage, chance to hit, and carrying weight" },
   { APPLY_DEX, "Dexterity",    "armor class, Reflex saves and thief skills" },
   { APPLY_CON, "Constitution", "hit points each level, and Fortitude saves" },
-  { APPLY_INT, "Intelligence", "makes a magic user's spells harder to resist" },
-  { APPLY_WIS, "Wisdom",       "Will saves; makes a cleric's spells harder to resist" },
+  { APPLY_INT, "Intelligence", "a magic user's mana and spell strength" },
+  { APPLY_WIS, "Wisdom",       "Will saves; a cleric's mana and spell strength" },
   { APPLY_CHA, "Charisma",     "almost nothing, apart from controlling charmed monsters" }
 };
 #define NUM_HUMAN_SCORES ((int) (sizeof(human_scores) / sizeof(human_scores[0])))
@@ -291,6 +291,17 @@ int parse_human_score(const char *arg)
   return i >= 1 && i <= NUM_HUMAN_SCORES ? human_scores[i - 1].apply : APPLY_NONE;
 }
 
+/* The name of an APPLY_ score, or an empty string. */
+const char *score_name(int apply)
+{
+  int i;
+
+  for (i = 0; i < NUM_HUMAN_SCORES; i++)
+    if (human_scores[i].apply == apply)
+      return human_scores[i].name;
+  return "";
+}
+
 /* A human who has not picked their score yet: anyone from before races. */
 bool needs_human_score(const struct char_data *ch)
 {
@@ -309,12 +320,6 @@ int race_score_bonus(const struct char_data *ch, int apply)
   if (apply == race->lowered)
     return -RACE_SCORE_CHANGE;
   return 0;
-}
-
-/* The highest a mortal's score can go, with gear and spells included. */
-int mortal_score_limit(const struct char_data *ch, int apply)
-{
-  return 18 + MAX(0, race_score_bonus(ch, apply));
 }
 
 /* Add the racial part to aff_abils, fresh from real_abils. */
@@ -336,6 +341,31 @@ void apply_race_scores(struct char_data *ch)
   ADD_RACE_SCORE(con, APPLY_CON);
   ADD_RACE_SCORE(cha, APPLY_CHA);
 #undef ADD_RACE_SCORE
+}
+
+/* What a score is without gear and spells, but with the race. The same sums as
+ * apply_race_scores() and the first limit in affect_total(). */
+int base_score(const struct char_data *ch, int apply)
+{
+  const struct char_ability_data *real = &ch->real_abils;
+  int score, bonus = race_score_bonus(ch, apply);
+
+  switch (apply) {
+  case APPLY_STR: score = real->str; break;
+  case APPLY_DEX: score = real->dex; break;
+  case APPLY_INT: score = real->intel; break;
+  case APPLY_WIS: score = real->wis; break;
+  case APPLY_CON: score = real->con; break;
+  case APPLY_CHA: score = real->cha; break;
+  default:        return 0;
+  }
+
+  if (bonus > 0)
+    score += bonus;
+  else if (bonus < 0 && score > 3)
+    score = MAX(3, score + bonus);
+
+  return MAX(0, MIN(score, MAX_BASE_SCORE));
 }
 
 int race_save_bonus(const struct char_data *ch, int type)

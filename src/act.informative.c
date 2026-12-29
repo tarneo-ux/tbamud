@@ -961,6 +961,9 @@ ACMD(do_score)
     send_to_char(ch, "You need %d exp to reach your next level.\r\n",
     level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1) - GET_EXP(ch));
 
+  if ((num = stat_points_left(ch)) > 0)
+    send_to_char(ch, "You have %d stat point%s to use.  Type 'improve'.\r\n", num, num == 1 ? "" : "s");
+
   send_to_char(ch, "You have earned %d quest points.\r\n", GET_QUESTPOINTS(ch));
   send_to_char(ch, "You have completed %d quest%s, ",
        GET_NUM_QUESTS(ch),

@@ -7,7 +7,7 @@ A huge black bat hovers before you.
 with intelligent eyes.
 ~
 196684 0 0 0 80 0 0 0 -200 E
-37 4 -13 7d7+698 6d5+14
+37 4 -13 7d7+880 6d5+14
 370 164280
 8 8 0
 BareHandAttack: 4
@@ -22,7 +22,7 @@ A Zigeuner Gypsy seems shocked by your presence here.
 expected.
 ~
 6216 0 0 0 0 0 0 0 -300 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 380 173280
 8 8 1
 SpellReduction: 16
@@ -35,7 +35,7 @@ A Cigano Gypsy spots you and turns away at a quick pace.
    He seems to be on his way to take care of something.
 ~
 6344 0 0 0 0 0 0 0 -300 E
-37 4 -13 7d7+723 6d5+14
+37 4 -13 7d7+911 6d5+14
 370 164280
 8 8 1
 SpellReduction: 14
@@ -49,7 +49,7 @@ A Tsigani Gypsy comes running at you, weapon drawn!
 deathwish...
 ~
 2152 0 0 0 0 0 0 0 -300 E
-37 4 -13 7d7+748 6d5+14
+37 4 -13 7d7+942 6d5+14
 370 164280
 8 8 1
 BareHandAttack: 3
@@ -64,7 +64,7 @@ A Greater Vampire flings himself on you in a frenzy of Bloodlust!
 attacking you!
 ~
 754264 0 0 0 80 0 0 0 -700 E
-39 3 -14 7d7+847 6d5+16
+39 3 -14 7d7+1066 6d5+16
 390 182520
 8 8 1
 BareHandAttack: 4
@@ -78,7 +78,7 @@ A Lesser Vampire attacks with a power that only a vampire could possess.
    Watch the teeth - something you were supposed to remember about the teeth.
 ~
 692824 0 0 0 80 0 0 0 -800 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 380 173280
 8 8 1
 BareHandAttack: 8
@@ -92,7 +92,7 @@ A huge, terrifying man-like thing is about to bite your neck.
    He moves so fast, it is hard to tell anything about him at all.
 ~
 584282 0 0 0 336 0 0 0 -1000 E
-40 3 -14 8d8+870 6d5+26
+40 3 -14 8d8+1096 6d5+26
 400 192000
 8 8 1
 BareHandAttack: 4

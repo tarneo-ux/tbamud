@@ -1391,7 +1391,7 @@ from it.  He has mastered Compassion, Humility, Justice, Spirituality, Honesty,
 Sacrifice, Valor, and Honor.  He truly is an inspiration to those who know him.
 ~
 10 0 0 0 256 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 Str: 18
@@ -1416,7 +1416,7 @@ true leadership.  His charisma is almost tangible.  On him you see the three
 crown jewels.  These hold power both figuratively and literally.
 ~
 10 0 0 0 256 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 Str: 18
@@ -1512,7 +1512,7 @@ The Armorer stands here.
    The Armorer sells...  Armor.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 Str: 18
@@ -1535,7 +1535,7 @@ The Weaponseller stands here.
    The Weaponseller sells...  Weapons.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 Str: 18
@@ -1558,7 +1558,7 @@ The Boatseller stands here.
    The Boatseller sells...  Boats.
 ~
 10 0 0 0 64 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 Str: 18

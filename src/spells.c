@@ -380,8 +380,8 @@ ASPELL(spell_identify)
 	damage_bonus(victim));
     send_to_char(ch, "Saving throws: Fortitude %+d, Reflex %+d, Will %+d\r\n", save_bonus(victim, SAVING_FORT),
 	save_bonus(victim, SAVING_REFLEX), save_bonus(victim, SAVING_WILL));
-    send_to_char(ch, "Str: %d/%d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
-	GET_STR(victim), GET_ADD(victim), GET_INT(victim),
+    send_to_char(ch, "Str: %d, Int: %d, Wis: %d, Dex: %d, Con: %d, Cha: %d\r\n",
+	GET_STR(victim), GET_INT(victim),
 	GET_WIS(victim), GET_DEX(victim), GET_CON(victim), GET_CHA(victim));
   }
 }

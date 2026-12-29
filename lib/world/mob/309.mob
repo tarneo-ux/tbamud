@@ -8,7 +8,7 @@ Seeing that you wear no colors for any of the Barons, he is not sure what to
 make of you.
 ~
 6170 0 0 0 0 0 0 0 500 E
-33 5 -10 6d6+530 5d5+13
+33 5 -10 6d6+668 5d5+13
 330 130680
 8 8 1
 SpellReduction: 6
@@ -146,7 +146,7 @@ way.  He is certainly not one of the serfs of the area, and does not wear the
 red of Baron Westlawn.
 ~
 90122 0 0 0 0 0 0 0 -400 E
-34 5 -11 6d6+571 5d5+10
+34 5 -11 6d6+719 5d5+10
 340 138720
 8 8 1
 SpellReduction: 8
@@ -268,7 +268,7 @@ the lands around the keep.  If this man fails in his job, many people could
 die.
 ~
 124954 0 0 0 0 0 0 0 500 E
-34 5 -11 6d6+571 5d5+10
+34 5 -11 6d6+719 5d5+10
 340 138720
 8 8 1
 SpellReduction: 8
@@ -282,7 +282,7 @@ A soldier tromps about the keep, stepping in clean rhythm even though he is alon
 in formation even when there is no formation.
 ~
 6220 0 0 0 0 0 0 0 500 E
-33 5 -10 6d6+530 5d5+13
+33 5 -10 6d6+668 5d5+13
 330 130680
 8 8 1
 SpellReduction: 6
@@ -297,7 +297,7 @@ folk alike.  They have been trained in the arts of battle to such a degree as
 to be masters, respected as the best in nearly every fight.
 ~
 71768 0 0 0 0 0 0 0 700 E
-34 5 -11 6d6+571 5d5+16
+34 5 -11 6d6+719 5d5+16
 340 138720
 8 8 1
 SpellReduction: 8
@@ -315,7 +315,7 @@ men are legendary - thus the reason for the wide berth that people give when he
 passes.
 ~
 14408 0 0 0 0 0 0 0 700 E
-35 5 -11 7d7+700 5d5+14
+35 5 -11 7d7+882 5d5+14
 350 147000
 8 8 1
 SpellReduction: 10
@@ -356,7 +356,7 @@ of the area.  He looks up at you without stopping his pounding, winks with a sly
 smile, and goes back to concentrating on his anvil.
 ~
 124938 0 0 0 0 0 0 0 800 E
-34 5 -11 6d6+571 5d5+13
+34 5 -11 6d6+719 5d5+13
 340 138720
 8 8 1
 SpellReduction: 8
@@ -371,7 +371,7 @@ better than average looking, about six foot even in height and carries himself
 with a strong dignity.
 ~
 2058 0 0 0 0 0 0 0 750 E
-35 5 -11 7d7+840 6d5+12
+35 5 -11 7d7+1057 6d5+12
 350 147000
 8 8 1
 SpellReduction: 10
@@ -480,7 +480,7 @@ Roscoe, the chief stablemaster and horsebreaker, leans on the fence.
 newest of the steeds trot about the field.
 ~
 10 0 0 0 0 0 0 0 0 E
-33 5 -10 6d6+530 5d5+10
+33 5 -10 6d6+668 5d5+10
 330 130680
 8 8 1
 SpellReduction: 6
@@ -494,7 +494,7 @@ A soldier lounges on a cot, taking a break before he goes on watch.
 all.
 ~
 10 0 0 0 0 0 0 0 200 E
-33 5 -10 6d6+530 5d5+10
+33 5 -10 6d6+668 5d5+10
 330 130680
 8 8 1
 SpellReduction: 6
@@ -521,7 +521,7 @@ A noble whispers quietly to the others gathered around him.
 great import and groundbreaking news.
 ~
 10 0 0 0 0 0 0 0 -200 E
-33 5 -10 6d6+530 5d5+10
+33 5 -10 6d6+668 5d5+10
 330 130680
 8 8 1
 SpellReduction: 6

@@ -7,7 +7,7 @@ John Connor is giving orders here.
 to prove it.
 ~
 237834 0 0 0 80 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 BareHandAttack: 7
@@ -21,7 +21,7 @@ A terminator is looking for a human to kill.
 eyes scan the area for anything living.
 ~
 72 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 0
 BareHandAttack: 9
@@ -48,7 +48,7 @@ A huge metal tank rolls past, bones crunching under it's weight.
    Yet another machine made by machines to purge the world of humans.
 ~
 72 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 0
 BareHandAttack: 12
@@ -89,7 +89,7 @@ A T1000 is shapeshifting before you.
 the robots.
 ~
 237610 0 0 0 1114188 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 0
 BareHandAttack: 11
@@ -102,7 +102,7 @@ A soldier of the resistance force is looking for a terminator to kill.
    Born in battle, it's all this soldier has ever known.
 ~
 72 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 0
 BareHandAttack: 7
@@ -116,7 +116,7 @@ An autonomous terminator is guarding skynet.
 laboratories.
 ~
 10 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 0
 E
@@ -144,7 +144,7 @@ An officer of the resistance force is leading his soldiers into battle.
 hopeless, lives are waster killing machines that can just be rebuilt.
 ~
 72 0 0 0 0 0 0 0 0 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 0
 BareHandAttack: 6
@@ -170,7 +170,7 @@ Kyle Reese is hiding from the terminators.
    If only he knew what the future held for him.
 ~
 2376 0 0 0 84 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 BareHandAttack: 12

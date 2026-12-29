@@ -25,6 +25,7 @@ int invalid_class(struct char_data *ch, struct obj_data *obj);
 int level_exp(int chclass, int level);
 int parse_class(char arg);
 int practices_per_level(struct char_data *ch);
+int stat_points_left(struct char_data *ch);
 void roll_real_abils(struct char_data *ch);
 int base_save_bonus(int class_num, int type, int level);
 int base_attack_bonus(int class_num, int level);

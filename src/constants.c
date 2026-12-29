@@ -630,11 +630,8 @@ cpp_extern const struct crit_type crit_types[NUM_CRIT_TYPES] = {
 /** Strength attribute affects.
  * The fields are hit mod, damage mod, weight carried mod, and weight wielded
  * mod. Damage is the 3.5 ability modifier: 10 or 11 gives nothing, and every 2
- * points above or below give 1. 3.5 has no 18/xx, so those rows carry on from
- * 18 in small steps.
- * The last four rows are for a player whose race lets Strength go past 18 while
- * they also have a high 18/xx percentage. Each takes the better of the two rows
- * it stands for, so that a racial bonus never makes anyone weaker. */
+ * points above or below give 1. From 19 up, the attack bonus closes in on the
+ * same modifier, and from 25 up both are that modifier. */
 cpp_extern const struct str_app_type str_app[] = {
   {-5, -5, 0, 0},	/* str = 0 */
   {-5, -5, 3, 1},	/* str = 1 */
@@ -655,22 +652,28 @@ cpp_extern const struct str_app_type str_app[] = {
   {0, 3, 195, 16},
   {1, 3, 220, 18},
   {1, 4, 255, 20},	/* str = 18 */
-  {3, 4, 640, 40},
-  {3, 5, 700, 40},	/* str = 20 */
+  {2, 4, 380, 28},
+  {3, 5, 640, 40},	/* str = 20 */
   {4, 5, 810, 40},
   {4, 6, 970, 40},
   {5, 6, 1130, 40},
   {6, 7, 1440, 40},
   {7, 7, 1750, 40},	/* str = 25 */
-  {1, 5, 280, 22},	/* str = 18/0 - 18-50 */
-  {2, 5, 305, 24},	/* str = 18/51 - 18-75 */
-  {2, 6, 330, 26},	/* str = 18/76 - 18-90 */
-  {2, 6, 380, 28},	/* str = 18/91 - 18-99 */
-  {3, 7, 480, 30},	/* str = 18/100 */
-  {3, 6, 640, 40},	/* str = 19 and 76 - 99 */
-  {3, 7, 640, 40},	/* str = 19 and 100 */
-  {3, 6, 700, 40},	/* str = 20 and 76 - 99 */
-  {3, 7, 700, 40}	/* str = 20 and 100 */
+  {8, 8, 2100, 40},
+  {8, 8, 2450, 40},
+  {9, 9, 2800, 40},
+  {9, 9, 3150, 40},
+  {10, 10, 3500, 40},	/* str = 30 */
+  {10, 10, 3850, 40},
+  {11, 11, 4200, 40},
+  {11, 11, 4550, 40},
+  {12, 12, 4900, 40},
+  {12, 12, 5250, 40},	/* str = 35 */
+  {13, 13, 5600, 40},
+  {13, 13, 5950, 40},
+  {14, 14, 6300, 40},
+  {14, 14, 6650, 40},
+  {15, 15, 7000, 40}	/* str = 40 */
 };
 
 /** Dexterity skill modifiers for thieves.
@@ -701,7 +704,22 @@ cpp_extern const struct dex_skill_type dex_app_skill[] = {
   {20, 25, 15, 20, 20},
   {25, 25, 15, 20, 20},
   {25, 30, 15, 25, 25},
-  {25, 30, 15, 25, 25}		/* dex = 25 */
+  {25, 30, 15, 25, 25},		/* dex = 25 */
+  {30, 35, 20, 30, 30},
+  {30, 35, 20, 30, 30},
+  {30, 35, 20, 30, 30},
+  {35, 40, 25, 35, 35},
+  {35, 40, 25, 35, 35},	/* dex = 30 */
+  {35, 40, 25, 35, 35},
+  {40, 45, 30, 40, 40},
+  {40, 45, 30, 40, 40},
+  {40, 45, 30, 40, 40},
+  {45, 50, 35, 45, 45},	/* dex = 35 */
+  {45, 50, 35, 45, 45},
+  {45, 50, 35, 45, 45},
+  {50, 55, 40, 50, 50},
+  {50, 55, 40, 50, 50},
+  {50, 55, 40, 50, 50}	/* dex = 40 */
 };
 
 /** Dexterity attribute affects.
@@ -733,7 +751,22 @@ cpp_extern const struct dex_app_type dex_app[] = {
   {4, 4, 5},
   {4, 4, 5},
   {5, 5, 6},
-  {5, 5, 6}		/* dex = 25 */
+  {5, 5, 6},		/* dex = 25 */
+  {6, 6, 7},
+  {6, 6, 7},
+  {7, 7, 8},
+  {7, 7, 8},
+  {8, 8, 9},	/* dex = 30 */
+  {8, 8, 9},
+  {9, 9, 10},
+  {9, 9, 10},
+  {10, 10, 11},
+  {10, 10, 11},	/* dex = 35 */
+  {11, 11, 12},
+  {11, 11, 12},
+  {12, 12, 13},
+  {12, 12, 13},
+  {13, 13, 14}	/* dex = 40 */
 };
 
 /** Constitution attribute affects.
@@ -764,7 +797,22 @@ cpp_extern const struct con_app_type con_app[] = {
   {5},
   {5},
   {6},
-  {6}		/* con = 25 */
+  {6},		/* con = 25 */
+  {7},
+  {7},
+  {8},
+  {8},
+  {9},	/* con = 30 */
+  {9},
+  {10},
+  {10},
+  {11},
+  {11},	/* con = 35 */
+  {12},
+  {12},
+  {13},
+  {13},
+  {14}	/* con = 40 */
 };
 
 /** Intelligence attribute affects.
@@ -795,7 +843,22 @@ cpp_extern const struct int_app_type int_app[] = {
   {57},
   {58},
   {59},
-  {60}		/* int = 25 */
+  {60},		/* int = 25 */
+  {61},
+  {62},
+  {63},
+  {64},
+  {65},	/* int = 30 */
+  {66},
+  {67},
+  {68},
+  {69},
+  {70},	/* int = 35 */
+  {71},
+  {72},
+  {73},
+  {74},
+  {75}	/* int = 40 */
 };
 
 /** Wisdom attribute affects.
@@ -826,7 +889,22 @@ cpp_extern const struct wis_app_type wis_app[] = {
   {6},
   {7},
   {7},
-  {7}  /* wis = 25 */
+  {7},  /* wis = 25 */
+  {8},
+  {8},
+  {8},
+  {9},
+  {9},	/* wis = 30 */
+  {9},
+  {10},
+  {10},
+  {10},
+  {11},	/* wis = 35 */
+  {11},
+  {11},
+  {12},
+  {12},
+  {12}	/* wis = 40 */
 };
 
 /** Define a set of opposite directions from the cardinal directions. */

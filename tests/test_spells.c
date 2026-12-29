@@ -329,9 +329,9 @@ static void test_attack_skill_levels(void)
 
 static void test_sessions_earned_each_level(void)
 {
-  student.aff_abils.wis = 18;
+  student.real_abils.wis = 18;
   TEST_ASSERT_EQUAL_INT(5, practices_per_level(&student));
-  student.aff_abils.wis = 8;
+  student.real_abils.wis = 8;
   TEST_ASSERT_EQUAL_INT(2, practices_per_level(&student));
   GET_CLASS(&student) = CLASS_WARRIOR;
   TEST_ASSERT_EQUAL_INT(3, practices_per_level(&student));

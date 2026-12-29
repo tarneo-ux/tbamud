@@ -1809,3 +1809,18 @@ int calculate_exp_gain(const struct char_data *ch, int gain)
 
   return gain;
 }
+
+/* The score that replaces an old Strength of 18/xx. The five steps the percentage
+ * had each become a point above 18. Any other score has no percentage. */
+int convert_exceptional_strength(int str, int percent)
+{
+  if (str != 18 || percent <= 0)
+    return str;
+  if (percent <= 50)
+    return 19;
+  if (percent <= 75)
+    return 20;
+  if (percent <= 90)
+    return 21;
+  return percent <= 99 ? 22 : 23;
+}

@@ -351,6 +351,7 @@ int load_char(const char *name, struct char_data *ch)
     GET_CLASS(ch) = PFDEF_CLASS;
     GET_RACE(ch) = PFDEF_RACE;
     GET_HUMAN_SCORE(ch) = PFDEF_HUMANSCORE;
+    GET_STAT_POINTS_USED(ch) = 0;
     GET_LAST_STAND(ch) = PFDEF_LASTSTAND;
     GET_LEVEL(ch) = PFDEF_LEVEL;
     GET_HEIGHT(ch) = PFDEF_HEIGHT;
@@ -374,7 +375,6 @@ int load_char(const char *name, struct char_data *ch)
     GET_DAMROLL(ch) = PFDEF_DAMROLL;
     GET_AC(ch) = FILE_ARMOR_POINTS(PFDEF_AC);
     ch->real_abils.str = PFDEF_STR;
-    ch->real_abils.str_add = PFDEF_STRADD;
     ch->real_abils.dex = PFDEF_DEX;
     ch->real_abils.intel = PFDEF_INT;
     ch->real_abils.wis = PFDEF_WIS;
@@ -570,6 +570,7 @@ int load_char(const char *name, struct char_data *ch)
 	else if (!strcmp(tag, "Skil"))	load_skills(fl, ch);
 	else if (!strcmp(tag, "SWnd"))	GET_LAST_SECOND_WIND(ch) = atol(line);
 	else if (!strcmp(tag, "SVan"))	GET_LAST_VANISH(ch) = atol(line);
+	else if (!strcmp(tag, "StPt"))	GET_STAT_POINTS_USED(ch) = MAX(0, atoi(line));
 	else if (!strcmp(tag, "Str "))	load_HMVS(ch, line, LOAD_STRENGTH);
 	else if (!strcmp(tag, "SvFo"))	GET_SAVE(ch, SAVING_FORT)	= atoi(line);
 	else if (!strcmp(tag, "SvRe"))	GET_SAVE(ch, SAVING_REFLEX)	= atoi(line);
@@ -803,6 +804,7 @@ void save_char(struct char_data * ch)
     fprintf(fl, "SWnd: %ld\n", (long) GET_LAST_SECOND_WIND(ch));
   if (GET_LAST_VANISH(ch))
     fprintf(fl, "SVan: %ld\n", (long) GET_LAST_VANISH(ch));
+  if (GET_STAT_POINTS_USED(ch))	fprintf(fl, "StPt: %d\n", GET_STAT_POINTS_USED(ch));
   if (GET_HUMAN_SCORE(ch)    != PFDEF_HUMANSCORE)	fprintf(fl, "RcSc: %d\n", GET_HUMAN_SCORE(ch));
   if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));
@@ -862,9 +864,7 @@ void save_char(struct char_data * ch)
   if (GET_MANA(ch)	   != PFDEF_MANA || GET_MAX_MANA(ch) != PFDEF_MAXMANA) fprintf(fl, "Mana: %d/%d\n", GET_MANA(ch), GET_MAX_MANA(ch));
   if (GET_MOVE(ch)	   != PFDEF_MOVE || GET_MAX_MOVE(ch) != PFDEF_MAXMOVE) fprintf(fl, "Move: %d/%d\n", GET_MOVE(ch), GET_MAX_MOVE(ch));
 
-  if (GET_STR(ch)	   != PFDEF_STR  || GET_ADD(ch)      != PFDEF_STRADD)  fprintf(fl, "Str : %d/%d\n", GET_STR(ch),  GET_ADD(ch));
-
-
+  if (GET_STR(ch)	   != PFDEF_STR)	fprintf(fl, "Str : %d\n", GET_STR(ch));
   if (GET_INT(ch)	   != PFDEF_INT)	fprintf(fl, "Int : %d\n", GET_INT(ch));
   if (GET_WIS(ch)	   != PFDEF_WIS)	fprintf(fl, "Wis : %d\n", GET_WIS(ch));
   if (GET_DEX(ch)	   != PFDEF_DEX)	fprintf(fl, "Dex : %d\n", GET_DEX(ch));
@@ -1205,8 +1205,8 @@ static void load_HMVS(struct char_data *ch, const char *line, int mode)
     break;
 
   case LOAD_STRENGTH:
-    ch->real_abils.str = num;
-    ch->real_abils.str_add = num2;
+    /* A file from before Strength went from 18 straight to 19 has "18/xx". */
+    ch->real_abils.str = convert_exceptional_strength(num, num2);
     break;
   }
 }

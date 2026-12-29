@@ -7,7 +7,7 @@ A young man is here smoking a cigarette.
 few men who did not sign up for military service.
 ~
 2248 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -21,7 +21,7 @@ as you peruse his wares.  He is a small man, by anyone's standards.  He has a
 strange glint in his eyes which some men get when obsessed with money.
 ~
 190474 0 0 0 16 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -36,7 +36,7 @@ an ordered disarray that only he can fathom.  Just ask him for help and he can
 probably find what you need.
 ~
 26634 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -52,7 +52,7 @@ very much in shape in spite of his years.  He looks very capable of using any
 of his fine weapons.
 ~
 190474 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -67,7 +67,7 @@ she sells more weapons when she wears that dress.  She is easily one of the
 more stunning woman you have ever come across.
 ~
 26634 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 2
 E
@@ -95,7 +95,7 @@ Captain Lugdach, a retired sailor, is steaming some white oak to make a canoe.
 tear your arms out at the socket without an upwards glance.
 ~
 190474 0 0 0 16 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -109,7 +109,7 @@ Branwen, the leatherworker stands behind the counter.
 finest leather products in Sanctus.  His wares are guaranteed for life.
 ~
 190474 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -124,7 +124,7 @@ when he asks, "may I help you?  " without looking.  Not a man to be kept
 waiting, Sarge begins to tap his foot impatiently.
 ~
 190474 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -139,7 +139,7 @@ everyone worrying about the dome collapsing and chaos befalling the city.  She
 looks competent in her work and enjoys it immensely.
 ~
 190474 0 0 0 16 0 0 0 800 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -156,7 +156,7 @@ to think that it is slow.  Perhaps if he were to brush the cobwebs from his
 uniform it would help to make a better impression.
 ~
 518154 0 0 0 16 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -171,7 +171,7 @@ may be a tough bargainer.  You won't have much luck swindling this swindler.
 
 ~
 190474 0 0 0 16 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -283,7 +283,7 @@ The banker greets you as you enter, smiling.
    A very rich man, one of the richest alive.  He loves money.
 ~
 190474 0 0 0 65552 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -298,7 +298,7 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing,
 and you notice that she is surrounded by a blue shimmering aura.
 ~
 59418 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -312,7 +312,7 @@ a peaceful, loving look.  You notice that he is surrounded by a white aura.
 
 ~
 59418 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -326,7 +326,7 @@ the way of the true thief.  He is dressed in the finest clothing, having the
 appearance of an ignorant fop.
 ~
 59418 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -341,7 +341,7 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 59418 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 6 6 1
 E
@@ -356,7 +356,7 @@ smiles and looks friendly enough.  I guess if the rest of Sanctus trusts
 her....
 ~
 188426 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -511,7 +511,7 @@ A man in a blue robe is studying a book intently.
 oblivious to the world around him.
 ~
 72 0 0 0 16 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 0
 E
@@ -527,7 +527,7 @@ gray robe have yet to select a master magi as none of them are powerful enough.
 
 ~
 72 0 0 0 16 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -542,7 +542,7 @@ He has mastered the arts of his order and can call down upon his foes the power
 of the gods.
 ~
 72 0 0 0 16 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -687,7 +687,7 @@ prices aren't great he carries a lot of equipment that cannot be found anywhere
 else.
 ~
 253962 0 0 0 112 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 6 6 2
 E
@@ -801,7 +801,7 @@ his hair he shows no signs of his age.  He is still built like an ogre and just
 about as evil tempered.
 ~
 247818 0 0 0 0 0 0 0 0 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -815,7 +815,7 @@ glaring red vest this man's voice can be heard throughout the realm.  He waits
 to greet new travellers and bestow upon them his sagely advice.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -832,7 +832,7 @@ can throw at him and already overcome every obstacle in his life.  He is
 unafraid of death.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -847,7 +847,7 @@ magic to weave those clothes?  Probably just years of experience.  She can make
 almost anything out of cloth.
 ~
 16394 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -1183,7 +1183,7 @@ approach to living.  She sells her potions and other concoctions for a fair
 price to any who may be in need.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -1199,7 +1199,7 @@ seeing how fragile life can be.  He acknowledges you with a nod and seems to
 wait patiently for something.  G
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 6 6 1
 E
@@ -1213,7 +1213,7 @@ Morgan, the bartender, looks you over carefully.
 and has a dirty towel is over one shoulder.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -1228,7 +1228,7 @@ His powerful scrolls can be used by anyone and are a very valuable asset to any
 adventurer.
 ~
 24586 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -1243,7 +1243,7 @@ listen and instead opened up his own shop.  For a small fee he can fix you
 right up.
 ~
 24586 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -1259,7 +1259,7 @@ She smiles kindly and tells you to let her know when you see something you'd
 like.
 ~
 24586 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -1274,7 +1274,7 @@ works in is almost always what they end up doing.  He seems resigned to his
 fate of cutting meat for the rest of his life.
 ~
 188426 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -1389,7 +1389,7 @@ things.  For the right reasons she has been known to help those who request it
 of her.  She always is willing to give advice to those in need.
 ~
 253962 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E
@@ -1432,7 +1432,7 @@ He has a strange look in his eyes, a lust of some kind.  Some inner instinct
 warns you to be careful around this guy.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E

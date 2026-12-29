@@ -2979,10 +2979,7 @@ static void msdp_update( void )
 
       /* GET_STR() and friends read aff_abils, real_abils holds the scores
        * without gear or race, and that (with the race added back) is exactly the split MSDP asks for with
-       * its plain and _PERM pair. tbaMUD's exceptional strength lives in a
-       * separate GET_ADD() that MSDP has no variable for, so STR reports the
-       * whole number a player sees on their sheet and nothing reports the
-       * fraction.
+       * its plain and _PERM pair.
        */
       MSDPSetNumber( d, eMSDP_STR,      GET_STR(ch) );
       MSDPSetNumber( d, eMSDP_INT,      GET_INT(ch) );

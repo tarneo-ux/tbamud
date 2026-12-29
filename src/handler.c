@@ -292,7 +292,6 @@ void affect_total(struct char_data *ch)
 {
   struct affected_type *af;
   int i, j;
-  bool mortal;
 
   for (i = 0; i < NUM_WEARS; i++) {
     if (GET_EQ(ch, i))
@@ -308,6 +307,17 @@ void affect_total(struct char_data *ch)
   ch->aff_abils = ch->real_abils;
   apply_race_scores(ch);
 
+#define LIMIT_SCORES(limit) do { \
+    GET_STR(ch) = MAX(0, MIN(GET_STR(ch), (limit))); \
+    GET_DEX(ch) = MAX(0, MIN(GET_DEX(ch), (limit))); \
+    GET_INT(ch) = MAX(0, MIN(GET_INT(ch), (limit))); \
+    GET_WIS(ch) = MAX(0, MIN(GET_WIS(ch), (limit))); \
+    GET_CON(ch) = MAX(0, MIN(GET_CON(ch), (limit))); \
+    GET_CHA(ch) = MAX(0, MIN(GET_CHA(ch), (limit))); \
+  } while (0)
+
+  LIMIT_SCORES(MAX_BASE_SCORE);
+
   for (i = 0; i < NUM_WEARS; i++) {
     if (GET_EQ(ch, i))
       for (j = 0; j < MAX_OBJ_AFFECT; j++)
@@ -319,25 +329,8 @@ void affect_total(struct char_data *ch)
   for (af = ch->affected; af; af = af->next)
     affect_modify_ar(ch, af->location, af->modifier, af->bitvector, TRUE);
 
-  /* Scores stay between 0 and 25. A mortal's stop at 18, or at 20 if their race
-   * raises that score. */
-  mortal = !IS_NPC(ch) && GET_LEVEL(ch) < LVL_GRGOD;
-#define SCORE_LIMIT(apply) (mortal ? mortal_score_limit(ch, (apply)) : 25)
-
-  GET_DEX(ch) = MAX(0, MIN(GET_DEX(ch), SCORE_LIMIT(APPLY_DEX)));
-  GET_INT(ch) = MAX(0, MIN(GET_INT(ch), SCORE_LIMIT(APPLY_INT)));
-  GET_WIS(ch) = MAX(0, MIN(GET_WIS(ch), SCORE_LIMIT(APPLY_WIS)));
-  GET_CON(ch) = MAX(0, MIN(GET_CON(ch), SCORE_LIMIT(APPLY_CON)));
-  GET_CHA(ch) = MAX(0, MIN(GET_CHA(ch), SCORE_LIMIT(APPLY_CHA)));
-  GET_STR(ch) = MAX(0, GET_STR(ch));
-
-  /* Each point of a mortal's Strength past 18 is worth 10 on the 18/xx scale. */
-  if (mortal && GET_STR(ch) > 18) {
-    i = GET_ADD(ch) + ((GET_STR(ch) - 18) * 10);
-    GET_ADD(ch) = MIN(i, 100);
-  }
-  GET_STR(ch) = MIN(GET_STR(ch), SCORE_LIMIT(APPLY_STR));
-#undef SCORE_LIMIT
+  LIMIT_SCORES(MAX_SCORE);
+#undef LIMIT_SCORES
 }
 
 /* Insert an affect_type in a char_data structure. Automatically sets
