@@ -4,66 +4,247 @@ the gothic kris~
 A demonic blade of obsidian lies on the ground.~
 ~
 5 jlmn 0 0 0 an 0 0 0 0 0 0 0
-1 3 6 11
-5 1 0 30
+1 4 7 11
+5 900 0 46 0
 A
-19 3
+18 2
 A
-18 3
+19 2
+A
+13 30
 #28201
 crown emerald~
 an emerald crown~
 An Emerald crown is here glittering magnificently in the sunshine~
 ~
 9 jop 0 0 0 ae 0 0 0 0 0 0 0
-2 0 0 0
-3 1 0 20
+9 0 0 0
+3 900 0 46 0
 A
-17 -10
+3 3
 A
-18 2
+4 3
 A
-19 -1
+12 50
 #28202
 armplates glowing arm armor~
 a set of glowing armplates~
 An armplate glows here.~
 ~
-9 0 0 0 0 ad 0 0 0 0 0 0 0
--9 0 0 0
-50 1 0 0
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+10 0 0 0
+8 900 0 46 0
 A
-2 -2
+1 2
 A
-1 -2
+19 1
 A
-19 3
+13 40
 #28203
 belt jeweled~
 a jeweled belt~
 A sparkling jeweled belt is lying on the ground here.~
 ~
 9 jno 0 0 0 al 0 0 0 0 0 0 0
-2 0 0 0
-4 1 0 0
+8 0 0 0
+4 900 0 46 0
 A
-1 1
+3 2
 A
-13 20
+1 2
 A
-19 2
+13 50
 #28204
 spear death~
 a death spear~
-A death spear is lying here~
+A death spear is lying here.~
 ~
-5 n 0 0 0 an 0 0 0 0 0 0 0
-3 3 6 11
-4 1 0 30
+5 mno 0 0 0 an 0 0 0 0 0 0 0
+3 5 8 11
+12 700 0 44 0
+A
+18 1
+A
+19 2
+A
+13 30
+#28205
+flail bone~
+a bone flail~
+A heavy flail made of bones lies here.~
+~
+5 mop 0 0 0 an 0 0 0 0 0 0 0
+0 5 7 7
+9 800 0 45 0
+E
+flail bone~
+   The head is the fist of something very large, still clenched.
+~
 A
 18 2
 A
-19 4
+19 1
 A
-13 10
+4 3
+#28206
+breastplate hide balrog~
+a balrog hide breastplate~
+A breastplate of thick black hide lies here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+11 0 0 0
+12 900 0 45 0
+E
+breastplate hide balrog~
+   The hide is as hard as iron, and still warm.
+~
+A
+5 2
+A
+1 1
+A
+13 50
+#28207
+helm horned black~
+a horned black helm~
+A black helm with two curved horns lies here.~
+~
+9 0 0 0 0 ae 0 0 0 0 0 0 0
+9 0 0 0
+6 500 0 43 0
+E
+helm horned black~
+   The horns are real.  They were never meant for a human head.
+~
+A
+1 2
+A
+18 1
+A
+13 40
+#28208
+shackle iron rusted~
+a rusted iron shackle~
+A rusted iron shackle lies here, its chain broken.~
+~
+11 0 0 0 0 am 0 0 0 0 0 0 0
+0 0 0 0
+3 300 0 43 0
+E
+shackle iron rusted~
+   The iron is worn smooth on the inside.  Someone wore it for many years.
+~
+A
+5 2
+A
+13 40
+#28209
+gauntlets clawed~
+a pair of clawed gauntlets~
+A pair of clawed gauntlets lies here.~
+~
+9 0 0 0 0 ah 0 0 0 0 0 0 0
+9 0 0 0
+5 700 0 45 0
+E
+gauntlets clawed~
+   Each finger ends in the claw of a balrog.
+~
+A
+18 1
+A
+19 1
+A
+13 40
+#28210
+ring obsidian golden~
+an obsidian ring~
+A ring of black glass and gold lies here.~
+~
+11 0 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+1 900 0 46 0
+E
+ring obsidian golden~
+   It is made of the same black glass and gold as the throne of Kerjim.
+~
+A
+18 1
+A
+19 2
+A
+13 40
+#28211
+ring opal gleaming~
+a gleaming opal ring~
+A ring cut from a single opal gleams here.~
+~
+11 g 0 0 0 ab 0 0 0 0 0 0 0
+0 0 0 0
+1 900 0 45 0
+E
+ring opal gleaming~
+   The opal was chipped from the statue in the swampy cavern.  It gives off its
+own light.
+~
+A
+3 2
+A
+12 50
+A
+13 50
+#28212
+harp golden small~
+a small golden harp~
+A small golden harp stands here.~
+~
+11 gop 0 0 0 ao 0 0 0 0 0 0 0
+0 0 0 0
+4 900 0 46 0
+E
+harp golden small~
+   The strings hum softly by themselves.  Listening to them clears your mind.
+~
+A
+3 3
+A
+4 3
+A
+12 50
+#28213
+gown silk emerald green~
+an emerald silk gown~
+A gown of emerald green silk lies here.~
+~
+9 g 0 0 0 ad 0 0 0 0 0 0 0
+11 0 0 0
+3 900 0 46 0
+E
+gown silk emerald green~
+   Gold thread runs through the silk.  No blade seems able to cut it.
+~
+A
+3 2
+A
+12 50
+A
+13 50
+#28214
+leggings scale black~
+some black scale leggings~
+A pair of leggings made of black scales lies here.~
+~
+9 0 0 0 0 af 0 0 0 0 0 0 0
+11 0 0 0
+7 700 0 45 0
+E
+leggings scale black~
+   The scales overlap so closely that they move like cloth.
+~
+A
+5 2
+A
+12 30
+A
+13 50
 $~

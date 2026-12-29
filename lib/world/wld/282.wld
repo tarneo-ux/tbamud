@@ -9,7 +9,7 @@ There is an engraving on the wall here.
 D2
 ~
 ~
-0 0 26536
+0 0 3340
 D5
 ~
 ~
@@ -186,8 +186,8 @@ D1
 0 0 28207
 D2
 ~
-~
-1 0 28230
+door~
+1 -1 28230
 D3
 ~
 ~
@@ -308,6 +308,10 @@ A fathomless room~
 It slowly drives you insane.
 ~
 282 0 0 0 0 0
+D3
+~
+~
+0 -1 28213
 S
 #28217
 A tight cavern~
@@ -452,8 +456,8 @@ sick.
 282 0 0 0 0 0
 D0
 ~
-~
-1 0 28235
+door~
+1 -1 28235
 D3
 ~
 ~
@@ -487,7 +491,7 @@ D0
 D2
 ~
 ~
-1 0 28227
+0 -1 28227
 S
 #28229
 In the burial pit~
@@ -508,8 +512,8 @@ items of toture here, the rack, the vise and others.
 282 0 0 0 0 0
 D0
 ~
-~
-1 0 28208
+door~
+1 -1 28208
 S
 #28231
 In the heathe~
@@ -546,13 +550,19 @@ S
 The end of the heathe~
    You have reached the end of the heathe, you can here an insane cackle coming
 from within the walls.  The heathe conjures magic that can elude the mind,
-turning one, insane.
+turning one, insane.  Thick roots hang down from a crack in the roof.
+They look strong enough to climb.
 ~
 282 0 0 0 0 0
 D3
 ~
 ~
 0 0 28232
+D4
+The crack leads up into the side of the pit, above the avalanche.
+~
+~
+0 -1 28202
 S
 #28235
 The maze of Kerjim~
@@ -566,8 +576,8 @@ D0
 0 0 28236
 D2
 ~
-~
-1 0 28226
+door~
+1 -1 28226
 S
 #28236
 In the maze~
@@ -575,6 +585,10 @@ In the maze~
 continues on to the west and east.
 ~
 282 0 0 0 0 0
+D1
+~
+~
+0 -1 28238
 D2
 ~
 ~
@@ -913,8 +927,8 @@ From within you can here the faint sound of music, and the smell of great good.
 282 0 0 0 0 0
 D0
 ~
-~
-1 0 28259
+door~
+1 -1 28259
 D2
 ~
 ~
@@ -935,8 +949,8 @@ D0
 0 0 28260
 D2
 ~
-~
-1 0 28258
+door~
+1 -1 28258
 S
 #28260
 The bedroom of Lilith~

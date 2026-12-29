@@ -831,13 +831,25 @@ The End Of The Passage~
 All around on the ground are rocks and gravel, mined from
 the fissure in an attempt to widen it enough for passage.
 A few pieces of paper litter and wrappers tells you that
-the work here is relatively recent.
+the work here is relatively recent.  To the north something has torn the
+fissure wide open from the other side.  A warning is scratched beside it.
 ~
 33 8 0 0 0 0
+D0
+Hot air that smells of blood blows out of the fissure.
+~
+~
+0 -1 28200
 D3
 ~
 ~
 0 -1 3339
+E
+warning scratched fissure~
+   "We dug too far.  The pit of Kerjim lies to the north, and his balrogs with
+it.  Only heroes of level 43 to 46 should go on.  Once you have climbed down
+there is no way back up, unless you find the roots beyond the statue."
+~
 S
 #3341
 A Rocky Slope~
