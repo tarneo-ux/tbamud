@@ -74,4 +74,55 @@ if %actor%
   end
 end
 ~
+#4102
+Mage's small talk~
+0 b 3
+~
+switch %random.4%
+  case 1
+    say It isn't a who. I keep telling them. It isn't a who.
+  break
+  case 2
+    emote measures a white thread on the wall, and writes it down, and swallows.
+  break
+  case 3
+    say They only wanted to go home. Somebody ought to ring that bell.
+  break
+  case 4
+    say The rope is gone. I looked. I'm no good at heights.
+  break
+done
+~
+#4103
+Lamp seller's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say We never steal the lamps. They are just THERE. That is the bit I don't like.
+  break
+  case 2
+    emote counts his coins again.
+  break
+  case 3
+    say If I sit down in the gold room, you pull me out. Promise.
+  break
+done
+~
+#4104
+Passage guard's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    emote throws a dart. It hits the tax collector.
+  break
+  case 2
+    say Harl only wanted to rest his feet.
+  break
+  case 3
+    say Hear that? They have never once been late for work.
+  break
+done
+~
 $~
