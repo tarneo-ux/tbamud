@@ -356,20 +356,6 @@ static sbyte *real_score(struct char_data *ch, int apply)
   }
 }
 
-/* What a score is without gear and spells, but with the race. The same sums as
- * apply_race_scores() and affect_total(). */
-static int base_score(struct char_data *ch, int apply)
-{
-  int score = *real_score(ch, apply), bonus = race_score_bonus(ch, apply);
-
-  if (bonus > 0)
-    score += bonus;
-  else if (bonus < 0 && score > 3)
-    score = MAX(3, score + bonus);
-
-  return MIN(score, MAX_BASE_SCORE);
-}
-
 /* Put a point gained from levels into an ability score. */
 ACMD(do_improve)
 {

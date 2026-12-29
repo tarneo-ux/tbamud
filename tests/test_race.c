@@ -154,6 +154,60 @@ void test_old_strength_percentages(void)
     TEST_ASSERT_EQUAL_INT(25, convert_exceptional_strength(25, 100));
 }
 
+/* A cleric rolls 5 to 10 hit points. Constitution 18 adds 3 and the race 1. */
+void test_gear_changes_nothing_at_a_new_level(void)
+{
+    struct obj_data belt;
+    int i, gained, practices;
+
+    memset(&belt, 0, sizeof(belt));
+    belt.affected[0].location = APPLY_CON;
+    belt.affected[1].location = APPLY_WIS;
+    GET_EQ(&ch, WEAR_WAIST) = &belt;
+    ch.real_abils.con = 16;		/* 18 for a Hill Dwarf, so 3 hit points */
+    ch.real_abils.wis = 14;		/* 3 practices */
+    GET_CLASS(&ch) = CLASS_CLERIC;
+
+    for (i = 0; i < 200; i++) {
+        belt.affected[0].modifier = belt.affected[1].modifier = i % 2 ? 20 : -10;
+        become(RACE_HILL_DWARF);
+        TEST_ASSERT_EQUAL_INT(i % 2 ? 38 : 8, GET_CON(&ch));
+        GET_LEVEL(&ch) = 2;
+        gained = GET_MAX_HIT(&ch);
+        practices = GET_PRACTICES(&ch);
+        advance_level(&ch);
+        TEST_ASSERT_TRUE(GET_MAX_HIT(&ch) - gained >= 9);
+        TEST_ASSERT_TRUE(GET_MAX_HIT(&ch) - gained <= 14);
+        TEST_ASSERT_EQUAL_INT(3, GET_PRACTICES(&ch) - practices);
+    }
+    GET_EQ(&ch, WEAR_WAIST) = NULL;
+}
+
+static int mana_gained(int class_num, int intel, int wis)
+{
+    int before = GET_MAX_MANA(&ch);
+
+    GET_CLASS(&ch) = class_num;
+    GET_LEVEL(&ch) = 20;		/* where the roll always gives 10 */
+    ch.real_abils.intel = intel;
+    ch.real_abils.wis = wis;
+    /* What gear makes of them is not to matter. */
+    ch.aff_abils.intel = ch.aff_abils.wis = 40;
+    advance_level(&ch);
+    return GET_MAX_MANA(&ch) - before;
+}
+
+void test_casting_score_adds_mana_each_level(void)
+{
+    GET_RACE(&ch) = RACE_HALF_ELF;
+    TEST_ASSERT_EQUAL_INT(10, mana_gained(CLASS_MAGIC_USER, 10, 25));
+    TEST_ASSERT_EQUAL_INT(13, mana_gained(CLASS_MAGIC_USER, 18, 10));
+    TEST_ASSERT_EQUAL_INT(16, mana_gained(CLASS_MAGIC_USER, 25, 10));
+    TEST_ASSERT_EQUAL_INT(10, mana_gained(CLASS_CLERIC, 25, 10));
+    TEST_ASSERT_EQUAL_INT(13, mana_gained(CLASS_CLERIC, 10, 18));
+    TEST_ASSERT_EQUAL_INT(0, mana_gained(CLASS_WARRIOR, 25, 25));
+}
+
 void test_a_stat_point_every_four_levels(void)
 {
     GET_LEVEL(&ch) = 3;
@@ -382,7 +436,7 @@ void test_hill_dwarf_hit_points_each_level(void)
 {
     int race, i, total[2] = { 0, 0 };
 
-    ch.aff_abils.con = 10;
+    ch.real_abils.con = 10;
     for (race = 0; race < 2; race++) {
         GET_RACE(&ch) = race ? RACE_HILL_DWARF : RACE_MOUNTAIN_DWARF;
         circle_srandom(42);
@@ -960,6 +1014,8 @@ int main(void)
     RUN_TEST(test_scores_stop_at_25_without_gear);
     RUN_TEST(test_gear_takes_scores_up_to_40);
     RUN_TEST(test_old_strength_percentages);
+    RUN_TEST(test_gear_changes_nothing_at_a_new_level);
+    RUN_TEST(test_casting_score_adds_mana_each_level);
     RUN_TEST(test_a_stat_point_every_four_levels);
     RUN_TEST(test_penalty_stops_at_three);
     RUN_TEST(test_monsters_have_no_race);

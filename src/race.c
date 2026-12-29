@@ -153,8 +153,8 @@ static const struct {
   { APPLY_STR, "Strength",     "damage, chance to hit, and carrying weight" },
   { APPLY_DEX, "Dexterity",    "armor class, Reflex saves and thief skills" },
   { APPLY_CON, "Constitution", "hit points each level, and Fortitude saves" },
-  { APPLY_INT, "Intelligence", "makes a magic user's spells harder to resist" },
-  { APPLY_WIS, "Wisdom",       "Will saves; makes a cleric's spells harder to resist" },
+  { APPLY_INT, "Intelligence", "a magic user's mana, and how hard their spells are to resist" },
+  { APPLY_WIS, "Wisdom",       "Will saves; a cleric's mana, and how hard their spells are to resist" },
   { APPLY_CHA, "Charisma",     "almost nothing, apart from controlling charmed monsters" }
 };
 #define NUM_HUMAN_SCORES ((int) (sizeof(human_scores) / sizeof(human_scores[0])))
@@ -341,6 +341,31 @@ void apply_race_scores(struct char_data *ch)
   ADD_RACE_SCORE(con, APPLY_CON);
   ADD_RACE_SCORE(cha, APPLY_CHA);
 #undef ADD_RACE_SCORE
+}
+
+/* What a score is without gear and spells, but with the race. The same sums as
+ * apply_race_scores() and the first limit in affect_total(). */
+int base_score(const struct char_data *ch, int apply)
+{
+  const struct char_ability_data *real = &ch->real_abils;
+  int score, bonus = race_score_bonus(ch, apply);
+
+  switch (apply) {
+  case APPLY_STR: score = real->str; break;
+  case APPLY_DEX: score = real->dex; break;
+  case APPLY_INT: score = real->intel; break;
+  case APPLY_WIS: score = real->wis; break;
+  case APPLY_CON: score = real->con; break;
+  case APPLY_CHA: score = real->cha; break;
+  default:        return 0;
+  }
+
+  if (bonus > 0)
+    score += bonus;
+  else if (bonus < 0 && score > 3)
+    score = MAX(3, score + bonus);
+
+  return MAX(0, MIN(score, MAX_BASE_SCORE));
 }
 
 int race_save_bonus(const struct char_data *ch, int type)

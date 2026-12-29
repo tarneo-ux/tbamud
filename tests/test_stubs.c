@@ -696,6 +696,8 @@ __attribute__((weak)) const char *race_name(int race) { (void)race; return "None
 __attribute__((weak)) bool needs_human_score(const struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) int race_score_bonus(const struct char_data *ch, int apply)
 { (void)ch; (void)apply; return 0; }
+__attribute__((weak)) int base_score(const struct char_data *ch, int apply)
+{ (void)ch; (void)apply; return 10; }
 __attribute__((weak)) const char *score_name(int apply) { (void)apply; return ""; }
 __attribute__((weak)) void apply_race_scores(struct char_data *ch) { (void)ch; }
 __attribute__((weak)) bool race_sees_in_dark(const struct char_data *ch, room_rnum room)

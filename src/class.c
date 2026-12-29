@@ -345,7 +345,7 @@ void do_start(struct char_data *ch)
 int practices_per_level(struct char_data *ch)
 {
   if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
-    return MAX(2, wis_app[GET_WIS(ch)].bonus);
+    return MAX(2, wis_app[base_score(ch, APPLY_WIS)].bonus);
 
   return 3;
 }
@@ -360,26 +360,31 @@ int stat_points_left(struct char_data *ch)
 }
 
 /* This function controls the change to maxmove, maxmana, and maxhp for each
- * class every time they gain a level. */
+ * class every time they gain a level. What lasts comes from scores without gear
+ * and spells, or wearing something just to gain a level would pay off for good. */
 void advance_level(struct char_data *ch)
 {
-  int add_hp, add_mana = 0, add_move = 0, i;
+  int add_hp, add_mana = 0, add_move = 0, mana_score, i;
 
-  add_hp = con_app[GET_CON(ch)].hitp + race_level_hit_points(ch);
+  add_hp = con_app[base_score(ch, APPLY_CON)].hitp + race_level_hit_points(ch);
+
+  /* The score that a caster's magic comes from adds mana at the rate that
+   * Constitution adds hit points. */
+  mana_score = base_score(ch, IS_CLERIC(ch) ? APPLY_WIS : APPLY_INT);
 
   switch (GET_CLASS(ch)) {
 
   case CLASS_MAGIC_USER:
     add_hp += rand_number(3, 8);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
     add_move = rand_number(0, 2);
     break;
 
   case CLASS_CLERIC:
     add_hp += rand_number(5, 10);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
-    add_mana = MIN(add_mana, 10);
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
     add_move = rand_number(0, 2);
     break;
 

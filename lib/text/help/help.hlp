@@ -10328,8 +10328,10 @@ by level 50.  Improve on its own lists your scores and the points you have left.
 With the name of a stat, it uses one point to raise that stat by 1, up to 25.
 You can't take a point back.  The name needs at least three letters.
 
-   Constitution gives more hit points at each level you gain from then on.  It
-adds none for the levels you already have.
+   Constitution gives more hit points at each level you gain from then on.  In
+the same way, Intelligence gives a magic user more mana, and Wisdom gives a
+cleric more mana.  They add none for the levels you already have.  Gear and
+spells never change what you gain at a new level.
 
 > improve str
 

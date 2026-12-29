@@ -46,6 +46,7 @@ const char *race_name(int race);
 bool needs_human_score(const struct char_data *ch);
 int race_score_bonus(const struct char_data *ch, int apply);
 void apply_race_scores(struct char_data *ch);
+int base_score(const struct char_data *ch, int apply);
 
 /* Traits. race_sees_in_dark() and race_exp_bonus() are declared in utils.h. */
 int race_save_bonus(const struct char_data *ch, int type);
