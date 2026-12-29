@@ -46,9 +46,11 @@ The Hide & Tooth storekeeper is standing here, waiting patiently.
    The storekeeper is very rotund, but looks in excellent condition.
 ~
 6154 0 0 0 16 0 0 0 1000 E
-33 15 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #6504
 baker granite head~
@@ -58,9 +60,11 @@ Granite Head, the baker, is waiting for a customer here.
    Granite Head is covered with flour and grains.
 ~
 6154 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #6505
 lizard giant~

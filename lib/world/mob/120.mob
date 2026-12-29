@@ -496,9 +496,11 @@ The baker looks at you calmly, wiping flour from his face with one hand.
 body.
 ~
 2058 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #12037
 grocer~

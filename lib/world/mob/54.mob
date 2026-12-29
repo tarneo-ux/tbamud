@@ -70,9 +70,11 @@ An old withered man leans against the bar.
    He looks distracted as he pours five drinks at once without error.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5406
 john brother singer lead~
@@ -131,9 +133,11 @@ The baker stands here playing solitaire.
    You see a large man in a white apron covered in flour from head to toe.
 ~
 26634 0 0 0 16 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5411
 shopkeeper~
@@ -143,9 +147,11 @@ The shopkeeper stands here.
    You see a half-elf sitting on a stool behind his counter.
 ~
 26634 0 0 0 16 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5412
 banker~
@@ -169,9 +175,11 @@ wardrobe.
 
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5414
 vera lady~
@@ -181,9 +189,11 @@ Vera the veggie lady beams as you look over her stand.
    A tall slender woman stands before you smiling broadly.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5415
 butch~
@@ -194,9 +204,11 @@ Butch the meatcutter stands here in his bloodied apron.
 carelessly into the air.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5416
 abdul armorer~
@@ -207,9 +219,11 @@ Abdul stands here, waiting to help you.
 cold stare and place your order.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5417
 igor weaponsmith~
@@ -219,9 +233,11 @@ Igor stands here doing... something.
    You see a small dwarf with a large hump on his left shoulder.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5418
 cassandra~
@@ -233,9 +249,11 @@ sea.  It is only through years of fishing that she is able to withstand the
 smell that permeates the air.
 ~
 26634 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5419
 foreman man~
@@ -430,9 +448,11 @@ A nomad merchant looks you over.
 you not to trust him very far.
 ~
 30924 0 0 0 0 0 0 0 -100 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5434
 bodyguard guard~
@@ -838,9 +858,11 @@ An old captain rests here carving on a stick.
 beams a smile at you through his beard as you walk in.
 ~
 26634 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5466
 blacksmith~
@@ -851,9 +873,11 @@ The blacksmith stands here pumping air into his fire.
 break from his sweltering work to bid you welcome.
 ~
 26634 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5467
 horse~
@@ -1013,9 +1037,11 @@ Elriva stands here mixing a love potion.
 match her outfit.
 ~
 26634 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5480
 braheem~
@@ -1025,9 +1051,11 @@ Braheem stands here talking to the walls.
    You see a powerful but slightly insane mage.
 ~
 26634 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5481
 high priest~
@@ -1065,9 +1093,11 @@ A large half-orc with a patch over one eye pours beer behind the counter.
 another.
 ~
 26634 0 0 0 16 0 0 0 -500 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #5484
 stitch~
