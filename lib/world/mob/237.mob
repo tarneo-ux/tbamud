@@ -21,9 +21,10 @@ instructed by his superiors to keep an eye on his fellow workers.  He rather
 enjoys that power...
 ~
 6216 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23702
 guard dwarven~
@@ -35,9 +36,10 @@ he's look like he might actually pose a threat, should you encounter him in
 battle.
 ~
 6154 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23703
 guard dwarven~
@@ -49,9 +51,10 @@ he's look like he might actually pose a threat, should you encounter him in
 battle.
 ~
 6216 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23704
 lookout guard dwarf dwarven~
@@ -63,10 +66,11 @@ that he alone can determine when to set off the traps, you've noticed further
 down the road.
 ~
 137226 0 0 0 16 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 6 1
 BareHandAttack: 13
+WeaponReduction: 15
 E
 #23705
 trader dwarven~

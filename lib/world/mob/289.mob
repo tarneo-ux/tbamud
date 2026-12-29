@@ -9,7 +9,7 @@ protective layers of leather over top and a white cloak to round it out.  His
 crossbow looks well-used and cared for.  You think he knows how to use it.
 ~
 10 0 0 0 0 0 0 0 400 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -37,9 +37,10 @@ and plain, just an ordinary man taking a break.  His knives do not look
 ordinary at all, however.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 1
+WeaponReduction: 15
 E
 #28903
 Drogo~
@@ -51,7 +52,7 @@ more than once licking the blade to put a shine on it.  He seems to be having
 fun...  To each his own.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 6 6 1
 E
@@ -64,9 +65,10 @@ A dark elf stands against the wall, watching.
 stands motionless, quietly...  Awaiting a proper moment perhaps?
 ~
 10 0 0 0 16 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28905
 dog~
@@ -133,9 +135,10 @@ hands tighten on his weapon, you can tell that he isn't quite as at ease as he
 would like you to believe.
 ~
 10 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28910
 horse~
@@ -204,7 +207,7 @@ little cash...  This man is truly immense.  His movements sure, his eyes
 keen...  You don't think messing with him would be a good idea.
 ~
 188426 0 0 0 0 0 0 0 750 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -218,7 +221,7 @@ he mixes a Franjie Deluxe for the guy down the ways a bit, his hands quickly
 and surely spinning the lemon over the sides of the glass.
 ~
 188426 0 0 0 0 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -232,9 +235,10 @@ other hand he sprinkles some salt into the other hand which is holding...
 Hey!  Isn't that too many hands?  This guy is good.
 ~
 10 0 0 0 0 0 0 0 350 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #28917
 adventurer~
@@ -270,7 +274,7 @@ A young woman watches the crowd go by.
    She seems rather secretive.  You wonder what she's hiding.
 ~
 188426 0 0 0 0 0 0 0 -500 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
@@ -284,7 +288,7 @@ he mixes a Franjie Deluxe for the guy down the ways a bit, his hands quickly
 and surely spinning the lemon over the sides of the glass.
 ~
 188426 0 0 0 0 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -298,7 +302,7 @@ he mixes a Franjie Deluxe for the guy down the ways a bit, his hands quickly
 and surely spinning the lemon over the sides of the glass.
 ~
 188426 0 0 0 0 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E

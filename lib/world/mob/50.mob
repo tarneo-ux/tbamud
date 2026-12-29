@@ -56,9 +56,10 @@ A giant, purple sand worm thrusts up out of the sand and attacks!
    He's big, mean, and purple.  Watch out!
 ~
 165946 0 0 0 80 0 0 0 -300 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 T 5001
 #5005
@@ -69,9 +70,10 @@ A very large brass dragon steps out of the darkness and says 'Hello.'
    Then adds to it, 'Prepare to die, have a nice day!  '
 ~
 65562 0 0 0 65552 0 0 0 950 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 5002
 #5006
@@ -83,9 +85,10 @@ The nomad leader sits silently in prayer.
 engraved cutlass.  He has an especially haughty air about him.
 ~
 2186 0 0 0 16 0 0 0 950 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 E
 #5007
 nomad commander~
@@ -96,9 +99,10 @@ The nomad commander stands here staring at you suspiciously.
 of silk and gold thread.  A nasty cutlass hangs at his side.
 ~
 2186 0 0 0 0 0 0 0 900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #5008
 nomad warrior~
@@ -108,9 +112,10 @@ A proud nomad warrior stands here.
    This warrior is dressed in typical nomad clothing and looks quite mean.
 ~
 10 0 0 0 0 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5009
 slave young~
@@ -133,9 +138,10 @@ A pile of bones rises up to form a skeletal dracolich.
 Obviously it no longer fears death.
 ~
 649274 0 0 0 65620 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 T 5001
 #5011
@@ -184,9 +190,10 @@ A rather large myconoid stands here chanting in a strange tongue.
    The shaman shoots spores into the air.
 ~
 2380 0 0 0 16 0 0 0 950 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 5001
 #5015

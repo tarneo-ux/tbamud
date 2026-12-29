@@ -7,9 +7,10 @@ Lieutenant Commander Geordi LaForge appears to be very busy.
 special VISOR that lets him see things.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -25,10 +26,11 @@ Lieutenant Commander Data is here, trying to be more human.
 Starfleet.  He possesses super-human strength, and is extremely tough.
 ~
 260184 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 25
 Str: 20
 Dex: 20
 Int: 20
@@ -45,10 +47,11 @@ Lieutenant Worf is here, patrolling and generally keeping everything secure.
 of the Enterprise, and he's plenty strong.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 25
 Str: 19
 Dex: 17
 Int: 17
@@ -65,10 +68,11 @@ son.  Her husband was killed years ago in an accident on another starship which
 was also commanded by Captain Picard.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
 BareHandAttack: 3
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -84,10 +88,11 @@ Counselor Deanna Troi walks past with a knowing smile on her face.
 means that she can read people's minds.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 2
 BareHandAttack: 1
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -103,10 +108,11 @@ Commander William Riker is here, looking for someone to impress.
 keeping the crew in line.
 ~
 211016 0 0 0 65552 0 0 0 350 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 25
 Str: 18
 Dex: 18
 Int: 18
@@ -124,10 +130,11 @@ flagship, the Enterprise.  He's very smart, and very wise.  Don't mess with
 him!
 ~
 260184 0 0 0 65552 0 0 0 350 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 25
 Str: 25
 Dex: 25
 Int: 25
@@ -145,10 +152,11 @@ experienced many things, but now she's decided to work on the Enterprise as a
 bartender.
 ~
 211018 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
 BareHandAttack: 11
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -165,10 +173,11 @@ make sure everyone arrives (and leaves) in one piece, instead of trillions of
 atoms.
 ~
 211018 0 0 0 65552 0 0 0 350 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
 BareHandAttack: 11
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -185,10 +194,11 @@ Ensign on the bridge.  He got this position only because Captain Picard feels
 guilty about killing his father.
 ~
 211144 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 25
 Str: 13
 Dex: 13
 Int: 13
@@ -204,10 +214,11 @@ Livingston the fish is here, swimming about in his tank.
 he's expensive to FEED and keep alive.
 ~
 14410 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 25
 Str: 13
 Dex: 13
 Int: 13
@@ -223,10 +234,11 @@ Spot, Data's pet cat, is sitting washing himself happily.
 human, so he thinks that having a pet might help him achieve his goal.
 ~
 14410 0 0 0 65552 0 0 0 350 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 25
 Str: 13
 Dex: 13
 Int: 13
@@ -243,10 +255,11 @@ jobs the higher ups won't even consider doing, and get yelled at all the time.
 
 ~
 211016 0 0 0 65552 0 0 0 350 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 25
 Str: 14
 Dex: 14
 Int: 14
@@ -263,10 +276,11 @@ Klingon, so Alexander is 3/4 Klingon.  He's quite small, but since he's a
 Klingon he's very strong.
 ~
 211016 0 0 0 65552 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 25
 Str: 14
 Dex: 14
 Int: 14
@@ -282,9 +296,10 @@ Drooling everywhere is a slightly dangerous-looking alien.
 green eyes and rows of sharp teeth protruding from his dog-like mouth.
 ~
 10 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 0 41000
 8 8 1
+WeaponReduction: 20
 E
 #24115
 very dangerous alien~
@@ -310,9 +325,10 @@ forehead scales and his devious-looking eyes.  He is fully armored and appears
 to be quite skilled with his batleth.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #24117
 small gray mouse~
@@ -343,9 +359,10 @@ re-activated by pressing a switch up behind it's left shoulder-blade.
 <press switch>
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 T 24131
 #24119
@@ -361,9 +378,10 @@ cover, silvery mechanical parts and micro-chips can be seen.  It has been
 re-activated and is ready to accept vocal command programming.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 T 24132
 T 24131

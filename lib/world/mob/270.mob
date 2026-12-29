@@ -6,9 +6,10 @@ A giant vulture is here.
    It looks hungry.
 ~
 76 0 0 0 80 0 0 0 -1000 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #27001
 demon horse~
@@ -18,7 +19,7 @@ A demon horse is here.
    The demon horse widens its nostrils and fire burns in its eyes.
 ~
 1546 0 0 0 0 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -30,9 +31,10 @@ A rabid fox is here, drooling heavily.
    The rabid fox seems almost putrid.
 ~
 40970 0 0 0 0 0 0 0 -900 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
+WeaponReduction: 15
 E
 #27003
 earth demon~
@@ -42,9 +44,10 @@ An earth demon lingers in the air.
    It is brown and stocky.
 ~
 41032 0 0 0 589824 0 0 0 -900 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
+WeaponReduction: 15
 E
 #27004
 evil bird~
@@ -54,9 +57,10 @@ An evil bird is here.
    It is raven black with bright, gleaming, yellow eyes.
 ~
 72 0 0 0 16 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #27005
 iodocentipedus~
@@ -67,7 +71,7 @@ An Iodocentipedus crawls around here very slowly.
 plated body.
 ~
 6154 0 0 0 0 0 0 0 -700 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -79,9 +83,10 @@ A fanged reindeer walks around here looking for food.
    It is awesome, at least by reindeer standards!
 ~
 14 0 0 0 16 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #27007
 hill ghoul~
@@ -91,9 +96,10 @@ An hill ghoul walks and walks and walks here.
    It is large, white and looks MAD!!!
 ~
 532510 0 0 0 1114128 0 0 0 -1000 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
+WeaponReduction: 15
 E
 #27008
 stone ogre~
@@ -103,9 +109,10 @@ A stone ogre tramples around.
    The ogre seems confused.
 ~
 6158 0 0 0 80 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #27009
 ice troll~
@@ -116,7 +123,7 @@ An ice troll mutters about.
 battle.
 ~
 14 0 0 0 1114128 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -129,9 +136,10 @@ A lithophiliac is here, burping his ass off.
 smell.
 ~
 14 0 0 0 4 0 0 0 200 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 #27011
 ice wizard~
@@ -143,7 +151,7 @@ crystals.  He seems very intelligent with his long frosty beard and sharp
 looks.
 ~
 24606 0 0 0 80 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -155,7 +163,7 @@ The stormbringer sweeps around here.
    The stormbringer is HUGE but still swift.
 ~
 24606 0 0 0 84 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E

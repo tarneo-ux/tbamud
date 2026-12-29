@@ -6,9 +6,10 @@ Goethe is here, staring blindly into space.
    Goethe exudes an aura of verbosity.
 ~
 188426 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 6 1
+WeaponReduction: 15
 E
 #27501
 harry hare krishna~
@@ -151,9 +152,10 @@ helping the community.  Not a man to be trifled with, the Mayor is reputed to
 have ties with the mob kingpin -- Lucifer.
 ~
 72 0 0 0 0 0 0 0 -900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27512
 rebecca howe~
@@ -627,9 +629,10 @@ A major throat is busy hiding all the science reference books.
 dignity.
 ~
 76 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #27550
 senior throat~
@@ -640,9 +643,10 @@ A senior throat is burning all the useful books.
 slavery for a good grade.
 ~
 76 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #27551
 master throat~
@@ -653,9 +657,10 @@ The master throat is here, trying to break into the school records.
 morals or self dignity.  Watch out, its' eyeing your stuff right now!
 ~
 14 0 0 0 1048592 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #27552
 cheerleader leader~
@@ -750,9 +755,10 @@ A cashier is busy filing her nails.
 somewhere else, but needs the money for tuition.
 ~
 188426 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27559
 cop~
@@ -883,9 +889,10 @@ He is here to guard the Mage's Guild and his superior knowledge of offensive as
 well as defensive spells make him a deadly opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27500
 #27569
@@ -899,9 +906,10 @@ attacks and his religious devotion combined with his superior skill makes him a
 deadly opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27501
 #27570
@@ -915,9 +923,10 @@ to use them combined with his extraordinary stealth makes him a deadly
 opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27502
 #27571
@@ -931,9 +940,10 @@ extreme skill combined with his experience in warfare makes him a deadly
 opponent.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27503
 #27572
@@ -946,9 +956,10 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing,
 and you notice that she is surrounded by a blue shimmering aura.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27573
 guildmaster master~
@@ -959,9 +970,10 @@ The Clerics' Guildmaster is standing here.
 a peaceful, loving look.  You notice that he is surrounded by a white aura.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27574
 guildmaster master~
@@ -973,9 +985,10 @@ the way of the true thief.  She is to be dressed in poor clothing, having the
 appearance of a beggar.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27575
 guildmaster master~
@@ -987,9 +1000,10 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27576
 captain~
@@ -1012,9 +1026,10 @@ An Armorer stands here displaying his shiny new (and previously owned) armor.
 you have ever seen.
 ~
 188426 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27578
 receptionist~
@@ -1025,9 +1040,10 @@ A receptionist stands in front of you, looking quite bored.
 enough to put up with any crap from mud players with attitudes.
 ~
 10 0 0 0 0 0 0 0 900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27579
 waiter~

@@ -7,7 +7,7 @@ A footman trudges past you, looking worn and tired.
 with a canteen is the guy in the front - must be one of the rank things.  '
 ~
 4172 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 7
@@ -21,7 +21,7 @@ A footman marches along steadily with the rest his troop.
 complaint.  Must be what the army would call 'Gung Ho'.
 ~
 72 0 0 0 0 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
@@ -35,7 +35,7 @@ hopping from one foot to the other, watching his fellow footmen, trying to get
 in synch - but to no avail.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -48,9 +48,10 @@ A cavalry soldier walks his horse along the road, giving the steed a rest.
 he has attained within the Army's Ranks.
 ~
 72 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 #32604
 patrolman man soldier~
@@ -62,7 +63,7 @@ walks with a slow, deliberate gait that suggests readiness and watchfulness.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -75,9 +76,10 @@ A guard stands at rigid attention, eyes boring down on you as if reading your in
 clothing may pass without authorization forms from a higher power.
 ~
 69722 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #32606
 lookout out watchman man soldier~
@@ -89,9 +91,10 @@ invaders from launching surprise attacks upon the camp.  You are now considered
 a breach of security.
 ~
 122 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 #32607
 lookout out watchman man soldier~
@@ -103,9 +106,10 @@ he is watching, he does not notice that you have entered into his small space.
 
 ~
 74 0 0 0 0 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #32608
 lookout out watchman man soldier~
@@ -116,9 +120,10 @@ The lookout is here, fast asleep against the trunk of the tree.
 is so camouflaged by his face paint and attire.
 ~
 74 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 4 4 1
+WeaponReduction: 25
 E
 #32609
 logger army soldier man~
@@ -129,9 +134,10 @@ A logger is here, pounding away at a tree.
 make friends with this one...
 ~
 456 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #32610
 logger army soldier man~
@@ -142,9 +148,10 @@ A logger is here taking a break from the chopping, leaning on his axe.
 strength.
 ~
 4186 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #32611
 logger army soldier man~
@@ -155,9 +162,10 @@ A logger is propped up against a stump, snoring away.
 axes, then this man has my respect and admiration!
 ~
 456 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 4 4 1
+WeaponReduction: 20
 E
 #32612
 logger army soldier man chief~
@@ -168,9 +176,10 @@ The logging chief is here barking orders at the top of his lungs.
 competition with a dozen axes pounding at trees?  This guy is special...
 ~
 456 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #32613
 dryad faerie wood nymph~
@@ -183,9 +192,10 @@ face.  She does not seem to notice or care that you have entered into her area
 and crying for her loss.
 ~
 254042 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 0
+WeaponReduction: 25
 E
 #32614
 soldier jogging running man~
@@ -196,9 +206,10 @@ A soldier jogs past you, getting a bit of exercise.
 A real trooper.  No pun intended.
 ~
 4168 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #32615
 soldier marching man army~
@@ -209,9 +220,10 @@ A soldier marches past you, intent on his rhythm.
 
 ~
 4168 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 #32616
 wagon driver man soldier~
@@ -221,9 +233,10 @@ A wagon driver stands beside his wagon, mopping his face and forehead from the h
    He glances up with a small smile and a wave.
 ~
 6218 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #32617
 squirrel~
@@ -234,9 +247,10 @@ A little squirrel runs across your path.
 its nose at you.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #32618
 bird small~
@@ -259,9 +273,10 @@ A little rabbit sprints across the path just ahead of you.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #32620
 sergeant drill soldier man 823487~
@@ -273,8 +288,9 @@ sides, lending him an air of hostility and savagery.  He looks mean to the
 core.
 ~
 4168 0 0 0 0 0 0 0 -100 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 $

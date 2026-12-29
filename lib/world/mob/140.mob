@@ -11,7 +11,7 @@ as you look at him as if to ask what you want from him, better not waist his
 time.
 ~
 26714 0 0 0 120 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 8
@@ -75,10 +75,11 @@ long if it is sleeping..  You might be able to get passed it.  What a guardian!
 
 ~
 18526 0 0 0 120 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #14005
 wyvern citizen wyv~
@@ -137,10 +138,11 @@ possible danger to her.  A forked tung flickers in and out of her mouth tasting
 the air.
 ~
 22618 0 0 0 72 0 0 0 -350 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #14009
 wyvern royal attendant wyv~
@@ -153,10 +155,11 @@ Though he says nothing the 15 foot long reptile conveys a feeling of great
 arrogance and disdain.  He must be very important.
 ~
 26700 0 0 0 8248 0 0 0 -400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #14010
 Lord wyverns wyvern wyv~
@@ -170,10 +173,11 @@ folded across his back.  His eyes pass serenely over you and the rest of the
 room.  You represent no threat to such a creature.
 ~
 256090 0 0 0 8312 0 0 0 -500 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 20
 E
 #14011
 Wyvern wyv wizard~
@@ -185,10 +189,11 @@ at you carefully to make sure you don't try to walk off with anything from his
 shop.
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 20
 E
 #14012
 wyvern water worker wyv~
@@ -200,10 +205,11 @@ other.  He watches you with interest.  Wonder if he's hungry or looking for
 business?
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 20
 E
 #14013
 Wyvern wyv trader~
@@ -228,10 +234,11 @@ A huge wyvern is here sharpening his claws.
 back.  It's a good thing he's selling weapons and not using them...  On you.
 ~
 256094 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 20
 E
 #14015
 wyvern armor expert wyv~
@@ -242,10 +249,11 @@ A wyvern is here tanning some hides.
 Wonder if she wants your hide too?
 ~
 256078 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 20
 E
 #14016
 wyvern cook wyv~
@@ -256,10 +264,11 @@ A big wyvern is here selling his home cooked meals.
 other hand maybe he's had a few too many of his customers.
 ~
 190686 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 20
 E
 #14017
 wyvern healer wyv~
@@ -271,9 +280,10 @@ that a smile on his face?  Or is he just thinking of how much he can charge you?
 
 ~
 190670 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 20
 E
 $

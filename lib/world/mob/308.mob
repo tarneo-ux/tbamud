@@ -72,9 +72,10 @@ plane of existence.  He scratches notes in a small pad of paper every now and
 again.
 ~
 10 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30805
 servant quiet~
@@ -85,9 +86,10 @@ A quiet servant glides about the tower, keeping the guests happy.
 brush the back of his coat.
 ~
 76 0 0 0 0 0 0 0 400 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30806
 man robed~
@@ -113,9 +115,10 @@ A humble petitioner pleads his cause with the Baroness.
 he bravely stands his ground and speaks with a strong voice to the Baroness.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30808
 owner land arrogant~
@@ -127,9 +130,10 @@ her bodice so that she might court even more favor with the locals.  It ain't
 workin'.
 ~
 10 0 0 0 0 0 0 0 200 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 2
+WeaponReduction: 25
 E
 #30809
 farmer pious~
@@ -140,9 +144,10 @@ A pious farmer patiently awaits his audience with his head bowed.
 nervous anticipation.
 ~
 10 0 0 0 0 0 0 0 600 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 #30810
 assistant lab~
@@ -210,9 +215,10 @@ to perform his regular duties without much trouble.  He notices you looking his
 way and gives a smile and a wink.
 ~
 10 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30815
 cow fat~
@@ -223,9 +229,10 @@ A fat cow waddles about, lazily chewing on some grass.
 fat cow chewing grass.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #30816
 wife housewife busy~
@@ -235,9 +242,10 @@ A busy housewife skitters about the house, cleaning everything.
    She must not have seen you enter yet or else your shoes would be *off*.
 ~
 10 0 0 0 0 0 0 0 400 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 2
+WeaponReduction: 25
 E
 #30817
 farmer snoozing~
@@ -248,9 +256,10 @@ A farmer snoozes in his favorite chair, his nose hairs vibrating as he snores.
 clothing that smells of cow.
 ~
 10 0 0 0 0 0 0 0 400 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 #30818
 woodsman lounging~
@@ -261,9 +270,10 @@ A woodsman, still dressed in his work clothes, lounges in a chair.
 poor chap?
 ~
 10 0 0 0 0 0 0 0 300 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #30819
 man old humble~
@@ -274,9 +284,10 @@ An old man sits humbly in an old wooden chair staring up at you.
 there, mouth half open and quiet.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30820
 housewife wife quiet~
@@ -286,9 +297,10 @@ A poor, quiet housewife looks up in fear as you enter into her home.
    She says nothing, only stares at you with fear-filled eyes.
 ~
 10 0 0 0 0 0 0 0 800 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 2
+WeaponReduction: 25
 E
 #30821
 man eating~
@@ -299,9 +311,10 @@ A man sits at his small table, eating the last part of a meal.
 his face.
 ~
 10 0 0 0 0 0 0 0 499 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30822
 marm school~
@@ -312,9 +325,10 @@ The school marm sits at her desk, scribbling some notes.
 sort of look.
 ~
 10 0 0 0 0 0 0 0 800 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30823
 barkeep~
@@ -339,9 +353,10 @@ characters of his stories.  Whether these people he tells of ever lived is a
 tale in itself, but it matters little - the stories are all good.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #30825
 man lounging~
@@ -352,9 +367,10 @@ A man lounges back in a chair, listening good-naturedly to the storyteller.
 Hall's finest after a long day's work.
 ~
 10 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #30826
 man gentleman well dressed~
@@ -393,9 +409,10 @@ in the town, and beautiful as well.  Her long, dark hair falls in her face as
 grinds the herbs, causing her to brush it back with her fingers every so often.
 ~
 188426 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 2
+WeaponReduction: 25
 E
 #30829
 salaylia kind woman~
@@ -406,9 +423,10 @@ A kind, plump woman beams a broad smile your way as you enter the restaurant.
 toward an empty table.
 ~
 188426 0 0 0 0 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30830
 smithy man~
@@ -420,9 +438,10 @@ envision a blacksmith to look like.  Strong, gruff, a bit dirty - this man is
 it.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #30831
 apothecary master~
@@ -446,9 +465,10 @@ Mochaaska stands amid his many fine barrels of water, smiling you way.
 darker complexion, his teeth very large and white.
 ~
 188426 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #30833
 owner store~
@@ -459,9 +479,10 @@ The owner of the store wipes down her main counter, keeping things clean.
 browse for yourself.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #30834
 minister town~
@@ -475,9 +496,10 @@ might wish to sit and talk a while.  And every day, he looks just a little
 worse for the wear.
 ~
 72 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #30835
 townsman man~
@@ -488,9 +510,10 @@ A townsman makes his way through the settlement.
 vigor.
 ~
 72 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30836
 young lass~
@@ -501,9 +524,10 @@ A young lass skips past, her pigtails bouncing.
 on past.
 ~
 72 0 0 0 0 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30837
 tailor man~

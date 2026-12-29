@@ -206,9 +206,10 @@ everyone and everything.  She is always around to help out those who have hit
 hard times and need a little boost.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 94
 #14
@@ -222,9 +223,10 @@ impossible. But they will always be a challenge. The questmaster looks at you
 and says, 'Are you up for a challenge? '
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 3
 T 1
@@ -499,9 +501,10 @@ The prison commissar walks with his back straight and his nose held high.
 responsible for all interrogation and the propaganda it produces.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 173
 T 72
@@ -515,9 +518,10 @@ show an intense hatred and a blankness of intelligence that seems to convey the
 truth about brawn without brains.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #33
 Homer Simpson~
@@ -545,9 +549,10 @@ Champion with a record of 65-5. He is also a renowned teacher in the martial
 arts and if you are lucky he may pass on some of his wisdom to you.
 ~
 253962 0 0 0 65552 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 175
 #97
@@ -560,9 +565,10 @@ spoon, and enjoys serving the builders who come here in their overalls after a
 hard day laying bricks and writing triggers.
 ~
 24586 0 0 0 0 0 0 0 10 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 SavingPara: 2
 SavingRod: 2
 SavingPetri: 2
@@ -579,9 +585,10 @@ has made her a success at pushing useless products on uneducated buyers.  Only
 on a rare occasion does she sell anything useful.
 ~
 253962 0 0 0 2128 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 98
 #99

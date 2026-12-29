@@ -8,9 +8,10 @@ helping the stonewright with the rocks.  And he obviously has been sent here,
 because he's expendable - the stonewright wasn't...
 ~
 16410 0 0 0 16 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23602
 weaponsmith assistant trader~
@@ -23,9 +24,10 @@ knows a little about the making of weapons, but is, as they say in these parts,
 worth a dime a dozen.
 ~
 16394 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23603
 armorsmith assistant trader~
@@ -41,9 +43,10 @@ Having discovered the possibilities in trade, the dwarves have decided to make
 the armor in your size too.
 ~
 16394 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23604
 trade guard~
@@ -55,9 +58,10 @@ paid for.  Also he seems to be ready to to use force if necessary to avoid
 trouble with the likes of you.
 ~
 6216 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23605
 guard trade~
@@ -69,9 +73,10 @@ carrying stolen goods from the trade area.  He looks ready to call for backup,
 if needed.
 ~
 6154 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23606
 guard trade sergeant dwarf~
@@ -85,9 +90,10 @@ He seems to be just on the verge of becoming provocative just to get a fight
 going.  He still keeps his poor men busy, though.
 ~
 6472 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23607
 gateguard guard dwarven~
@@ -99,9 +105,10 @@ say out of his city.  You are convinced he wouldn't hesitate a second if you
 tried to walk by him, but just throw you back from where you came.
 ~
 6154 0 0 0 0 0 0 0 650 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23608
 gateguard lieutenant dwarven guard leader~
@@ -115,9 +122,10 @@ think of it, he looks like he might accept a small bribe, should you be
 interested.
 ~
 63498 0 0 0 0 0 0 0 280 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 23612
 T 23613
@@ -134,9 +142,10 @@ with every stroke, and you realize you're standing in front of one of the
 masters of forgery, Torg himself.
 ~
 253978 0 0 0 0 0 0 0 650 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23610
 ralf armorsmith dwarven~
@@ -151,9 +160,10 @@ pounds on the metal, making those small dents that will strengthen the armor
 rather than weaken it.
 ~
 253978 0 0 0 0 0 0 0 650 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23611
 stonewright dwarven~
@@ -166,9 +176,10 @@ though.  It seems he's more interested in keeping an eye on you, making sure
 nothing is removed from his workshop.
 ~
 256026 0 0 0 0 0 0 0 650 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23612
 foreman dwarf miner~
@@ -179,9 +190,10 @@ You are being watch by a dwarf, who spends most of his time watching others work
 away !'
 ~
 6216 0 0 0 0 0 0 0 450 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23613
 spider small~
@@ -205,10 +217,11 @@ A large spider has decided that your middle name is 'lunch'.
    Eight legs - one mouth - a poisonous sting.  And it doesn't like YOU!
 ~
 65640 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 1
+WeaponReduction: 15
 E
 #23615
 guard dwarf~
@@ -220,9 +233,10 @@ very strong and able, and you're certain the axe he's wielding could cleave you
 just like a log...
 ~
 6154 0 0 0 0 0 0 0 650 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23616
 guard sergeant dwarf~
@@ -234,9 +248,10 @@ expect an old military career-dwarf to look.  You don't think irritating him
 would be such a good idea.
 ~
 6154 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23617
 guard lieutenant dwarf~
@@ -250,9 +265,10 @@ quite strong and ready to beat the crap out of anyone disrupting his chances of
 promotion.
 ~
 6216 0 0 0 16 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23618
 captain guard dwarf~
@@ -264,9 +280,10 @@ absolutely nothing right now, but the scars on his face, the muscles on his
 arms suggest he is ready for combat, should it be necessary.
 ~
 6216 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #23619
 prince dwarf~
@@ -278,9 +295,10 @@ of the dwarves.  He is asleep, but you quickly realize if you woke him, he'd
 beat the living crap out of you.
 ~
 16456 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 4 4 1
+WeaponReduction: 15
 E
 #23620
 trade minister dwarf~
@@ -292,9 +310,10 @@ today.  He is a master of rhetoric and can talk almost any salesman down in
 price, while selling his own goods more and more expensively.
 ~
 2058 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 E
 #23621
 dwarf cleric~
@@ -307,9 +326,10 @@ his head, while mumbling something like 'Too late for saving..  ..  Had I been
 younger...  '
 ~
 18442 0 0 0 8192 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 23600
 #23622
@@ -324,9 +344,10 @@ has developed a very good technique; If in doubt about your opponents
 intentions, force him to understand yours.
 ~
 2058 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 E
 #23623
 dwarf male~
@@ -381,9 +402,10 @@ stealing the hard-earned titanium he and his fellow miners has been mining
 lately.
 ~
 2090 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #23627
 dwarf miner~
@@ -394,9 +416,10 @@ A dwarven miner is here, taking a break.
 walking around in the mines he almost needs no light.
 ~
 72 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 23608
 #23628
@@ -410,10 +433,11 @@ he seldom enters the mine itself, the miners have started going there to avoid
 him...
 ~
 10 0 0 0 0 0 0 0 400 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 E
 T 23605
 $

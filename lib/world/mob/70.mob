@@ -9,9 +9,10 @@ for breakfast and is strongly intent on having the same for dinner - Perhaps
 you?
 ~
 196680 0 0 0 524288 0 0 0 -250 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 6 8 0
+WeaponReduction: 15
 E
 #7001
 bat small fierce~
@@ -105,9 +106,10 @@ The evil wanderer stares at you with a piercing gaze.
 look like he'd be your first choice as a travelling companion.
 ~
 204 0 0 0 64 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #7008
 homunculus creature~
@@ -119,9 +121,10 @@ greenish, reptilian skin, leathery wings, and a bat-like mouth, with teeth
 dripping with a greenish sludge.
 ~
 57416 0 0 0 80 0 0 0 -780 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #7009
 morkoth shadowy~
@@ -132,9 +135,10 @@ The morkoth are standing here, waiting for someone to KILL!
 and a rat.  It breaths very heavily while staring at you.
 ~
 200 0 0 0 64 0 0 0 -900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 T 7200
 #7010
@@ -146,9 +150,10 @@ The chr-eff'n are crawling here, looking around with its yellow eyes.
 eyes.  The lower body is in an orange shading.
 ~
 204 0 0 0 524304 0 0 0 -830 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #7040
 dragon red~
@@ -160,7 +165,7 @@ The fierce-looking red dragon stares at you angrily.
 sleep in peace...  Hssss...  '
 ~
 90170 0 0 0 65552 0 0 0 -1000 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 0
 E
@@ -174,9 +179,10 @@ eyes and sharp teeth.  Its ears are very big, and it has small sharp horns.
 This beast is obviously a hater of beauty.
 ~
 104 0 0 0 0 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #7042
 naga guardian~
@@ -189,9 +195,10 @@ you are staring at her, and she says 'Watch out.  This way leads to some evil
 creatures.  '
 ~
 10 0 0 0 0 0 0 0 700 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 2
+WeaponReduction: 15
 E
 #7043
 basilisk scaled~
@@ -203,9 +210,10 @@ jaws.  It is dull brown with yellowish underbelly.  Its eyes are glowing pale
 green.
 ~
 76 0 0 0 80 0 0 0 -250 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
+WeaponReduction: 15
 E
 #7044
 lemure blob~
@@ -232,9 +240,10 @@ see his second head.  He wears an animal skin dress, filthy and moth eaten.
 Jones really stinks...
 ~
 76 0 0 0 0 0 0 0 -480 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 1
+WeaponReduction: 15
 E
 #7046
 herald mouse killer ettin~

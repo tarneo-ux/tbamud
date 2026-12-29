@@ -7,9 +7,10 @@ A small intelligent looking mage is standing here.
 his way with magic.
 ~
 14 0 0 0 16 0 0 0 -100 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 T 4100
 #4101
@@ -20,9 +21,10 @@ A large mean-looking troll is here.
    Well, it looks dangerous!
 ~
 46 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #4102
 snake~
@@ -33,9 +35,10 @@ A large green snake is here, looks like a guardian for an evil force.
 coiled into a tight circle hissing at you.
 ~
 14 0 0 0 0 0 0 0 -700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 4000
 #4103

@@ -7,9 +7,10 @@ A strongarm of Iuel is not willing to trade in business.
 instruments of death and destruction.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #10701
 wisdom iuel~
@@ -21,9 +22,10 @@ always been, and forever will be.  Gaining knowledge and insight into
 everything.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #10702
 iuel spirit~
@@ -35,9 +37,10 @@ No longer a living presence in this world it has nothing to fear, but it still
 dwells in the lost arts of the arcane.
 ~
 16394 0 0 0 16 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #10703
 iuel spirit~
@@ -48,9 +51,10 @@ A stoned drugkeeper stares at you with an empty eye.
 to have somehow transferred over to the other side.  It knows it's drugs.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #10704
 spirit ieul~
@@ -60,9 +64,10 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
    The spirit floats towards you slowly, looking for anything of value.
 ~
 540748 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #10705
 assassin spirit~
@@ -74,9 +79,10 @@ real world.  It stares with dull lifeless eyes at everything around it, seeming
 to be looking for something.
 ~
 542792 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #10706
 knight spirit~
@@ -88,9 +94,10 @@ really even discernible, besides the fact that it looks human in form and is
 layered in armor.
 ~
 540748 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #10707
 trulling spirit~
@@ -100,9 +107,10 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
    An ephemeral form that almost seems to disappear when looked at directly.
 ~
 540748 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #10708
 dark blessing spirit~
@@ -126,9 +134,10 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 only it's lifeless spirit can now seek fresh blood that it cannot consume.
 ~
 540748 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #10710
 ghoulic spirit~
@@ -139,9 +148,10 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 grotesque features mark it as a ghoul that long since died.
 ~
 540748 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #10711
 spell spirit iuel~
@@ -165,7 +175,7 @@ A spirit of Iuel haunting these grounds waves a shaky hand at you.
 absorb and return to life.
 ~
 540750 0 0 0 0 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -256,8 +266,9 @@ Writing equipment floats around in the air, waiting to take a message.
 and ink bottles also.  It is here where you may mail anyone within the mud.
 ~
 516106 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 $

@@ -1287,9 +1287,24 @@ static const struct {
   { 2190, 22, 46 }  /* level 54 */
 };
 
+/* Levels 10 to 30 differ from the plain formulas, for longer fights. Monsters get
+ * their second attack at level 15, which is why those next levels hit less often
+ * and need no tough hide. */
+static const struct {
+  int first_level;
+  int hit_percent;      /* of the hit point bonus */
+  int weapon_reduction;
+  int hitroll;          /* added to the attack bonus */
+} mid_level_stats[] = {
+  { 10, 120, 15,  0 },
+  { 15, 115,  0, -2 },
+  { 20, 130, 20,  0 },
+  { 25, 130, 25,  0 }
+};
+
 void medit_autoroll_stats(struct descriptor_data *d)
 {
-  int mob_lev, high_lev, score;
+  int mob_lev, high_lev, score, i;
 
   mob_lev = GET_LEVEL(OLC_MOB(d));
   mob_lev = GET_LEVEL(OLC_MOB(d)) = LIMIT(mob_lev, 1, LVL_IMPL);
@@ -1311,6 +1326,13 @@ void medit_autoroll_stats(struct descriptor_data *d)
 
   GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-10       */
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
+  for (i = (int)(sizeof(mid_level_stats) / sizeof(mid_level_stats[0])) - 1; i >= 0; i--)
+    if (mob_lev <= 30 && mob_lev >= mid_level_stats[i].first_level) {
+      GET_MOVE(OLC_MOB(d)) = mob_lev*10 * mid_level_stats[i].hit_percent / 100;
+      GET_WEAPON_REDUCTION(OLC_MOB(d)) = mid_level_stats[i].weapon_reduction;
+      GET_HITROLL(OLC_MOB(d)) += mid_level_stats[i].hitroll;
+      break;
+    }
   if (high_lev >= 0) {
     GET_MOVE(OLC_MOB(d))    = high_level_stats[high_lev].hit_bonus;
     GET_HITROLL(OLC_MOB(d)) = high_level_stats[high_lev].hitroll;

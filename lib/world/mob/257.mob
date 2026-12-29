@@ -388,9 +388,10 @@ A nurse waits here, syringe in hand.
    A kind smile on her care worn face, this woman is perfect for her job.
 ~
 190474 0 0 0 65552 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #25731
 street tough punk hood~
@@ -439,9 +440,10 @@ how he can help you.
 their stories as they rest in his bar.
 ~
 24586 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 #25741
 nurse~
@@ -451,9 +453,10 @@ A nurse is here, making her rounds.
    A tired looking nurse.
 ~
 24586 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 2
+WeaponReduction: 20
 E
 #25742
 bartender~
@@ -464,9 +467,10 @@ The bartender turns to you, folds his massive arms, and growls from under his th
 the highway kind of guy.
 ~
 188426 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #25743
 hostess scantily clad woman waitress~
@@ -476,9 +480,10 @@ A scantily clad waitress hands you your menu with a more-than-friendly smile and
    This woman may not be quite a goddess, but she sure comes close.
 ~
 188426 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 2
+WeaponReduction: 20
 E
 #25744
 waiter~
@@ -488,9 +493,10 @@ A waiter who knows where all his customers keep their money is standing here.
    Hmmm...  Wonder where he got that coin he is playing with.
 ~
 188426 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #25745
 waiter~
@@ -501,9 +507,10 @@ A waiter is here.
 firebreathers.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #25746
 salazar waiter man~
@@ -541,9 +548,10 @@ A man hurries by, head down, dressed all in black.
 boots, looks like a rough customer.
 ~
 200 0 0 0 524288 0 0 0 -400 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #25749
 saracaphos bejis harah horsemaster man~
@@ -553,9 +561,10 @@ A man hurries by, head down, dressed all in brown.
    This man must be the most nondescript man you've ever seen.
 ~
 200 0 0 0 524288 0 0 0 -400 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #25759
 keeper peacekeeper~
@@ -565,7 +574,7 @@ A Peacekeeper is standing here, ready to jump in at the first sign of trouble.
    He looks very strong and wise.  Looks like he doesn't answer to ANYONE.
 ~
 6232 0 0 0 16 0 0 0 1000 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -578,9 +587,10 @@ A member of the City Constable stands here.
 
 ~
 6216 0 0 0 16 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #25761
 janitor sanitary engineer~
@@ -603,9 +613,10 @@ A member of the city constable stands here.
 
 ~
 6216 0 0 0 16 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #25763
 mercenary~
@@ -665,9 +676,10 @@ A member of the City Constable is here, guarding against trouble.
    A big, strong, helpful, trustworthy constable.
 ~
 6218 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #25768
 pale skinny street urchin~
@@ -729,9 +741,10 @@ that mark on her left boob?  Well, I'll be damned!  It's a tatoo!  It reads
 "Rodger's a sex-machine!  "
 ~
 202 0 0 0 80 0 0 0 350 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #25773
 mage guildguard~
@@ -808,9 +821,10 @@ out though...  What's that tatooed on her ass???  Ahh, it's some letters that
 spell, "Djinn's MY pimp!  " hmm, how interesting.
 ~
 245770 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #25789
 petshops wayn shop~
@@ -821,9 +835,10 @@ Wayn stands here, smiling, waiting to help you.  You wonder how he could possibl
 plugs in, attached to a head strap.  So that's his trick!
 ~
 26634 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #25790
 cartwright~
@@ -908,8 +923,9 @@ The jeweler stands behind his display case.
 be a tough bargainer.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 $

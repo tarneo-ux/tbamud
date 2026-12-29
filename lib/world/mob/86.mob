@@ -61,10 +61,11 @@ over his face.  The bandits clothing is ripped and riddled with lice and food.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 8 1
 BareHandAttack: 11
+WeaponReduction: 15
 E
 #8606
 female bandit~
@@ -76,10 +77,11 @@ dresses.  The dress has been ripped at the hem and is missing a sleeve.  The
 young woman is rummaging through her closet for a better one.
 ~
 74 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #8607
 bat~
@@ -117,10 +119,11 @@ seem to quiver and its eyes almost shift.  Whomever set them here must have
 something to protect...
 ~
 174154 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 5
+WeaponReduction: 15
 E
 #8610
 Grand Duke Kalithorn~
@@ -132,10 +135,11 @@ over his desk scribbling and mumbling to himself about his ultimate revenge upon
 the bandits who took his wife.
 ~
 172106 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 E
 #8611
 bandit man~
@@ -146,10 +150,11 @@ A wandering bandit is here, staring off into the distance.
 broadly as he stares off into the distance.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 E
 #8613
 dirty man bandit~
@@ -160,10 +165,11 @@ A dirty bandit is standing here.
 could kill.
 ~
 72 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 E
 #8614
 bandit man leader~
@@ -175,10 +181,11 @@ riff-raff.  His hair is bound back with a leather fillip and he appears to be
 writing something down in a notebook.
 ~
 172106 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 2
+WeaponReduction: 15
 E
 #8615
 young bandit~

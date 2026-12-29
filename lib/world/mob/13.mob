@@ -45,9 +45,10 @@ Plato offers advice to any who are in need.
 influential thinkers in Western philosophy.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 1301
 #1303
@@ -73,9 +74,10 @@ Plato and Socrates the distinction of being the most famous of ancient
 philosophers.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 1302
 #1305
@@ -91,9 +93,10 @@ standards of social value, and provided the background for Chinese political
 theories and institutions.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 1304
 #1306
@@ -106,9 +109,10 @@ data flow into his gaping maw as he consumes every ounce of bandwidth possible.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #1307
 cute little rabbit~
@@ -152,9 +156,10 @@ impossible.  But they will always be a challenge.  The questmaster looks at you
 and says, 'are you up for a challenge?'
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 1400
 T 1402
@@ -221,9 +226,10 @@ considered lucky, while in America we basically believe the opposite.
           (___)))__))(__))(__)))
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 T 1395
 #1314
@@ -250,9 +256,10 @@ A spy roams secretly about gleaning information for Rumble.
 wanders the halls of TBA looking for troublemakers.
 ~
 253978 0 0 0 1638484 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 T 1354
 #1316
@@ -268,9 +275,10 @@ civil rights in the United States.  After his assassination in 1968, King
 became a symbol of protest in the struggle for racial justice.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #1317
 variable questmaster master~
@@ -323,9 +331,10 @@ pencil is stuck behind one ear and a notepad sticks out of his back pocket.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 1327
 #1320
@@ -346,9 +355,10 @@ has released more than 30 videos and published nine books (3 best-selling
 cookbooks).
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #1321
 protector magic eight ball~
@@ -360,9 +370,10 @@ white robe cinched about the waist with a white rope.  It seems to have a
 strange power about it.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 T 1416
 #1322

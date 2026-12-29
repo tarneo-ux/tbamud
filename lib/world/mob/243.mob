@@ -7,11 +7,12 @@ A cold frost demon is staring at you.
 their enemies to death.  Be careful!
 ~
 135244 0 0 0 0 0 0 0 -800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 5
 DamageType: 2
+WeaponReduction: 15
 Str: 16
 Dex: 16
 Int: 16
@@ -46,10 +47,11 @@ a cat, and is only about one foot tall.  It looks quite weak.  This can't be
 real, can it?
 ~
 182286 0 0 0 0 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 15
 Str: 18
 Dex: 18
 Int: 18
@@ -119,9 +121,10 @@ An annoying ski salesman is ready to sell you something.
 pair of skis, he's blabbing on his cell phone with another customer.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24307
 yeti~

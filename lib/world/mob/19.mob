@@ -9,9 +9,10 @@ affording it less protection than the armor-like skin of a full grown bullywug.
 
 ~
 4106 0 0 0 0 0 0 0 -200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 T 1905
 #1901
@@ -41,10 +42,11 @@ water, the enormous undulating shadow of its body sends waves rippling across
 the surface.
 ~
 57386 0 0 0 0 0 0 0 -100 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 0 48400
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 20
 E
 T 1991
 T 1906
@@ -58,7 +60,7 @@ scales armor almost his entire body, making him blend seamlessly into shadow,
 only his fierce yellow eyes piercingly obvious.
 ~
 24696 0 0 0 80 0 0 0 -200 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -73,7 +75,7 @@ scales armor almost his entire body, making him blend seamlessly into shadow,
 only his fierce yellow eyes piercingly obvious.
 ~
 188474 0 0 0 0 0 0 0 -200 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -103,7 +105,7 @@ magnificent flecked green scales.  His long sweeping tail flicks restlessly from
 side to side, and his cruel black eyes seem extraordinarily intelligent.
 ~
 24634 0 0 0 0 0 0 0 18 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 500 43320
 8 8 1
 E
@@ -118,7 +120,7 @@ covers much of his face, the only other noteworthy feature being his large
 bulbous eyes that peer keenly about.
 ~
 20568 0 0 0 0 0 0 0 -200 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -133,10 +135,11 @@ iridescent in any light.  Its large, sharp beak is curved and predatory, as is
 the look in its tiny beaded eyes.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 0 10000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 T 1901
 #1909
@@ -150,10 +153,11 @@ is food to be found.  Incredibly large, effective eyes ensure that even the dark
 cannot serve as a hiding place from this predator.
 ~
 4216 0 0 0 64 0 0 0 12 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 0 14400
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #1910
 hairy spider~
@@ -166,10 +170,11 @@ is food to be found.  Incredibly large, effective eyes ensure that even the dark
 cannot serve as a hiding place from this predator.
 ~
 4218 0 0 0 64 0 0 0 -400 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 0 10000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 T 1910
 #1911
@@ -183,7 +188,7 @@ evilly about, watching for any opportunity this creature could take to capture a
 new meal.
 ~
 104 0 0 0 0 0 0 0 -400 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 0 22500
 8 8 0
 BareHandAttack: 4
@@ -199,7 +204,7 @@ apparently as deadly as they are intoxicating, judging by the predatory gleam in
 its calculating eyes.
 ~
 72 0 0 0 0 0 0 0 -400 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 0 22500
 8 8 0
 BareHandAttack: 4
@@ -216,7 +221,7 @@ fragile in appearance, only its large glistening fangs betray the ferocity of
 this creature.
 ~
 72 0 0 0 65664 0 0 0 -400 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 0 28900
 8 8 0
 BareHandAttack: 4
@@ -232,7 +237,7 @@ surroundings with ease, its relatively small fangs clicking almost impatiently
 with the urge to kill.
 ~
 2152 0 0 0 524288 0 0 0 -400 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 0 28900
 8 8 0
 BareHandAttack: 4
@@ -248,7 +253,7 @@ sacks are visible behind its substantial fangs, indicating that this spider's
 bite could be worse than most.
 ~
 72 0 0 0 524288 0 0 0 -400 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 0 28900
 8 8 0
 BareHandAttack: 4
@@ -264,7 +269,7 @@ Shimmering like a large jewel, the deep reddish purple coloring of its soft
 hide stands out strikingly.
 ~
 200 0 0 0 48 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 0 32400
 8 8 0
 BareHandAttack: 4
@@ -280,7 +285,7 @@ coupled with a sturdy hairy body and long well-armored forearms.  Although its
 pincers are slick with fresh blood, its eyes look almost murderously hungry.
 ~
 72 0 0 0 0 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 0 32400
 8 8 0
 BareHandAttack: 4
@@ -296,7 +301,7 @@ great distances forward and into the air.  Long, lean pincers glisten unsheathed
 and ready for striking as its body stays tense for a leap.
 ~
 42 0 0 0 0 0 0 0 -400 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 0 22500
 8 8 0
 BareHandAttack: 4
@@ -311,7 +316,7 @@ Enormously large, vulnerable looking eyes peer cautiously about, so keenly able
 in the dark, this spider is probably all but blind in sunlight.
 ~
 10 0 0 0 0 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 0 32400
 8 8 0
 BareHandAttack: 4
@@ -326,7 +331,7 @@ random directions whilst managing to stay in the same area.  Highly intelligent
 eyes survey the surroundings, burning with a fierce predatory lust.
 ~
 42 0 0 0 0 0 0 0 -400 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 0 22500
 8 8 0
 BareHandAttack: 4
@@ -342,7 +347,7 @@ relatively small body is easy to conceal, only the glint of its smooth fangs and
 dark eyes easily betray its presence.
 ~
 42 0 0 0 0 0 0 0 -400 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 0 36100
 8 8 0
 BareHandAttack: 4
@@ -358,7 +363,7 @@ appear slightly clouded, as though some mucusy residue protects them from the
 water.
 ~
 10 0 0 0 128 0 0 0 -400 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 0 36100
 8 8 0
 BareHandAttack: 4
@@ -375,7 +380,7 @@ fangs, producing copious amounts of sticky webbing that the creature can project
 at will from its mouth.
 ~
 72 0 0 0 0 0 0 0 -400 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 0 36100
 8 8 0
 BareHandAttack: 4
@@ -391,7 +396,7 @@ sticky web-like substance that it coats its legs with, particularly useful for
 capturing and entangling unobservant prey.
 ~
 104 0 0 0 0 0 0 0 -400 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 0 28900
 8 8 0
 BareHandAttack: 4
@@ -409,10 +414,11 @@ the entrance way without let up, seeing through cloaks of darkness and magic
 alike.
 ~
 190490 0 0 0 80 0 0 0 -400 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 20
 E
 T 1912
 T 1916
@@ -444,9 +450,10 @@ cascades down his back.  Bloodlust burns in his fierce eyes, like burning coals
 they glow vaguely red, casting his regal features in an eerie crimson hue.
 ~
 155658 0 0 0 8 0 0 0 -500 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 1936
 T 1938
@@ -462,9 +469,10 @@ delicate features in and out of shadows as her entire slender form flickers
 eerily.
 ~
 253978 0 0 0 80 0 0 0 500 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 2
+WeaponReduction: 20
 E
 T 1946
 #1938
@@ -478,9 +486,10 @@ glowing eyes show no sign of any remaining higher emotion, just an insatiable
 lust for killing.
 ~
 104 0 0 0 80 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 T 1977
 #1939
@@ -528,7 +537,7 @@ Friendly-faced, his skin is lined with many years of laughter and sorrow alike,
 wise gray eyes twinkling with a stubborn humor.
 ~
 10 0 0 0 0 0 0 0 100 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -546,7 +555,7 @@ viciously effective guards, eager to kill and devour even those of their own
 kind.
 ~
 131176 0 0 0 0 0 0 0 -500 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 0 36100
 8 8 0
 BareHandAttack: 4

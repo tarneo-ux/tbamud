@@ -58,9 +58,10 @@ Something about it makes you think that this is not a normal oak tree.  The
 enormous gray trunk shivers slightly, as if sighing deeply.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #6111
 tree ancient~
@@ -72,9 +73,10 @@ Something about it makes you think that this is not a normal oak tree.  The
 enormous gray trunk emits a deep, moaning sound.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #6112
 dragon green~
@@ -87,9 +89,10 @@ the nicks in the horns on its head.  It smells as disgusting as only dragons do.
 
 ~
 90216 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
+WeaponReduction: 20
 E
 T 6101
 #6113
@@ -117,7 +120,7 @@ huge, hairy legs that would give it a tremendous speed on almost any surface if
 it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
 ~
 2634 0 0 0 65616 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
@@ -132,9 +135,10 @@ long tangled brown beard.  He wears ragged brown and green clothing and looks as
 if he is having great fun.
 ~
 2252 0 0 0 1638612 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 6101
 #6116
@@ -146,7 +150,7 @@ The Elder druid is here.  He looks very upset about your presence in his home.
 know he would be a tough foe.
 ~
 778 0 0 0 80 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E

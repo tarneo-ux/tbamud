@@ -122,9 +122,10 @@ The Black Queen stands here, blocking a door.
 nitwit!  "
 ~
 10 0 0 0 0 0 0 0 -600 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #30510
 queen wooden white~
@@ -135,9 +136,10 @@ The white Queen stands here, blocking a door.
 nitwit!  "
 ~
 10 0 0 0 0 0 0 0 600 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #30511
 king black wooden~
@@ -234,8 +236,9 @@ The Joker bounces around, happy to see you.
 dearie, would you like some tea?  " The Joker is NUTS!
 ~
 10 0 0 0 0 0 0 0 -900 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 $

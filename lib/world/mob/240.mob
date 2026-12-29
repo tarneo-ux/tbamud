@@ -140,9 +140,10 @@ conducts all business matters and has managed to build this city into what it
 is today.  He looks deceiving.
 ~
 2122 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24010
 zarn minotaur master grand~
@@ -170,9 +171,10 @@ wrinkles.  Most of his fur has turned gray.  He looks like he knows what you
 are thinking.
 ~
 2122 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24012
 advisor minotaur~
@@ -212,9 +214,10 @@ wonder if he sleeps with it.  He has a 1000 yard gaze that is even more
 frightening.  He must have seen many battles.
 ~
 2122 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24015
 trainer minotaur~
@@ -241,9 +244,10 @@ was born, and he will not tell anyone his real age.  He remains a mystery to
 many.
 ~
 254024 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24017
 priest minotaur~
@@ -311,9 +315,10 @@ experience they have received over generations and in numerous battles that
 make the minotaur one of the fiercest fighters in the realm.
 ~
 2120 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24022
 lady minotaur~
@@ -354,10 +359,11 @@ for the city.  He is caring a few slabs of bloody meat slung over each
 shoulder.
 ~
 2120 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #24025
 woman minotaur~
@@ -396,9 +402,10 @@ Trang, the minotaur armorer is hammering something, he ignores you.
 face and body from the heat of the furnaces.  He looks disagreeable.
 ~
 256074 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24028
 targ~
@@ -410,9 +417,10 @@ makes you feel very uncomfortable.  Minotaurs typically don't like the other
 races and Targ is no exception.
 ~
 256074 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #24029
 garge~
@@ -424,8 +432,9 @@ is very picky about who he sells to.  Don't get on his bad side or he will
 never deal with you.
 ~
 254026 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 $

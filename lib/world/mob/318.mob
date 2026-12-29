@@ -8,9 +8,10 @@ meal.  The stubble on his face is only overshadowed by the hair which grows out
 of the top of the back of his shirt.
 ~
 200 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31801
 gambler shouting~
@@ -21,9 +22,10 @@ A gambler is here, shouting at the top of his lungs at the cocks fighting in the
 HE would probably not understand.
 ~
 10 0 0 0 0 0 0 0 100 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #31802
 dead boy~
@@ -34,10 +36,11 @@ A Dead Boy eyes you evilly.
 you did to offend him but hey, it could be any...  Nothing.
 ~
 4680 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 20
 E
 #31803
 bloody scythe boy~
@@ -48,10 +51,11 @@ A member of Bloody Scythe eyes you evilly.
 what you did to offend him but hey, it could be any...  Nothing.
 ~
 4680 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 20
 E
 #31804
 giant cockroach~
@@ -61,9 +65,10 @@ A giant cockroach looks about ready to eat you.
    QUICK!!!  Squish it, before it squishes you!!
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #31805
 beggar~
@@ -74,10 +79,11 @@ A beggar stands here, pleading for a few coins.
 byes.
 ~
 72 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 20
 E
 #31806
 Marcko Dead Boy~
@@ -120,9 +126,10 @@ A man is here, hammering on some rounded ship's boards.
 what motivates a man who does a job such as this to get up every morning.
 ~
 10 0 0 0 0 0 0 0 200 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #31809
 foreman shipyard~
@@ -133,9 +140,10 @@ The shipyard foreman struts through the room, kicking his workers, telling them 
 anonymous.
 ~
 10 0 0 0 0 0 0 0 -400 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31810
 sailor~
@@ -146,9 +154,10 @@ A hard working sailor struggles along, loaded down with nets and rigging.
 nahhhh...
 ~
 72 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31811
 dock master woman~
@@ -159,9 +168,10 @@ A very self important woman stands here with a clipboard.
 passengers to every ship that docks in this cove.
 ~
 2248 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31812
 assistant~
@@ -172,9 +182,10 @@ The Dockmaster's assistant proudly follows along beside her.
 wouldn't kick his ass, so he's hanging on for dear life.
 ~
 6216 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31813
 bum~
@@ -185,9 +196,10 @@ A bum lays on a bench, snoring softly.
 he's done.
 ~
 10 0 0 0 0 0 0 0 200 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #31814
 ticket travel woman receptionist~
@@ -212,10 +224,11 @@ something to himself.  Perhaps he's looking for a bar or a fight, who knows.
 
 ~
 104 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 25
 E
 #31816
 pack rat~
@@ -239,10 +252,11 @@ Cap'n Darby is here, fighting.
 this old sailor EVER take a break?!?
 ~
 190536 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 7 7 1
 BareHandAttack: 13
+WeaponReduction: 25
 E
 #31818
 net weaver~
@@ -253,9 +267,10 @@ The netweaver is here, sewing some netting together.
 which he is currently working on.
 ~
 10 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 6 6 1
+WeaponReduction: 20
 E
 #31819
 punk street~
@@ -266,9 +281,10 @@ A street punk is here, getting to throw a set of dice.
 
 ~
 42 0 0 0 0 0 0 0 -300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31820
 sailor drunk sing~
@@ -279,9 +295,10 @@ A sailor is lounging near the piano, singing his heart out.
 feet still.
 ~
 10 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31821
 myra madame~
@@ -292,9 +309,10 @@ Madame Myra is here, selling herself and any of her girls for the right price.
 is one nasty specimen.
 ~
 10 0 0 0 0 0 0 0 400 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31822
 motel man attendant~
@@ -304,8 +322,9 @@ The man reads his book behind the glass without glancing up.
    You clear your throat, but he just continues to ignore you.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 $

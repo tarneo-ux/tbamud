@@ -9,9 +9,10 @@ looks quite confident in his abilities to defend himself, and has gone on to
 wining, dining and governing the human population.
 ~
 2264 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27105
 #27101
@@ -39,9 +40,10 @@ eye-patch, from his days as a pirate along the northern coast.  He has, of
 course, since seen the light and sticks to legal murder.
 ~
 2058 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27102
 #27103
@@ -245,9 +247,10 @@ assassins guild.  She is willing to train newcomers to her roguish trade, after
 that you must search elsewhere for learnings.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27118
 knightmaster knight master warrior~
@@ -258,9 +261,10 @@ The Knightmaster fingers his beard and ponders you.
 Thick auburn hair and beard frame a face intelligent in battle.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27119
 master archmage mage~
@@ -272,9 +276,10 @@ but his powers have only grown throughout the years.  He is willing to teach
 his mystical arts to newcomers.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27120
 bartender~
@@ -340,9 +345,10 @@ The town treasurer sits happily on a huge pile of gold.
    This little man has found his bliss.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27125
 blacksmith~
@@ -366,9 +372,10 @@ The jeweller stands behind a glass case of rubies.
 doing very well for herself.  A black gem sparkles dimly round her neck.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27127
 phadela witch~
@@ -380,9 +387,10 @@ superstitious.  Her dark eyes look sharply into yours in the mirror on the far
 wall.  Her black hair and turban remind you of her exotic origins.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27128
 baker chef hobbit~
@@ -393,9 +401,10 @@ The hobbit pastry chef rolls some dough behind the counter.
 corn shed, snacking on his sticky creations perpetually.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27129
 alchemist~
@@ -406,9 +415,10 @@ The old alchemist stands here preparing bubbling vials.
 Glass vials of all colors surround him, attesting to his knowledge.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27130
 magess magician~
@@ -474,9 +484,10 @@ A little old lady hovers around you.
 You cringe as she gives you a warm toothless smile.
 ~
 188426 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27135
 mockingbird bird~
@@ -665,9 +676,10 @@ he hurls several sharp meat cleavers around the edge of the door without
 looking up.
 ~
 188426 0 0 0 0 0 0 0 -700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27103
 #27149
@@ -680,9 +692,10 @@ but doesn't strike you as having the froth-mouthed drive to fight as seen in the
 town guards.
 ~
 2058 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27150
 sparrow bird pets~
@@ -737,9 +750,10 @@ depicts a man of learning and his voice one of some foul experience.
 Something - or someone - still haunts him to this day.
 ~
 2058 0 0 0 8 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 27101
 #27154
@@ -753,9 +767,10 @@ blue and widened with anger, or perhaps a tinge of fear.  Long presumed dead,
 she wears one of many guises and is accustomed to discarding lives.
 ~
 10 0 0 0 524288 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27155
 naga black guard guardian~
@@ -838,9 +853,10 @@ Sundhaven, seems a fairly complacent noble confident in his own strength.  He
 surveys his surroundings casually over the rim of a glass of strong drink.
 ~
 2120 0 0 0 80 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #27161
 mage blind man~

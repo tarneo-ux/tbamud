@@ -22,9 +22,10 @@ This guard is protecting the outskirts of the city from attack.
 attack.
 ~
 233482 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #702
 outpost commander~
@@ -35,10 +36,11 @@ The outpost commander is here, safe in the respect of her men.
 comes from a life of leading men in endless battle.
 ~
 2058 0 0 0 80 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 3
+WeaponReduction: 15
 E
 #703
 trader~
@@ -106,10 +108,11 @@ A woodsman walks by.  He needs a shower, bad!
 than most animals you've seen.
 ~
 232 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 15
 E
 #708
 guard~
@@ -119,10 +122,11 @@ A guard is standing watch here.
    He looks very well trained.
 ~
 2058 0 0 0 72 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #709
 woodswoman~

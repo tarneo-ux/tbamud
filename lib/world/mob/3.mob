@@ -9,9 +9,10 @@ clothing. She works diligently over her cauldron. Camille has been known to
 concoct many different potions and is most famous for her liquid fire.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 300
 T 335

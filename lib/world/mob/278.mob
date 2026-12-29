@@ -9,9 +9,10 @@ capable warrior.  He glares at you menacingly, suggesting you go away unless
 you want to <Buy ship>
 ~
 222 0 0 0 16 0 0 0 125 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #27801
 sea serpent seaserpent~
@@ -23,9 +24,10 @@ terrify you.  Green scales provide a spectacular defense armor.  They would
 probably make great armor on you too.
 ~
 72 0 0 0 16 0 0 0 -875 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 0
+WeaponReduction: 20
 E
 T 27800
 #27802
@@ -37,9 +39,10 @@ A mean barracuda is flopping around in the sea.
 His sharp, huge teeth show just how unhappy he is as they clamp into you.
 ~
 72 0 0 0 0 0 0 0 -150 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #27803
 leviathan~
@@ -51,9 +54,10 @@ to keep an eye on all those travelers that enter Oceania.  He is totally green
 and has seaweed as his garb.  His ancient eyes belie his youthful countenance.
 ~
 26 0 0 0 16 0 0 0 1000 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 T 27802
 $

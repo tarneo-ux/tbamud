@@ -6,10 +6,11 @@ Cynder stands here, guarding the warrior guild entrance.
    Don't even think about it, she'll kick your head in.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
 BareHandAttack: 12
+WeaponReduction: 25
 E
 T 31600
 #31601
@@ -20,10 +21,11 @@ A warrior guildmaster is here, waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 14
+WeaponReduction: 25
 E
 #31602
 nnoa guard guildguard~
@@ -35,10 +37,11 @@ He is respected by all, and feared by many, many more.  His skill of earthy
 elements will make anyone hurt.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 25
 E
 T 31601
 #31603
@@ -49,10 +52,11 @@ A Ranger guildmaster is here, waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 1
+WeaponReduction: 25
 E
 #31604
 deke guildguard guard~
@@ -64,10 +68,11 @@ hood covering his face, you can not tell his intentions, lest you try and pass
 him.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 2
+WeaponReduction: 25
 E
 T 31602
 #31605
@@ -78,10 +83,11 @@ A Cleric guildmaster is here, waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 2
+WeaponReduction: 25
 E
 #31606
 Sersin guard guildguard~
@@ -93,9 +99,10 @@ track of a single one.  He lifts an eye for a second, and then retrieves a
 scroll from a pouch on his belt.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 31603
 #31607
@@ -106,10 +113,11 @@ A Mage's guildmaster is here, waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 12
+WeaponReduction: 25
 E
 #31608
 ryske guard guildguard~
@@ -119,10 +127,11 @@ Ryske peeks at you from the shadows.
    Watch It!  You'll go blind, literally, if you stare that long.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 11
+WeaponReduction: 25
 E
 T 31604
 #31609
@@ -133,10 +142,11 @@ An assassin guild master is here, waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 11
+WeaponReduction: 25
 E
 #31610
 Alexa guard guildguard~
@@ -148,10 +158,11 @@ it back and leans casually against the wall thinking nothing of you.  She
 crosses her arms a closes her eyes, almost daring you to pass.
 ~
 253978 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
 BareHandAttack: 11
+WeaponReduction: 25
 E
 T 31605
 #31611
@@ -162,10 +173,11 @@ A Deathknight guildmaster is here waiting to train you.
    There is nothing special about this master.
 ~
 213018 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 11
+WeaponReduction: 25
 E
 #31612
 deathknight knight~
@@ -175,9 +187,10 @@ A Deathknight is here, quietly waiting to sell you something.
    With no expression whatsoever, this man goes about his business.
 ~
 188426 0 0 0 0 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31613
 assassin~
@@ -188,9 +201,10 @@ A lovely female assassin is here, helping others find what they need.
 otherwise you could ask her out.
 ~
 16394 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31614
 monk guild~
@@ -201,9 +215,10 @@ A monk from the guild stands here quietly, waiting on you.
 long day.
 ~
 188426 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31615
 mage~
@@ -214,9 +229,10 @@ A member of the Mage's Guild awaits your purchase behind the counter.
 may lie.  Who cares, he has good stuff for sale!
 ~
 188426 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31616
 Gendar~
@@ -227,9 +243,10 @@ Gendar the elven thief leans in a corner of the room, a small grin on his face.
 
 ~
 188426 0 0 0 0 0 0 0 -200 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31617
 Wirntyn~
@@ -239,9 +256,10 @@ Wirntyn grins as you walk in.  Man, he looks even uglier when he smiles!
    Ugly, maybe, but just as deadly.  Don't piss him off.
 ~
 16394 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31618
 Griselda~
@@ -252,9 +270,10 @@ Griselda tends bar for all her warrior friends.
 their friends have all added together.  And she's a hottie.
 ~
 188426 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #31619
 warrior drunk~
@@ -265,9 +284,10 @@ A drunken warrior is in the midst of hefting another chair, this time taking car
 you alone, but it looks as if you are in for a bit of fun...  Duck!
 ~
 10 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31620
 warrior drunk~
@@ -277,9 +297,10 @@ A drunk warrior grins his toothy grin at you, flexing his huge biceps.
    You can smell him from here.
 ~
 10 0 0 0 0 0 0 0 -600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #31621
 bookie~
@@ -290,9 +311,10 @@ A bookie stands here, willing to take any bet.
 the people of the Cove.
 ~
 10 0 0 0 0 0 0 0 -500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31622
 ticket master woman~
@@ -303,9 +325,10 @@ The Ticket Master, a beautiful and enticing woman, waits to sell you your chance
 life.
 ~
 10 0 0 0 0 0 0 0 100 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #31623
 employee warrior guild~
@@ -316,9 +339,10 @@ An employee of the Warrior Guild is here waiting to help you.
 extra duty for misconduct within the guild.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31624
 mage member~
@@ -329,9 +353,10 @@ A member of the Mage's Guild waits patiently for you to buy something.
 kickass eq for sale!
 ~
 188490 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31625
 mage member~
@@ -341,9 +366,10 @@ A member of the Mage's Guild stands behind the counter.
    She looks eager enough to sell you the goods.
 ~
 188490 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31626
 member mage guild~
@@ -354,9 +380,10 @@ A member of the Mage's Guild waits patiently for your purchase.
 will perform its proper function.
 ~
 188490 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31627
 employee warrior guild~
@@ -367,9 +394,10 @@ An employee of the Warrior Guild is here waiting to help you.
 extra duty for misconduct within the guild.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31628
 employee warrior guild~
@@ -380,9 +408,10 @@ An employee of the Warrior Guild is here waiting to help you.
 extra duty for misconduct within the guild.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31629
 employee warrior guild~
@@ -393,9 +422,10 @@ An employee of the Warrior Guild is here waiting to help you.
 extra duty for misconduct within the guild.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31630
 yolanda babe honey whore slut dancer~
@@ -408,9 +438,10 @@ out of the loose rag she wears.  Seemingly unembarrassed, Yolanda tucks her tit
 back into her rag and continues her 'extremely seductive' dance.
 ~
 10 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #31631
 cleric guild member~
@@ -421,9 +452,10 @@ A member of the Cleric's Guild waits patiently for you to shop.
 space that his God occupies.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31632
 cleric guild member~
@@ -434,9 +466,10 @@ A member of the Cleric's Guild waits patiently for you to shop.
 space that his God occupies.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31633
 cleric guild member~
@@ -447,9 +480,10 @@ A member of the Cleric's Guild waits patiently for you to shop.
 space that his God occupies.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31634
 deathknight knight~
@@ -460,9 +494,10 @@ A Deathknight sneers as he waits for you to buy something.
 before.  Better just buy your stuff and get out of here.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31635
 paladin seamstress member~
@@ -473,9 +508,10 @@ A Paladin Seamstress works diligently on some fabric as you browse the goods.
 work while keeping an eye out in case you need any assistance.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31636
 Paladin smith~
@@ -487,9 +523,10 @@ given him.  It is a rare and fine thing to see such pride from a man who could
 be more if he desired.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31637
 paladin member~
@@ -500,9 +537,10 @@ A member of the Paladin Guild is here helping the customers.
 moment!
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31638
 guard paladin Shindoz guildguard~
@@ -513,9 +551,10 @@ Shindoz stands proudly at the entrance to the Guild, gently keeping non-members 
 real ass-kiss and butt-puppy.
 ~
 253962 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 31606
 #31639
@@ -527,9 +566,10 @@ The Master stands calmly here, ready to train if that is your need.
 all in one glance.  It almost makes you uneasy.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31640
 Alastor guard monk guildguard~
@@ -539,9 +579,10 @@ Alastor looks just a bit unhappy about being a monk, but guards the door just th
    It's a looooooonng story - don't ask.
 ~
 253962 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 T 31607
 #31641
@@ -552,8 +593,9 @@ The Monk Guildmaster awaits your need quietly.
    He speaks no word, makes no move.  He simply waits.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 $

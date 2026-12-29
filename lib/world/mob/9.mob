@@ -31,9 +31,10 @@ The Mummy of Rabscuttle wanders here, hands aloft, walking towards you.
    All bandages, no personality.
 ~
 530474 0 0 0 65552 0 0 0 -780 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #903
 lizard giant~
@@ -44,7 +45,7 @@ A giant lizard is here.
 He looks very powerful.
 ~
 6186 0 0 0 65552 0 0 0 100 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -56,9 +57,10 @@ General Woundwort, the dark demon of Minos, awaits to maul you to shreds.
    He looks vaguely like a rabbit, but sure doesn't act like one.
 ~
 6186 0 0 0 65552 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #905
 franz henchman~
@@ -69,9 +71,10 @@ Franz, Minos' henchman, is here ready to pump you up.
 your head like a grapefruit.
 ~
 6186 0 0 0 65552 0 0 0 -300 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #906
 hanz henchman~
@@ -82,9 +85,10 @@ Hanz is here flexing his muscles and squeezing grapefruits.
 large dragon.
 ~
 6186 0 0 0 65552 0 0 0 -300 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #907
 minos king minotaur~
@@ -94,9 +98,10 @@ King Minos the Minotaur is ready and waiting to gore you to death.
    He smells something awful.
 ~
 96298 0 0 0 65616 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #908
 turtle dragon~
@@ -106,9 +111,10 @@ A large dragon turtle breaks the surface churning the water into huge waves.
    The turtle's shell is the size of a small house and looks as hard as rock.
 ~
 65640 0 0 0 65552 0 0 0 -200 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #909
 hag sea~

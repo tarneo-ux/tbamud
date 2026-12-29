@@ -35,9 +35,10 @@ In the corner you see a large, black, stone castle on wheels.
 of it, it will probably be YOUR tomb.
 ~
 229386 0 0 0 16 0 0 0 -600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #3603
 white rook castle~
@@ -48,9 +49,10 @@ In the corner you see a large, white, stone castle on wheels.
 of it, it will probably be YOUR tomb.
 ~
 229386 0 0 0 16 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #3604
 black knight~
@@ -61,7 +63,7 @@ Here stands a magnificent knight of the dark realm.
 behind his visor in vengeance.
 ~
 42 0 0 0 16 0 0 0 -400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -74,7 +76,7 @@ Here stands a magnificent knight of the light realm.
 behind his visor in joy.
 ~
 42 0 0 0 16 0 0 0 400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -87,9 +89,10 @@ A dark priest stands here.
 bless you properly.
 ~
 10 0 0 0 16 0 0 0 -500 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #3607
 white bishop priest~
@@ -100,9 +103,10 @@ A light priest stands here.
 attain a higher spirituality.
 ~
 10 0 0 0 16 0 0 0 500 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #3608
 black queen~
@@ -114,9 +118,10 @@ dark hair that crowns her head like a black cloud.  If looks could kill, you
 would already be dead.
 ~
 2094 0 0 0 16 0 0 0 -750 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #3609
 white queen~
@@ -128,9 +133,10 @@ light hair that frames her head like the sun.  This is surely love at first
 sight for you.
 ~
 2094 0 0 0 16 0 0 0 750 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #3610
 black king~
@@ -141,9 +147,10 @@ The Black King stands here.
 king and you are not.
 ~
 2110 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #3611
 white king~
@@ -154,8 +161,9 @@ The White King stands here.
 king and you are not.
 ~
 2110 0 0 0 16 0 0 0 999 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 $

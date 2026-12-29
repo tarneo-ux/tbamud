@@ -62,9 +62,10 @@ A guardsman patrols the streets and shops of McGintey Cove.
    He looks to be a kind, jovial man.  But I wouldn't test it.
 ~
 72 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31505
 toll booth worker~
@@ -74,7 +75,7 @@ A toll booth worker is here, taking your fare for crossing into the city.
    She notices you looking and smiles at you.
 ~
 72 0 0 0 0 0 0 0 300 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
@@ -87,9 +88,10 @@ Jon the barkeep is here serving dinner and drinks.
 at this inn, serving drinks and making everyone's food.
 ~
 253978 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31507
 receptionist~
@@ -99,9 +101,10 @@ The receptionist waits patiently for you to decide on a room.
    Such a bright and cheery lady, she beams a happy smile at you.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 2
+WeaponReduction: 25
 E
 #31508
 information Cindii~
@@ -112,9 +115,10 @@ Cindii the Info Lady sits behind the desk, smiling happily.
 assistance.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 2
+WeaponReduction: 25
 E
 #31509
 Samuel Faarza~
@@ -124,9 +128,10 @@ Samuel himself is here, pouring the drinks and getting rich.
    Samuel looks like he may have poured a few extra tonight.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31510
 postal worker postmasters~
@@ -136,9 +141,10 @@ A postal worker is here, ready to send or get your mail.
    Be careful.  No sudden moves.  You know how these guys get....
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31511
 Juan pusher potion~
@@ -148,9 +154,10 @@ Juan the potion pusher is here, trying sell you some potions.
    He's got that money-hungry glint in his eyes.  Watch your wallet.
 ~
 188426 0 0 0 0 0 0 0 -200 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31512
 Alandra jewelry maker~
@@ -160,9 +167,10 @@ Alandra the jewelry maker is here, working on some pieces.
    She almost didn't notice you come in, so focused on her craft was she.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31513
 armorer~
@@ -173,9 +181,10 @@ The armorer waits patiently to help you.
 spite of his reputation.
 ~
 188426 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31514
 shellee shop petshops~
@@ -186,9 +195,10 @@ Shellee waits here, hoping to find good homes for her little friends.
 bit upstairs.  Yes, she is blonde.
 ~
 16394 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31515
 jak weaponsmith~
@@ -199,9 +209,10 @@ Jak the weaponsmith is here, currently taking a break.
 weaponry.
 ~
 188426 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31516
 clerk~
@@ -211,9 +222,10 @@ A clerk is here, waiting to take your money.
    Poor guy looks a little bored - must be the only job available in town.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31517
 Pauletra pottery~
@@ -224,9 +236,10 @@ Pauletra the pottery woman stands next to her cart, selling her goods.
 place.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 #31518
 Herb~
@@ -236,9 +249,10 @@ Herb stands here.  Know what he's selling?
    Kind of makes you wonder if Herb was always his name, doesn't it?
 ~
 188426 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31519
 Bones~
@@ -248,7 +262,7 @@ Bones stands here, selling his exotic jewelry.
    Bones has all kinds of strange bone-made jewelry hanging from his body.
 ~
 188426 0 0 0 0 0 0 0 100 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -260,9 +274,10 @@ Farah has a nice little booth set up to display her wares.
    Although tired, she looks very happy.
 ~
 188426 0 0 0 0 0 0 0 500 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 2
+WeaponReduction: 20
 E
 #31521
 farmer~
@@ -272,7 +287,7 @@ A farmer stands next to cart selling fresh vegetables.
    Just a normal, average, every day country bumpkin.
 ~
 188426 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -298,9 +313,10 @@ A fisherman sells good quality fish fresh from the sea.
 know, he's a fisherman, and...  Forget it.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31524
 glass blower~
@@ -323,9 +339,10 @@ A carpenter is here, selling his woodwork.
    Big, strong with hands as big as sledgehammers.
 ~
 188426 0 0 0 0 0 0 0 400 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #31526
 darva cape maker~
@@ -336,9 +353,10 @@ Darva, the cape maker, is here with his many fine threads for sale.
 it must be a special one.
 ~
 188426 0 0 0 0 0 0 0 -500 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #31527
 cleric robed man healer~
@@ -348,9 +366,10 @@ A robed man with the power to heal stands here, hands folded before him.
    This cleric looks quite at peace with himself, tranquil even.
 ~
 10 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31528
 leather man~
@@ -360,9 +379,10 @@ The Leatherman stands next to his cart, his many leather goods for sale.
    Clad all in leather, this guy looks like he could be friend or foe.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31529
 Shantar~
@@ -373,7 +393,7 @@ Shantar sits under an umbrella, relaxing as she sells an assortment of rings.
 comfort and ease.
 ~
 188426 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 6 6 2
 E
@@ -387,9 +407,10 @@ makes him look a bit sinister, you know - cool.  I think that was his intended
 effect there.
 ~
 188426 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #31531
 blacksmith~
@@ -400,9 +421,10 @@ A blacksmith sells assorted daggers here.
 where he is forced to remain in one spot.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31532
 man burlap~
@@ -412,9 +434,10 @@ A man is here selling various burlap goods.
    This huge guy seems quite comfortable relaxing and selling his goods.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31533
 woman~
@@ -424,9 +447,10 @@ A woman is here selling scarves.
    She has a whole lot of scarves, a whole lot.  Buy one.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 #31534
 man hat~
@@ -436,9 +460,10 @@ A man is here with stacks and stacks of hats, all of them for sale.
    The is wearing like ten hats on his own head.  What a goof.
 ~
 188426 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31535
 elf vendor~
@@ -449,9 +474,10 @@ An elven vendor is here offering an assortment of drinking vessels.
 time.  His mistrust of most everyone is quite apparent.
 ~
 188426 0 0 0 0 0 0 0 -100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31536
 baker~
@@ -462,9 +488,10 @@ A baker stands proudly next to her fine baked goods.
 pride on her face.
 ~
 188426 0 0 0 0 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 #31537
 man~
@@ -475,9 +502,10 @@ A very large man stands next to his display case.
 something.
 ~
 188426 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31538
 dwarf helm smith~
@@ -487,9 +515,10 @@ A dwarven smith stands here selling helms.
    This stocky little guy has arms that look like miniature tree trunks.
 ~
 188426 0 0 0 0 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31539
 Shalaylia~
@@ -500,9 +529,10 @@ Shalaylia sits peacefully, selling rolling papers to any who are in need.
 bit sleepy.  Her eyelids droop and she has this sloppy grin on her face.
 ~
 188426 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 6 6 2
+WeaponReduction: 20
 E
 #31540
 Sazaindin~
@@ -513,9 +543,10 @@ Sazaindin the mage rests comfortably here, ready to brew you a potion.
 huddled into this far corner of the bazaar.
 ~
 188426 0 0 0 0 0 0 0 -200 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31541
 lease manager~
@@ -525,9 +556,10 @@ The lease manager is here, ready to take your application.
    She smiles prettily at you and thanks you for stopping by.
 ~
 72 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31542
 jeweler~
@@ -537,9 +569,10 @@ The jeweler stands behind the counter waiting to help you.
    Tall, thin, and wiry.
 ~
 188426 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31543
 local physician~
@@ -551,9 +584,10 @@ They seem eager to get your business, and take care of whatever wounds you may
 have.
 ~
 16394 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31544
 Aelsa~
@@ -565,9 +599,10 @@ leather apron she's wearing is caked in soot, and doesn't appear to be in a
 good mood, so you should better hurry up with whatever you want.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #31545
 Randon~
@@ -577,9 +612,10 @@ Randon stands ready to sell you a scroll or two.
    He looks like a nice young man.  A man who never cheats his customers.
 ~
 188426 0 0 0 0 0 0 0 800 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31546
 Curley~
@@ -590,9 +626,10 @@ Curley hustles about the room, tending to his customers in a very timely fashion
 ever wanted out of life.
 ~
 188426 0 0 0 0 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #31547
 Tephe water guy~
@@ -603,9 +640,10 @@ Tephe, the water guy, sits on a stool behind a counter, twiddling his fingers.
 something to liven up his day.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 1
+WeaponReduction: 25
 E
 #31548
 man glove~
@@ -616,9 +654,10 @@ A man sits at a desk patiently sewing a pair of leather gauntlets.
 back to his sewing.
 ~
 188426 0 0 0 0 0 0 0 300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 1
+WeaponReduction: 25
 E
 #31549
 merchant~
@@ -629,7 +668,7 @@ A merchant stands here trying to persuade you to buy his goods.
 almost gotten you to buy several of his items more than a few times.
 ~
 72 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -681,10 +720,11 @@ You see McHale, the patrol lieutenant, out of the corner of your eye.
 except that he is avoiding being seen.
 ~
 104520 0 0 0 0 0 0 0 -350 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 14
+WeaponReduction: 25
 E
 #31554
 Tess sergeant~
@@ -711,10 +751,11 @@ A young deputy is here.
 entire lives.
 ~
 4296 0 0 0 0 0 0 0 50 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 0
 BareHandAttack: 1
+WeaponReduction: 20
 E
 #31556
 cat wildcat pets~
@@ -739,10 +780,11 @@ A hawk waits faithfully for an order to be given.
 with it, it may decide to peck your eyes out!
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #31558
 teleport operator man~
@@ -782,8 +824,9 @@ The city banker waits impatiently behind the counter.
 help you.
 ~
 16458 0 0 0 0 0 0 0 -300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 $

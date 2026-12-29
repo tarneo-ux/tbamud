@@ -7,9 +7,10 @@ An adjudicator is watching the games intently.
 his body.  Although he is getting on in years, he remains healthy and fit.
 ~
 2058 0 0 0 0 0 0 0 100 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #12001
 scorekeeper~
@@ -46,9 +47,10 @@ attitude.  While he is getting old and his hair and beard are streaked with
 gray, he is by no means an easy target.
 ~
 2186 0 0 0 16 0 0 0 500 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #12005
 slave~
@@ -72,9 +74,10 @@ There is a gladiator standing here.
 lives for combat.
 ~
 10 0 0 0 0 0 0 0 -250 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #12007
 driver~
@@ -85,9 +88,10 @@ There is a chariot driver here.
 around nothing but horses and speed.
 ~
 10 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12008
 coach trainer~
@@ -98,9 +102,10 @@ There is a coach standing here, going over last minute strategy.
 up at you and gives you a glare that chills you to the bone.
 ~
 2058 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #12009
 healer~
@@ -111,9 +116,10 @@ A healer is standing here.
 coat and using a stethoscope.
 ~
 2074 0 0 0 16 0 0 0 900 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 12001
 #12010
@@ -126,9 +132,10 @@ has deep brown eyes and shoulder-length chestnut hair.  Her body is perfectly
 proportioned and she stands about 5' 5" tall.
 ~
 2186 0 0 0 16 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #12011
 shopkeeper~
@@ -140,9 +147,10 @@ he enjoys the quiet life.  There is a long scar running from the edge of his
 mouth to his right ear, making it look like he is always smiling.
 ~
 2058 0 0 0 16 0 0 0 750 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #12012
 peddler~
@@ -177,9 +185,10 @@ The plaintiff stands here, pleading his case.
    He looks pitiful.  Absolutely pitiful.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #12015
 master~
@@ -190,7 +199,7 @@ A ticket master is here, looking at you expectantly.
 way so that he can sell tickets to people that actually want them.
 ~
 2058 0 0 0 0 0 0 0 100 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -227,9 +236,10 @@ A gateguard stands here, tending the gate.
    You see a strong, loyal public defender.
 ~
 2078 0 0 0 0 0 0 0 1000 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 T 12002
 #12019
@@ -242,7 +252,7 @@ strong.  You have this vague feeling that his entertainment isn't going to be a
 very wholesome activity.
 ~
 2120 0 0 0 0 0 0 0 300 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -255,9 +265,10 @@ Julius Caesar, the Emperor of Rome, is sitting here.
 foods and lived in the most opulent palace that Rome has ever known.
 ~
 2058 0 0 0 65552 0 0 0 990 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 T 12001
 #12021
@@ -271,7 +282,7 @@ been trained to be suspicious of all but the most innocent visitors, and likely
 to take offense of anyone with less than pure intentions.
 ~
 3338 0 0 0 16 0 0 0 990 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 6
@@ -287,9 +298,10 @@ A judge is standing here, reading a case.
 him now, later would probably be a better time.
 ~
 2058 0 0 0 0 0 0 0 990 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 6 6 1
+WeaponReduction: 20
 E
 #12023
 master scheduler~
@@ -300,7 +312,7 @@ The master scheduler is here, writing in an appointment book.
 ' He waits for a few seconds and then asks, 'Would you like one?  '
 ~
 2058 0 0 0 0 0 0 0 900 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -312,10 +324,11 @@ A green ball of slime is hanging over you, oozing downward.
    There is a green 'ball' of slime oozing from the coating on the walls.
 ~
 196654 0 0 0 80 0 0 0 -500 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
 BareHandAttack: 9
+WeaponReduction: 15
 Int: 3
 E
 #12025
@@ -327,9 +340,10 @@ Froboz the wizard is standing here, working on a new spell.
 defensive, is legendary.  He literally glows with a pink aura.
 ~
 26650 0 0 0 16 0 0 0 300 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 12001
 #12026
@@ -341,10 +355,11 @@ Titus Andronicus is standing here, polishing a few swords.
 Watch out!
 ~
 26682 0 0 0 16 0 0 0 500 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 20
 E
 #12027
 senator~
@@ -354,9 +369,10 @@ A senator is here, waiting for debate to begin.
    He seems to be quite bored and is playing with the edge of his toga.
 ~
 2058 0 0 0 0 0 0 0 350 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12028
 bailiff~
@@ -367,7 +383,7 @@ The bailiff stands here, keeping order in the courtroom.
 the judge has given someone permission to speak.
 ~
 2058 0 0 0 16 0 0 0 900 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -379,9 +395,10 @@ The defendant stands here, pleading her case.
    She looks to be well organized and full of confidence.
 ~
 2058 0 0 0 0 0 0 0 200 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 2
+WeaponReduction: 15
 E
 #12030
 jupiter king god~
@@ -413,10 +430,11 @@ THE most beautiful.  She is very powerful and tough under that outer image of
 beauty.
 ~
 256026 0 0 0 65552 0 0 0 1000 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 5 5 2
 BareHandAttack: 12
+WeaponReduction: 25
 Str: 20
 Dex: 20
 Int: 20
@@ -469,9 +487,10 @@ he enjoys the quiet life.  There is a long scar running from the edge of his
 mouth to his right ear, making it look like he is always smiling.
 ~
 26634 0 0 0 16 0 0 0 650 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #12035
 executioner~
@@ -482,9 +501,10 @@ The executioner stands here, waiting to torture some sorry soul.
 has a very sadistic attitude and clearly loves his work.
 ~
 24622 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #12036
 baker~

@@ -73,9 +73,10 @@ nights are spent watching out for goblins.  His inn is no longer the happy place
 that is used to be in days past.
 ~
 6218 0 0 0 0 0 0 0 400 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3506
 bard~

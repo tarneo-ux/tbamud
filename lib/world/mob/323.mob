@@ -7,9 +7,10 @@ The wall seems to shift slightly, as a rockman makes himself visible to you.
 and powerful enough to blast anyone or thing to smithereens.
 ~
 242186 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #32301
 man pale~
@@ -21,9 +22,10 @@ at his side, he needs not stature to seem impressive.  His skin is milky white,
 his eyes a dark charcoal black.  He has no hair upon his head.
 ~
 163866 0 0 0 0 0 0 0 -900 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #32302
 aboleth mother~
@@ -34,9 +36,10 @@ An aboleth lumbers toward you, intent on devouring you in one gulp.
 length, its skin blue-green with splotches of gray.
 ~
 46 0 0 0 0 0 0 0 -700 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #32303
 aboleth baby~
@@ -47,9 +50,10 @@ An aboleth baby follows its mother in anticipation of a good supper.
 of gray.
 ~
 196650 0 0 0 0 0 0 0 -200 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #32304
 large bat~
@@ -60,9 +64,10 @@ A large bat swoops down at you from the ceiling!
 attack.
 ~
 2120 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
+WeaponReduction: 20
 E
 #32305
 rot grub~
@@ -73,9 +78,10 @@ A rot grub slunks toward you, sucking debris from the floor.
 knows to consume.
 ~
 76 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #32306
 carrion crawler~
@@ -86,9 +92,10 @@ A carrion crawler moves about the caverns, taking scraps where it can.
 there are from scraps left behind in battle.
 ~
 76 0 0 0 0 0 0 0 -400 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 0
+WeaponReduction: 20
 E
 #32307
 death kiss~
@@ -99,9 +106,10 @@ A Death Kiss floats toward you, its tentacles reaching out.
 eyes rotate this way and that, a few always upon you.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #32308
 bugbear chief~
@@ -112,9 +120,10 @@ The bugbear chief growls angrily from his place of rest.
 hasty departure might be in order...
 ~
 4200 0 0 0 0 0 0 0 -400 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
+WeaponReduction: 25
 E
 #32309
 bugbear leader~
@@ -126,9 +135,10 @@ sight.  He looks like many of the other bugbears, just larger and meaner with
 larger fangs.
 ~
 4168 0 0 0 0 0 0 0 -700 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #32310
 bugbear shaman~
@@ -139,9 +149,10 @@ The bugbear shaman looks up at you in anger. You interrupted it.
 from an old tome.
 ~
 4168 0 0 0 0 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 0
+WeaponReduction: 20
 E
 #32311
 deepspawn spawn~
@@ -152,9 +163,10 @@ A DeepSpawn sits in the center of the room, its many eyes glaring at you.
 creating minions of Hell, sending them out to wreck havoc upon the lands.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
+WeaponReduction: 25
 E
 #32312
 feyr sleeping~
@@ -166,9 +178,10 @@ deepest, darkest fears of many coalescing into one single horror.  This must be
 a melding of all the horrors in the minds of those at X'Raantra's.
 ~
 237578 0 0 0 0 0 0 0 -1000 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #32313
 gargoyle~
@@ -179,10 +192,11 @@ The statue of a gargoyle stands against the far wall.
 alive.  Did its right fore-claw just move?
 ~
 42 0 0 0 0 0 0 0 -900 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 25
 E
 #32314
 margoyle~
@@ -194,10 +208,11 @@ Its head is in its arms, however it almost appears as if one eye might be
 watching you.
 ~
 42 0 0 0 0 0 0 0 -990 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 25
 E
 #32315
 gibberling~
@@ -208,9 +223,10 @@ A small, vocal, hunchbacked man rushes at you with sword drawn.
 threat, however you never know.
 ~
 4204 0 0 0 0 0 0 0 -500 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 #32316
 gorgon~
@@ -221,10 +237,11 @@ A huge gorgon stamps its feet and snorts, eyeing you with hunger.
 almost looks like a minotaur but less humanoid.
 ~
 73738 0 0 0 0 0 0 0 -400 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 25
 E
 #32317
 grimlock~
@@ -236,9 +253,10 @@ is covered in long, dirty, black hair.  Any skin which shows through is gray
 and scaly.
 ~
 58 0 0 0 0 0 0 0 -800 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #32318
 hook horror~
@@ -249,9 +267,10 @@ A hook horror spots you and immediately rushes!
 a cross between a vulture and a man and has hooks for claws.
 ~
 155706 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #32319
 brown mold~
@@ -265,9 +284,10 @@ tentacle from its center, grabbing the offender of its space and killing it.
 
 ~
 42 0 0 0 0 0 0 0 -200 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #32320
 mold man~
@@ -279,9 +299,10 @@ particular strength.  He does appear to know his way around a spear, though.
 
 ~
 4168 0 0 0 0 0 0 0 -300 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #32321
 bugbear clansman~
@@ -292,9 +313,10 @@ A bugbear clansman lumbers along.
 eyes lending him both a sad and sinister look at the same time.
 ~
 4680 0 0 0 0 0 0 0 -200 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #32322
 deep dragon~
@@ -306,9 +328,10 @@ that only a fool human would walk straight into a Deep Dragon's den and stand
 there.
 ~
 253962 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
 BareHandAttack: 12
+WeaponReduction: 25
 E
 $

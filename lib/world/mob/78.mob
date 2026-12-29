@@ -20,9 +20,10 @@ The baker Stamnell stands here smiling.
 of flour in it, but he doesn't seem to mind.
 ~
 147466 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #7803
 Vhispera shopkeeper~
@@ -33,9 +34,10 @@ Vhispera stands here busily counting her stock.
 plain to look at but she smiles at you warmly.
 ~
 147466 0 0 0 0 0 0 0 700 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #7804
 human boy~
@@ -133,8 +135,9 @@ The elven healer hurries about.
 Maybe she will have enough time to teach you.
 ~
 81992 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 $

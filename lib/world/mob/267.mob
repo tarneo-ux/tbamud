@@ -8,9 +8,10 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
+WeaponReduction: 20
 E
 T 26701
 T 26703
@@ -24,9 +25,10 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 26701
 T 26703
@@ -40,9 +42,10 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 26703
 T 26701
@@ -56,9 +59,10 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 26703
 T 26701
@@ -72,9 +76,10 @@ sound continues along.  How strange--her eyes are a very dull gray.  Doesn't
 seem to work with her beautiful face.
 ~
 220 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 #26706
 leader harem master~
@@ -86,9 +91,10 @@ women, because he certainly doesn't have the face for it.  He looks somewhat
 like a cross between a pear and a potato, but without the good looks.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 T 26700
 T 26702
@@ -101,9 +107,10 @@ A small, red crab scuttles along the beach.
 looks benign, but probably wouldn't appreciate being attacked.
 ~
 88 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #26708
 baby tar~
@@ -115,9 +122,10 @@ first sign of human life.  And it's just so cute you can't want to kill it!
 
 ~
 220 0 0 0 16 0 0 0 500 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 T 26707
 #26709
@@ -129,9 +137,10 @@ A seagull flies about the cliff.
 whether you look closely at it or not.
 ~
 26 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #26710
 priest fear~
@@ -144,9 +153,10 @@ You'd most likely *NOT* want to attempt to kill this man!  He's one mean
 fellow!
 ~
 88 0 0 0 16 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 T 26705
 #26711
@@ -158,9 +168,10 @@ A wailing ghost floats about the halls.
 faint outline of something making the wall shimmer.
 ~
 524536 0 0 0 1122376 0 0 0 -750 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #26712
 prisoner cellmate~
@@ -173,9 +184,10 @@ and almost naked--his rags barely cover him.  He is covered in his own filth.
 Just looking at him makes you want to retch.
 ~
 14 0 0 0 16 0 0 0 -900 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 #26713
 butcher~
@@ -186,9 +198,10 @@ The butcher stands here, waiting for his next kill.
 
 ~
 10 0 0 0 0 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 26706
 #26714
@@ -203,9 +216,10 @@ strong, she is also quite voluptuous.  She looks at you with the most
 sympathetic eyes--you just want to give yourself over to her.
 ~
 88 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 2
+WeaponReduction: 20
 E
 T 26709
 #26715
@@ -217,9 +231,10 @@ The Keeper of the Shrine of Vice guards the alter from desecration.
 he would like to make you his next. Keep clear of this guy.
 ~
 14 0 0 0 16 0 0 0 -800 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 #26716
 dragon terror~
@@ -235,9 +250,10 @@ little bit of resignation, as though it knows you will eventually get around to
 attacking it.
 ~
 90 0 0 0 16 0 0 0 -750 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 5 5 0
+WeaponReduction: 20
 E
 #26717
 torturer man~
@@ -249,9 +265,10 @@ the air with a mad cackle, and looks at you.  With an evil grin, he says, "ah,
 my next victim!  Yessssss" and launches himself at you.
 ~
 26 0 0 0 16 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #26718
 interrogator secretary~
@@ -263,9 +280,10 @@ dangerous to attack.  He looks at you with steel-rimmed glasses and says,
 "shall ve beegeen?  "
 ~
 216 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 6 6 1
+WeaponReduction: 20
 E
 #26719
 interrogator inquisitor grand~
@@ -277,9 +295,10 @@ his eye.  He looks quite sinister, as though he expects to get information out
 of you--whether you know it or not.
 ~
 216 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 T 26708
 #26720
@@ -291,8 +310,9 @@ The Priest of Hopelessness stands here, waiting to remove all hope of leaving.
 look at me!?  " and promptly attacks you.
 ~
 10 0 0 0 1048576 0 0 0 -1000 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 $

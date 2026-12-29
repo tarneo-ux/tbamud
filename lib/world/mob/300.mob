@@ -7,9 +7,10 @@ A putrid zombie is here.
 yellowish tinge, and sharp, dirt-encrusted claws.
 ~
 524298 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
+WeaponReduction: 15
 E
 #30001
 asp snake~
@@ -20,9 +21,10 @@ A poisonous asp slithers here.
 
 ~
 104 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #30002
 morticia guildhead~
@@ -35,7 +37,7 @@ could tell she was practiced at the art of deception by her bloodstained hands.
 '
 ~
 14 0 0 0 16 0 0 0 -1000 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 2
 E
@@ -49,7 +51,7 @@ soothing balms and poisons.  Even death could not release him...  The
 necromancers just reanimated him.
 ~
 524298 0 0 0 0 0 0 0 -900 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
@@ -62,9 +64,10 @@ An undead riding beetle is parked here.
 need for food nor water.  A most economical mount -- and sporty too!
 ~
 524298 0 0 0 0 0 0 0 -300 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #30005
 wraith knight~
@@ -76,7 +79,7 @@ got their hold on him.  Now he just awaits, blade drawn, like some ethereal
 beefeater.
 ~
 524330 0 0 0 0 0 0 0 -800 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -90,9 +93,10 @@ He twitches from excitement so much that his scraggly hair jostles as he
 flashes his dull yellow teeth.
 ~
 524298 0 0 0 16 0 0 0 20 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30007
 hermit~
@@ -114,9 +118,10 @@ Indeed, he has done so to this day.  Many believe he is plotting the day he can
 return in the flesh, so to speak...  ' With that the Hermit begins to cackle
 madly, ~
 10 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #30008
 slime blob~
@@ -139,10 +144,11 @@ A flame dweller is basking in fire here.
 serpent, the next, a man.  It seems to be thoroughly enjoying itself.
 ~
 10 0 0 0 0 0 0 0 -50 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 0
 DamageType: 1
+WeaponReduction: 15
 E
 #30010
 spider green~
@@ -179,9 +185,10 @@ The Petrified Warden guards the way.
    It wears the sneer of cold command upon its stony visage.
 ~
 10 0 0 0 0 0 0 0 -700 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #30013
 hulk umber~
@@ -192,7 +199,7 @@ A lumbering umber hulk is here.
 set between unreadable insect eyes.  The effect is confusing.
 ~
 104 0 0 0 0 0 0 0 -750 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -205,7 +212,7 @@ A hideous ochre jello approaches.
 From past unfortunates, you presume.
 ~
 104 0 0 0 0 0 0 0 -700 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 0
 E
@@ -218,7 +225,7 @@ A Necromancer of the Bloodstone, creating zombies, is here.
 nails which are stained with the ichor of embalmers and malignant salves.
 ~
 170 0 0 0 0 0 0 0 -900 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E

@@ -8,9 +8,10 @@ black and purple rod above its head as if it was going to attack you any moment
 now.  In the middle of its head are four tentacles with sharp points.
 ~
 6268 0 0 0 80 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 T 7200
 #7201
@@ -65,8 +66,9 @@ There is a gigantic rat here, looking at you with a hungry look.
 size of your head, looking very nasty.
 ~
 42 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 $
