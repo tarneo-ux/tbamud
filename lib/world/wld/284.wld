@@ -3,9 +3,14 @@ A barrow mound.~
    You are standing atop a barrow mound which is about 15 feet in diameter.
 There is no vegetation inside the circle, strangely enough.  A low cumulous of
 swirling mist engulfs you from the knees down, making it look as though you are
-partially buried.
+partially buried.  A forest path leads away to the east.
 ~
 284 5 0 0 0 3
+D1
+A narrow path leads back into the deep, dark forest.
+~
+~
+0 -1 6121
 D5
 ~
 mound~
@@ -401,7 +406,7 @@ D4
 D5
 ~
 ~
-0 0 28413
+0 0 28453
 S
 #28414
 The streets of Ghenna.~
@@ -2072,6 +2077,11 @@ A pit of jutting spears.~
   | |  | |  | |  | |  | |  | |  | |  | |  | |  | |  | |  | |  | |  | |
 ~
 284 131076 0 0 0 0
+D4
+You can climb the spears back to the mouth of the cave.
+~
+~
+0 -1 28433
 S
 T 28400
 $~
