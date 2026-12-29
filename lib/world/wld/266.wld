@@ -47,7 +47,7 @@ Zone 266 is linked to the following zones:
 259 Haunted Mansion                at 26657 (east ) ---> 25904
 264 Banshide                       at 26664 (south) ---> 26428
 264 Banshide                       at 26665 (north) ---> 26419
-The exits to 252, 259 and 264 are closed until those zones are ready.
+The exits to 252 and 259 are closed until those zones are ready.
 
    * In room 26659, the reset has moved object 26604 to neck, since there is no
 face slot here.  If you have a face slot, this should be moved back to face.
@@ -1389,11 +1389,9 @@ D2
 ~
 0 0 26654
 D3
-Fallen trees and thorns choke the slope down into the hollow.  There is no way
-through them for now.
 ~
 ~
-0 0 -1
+0 0 26400
 S
 #26656
 Dark and Sinister Forest~
@@ -1596,11 +1594,9 @@ D1
 ~
 0 0 26656
 D2
-Fallen trees and thorns choke the slope down into the hollow.  There is no way
-through them for now.
 ~
 ~
-0 0 -1
+0 0 26428
 S
 #26665
 Dark and Sinister Forest~
@@ -1614,11 +1610,9 @@ forest.  Looks very ominous, caution is advised.
 ~
 266 1 0 0 0 3
 D0
-Fallen trees and thorns choke the slope down into the hollow.  There is no way
-through them for now.
 ~
 ~
-0 0 -1
+0 0 26419
 D1
 ~
 ~
