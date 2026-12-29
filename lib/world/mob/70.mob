@@ -1,12 +1,12 @@
 #7000
 mudmonster mud monster~
-the horrifying Mudmonster~
-A horrifying Mudmonster is slowly evolving from the mud...
+the horrifying mudmonster~
+A horrifying mudmonster is slowly evolving from the mud...
 ~
-   It sure looks like something out of a horror movie.  It strongly resembles a
-huge figure made up from mud alone, and it sure looks like it had human flesh
-for breakfast and is strongly intent on having the same for dinner - Perhaps
-you?
+   It is ten feet of mud with a coat hanger for shoulders.  It has everything
+in it that Midgaard ever washed off, and it has worked out who did the
+washing.  It had somebody for breakfast, and it is strongly intent on having
+the same for dinner.  Perhaps you?
 ~
 196680 0 0 0 524288 0 0 0 -250 E
 12 16 2 2d2+144 2d2+2
@@ -17,11 +17,11 @@ E
 #7001
 bat small fierce~
 the small bat~
-The small fierce-looking bat is hanging from the ceiling, obviously sleeping.
+A small fierce-looking bat is hanging from the ceiling, obviously sleeping.
 ~
-   You have never in your entire life seen such a mean looking small creature,
-though it looks rather peaceful, hanging there, sleeping.  The thought of
-arousing this cruel creature doesn't sit well in your bones.
+   You have never seen such a mean-looking small creature, though it looks
+rather peaceful, hanging there with its wings around itself like a tiny
+umbrella.  Don't wake it.  It is dreaming about somebody your size.
 ~
 131176 0 0 0 524288 0 0 0 -500 E
 1 20 9 0d0+10 1d2+0
@@ -31,11 +31,11 @@ E
 #7002
 rat sewer~
 the sewer rat~
-The huge hungry-looking sewer rat sits here.
+A huge, hungry-looking sewer rat sits here.
 ~
-   This creature is fairly large for a rat, but not so big that it could be
-called a giant rat.  Sewer water drips off of its gray fur as it looks at you
-with black glistening eyes.
+   It is fairly large for a rat, but not so big that you could call it a
+giant one, and it is a bit touchy about that.  Sewer water drips off its gray
+fur.  It is waiting to be invited to Ratgate.
 ~
 104 0 0 0 0 0 0 0 -1000 E
 5 19 7 1d1+50 1d2+0
@@ -44,11 +44,11 @@ with black glistening eyes.
 E
 #7003
 spider small hairy~
-the small Spider~
-The small hairy Spider is here, busy with its web.
+the small spider~
+A small hairy spider is here, busy with its web.
 ~
-   This small spider seems to pay you no attention at all as it builds its
-intricately designed web.
+   It pays you no attention at all.  It is on row two hundred and six, and if
+it has to stop now it will lose count.
 ~
 104 0 0 0 524288 0 0 0 -700 E
 1 20 9 0d0+10 1d2+0
@@ -58,11 +58,11 @@ E
 #7004
 beetle giant earth~
 the giant earth beetle~
-The giant, mean-looking earth beetle is here.
+A giant, mean-looking earth beetle is here.
 ~
-   Now, you've seen beetles, but this one is enormous.  It stretches perhaps two
-feet from head to tail.  As it notices you, it waves its six legs about and
-makes some strange skittering noises at you.
+   You've seen beetles before, but this one is two feet long.  It is rolling
+a ball that is made of everything it has found today, and it stops, and
+measures you with its six legs.
 ~
 72 0 0 0 0 0 0 0 -300 E
 8 18 5 1d1+80 1d2+1
@@ -72,10 +72,11 @@ E
 #7005
 maggot giant~
 the maggot~
-The giant maggot is here, simply existing.
+A giant maggot is here, simply existing.
 ~
-   This large mound of grotesque flesh is just lying here quivering, almost as
-if it can sense your warm blood nearby.
+   This large mound of flesh just lies here and quivers.  Somebody told it
+that one day it would be a fly.  That was a hundred years ago, and it is
+still looking forward to it.
 ~
 196680 0 0 0 0 0 0 0 300 E
 3 19 8 0d0+30 1d2+0
@@ -85,11 +86,11 @@ E
 #7006
 snake~
 the snake~
-The snake slithers towards you. It looks very mean.
+A snake slithers towards you. It looks very mean.
 ~
-   This snake is of a variety that you do not recall seeing recently.  It has
-near black skin with small white diamond shaped spots all over its head and
-upper body.  A thin green stripe stretches along each side of its body.
+   It is nearly black, with small white diamonds all over its head and a thin
+green stripe down each side.  It lives among broken ladders, and it has no
+patience with people who can climb.
 ~
 72 0 0 0 0 0 0 0 -500 E
 4 19 7 0d0+40 1d2+0
@@ -100,10 +101,11 @@ T 7000
 #7007
 wanderer evil~
 the evil wanderer~
-The evil wanderer stares at you with a piercing gaze.
+An evil wanderer stares at you with a piercing gaze.
 ~
-   The evil wanderer is very thin.  He is dressed in a gray cloak.  He doesn't
-look like he'd be your first choice as a travelling companion.
+   He is very thin, and dressed in a gray cloak.  He walked out of the city
+one night to see how far the drains went.  He knows now.  He doesn't look
+like he'd be your first choice as a travelling companion.
 ~
 204 0 0 0 64 0 0 0 -1000 E
 10 17 4 2d2+120 1d2+1
@@ -113,12 +115,12 @@ WeaponReduction: 15
 E
 #7008
 homunculus creature~
-the creature homunculus~
-The creature homunculus is here, looking at you with an evil look.
+the homunculus~
+A homunculus is here, looking at you with an evil look.
 ~
-   The homunculus appears in a man-like form, about eighteen inches tall, has a
-greenish, reptilian skin, leathery wings, and a bat-like mouth, with teeth
-dripping with a greenish sludge.
+   It is shaped like a man, eighteen inches tall, with greenish skin,
+leathery wings and dripping teeth.  Some mage made it in a jar, and then
+washed the jar.  It has a list of names, and the first one is 'MAKER'.
 ~
 57416 0 0 0 80 0 0 0 -780 E
 11 17 3 2d2+132 1d2+1
@@ -127,12 +129,13 @@ dripping with a greenish sludge.
 WeaponReduction: 15
 E
 #7009
-morkoth shadowy~
-the shadowy morkoth~
-The morkoth are standing here, waiting for someone to KILL!
+lurker shadow shadowy~
+the shadow lurker~
+A shadow lurker is standing here, waiting for someone to KILL!
 ~
-   It is a five foot tall, shadow monster.  This has the shape between a human
-and a rat.  It breaths very heavily while staring at you.
+   It is five feet of shadow, somewhere between a person and a rat.  It has
+lost whoever it used to belong to.  It breathes very heavily while it stares
+at you, and you see that it is trying to get your outline right.
 ~
 200 0 0 0 64 0 0 0 -900 E
 10 17 4 2d2+120 1d2+1
@@ -144,10 +147,11 @@ T 7200
 #7010
 chr-eff'n chreffn~
 the evil chr-eff'n~
-The chr-eff'n are crawling here, looking around with its yellow eyes.
+A chr-eff'n is crawling here, looking around with its yellow eyes.
 ~
-   The head and torso of a chr-eff'n is copper-covered, with yellow, glowing
-eyes.  The lower body is in an orange shading.
+   Its head and body are covered in copper, its eyes glow yellow, and the
+rest of it is orange.  Nobody knows what it is.  It is only called that
+because it's the noise that people make when they see one.
 ~
 204 0 0 0 524304 0 0 0 -830 E
 12 16 2 2d2+144 2d2+2
@@ -158,25 +162,28 @@ E
 #7040
 dragon red~
 the red dragon~
-The fierce-looking red dragon stares at you angrily.
+A fierce-looking red dragon stares at you angrily.
 ~
-   The red dragon stares at you, angrily, as it wakes when you arrive.  It says
-'Oh, human YOU woke me up...  Hsssss', while it moves closer, 'Can one NEVER
-sleep in peace...  Hssss...  '
+   She is as long as a street, and there are dark rings under her eyes the
+size of cartwheels.  She was sound asleep for seven hundred years.  'Oh, a
+human.  YOU woke me up... Hsssss', she says, and moves closer.  'Can one
+NEVER sleep in peace... Hssss...'
 ~
 90170 0 0 0 65552 0 0 0 -1000 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 0
 E
+T 7004
 #7041
 hag sea~
 the sea hag~
 A sea hag is here, swimming around.
 ~
-   The sea hag is so ghastly looking that you feel the deepest fear: Big yellow
-eyes and sharp teeth.  Its ears are very big, and it has small sharp horns.
-This beast is obviously a hater of beauty.
+   She is so ghastly to look at that you feel the deepest fear: big yellow
+eyes, sharp teeth, very big ears and two small sharp horns.  She has put a
+water lily in her hair.  She is watching your face to see what you think of
+it.
 ~
 104 0 0 0 0 0 0 0 -800 E
 14 16 1 2d2+168 2d2+2
@@ -187,12 +194,12 @@ E
 #7042
 naga guardian~
 the guardian naga~
-The guardian naga looks kindly at you.
+A guardian naga looks kindly at you.
 ~
-   The naga are a snake-liked creature.  She is covered in green-gold scales
-with silvery triangles along her back.  Her eyes are golden.  She notices that
-you are staring at her, and she says 'Watch out.  This way leads to some evil
-creatures.  '
+   She is a great snake in green and gold scales, with silver triangles along
+her back, and she has watched over this place for seven hundred years.  Her
+eyes are golden, and tired.  'Watch out', she says.  'This way leads to some
+evil creatures.  And please, dear, not so loud.'
 ~
 10 0 0 0 0 0 0 0 700 E
 12 16 2 2d2+144 2d2+2
@@ -200,14 +207,15 @@ creatures.  '
 8 8 2
 WeaponReduction: 15
 E
+T 7003
 #7043
 basilisk scaled~
 the scaled basilisk~
-The scaled basilisk crawls towards you slowly.
+A scaled basilisk crawls towards you slowly.
 ~
-   The basilisk is a reptilian monster.  It has eight legs, and a strong, toothy
-jaws.  It is dull brown with yellowish underbelly.  Its eyes are glowing pale
-green.
+   It is a big, dull brown reptile with a yellowish belly, eight legs and a
+great many teeth.  Its eyes are glowing pale green, and you really shouldn't
+have been looking at them for so long.
 ~
 76 0 0 0 80 0 0 0 -250 E
 13 16 2 2d2+156 2d2+2
@@ -218,12 +226,11 @@ E
 #7044
 lemure blob~
 the lemure~
-The lemure blob slithers towards you for an attack!
+A lemure slithers towards you, humming, and attacks!
 ~
-   This looks like a vaguely human blob.  Big black yellow eyes, and a mouth
-going a little bit out from the face.  The lemure does not look interested in
-you at all, but it attacks anyway.  It looks like its mind has been burned out.
-
+   It was a person once, and it could sing.  Its big eyes are black and
+yellow, and there is nobody behind them now.  It isn't interested in you at
+all, but it can't stop, and you are in the way of the tune.
 ~
 73832 0 0 0 0 0 0 0 -500 E
 5 19 7 1d1+50 1d2+0
@@ -233,11 +240,11 @@ E
 #7045
 jones cruncher ettin~
 Jones 'cruncher' ettin~
-Jones is standing here glaring at you.
+Jones is standing here, glaring at you with both heads.
 ~
-   At the first sight you thought Jones was an Orc, but when he came closer you
-see his second head.  He wears an animal skin dress, filthy and moth eaten.
-Jones really stinks...
+   At first sight you thought that Jones was an orc, but then you saw his
+second head.  He wears an animal skin, filthy and moth-eaten.  The two heads
+haven't spoken since Tuesday.  It was about a sheep.  Jones really stinks...
 ~
 76 0 0 0 0 0 0 0 -480 E
 10 17 4 2d2+120 1d2+1
@@ -245,18 +252,21 @@ Jones really stinks...
 5 5 1
 WeaponReduction: 15
 E
+T 7001
 #7046
 herald mouse killer ettin~
 Herald 'the mouse-killer' ettin~
-Herald is standing here looking confused at you.
+Herald is standing here, looking confused at you.
 ~
-   When you look at Herald, you feel pity.  His clothes are really poor, and one
-of his heads hangs down.  At the rope around his stomach hangs dead mice and
-rats.  He does not smell good.
+   When you look at Herald, you feel pity.  His clothes are poor, and one of
+his heads hangs down, fast asleep, and the other one is so envious of it.
+Dead mice and rats hang from the rope around his stomach.  He does not smell
+good.
 ~
 76 0 0 0 0 0 0 0 200 E
 6 18 6 1d1+60 1d2+1
 60 3600
 5 5 1
 E
+T 7002
 $

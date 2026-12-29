@@ -1,159 +1,202 @@
 #7100
 The Edge Of The Water~
-   The pool side is dimly lit up by your light.  You can see absolutely
-nothing else nearby.  The darkness her seems enormously oppressive here.
-The air is damp and the rock on which you stand is slippery.  The pool
-seems too dark to make anything clear.  The pool seems to extend to the
-east.  The rock can be climbed upwards from here.
+   You are on a slab of wet rock at the very bottom of everything, beside a
+pool with no other shore.  A pale light shines deep down in the middle of it.
+Things that were thrown away long ago float up from there, turn over once,
+and drift off into the air like bubbles.  The pool goes on to the east, and
+you can climb up the rock.
 ~
 71 13 0 0 0 5
 D1
-The pool extends eastwards, but you cannot find enough room to move in that
-direction.
+The pool stretches away to the east.  You cannot find enough room to walk in
+that direction.
 ~
 ~
 0 -1 -1
 D4
+There is a crack in the rock up there, and a ledge above it.
 ~
 ~
 0 -1 7000
+E
+light pool water~
+   You lean over it.  A long way down is a white, round brightness, like the
+moon in a well.  For as long as there has been a city, whatever was finished
+came down here, and went into the dark, and was let go.  Now something is
+holding on to it.
+~
+E
+things bubbles~
+   A broken cup goes by.  Then a crutch, a crown made of paper, and a dog's
+collar with a dog in it.  He wags his tail at you, and rises slowly out of
+sight.
+~
+E
+rock slab prints~
+   Somebody has climbed out of the water here, and then somebody else, and
+then a good many more.  All the wet footprints lead up.
+~
 S
 #7101
 Under The Mudhole~
-   You stand in a small room with a great big opening in the ceiling.  From
-this opening there is mud dripping down in large lumps.  >YUCK<.  You can
-smell the foul stench of the slimy sediment as you try not to get covered
-by the falling sludge.  To the east there is an entryway leading out from
-here and it seems absolutely impossible to force the muddy descent.
+   Mud falls in lumps from a pipe in the ceiling, and it would take you with
+it if you tried to climb back up.  >YUCK<. The keepers have left a note on
+the wall for anybody who comes down this way.  The only way out is to the
+east.
 ~
 71 13 0 0 0 5
 D1
-East.  You see nothing of interest.
+More mud, and a good deal of quiet squelching.
 ~
 ~
 0 -1 7103
 E
-mud~
-   You never saw such disgusting matter before, it nearly makes you puke.
+mud lumps~
+   You never saw such disgusting matter before, and it nearly makes you puke.
+One of the lumps rolls over, sits up, thinks better of it, and lies down
+again.
+~
+E
+note wall~
+   'Oh dear.  We did put up a sign.  There are usually TWO OF THEM in the
+next room, LEVEL TWELVE. They are slow to wake.  Go east and then straight
+south, don't stop, and don't say anything about dirt.'
 ~
 S
 #7102
 Under The Dark Pit~
-   Nice place you found yourself in.  You stand in the middle of a room
-with only two exits, up and east.  A tall ladder has been left here so
-that you can climb up through the pit without the use of a rope.
+   A tall ladder stands in the middle of this room and goes up into the pit.
+Next to its feet is a trapdoor with a warning painted on it.  The only other
+way out is to the east.
 ~
 71 9 0 0 0 1
 D1
+A crossing of pipes.
 ~
 ~
 0 -1 7104
 D4
-Up.  You can't see a thing up there, it is way too dark.
+You can't see a thing up there, it is way too dark.
 ~
 ~
 0 -1 7004
 D5
+A trapdoor.  The air around the edges is as cold as a cellar.
 ~
 trapdoor~
 1 -1 7300
 E
 ladder~
-   This is funny enough a wooden ladder and, after closer inspection, you
-discover it is magically held to the wall!  You can't, even with your greatest
-effort, move it at ALL!
+   This is, funnily enough, a wooden ladder, and when you look at it more
+closely you discover that it is magically held to the wall!  You can't move
+it at ALL, even with your greatest effort.
+~
+E
+trapdoor warning paint~
+   'CAVES. Up to LEVEL NINETEEN. She is asleep.  She is ONLY asleep.  The
+Keepers.'  The word 'is' has been changed to 'was', in chalk, and in a hurry.
 ~
 S
 #7103
-A Muddy Bend In The Sewer System~
-   You are standing in what looks like a bend in the pipe system of the
-sewer.  The 'floor' is covered completely by mud!  This includes covering
-your legs up to your knees as well.  The pipe leads west and south.
+The Muddy Bend~
+   The floor of this bend is covered in mud, and so are the walls, and the
+mud on the walls has eyes.  It isn't washing down any more, as it used to.
+It has had an idea.  The pipe leads south and west.
 ~
 71 9 0 0 0 4
 D2
-To the south there is less mud than here!  It actually seems to end there!
-You have a felling it would be nice to have your feet free from mud again.
+There is much less mud there!  Your feet would like to go that way now.
 ~
 ~
 0 -1 7104
 D3
-You can see a room in which mud drips from the roof onto the floor in
-great cakes of sludge.  There doesn't seem to be any exits from that room
-apart from in you direction.
+Mud drips from the ceiling of a small room.  There is no other way out of
+there.
 ~
 ~
 0 -1 7101
 E
-mud~
-   You never saw such disgusting matter before, it nearly makes you puke.
+mud eyes wall walls floor~
+   You never saw such disgusting matter before.  It has rubbish in it, for
+bones: broom handles, bed springs, the leg of a piano.  The idea that it has
+had is 'legs'.
 ~
 S
 #7104
-A Junction In The Sewer Pipes~
-   You stand in the middle of what looks like a triple junction of pipes
-going east, west and north.
+The Pipe Crossing~
+   Three pipes meet here, and a big rat has dragged a bit of carpet into the
+middle.  A keepers' board on the wall points in every direction.  The pipes
+lead north, east and west.
 ~
 71 9 0 0 0 1
 D0
-You can see a mud area starting in that direction.
+Mud begins there.  It looks as if it were breathing.
 ~
 ~
 0 -1 7103
 D1
-East.  You can't even make out what it might look like, it is just too dark.
+The pipe turns into a stone tunnel.
 ~
 ~
 0 -1 7112
 D3
-West.  There is a room with a ladder leading up.
+A room with a ladder in it.
 ~
 ~
 0 -1 7102
+E
+board wall~
+   'NORTH: mud, LEVEL TWELVE, awake.  WEST: ladder up to the drains, trapdoor
+down to the caves.  EAST: the ledge.  If you have come to throw something
+away, please think about it first.  It may not stay thrown.'
+~
 S
 #7105
 Down The Old Well~
-   You are dangling on the slippery sides of the old well leading down and
-up.  The only secure point here is the metal bars that are cemented into the
-sides, the ones that you cling frantically to so that you don't fall.  Who
-knows how deep this well is?  The bars lead down and up and nowhere else.
+   You are hanging on the slippery side of the old well.  The metal bars are
+the only safe thing in it, and you cling to them for all you are worth.  Far
+below, where there ought to be black water, is a tiny white light.  The bars
+lead up, and they stop just under your feet.
 ~
 71 9 0 0 0 5
 D4
-There is a slight, dim light from above, or maybe it is just your imagination.
-Anyway it SEEMS darker down here than up there, if that is possible.
+There is a slight, dim light from above, or maybe it is just your
+imagination.
 ~
 ~
 0 -1 7015
 D5
-Down there nothing at all can be spotted.  The darkness that engulfs this
-decent seems utterly impossible in a mortal world.  It is so thick that a
-torch down there would be utterly useless... or so it seems to you.  Not
-the kind of thing to cheer you up on this voyage, Eh?
+The bars have rusted away below you, and it is a very long way down.  You
+decide against it.
 ~
 ~
 0 -1 -1
 E
-bars~
-   These look like they're pretty slippery, and not very safe, but perhaps safe
-enough for you to climb down, WITH both hands on them.
+bars bar~
+   They look pretty slippery, and not very safe.  WITH both hands, you said,
+didn't you?
+~
+E
+light coin coins~
+   Something small comes tumbling up through the dark and rings against the
+bar next to your ear.  It is a penny.  Somebody's wish has just come back.
 ~
 S
 #7106
 The Northwestern Corner Of The Ledge~
-   You stand, swaying out from the ledge, with only a couple of inches of
-safe, solid ledge under your feet.  The ledge continues to the east but not
-back south.  It seems that the ledge is too narrow to turn on so you'll have
-to continue forward.
+   You sway on a couple of inches of good solid ledge, with your nose against
+the wall and the Abyss at your back.  It turns a corner here.  The edge has
+been cut into a shape a bit like a step.  The ledge goes on to the east and
+south.
 ~
 71 13 0 0 0 5
 D1
-The ledge continues east.
+The ledge continues east, along the north side.
 ~
 ~
 0 -1 7113
 D2
-The ledge continues south.
+The ledge continues south, and it gets no wider.
 ~
 ~
 0 -1 7107
@@ -164,140 +207,162 @@ rock step edge~
 1 -1 7279
 E
 rock~
-   It looks as if it can be opened in a door-like fashion.  Maybe this will lead
-the way down.
+   It looks as if it can be opened in a door-like fashion.  Maybe this will
+lead the way down.
 ~
 E
 step~
-   A small rock sticks out right under it, otherwise the way is DOWN, DOWN, and
-SPLAT!!!
+   A small rock sticks out right under it, otherwise the way is DOWN, DOWN,
+and SPLAT!!!
 ~
 E
 edge odd-looking~
-   This is truly a weird piece of craftsmanship in your eyes.  The edge seems to
-form a step leading down, but WHAT a STEP DOWN.  The Abyss opens down there
-leading to seemingly total destruction.
+   This is truly a weird piece of craftsmanship.  The edge seems to form a
+step leading down, but WHAT a STEP DOWN.
+~
+E
+abyss~
+   A birdcage floats up past you, with its door open.  Then a bird.
 ~
 S
 #7107
-The Narrow Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.
+The Western Ledge~
+   You walk sideways along the ledge, one foot after the other, with the wall
+under your fingers.  Out over the Abyss, a broken rocking chair is drifting
+slowly upwards, still rocking.  The ledge goes on to the north and south.  To
+the east there isn't anything.
 ~
 71 13 0 0 0 5
 D0
-North.  The ledge leads into a corner and turns eastward.
+The ledge leads to a corner, and turns to the east.
 ~
 ~
 0 -1 7106
 D1
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling an utterly unknown distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7190
 D2
-South.  The ledge leads further south into utter darkness.
+The ledge goes on into the dark.
 ~
 ~
 0 -1 7108
+E
+chair abyss~
+   It goes past, up and up, creaking.  It is quite empty.  Somebody has left
+some knitting on the seat, and it is a little longer than when you first saw
+it.
+~
 S
 #7108
-The Narrow Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.
+The Western Ledge~
+   An iron ring has been driven into the wall here, and there is a loop of
+rope through it that you can hold on to.  You do.  The ledge goes on to the
+north and south.  To the east there isn't anything.
 ~
 71 13 0 0 0 5
 D0
-North.  The ledge leads further north.
+The ledge goes on to the north.
 ~
 ~
 0 -1 7107
 D1
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7190
 D2
-The ledge continues further south into darkness.
+The ledge goes on into the dark.
 ~
 ~
 0 -1 7109
+E
+ring rope loop~
+   The keepers of the drains tied themselves on when they came here to look
+over the edge.  There are six knots in the rope, and the last one has been
+untied from the outside.
+~
 S
 #7109
-The Narrow Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.
+The Western Ledge~
+   It is cold here, and still.  This is the place where you ought to hear the
+water from the drains hit the bottom, and you don't.  You hear a sort of
+murmuring instead.  The ledge goes on to the north and south.  To the east
+there isn't anything.
 ~
 71 13 0 0 0 5
 D0
-North.  The ledge leads further north.
+The ledge goes on.  There is a ring in the wall there.
 ~
 ~
 0 -1 7108
 D1
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7190
 D2
-The ledge continues south into darkness.
+The ledge goes on into the dark.
 ~
 ~
 0 -1 7110
+E
+abyss murmur murmuring bottom~
+   You listen.  It is a crowd, talking in low voices, very far down.  You can
+only make out one word now and then.  It is mostly 'excuse me'.
+~
 S
 #7110
-The Narrow Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.
+The Western Ledge~
+   Something about this piece of the ledge isn't right.  It leans, and so do
+you.  One step to the north from here takes you further than it should.  A
+little to the south there is a broad corner.  To the east there isn't
+anything.
 ~
 71 13 0 0 0 5
 D0
-North.  The ledge leads further north.
+The ledge goes on.  You blink, and there seems to be less of it.
 ~
 ~
 0 -1 7107
 D1
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7190
 D2
-South.  You can just make out the south-western corner of this ledge.
+You can just make out the south-western corner of the ledge.
 ~
 ~
 0 -1 7111
+E
+ledge step~
+   'IT ISN'T YOU', the keepers have scratched on the wall.  'WE MEASURED IT.
+Forty feet going down, and ten feet going back.'
+~
 S
 #7111
 The Southwestern Corner Of The Ledge~
-   This seems like a ledge that is a little broader than the one just to
-the north of here.  The ledge seems to lead around some sort of Abyss of
-total darkness.  The ledge seems to have an odd-looking edge here.
+   The ledge is broader here, and there is room to turn round and look.  In
+front of you is the Abyss.  It is as wide as a city, and it used to be the
+end of everything.  Rubbish, lost hats and small pale lights are rising out
+of it like snow going home.  A rock at the edge has an odd shape.  The ledge
+leads north and east, and a tunnel leads south.
 ~
 71 13 0 0 0 5
 D0
-North.  The ledge leads further north.
+The ledge goes on, and it is narrower there.
 ~
 ~
 0 -1 7110
 D1
-You see a broad ledge leading eastward.
+The ledge is good and broad on that side.
 ~
 ~
 0 -1 7115
 D2
-South of here is the exit from the ledge.
+A stone tunnel, away from the edge.
 ~
 ~
 0 -1 7112
@@ -308,108 +373,143 @@ rock step edge~
 1 -1 7279
 E
 rock~
-   It looks as if it can be opened in a door-like fashion.  Maybe this will lead
-the way down.
+   It looks as if it can be opened in a door-like fashion.  Maybe this will
+lead the way down.
 ~
 E
 step~
-   A small rock sticks out right under it, otherwise the way is DOWN, DOWN, and
-SPLAT!!!
+   A small rock sticks out right under it, otherwise the way is DOWN, DOWN,
+and SPLAT!!!
 ~
 E
 edge odd-looking~
-   This is truly a weird piece of craftsmanship in your eyes.  The edge seems to
-form a step leading down, but WHAT a STEP DOWN.  The Abyss opens down there
-leading to seemingly total destruction.
+   This is truly a weird piece of craftsmanship.  The edge seems to form a
+step leading down, but WHAT a STEP DOWN.
+~
+E
+abyss rubbish hats lights~
+   There has always been a hole at the bottom of the world, and you never had
+to think about it.  It took what was over.  You didn't know that you were
+fond of it.
 ~
 S
 #7112
 An Odd Intersection~
-   You stand in a rather odd intersection of pipes.  The pipes actually
-don't resemble pipes anymore.  They look more like a real stone tunnel,
-or a passageway hewn directly into the rock.  The ways from here lead
-north, east and west.
+   The pipes come to an end here, and a tunnel begins that is a great deal
+older.  It was cut into the living rock by hand, long before there was a
+Midgaard to have drains.  Fat white maggots sit along the walls.  The ways
+lead north, east and west.
 ~
 71 9 0 0 0 1
 D0
-North.  You see a ledge to something that looks like an abyss.
+A ledge, and beyond it a great deal of nothing.
 ~
 ~
 0 -1 7111
 D1
+A dark cavern.
 ~
 ~
 0 -1 7122
 D3
+The keepers' pipes.
 ~
 ~
 0 -1 7104
+E
+rock tunnel wall walls~
+   A picture has been cut into the rock, very plain and very old.  A person
+walks up to the edge of a hole and lays down a bundle.  Then the same person
+walks away, standing up straight.
+~
+E
+maggots maggot~
+   They have nothing to do.  It is their job to eat what is dead, and nothing
+down here will be.
+~
 S
 #7113
-The Narrow Ledge Going East To West~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.
+The Northern Ledge~
+   The ledge is only as wide as your boot is long.  A snake has left its skin
+on it, and it slides under your heel.  It leads east from here.  You can't
+turn round to go back the way you came.  To the south there isn't anything.
 ~
 71 13 0 0 0 5
 D1
-The ledge leads further east.
+The ledge leads on to a corner.
 ~
 ~
 0 -1 7116
 D2
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7190
+E
+skin snake~
+   It is black, with small white diamonds.  It is still trying to crawl.
+~
 S
 #7114
 Mid-Air~
-   You've just stepped into the most unlucky position in the whole of
-CircleMUD.  The result of such a foolish act should be punished with
-death, you know.  With an acceleration of approximately 9.82 meters
-per second squared, you are now descending the Abyss.  What awaits you
-at the bottom will continue to be a mystery.  Good-bye cruel world.
+   You've just stepped into the most unlucky position in the whole of the
+realm.  With an acceleration of approximately 9.82 meters per second squared,
+you are now going down the Abyss, and a surprising number of things are on
+their way up.  A hat stand passes you.  You exchange a look.  Good-bye, cruel
+world.
 ~
 71 131084 0 0 0 0
 S
 T 7100
 #7115
 The Broad Ledge~
-   You are standing on a ledge that seems quite a lot larger than the
-rest of the ledges.  This one leads to the west and the east, plus it
-has an exit going to the south.  Though you could jump into mid-air,
-but it probably wouldn't be such a good idea.  The way south is in
-utter darkness.
+   You could drive a cart along this side of the ledge.  The keepers set up a
+stone rail and a bench here, for the view, and there is a brass plate on the
+rail.  To the north there is a gap in it.  The ledge leads east and west, and
+an old drain goes off to the south.
 ~
 71 13 0 0 0 4
 D0
+A gap in the rail.  It would be such a silly thing to do.
 ~
 ~
 0 -1 7114
 D1
+The ledge leads on to a corner.
 ~
 ~
 0 -1 7121
 D2
+An old, narrow drain.
 ~
 ~
 0 -1 7129
 D3
+The ledge leads on to a corner.
 ~
 ~
 0 -1 7111
+E
+rail plate bench brass~
+   'IN MEMORY OF EVERYTHING', says the plate.  Somebody has laid a bunch of
+flowers under it.  They have been here so long that they ought to be dust,
+and they are only a bit embarrassed.
+~
+E
+gap abyss~
+   Someone leaned on it.
+~
 S
 #7116
 The Northeastern Corner Of The Ledge~
-   You stand, swaying out from the ledge, with only a couple of inches of
-safe, solid ledge under your feet.  The ledge continues to the west and
-leads south from here into darkness.
+   You sway on this corner with a couple of inches of rock under your feet,
+and some of it isn't rock.  There is earth here, soft and fresh, with a few
+white flowers in it.  The ledge leads south.  To the west it runs along the
+north side of the Abyss.
 ~
 71 13 0 0 0 5
 D2
+The ledge leads south into the dark.
 ~
 ~
 0 -1 7117
@@ -420,31 +520,27 @@ The ledge continues west.
 0 -1 7113
 D5
 You can just make out the outline of a trapdoor here in the soil.  The earth
-is probably there to conceal a secret entrance.  This looks as if it leads
-down into the seemingly solid rock face of the ledge.
+is probably there to conceal a secret entrance.
 ~
 trapdoor secret entrance~
 1 -1 7280
 E
-soil soft earth~
-   You can just make out the outline of a trapdoor here in the soil.  The earth
-is probably there to conceal a secret entrance.  This looks as if it leads down
-into the seemingly solid rock face of the ledge.
+soil soft earth flowers~
+   You can just make out the outline of a trapdoor here in the soil.  Someone
+has planted flowers on top of it, as you would on a grave.
 ~
 E
 ground ledge rock~
-   The ground here seems a little different from all the other ledges along the
-Abyss.  There is a kind of soft soil on this ledge, maybe you should look
-carefully at this.  It seems to be of some interest.
+   The ground here seems a little different from all the other ledges along
+the Abyss.  There is a kind of soft soil on this one, and maybe you should
+look carefully at it.
 ~
 S
 #7117
-The Narrow Eastern Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.  And THAT is west of here
-so watch your step.
+The Eastern Ledge~
+   The ledge runs south here, and you go with it, very carefully.  A piano is
+floating just out of reach, playing a waltz.  You can't turn round to go
+back.  To the west there isn't anything, apart from the piano.
 ~
 71 13 0 0 0 5
 D2
@@ -453,19 +549,21 @@ The ledge leads further south.
 ~
 0 -1 7118
 D3
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7114
+E
+piano abyss waltz~
+   One of its legs is missing.  You feel that you have seen that leg
+somewhere, on something muddy.
+~
 S
 #7118
-The Narrow Eastern Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.  And THAT is west of here
-so watch your step.
+The Eastern Ledge~
+   Names have been scratched into the wall beside this ledge, hundreds of
+them, by people who came here to say good-bye to somebody.  The ledge leads
+south.  You can't turn round to go back.  To the west there isn't anything.
 ~
 71 13 0 0 0 5
 D2
@@ -474,73 +572,83 @@ The ledge leads further south.
 ~
 0 -1 7119
 D3
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7114
+E
+names name wall~
+   You can hardly find a free space.  Next to some of the oldest names
+somebody has made a small, new tick, in white chalk.  There are more ticks
+the further down you look.
+~
 S
 #7119
-The Narrow Eastern Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.  And THAT is west of here
-so watch your step.
+The Eastern Ledge~
+   You have your eyes shut, and you open them, and it's just as dark.
+Something brushes past your face, soft as a moth.  The ledge leads south.
+You can't turn round to go back.  To the west there isn't anything.
 ~
 71 13 0 0 0 5
 D2
-The ledge leads further south.
+The ledge leads further south.  There is a corner there.
 ~
 ~
 0 -1 7120
 D3
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7114
+E
+moth face something~
+   It is a letter, on its way up.  You catch a line of it: '...and so I have
+burned this, and I will think no more about it.'  There are no burns on it at
+all.
+~
 S
 #7120
-The Narrow Eastern Ledge~
-   You are in the process of walking all the way around the ledge since
-there is no way of turning around on this all too narrow path.  There IS
-another exit from here but that leads right into mid-air and with high
-probability of a free fall session afterwards.  And THAT is west of here
-so watch your step.  You also see a small opening to the east.
+The Eastern Ledge~
+   There is a small opening in the wall on the east side of the ledge, and
+you feel very grateful for it.  The ledge leads south to a corner.  You can't
+turn round to go back to the north.  To the west there isn't anything.
 ~
 71 13 0 0 0 5
 D1
-East.  You stare into darkness.
+A small room, with a ladder in it.
 ~
 ~
 0 -1 7123
 D2
-The ledge leads further south.
+The ledge leads to a corner.
 ~
 ~
 0 -1 7121
 D3
-You stare into mid-air, and right under there is absolutely nothing but
-darkness.  You shiver by the thought of falling that distance.
+Nothing.  A great deal of it.  You would fall a very long way.
 ~
 ~
 0 -1 7114
+E
+opening wall~
+   'WASN'T THAT FUN', the keepers have scratched beside it.  It doesn't look
+like a question.
+~
 S
 #7121
 The Southeastern Corner Of The Ledge~
-   This seems like a ledge that is a little broader than the one just to the
-north of here.  The ledge seems to lead around some sort of abyss of total
-darkness.
+   The ledge widens again at this corner.  You sit down for a minute with
+your legs over the edge, and take them back when something underneath touches
+your shoe.  The edge has an odd shape.  The ledge leads north and west.
 ~
 71 13 0 0 0 5
 D0
-North of here you can see a ledge.
+A narrow ledge along the east side.
 ~
 ~
 0 -1 7120
 D3
-The ledge leads further west.
+The ledge is good and broad on that side.
 ~
 ~
 0 -1 7115
@@ -551,77 +659,102 @@ rock step edge~
 2 -1 7279
 E
 rock~
-   It looks as if it can be opened in a door-like fashion.  Maybe this will lead
-the way down.
+   It looks as if it can be opened in a door-like fashion.  Maybe this will
+lead the way down.
 ~
 E
 step~
-   A small rock sticks out right under it, otherwise the way is DOWN, DOWN, and
-SPLAT!!!
+   A small rock sticks out right under it, otherwise the way is DOWN, DOWN,
+and SPLAT!!!
 ~
 E
 edge odd-looking~
-   This is truly a weird piece of craftsmanship in your eyes.  The edge seems to
-form a step leading down, but WHAT a STEP DOWN.  The Abyss opens down there
-leading to seemingly total destruction.
+   This is truly a weird piece of craftsmanship.  The edge seems to form a
+step leading down, but WHAT a STEP DOWN.
+~
+E
+shoe something abyss~
+   It was a glove.  It wasn't rude.  It was only trying to get past.
 ~
 S
 #7122
 Under The Pit~
-   You stand in a completely dark cavern leading west.  The wall looks
-weird here.
+   You are under the pit, in a cavern as dark as the inside of a boot.  The
+ladder that ought to be here is lying on the floor in pieces.  One of the
+walls looks weird.  The only way out is to the west.
 ~
 71 9 0 0 0 0
 D3
+A stone tunnel.
 ~
 ~
 0 -1 7112
 E
-wall~
-   There is a crack here that looks like it has been made recently.
+wall crack~
+   There is a crack here that looks as if it had been made recently.  The
+edges are pushed outwards.  A thin white light comes through it, and it is
+warm on your fingers.
+~
+E
+ladder pieces~
+   It didn't break.  The snakes like the rungs.
 ~
 S
 #7123
 Under The Shaft~
-   A ladder leads up from here to the Shaft.  A small opening leads west
-from here.
+   A ladder leads up from here into the shaft.  The keepers had a table at
+the bottom, where you wrote your name in a book before you went out on the
+ledge.  A small opening leads west.
 ~
 71 9 0 0 0 5
 D3
-You can see a narrow ledge going north and south.
+You can see a narrow ledge going to the south.
 ~
 ~
 0 -1 7120
 D4
-It is too dark up there.
+It is too dark up there to see anything.
 ~
 ~
 0 -1 7041
+E
+table book names~
+   There are two columns, OUT and BACK. The last page is full of the same
+name: 'Wren, out.  Wren, back.'  Every day for years.  'Still white', she has
+put behind the last one.  'Bigger.  Must tell somebody.'
+~
 S
 #7129
-The Sewer Line~
-   You are in a narrow part of the sewer.  Down the sewer continues and to
-the north is the ledge.
+The Old Drain~
+   You are in a narrow old drain that nobody has used since the new ones were
+built.  A ladder of rat bones and string has been let down through a hole in
+the floor, and it looks as if somebody were proud of it.  The ledge is to the
+north.
 ~
 71 9 0 0 0 3
 D0
-You can see the southern part of the ledge.
+The broad southern side of the ledge.
 ~
 ~
 0 -1 7115
 D5
-You look deeper down into the drain.
+An old drain, a long way down.  You can hear an echo, and small feet.
 ~
 ~
 0 -1 7221
+E
+ladder bones string hole~
+   A painted sign hangs from the top rung: 'RATGATE. Pop.  10 and THE MAYOR
+(LEVEL TWELVE, DO NOT STARE). Tall people pay double.'
+~
 S
 #7190
 Mid-Air~
-   You've just stepped into the most unlucky position in the whole of
-CircleMUD.  The result of such a foolish act should be punished with
-death, you know.  With an acceleration of approximately 9.82 meters
-per second squared, you are now descending the Abyss.  What awaits you
-at the bottom will continue to be a mystery.  Good-bye cruel world.
+   You've just stepped into the most unlucky position in the whole of the
+realm.  With an acceleration of approximately 9.82 meters per second squared,
+you are now going down the Abyss, and a surprising number of things are on
+their way up.  A hat stand passes you.  You exchange a look.  Good-bye, cruel
+world.
 ~
 71 131084 0 0 0 0
 S

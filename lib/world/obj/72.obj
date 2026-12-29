@@ -8,8 +8,9 @@ The mysterious devil rod lies on the floor.~
 6 160 80 0
 E
 devil rod~
-   This is indeed a mysterious rod.  It is dark black at the base but has four
-very sharp purple tentacles at the end.
+   This is indeed a mysterious rod.  It is dark black at the base, and it
+ends in four very sharp purple hooks, for getting things down from high
+shelves, and out of low skulls.
 ~
 A
 18 3
@@ -25,8 +26,8 @@ A large mace lies here.~
 10 1000 400 0
 E
 large mace~
-   The mace is pretty large with a weight of 10 lbs.  The head is actually four
-purple tentacles tied together.
+   The mace is pretty large, with a weight of 10 lbs.  The head is a thick
+book, bound in purple iron.  It is called 'A Short History of Everybody'.
 ~
 A
 19 2
@@ -40,8 +41,8 @@ A small mace has been left here.~
 6 600 200 0
 E
 small mace~
-   This weapon does look like it does a lot of damage, but then you never know.
-It consists of a black handle and a purple head.
+   This weapon does look like it does a lot of damage, but then you never
+know.  It has a black handle, and the head is a purple inkwell.  It is full.
 ~
 A
 19 1
@@ -55,8 +56,9 @@ A purple cloak lies on the floor.~
 20 500 60 0
 E
 cloak purple~
-   This is a very fine made cloak from an unknown material, in a nice purple
-color.
+   This is a very finely made cloak of some unknown material, in a nice
+purple color.  If you listen, it mumbles: names, mostly, and what they had
+for tea.
 ~
 A
 24 2
@@ -72,7 +74,8 @@ A neon blue potion stands on the floor.~
 4 100 1000 0
 E
 potion blue~
-   In the flask is a transparent electric blue liquid.
+   In the flask is a transparent, electric blue liquid.  The label says, 'The
+sky, one afternoon in June.  She never forgot it, until we asked her.'
 ~
 #7205
 key black~
@@ -84,7 +87,8 @@ A black key has been left on the floor.~
 2 1 0 0
 E
 black key~
-   This little key is made from a black metal of unknown origin.
+   This little key is made from a black metal of unknown origin.  The tag
+says, 'Don't forget where you put this.'
 ~
 #7206
 skull white~
@@ -115,7 +119,8 @@ A pair of muddy gauntlets have been thrown away here.~
 10 600 150 0
 E
 muddy gauntlets~
-   These gauntlets are muddy indeed, however they look very effective.
+   These gauntlets are muddy indeed, however they look very effective.  The
+mud still remembers how to hit things.
 ~
 A
 1 1
@@ -129,8 +134,8 @@ A small stick lies here.~
 4 200 200 0
 E
 small stick~
-   The small stick does not look interesting at all.  But just as you are going
-to throw it away you notice some small letters.
+   The small stick does not look interesting at all.  But just as you are
+going to throw it away you notice some small letters.
 ~
 E
 letters letter~
@@ -147,6 +152,7 @@ A pair of muddy boots has been dropped here.~
 E
 boots muddy~
    The boots are muddy and they look well worn, but also very comfortable.
+'WREN' is written inside them.  They know every step of the way down here.
 ~
 A
 14 15
@@ -160,7 +166,9 @@ There is a huge treasure here, looking very valuable.~
 5 652 0 0
 E
 treasure coins~
-   This looks like a whole lot of coins.
+   This looks like a whole lot of coins.  Each one was somebody's first
+wages, or a gift from a grandmother, and the rememberers have kept them all
+in order.  You mix them up a bit.
 ~
 #7211
 sword short~
@@ -172,6 +180,6 @@ A short sword is lying here.~
 4 100 300 0
 E
 short sword~
-   This is a very nice little weapon.
+   This is a very nice little weapon.  It has had a lot of owners.
 ~
 $~
