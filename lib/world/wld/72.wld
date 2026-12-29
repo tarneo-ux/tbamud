@@ -1,388 +1,469 @@
 #7200
-The Treasury~
-   You are in a small but well equipped treasury.  You can see some writing
-on the wall.  The ceiling has a funny glow, which enables you to see.  You
-can get back into the inner lair through the stone door which is east.
+The Special Collection~
+   This small stone room is where the rememberers keep the things they like
+best.  The ceiling glows softly all by itself.  A great heap of coins takes
+up most of the floor, and there is a number on the wall.  The stone door to
+the east leads back.
 ~
 72 12 0 0 0 0
 D1
-You look back through the opening into the inner lair.
+You look back through the opening into the head rememberer's study.
 ~
 door stone~
 2 7205 7201
 E
 door stone~
-   This is a heavy black stone door it looks very solid.
+   This is a heavy black stone door, and it looks very solid.
 ~
 E
-writing~
-   You read the number '666'.
+writing number wall~
+   You read the number '666'. It is a shelf mark.  It comes after 665,
+'Umbrellas, misc.'
+~
+E
+ceiling glow~
+   You can see small shapes in it, moving.  They are memories of the sun, a
+whole jar of them, spread very thin.
 ~
 S
 #7201
-The Inner Lair~
-   You are in a octagonal room with smooth purple stone walls.  The floor is
-made from black stone.  In the western wall you see a large black stone door.
+The Head Rememberer's Study~
+   An eight-sided study with smooth purple walls, and one chair, and no books
+at all.  The head rememberer keeps everything in his head.  The floor is
+black, and so is the big stone door in the western wall.  A wooden door leads
+south.
 ~
 72 9 0 0 0 0
 D2
-You look back through the door into the lair.
+You look back through the door into the library.
 ~
 door wooden~
 1 -1 7202
 D3
-You see the treasury.
+A big black stone door.
 ~
 door stone~
 2 7205 7200
+E
+walls wall chair floor~
+   The chair has never been sat in.  There is a card on it: 'This belonged to
+somebody who was loved.  We forget who.'  For a moment the whole room seems
+to be ashamed of itself.
+~
 S
 #7202
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.  To
-the north is a wooden door.
+The Library: People~
+   Skulls stand on the shelves of this library where you had expected books,
+and each of them has a neat label.  There is a torch on the wall.  A wooden
+door leads north.  The shelves go on to the east and south.
 ~
 72 8 0 0 0 1
 D0
-You can see the inner lair.
+A wooden door.  'KNOCK, AND THEN GO AWAY', it says.
 ~
 door wooden~
 1 -1 7201
 D1
-You see another part of the lair.
+More shelves.  They seem to be full of music.
 ~
 ~
 0 -1 7205
 D2
-You see another part of the lair.
+More shelves, with something under glass.
 ~
 ~
 0 -1 7203
 E
-skull skulls bones decay~
-   On all the skulls you notice that there is a three inch hole in the forehead.
-All the bones are broken and old.
-~
-E
-slime~
-   The slime is slimy and uninteresting.
+skull skulls bones shelves labels label~
+   There is a three inch hole in every forehead.  The rememberers are
+thorough readers.  'Miller.  Knew a good deal about flour', says a label.
+'Aunt.  Eleven secrets, none interesting.'  'Hero.  Mostly blank.'
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.  They have
+had trouble with borrowers.
 ~
 S
 #7203
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.
+The Library: Places~
+   This part of the library is for places that nobody remembers any more.
+They stand on the shelves in rows, very small, under domes of glass.  There
+is a torch on the wall.  The shelves go on to the north, east and south.
 ~
 72 8 0 0 0 1
 D0
-You see another part of the lair.
+More shelves, with something round and white on them.
 ~
 ~
 0 -1 7202
 D1
-You see another part of the lair.
+More shelves.  There are cloaks hanging there.
 ~
 ~
 0 -1 7206
 D2
-You see another part of the lair.
+More shelves.  They are full of small things.
 ~
 ~
 0 -1 7204
 E
-skull skulls bones decay~
-   On all the skulls you notice that there is a three inch hole in the forehead.
-All the bones are broken and old.
-~
-E
-slime~
-   The slime is slimy and uninteresting.
+domes dome glass places shelves~
+   An inn, a harbor, a street with the lamps lit.  One of the domes holds a
+tall dark tower, no longer than your hand.  'TOWER, beyond Mount Harrow',
+says the label.  'Forgotten by the man who built it.  He went to the top to
+think, and he is still thinking.'  There is a tiny light in the topmost
+window, and it moves.
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.
 ~
 S
 #7204
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.
+The Library: Words~
+   Shelf after shelf is packed with small jars in this part of the library,
+and each one hums a little when you pass.  A desk stands by the wooden door
+to the south, with a stamp and a bell.  There is a torch on the wall.  The
+shelves go on to the north and east.
 ~
 72 8 0 0 0 1
 D0
-You see another part of the lair.
+More shelves, with something under glass.
 ~
 ~
 0 -1 7203
 D1
-You see another part of the lair.
+More shelves.  They look very dusty.
 ~
 ~
 0 -1 7207
 D2
-You see the lair entrance.
+A wooden door.  It is the way out.
 ~
 door wooden~
 1 -1 7208
 E
-skull skulls bones decay~
-   On all the skulls you notice that there is a three inch hole in the forehead.
-All the bones are broken and old.
+jars jar shelves~
+   They are full of words that were on the tip of somebody's tongue.  You
+open one.  'Colander!'  it says, with great relief.
 ~
 E
-slime~
-   The slime is slimy and uninteresting.
+desk stamp bell~
+   The stamp says 'KEPT'. There isn't one for 'RETURNED'.
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.
 ~
 S
 #7205
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.
+The Library: Songs~
+   The shelves here hold bottled music, and it leaks.  You catch half a
+lullaby and a bit of a drinking song, and both make you want to cry.  A young
+rememberer has been set to dust it all.  There is a torch on the wall.  The
+shelves go on to the south and west.
 ~
 72 8 0 0 0 1
 D2
-You see another part of the lair.
+More shelves.  There are cloaks hanging there.
 ~
 ~
 0 -1 7206
 D3
-You see another part of the lair.
+More shelves, with something round and white on them.
 ~
 ~
 0 -1 7202
 E
-skull skulls bones decay~
-   On all the skulls you notice that there is a three inch hole in the forehead.
-All the bones are broken and old.
-~
-E
-slime~
-   The slime is slimy and uninteresting.
+bottles bottle music shelves~
+   They are tunes that nobody has hummed for a hundred years.  The lullaby
+bottle has a red label, and it is nearly empty: 'For dragons.  ON LOAN.' It
+was due back ages ago.
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.
 ~
 S
 #7206
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.
+The Library: Cloakroom~
+   Purple cloaks hang on hooks along this wall of the library, long, limp and
+all alike.  One hook is empty, and there is a letter pinned below it.  There
+is a torch on the wall.  The shelves go on to the north, south and west.
 ~
 72 12 0 0 0 1
 D0
-You see another part of the lair.
+More shelves.  You can hear music, faintly.
 ~
 ~
 0 -1 7205
 D2
-You see another part of the lair.
+More shelves.  They look very dusty.
 ~
 ~
 0 -1 7207
 D3
-You see another part of the lair.
+More shelves, with something under glass.
 ~
 ~
 0 -1 7203
 E
-bones decay~
-   All the bones are broken and old.
+letter hook~
+   'Brothers, I have taken my cloak, and I have gone to Arachnos, in the
+great forest.  The spiders there have long memories, and nobody has ever
+written them down.  I expect to be back by Tuesday.'  It doesn't say which
+year.  Somebody has added a note: 'The spiders write that they are very
+pleased with the cloak.'
 ~
 E
-slime~
-   The slime is slimy and uninteresting.
+cloaks cloak hooks~
+   They are heavier than they look.  If you hold one to your ear, it mumbles.
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.
 ~
 S
 #7207
-The Lair~
-   On the floor you see a lot of human decay, like bones and skulls.  You
-also see a lot of slime.  On the wall is a torch sitting in its sconce.
+The Library: Dust~
+   The dust on these shelves is thick and gray, and it is part of the
+collection.  A long, thin book lies open on a stand.  There is a torch on the
+wall.  The shelves go on to the north and west.
 ~
 72 8 0 0 0 1
 D0
-You see another part of the lair.
+More shelves.  There are cloaks hanging there.
 ~
 ~
 0 -1 7206
 D3
-You see another part of the lair.
+More shelves, full of small jars.
 ~
 ~
 1 -1 7204
 E
-skull skulls bones decay~
-   On all the skulls you notice that there is a three inch hole in the forehead.
-All the bones are broken and old.
+book stand~
+   'New Arrivals.  It used to be a cup or two in a week.  Now they come up by
+the hundred, and still warm!  Master weeps for joy.  I have asked where they
+are coming from.  I have asked who is not getting to forget.  Master says
+that isn't a library question.'
 ~
 E
-slime~
-   The slime is slimy and uninteresting.
+dust shelves~
+   'Dust.  Midgaard, assorted', says the label.  It has been dusted.
 ~
 E
 torch sconce~
-   The torch is bolted to the sconce and the sconce to the wall.
+   The torch is bolted to the sconce, and the sconce to the wall.
 ~
 S
 #7208
-The Lair Entrance~
-   You are in a dry part of the sewer.  To the north is a wooden door,
-you can see some slime at the lower part of the door.  You also see
-some skulls and some broken bones.
+The Library Door~
+   The old drain ends in front of a wooden door in the north wall, polished
+until it shines.  A brass plate is on the door.  Some broken skulls lie next
+to it in a basket marked RETURNS. A crawlway leads east.
 ~
 72 13 0 0 0 2
 D0
-You can see the lair.
+A wooden door.  It is very quiet behind it.
 ~
 door wooden~
 1 -1 7204
 D1
-You see a crawlway.
+A narrow crawlway.
 ~
 ~
 0 -1 7209
 E
-slime~
-   The slime is slimy and uninteresting.
+plate brass sign door~
+   'THE REMEMBERERS. LEVEL SIX TO FOURTEEN. Readers are welcome.  Please do
+not bring food, drink or anything into the library that you would mind being
+remembered for.'
+~
+E
+skulls skull basket returns~
+   They have been read.  There is a three inch hole in each forehead, and a
+library ticket in each jaw.
 ~
 S
 #7209
 The Crawlway~
-   You are in a narrow crawlway.  It is rather boring here.
+   You crawl on your hands and knees through this low pipe, which is rather
+boring, and a sign halfway along tells you to whisper.  It leads east and
+west.
 ~
 72 9 0 0 0 3
 D1
-You see a four-way junction.
+A junction, with a signpost in the middle.
 ~
 ~
 0 -1 7210
 D3
-You see the entrance to a lair.
+A dry place with a polished door.
 ~
 ~
 0 -1 7208
+E
+sign~
+   'SHHH.' Below that, in the big crooked writing of a rat, is: 'they come at
+nite.  they are nice to you.  then you cant remember your mums name.  DO NOT
+GO.'
+~
 S
 #7210
-The Four-Way Junction~
-   You are in a sewer junction.  To the north is a small hole, to the west
-is a narrow crawlway and to the east and south the sewer continues.
+Ratgate Square~
+   A signpost stands in the middle of this junction, made out of street signs
+that have been stolen from all over Midgaard.  This is the main square of
+Ratgate.  There is a small hole to the north, and a low crawlway to the west.
+The drain goes on to the east and south.
 ~
 72 9 0 0 0 3
 D0
-You can see a small cave-like room.
+A small cave with something stacked in it.
 ~
 ~
 0 -1 7211
 D1
-You can see a sewer drain.
+A dry drain, with doors painted on the walls.
 ~
 ~
 0 -1 7212
 D2
-You can see a sewer drain.
+The drain runs down into some water.
 ~
 ~
 0 -1 7215
 D3
-You can see a narrow crawlway.
+A narrow crawlway.  You feel that you ought to whisper.
 ~
 ~
 0 -1 7209
+E
+signpost signs sign post~
+   MAIN STREET points at the wall.  POOR ALLEY points at the ceiling.  NO
+SPITTING points at you.  The only one that the rats have made themselves says
+'LIBRARY' with a skull after it, and it points west.
+~
 S
 #7211
-The Small Cave~
-   You are in a collapsed sewer drain, which now is more like a small cave.
+The Woodshed~
+   This drain fell in long ago, and what is left is a cave the size of a
+cupboard.  The wererats use it for firewood.  It is stacked to the roof with
+sticks, and a notice hangs over them.  The only way out is to the south.
 ~
 72 9 0 0 0 3
 D2
-You look back into the four-way junction.
+The square with the signpost.
 ~
 ~
 0 -1 7210
+E
+notice sticks stick wood firewood~
+   'ONE STICK EACH. And NOT the small one that TALKS.'
+~
 S
 #7212
-The Sewer Drain~
-   You are in a dry sewer drain which bends to the north.
+Painted Street~
+   Doors have been painted on both walls of this dry drain, with knockers,
+letter boxes and cats on the steps.  None of them open.  It does look like a
+street, if you squint.  The drain leads north and west.
 ~
 72 9 0 0 0 3
 D0
-You can see the drain continuing north.
+The painted street goes on.
 ~
 ~
 0 -1 7213
 D3
-You can see the four-way junction.
+The square with the signpost.
 ~
 ~
 0 -1 7210
+E
+doors door knockers cats cat~
+   Somebody very small has painted these, with great care, from memory.  In
+the window of number four is a face.  It's the painter, and she is waving.
+~
 S
 #7213
-The Sewer Drain~
-   You are in a dry sewer drain which bends to the east.
+Barrel Row~
+   Wererats live in this part of the drain, in a row of barrels with
+curtains.  Something is cooking in a helmet, and the smell isn't bad at all.
+The drain leads east and south.
 ~
 72 9 0 0 0 3
 D1
-You can see the drain continuing east.
+The drain goes on, and there is a bit of a crowd.
 ~
 ~
 0 -1 7214
 D2
-You can see the drain continuing south.
+The painted street.
 ~
 ~
 0 -1 7212
+E
+barrels barrel curtains~
+   Each one has a number, a doormat and a very small garden.  The garden is
+mostly spoons.
+~
+E
+helmet cooking pot~
+   It is turnip soup.  You recognize the turnips.
+~
 S
 #7214
-The End Of The Drain~
-   You are at the end of the drain around you the sewer has collapsed, the
-only exit is west.
+The Ratgate Theater~
+   The drain has fallen in here, and the wererats have made it into a
+theater.  Planks for seats face a stage with two candles and a bed sheet.
+The only way out is to the west.
 ~
 72 9 0 0 0 3
 D3
-You see the sewer drain.
+The row of barrels.
 ~
 ~
 0 -1 7213
+E
+stage sheet poster seats planks~
+   A poster says, 'TONIGHT: THE KING OF THE CATS. A Tragedy.  (He dies.)'
+Under that is pasted a strip of paper: 'The part where he dies will not be
+given until further notice.  He keeps getting up.'
+~
 S
 #7215
-The Half-Wet Drain~
-   You are in a sewer drain where the floor is covered with water.  To
-the north it looks more dry, south however the drain runs down into
-some water.
+The Ferry~
+   Water covers the floor of this drain, and the rats have tied up a washtub
+here for a ferry.  A tariff hangs on the wall.  To the north the ground is
+dry.  To the south the drain goes down into deeper water.
 ~
 72 9 0 0 0 4
 D0
-To the north lies a dry four-way junction.
+The square with the signpost.
 ~
 ~
 0 -1 7210
 D2
-To the south you see a sewer drain filled with water.
+The drain is full of water that way.
 ~
 ~
 0 -1 7216
 E
+tariff washtub tub ferry wall~
+   'RATS, a penny.  TALL PEOPLE, tuppence.  FLEAS, free, but they must
+stand.'
+~
+E
 water~
-   The water is dirty but it looks like you would be able to swim in it.
+   The water is dirty, but it looks like you would be able to swim in it.
 ~
 S
 #7216
-Under Water In The Sewer~
-   You are swimming in some dirty water and are holding your breath.  You'd
-better continue onwards before you drown.  It is a good thing that you can
-hold your light above the water-level.
+The Deep Drain~
+   You swim through dirty water with your light held up over your head and
+your chin held up over everything else.  You had better go on before you get
+tired.  It is shallower to the north and to the south.
 ~
 72 9 0 0 0 6
 D0
@@ -395,12 +476,17 @@ It is hard to see, but it looks like the drain runs a little bit upwards.
 ~
 ~
 0 -1 7217
+E
+water~
+   A sign floats by.  'NO DIVING'. You'd like to meet the person that it was
+meant for.
+~
 S
 #7217
-The Half-Dry Drain~
-   You are in a half-dry sewer drain.  To the north the drain runs a little
-bit downwards into some water to the east you can see a small hole.  To the
-west you see another drain.
+The Net Lofts~
+   The rats hang their nets up to dry in this half-dry drain, and fish for
+whatever comes along.  The water is to the north.  There is a small hole in
+the east wall, and another drain leads west.
 ~
 72 9 0 0 0 4
 D0
@@ -414,13 +500,18 @@ Through the hole you can just make out a very small room.
 ~
 0 -1 7218
 D3
-You see a drain running to the west.
+A drier drain.
 ~
 ~
 0 -1 7219
 E
+nets net~
+   Today's catch is a boot, a wig and two and a half herrings.  The half
+herring is annoyed about it.
+~
+E
 water~
-   The water is dirty but it looks like you would be able to swim in it.
+   The water is dirty, but it looks like you would be able to swim in it.
 ~
 E
 hole~
@@ -428,272 +519,368 @@ hole~
 ~
 S
 #7218
-The Very Small Room~
-   You are in a very small room, it is pretty uninteresting.
+The Ratgate Arms~
+   This is a very small room with a very small bed in it, and you fill up the
+rest.  It's the only inn in Ratgate.  There is a price list over the pillow.
+The way out is through the hole to the west.
 ~
 72 9 0 0 0 3
 D3
-Through the little hole you can see a half-dry drain.
+Through the little hole you can see some fishing nets.
 ~
 ~
 0 -1 7217
+E
+price list bed pillow~
+   'BED, one penny.  BED WITHOUT SOMEBODY ALREADY IN IT, two pence.  We do
+not wake guests who have been asleep for more than a year.  We have tried
+it.'
+~
 S
 #7219
-A Dry Sewer Drain~
-   You are in a dry but dirty sewer drain.  The drain continues east and
-south.
+The Ratgate Wall~
+   A coat of arms has been painted on the wall of this dry but dirty drain: a
+cheese on a blue field, held up by two rats who are both looking at the
+cheese.  The drain leads east and south.
 ~
 72 9 0 0 0 3
 D1
-You see a half-dry drain.
+A half-dry drain with nets hanging in it.
 ~
 ~
 0 -1 7217
 D2
-You see another boring sewer drain.
+Another boring drain.
 ~
 ~
 0 -1 7220
+E
+arms coat cheese wall~
+   The motto says 'WE WERE HERE ALL ALONG'. A guard is supposed to stand next
+to it.  His stool is still there, and his spear, and his sandwich box.
+~
 S
 #7220
-A Boring Drain~
-   You are in yet another sewer drain.
+The Avenue Of Brooms~
+   This is yet another drain.  The rats who live here call it the Avenue, and
+they have planted it on both sides with old brooms.  It leads north and east.
 ~
 72 9 0 0 0 3
 D0
-You see a sewer drain continuing to the north.
+The drain goes on, past a painted wall.
 ~
 ~
 0 -1 7219
 D1
-You can see another drain to the east.
+Another drain.  You can hear an echo.
 ~
 ~
 0 -1 7221
+E
+brooms broom trees~
+   One of them has started to put out leaves.  The rats are very proud of it.
+You aren't sure that it is a good sign.
+~
 S
 #7221
-The Sewer Drain~
-   You are in a sewer drain, there is nothing special in here, except for a
-loud echo.
+The Echo~
+   There is a loud echo in this drain, and it has nothing else to recommend
+it.  A ladder of bones and string goes up through a hole in the ceiling.  The
+drain leads east and west.
 ~
 72 9 0 0 0 3
 D1
-You can see another sewer drain.
+Another drain, with some water on the floor.
 ~
 ~
 0 -1 7222
 D3
-You can make out a sewer drain to the west.
+Another drain.  There seem to be trees in it.
 ~
 ~
 0 -1 7220
 D4
-You can see a sewer line.
+The old drain up by the ledge.
 ~
 ~
 0 -1 7129
+E
+echo~
+   You shout 'Hello!'  It shouts 'Hello!'  You shout 'Who's there?'  It says,
+after a while, 'I was hoping you knew.'
+~
+E
+ladder bones string~
+   It holds.  It has been tested by rats with very big suitcases.
+~
 S
 #7222
-The Sewer Drain~
-   You are in a drain, with some slimy water on the floor.
+The Little Bridge~
+   A little stream of slimy water runs along the floor here, and somebody has
+built a tiny bridge over it, with a lamp post at each end.  The drain leads
+east and west.
 ~
 72 9 0 0 0 3
 D1
-You see a sewer bend.
+The drain bends away to the north.
 ~
 ~
 0 -1 7223
 D3
-You see a sewer drain.
+A drain with a loud echo.
 ~
 ~
 0 -1 7221
 E
-slimy water~
-   The water floats to the east from here.
+slimy water stream~
+   The water runs to the east from here.  A walnut shell sails past, with a
+crew.
+~
+E
+bridge lamp post~
+   It comes up to your ankle.  You step over it, feeling like the end of the
+world.
 ~
 S
 #7223
-The Sewer Bend~
-   You find yourself in an ordinary sewer bend, which bends from west to
-north.
+The Fork Barrier~
+   The painted houses stop at this bend.  Beyond it the walls are bare, and
+the wererats have put up a barrier made of forks.  A rat's skeleton key hangs
+on it, next to a warning.  The drain leads north and west.
 ~
 72 9 0 0 0 3
 D0
-You see a sewer drain.
+A junction.  There are scratches on the walls.
 ~
 ~
 0 -1 7224
 D3
-You see a sewer drain.
+A drain with a very small bridge.
 ~
 ~
 0 -1 7222
+E
+barrier forks warning sign key~
+   'THE MAYOR LIVES THIS WAY. LEVEL TWELVE. He is VERY BIG. He is a good
+Mayor.  If he is asleep then come back later.  If he is NOT asleep then we
+are sorry.'
+~
 S
 #7224
-The Sewer Junction~
-   You stand in a junction of three sewer drains.  You see some odd
-scratches on the pipe wall, as if from a gigantic rat.  North and
-south the sewer continues as usual, but west it looks a little
-strange.
+The Scratched Junction~
+   Long scratches run along the walls of this junction, three at a time,
+higher than you can reach.  Drains lead north and south as usual, but to the
+west the pipe looks a little strange.
 ~
 72 9 0 0 0 3
 D0
-You see nothing but a sewer drain.
+A short drain, with water trickling in it.
 ~
 ~
 0 -1 7225
 D2
-You see nothing but a sewer drain.
+The drain runs down to a barrier.
 ~
 ~
 0 -1 7223
 D3
-You see a strange sewer pipe.
+A pipe with things on the floor.  They look like bones.
 ~
 ~
 0 -1 7229
+E
+scratches scratch walls wall~
+   They were made by a gigantic rat.  Between them there are others, very
+small and neat, that are only as high as your knee.  It's a petition, with
+nine names.  'Dear Mayor.  Please could you eat less of us.'
+~
 S
 #7225
-The Sewer~
-   You are in a sewer, where the slimy water runs down through a tiny hole.
-You see some odd scratches on the pipe wall, as from a gigantic rat.  There
-is a sewer drain south.
+The Mayor's Drinking Hole~
+   Slimy water runs away down a tiny hole in the floor here.  The mayor comes
+to this drain to drink, and his whiskers have polished the wall on both
+sides.  The only way out is to the south.
 ~
 72 9 0 0 0 3
 D2
-You see a sewer drain.
+The junction with the scratches.
 ~
 ~
 0 -1 7224
+E
+hole water~
+   You put your ear to it.  The water goes down and down, and there is a long
+quiet.  Then, very softly, it comes back up.
+~
+E
+wall whiskers scratches~
+   You could see your face in it, if you wanted to know how you look.
+~
 S
 #7229
-The Strange Sewer~
-   You are in a very strange sewer indeed, there are some odd scratches on
-the pipe wall, as from a gigantic rat.  And you can see a lot of organic
-decay like bones from animals AND humans.  West the drain runs slightly
-upwards.
+The Mayor's Larder~
+   Bones are heaped along both sides of this pipe, from animals AND humans,
+and somebody has stacked them by size, like cans in a shop.  It slopes up a
+little to the west.
 ~
 72 9 0 0 0 3
 D1
-You see a sewer junction.
+A junction with scratches on the walls.
 ~
 ~
 0 -1 7224
 D3
-You see a slimy sewer drain.
+A damp pipe, sloping up.
 ~
 ~
 0 -1 7230
+E
+bones bone decay~
+   The small ones have been licked clean.  The big ones have been licked
+clean, and written on: 'Not bad.'  'Stringy.'  'A bit of a talker.'
+~
 S
 #7230
-The Damp Sewer~
-   You are in a sewer drain with a funny damp substance on the floor, in the
-substance you see a lot of decay.  You see some odd scratches on the wall,
-as if from a gigantic rat.  Both to the east and west the pipe seems to run
-down.
+The Portrait~
+   The mayor's portrait hangs at the highest point of this damp pipe, in a
+gold frame that must have come from a palace.  It is very big, and it is only
+of his front half.  The pipe slopes down to the east and to the west.
 ~
 72 13 0 0 0 3
 D1
-You see a sewer.
+The pipe runs down, past a lot of bones.
 ~
 ~
 0 -1 7229
 D3
-You see a sewer.
+The pipe runs down to another drain.
 ~
 ~
 0 -1 7231
+E
+portrait frame picture mayor~
+   He looks tired.  The plate reads, 'HIS WORSHIP. He was a small rat once.
+He was going to die of old age in the spring, and he didn't, and he went on
+growing.'
+~
 S
 #7231
-The Strange Sewer~
-   You are in an ordinary sewer except for a lot of scratches on the sewer
-wall, and a lot of debris on the floor.
+The Visitors' Drain~
+   Hats, belts and swords are lying all over the floor of this drain.  They
+have belonged to visitors who didn't come back later.  There are scratches on
+every wall.  The drain leads east and west.
 ~
 72 9 0 0 0 3
 D1
-You see a sewer.
+The pipe slopes up to a big gold frame.
 ~
 ~
 0 -1 7230
 D3
-You see another sewer.
+The drain goes on to a bend.
 ~
 ~
 0 -1 7232
 E
-debris~
-   You see a lot of organic decay on the floor.
+debris hats belts swords visitors~
+   Everything has been chewed a little, and then put down again.  You look at
+the sizes.  One pair of boots would fit you, and you wish that you hadn't
+noticed.
 ~
 S
 #7232
-The Sewer~
-   You are in a sewer with more scratches on the walls.  And of course a whole
-lot of decay.  The drain runs east and north.
+The Waiting Bend~
+   Something heavy is breathing not far from here, in and out, like a cellar
+door in the wind.  There are scratches on the walls of this bend, and it
+smells of old cheese and worry.  The drain leads north and east.
 ~
 72 9 0 0 0 3
 D0
-You see yet another sewer line.
+The drain leads towards a cave.
 ~
 ~
 0 -1 7233
 D1
-You see a sewer pipe.
+The drain has a lot of hats on the floor.
 ~
 ~
 0 -1 7231
+E
+scratches walls wall~
+   These were made by somebody lying down and just able to reach.  You count
+them.  They are in bundles of seven.  He is counting the weeks.
+~
 S
 #7233
-The Sewer Drain~
-   You stand in a sewer drain, you are able to see some kind of cave-like
-room.  You see some odd scratches on the drain wall, as if from a gigantic
-rat.  The sewer leads south.
+The Mayor's Front Door~
+   Two old wererats keep guard in this drain, in front of the mayor's cave.
+They have a carpet, a rope on brass posts and a visitors' book.  The cave is
+to the east, and the drain leads south.
 ~
 72 9 0 0 0 3
 D1
-You see a cave-like room.
+A cave.  Something very large is lying in it.
 ~
 ~
 0 -1 7234
 D2
-You see a sewer.
+The drain leads back to a bend.
 ~
 ~
 0 -1 7232
+E
+book visitors rope posts carpet~
+   You turn the pages.  There is a column for 'Name', a column for 'Business'
+and a column for 'Flavor'.
+~
 S
 #7234
-The Rat's Lair~
-   You are in a little cave.  You are able to see quite a lot of debris on
-the floor.  There is a sewer drain west of here.
+The Mayor Of Ratgate~
+   The mayor's cave is full from wall to wall, and what it is full of is the
+mayor.  He has made himself a nest out of election posters.  The only way out
+is to the west, behind you, and it looks a good deal smaller than it did.
 ~
 72 9 0 0 0 3
 D3
-You see the sewer system that way.
+The drain, a carpet and a rope on brass posts.
 ~
 ~
 0 -1 7233
+E
+posters poster nest debris~
+   'VOTE FOR ME', they say, over a picture of a small, eager rat with one
+bent whisker.  'I WILL ALWAYS BE HERE FOR YOU.'
+~
 S
 #7279
 The Wall Of The Abyss~
-   You hang onto some steps leading down into utter darkness.  There is an
-exit leading up as well, though you'll have to open the tiny rock again to
-do so.
+   You are hanging on some steps cut into the wall of the Abyss, just under
+the ledge.  A tiny rock over your head is the way back up.  The steps lead
+down into the dark, and it isn't as dark as it ought to be.
 ~
 72 9 0 0 0 5
 D4
+A tiny rock.  It opens like a door.
 ~
 rock~
 1 -1 7111
 D5
+The steps go on for a little way.
 ~
 ~
 0 -1 7299
+E
+steps step wall~
+   There are three sets of them, from three corners of the ledge.  They all
+run together here, and that isn't possible.  You decide not to be the one who
+tells them.
+~
 S
 #7280
-The Entrance~
-   You are in a very dark room.  You notice that some faces are staring at
-you from inside the walls.  In the middle of the room there is a small altar.
-To the north there is a small round door.
+The Last Altar~
+   Faces look at you from inside the walls of this very dark room, dozens of
+them, one behind another, like people at a window.  In the middle there is a
+small altar, and to the north there is a small round door.
 ~
 72 9 0 0 0 1
 D0
@@ -702,55 +889,74 @@ A beam of red light seeps through a hole in the door.
 door small round~
 1 -1 7281
 D4
+The altar hides a way up, to the ledge.
 ~
 altar secret~
 1 -1 7116
 E
 altar~
-   This altar is very special.  Faces appear to be smiling from it.  There is a
-triangle engraved in the top of it.
+   This altar is very special.  The faces that are carved on it are smiling.
+There is a triangle engraved in the top of it, and the edge has been worn
+down by people who leaned on it for a moment, and then went on.
 ~
 E
 triangle~
-   The triangle is filled with small symbols.  They seem to be a language you
-have never seen before.
+   The triangle is filled with small symbols, in a language you have never
+seen before.  You find that you know what it says.  It says, 'It's all right.
+You can go now.'
+~
+E
+faces face walls wall~
+   They were on their way through here, and the way through is shut.  They
+aren't angry.  One of them mouths something at you.  You think that it is,
+'Is there much of a wait?'
 ~
 S
 #7281
-The Corridor~
-   The corridor is glowing oppressively in a red hue.  You can hear wailing
-through an open black hole to the east.  To the south there is a round door.
+The Corridor Of Waiting~
+   Red light glows from the walls of this corridor, and the walls are
+breathing.  A rope on posts runs all along it, back and forth and back and
+forth, to keep a long line of people in order.  You can hear wailing through
+a black hole to the east.  There is a round door to the south.
 ~
 72 8 0 0 0 1
 D1
-The hole seems more black than the night.  It is appears to be "eating" the
-red light around it.
+The hole seems blacker than the night.  It appears to be "eating" the red
+light around it.
 ~
 ~
 0 -1 7282
 D2
+A small round door.
 ~
 door small round~
 1 -1 7280
 E
 small round door~
-   The door is completely round without a keyhole.
+   The door is completely round, without a keyhole.  Nobody ever needed to
+lock it.  It wasn't the kind of place where you came back out.
 ~
 E
 red light~
-   The red light glows from the walls.
+   The red light glows from the walls, as if you held your hand up in front
+of a lamp.
 ~
 E
 walls~
-   The walls look alive.
+   The walls look alive.  They look as if they felt awkward about it, too.
+~
+E
+rope posts line people~
+   A sign on the first post says, 'YOUR ENDING IS IMPORTANT TO US. PLEASE
+HOLD.'
 ~
 S
 #7282
 The Realm Of Lost Souls~
-   You are standing in nothing.  All around you there are stars.
-Sometimes a shadow flies closely by you, wailing very loudly.  To
-the north there is a small bright hole.  To the west there is a
-small red hole.
+   You are standing in nothing, and there are stars all around you.  This is
+where the dead of Midgaard used to cross over.  Now they drift here by the
+hundred, holding their tickets, and nobody calls their number.  There is a
+small bright hole to the north, and a small red one to the west.
 ~
 72 8 0 0 0 0
 D0
@@ -764,104 +970,145 @@ You look into a red hole.
 ~
 0 -1 7281
 E
-shadow~
-   The shadow looks like a man in great pain.
+shadow shadows dead people~
+   An old man stops in front of you, and takes off his hat.  'I do beg your
+pardon', he says.  'I died in the autumn.  I had made my peace, and
+everything.  You don't happen to know if there is a problem?'  He is trying
+very hard not to wail.
+~
+E
+tickets ticket number~
+   They go up to 88,412. A board hangs in the stars, a long way off.  It
+says, 'NOW SERVING: 9.' It has said that since the light came.
+~
+E
+stars star~
+   They are lamps, really.  People used to take one with them.  There is one
+for everybody.
 ~
 S
 #7283
 The T-Crossing~
-   You are in a small hallway.  There are doors to the east and to
-the west.  To the south there are a black hole.  There is writing
-in the wall.  Wails can be heard from the south.
+   You are in a small hallway, with a black hole to the south, full of quiet
+wailing.  There are doorways to the east and to the west, and there is
+writing on the wall between them.  Read it, please.
 ~
 72 13 0 0 0 1
 D1
-It is too dark to tell.
+It is too dark to tell, but it smells of mud.
 ~
 ~
 0 -1 7286
 D2
-A black hole in the wall.
+A black hole in the wall.  There are stars in it.
 ~
 ~
 0 -1 7282
 D3
-You can see a big fire to the west.  It looks like a unhealthy
-place to enter!
+You can see a big fire to the west.  It looks like an unhealthy place to
+enter!
 ~
 ~
 0 -1 7284
 E
-writing~
-   The writing says 'The one to the east, belongs to the beast.  To the west you
-will surely END your quest!  '.
+writing wall~
+   The writing says, 'The one to the east belongs to the beast.  To the west
+you will surely END your quest!'  Under it is a singed piece of paper: 'It
+doesn't even do that any more.  It just burns you and throws you back out.
+Half of my health!  HALF!'
 ~
 S
 #7284
 The Firedeath~
-   This room is very hot.  There are flames surrounding you.  You can
-see no exits at all!  Skeletons are lying all over the floor.
+   This room is very hot, and there are flames all around you.  You can see
+no exits at all!  Skeletons are sitting on the floor with their backs to the
+wall, like people on a platform when the last coach has gone.
 ~
 72 12 0 0 0 1
 E
 writing wall~
-   The writing says 'A prayer to the GODS will not be heard, though the only
-exit is death...  Mother, I love you'.
+   The writing says, 'A prayer to the GODS will not be heard, though the only
+exit is death... Mother, I love you.'  A later hand has added, 'Now it isn't
+an exit either.  Hold on to something.'
+~
+E
+flames fire~
+   They don't use any wood.  They are looking you over, and they don't seem
+to think that you are ready.
+~
+E
+skeletons skeleton~
+   'Is it you they are calling?'  says one of them.  'No?  Ah, well.'
 ~
 S
+T 7205
 #7285
 The Torture Room~
-   You are standing in a middle of a square room.  Along the walls skeletons
-are hanging in rusty chains.  In the middle of the room there is a big metal
-box, covered with dust.  To the south you can just make out a small exit.
+   Skeletons hang from rusty chains along the walls of this square room, and
+there is a big metal box in the middle, covered with dust.  It used to be for
+people who had a great deal to be sorry for.  The rats have it now.  An iron
+door leads south.
 ~
 72 8 0 0 0 1
 D2
-It is too dark to tell.
+An iron door.  There is mud on the other side.
 ~
 door iron~
 1 -1 7286
 E
-skeletons~
-   When you look at the skeletons, you can see that they once had been in great
-pain.  They are hanging in their arms, and some of them were killed with a sharp
-instrument.
+skeletons skeleton chains~
+   They have been sorry for long enough, and they know it.  One of them has
+the key to all the chains in its own hand.  It is waiting for somebody to say
+so.
 ~
 E
 big metal box~
-   The metal box is covered with dust.  You notice that it was once filled with
-coal, as you see some small pieces of it.
+   The metal box is covered with dust.  It was once filled with coal, and
+there are still some small pieces in it.  The rats use it as a bath.
 ~
 S
 #7286
 The Hell Yard~
-   You are standing in a lot of mud.  A disgusting smell surrounds
-the place, and makes you feel sick.  Small flames sometimes shoot
-up from the hot mud.  To the west there is a small door.  To the
-north you can see an iron door.
+   Hot mud covers this yard, and small flames shoot up from it with a rude
+noise.  The smell makes you feel sick.  The mud has begun to stand up in
+several places.  There is a doorway to the west, and an iron door to the
+north.
 ~
 72 12 0 0 0 5
 D0
-It is too dark to tell.
+An iron door.
 ~
 door iron~
 1 -1 7285
 D3
-It is too dark to tell.
+A small hallway, with writing on the wall.
 ~
 ~
 0 -1 7283
+E
+mud flames flame~
+   It is washed in from the drains, with everything in it that the city
+didn't want to know about.  It has had plenty of time to think.  It is LEVEL
+TWELVE, and there is more than one of it.
+~
 S
 #7299
 On The Walls Of The Abyss~
-   You are clutching the steps on the wall so that you don't fall to the
-ground down below.  You cannot see anymore handholds below you and thus
-this stops your journey down, as the only exit is up.
+   You cling to the last of the steps on the wall of the Abyss.  There are no
+more handholds below you, and so the only way is up.  You can see all the way
+down to the pool from here, and to the white light deep inside it.
 ~
 72 9 0 0 0 5
 D4
+The steps lead back up.
 ~
 ~
 0 -1 7279
+E
+light pool abyss~
+   It has a shape.  You are sure of that for as long as you look at it, and
+then you can't say what it was.  The nearest thing that you can think of is a
+door that has been left ajar, by somebody who couldn't bear to shut it.
+~
 S
 $~

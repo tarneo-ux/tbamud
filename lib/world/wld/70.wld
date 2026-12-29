@@ -1,912 +1,1124 @@
 #7000
 The Fissure Under The Ledge~
-   This is a small fissure in the solid rock.  Under you lies the deep dark
-pool.  The water trickles quietly down from the ledge above you.  The water
-smells like the water in a sewer.
+   Water drips past you from the ledge above and falls a long way into the
+pool below.  This crack in the rock is just big enough for a few people to
+sit down and dry their socks, and several people have.  You can climb up to
+the ledge, or down to the edge of the water.
 ~
 70 13 0 0 0 5
 D4
+The slippery ledge, with water washing over it.
 ~
 ~
 0 -1 7070
 D5
-The water's edge.
+The water's edge.  The pool is black, and there is a pale spot in the middle
+of it.
 ~
 ~
 0 -1 7100
+E
+sock socks crack fissure~
+   There is a line of odd socks on a ledge.  The oldest has rotted away to a
+brown stain.  The newest three have been here for years, going by the dust,
+and there isn't a hole in them.
+~
 S
 #7001
-The Muddy Sewer~
-   You are standing in mud to your knees.  This is not the kind of place
-for a picnic.  The muddy sewer stretches further into the south.
+The Picnic Spot~
+   The drain stops here at a wall of mud, and you are standing in it up to
+your knees.  This is not the kind of place for a picnic.  Somebody has had
+one all the same, and a corner of the checkered blanket is still sticking
+out.  The only way is back to the south.
 ~
 70 9 0 0 0 5
 D2
-You see the muddy sewer continuing into the darkness to the south.
+The muddy drain runs back into the dark.
 ~
 ~
 0 -1 7002
 E
-mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+blanket picnic~
+   You pull at it.  Something under the mud pulls back, gently, and tucks the
+corner in again.
+~
+E
+mud wall~
+   It is as dark as tar.  It has soap in it, and soup, and a good deal that
+you would rather not name.
 ~
 S
 #7002
 The Muddy Sewer Junction~
-   The muddy sewer stretches into the dark to the south.  It looks as if
-no person has ever put his foot here before.  It is too muddy for that
-anyway.  The sewer leads north, south and east from here.
+   Three muddy drains meet here, and none of them looks better than the
+others.  A tin sign is nailed over the one to the south.  The drain to the
+north is very short, and the one to the east bends out of sight.
 ~
 70 9 0 0 0 5
 D0
-The muddy sewer stretches into the dark to the north.
+A short drain.  It ends in mud, and in a corner of cloth.
 ~
 ~
 0 -1 7001
 D1
-East.  The muddy sewer leads into a bend that goes south.
+The drain bends away to the south.
 ~
 ~
 0 -1 7007
 D2
-South.  The muddy sewer ends in a mudhole that way.
+A mudhole with a big drainpipe in the middle.
 ~
 ~
 0 -1 7003
 E
+sign tin~
+   The sign says, 'DRAINPIPE. ONE WAY ONLY: DOWN. Things at the bottom are
+LEVEL TWELVE and are MADE OF THIS.' An arrow points at the mud.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   It is as dark as tar.  There is a footprint in it that nobody with toes
+could have made.
 ~
 S
 #7003
 The Mudhole~
-   You stand in mud all the way up to your thighs and it is not too
-comfortable since you are used to a somewhat different environment.
-The sewer leads to the north of here.  In the middle you can just
-make out an enormous drainpipe leading down.
+   The mud comes up to your thighs here, and it is sliding, very slowly,
+towards a huge drainpipe in the middle of the floor.  If you go down that
+way, you won't be able to climb back up.  The drain leads out to the north.
 ~
 70 13 0 0 0 5
 D0
-North.  The muddy junction lies in that direction.
+The junction with the tin sign.  You did read the sign?
 ~
 ~
 0 -1 7002
 D5
-The muddy drainpipe leads down through the mud, otherwise it is utterly dark.
+A drainpipe, full of sliding mud.  It is utterly dark, and something down
+there is stretching.
 ~
 ~
 0 -1 7101
 E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   A wheel goes past, and half a chair, and a turnip.  They tip over the edge
+one after another.  There is no splash.  A little later you hear something
+say 'mmm'.
+~
+E
+drainpipe pipe~
+   It is wide enough for you.  Getting stuck isn't what you ought to be
+worrying about.
 ~
 S
 #7004
 The Dark Pit~
-   You are standing by the edge of a dark pit that leads down into even
-deeper darkness.  >BWWAAADDRR< - The smell from down there is unbearable.
-The sewer stretches into the darkness to the east.
+   The drain ends at the edge of a pit, and the smell that comes out of it
+has a sound: >BWWAAADDRR<. Iron bars in the side of the pit make a ladder of
+sorts.  The drain leads back to the east.
 ~
 70 9 0 0 0 0
 D1
-East.  The sewer leads into the sewer junction.
+The drain leads to the big junction under the air shaft.
 ~
 ~
 0 -1 7009
 D5
-The Dark Pit leads down and down and down... well you can't see the
-bottom anyway.  There are bars that could function as a ladder on
-the side.
+The pit goes down and down and down.  Iron bars lead the way.
 ~
 ~
 0 -1 7102
+E
+bars bar ladder~
+   They are cold, wet and solid.  The keepers of the drains have scratched a
+mark beside the top one for each of them who went down, and crossed it off
+when they came back up.  Three marks aren't crossed off, and one has been
+crossed off twice.
+~
+E
+bat bats ceiling~
+   Small bats sleep upside down under the ceiling.  You can't think how they
+stand the smell.  Perhaps it is better the other way up.
+~
 S
 #7005
-The Muddy Sewer~
-   You are standing in the middle of a bend of the sewer pipe.  It is very
-dark around here and the mud is sticking to your legs, not very pleasant.
-The pipe leads east and south from here.
+The Laundry Drain~
+   The water from Midgaard's laundries comes down into this bend, and the mud
+here has a skin of gray foam.  It is the cleanest dirt you have ever stood
+in.  The drain leads east and south.
 ~
 70 9 0 0 0 4
 D1
-East.  The mud stretches on into the darkness.
+The mud goes on, towards some clothes on a rope.
 ~
 ~
 0 -1 7011
 D2
-South.  There is even more mud in that direction than where you are now.
-Incredible.
+The drain goes on, and the mud looks thicker.
 ~
 ~
 0 -1 7006
 E
-mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+foam mud~
+   It smells of lavender, and underneath that it smells of everything else.
+~
+E
+mark marks wall~
+   A mark on the wall says LAUNDRY STREET. An older one below it says 'Mind
+the bubbles.'
 ~
 S
 #7006
-The Muddy Sewer~
-   You are standing in something that reminds you very much of porridge,
-this has the advantage that it is not hot, it is rather cold actually.
-The pipe bends to the north and east.
+The Porridge Bend~
+   What you are standing in is a great deal like porridge, and it is cold,
+and you know now which street has the boarding houses.  A wooden spoon is
+standing upright in the middle of it.  The drain bends here, from north to
+east.
 ~
 70 9 0 0 0 5
 D0
-The muddy sewer pipe leads into a bend that goes east.
+The drain bends away under some gray foam.
 ~
 ~
 0 -1 7005
 D1
-The pipe leads into a bend that goes south.  Interesting, there is mud on
-the ground there as well.
+The drain goes on.  There is mud there as well.
 ~
 ~
 0 -1 7012
 E
-mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+spoon porridge mud~
+   It really is porridge.  You decide not to look for the bowl.  The spoon
+turns slowly, all by itself, to the left.
 ~
 S
 #7007
-The Muddy Sewer Bend~
-   This isn't your idea of a place to stay too long.  You're in up to
-your knees in something that resembles mud, but you're not quite sure.
-The bend in which you stand leads west and south.
+The Feathered Bend~
+   The mud in this bend is full of feathers, and they stick to whatever is
+already sticky, which is you.  The poultry market must be somewhere overhead.
+The drain leads south and west.
 ~
 70 9 0 0 0 5
 D2
-The pipe leads into a intersection that goes south and east.  The floor here
-is still covered in mud.
+The drain runs down to a muddy crossing.
 ~
 ~
 0 -1 7008
 D3
-The pipe (still filled with mud) leads into a intersection that goes north
-and south.  Interesting.
+The drain leads to a junction with a tin sign.
 ~
 ~
 0 -1 7002
 E
-mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+feathers feather mud~
+   White, brown and speckled.  One of them lies on the mud as clean as on the
+day it fell, and the mud has drawn back from it a little.
 ~
 S
 #7008
 A Muddy Intersection~
-   You have both your feet safely stuck in mud.  It isn't the mud that is
-wrong it is the smell, the sounds, the total darkness that surrounds you.
-Everything here is so depressing.  The pipe leads on with a trail of thick
-mud to the north, east and south.
+   Both of your feet are stuck, and you have to pull them out one at a time,
+with a noise like a large kiss.  The walls are striped here, one line for
+each spring flood, with the year written next to it.  The drains lead north,
+east and south.
 ~
 70 9 0 0 0 4
 D0
-North.  The pipe goes into a bend with a load of mud all the way up the walls.
-The bend leads west.
+A bend with a great many feathers in it.
 ~
 ~
 0 -1 7007
 D1
-East.  This way looks like a place for the annual mud festival, although the
-stench wouldn't allow any happiness at all.  The pipe leads into a bend that
-leads north.
+The drain leads off into thicker mud.  This would be the place for the yearly
+mud festival.
 ~
 ~
 0 -1 7014
 D2
-South.  There is much less mud in that direction.  Your light doesn't
-uncover enough space for you to see much more than that it leads into
-some sort of junction.
+There is much less mud that way, and a big junction.
 ~
 ~
 0 -1 7009
 E
+lines line stripes striped wall walls year~
+   The highest line is over your head.  'WE WERE IN THE BOAT', it says.  The
+last few years all have the same line at the same height.  The water has
+stopped going down in the summer.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   It has your left boot.  No, there it is.
 ~
 S
 #7009
-The Sewer Junction~
-   You stand in the middle of a huge junction of sewer pipes right under
-what you'd think was an air shaft.  The sewer pipes lead to the north,
-south, east and west.  It look quite impossible to force your way up.
+The Junction Under The Air Shaft~
+   Four big drains meet here at the bottom of an air shaft, and a thin rain
+of straw, dust and conversation comes down it.  You can't get up that way.
+The drain to the west has a pit in it, and you can smell it from here.
 ~
 70 9 0 0 0 3
 D0
-North.  Mud is the floor basis in that direction.  Yummy.
+Mud, all the way to the walls.  Yummy.
 ~
 ~
 0 -1 7008
 D1
-YYEEUUCH!  BOOH!  THAT looks like a nice place for creepy crawlies.
+A dry drain with cobwebs in the corners.
 ~
 ~
 0 -1 7017
 D2
-South.  This direction looks quite nice actually.  The pipe leads into
-a bend that goes east.
+This drain looks quite nice, actually.  It bends to the east.
 ~
 ~
 0 -1 7010
 D3
-A few yards ahead - away from this junction - there is a pit leading down,
-but the smell from there...>PHEWW<.
+A few yards ahead there is a pit in the floor, but the smell from there...
+>PHEWW<.
 ~
 ~
 0 -1 7004
 E
+shaft straw dust air~
+   You can hear two people up on the street, arguing about the price of eggs.
+They sound very far away, and a little bit thin, as if they were the ones who
+weren't quite real.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   There is only a little of it here.  It is waiting at the north side, like
+a tide.
 ~
 S
 #7010
-A Bend In The Sewer Pipe~
-   You are in a bend in the sewer pipe.  A strong smell seeps in from the
-north.  The sewer goes north and east.
+The Poet's Bend~
+   This bend is clean enough to sit down in, and somebody did, for long
+enough to carve a whole poem into the bricks.  The drain leads north and
+east.
 ~
 70 9 0 0 0 2
 D0
-North.  You are staring into a huge junction with exits in all directions.
+A big junction, with a little daylight in it.
 ~
 ~
 0 -1 7009
 D1
-East.  The Pipe leads into utter darkness that way.
+The drain goes on into the dark.
 ~
 ~
 0 -1 7018
+E
+poem bricks brick~
+   'O Midgaard, up there in the sun, / you never think, when you are done, /
+of him who stands where it all goes / and holds a peg upon his nose.'  It is
+signed 'A Keeper of the Drains'.
+~
 S
 #7011
-The Muddy Sewer Pipe~
-   You have entered a kind of tube intersection that leads south, west
-and east.  Your legs are covered in mud up to the knees.  REAL yucky!
+The Washing Line~
+   A clothesline is strung across this junction, with a row of shirts on it
+that must have slipped down from the laundries.  They are gray to the elbows
+with mud, and so are you, to the knees.  The drains lead east, south and
+west.
 ~
 70 9 0 0 0 5
 D1
-East.  There is less mud in that direction, or that's your impression.
+There is less mud in that direction.
 ~
 ~
 0 -1 7024
 D2
-That way is lost in darkness, though you sense less mud in that direction,
-perhaps even a complete end to this sludge that surrounds you.
+The mud stops a few steps down that way.  It looks quiet.
 ~
 ~
 0 -1 7021
 D3
-West.  The mud reaches that way too, all the way up the walls.
+The mud goes on that way, with foam on it.
 ~
 ~
 0 -1 7005
 E
+shirts shirt clothesline line~
+   Seven shirts, neatly pegged.  One of them is waving at you.  There isn't
+any wind.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   REAL yucky!  It has buttons in it.
 ~
 S
 #7012
-The Bend In The Muddy Sewer~
-   This is not your idea of a holiday.  You stand in mud up to your knees.
-It is absolutely inconceivable how all this mud could have been placed
-here.  The pipe leads to the west and south.
+The Bend Of Lost Toys~
+   You didn't plan to spend your holiday like this.  The mud comes up to your
+knees, and it is full of broken toys, washed down here from every nursery in
+the city.  The drain leads south and west.
 ~
 70 9 0 0 0 5
 D2
-South.  There is even more mud that way, incredible!  Although it looks
-like an intersection in the sewer system that leads east and south.
+There is even more mud that way, incredible!
 ~
 ~
 0 -1 7013
 D3
-West.  All you can see, is that the pipe leads into a bend that goes
-north.  But there is less mud in that direction, however odd that sounds.
+The drain goes on.  It smells of breakfast there.
 ~
 ~
 0 -1 7006
 E
+toys toy~
+   A wooden horse with three legs, a doll's arm, a tin soldier.  He stands on
+top of the mud at the head of a long row of others.  Yesterday they were
+facing the other way.  You don't know how you know that.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   It is as dark as tar, and it is squeaking, because you are standing on a
+rubber duck.
 ~
 S
 #7013
 A Muddy Intersection~
-   You wouldn't want to know the true feeling of standing in this mud up to
-your hips.  >BWAADR<.  All that fills your mind right now is the dream of
-a hot bath.  This is NOT very clean mud you know, remember you're in the
-sewer!  The pipes leads north, south and east.
+   The mud is hip deep here, and all you can think of is a hot bath.  This is
+NOT very clean mud, you know.  The drains lead north and south through more
+of the same, and to the east there is a dry one that looks like heaven.
 ~
 70 9 0 0 0 5
 D0
-North.  Sludge and sediment fills this corridor of the sewer that leads
-into a bend going west.
+Sludge, and small painted faces looking out of it.
 ~
 ~
 0 -1 7012
 D1
-East.  You can see absolutely nothing of interest in that direction (Maybe
-that is why it is so damn interesting...)  There is no mud in that direction
-either, GREAT!
+No mud at all.  GREAT!
 ~
 ~
 0 -1 7026
 D2
-South.  All you can see is more mud!  Although the pipe goes into a bend
-leading west.
+All you can see is more mud.
 ~
 ~
 0 -1 7014
 E
-mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
-~
-E
-sediment~
-   It is NOT the kind of matter that would concern you too much, normally, but
-as you are in the middle of it, it just might become your main concern.  REAL
-YUCKY!
+mud sediment sludge~
+   It is NOT the kind of matter that would concern you too much, normally.
+You can make out layers in it, like the rings of a tree: coal dust, wine from
+some coronation or other, last week.  The top layer hasn't settled.  It
+should have.
 ~
 S
 #7014
-The Muddy Sewer~
-   You stand in a bend of the pipe system of the sewer with mud up to your
-thighs.  Contemplating a higher level of existence here would be utterly
-inappropriate, as the smell would keep any intelligent creature from even
-thinking of anything but getting away from this foul end of the WORLD.
-The bend goes from north to west.
+The Bend Of Letters~
+   Any clever creature would have left by now, and so you are alone in this
+bend with the mud up to your thighs.  A row of bottles bobs along the wall,
+each one with a cork and a letter in it.  The drain leads north and west.
 ~
 70 9 0 0 0 5
 D0
-North.  Filled with mud, that place looks like an impassable intersection
-with pipes leading north and east.
+The mud gets deeper there, if that is possible.
 ~
 ~
 0 -1 7013
 D3
-West.  There is less mud that way, maybe you're on your way out of this foul
-place.
+There is less mud that way.
 ~
 ~
 0 -1 7008
 E
+bottles bottle letters letter~
+   They are love letters.  It seems that people in Midgaard pour a lot of
+those down the sink.  'I will wait for you for ever', says the one on top.
+The ink is still wet.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   It comes up to your thighs, and it doesn't seem in a hurry to give them
+back.
 ~
 S
 #7015
 The Old Well~
-   You are standing by an old and worn well from before this century.  The
-sewer leads to the east from here and the well leads down into darkness.
-Metal bars implanted in the side of the well lead down as a ladder.
+   An old well comes down through the roof here and goes on through the
+floor, much older than the drain that was built around it.  Metal bars lead
+down the inside.  The drain leads east.
 ~
 70 9 0 0 0 3
 D1
-East.  You see, because of the utter darkness that surround you, absolutely
-nothing.  Your light isn't of much use for that kind of distance.
+The drain runs on, further than your light does.
 ~
 ~
 0 -1 7028
 D5
-Down the well there is even less light than up here, so... sorry, you can't
-see a thing.  There are metal bars in the side leading down into the darkness.
+Metal bars lead down into the well.  You can't see the water.
 ~
 ~
 0 -1 7105
 E
-bars~
-   These look like they're pretty slippery, and not very safe, but perhaps safe
+bars bar~
+   They look pretty slippery, and not very safe, but perhaps they are safe
 enough for you to climb down, WITH both hands on them.
+~
+E
+well stones stone~
+   People used to make wishes here.  The stone around the edge has a groove
+for coins, worn smooth, and a price list.  Small wishes were a penny.
+'Coming back' has been painted over, with no price given.
 ~
 S
 #7016
 The Ordinary Bend~
-   You are in the middle of a bend in the pipe system of the sewer system,
-WHAT a place!!!  The pipe leads to the south and the east.
+   This is an ordinary bend in an ordinary drain, and a brass plate on the
+wall says so.  The drain leads east and south.
 ~
 70 9 0 0 0 1
 D1
-East.  What a quiet place you've found there.  It is an intersection that has
-pipeways going north and east.
+A quiet place, with a bench.
 ~
 ~
 0 -1 7021
 D2
-South.  You see nothing at all in that direction it is too dark anyway.
+The drain goes on.  There is a loud drip.
 ~
 ~
 0 -1 7017
+E
+plate brass~
+   'ORDINARY BEND. Built by the Worshipful Company of Keepers of the Drains.
+On this spot, nothing has ever happened.'  The last line has been crossed
+out, and nobody has written down why.
+~
 S
 #7017
-The Sewer Junction~
-   You are in a junction that leads north, west and south.
+The Dripping Junction~
+   Water drips from a crack in the ceiling into a row of pots and pans, and
+each one plays a different note.  If you stand still, it is very nearly a
+tune.  The drains lead north, south and west.
 ~
 70 9 0 0 0 1
 D0
-North.  You see a bend.
+A perfectly ordinary bend.
 ~
 ~
 0 -1 7016
 D2
-South.  It looks like a pipe junction just like this one.  Only that one
-leads east and west.
+Another junction.  It looks very quiet.
 ~
 ~
 0 -1 7018
 D3
-West.  There is a junction with four pipelines in that direction.
+A big junction with some daylight in it.
 ~
 ~
 0 -1 7009
+E
+pots pans pot pan water drip crack tune~
+   You know this one.  It is the song that they play at the end of the
+evening, in the Grunting Boar.  It gets as far as the last note but one, and
+then it starts again.
+~
 S
 #7018
 The Ordinary Junction~
-   This looks like an ordinary junction, actually it seems very quiet
-here.  The pipelines lead west, east and north.
+   It is very quiet at this junction.  Even your boots have stopped
+splashing.  Three drains meet here, one from the west, one from the east and
+one from the north, and the bricks are as neat as a page of sums.
 ~
 70 13 0 0 0 1
 D0
-To the north you can see a junction like this one, leading north and west.
+You can hear dripping from there, and a bit of a tune.
 ~
 ~
 0 -1 7017
 D1
-To the east there is nothing of particular interest, though there is a
-junction with pipelines leading north and east.
+The drain goes on to another junction.
 ~
 ~
 0 -1 7031
 D3
-There is a bend to the west leading north.
+A clean bend, with something carved on the wall.
 ~
 ~
 0 -1 7010
+E
+bricks brick~
+   The keepers numbered them.  You are standing next to 41,206. Someone has
+corrected it to 41,207, and the two of them went on arguing about it for the
+next eleven bricks.
+~
 S
 #7021
 A Quiet Pipe Junction~
-   This is the kind of place to rest, though the smell could be a LOT
-better than this.  The sewer goes east, north and west from here.
+   There is a bench here, and a hook for your hat.  The keepers of the drains
+took their rest at this junction, and it is still a good place for it,
+although the smell could be a LOT better.  The drains lead north, east and
+west.
 ~
 70 13 0 0 0 1
 D0
-In that direction, you can't see anything.  It is just too dark.
+There is some washing on a line, and a lot of mud.
 ~
 ~
 0 -1 7011
 D1
-There is an ordinary junction in the pipe system to the east.
+A huge junction of concrete pipes.
 ~
 ~
 0 -1 7029
 D3
-West.  There is an ordinary bend leading south into the sewer system in
-that direction.
+A perfectly ordinary bend.
 ~
 ~
 0 -1 7016
+E
+bench hook hat~
+   Six names are carved along the back of the bench: Old Tam, Bess, Little
+Tam, Pike, Wren and Pike's Dog.  A cushion has been left at each place.  Only
+the smallest one has hairs on it.
+~
 S
 #7022
 The Odd Room With Smooth Walls~
-   As you enter you hear a loud click from one of the walls... and you fall
-and fall and fall...
-.
-.
-.
-.
-... And come to an abrupt end.  THIS is strange indeed.  There is an arched
-entryway leading down.
+   You hear a loud click from one of the walls... and you fall and fall and
+fall... past a painted sign, and a second one, and a third... And come to an
+abrupt end, in a round room with walls as smooth as glass.  There is no way
+back up.  An arched opening leads down.
 ~
 70 9 0 0 0 5
 D5
-Down.  It is utterly dark that way, though you can make out an intersection
-of sewer pipes leading west, north and east.
+It is utterly dark that way, but you can make out a crossing of stone
+tunnels.
 ~
 ~
 0 -1 7112
+E
+signs sign walls wall~
+   You have time to think about them now.  They said, 'DID YOU', 'READ THE',
+and 'FIRST ONE?'
+~
 S
 #7024
-The Sewer~
-   You are standing in mud up to your ankles.  This is an intersection with
-sewer pipes leading east, south and west.
+The Apple Core Junction~
+   The mud is only ankle deep at this junction, and it is thick with apple
+cores.  To the east there is a round doorway, with a line of worn paint on
+the floor in front of it.  The other drains lead south and west.
 ~
 70 13 0 0 0 1
 D1
-To the east there is a peculiar looking round room.
+A peculiar round room.  The scratches on its floor go in circles.
 ~
 ~
 0 -1 7037
 D2
-To the south there is another intersection with pipes going south and east.
+The drain leads to another junction.
 ~
 ~
 0 -1 7025
 D3
-To the west there is another intersection like this one, with sewer pipes
-leading south and west.
+The drain gets muddier, and there is washing in it.
 ~
 ~
 0 -1 7011
+E
+paint line doorway floor~
+   It once said, 'PLEASE HOLD ON TO YOUR HAT. THIS ROOM DOES NOT GIVE YOU
+BACK TO THE SAME PLACE.' You can still read HAT and NOT.
+~
+E
+apple cores core mud~
+   They come from the cart in the market square, where they sell by the bag.
+None of them are brown.
+~
 S
 #7025
 Another Intersection~
-   You have never seen anything so BORING... This is an intersection with
-pipes leading north, south and east.
+   You have never seen anything so BORING... Four walls, three drains and a
+dead fly.  The drains lead north, east and south.
 ~
 70 9 0 0 0 1
 D0
-To the north there is an intersection, where the pipes are leading west and
-east.  You notice that the floor to the west is covered in mud.
+A junction with some apple cores in it.
 ~
 ~
 0 -1 7024
 D1
-East.  You see nothing of interest in that direction, just another
-intersection.  This one leads east and south.
+Another junction.  This one has cobwebs.
 ~
 ~
 0 -1 7038
 D2
-Another intersection lies to the south.  It leads west and south.
+Another junction, and it looks strangely clean.
 ~
 ~
 0 -1 7026
+E
+fly~
+   It isn't dead.  It was just very, very bored.
+~
 S
 #7026
-A Junction~
-   This one seems interesting, a big difference from all the other junctions.
-It seems cleaner than the rest of them.  Weird.  Something that looks like
-an air shaft leads upwards, but it looks far too slippery to climb.
-The pipes lead to the south, west and north.
+The Clean Junction~
+   This junction has been washed.  The bricks shine, there is a smell of
+incense, and a very clean shaft goes up through the ceiling, much too
+slippery to climb.  The Clerics' Guild must be overhead.  The drains lead
+north, south and west.
 ~
 70 13 0 0 0 0
 D0
-North.  You see an intersection there, leading north and east.
+A boring junction.
 ~
 ~
 0 -1 7025
 D2
-To the south there is ANOTHER junction leading west and east.
+A plain junction, with three ways to go.
 ~
 ~
 0 -1 7028
 D3
-To the west you see a load of mud and sediment in the sewer.  That should
-be an intersection there but you're not quite sure.
+A load of mud.  It has stopped exactly at the edge of the clean floor.
 ~
 ~
 0 -1 7013
 E
+shaft ceiling~
+   This is what is at the bottom of the well in the clerics' inner sanctum.
+Now you know.  So do they, but they don't like to be asked.
+~
+E
+incense bricks candle candles~
+   Candle ends have been dropped down here, a whole drift of them.  The
+clerics must have tried to throw them away.  One is still burning, under all
+the others, without getting any shorter.
+~
+E
 mud~
-   It is as dark as tar and looks like something out of a toilet, on top of
-that, the smell is absolutely overwhelming.
+   It goes no further than the edge.  You would, in its place.
 ~
 S
 #7028
-The Sewer Junction~
-   You stand in a junction of sewer pipes leading north, east and west.
+The Well Path~
+   The bricks are worn into three paths here, one for each drain.  The best
+worn is the one to the west, and it is an old one, from the days when
+everyone in Midgaard fetched their water from the well.  The other drains
+lead north and east.
 ~
 70 9 0 0 0 1
 D0
+A clean junction that smells of incense.
 ~
 ~
 0 -1 7026
 D1
-To the east you can see a bend in the pipe going south.
+The drain bends away to the south.
 ~
 ~
 0 -1 7034
 D3
-To the west you can just make out an old well.
+You can just make out an old well.
 ~
 ~
 0 -1 7015
+E
+path paths bricks~
+   The feet that made it were bare, and most of them were small.  In the
+middle of the path is a set of fresh ones, wet, coming away from the well.
+They stop after nine steps.
+~
 S
 #7029
-The Triple Junction~
-   You stand in the middle of a huge junction of concrete sewer pipes.  The
-pipes lead into three different directions: east, south and west.
+The Turnip Junction~
+   Everything that is dropped in the common square rolls down into this
+junction sooner or later.  It is mostly turnips.  Huge concrete pipes lead
+east, south and west, and there is a gray light to the south.
 ~
 70 9 0 0 0 1
 D1
-East.  You can see a bend in the sewer pipe leading north.
+A bend in the pipe.
 ~
 ~
 0 -1 7035
 D2
-To the south there is an ENORMOUS quadruple sewer junction, all lit up by
-an odd light.
+An ENORMOUS junction, lit from above through the garbage.
 ~
 ~
 0 -1 7030
 D3
-To the west you can just make out another junction similar to the one
-you are standing in.
+A quiet junction, with a bench.
 ~
 ~
 0 -1 7021
+E
+turnips turnip~
+   There must be a hundred, and they have been arranged by size.  Something
+down here likes to keep busy.
+~
 S
 #7030
 The Quadruple Junction Under The Dump~
-   You are standing in something that reminds you of an entry to an ant hive.
-There are enormous concrete pipes leading north, south, east and west.
-There is also a metal ladder built into the concrete wall leading up through
-a layer of garbage.
+   You are standing under the city dump, in a hall like the inside of an
+anthill.  Enormous pipes lead off in every direction.  A metal ladder goes up
+through the grate and the garbage to Midgaard, and a painted board hangs next
+to it.  A sign is fixed over the western pipe.
 ~
 70 13 0 0 0 1
 D0
-To the north you can see a huge triple junction with sewer pipes leading
-west and east.
+A huge junction.  There are turnips in it.
 ~
 ~
 0 -1 7029
 D1
-East.  You can see a pit in the floor.
+You can see a pit in the floor.
 ~
 ~
 0 -1 7036
 D2
-To the south there is a huge junction with pipes leading east and west.
+Another huge junction, going east and west.
 ~
 ~
 0 -1 7031
 D3
-To the west there is an odd looking room with totally smooth walls.
+An odd-looking room with totally smooth walls, and a sign above it.
 ~
 ~
 0 -1 7022
 D4
-Up through the garbage you can just make out what looks like the dump in
-Midgaard.
+Up through the garbage you can just make out the dump in Midgaard.
 ~
 ~
 2 3005 3030
 E
 ladder~
-   It looks as if it is made of stainless steel, and it would function as a club
-of considerable power, but alas...  You can't take at all since it is firmly set
-into the concrete wall.
+   It looks as if it is made of stainless steel, and it would function as a
+club of considerable power, but alas... You can't take it at all, since it is
+firmly set into the concrete wall.
+~
+E
+board painted~
+   'WELCOME TO THE DRAINS. This floor: bats, spiders and rats, up to LEVEL
+FIVE. One floor down: up to TWELVE. Below that: up to FOURTEEN, and don't
+touch the books.  The caves: NINETEEN, and please, PLEASE walk quietly.  The
+Keepers.'
+~
+E
+sign~
+   The sign over the western pipe says, 'THIS ROOM FALLS DOWN. SO WILL YOU.'
 ~
 S
 #7031
-A Triple Junction~
-   You stand in a junction with pipes leading west, north and east.
+The Junction Of Boots~
+   Boots hang from the ceiling of this junction by their laces, dozens of
+them, turning slowly.  All the drains look alike here, and the keepers tied
+one up at every wrong turn.  The drains lead north, east and west.
 ~
 70 9 0 0 0 1
 D0
-To the north there is an ENORMOUS quadruple sewer junction, all lit up by
-an odd light.
+An ENORMOUS junction, lit from above through the garbage.
 ~
 ~
 0 -1 7030
 D1
-East.  You can just make out a triple junction leading north and east.
+The drain goes on to another junction.
 ~
 ~
 0 -1 7044
 D3
-West.  You can just make out a triple junction leading north and west.
+The drain goes on to a very quiet junction.
 ~
 ~
 0 -1 7018
+E
+boots boot laces~
+   They are all left boots.  The keepers must have gone home hopping.  The
+one at the end is a child's boot, and it is tied on with a bow, much more
+carefully than the rest.
+~
 S
 #7034
-A Bend In The Sewer Pipe~
-   You can look in two directions where the pipe leads: south and west.
+The Chalk Cat's Bend~
+   There is a chalk drawing of a cat in the corner of this bend, and it is
+much better than it needs to be.  The drain leads south and west.
 ~
 70 9 0 0 0 2
 D2
-To the south you can see another bend leading west.
+The drain bends again, to the west.
 ~
 ~
 0 -1 7035
 D3
-West.  You can just make out a triple junction leading north and west.
+A junction with worn bricks.
 ~
 ~
 0 -1 7028
+E
+cat drawing chalk~
+   It is sitting with its paws together, watching a hole at the bottom of the
+wall.  Somebody has given it a chalk saucer.  The milk in it has been drawn
+half full, and then, later, half empty.
+~
 S
 #7035
-The Sewer Pipe Bend~
-   You can look in two different directions where the pipe goes: west and
-north.
+The Mushroom Bend~
+   A gutter runs along this bend, and small gray mushrooms grow beside it in
+a very straight line.  The drain leads north and west.
 ~
 70 9 0 0 0 2
 D0
-North.  You see another bend leading west.
+Another bend.  There is a cat, but it isn't moving.
 ~
 ~
 0 -1 7034
 D3
-You can see another junction although this one is a triple one with pipes
-going south and west.
+A huge junction.  There are turnips in it.
 ~
 ~
 0 -1 7029
+E
+mushrooms mushroom gutter~
+   You count thirteen of them.  The biggest one has a door.  No, it's a
+stain.  It is a stain with a very small doormat.
+~
 S
 #7036
 The Pit~
-   You stand in a section of a pipe that leads to a dead end.  In the floor
-there is a pit leading down.  There are bars set in the side of the pit
-wall functioning as a ladder.
+   The pipe stops here, at a round pit with bars down one side for a ladder.
+A bell is fixed to the wall at the edge, and there is a rope on it.  The hall
+under the dump is back to the west.
 ~
 70 9 0 0 0 5
 D3
-West.  You can see a dimly lit quadruple junction with an exit up.
+The big hall under the dump, with its ladder.
 ~
 ~
 0 -1 7030
 D5
-Down the pit it is so utterly dark that you can't see a thing.
+The pit is so dark that you can't see a thing.  Bars lead down.
 ~
 ~
 0 -1 7122
+E
+bell rope~
+   'RING IF YOU COME BACK UP', says a card.  The rope is black from use.  The
+card has another line, in smaller writing: 'Please STOP ringing if you have
+already been buried.'
+~
+E
+bars bar ladder~
+   They are set into the side of the pit, and they hold.
+~
 S
 #7037
 The Round Room~
-   As you enter the room it starts rotating - at first slowly, then faster
-and faster - You get totally confused as to where up and down is, but
-you are certain that the doorway is in the opposite direction of what
-it was when you entered.  It now leads east.  There is only this one
+   As you enter, the room starts to turn, slowly at first, then faster and
+faster, until you can't tell where up and down are.  When it stops, the
+doorway is on the other side, and now it leads east.  There is only this one
 exit.
 ~
 70 9 0 0 0 1
 D1
-You can just make out a smaller room with a chair.
+A small room with a chair in it.
 ~
 ~
 0 -1 7050
+E
+room floor walls wall web webs~
+   The spiders in here have spun their webs in spirals, and they don't look
+as if they mind.  A brass handle on the wall is labeled 'FASTER'. It has come
+off.
+~
 S
 #7038
-The Three Way Junction~
-   You are standing in a junction of pipes that lead west, east and south.
+The Keepers' Junction~
+   A lantern hook and a time clock mark this junction as the place where the
+keepers of the drains came to work.  To the east is their guardroom, and to
+the south is a store room.  The drain leads west.
 ~
 70 9 0 0 0 1
 D1
-East.  You can make out a dimly lit Guard Room.
+A dimly lit guardroom.
 ~
 ~
 0 -1 7045
 D2
-To the south you can see what looks like a store room.
+A small store room, with a torch in it.
 ~
 ~
 0 -1 7039
 D3
-West.  You see another junction similar to this one leading north and south.
+A boring junction.
 ~
 ~
 0 -1 7025
+E
+clock hook card cards time~
+   Six cards stand in the rack.  Five were stamped OUT on the same evening,
+years and years ago.  Wren's card is stamped IN every morning, right up to
+today.
+~
 S
 #7039
 The Sewer Store Room~
-   You stand in a small room lit by a single torch set in the wall.  The only
-way out of here is to the north.
+   Shovels, buckets and coils of rope hang in rows in this little store room,
+by the light of a single torch.  Cobwebs hang in rows too.  The only way out
+is to the north.
 ~
 70 8 0 0 0 1
 D0
-To the north you see a pipe junction.
+The junction where the keepers came to work.
 ~
 ~
 0 -1 7038
+E
+shovels shovel buckets bucket rope tools~
+   Each hook has a name on it, and everything is where it belongs.  The
+smallest bucket is wet.
+~
+E
+cobwebs web webs~
+   The spiders have copied the ropes.  You can see three good knots, and one
+that needs work.
+~
 S
 #7041
 The Shaft~
-   You are standing by the edge of a deep, dark shaft leading down.  A single
-ladder is your tool to work your way down if you so wish.  The sewer pipe
-leads south from here.
+   The drain ends at a deep shaft, with a single ladder going down into it.
+A small bat hangs from the top rung like a glove that somebody has lost.  The
+drain leads back to the south.
 ~
 70 9 0 0 0 1
 D2
-To the south you can see the pipe leading further south into darkness.
+The drain runs back under some faint daylight.
 ~
 ~
 0 -1 7043
 D5
-Down and utter darkness.  There is absolutely nothing to be seen in that
-direction.
+Down is utter darkness.  The air that comes up is cold, and it smells of
+nothing at all.
 ~
 ~
 0 -1 7123
 E
-ladder~
-   Firmly set into the wall of the shaft it is impossible to even move, in your
-estimate.
+ladder rung~
+   It is set so firmly into the wall that you couldn't even shake it.  'THIS
+WAY TO THE EDGE', somebody has scratched on the side.  'BRING A FRIEND. LEAVE
+A NOTE.'
 ~
 S
 #7043
-The Sewer Entrance~
-   You stand in the middle of a pipe that leads from north to south.  Above
-you an air shaft leads up into sunlight.  It seems totally impossible to go
-up that way.
+The Thieves' Landing~
+   Daylight falls down a long shaft and makes a bright circle on the floor.
+Nobody could climb up it.  The walls are covered in tally marks, because this
+is where the thieves of Midgaard land when they have to leave in a hurry.
+The drain runs north and south.
 ~
 70 9 0 0 0 1
 D0
-To the north you can just make out a huge shaft leading down.
+You can just make out a huge shaft going down.
 ~
 ~
 0 -1 7041
 D2
-To the south you can see a triple junction leading west and east.
+The drain leads to a junction.
 ~
 ~
 0 -1 7044
+E
+marks tally walls wall shaft~
+   Each mark is one good escape.  Below them is a mattress, or what is left
+of it, and a jar with a slot in the lid: 'MATTRESS FUND.' It is empty.  They
+are thieves.
+~
 S
 #7044
-The Junction Going Three Ways~
-   You are in a passageway in the pipes of the sewer system leading north,
-east and west.
+The Game Table Junction~
+   A stone table stands in the middle of this junction, with a board for some
+game scratched into the top and bits of colored glass for the pieces.  The
+drains lead north, east and west.
 ~
 70 9 0 0 0 1
 D0
-You see a sewer pipe leading north.
+The drain leads towards a patch of daylight.
 ~
 ~
 0 -1 7043
 D1
+The drain leads to another junction.
 ~
 ~
 0 -1 7049
 D3
-West.  You see another junction very similar to this one that leads north
-and west.
+A junction with boots hanging from the ceiling.
 ~
 ~
 0 -1 7031
+E
+table board glass pieces game~
+   It is white's turn, and it has been for a long time.  While you look, a
+piece of white glass moves one square, all by itself, and stops.  It was a
+bad move.
+~
 S
 #7045
-The Sewer Room~
-   You are standing in a large room with chairs set in the walls.  You have
-the feeling of being watched.  To the south there is an entrance to a
-larger room.  The room is lit by five torches, also set in the walls.  To
-the west there is a doorway leading out to the sewers.
+The Keepers' Guardroom~
+   Stone chairs are set into the walls of the keepers' guardroom, and five
+torches burn over them.  The room is empty, and you still have the feeling
+that you have come in during a meeting.  There is a bigger room to the south,
+and a doorway leads out to the drains in the west.
 ~
 70 8 0 0 0 1
 D2
-You can see an even larger room than this one, filled with light.
+A bright room, with glittering walls.
 ~
 ~
 0 -1 7046
 D3
-To the west you can see the sewers.
+The drains, and a lantern hook.
 ~
 ~
 2 -1 7038
+E
+chairs chair~
+   Six chairs.  Five are thick with dust.  The sixth one is polished, and
+warm.
+~
+E
+torches torch~
+   They have never been changed.  'Whoever is doing that, thank you', says a
+note under the first one, 'but we are getting nervous.'
+~
 S
 #7046
-The Sewer Room~
-   This is a Room with walls that glitters like gold though not quite like
-it. This is strange as it looks as if the glitter lights the whole room.
-It looks very bright.  To the south the floor is covered with yucky water.
-The north leads to a sort of a guard room.
+The Hall Of Lost Rings~
+   The walls glitter like gold, and it takes you a moment to see why.  Every
+ring, earring, buckle and pin that ever went down a sink in Midgaard has been
+polished and set into the plaster.  It lights up the whole room.  The
+guardroom is to the north, and to the south the floor goes down under yucky
+water.
 ~
 70 8 0 0 0 1
 D0
-To the north you can see the guard room.
+The guardroom.
 ~
 ~
 0 -1 7045
 D2
-To the south there is nothing but water and an exit leads east from there.
+Nothing but water, and a door on the far side of it.
 ~
 ~
 0 -1 7047
+E
+walls wall rings ring earrings earring buckles pins glitter gold plaster~
+   They are stuck fast.  There is a tiny label beside every one: 'Mrs.  Hobb,
+Main Street, washing up.'  'Unknown, crying.'  The keepers meant to give them
+all back.  The last label is dated next week.
+~
 S
 #7047
-The Pool In The Sewer~
-   You stand in water to your waist.  To the north is the entrance to this
-room.  A single door leads east.
+The Keepers' Bath~
+   The water comes up to your waist in this sunken bath, where the keepers
+washed at the end of the day.  The tiles are blue, with fishes on them.  The
+way out is up some steps to the north, and there is a door to the east.
 ~
 70 8 0 0 0 1
 D0
-To the north you see the entrance to this room.
+A room with glittering walls.
 ~
 ~
 0 -1 7046
@@ -915,83 +1127,118 @@ You can see an enormous hall through the doorway.
 ~
 door~
 1 -1 7053
+E
+tiles tile fishes fish water~
+   'THIS IS NOT DRINKING WATER' is baked into one of the tiles.  The fishes
+look as though they had tried to say so for years.
+~
 S
 #7048
-The Sewers~
-   You stand in a dead end of the sewer.  The only way out is south.
-You can see a shaft leading up but it looks too difficult to go up
-that way.
+The Recruits' Landing~
+   The drain stops here, at the bottom of a shaft that is too hard to climb.
+The recruits of the Guild of Swordsmen fall down it about once a week, and
+there is a big heap of straw.  The only way out is to the south.
 ~
 70 9 0 0 0 1
 D2
+The drain leads to a junction.
 ~
 ~
 0 -1 7049
+E
+straw heap shaft~
+   There is a sword in it, a helmet and most of a sandwich.  A sign hangs on
+the wall: 'WELL DONE. YOU HAVE FOUND THE WELL. Turn south, then west, west
+and north, and climb the ladder.  Don't tell the captain.'
+~
 S
 #7049
-The Junction~
-   You stand in a junction leading north, west and east.
+The Hat Box Junction~
+   Something small has made a home in the middle of this junction, out of a
+hat box and a lot of chewed paper.  The drains lead north, west and east.
+The one to the east is much darker than it ought to be.
 ~
 70 9 0 0 0 1
 D0
+A dead end, with a heap of straw.
 ~
 ~
 0 -1 7048
 D1
-Darkness has closed in on that part of the sewer system, you can't see
-a thing in that direction.
+Darkness has closed in on that part of the drains, and you can't see a thing.
 ~
 ~
 0 -1 7060
 D3
-West.  You see another junction very similar to this one that leads north
-and west.
+A junction with a stone table.
 ~
 ~
 0 -1 7044
+E
+box hat paper home nest~
+   The paper has been torn from a book of etiquette.  The rat has kept the
+page about wiping your feet, and there is a square of carpet in front of the
+box.
+~
 S
 #7050
-The Small Room~
-   The only thing in this room of interest is a chair, and that appears
-to have been bolted to the rock floor.  A doorway leads south and another
-leads east into darkness.
+The Sitting Down Room~
+   A chair stands in the middle of this little room, bolted to the floor and
+facing the wall.  There is nothing else of interest.  One doorway leads
+south, and another leads east into the dark.
 ~
 70 9 0 0 0 1
 D1
-Utter darkness...
+Utter darkness... and the sound of water.
 ~
 ~
 0 -1 7055
 D2
-You can see a room with a lot of light in it.  You can't make out any details.
+There is a lot of light that way, and you can't make out any details.
 ~
 ~
 0 -1 7051
+E
+chair wall~
+   It is for people who have just been in the round room.  You sit in it
+until the wall stops moving.  Someone has painted a small blue dot at eye
+level, to help.
+~
 S
 #7051
-The Sewer Pipe~
-   You are in what reminds you of a foul sewer, as if you liked being here!
-You can see two exits leading either north or south.
+The White Pipe~
+   You can hear your own steps coming back to you from a big place to the
+south.  The bricks here are glazed white, like in a kitchen, and in the
+middle of each one is the stamp of the keepers: a drain, a star and a peg for
+the nose.  The pipe leads north and south.
 ~
 70 8 0 0 0 1
 D0
+A small room with a chair in it.
 ~
 ~
 0 -1 7050
 D2
-To the south you can see a strange light flowing from there.
+A strange light is flowing from there.
 ~
 ~
 0 -1 7052
+E
+bricks brick stamp~
+   'WHATEVER GOES DOWN', it says around the edge.  The other half is on the
+next brick: 'STAYS DOWN.' A long crack runs right through the second one.
+~
 S
 #7052
 The Grand Sewer~
-   You are in a grand sewer pipe.  This stretches toward the south.  It is
-large indeed!  A doorway leads to the east from here.
+   This is the grandest drain in Midgaard, high enough for a coach and
+horses, with pictures painted all along its walls.  A soft light comes from
+nowhere in particular.  It goes on to the south.  There is a small doorway to
+the north, and a dark one to the east.
 ~
 70 8 0 0 0 1
 D0
-To the north you can see a doorway.
+A white, glazed pipe.
 ~
 ~
 0 -1 7051
@@ -1001,399 +1248,487 @@ You can't see anything in that darkness.
 ~
 0 -1 7056
 D2
-In the south end of the pipe the "floor" is completely covered with water.
+In the south end of the pipe the 'floor' is completely covered with water.
 ~
 ~
 0 -1 7053
+E
+pictures picture walls paintings~
+   They show the whole journey: a cup breaks, a broom sweeps, rain falls, a
+river of small lost things runs under the city, over a ledge, and down.  In
+the last picture there is only the dark, painted with great tenderness.  'AND
+THAT IS THAT', it says.
+~
+E
+light~
+   In the corner of the last picture is a white spot.  It isn't paint, and
+it's getting bigger.
+~
 S
 #7053
 The South End Of The Grand Pipe~
-   You stand in water to your knees.  A doorway leads west from here.  The
-pipe stretches north.
+   You stand in water to your knees, at the low end of the grand pipe.  Paper
+boats have collected here, a whole fleet of them, turning round and round and
+unable to leave.  There is a door to the west, and the pipe goes up to the
+north.
 ~
 70 8 0 0 0 1
 D0
-You see a lot of pictures decorating the walls.
+The grand pipe, with pictures all along the walls.
 ~
 ~
 0 -1 7052
 D3
+A door, with blue tiles around it.
 ~
 door~
 1 -1 7047
+E
+boats boat paper fleet~
+   They come from the gutters on Main Street, on rainy days.  The paper ought
+to have gone soft in a minute or two.  You find one that is dated forty years
+ago.
+~
 S
 #7055
-The Edge Of The Water Sewer~
-   You stand in a room where half of the floor is covered in water.  The
-water leads east and a doorway leads west.
+The Keepers' Landing~
+   The floor slopes down into the water here, halfway across the room, like a
+beach with no sea.  A keeper's boat was tied up at the wall once, and the
+rope is still there.  The water leads east, and there is a doorway to the
+west.
 ~
 70 9 0 0 0 3
 D1
-You can hardly make out much more than that the next place is in a pipe
-with more water.
+A flooded pipe.  You can hardly make out more than that.
 ~
 ~
 0 -1 7061
 D3
+A small room with a chair in it.
 ~
 ~
 0 -1 7050
 E
+rope boat~
+   It hasn't been cut.  It has been untied and then neatly coiled up, the way
+you do when you don't plan to use it again.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It looks dark and murky, and it smells foul.  It is moving, very slowly,
+the wrong way.
 ~
 S
 #7056
 The Dark Hallway~
-   You can't see much of this, even with a light.  The hallway goes into a
-passageway to the south.  A doorway leads west.
+   It is so dark here that the light seems to stop at your elbow.  An arrow
+made of white pebbles is set into the floor, so that you can feel it through
+your boots.  It points south.  There is a bright doorway to the west.
 ~
 70 9 0 0 0 1
 D2
-You can see nothing at all because it is completely dark in that direction.
+It is completely dark that way.
 ~
 ~
 0 -1 7057
 D3
-You see a lot of light, bright as daylight, but nothing of interest.
+There is a lot of light, bright as day, and the smell of wet paint.
 ~
 ~
 0 -1 7052
+E
+arrow pebbles floor~
+   This was for keepers whose lamps had gone out.  The pebbles spell 'KEEP
+GOING' in letters as long as your foot.
+~
 S
 #7057
 The Dark Passageway~
-   You can't see anything but the ground where you put your feet.  The
-passageway seems to continue south and north.
+   You can only see the ground where you put your feet.  The pebbles in the
+floor feel like a row of small waves here.  The passage goes on to the north
+and south.
 ~
 70 9 0 0 0 1
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on.  It gets no lighter.
 ~
 ~
 0 -1 7056
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on.  It gets no lighter.
 ~
 ~
 0 -1 7058
+E
+pebbles floor ground waves~
+   You work it out with your toes: 'YOU ARE DOING VERY WELL.'
+~
 S
 #7058
 The Dark Passageway~
-   You can't see anything but the ground where you put your feet.  The
-passageway seems to continue south and north.
+   You can only see the ground where you put your feet.  It is so quiet that
+you can hear a drop of water make up its mind.  The passage goes on to the
+north and south.
 ~
 70 9 0 0 0 1
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on through the dark.
 ~
 ~
 0 -1 7057
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on through the dark.
 ~
 ~
 0 -1 7059
+E
+pebbles floor ground~
+   'HALFWAY', say the pebbles.  Behind that, in smaller ones, somebody has
+added, 'TO WHERE?'
+~
 S
 #7059
 The Dark Passageway~
-   You can't see anything but the ground where you put your feet.  The
-passageway seems to continue south and north.
+   You can only see the ground where you put your feet, and there is a dent
+in it here, just the size of somebody sitting down.  The passage goes on to
+the north and south.  You think that you can smell water.
 ~
 70 9 0 0 0 1
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on through the dark.
 ~
 ~
 0 -1 7058
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The passage goes on.  Something is trickling there.
 ~
 ~
 0 -1 7060
+E
+dent ground floor pebbles~
+   One of the keepers used to sit here with his lamp out, because he liked
+it.  The pebbles say, 'IT ISN'T BAD, THE DARK. IT IS ONLY WHERE THE DAY
+GOES.' Nobody has sat here lately.  There is too much light in the water.
+~
 S
 #7060
 The Dark Passageway~
-   You can't see anything but the ground where you put your feet.
-The passageway seems to continue west and north.  To the east there
-is water covering the floor and that leads through an arched entry
-to a watery sewer.
+   The dark passage turns a corner here.  To the west you can make out a
+junction, and to the north there is nothing to make out at all.  To the east,
+an arch leads into a pipe that is full of water.
 ~
 70 9 0 0 0 1
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+Darkness, with a floor in it.
 ~
 ~
 0 -1 7059
 D1
-You can't see anything in that direction and your light isn't enough to light
-that far.
+A flooded pipe, under an arch.
 ~
 ~
 0 -1 7068
 D3
-You can just make out a triple junction leading north and west.
+You can just make out a junction, and a hat box.
 ~
 ~
 0 -1 7049
 E
-water~
-   It looks dark and murky, and emanates a foul stench.
+water arch~
+   It looks dark and murky, and it smells foul.  Under the arch the drops are
+falling into it without making any rings.
 ~
 S
 #7061
-The Watery Sewer Bend~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to bend and lead south and west.
+The Flooded Bend~
+   You wade through water up to your hips.  A tide mark runs along the wall
+at the height of your chin, and there is a hand print just above it.  The
+pipe bends here, and leads south and west.
 ~
 70 9 0 0 0 5
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+More water.  It is very still.
 ~
 ~
 0 -1 7062
 D3
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The floor comes up out of the water there.
 ~
 ~
 0 -1 7055
 E
+mark hand print wall~
+   It is a keeper's hand, with a glove on.  He was measuring.  'HIGHER
+AGAIN', it says next to it.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.  It is also a bit warmer than it
+ought to be.
 ~
 S
 #7062
-The Watery Sewer~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead south and north.
+The Umbrella Pipe~
+   Umbrellas float in the water here, open and upside down, like a flock of
+black swans.  Every one of them was left behind somewhere.  The flooded pipe
+leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe bends away to the west.
 ~
 ~
 0 -1 7061
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on, with something pale on the ceiling.
 ~
 ~
 0 -1 7063
 E
+umbrellas umbrella~
+   They bump softly against your hips.  In one of them a family of beetles is
+taking a trip.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.  It smells of rain, too, from a
+long time ago.
 ~
 S
 #7063
-The Watery Sewer~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead south and north.
+The Pipe Of Pale Ripples~
+   Pale ripples run over the ceiling here, the way they do under a bridge on
+a sunny day.  There isn't any sun.  The light is coming from somewhere below
+you, through the water.  The flooded pipe leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on, among some floating umbrellas.
 ~
 ~
 0 -1 7062
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on to a junction.
 ~
 ~
 0 -1 7064
 E
+ripples ripple light ceiling~
+   You hold your hand in the way, and it doesn't make a shadow.  You take it
+back, and count the fingers.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark, and it smells foul, and far down in it there is a thread of
+white.
 ~
 S
 #7064
 The Watery Sewer Junction~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead into a junction going south, north and east.
+   The current pulls at your legs from both sides at this junction, and can't
+agree on anything.  To the east the water goes over some kind of edge, and
+you can hear a long fall.  The flooded pipe leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on, and there is a little light in it.
 ~
 ~
 0 -1 7063
 D1
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The water slides out over a ledge.
 ~
 ~
 0 -1 7069
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on.
 ~
 ~
 0 -1 7065
 E
-water~
-   It looks dark and murky, and emanates a foul stench.
+water current~
+   It is dark and murky, and it smells foul.  Half of it is running down to
+the ledge, as it always did.  The other half is coming back.
 ~
 S
 #7065
-The Watery Sewer~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead south and north.
+The Green Door~
+   A front door stands in the water here, frame and all, jammed across the
+pipe.  It is green, and it has a brass knocker.  You can squeeze past on
+either side.  The flooded pipe leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on to a junction.
 ~
 ~
 0 -1 7064
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on to a junction.
 ~
 ~
 0 -1 7066
 E
+door knocker frame~
+   It is number nine.  You knock, to be polite.  After a moment something on
+the other side of the door, where there is only water, knocks back.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.  A doormat floats past.  It says
+WELCOME BACK.
 ~
 S
 #7066
 The Watery Sewer Junction~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead into a junction that goes north, south and east.
+   Water from three sides runs together at this junction.  A lifebelt hangs
+on the wall over the opening to the east, where the drain goes out over a
+ledge.  The flooded pipe leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on, and there seems to be a door in it.
 ~
 ~
 0 -1 7065
 D1
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The water slides out over a ledge.
 ~
 ~
 0 -1 7070
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on.
 ~
 ~
 0 -1 7067
 E
+lifebelt belt~
+   'PROPERTY OF THE KEEPERS. PLEASE USE.' There is a rope on it that is as
+thick as your thumb and forty feet long.  Next to it is a note of how deep it
+is: 'More.'
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.
 ~
 S
 #7067
-The Watery Sewer~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to lead south and north.
+The Pipe Of Hats~
+   Hats drift down the pipe in single file: tall ones, straw ones, one with a
+cherry on it.  They must have blown off on the bridge.  The flooded pipe
+leads north and south.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on to a junction.
 ~
 ~
 0 -1 7066
 D2
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe bends away to the west.
 ~
 ~
 0 -1 7068
 E
+hats hat cherry~
+   The one with the cherry goes by.  A minute later it goes by again.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.
 ~
 S
 #7068
-The Watery Sewer Bend~
-   You can't see anything but the water you're in up to your hips.  The sewer
-seems to bend and lead west and north.
+The Bend Of Rings~
+   The flooded pipe bends here, under a row of iron rings.  The keepers hung
+on to those when the spring floods came.  The water is up to your hips.  The
+pipe leads north, and there is an arch to the west.
 ~
 70 9 0 0 0 5
 D0
-You can't see anything in that direction and your light isn't enough to light
-that far.
+The pipe goes on.  Something with a cherry on it is floating there.
 ~
 ~
 0 -1 7067
 D3
-You can't see anything in that direction and your light isn't enough to light
-that far.
+An arch, and a dry floor behind it.
 ~
 ~
 0 -1 7060
 E
+rings ring iron~
+   They are worn thin on the inside.  One of them has a scrap of paper tied
+to it: 'Hold on', it says, and it is hard to know how it is meant.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It is dark and murky, and it smells foul.
 ~
 S
 #7069
 A Ledge By A Dark Pool~
-   You can't see much here but the echo tells you that there is quite a drop
-down.  You can just make out a huge dark pool out there in the darkness,
-mostly because of the trickling of water.  The water from the sewer actually
-washes over this ledge and makes it quite slippery.  From here it drops,
-like a waterfall, into the pool far down.
+   The drains of Midgaard end here.  The water slides over the edge of a
+slippery ledge and falls, for a long time, into a huge black pool.  You can't
+see the other side.  Deep down in the pool, no bigger than a coin, there is a
+pale light.  The ledge goes on to the south, and the pipe is to the west.
 ~
 70 9 0 0 0 5
 D2
-You can't see a thing.  It is too dark.
+The ledge goes on along the drop.
 ~
 ~
 0 -1 7070
 D3
-You can't see a thing.  It is too dark.
+The flooded pipe that you came out of.
 ~
 ~
 0 -1 7064
 E
-water~
-   It looks dark and murky, and emanates a foul stench.
+light pool coin~
+   It isn't a reflection.  There is nothing up here for it to reflect.  The
+longer you look, the less it seems to be deep in the water, and the more it
+seems to be looking up.
+~
+E
+water waterfall~
+   Down it goes: soup, straw, rain, a glove.  You watch the glove fall all
+the way into the dark.  After a while it comes floating back up through the
+spray, and settles on the ledge beside you.
 ~
 S
 #7070
 A Ledge By A Dark Pool~
-   You can't see much here but the echo tells you that there is quite a drop
-down.  You can just make out a huge dark pool out there in the darkness,
-mostly because of the trickling of water.  The water from the sewer actually
-washes over this ledge and makes it quite slippery.  From here it drops,
-like a waterfall, into the pool far down.  Under you there is a small fissure
-in the rock.  It seems big enough to contain a few people.
+   Water washes over this ledge and makes every step a small adventure.  It
+drops away in front of you into a huge dark pool, with a pale spot deep down
+in the middle.  Just under the edge there is a crack in the rock, big enough
+for a few people.  The ledge goes on to the north, and a pipe leads back to
+the west.
 ~
 70 9 0 0 0 5
 D0
-You can't see a thing.  It is too dark.
+The ledge goes on along the drop.
 ~
 ~
 0 -1 7069
 D3
-You can't see a thing.  It is too dark.
+A flooded pipe.
 ~
 ~
 0 -1 7066
 D5
+A dry crack in the rock, just under the ledge.
 ~
 ~
 0 -1 7000
 E
+light pool spot~
+   It is very white, and it doesn't flicker.  All around it, small dark
+shapes are drifting slowly upwards.
+~
+E
 water~
-   It looks dark and murky, and emanates a foul stench.
+   It looks dark and murky, and it smells foul, right up to the edge.  When
+it has fallen a little way, it doesn't smell any more.
 ~
 S
 $~

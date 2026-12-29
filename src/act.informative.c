@@ -2821,6 +2821,10 @@ static const struct {
 } former_zone_names[] = {
   { 40, "Mines of Moria" },
   { 41, "Mines of Moria" },
+  { 70, "Sewer, First Level" },
+  { 71, "Second Sewer" },
+  { 72, "Sewer Maze" },
+  { 73, "Tunnels in the Sewer" },
   { 186, "Newbie Zone" },
   { 277, "Shire" }
 };
