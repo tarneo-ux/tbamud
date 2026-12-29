@@ -5681,19 +5681,29 @@ command, and when gaining experience.
 
 Here is our autoroll standard, entering mob level will calculate the following:
       GET_LEVEL(OLC_MOB(d))   = LIMIT(i, 1, 54);
-      GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus, plus 5%
-                       for each level above 30, up to 50% more at level 40      */
+      GET_BONUS(OLC_MOB(d))   = mob_lev*10;          /* hit point bonus         */
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
       GET_SPELL_REDUCTION(OLC_MOB(d)) = 2 for each level above 30, up to 20;
       GET_WEAPON_REDUCTION(OLC_MOB(d)) = 6 for each level above 40, up to 30;
-      GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
-      GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-9             */
+      GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-10       */
+      GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-5             */
       GET_AC(OLC_MOB(d))      = 10+(mob_lev*6+9)/10; /* AC 11 to 43             */
       GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-9  */
       GET_SDD(OLC_MOB(d))     = LIMIT(mob_lev/6,2,5);/* size of damage dice 2-5 */
       GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
       GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
+
+   Above level 30, monsters match the ordinary ones in the high-level zones
+instead.  They give 20% more experience than the formula, keep every ability
+score at 11, and use these numbers:
+
+      Level     31   33   35   37   40   42   44   46   48   50   54
+      HP bonus  535  670  770  940 1245 1310 1500 1665 1825 1950 2190
+      Attack    13   15   15   16   17   18   18   19   20   20   22
+      DamRoll    9   10   11   14   18   22   27   32   38   42   46
+
+   For a boss, raise the hit points and DamRoll from there.
 
 See also: STANDARDS
 #51

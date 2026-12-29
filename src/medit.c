@@ -1253,41 +1253,84 @@ void medit_string_cleanup(struct descriptor_data *d, int terminator)
   }
 }
 
+/* Above level 30, Auto Set Stats copies the ordinary monsters of the zones made
+ * for those levels, not their bosses. No zone has ordinary ones above level 48,
+ * so the last rows carry the same climb on. */
+static const struct {
+  int hit_bonus;  /* added to the hit point dice */
+  int hitroll;
+  int damroll;
+} high_level_stats[] = {
+  {  535, 13,  9 }, /* level 31 */
+  {  580, 13,  9 },
+  {  670, 15, 10 },
+  {  720, 15, 10 },
+  {  770, 15, 11 }, /* level 35 */
+  {  825, 16, 12 },
+  {  940, 16, 14 },
+  { 1005, 16, 15 },
+  { 1065, 17, 16 },
+  { 1245, 17, 18 }, /* level 40 */
+  { 1285, 17, 20 },
+  { 1310, 18, 22 },
+  { 1410, 18, 25 },
+  { 1500, 18, 27 },
+  { 1590, 19, 29 }, /* level 45 */
+  { 1665, 19, 32 },
+  { 1745, 19, 34 },
+  { 1825, 20, 38 },
+  { 1890, 20, 40 },
+  { 1950, 20, 42 }, /* level 50 */
+  { 2010, 21, 43 },
+  { 2070, 21, 44 },
+  { 2130, 21, 45 },
+  { 2190, 22, 46 }  /* level 54 */
+};
+
 void medit_autoroll_stats(struct descriptor_data *d)
 {
-  int mob_lev;
+  int mob_lev, high_lev, score;
 
   mob_lev = GET_LEVEL(OLC_MOB(d));
   mob_lev = GET_LEVEL(OLC_MOB(d)) = LIMIT(mob_lev, 1, LVL_IMPL);
+  /* row of high_level_stats, or below 0 up to level 30 */
+  high_lev = MIN(mob_lev - 31, (int)(sizeof(high_level_stats) / sizeof(high_level_stats[0])) - 1);
 
   GET_MOVE(OLC_MOB(d))    = mob_lev*10;          /* hit point bonus (mobs don't use movement points */
-  if (mob_lev > 30)                              /* 5% more a level, up to 50%, for longer fights */
-    GET_MOVE(OLC_MOB(d))  = mob_lev*10 * (100 + 5*MIN(10, mob_lev - 30)) / 100;
   GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
   GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
 
   GET_NDD(OLC_MOB(d))     = MAX(1, mob_lev/6);   /* number damage dice 1-9  */
   GET_SDD(OLC_MOB(d))     = LIMIT(mob_lev/6, 2, 5); /* size of damage dice 2-5 */
-  GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-9 */
+  GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll (dam bonus) 0-5 */
 
   /* 2% a level above 30, up to 20%: casters win faster than fighters do */
   GET_SPELL_REDUCTION(OLC_MOB(d)) = 2*LIMIT(mob_lev - 30, 0, 10);
   /* 6% a level above 40, up to 30%: by then weapons outgrow the hit points */
   GET_WEAPON_REDUCTION(OLC_MOB(d)) = 6*LIMIT(mob_lev - 40, 0, 5);
 
-  GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
+  GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-10       */
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);
+  if (high_lev >= 0) {
+    GET_MOVE(OLC_MOB(d))    = high_level_stats[high_lev].hit_bonus;
+    GET_HITROLL(OLC_MOB(d)) = high_level_stats[high_lev].hitroll;
+    GET_DAMROLL(OLC_MOB(d)) = high_level_stats[high_lev].damroll;
+    GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*120); /* 20% more for the longer fight */
+  }
   GET_GOLD(OLC_MOB(d))    = (mob_lev*10);
   GET_AC(OLC_MOB(d))      = (10+(mob_lev*6+9)/10)*10; /* AC 11 to 43, in armor points */
 
   /* 'Advanced' stats are only rolled if advanced options are enabled */
   if (CONFIG_MEDIT_ADVANCED) {
-    GET_STR(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18); /* 2/3 level in range 11 to 18 */
-    GET_INT(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_WIS(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_DEX(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_CON(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
-    GET_CHA(OLC_MOB(d))     = LIMIT((mob_lev*2)/3, 11, 18);
+    /* 2/3 level in range 11 to 18. The high zones leave every score at 11, and
+     * more would add to the attack, damage, armor class and saves set above. */
+    score = high_lev >= 0 ? 11 : LIMIT((mob_lev*2)/3, 11, 18);
+    GET_STR(OLC_MOB(d))     = score;
+    GET_INT(OLC_MOB(d))     = score;
+    GET_WIS(OLC_MOB(d))     = score;
+    GET_DEX(OLC_MOB(d))     = score;
+    GET_CON(OLC_MOB(d))     = score;
+    GET_CHA(OLC_MOB(d))     = score;
 
     /* The level already sets a monster's saves, so no bonus on top. */
     GET_SAVE(OLC_MOB(d), SAVING_FORT)   = 0;

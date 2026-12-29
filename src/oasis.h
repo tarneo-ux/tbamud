@@ -62,7 +62,7 @@ void sprint_olc_access(struct char_data *ch, char *buf, size_t buflen);
 #define MAX_CONTAINER_SIZE    10000
 
 #define MAX_MOB_GOLD         100000
-#define MAX_MOB_EXP          150000
+#define MAX_MOB_EXP          400000
 
 /* this is one mud year.. */
 #define MAX_OBJ_TIMER       1071000

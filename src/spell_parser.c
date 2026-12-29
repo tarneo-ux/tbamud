@@ -101,9 +101,9 @@ bool knows_spell(struct char_data *ch, int spellnum)
   return class_knows_spell(ch, spellnum) || race_knows_spell(ch, spellnum);
 }
 
-/* Monsters above level 30 have more hit points for their level, by 5% a level up
- * to level 40 (see medit_autoroll_stats). A magic user has only spells to fight
- * with, so their mana goes further at the same pace. */
+/* Monsters above level 30 have more hit points for their level (see
+ * medit_autoroll_stats). A magic user has only spells to fight with, so their
+ * mana goes further, by 5% a level up to level 40. */
 static int high_mage_cost(struct char_data *ch, int cost)
 {
   if (IS_NPC(ch) || !IS_MAGIC_USER(ch) || GET_LEVEL(ch) <= 30)
