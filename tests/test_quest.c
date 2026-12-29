@@ -1398,6 +1398,23 @@ static void test_monsters_can_shrug_off_spell_damage(void)
   TEST_ASSERT_NULL(strstr(debug_text, "reduced by"));
 }
 
+static void test_tough_hides_stop_blows_but_not_spells(void)
+{
+  struct char_data *player = sturdy_player();
+  struct char_data *mob = earthquake_target(GUARD, 30000);
+
+  mob->mob_specials.weapon_reduction = 30;
+  TEST_ASSERT_EQUAL_INT(70, damage(player, mob, 100, TYPE_SLASH));
+  TEST_ASSERT_EQUAL_INT(70, damage(player, mob, 100, TYPE_BLUDGEON));
+  TEST_ASSERT_EQUAL_INT(35, damage(player, mob, 50, SKILL_KICK));
+  TEST_ASSERT_EQUAL_INT(1, damage(player, mob, 1, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(50, damage(player, mob, 50, SPELL_HARM));
+  TEST_ASSERT_EQUAL_INT(50, damage(player, mob, 50, SKILL_TURN_UNDEAD));
+
+  mob->mob_specials.weapon_reduction = 0;
+  TEST_ASSERT_EQUAL_INT(100, damage(player, mob, 100, TYPE_SLASH));
+}
+
 static void test_shield_takes_damage_before_hit_points(void)
 {
   struct char_data *player = sturdy_player();
@@ -3009,7 +3026,7 @@ static void test_a_landed_blow_is_answered(void)
 {
   static const struct { int spell, least, most; } cases[] = {
     { SPELL_FIRE_SHIELD, 11, 16 }, { SPELL_ICE_SHIELD, 11, 16 },
-    { SPELL_STORM_SHIELD, 11, 16 }, { SPELL_SPIRIT_GUARDIANS, 6, 13 }
+    { SPELL_STORM_SHIELD, 11, 16 }, { SPELL_SPIRIT_GUARDIANS, 11, 18 }
   };
   size_t c;
   int i, before, hurt, landed;
@@ -5683,6 +5700,7 @@ int main(void)
   RUN_TEST(test_debug_mode_shows_the_save_against_a_spell);
   RUN_TEST(test_mage_spells_grow_above_level_30);
   RUN_TEST(test_monsters_can_shrug_off_spell_damage);
+  RUN_TEST(test_tough_hides_stop_blows_but_not_spells);
   RUN_TEST(test_shield_takes_damage_before_hit_points);
   RUN_TEST(test_debug_mode_numbers_the_hits_of_a_multitarget_spell);
   RUN_TEST(test_a_spell_attack_is_rolled_and_shown);

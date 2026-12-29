@@ -501,6 +501,14 @@ struct affected_type *armor_affect(struct char_data *ch)
   return NULL;
 }
 
+/* Whether the spirits that guard ch hit harder, and stay beside a sanctuary. */
+#define GREATER_GUARDIANS_LEVEL  41
+
+bool greater_guardians(struct char_data *ch)
+{
+  return GET_LEVEL(ch) >= GREATER_GUARDIANS_LEVEL;
+}
+
 /* How many missiles a magic missile cast at the given level fires: two, and one
  * more at levels 6, 11, 16 and 21. */
 int magic_missile_count(int level)
@@ -1315,12 +1323,15 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       send_to_char(ch, "The spirits will only guard the one who calls them.\r\n");
       return;
     }
-    /* Nobody has guardians and a sanctuary at once. One from an item stays. */
-    affect_from_char(victim, SPELL_SANCTUARY);
-    affect_from_char(victim, SPELL_GREATER_SANCTUARY);
-    if (AFF_FLAGGED(victim, AFF_SANCTUARY)) {
-      send_to_char(ch, "The spirits cannot reach you through your sanctuary.\r\n");
-      return;
+    /* Nobody below level 41 has guardians and a sanctuary at once. One from an
+     * item stays. */
+    if (!greater_guardians(victim)) {
+      affect_from_char(victim, SPELL_SANCTUARY);
+      affect_from_char(victim, SPELL_GREATER_SANCTUARY);
+      if (AFF_FLAGGED(victim, AFF_SANCTUARY)) {
+        send_to_char(ch, "The spirits cannot reach you through your sanctuary.\r\n");
+        return;
+      }
     }
     marker = TRUE;
     af[0].duration = 4;
@@ -1337,7 +1348,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     }
     if (spellnum == SPELL_GREATER_SANCTUARY)
       affect_from_char(victim, SPELL_SANCTUARY);
-    if (affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS)) {
+    if (affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS) && !greater_guardians(victim)) {
       affect_from_char(victim, SPELL_SPIRIT_GUARDIANS);
       send_to_char(victim, "Your spirit guardians make way for the sanctuary.\r\n");
     }

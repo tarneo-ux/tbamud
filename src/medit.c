@@ -482,6 +482,7 @@ static void medit_disp_menu(struct descriptor_data *d)
 	  "%sB%s) AFF Flags : %s%s\r\n"
 	  "%sC%s) Dam. Type : %s%s\r\n"
 	  "%sD%s) Spell red.: %s%d%%\r\n"
+	  "%sE%s) Weap. red.: %s%d%%\r\n"
           "%sS%s) Script    : %s%s\r\n"
           "%sW%s) Copy mob\r\n"
 	  "%sX%s) Delete mob\r\n"
@@ -496,6 +497,7 @@ static void medit_disp_menu(struct descriptor_data *d)
 	  grn, nrm, cyn, flag2,
 	  grn, nrm, yel, damage_types[(int)GET_DAMAGE_TYPE(mob)],
 	  grn, nrm, yel, GET_SPELL_REDUCTION(mob),
+	  grn, nrm, yel, GET_WEAPON_REDUCTION(mob),
           grn, nrm, cyn, OLC_SCRIPT(d) ?"Set.":"Not Set.",
           grn, nrm,
 	  grn, nrm,
@@ -760,6 +762,11 @@ void medit_parse(struct descriptor_data *d, char *arg)
     case 'D':
       OLC_MODE(d) = MEDIT_SPELL_REDUCTION;
       write_to_output(d, "Percent taken off spell damage (0-%d) : ", MAX_SPELL_REDUCTION);
+      return;
+    case 'e':
+    case 'E':
+      OLC_MODE(d) = MEDIT_WEAPON_REDUCTION;
+      write_to_output(d, "Percent taken off weapon and skill damage (0-%d) : ", MAX_WEAPON_REDUCTION);
       return;
     case 'w':
     case 'W':
@@ -1161,6 +1168,10 @@ void medit_parse(struct descriptor_data *d, char *arg)
     GET_SPELL_REDUCTION(OLC_MOB(d)) = LIMIT(i, 0, MAX_SPELL_REDUCTION);
     break;
 
+  case MEDIT_WEAPON_REDUCTION:
+    GET_WEAPON_REDUCTION(OLC_MOB(d)) = LIMIT(i, 0, MAX_WEAPON_REDUCTION);
+    break;
+
   case MEDIT_LEVEL:
     GET_LEVEL(OLC_MOB(d)) = LIMIT(i, 1, LVL_IMPL);
     OLC_VAL(d) = TRUE;
@@ -1261,6 +1272,8 @@ void medit_autoroll_stats(struct descriptor_data *d)
 
   /* 2% a level above 30, up to 20%: casters win faster than fighters do */
   GET_SPELL_REDUCTION(OLC_MOB(d)) = 2*LIMIT(mob_lev - 30, 0, 10);
+  /* 6% a level above 40, up to 30%: by then weapons outgrow the hit points */
+  GET_WEAPON_REDUCTION(OLC_MOB(d)) = 6*LIMIT(mob_lev - 40, 0, 5);
 
   GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
   GET_EXP(OLC_MOB(d))     = (mob_lev*mob_lev*100);

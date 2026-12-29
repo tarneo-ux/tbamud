@@ -11,6 +11,7 @@ and tear your soul apart.
 430 221880
 8 8 1
 SpellReduction: 20
+WeaponReduction: 18
 E
 #28201
 balrog winged elder~
@@ -24,6 +25,7 @@ The Elder Balrog is here...gnawing happily on your body.
 450 243000
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28202
 balrog winged grand~
@@ -37,6 +39,7 @@ The Grand High Balrog is here, kicking your ass.
 450 243000
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28204
 slave human chained~
@@ -50,6 +53,7 @@ A human slave is chained to the wall here.
 430 221880
 8 8 1
 SpellReduction: 20
+WeaponReduction: 18
 E
 #28205
 kerjim lord evil~
@@ -64,6 +68,7 @@ eyes glow as red as blood.  He looks very angry.
 460 253920
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28206
 lilith~
@@ -78,6 +83,7 @@ shoulders, adorned with precious jewelry from all over the cosmos.
 460 253920
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28207
 undead zombie~
@@ -91,5 +97,6 @@ The Undead Corpse is here, attempting to persuade you to join the living dead
 440 232320
 8 8 0
 SpellReduction: 20
+WeaponReduction: 24
 E
 $

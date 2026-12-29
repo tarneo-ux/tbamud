@@ -799,6 +799,18 @@ int resisted_damage(struct char_data *victim, int dam, int damage_type)
   return dam >= 2 && resists_damage(victim, damage_type) ? dam / 2 : dam;
 }
 
+/* The damage left after a monster's tough hide has stopped its part of a weapon
+ * or a fighting skill, down to 1 at the least. Turning undead is no blow. */
+static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktype)
+{
+  bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD;
+
+  if (dam < 2 || !IS_NPC(victim) || !(IS_WEAPON(attacktype) || skill))
+    return dam;
+
+  return MAX(1, dam - dam * victim->mob_specials.weapon_reduction / 100);
+}
+
 static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
 {
   long local_gold = 0, happy_gold = 0;
@@ -895,6 +907,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     dam = MAX(1, dam * (100 - sanctuary_percent(victim)) / 100);
 
   dam = resisted_damage(victim, dam, damage_type);
+  dam = reduce_weapon_damage(victim, dam, attacktype);
 
   /* Spells and skills stop at 100. Weapon hits do not, so that the limit never
    * cuts a critical hit short, and neither does an execution. */
@@ -1402,10 +1415,10 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
     }
   }
 
-  /* The guardians hold back while something worn gives a sanctuary. */
+  /* Lesser guardians hold back while something worn gives a sanctuary. */
   if (can_answer(victim, attacker) && affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS) &&
-      !AFF_FLAGGED(victim, AFF_SANCTUARY))
-    damage(victim, attacker, dice(1, 8) + level / 10, SPELL_SPIRIT_GUARDIANS);
+      (greater_guardians(victim) || !AFF_FLAGGED(victim, AFF_SANCTUARY)))
+    damage(victim, attacker, dice(1, 8) + level / (greater_guardians(victim) ? 5 : 10), SPELL_SPIRIT_GUARDIANS);
 }
 
 static void attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
