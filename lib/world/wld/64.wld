@@ -1,128 +1,171 @@
 #6400
 A Mountain Trail~
-   This trail leads up, up, up into the mountains.  You
-hope you don't fall down, because that would hurt, hurt,
-hurt!  The trail continues to the east, and you can go
-back down to the small hidden valley to the west.
+   This trail goes up, up, up into the mountains.  You hope you don't fall
+down, because that would hurt, hurt, hurt!  An army came this way once, and
+it has left a signpost.  The trail goes on to the east, and the small hidden
+valley is back down to the west.
 ~
 64 0 0 0 0 5
 D1
+The trail goes up.
 ~
 ~
 0 -1 6401
 D3
+The hidden valley, and a great many bushes.
 ~
 ~
 0 -1 4078
+E
+signpost sign post~
+   'TO THE WAR', it says, with an arrow pointing up.  Under that, in tired
+letters, somebody has cut, 'Four more miles.  Bring socks.'
+~
 S
 #6401
 A Mountain Trail~
-   You're really high up now.  You can keep going even
-farther up into the mountains to the east, or go back
+   You are really high up now, and there is a bit of wall to sit on.
+Hundreds of soldiers have scratched their names on it.  The trail goes higher
+into the mountains to the east, and back down to the west.
+~
+64 0 0 0 0 5
+D1
+The trail goes up into some wisps of cloud.
+~
+~
+0 -1 6402
+D3
+The trail goes down.  It looks much steeper from this end.
+~
+~
+0 -1 6400
+E
+wall names name~
+   They are the names of five different armies, all mixed up together.  They
+seem to have got along very well.  'Home by harvest', somebody has written
+behind his.  You look for the names on the way down, on the other side of the
+wall.  There aren't any.
+~
+S
+#6402
+A Mountain Trail~
+   Wisps of cloud drift around you, and your ears pop.  The top of the
+mountain is ahead of you to the east, and from the way the other peaks stand
+around in a ring there must be a big valley behind it.  The trail leads back
 down to the west.
 ~
 64 0 0 0 0 5
 D1
-~
-~
-0 -1 6402
-D3
-~
-~
-0 -1 6400
-S
-#6402
-A Mountain Trail~
-   Wispy clouds are beginning to surround you now, and
-your ears pop due to the altitude.  To the east, you see
-the summit of the mountain, and from the way the nearby
-mountains are arranged behind it, you believe you're
-on your way to a big valley.  You can also go down
-to the west.
-~
-64 0 0 0 0 5
-D1
+The trail reaches a gap just below the peak.
 ~
 ~
 0 -1 6403
 D3
+The trail leads down out of the clouds.
 ~
 ~
 0 -1 6401
+E
+clouds cloud wisps peaks ring~
+   The peaks all lean outwards a little, like people around a table when
+somebody has spilled something hot.
+~
 S
 #6403
-Near The Mountain's Peak~
-   The peak of this mountain is another couple hundred
-feet above you, but here is where the trail leads down
-into the valley...  What an odd valley!
-   The valley seems to have been filled up by a hundreds
-of feet of lava many years ago.  It gives the valley an
-odd, 'flat' look and darkish ground.  The path leads
-down east into the valley, and west back to civilization.
+The Kings' Gap~
+   The peak is still a couple of hundred feet above you, but the trail goes
+no higher.  It slips through a gap and down into the valley... What an odd
+valley!  It is as flat as a plate and nearly black, as if somebody had poured
+it.  The trail leads down to the east, and back to civilization in the west.
 ~
 64 0 0 0 0 5
 D1
+The trail leads down into the valley.
 ~
 ~
 0 -1 6404
 D3
+The trail leads down the mountain, and home.
 ~
 ~
 0 -1 6402
+E
+valley plate~
+   Somebody HAS poured it.  It is lava, hundreds of feet deep, and it has
+set.  You can still see a ripple, going out from the middle.
+~
+E
+gap banner pole~
+   There is a hole for a flagpole here.  Five kings must have stood in this
+gap to look down at one tower.  You wonder how long it took them to notice
+that it was getting warm.
+~
 S
 #6404
 The Trail To The Valley~
-   The trail leads down into the valley, where, by judging
-by the height of the trees, the lava had cooled tens
-of decades ago.  Down below you see the path lead into
-the small forest in the valley, and disappear out of
-sight.  East leads into the valley, West back to civilization.
+   The trail winds down towards a small forest in the middle of the black
+valley.  By the height of the trees, the ground must have cooled hundreds of
+years ago.  A last signpost stands beside the trail, burned on one side.  The
+trail leads down to the east, and up to the west.
 ~
 64 0 0 0 0 5
 D1
+The valley floor, flat and dark.
 ~
 ~
 0 -1 6405
 D3
+The trail leads up to a gap below the peak.
 ~
 ~
 0 -1 6403
+E
+signpost sign post~
+   'TO THE WAR' has been crossed out on this one.  'RUN' is what it says now.
+The arrow points to where you came from.
+~
 S
 #6405
-In The Valley~
-   The ground has taken on the texture of dirt on the top,
-but this valley is far too flat and too rocky to disguise
-the catastrophe that happened here so long ago.  Looking
-up to the mountains ringing this area, you notice several
-mountains look as if they had 'exploded', which is strange,
-considering that they are not volcanos.
-   The path leads into the woods to the east, and back up
-the mountain to the west.
+The Flat Valley~
+   You walk over a thin skin of earth, with something flat and hard
+underneath.  The mountains around the valley are all broken open on this
+side, and they weren't even volcanos.  It was done to them.  The trail goes
+into the woods to the east, and up the mountain to the west.
 ~
 64 0 0 0 0 3
 D1
+The trail goes into some silent woods.
 ~
 ~
 0 -1 6406
 D3
+The trail leads up the mountain.
 ~
 ~
 0 -1 6404
+E
+earth ground skin~
+   You scrape some of it away with your boot.  There is black rock under it,
+and in the rock is the print of a boot just like yours, with the toes
+pointing west.
+~
+E
+mountains mountain~
+   Whoever could break a mountain like an egg must have been very powerful,
+or very cross, or a bit of both.
+~
 S
 #6406
 In A Clearing~
-   You come to a small clearing now, after walking for several
-minutes through the silent woods.  An odd block sticks up
-here and there in   the ground... wait a minute.  These
-stones seem a little too regular, and from the circle
-formation and size you could almost swear that they were...
-crenellations?  Could some sort of building been buried
-by the lava here?  A rusty ring sticks out of the earth
-in the center... a trapdoor?  This is almost too good to
-be true!
+   The woods are silent, and in the clearing you see why.  Those stones in a
+circle are the top of a wall, and those stumps are chimneys, and one of them
+is smoking.  There is a whole tower under your feet, buried up to the roof.
+A rusty ring sticks out of the earth in the middle.  The trail leads back to
+the west.
 ~
 64 0 0 0 0 3
 D3
+The trail leads out of the woods.
 ~
 ~
 0 -1 6405
@@ -131,21 +174,39 @@ An ancient trapdoor, grimed with earth and age.
 ~
 trapdoor trap~
 1 -1 6407
+E
+stones stone wall circle~
+   They are battlements.  You are standing where the lookout used to stand,
+and you have the same view as he had, only from a good deal closer.
+~
+E
+chimneys chimney smoke stumps~
+   The smoke smells of soup.  Hot soup, with leeks in it.  You remember that
+this place has been buried for four hundred years, and for a moment you are
+not at all hungry.
+~
+E
+ring trapdoor trap~
+   A small brass plate says, 'A. WICK, MAGE. NO SALESMEN.' Somebody has added
+with a knife point, 'TWO DEMONS RIGHT INSIDE, LEVEL TWELVE. Then it gets
+worse, up to NINETEEN. The soup is lovely.'
+~
 S
 #6407
 A Stairwell~
-   This small room is the top of a stairwell leading down
-deep into the tower.  A small trapdoor overhead leaks
-the light of day around its edges.  To the south is a
-wooden door, preserved through the ages by means
-unknown.  To the west is a short hall.
+   You are at the top of a stairwell that leads down deep into the tower, and
+it has been swept.  There isn't a speck of dust anywhere.  A bit of daylight
+leaks in around the edges of the trapdoor overhead.  There is a wooden door
+to the south and a short hall to the west.
 ~
 64 9 0 0 0 0
 D2
+A wooden door.  It smells of clean sheets.
 ~
 door~
 1 -1 6408
 D3
+A short, clean corridor.
 ~
 ~
 0 -1 6409
@@ -155,131 +216,214 @@ An ancient trapdoor, grimed with earth and age.
 trapdoor trap~
 1 -1 6406
 D5
+The stairs lead down.  You can smell soup.
 ~
 ~
 0 -1 6413
+E
+stairs stairwell dust~
+   You leave a muddy footprint, and you feel that you ought to say sorry.
+When you look back, it has gone.
+~
+E
+scratches wall~
+   Claws have been at the walls here, over and over, trying to make just one
+thing in this house look a bit old.  The scratches close up while you watch
+them.
+~
 S
 #6408
 A Linen Closet~
-   This small room holds many types of linen on shelves
-along the walls.  They are undoubtedly preserved by
-magic against the toil of the ages, since they seem
-freshly washed and folded.  You wonder what sort of
-mage could wield so much power to waste on such little
-things.
+   White linen lies on the shelves of this closet, folded and pressed and
+still warm from the iron.  It has been warm for four hundred years.  What
+sort of mage can do that, and then does it to pillow-cases?  The door is to
+the north.
 ~
 64 9 0 0 0 0
 D0
+The stairwell.
 ~
 door~
 1 -1 6407
 E
-linen shelf shelves~
-   White sheets, pillow-cases, etc.  Not really anything that you need, but
-interesting.
+linen shelf shelves sheets pillow-cases~
+   White sheets, pillow-cases, and so on.  There isn't really anything that
+you need, but it is interesting.  A laundry list is pinned to the top shelf:
+'Towels, 12. Sheets, 9. Mr.  Wick's OTHER hat, 1.' The ink comes off on your
+finger.
 ~
 S
 #6409
 A Corridor~
-   This is only a clean corridor, that leads back to the
-stairwell to the east, and has doors leading to other
-rooms to the north and south.
+   This is only a clean corridor, with a carpet that springs back up when you
+have walked on it.  The stairwell is to the east.  There are doors to the
+north and the south, and the one to the north has a candle burning behind it.
 ~
 64 9 0 0 0 0
 D0
+A door, with light underneath it.
 ~
 door~
 1 -1 6411
 D1
+The stairwell.
 ~
 ~
 0 -1 6407
 D2
+A door.  You can hear water running.
 ~
 door~
 1 -1 6410
+E
+carpet~
+   It has a pattern of little hourglasses.  All the sand is in the top half.
+~
+E
+candle light door~
+   The light under the door goes from left to right, and then from right to
+left.  Somebody is walking up and down in there.
+~
 S
 #6410
 A Bathroom~
-   This is some sort of bathroom, like you've never seen
-before...  Water appliances leading from nowhere deliver
-hot and cold running water to basins that drain to...
-where?  How strange!
+   You have never seen a bathroom like this.  Hot and cold water comes out of
+brass spouts that aren't joined to anything, and runs away down a drain that
+goes... where?  How strange!  A towel hangs on a rail.  The door is to the
+north.
 ~
 64 9 0 0 0 0
 D0
+The corridor.
 ~
 door~
 1 -1 6409
+E
+spouts spout water drain basins~
+   The water is always just right.  After four hundred years of being just
+right it has got a bit smug about it.
+~
+E
+towel rail~
+   'HIS', it says.  There is an empty place next to it on the rail, and there
+has never been a towel on that one.
+~
 S
 #6411
 The Master Bedroom~
-   This is an opulent room, decorated in silks and gold.
-There is an ebony desk against one wall, cooled lava rock
-spilling over its surface from the window it once looked
-out at.  A nice, spacious closet is filled with clothes
-just cleaned and pressed.
+   Silk and gold cover everything in this bedroom, and it feels like a room
+where nobody has ever been able to sleep.  The window has burst, and black
+rock has run in over an ebony desk.  A closet stands open.  A single candle
+moves up and down the room without anyone to hold it.  The door is to the
+south.
 ~
 64 9 0 0 0 0
 D2
+The corridor.
 ~
 door~
 1 -1 6409
 E
 desk~
-   The desk is basically uninteresting, as are the papers on top of it...
+   An ebony desk with rock all over one end, like gravy.  There are some
+papers on top, and they are all lists.  'Lava: DONE. Kings: DONE. Lock front
+door: DONE. Staff: DONE. Hat: DONE.' Then there is one more line, and it only
+says, 'What else???'
 ~
 E
-closet~
-   Nice clothes, but not your size at all.
+closet clothes~
+   Nice clothes, but not your size at all.  They have just been cleaned and
+pressed.
+~
+E
+candle light window~
+   It is the light in the topmost window, and you have seen it before, if you
+have been in a certain library.  The mage went out to meet the kings, and he
+left a thought behind up here: 'Did I forget something?'  It has been walking
+up and down for four hundred years.  Nobody ever came back to tell it, and it
+has grown.
+~
+E
+bed~
+   It has been turned down.  There is a hot water bottle in it.
 ~
 S
 #6412
 The Library~
-   A great mages' library is contained on this floor of
-the tower.  You feel you could learn anything you wanted
-to if you only looked and read long enough.  A door
-opens up back on the stairwell to the east.
+   Books cover every wall of this library, up to the ceiling.  You feel that
+you could learn anything here if you only looked and read for long enough.
+One big bookcase on the west side looks a bit odd, and there is a gap on the
+shelf above the reading desk.  The stairwell is to the east.
 ~
 64 9 0 0 0 0
 D1
+The stairwell.
 ~
 door~
 1 -1 6413
 D3
-A big bookcase, that looks rather odd.
+A big bookcase that looks rather odd.
 ~
 bookcase~
 1 -1 6414
 E
 book books~
-   There are lots of books about everything here!
+   There are lots of books about everything here!  'Lava for Beginners.'
+'Forty Soups.'  'How to Be Left Alone', in six volumes, all signed by the
+author.
+~
+E
+bookcase odd~
+   All the books in it are called 'Nothing Behind Here'. The floor in front
+of it is scratched, in the shape of a quarter circle.
+~
+E
+gap shelf desk~
+   'My Method, by A. Wick' is the label under the gap.  The book has been put
+back in the wrong place.  Somebody cut a page out of it with a very sharp
+knife.  All the house is clean, but not that spot: there is dust in the gap,
+about two years of it.  Next to it is a slip of paper.  'BORROWED: 1 page.
+READER: The High Tower of Magic.'  There isn't a name.
 ~
 S
 #6413
 The Stairwell~
-   This stairwell continues up and down here, and there is
-a door to the west.
+   The stairwell goes on up and down here, around a brass rail that is still
+wet with polish.  There is a door to the west, with a sign on it.
 ~
 64 9 0 0 0 0
 D3
+A door.  A sign hangs on it.
 ~
 door~
 1 -1 6412
 D4
+The stairs lead up, towards a bit of daylight.
 ~
 ~
 0 -1 6407
 D5
+The stairs lead down.
 ~
 ~
 0 -1 6415
+E
+sign door~
+   'QUIET IN THE LIBRARY.' Below that is a drawing of a man, and a very large
+pile of books, and an arrow from the one to the other.  'It is LEVEL
+FOURTEEN,' somebody has added, 'and it does not like people who fold the
+corners down.'
+~
+E
+rail polish~
+   You don't touch it.  It is that kind of a rail.
+~
 S
 #6414
 A Hidden Hall~
-   This is a small hidden hall with a secret entrance to the
-library on the north end of the west wall, and a trapdoor
-on the south end.
+   This is a narrow hidden hall behind the library, and it is the only place
+in the house that hasn't been cleaned.  The back of the bookcase is on the
+east side.  There is a trapdoor at the south end, with a note nailed to it.
 ~
 64 9 0 0 0 0
 D1
@@ -288,372 +432,578 @@ The backside of a movable bookcase.
 book bookcase~
 1 -1 6412
 D5
+A trapdoor, with a note on it.
 ~
 trapdoor trap~
 1 -1 6416
+E
+note trapdoor trap~
+   'I have put my treasure down here, and I have put my nightmares on top of
+it.  There are up to THREE, and they are LEVEL NINETEEN. I ought to know.  If
+you are a thief, then I would like to thank you for taking an interest.  A.
+W.'
+~
+E
+dust~
+   The servants weren't told about this hall, and so the magic wasn't either.
+~
 S
 #6415
 A Stairwell~
-   This stairwell continues up and down, and there is a door
-to the west opening up onto this level.
+   The stairwell goes on up and down here.  There is a row of small bells on
+the wall, and a door to the west leads to where the servants lived.
 ~
 64 9 0 0 0 0
 D3
+A plain wooden door.
 ~
 door~
 1 -1 6417
 D4
+The stairs lead up.
 ~
 ~
 0 -1 6413
 D5
+The stairs lead down.  The smell of soup is stronger there.
 ~
 ~
 0 -1 6422
+E
+bells bell row~
+   LIBRARY, BEDROOM, BATH, FRONT DOOR. The one for the front door is
+swinging.  It doesn't make a sound, because somebody has stuffed a sock into
+it.  It must have been ringing for a very long time.
+~
 S
 #6416
 The Hidden Treasure Room~
-   You hit the jackpot!  A small room filled with treasure
-chests!  Go get them!
+   You hit the jackpot!  A small room filled with treasure chests!  Go get
+them!  The walls are painted black, and there are eyes in them, and all of
+them have just opened.  The way out is a trapdoor in the ceiling.
 ~
 64 9 0 0 0 0
 D4
+The trapdoor.  It seemed closer before.
 ~
 trapdoor trap~
 1 -1 6414
+E
+eyes walls wall~
+   They are his own eyes.  He was afraid of three things: the dark, being
+laughed at, and somebody coming in and moving his things around.  He gave
+each of them a chest to sit on.
+~
+E
+note floor~
+   A child's mitten lies on the floor between the chests.  It isn't guarding
+anything.  You think that it may be what the other things are for.
+~
 S
 #6417
-A Hallway~
-   This hall runs through the tower.  There's more hall to
-the west, and doors to your north and south.  A door to
-the east leads back to the stairwell.
+The Servants' Hall~
+   The carpet stops here, and the floor is bare wood, scrubbed white.  This
+is the servants' hall.  There are doors to the north and south, and the one
+to the east leads back to the stairwell.  The hall goes on to the west.
 ~
 64 9 0 0 0 0
 D0
+A door.  The name on it is OSRIC.
 ~
 door~
 1 -1 6419
 D1
+The stairwell.
 ~
 door~
 1 -1 6415
 D2
+A door.  The name on it is NELL.
 ~
 door~
 1 -1 6418
 D3
+The hall goes on.
 ~
 ~
 0 -1 6420
+E
+floor wood~
+   You can see where they walked: a big foot, a small quick one, and somebody
+who always went around the third board.  You step on the third board.  It
+squeaks.
+~
 S
 #6418
-A Servant's Room~
-   This seems to be a small servant's bedroom, sparsely
-decorated and outfitted with a bed, nightstand, chair
-and table, etc.  Nothing real important here.
+Nell's Room~
+   This is a small, plain bedroom, with a bed, a nightstand, a chair and a
+table.  A pair of muddy little shoes stands under the chair, and the table is
+covered in drawings.  The door is to the north.
 ~
 64 9 0 0 0 0
 D0
+The servants' hall.
 ~
 door~
 1 -1 6417
+E
+drawings drawing table~
+   Nell, the maid, drew everything that she could see from the roof: birds,
+clouds, five armies.  The last one is of the mage at his window.  He looks
+very small.  'He never comes out', she has written on it.  'I put a flower on
+his tray.  He asked me what it was FOR.'
+~
+E
+shoes chair bed nightstand~
+   The bed has been made, and the drawers are empty.  She had the time to
+pack.  You find that you are glad about that.
+~
 S
 #6419
-A Servant's Room~
-   This seems to be a small servant's bedroom, sparsely
-decorated and outfitted with a bed, nightstand, chair
-and table, etc.  Nothing real important here.
+Osric's Room~
+   This is a small, plain bedroom, with a bed, a nightstand, a chair and a
+table.  The bed is much too short for the hollow in it.  A tray stands on the
+table, with a silver cover.  The door is to the south.
 ~
 64 9 0 0 0 0
 D2
+The servants' hall.
 ~
 door~
 1 -1 6417
+E
+tray cover table~
+   There is a letter under it.  'Dear Sir, I have carried your dinner up
+ninety-one steps, three times a day, for thirty years.  You never once said
+if you liked it.  I am leaving with the others.  I left the soup on.  Osric,
+footman.  PS: DID you like it?'
+~
+E
+bed chair nightstand hollow~
+   Osric must have been about seven feet tall.  The ceiling has a dent in it.
+~
 S
 #6420
-A Hallway~
-   This hallway continues to the east, and has a door to
-the north.  You could swear that the way this level is
-arranged... nah, couldn't be.
+The Servants' Hall~
+   The servants' hall ends here, at a window full of black rock.  There is a
+door to the north.  You could swear that the way this level is arranged...
+nah, couldn't be.  The hall leads back to the east.
 ~
 64 9 0 0 0 0
 D0
+A door.  The name on it is MRS. PELL.
 ~
 door~
 1 -1 6421
 D1
+The hall leads back to the stairwell.
 ~
 ~
 0 -1 6417
+E
+window rock~
+   It came up slowly, you can see that from the lines.  There would have been
+plenty of time to walk upstairs, and out over the roof, with a suitcase.
+They did.  There is a scratch from it on the sill.
+~
 S
 #6421
-A Servant's Room~
-   This seems to be a small servant's bedroom, sparsely
-decorated and outfitted with a bed, nightstand, chair
-and a table, etc.  Nothing real important here.
+Mrs. Pell's Room~
+   This is a small, plain bedroom, with a bed, a nightstand, a chair and a
+table.  A big ring for keys hangs on a nail by the door.  A house book lies
+open on the table.  The door is to the south.
 ~
 64 9 0 0 0 0
 D2
+The servants' hall.
 ~
 door~
 1 -1 6420
+E
+book table house~
+   'Tuesday.  Mr.  Wick has made it so that nothing in this house will ever
+go bad, or wear out, or get dirty.  So we aren't needed.  He was so pleased
+that he forgot to tell us.  I will leave the front door key where he can find
+it.  He WILL lock himself out one of these days.  M. Pell, housekeeper.'
+~
+E
+ring keys key nail~
+   Every key is there but one.  There is a tag for it: 'FRONT DOOR. Under the
+flowerpot, OUTSIDE.' The flowerpot is under three hundred feet of rock.
+~
 S
 #6422
 The Stairwell~
-   This stairwell leads up and down, and there is a big
-open room to your west.
+   The stairwell goes on up and down here, and the smell of soup is so good
+that it hurts.  There is a big open room to the west, with candles in it.
 ~
 64 9 0 0 0 0
 D3
+A big dining hall.  The table is laid.
 ~
 ~
 0 -1 6423
 D4
+The stairs lead up.
 ~
 ~
 0 -1 6415
 D5
+The stairs lead down.  It gets colder there.
 ~
 ~
 0 -1 6425
+E
+smell soup~
+   Leek and potato.  There might be a bit of nutmeg in it.
+~
 S
 #6423
 The Dining Hall~
-   This is a large dining hall, with a long table that runs
-down the length of it.  Chairs are set up along the sides
-to accomodate approximately 10 people.  There are paintings
-and tapestries on the walls, adding color to the stonework,
-The cooled lava that had poured in the windows makes the place
-seem eerie somehow .  There is a door to the north, and
-the stairwell is to the east.
+   A long table runs down the middle of this dining hall, laid for ten.  The
+candles are lit.  There are paintings and tapestries on the walls, and the
+black rock has come in through all the windows and stopped, like a guest who
+is waiting to be asked.  There is a door to the north, and the stairwell is
+to the east.
 ~
 64 9 0 0 0 0
 D0
+The kitchen door.
 ~
 door~
 1 -1 6424
 D1
+The stairwell.
 ~
 ~
 0 -1 6422
 E
 tapestry tapestries painting paintings~
-   Many of these show scenes of high magic and heroism.  Just like almost every
-tapestry and painting you've seen.
+   Many of these show scenes of high magic and heroism, just like almost
+every tapestry and painting you've seen.  Every one of the heroes has got the
+same nose.
+~
+E
+table chairs chair candles~
+   There are ten chairs, and nine of them have never been sat on.  At the
+tenth place is a hot bowl of soup, with a card.  'Mr.  Wick.  DINNER IS
+READY.' A skin has never formed on it.
 ~
 S
 #6424
 The Kitchen Area~
-   This is a well-stocked kitchen, the larders still fresh
-and full as if by magic.  Perhaps this would be a good
-place to take a break.
+   This kitchen is still warm, and the larders are fresh and full, as if by
+magic.  It is by magic.  A big pot sits on the stove.  Perhaps this would be
+a good place to take a break.  The door is to the south.
 ~
 64 9 0 0 0 0
 D2
+The dining hall.
 ~
 door~
 1 -1 6423
+E
+pot soup stove~
+   It has been simmering for four hundred years, and it is perfect, and it
+has been perfect every minute of that time.  It smells of leeks.  You stir it
+once.  It seems to like that.
+~
+E
+larders larder~
+   Ham, butter, a pie with one slice gone.  A note says, 'WHO?' and it is
+signed M. Pell.  Below that is a second note, in small letters: 'The wizard.
+In the night.  Let him.'
+~
 S
 #6425
 The Stairwell~
-   The stairwell leads up and down here, and there is a hall
-you can enter to the west.
+   The stairwell goes on up and down here, and the walls have changed from
+plaster to bare stone.  There is a hall to the west, with bars in it.
 ~
 64 9 0 0 0 0
 D3
+A dank hall.
 ~
 ~
 0 -1 6426
 D4
+The stairs lead up, to where it is warm.
 ~
 ~
 0 -1 6422
 D5
+The stairs lead down.
 ~
 ~
 0 -1 6429
+E
+walls wall stone~
+   There is a hook here with a lantern on it, and a sign: 'GUESTS'. Somebody
+has put the word between two little scratches, one on each side, to show that
+he was being funny.
+~
 S
 #6426
-A Hall~
-   This area of the tower seems dank and oppressive.  The
-hall runs north-south, and there is an empty cell to your
-west.  The stairwell is to your east.
+The Guest Cells~
+   This part of the tower is dank and gloomy, or tries to be.  Even the
+cobwebs have been washed.  The hall runs north and south.  There is an empty
+cell to the west, and the stairwell is to the east.
 ~
 64 9 0 0 0 0
 D0
+The hall ends between two cells.
 ~
 ~
 0 -1 6427
 D1
+The stairwell.
 ~
 ~
 0 -1 6425
 D2
+The hall ends between two cells.
 ~
 ~
 0 -1 6428
 E
 cell cells~
-   It is open, empty, and uninteresting.
+   It is open, and empty.  A card on the door says, 'RESERVED FOR: the King
+of the North'. There is a letter with it.  'Wizard!  You will come out of
+that tower AT ONCE, or I shall be VERY displeased.'
+~
+E
+cobwebs cobweb~
+   They have been starched.
 ~
 S
 #6427
-A Hall~
-   This is the northern end of the hall.  There are cells to
-your right and left, empty and awaiting occupants.
+The Guest Cells~
+   The hall ends here in the north, with a cell on either side.  They are
+empty, and they have been waiting for their guests for a very long time.
+Each one has a card on its door and a letter on its pillow.
 ~
 64 9 0 0 0 0
 D2
+The hall leads back towards the stairwell.
 ~
 ~
 0 -1 6426
 E
-cell cells~
-   It is open, empty, and uninteresting.
+cell cells card cards~
+   The card on the left says, 'RESERVED FOR: the Queen of the Lakes', and the
+one on the right says, 'RESERVED FOR: her mother'.
+~
+E
+letter letters pillow~
+   'Sir, you are no gentleman.  I have forty thousand men who would like to
+tell you so.'  The other letter only says, 'I TOLD her that you weren't.'
 ~
 S
 #6428
-A Hall~
-   This is the southern end of the hall.  There are cells to
-your right and left, empty and awaiting occupants.
+The Guest Cells~
+   The hall ends here in the south, with a cell on either side.  They are
+empty, and the blankets have been turned down.  There is a card on each door
+and a letter on each pillow.
 ~
 64 9 0 0 0 0
 D0
+The hall leads back towards the stairwell.
 ~
 ~
 0 -1 6426
 E
-cell cells~
-   It is open, empty, and uninteresting.
+cell cells card cards~
+   The card on the left says, 'RESERVED FOR: the Duke of Somewhere', and the
+one on the right says, 'RESERVED FOR: Welmar the First'.
+~
+E
+letter letters pillow~
+   The Duke has written eleven pages, and most of them are about his horse.
+The other letter is very short.  'Wizard.  What you have made isn't life.  It
+is only not stopping.  My castle is full of people who will all die one day,
+and we have dancing on Fridays.  Come and see.  Welmar, King.'
 ~
 S
 #6429
 A Stairwell~
-   The stairwell continues up and down here.  A large room
-opens up to the west.
+   The stairwell goes on up and down here.  It is so quiet that you can hear
+your own candle.  A large room opens up to the west, and it is full of paper.
 ~
 64 9 0 0 0 0
 D3
+An office.  You can see a desk.
 ~
 ~
 0 -1 6430
 D4
+The stairs lead up.
 ~
 ~
 0 -1 6425
 D5
+The stairs lead down.
 ~
 ~
 0 -1 6431
+E
+stairs steps~
+   You have been counting them, because of the footman.  This is step
+sixty-four.
+~
 S
 #6430
 A Mage's Office~
-   A small desk here is cluttered with magically preserved
-papers and documents.  None seem of value, except perhaps
-to a historian.  This place seems vaguely uninteresting...
+   A small desk is almost lost here under its papers and documents, and all
+of them look as if they had been written this morning.  None of them seem to
+be of any value, except perhaps to a historian.  And to you.  The stairwell
+is to the east.
 ~
 64 9 0 0 0 0
 D1
+The stairwell.
 ~
 ~
 0 -1 6429
 E
 paper papers documents document~
-   Well, one of the papers relate a story about how the mage of this tower,
-Rand, angered many kings, and relates how they set his armies on him.  You
-wonder if the lava outside was a failed attempt to destroy the armies...
+   Five kings are angry, and they have sent five armies.  'They say that I
+stole a god', the mage has written.  'It was a very SMALL one.  Nobody was
+using it.  I shall go down to the front door tomorrow and explain it to them,
+with lava.'
 ~
 E
 desk~
    It is cluttered with all sorts of papers.  Some look half interesting,
-actually.
+actually.  The bill from the locksmith says: 'One front door, impossible.
+One lock, ordinary.  I did TELL him that any thief with a bent pin could have
+it open.  He said that no thief would dare.  I said, suit yourself.'
 ~
 S
 #6431
 The Stairwell~
-   The stairwell continues up and down here, and there is a
-room to the west...
+   The stairwell goes on up and down here, past a portrait in a heavy frame.
+There is a room to the west, with a fire in it.
 ~
 64 9 0 0 0 0
 D3
+A room with a lot of chairs and a fire.
 ~
 ~
 0 -1 6432
 D4
+The stairs lead up.
 ~
 ~
 0 -1 6429
 D5
+The stairs lead down to the ground floor.
 ~
 ~
 0 -1 6433
+E
+portrait frame picture~
+   So this is Ambrose Wick.  He has a big nose and a small mouth, and he is
+holding his staff as if somebody had tried to take it away.  The painter has
+caught him in the moment before he asks if it will take much longer.
+~
 S
 #6432
 A Sitting Room~
-   This is a simply furnished room, with chairs all about.
-A fireplace is inset into an inner wall, the chimney
-undoubtedly directed by magic...
-   This would be a nice place to rest a while...
+   Chairs stand all about in this simply furnished sitting room, and every
+one of them faces the fire, and none of them faces another one.  It would be
+a nice place to rest a while... The stairwell is to the east.
 ~
 64 12 0 0 0 0
 D1
+The stairwell.
 ~
 ~
 0 -1 6431
+E
+fire fireplace chimney~
+   The logs burn, and don't get any smaller.  You have seen that before, in
+another light than this one.  This fire is yellow, and it's warm.  He only
+wanted to be comfortable.  You wonder what the other one wants.
+~
+E
+chairs chair~
+   He bought twelve of them, 'for when people come'. The price is still on
+eleven.
+~
 S
 #6433
 The Stairwell~
-   This is where the stairwell finally ends.  There is a hall
-to your west.
+   The stairwell finally ends here.  You can hear knocking, slow and faint,
+from somewhere to the west.  There is a hall in that direction.
 ~
 64 9 0 0 0 0
 D3
+A hall on the ground floor.
 ~
 ~
 0 -1 6434
 D4
+The stairs lead up, and up, and up.
 ~
 ~
 0 -1 6431
+E
+knocking knock~
+   Knock.  Knock.  Knock.  Then there is a pause, as if somebody were
+stepping back to look up at the windows.  Then it starts again.
+~
 S
 #6434
-A Hallway~
-   This small hallway on the former 'ground floor' ran north-
-south.  To the east is the stairwell that leads up into
-the shadowy recesses of the tower.  To the west is the
-entrance way to the tower.  The north is completely blocked
-off by lava, and the way south is still clear.
+The Ground Floor Hall~
+   This used to be the ground floor, and now it is three hundred feet under
+it.  Black rock fills the north end of the hall from top to bottom.  You can
+go east to the stairwell, west to the entrance or south, where there is some
+kind of light.
 ~
 64 9 0 0 0 0
 D1
+The stairwell.
 ~
 ~
 0 -1 6433
 D2
+The hall goes on.  Lights are gleaming there.
 ~
 ~
 0 -1 6437
 D3
+A grand entrance hall.  The knocking comes from there.
 ~
 ~
 0 -1 6435
+E
+rock lava~
+   It came in through the pantry.  There is a broom stuck in it, in the act
+of sweeping it out again.
+~
+E
+lights light~
+   You can see something standing next to the lights.  It hasn't moved.  It
+has seen you too.
+~
 S
 #6435
 The Entranceway~
-   This is a grand chamber with giant double-doors to the
-west.  To the east is the main floor of the tower.  This
-room is arranged highly attractively and very impressively,
-with sculptures and tapistries everywhere.  The doors seem
-impenetrable... you don't think you'd be able to get through
-them if you really had to...
+   This is a grand chamber, with sculptures and tapestries everywhere, all of
+them placed so that you can't help but be impressed.  There are giant double
+doors to the west, and somebody is knocking on the other side.  You don't
+think that you could get through them if you really had to... The hall is to
+the east.
 ~
 64 9 0 0 0 0
 D1
+The main floor of the tower.
 ~
 ~
 0 -1 6434
 D3
-These doors seem incredible.  Unfortunately, they're locked.
+These doors seem incredible.  Unfortunately, they're locked.  The lock, on
+the other hand, seems quite credible.
 ~
 door double~
 1 0 6436
@@ -661,15 +1011,25 @@ E
 sculpture tapestry sculptures tapestries~
    They look nice, but aren't very valuable.
 ~
+E
+lock keyhole~
+   It is an ordinary little lock, on the biggest doors that you have ever
+seen.  There is no key.  A thief with a bent pin would laugh at it, and there
+is a spell for that, too.
+~
+E
+sign note doors~
+   A sign hangs on the inside of the doors.  'DOOR: Let NOBODY in.  Not even
+if he shouts.  Not even if he looks EXACTLY LIKE ME. That is what they would
+try.  A. W.' The door is very obedient.
+~
 S
 #6436
-The Doorway~
-   This was the entrance to the tower.  Now lava has blocked
-it up completely.  However:
-   It seems when the lava came down a man was outside the
-doors.  He was blasted into the doors, and died instantly,
-but his skeleton still clutches a staff in perfect
-condition...
+The Front Step~
+   This was the front step of the tower.  The black rock has closed over it
+like a fist, and left a hollow just big enough for one man.  He is still
+here.  His back is pressed against the doors, and his skeleton is holding on
+to a staff in perfect condition.  The doors are to the east.
 ~
 64 9 0 0 0 0
 D1
@@ -677,162 +1037,252 @@ These double doors have the outline of a man blasted into them...
 ~
 double doors~
 1 0 6435
+E
+skeleton man hollow bones~
+   It has a big nose, for a skeleton.  One hand is on the staff, and the
+other one is a fist, and it is knocking.  Very gently, now and then.  He made
+everything in his house last for ever, and he was standing six inches outside
+it.
+~
+E
+rock lava step~
+   You can make out a flowerpot, a little to the left, right at the edge of
+the hollow.  The rock starts one finger's breadth from his boot.  He never
+looked.
+~
 S
 #6437
-The Hallway~
-    This is the southern part of the hallway.  There is
-a door to the west, barred with gleaming bands of lights.
-To the north is more hallway.
+The Barred Door~
+   The hall ends here at a door in the west wall, and bands of gleaming light
+are stretched across it.  A huge suit of armor stands in front of them.
+There is somebody in it.  The hall leads back to the north.
 ~
 64 9 0 0 0 0
 D0
+The hall leads back to the entrance.
 ~
 ~
 0 -1 6434
 D3
+A door, with bands of light across it.
 ~
 door~
 1 -1 6438
+E
+bands light lights door~
+   They look worse than they are.  You can push them aside like curtains.
+'LABORATORY', says the door.  'PRIVATE. This means the kings.  This means
+Osric.  This means YOU.'
+~
+E
+armor suit~
+   'LEVEL EIGHTEEN' is stamped on the breastplate.  It must save a lot of
+talking.
+~
 S
 #6438
-The Stairs~
-   Stairs lead down here into the tower's basement, or you
-can head east into the main floor of the tower.
+The Cellar Stairs~
+   Stairs lead down from here into the cellars of the tower.  The air that
+comes up tastes of metal.  A door leads back to the main floor in the east.
 ~
 64 9 0 0 0 0
 D1
+The back of the barred door.
 ~
 door~
 1 -1 6437
 D5
+The stairs lead down.  There is a hum in the stone.
 ~
 ~
 0 -1 6439
+E
+hum stone air~
+   You feel it in your teeth.  It is one long note, and somebody is singing
+it between clenched ones.
+~
 S
 #6439
-The Stairs~
-   Stairs lead up here to the main level, or you can go east
-to the basement of the tower.
+The Cellar Stairs~
+   The stairs from the main floor end here, on a landing with a coat hook and
+a leather apron.  The cellars are to the east.
 ~
 64 9 0 0 0 0
 D1
+An alcove, with a big room behind it.
 ~
 ~
 0 -1 6440
 D4
+The stairs lead up to the main floor.
 ~
 ~
 0 -1 6438
+E
+apron hook coat~
+   The apron has burns down the front.  In the pocket is a list: 'Chalk.
+Blood (own??). Gold dust, 2 lbs.  Something nice for Nell, she looked sad.'
+The last one hasn't been crossed off.
+~
 S
 #6440
 An Alcove~
-   This alcove leads into a huge room to your north, and
-to stairs leading down to the east, and stairs going
-up to your west.
+   This alcove lies between two sets of stairs, one leading up in the west
+and one leading down in the east.  There is a huge room to the north, full of
+glass.  Gold dust glitters in the cracks of the floor.
 ~
 64 9 0 0 0 0
 D0
+A huge laboratory.
 ~
 ~
 0 -1 6441
 D1
+Stairs, leading further down.
 ~
 ~
 0 -1 6442
 D3
+Stairs, leading up.
 ~
 ~
 0 -1 6439
+E
+dust gold floor cracks~
+   It has been carried down the eastern stairs on somebody's shoes.  The
+prints going down are quick and light.  The ones that come back up are far
+apart, as if he had been running.
+~
 S
 #6441
 The Laboratory~
-   This laboratory has lots of stuff in it.  Beakers,
-flasks, burners, tongs, mortars and pestles, jars filled
-with normal things, jars filled with abnormal things, jars
-filled with things you'd rather not think about...
-A search could reveal many things...
+   Beakers, flasks and burners cover the tables of this laboratory, and
+tongs, and mortars, and jars filled with normal things, jars filled with
+abnormal things and jars filled with things you'd rather not think about... A
+row of apples lies along the wall.  The way out is to the south.
 ~
 64 9 0 0 0 0
 D2
+The alcove.
 ~
 ~
 0 -1 6440
 E
 beaker beakers flask flasks burner burners tong tongs~
-   Looks like normal, fragile lab equipment to you.
+   It looks like normal, fragile lab equipment to you.
 ~
 E
 mortar mortars pestle pestles jar jars~
-   Looks like normal, fragile lab equipment to you.
+   It looks like normal, fragile lab equipment to you.  One of the jars is
+labeled 'TUESDAY'.
+~
+E
+apples apple row~
+   There are nine of them, with cards.  'One day.'  'One week.'  'One year.'
+They are all as fresh as on the first day.  The card for the last one says,
+'IT WORKS! And all that it takes is that the little fellow is never, ever let
+go.'  Somebody has taken a bite out of that one, not long ago, and then
+copied out all the cards.  There are crumbs from a cheap eraser.
 ~
 S
 #6442
-The Stairs~
-   Stairs lead down here to the second level of the basement,
-or back west to the alcove.
+The Lower Stairs~
+   Stairs lead down to the lower cellar from here, and the walls shake a
+little with each breath that something takes.  The alcove is back to the
+west.
 ~
 64 9 0 0 0 0
 D3
+The alcove.
 ~
 ~
 0 -1 6440
 D5
+The stairs lead down into a red glow.
 ~
 ~
 0 -1 6443
+E
+walls wall~
+   'NOT TOO LATE TO GO BACK UP AND HAVE SOME SOUP', says a very small piece
+of writing.
+~
 S
 #6443
-The Stairs~
-   Stairs lead up here to the first level of the basement, or
-you can go east to another big room.
+The Lower Stairs~
+   The stairs end here.  A big, dark room lies to the east, with something
+glowing in the middle of it.  The stairs lead up to the first cellar.
 ~
 64 9 0 0 0 0
 D1
+A dark room, and a glowing pentagram.
 ~
 ~
 0 -1 6444
 D4
+The stairs lead up.
 ~
 ~
 0 -1 6442
+E
+writing wall sign~
+   Five kinds of handwriting, one below the other: 'You can look at it.'
+'You can look at it from the EDGE.' 'Don't step on the lines.'  'It isn't as
+small as he says.'  'It takes your whole life in one go.  LEVEL NINETEEN. We
+only stepped in for a moment.'
+~
 S
 #6444
 The Summoning Room~
-   This room is darkly lit by a giant glowing pentagram in
-the center of the room.  Bands of force encircle some
-sort of being trapped inside.  You think that going
-inside would be an EXTREMELY BAD idea...
+   A giant glowing pentagram fills the middle of this dark room, and bands of
+force hold some sort of being inside it.  You think that going north, inside,
+would be an EXTREMELY BAD idea... The stairs are to the west.
 ~
 64 8 0 0 0 0
 D0
+The inside of the pentagram.  Going in will very nearly kill you.  After
+that, HE will.
 ~
 ~
 0 -1 6445
 D3
+The stairs, and everything nice.
 ~
 ~
 0 -1 6443
 E
-pentagram~
-   It is centuries old.  You don't think standing close by would be a good idea.
+pentagram lines~
+   It is centuries old.  You don't think that standing close by would be a
+good idea.  Along the edge somebody has laid out paper and pencil, not long
+ago, to copy it line by line.  The copy has been taken away.  You can see
+from the marks how big the paper was.  It covered the whole floor.  Whoever
+drew it wanted his own one to be very much larger.
 ~
 E
-being~
-   You can't see it clearly through the energy field of the pentagram, but you
-sense that whatever it is, it is very, very, very, very angry.
+being god~
+   You can't see it clearly through the bands of force, but you can hear it.
+It is the small god of Enough.  It used to sit by the fire at the end of the
+day, and lay a hand on people's shoulders.  As long as it is in here, nothing
+in this house can ever be finished.  It is very, very, very, very angry.
 ~
 S
 #6445
 Inside A Pentagram~
-   Inside the pentagram the floor is covered in a fine golden dust.  The lines
-of the pentagram seem to be drawn in blood which has dried to a dark
-reddish-brown.  The edges of the pentagram seem to hold some unseen power or
-protection.
+   You are inside the pentagram, and the floor is covered in a fine golden
+dust.  The lines have been drawn in blood that has dried to a dark reddish
+brown.  They hold in some great power, and now they hold in you as well.  If
+your legs still work, the way out is to the south.
 ~
 64 12 0 0 0 0
 D2
+The dark room, outside.  Hurry.
 ~
 ~
 0 -1 6444
+E
+dust gold floor lines~
+   Footprints go round and round in it, just inside the lines, four hundred
+years deep.  They are no bigger than a child's.
+~
 S
 $~

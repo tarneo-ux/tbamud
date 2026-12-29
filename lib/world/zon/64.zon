@@ -1,6 +1,6 @@
 #64
 C.A.W.~
-Rand's Tower~
+The Buried Tower~
 6400 6499 20 1 d 0 0 0 8 19
 M 0 6400 3 6400 	(the mountain goat)
 M 0 6406 1 6445 	(a small God)
@@ -35,8 +35,8 @@ R 0 6441 6413 -1 	(a leaf of mevais)
 O 0 6413 100 6441 	(a leaf of mevais)
 R 0 6441 6414 -1 	(a bottle of peska)
 O 0 6414 100 6441 	(a bottle of peska)
-R 0 6436 6415 -1 	(Rand's staff)
-O 0 6415 10 6436 	(Rand's staff)
+R 0 6436 6415 -1 	(Wick's staff)
+O 0 6415 10 6436 	(Wick's staff)
 R 0 6410 6419 -1 	(a water basin)
 O 0 6419 1 6410 	(a water basin)
 R 0 6424 6420 -1 	(some food)
