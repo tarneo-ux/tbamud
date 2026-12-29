@@ -260,6 +260,7 @@ wait 1 sec
 set sanctus 100
 set jade 400
 set newbie 18600
+set proving 18600
 set sea 600
 set camelot 775
 set spider 1999

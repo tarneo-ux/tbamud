@@ -1260,8 +1260,9 @@ wonderful on your face and a pleasant wind blows through your hair.  Birds
 chirp quietly to themselves and you can smell the faint scent of flowers
 and freshly cut grass.  You feel like you could lie down in the grass and
 stay here forever, surrounded by powerful beauty in all directions.
-   There is a strange structure on the eastern side of the path.  A small
-dirt path splits off of the main path and leads off to the west.
+   A low stone building stands on the eastern side of the path.  These are the
+Proving Halls, where Midgaard trains new adventurers.  A small dirt path splits
+off of the main path and leads off to the west.
 ~
 30 4 0 0 0 1
 D0
@@ -1271,7 +1272,7 @@ Mountains.
 ~
 0 -1 3065
 D1
-There is a strange structure to the east on the edge of the trail.
+The Proving Halls stand to the east, on the edge of the trail.
 ~
 ~
 0 -1 18600
@@ -1390,7 +1391,7 @@ does not seem to be any way around it.
 ~
 0 -1 -1
 D2
-The path continues through the field to the south past an odd structure
+The path continues through the field to the south, past the Proving Halls
 on the eastern side of the path.
 ~
 ~
