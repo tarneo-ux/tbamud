@@ -194,6 +194,83 @@ A large flail is here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 6 625 10 0 0
+#3026
+spellbook book mages guildmaster~
+the mages' guildmaster's spellbook~
+A thick spellbook lies here, turning its own pages.~
+~
+9 gnop 0 0 0 ao 0 0 0 e 0 0 0
+6 0 0 0
+4 1000 0 50 0
+E
+spellbook book mages guildmaster~
+   Every margin is filled with notes in a small, neat hand.  Reading them, you
+begin to notice things you had always overlooked.  Wards drawn on the cover turn
+blows aside.
+~
+A
+3 3
+A
+12 50
+A
+13 80
+#3027
+symbol holy priests guildmaster~
+the priests' guildmaster's holy symbol~
+A worn silver holy symbol shines here.~
+~
+11 agmop 0 0 0 ao 0 0 0 r 0 0 0
+0 0 0 0
+3 1000 0 50 0
+E
+symbol holy priests guildmaster~
+   The silver is worn smooth by a lifetime of prayer.  It weighs nothing at all,
+and while you hold it, neither do you.
+~
+A
+4 3
+A
+12 100
+A
+13 120
+#3028
+needle beggar thieves guildmaster~
+the beggar's needle~
+A long, thin needle lies here, easy to miss.~
+~
+5 gmnp 0 0 0 an 0 0 0 t 0 0 0
+0 5 8 11
+2 1000 0 50 0
+E
+needle beggar thieves guildmaster~
+   It looks like something for mending rags, until you see the point.  The one
+who carries it is never heard.
+~
+A
+18 3
+A
+19 3
+A
+13 60
+#3029
+axe great fighters guildmaster~
+the fighters' guildmaster's great axe~
+A great axe lies here, sharpened to a perfect edge.~
+~
+5 gmno 0 0 0 an 0 0 0 e 0 0 0
+0 6 8 3
+12 1000 0 50 0
+E
+axe great fighters guildmaster~
+   Its owner has sharpened it every day for years.  In the polished blade you can
+see what other eyes miss.
+~
+A
+18 3
+A
+19 4
+A
+13 80
 #3030
 torch~
 a torch~

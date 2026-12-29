@@ -8,9 +8,11 @@ wizard.  He is equipped with fine clothing, and is wearing many fine rings and
 bracelets.
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3001
 baker~
@@ -21,9 +23,11 @@ The baker looks at you calmly, wiping flour from his face with one hand.
 body.
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3002
 grocer~
@@ -34,9 +38,11 @@ A grocer stands at the counter, with a slightly impatient look on his face.
 
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3003
 weaponsmith~
@@ -47,9 +53,11 @@ A weaponsmith is standing here.
 to sell you his latest implements of carnage and destruction.
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3004
 armorer~
@@ -60,9 +68,11 @@ An armorer stands here displaying his new (and previously owned) armors.
 life than you have ever seen.
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3005
 receptionists~
@@ -73,9 +83,11 @@ A receptionist is standing behind the counter here, smiling at you.
 enough to put up with any crap from mud players with attitudes.
 ~
 59419 0 0 0 65616 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3006
 captain stolar~
@@ -85,9 +97,11 @@ A retired captain stands here, selling boats.
    This captain has eaten more sharks than you have killed peas.
 ~
 26635 0 0 0 16 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3007
 sailor~
@@ -97,9 +111,11 @@ A sailor stands here, waiting to help you.
    He looks like a strong, fit sailor.
 ~
 26634 0 0 0 0 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3008
 uncle juan~
@@ -123,9 +139,11 @@ Natural Spring Water in his hand.  When he notices you, he proudly displays his
 fine collection of contemporary waters.
 ~
 26635 0 0 0 16 0 0 0 800 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3010
 postmasters~
@@ -138,9 +156,11 @@ think that it is slow.  Perhaps if he were to brush the cobwebs from his uniform
 it would help to make a better impression.
 ~
 518154 0 0 0 65552 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3011
 travelling saleswoman woman~
@@ -152,9 +172,11 @@ has made her a success at pushing useless products on uneducated buyers.  Only
 on a rare occasion does she sell anything useful.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+51 3 -20 10d10+765 8d5+8
+510 260100
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3012
 kind soul~
@@ -200,9 +222,10 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing, and
 you notice that she is surrounded by a blue shimmering aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+53 0 -22 10d10+4745 12d8+106
+530 337080
 8 8 2
+WeaponReduction: 45
 E
 #3021
 guildmasters master priest~
@@ -213,9 +236,11 @@ Your guildmaster is praying to your God here.
 a peaceful, loving look.  You notice that he is surrounded by a white aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+53 0 -22 10d10+3545 12d8+101
+530 337080
 8 8 1
+SpellReduction: 6
+WeaponReduction: 60
 E
 #3022
 guildmasters master beggar thief~
@@ -227,9 +252,11 @@ way of the true thief.  She is to be dressed in poor clothing, having the
 appearance of a beggar.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+53 0 -22 10d10+5445 12d8+106
+530 337080
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3023
 guildmasters master~
@@ -241,9 +268,11 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 59419 0 0 0 0 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+53 0 -22 10d10+5445 12d8+111
+530 337080
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3024
 sorcerer guildguard~
@@ -255,9 +284,11 @@ He is here to guard the Mage's Guild and his superior knowledge of offensive as
 well as defensive spells make him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 0 -21 10d10+4145 10d8+105
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 T 3000
 #3025
@@ -271,9 +302,11 @@ and his religious devotion combined with his superior skill makes him a deadly
 opponent.
 ~
 256010 0 0 0 80 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 0 -21 10d10+4145 10d8+105
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 T 3001
 #3026
@@ -287,9 +320,11 @@ to use them combined with his extraordinary stealth makes him a deadly opponent.
 
 ~
 256010 0 0 0 1572944 0 0 0 400 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 0 -21 10d10+4145 10d8+105
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 T 3002
 #3027
@@ -302,9 +337,11 @@ chivalrous deeds.  His duty is to protect the Guild of Swordsmen and his extreme
 skill combined with his experience in warfare makes him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 800 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 0 -21 10d10+4145 10d8+105
+530 280900
 8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 T 3003
 #3040
@@ -613,8 +650,10 @@ The cryogenicist is here, playing with a canister of liquid nitrogen.
 enough to put up with any crap from mud players with attitudes.
 ~
 26635 0 0 0 65616 0 0 0 900 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+53 3 -21 10d10+795 8d5+8
+530 280900
 8 8 2
+SpellReduction: 20
+WeaponReduction: 30
 E
 $
