@@ -47,7 +47,6 @@ Zone 266 is linked to the following zones:
 259 Haunted Mansion                at 26657 (east ) ---> 25904
 264 Banshide                       at 26664 (south) ---> 26428
 264 Banshide                       at 26665 (north) ---> 26419
-The exits to 252 are closed until that zone is ready.
 
    * In room 26659, the reset has moved object 26604 to neck, since there is no
 face slot here.  If you have a face slot, this should be moved back to face.
@@ -834,11 +833,9 @@ D0
 ~
 0 0 26632
 D1
-A wall of cold mist hides whatever is there.  Each time you step into it, you
-come back out where you went in.
 ~
 ~
-0 0 -1
+0 0 25200
 D3
 ~
 ~
@@ -863,11 +860,9 @@ D1
 ~
 0 0 26667
 D2
-A wall of cold mist hides whatever is there.  Each time you step into it, you
-come back out where you went in.
 ~
 ~
-0 0 -1
+0 0 25200
 D3
 ~
 ~
