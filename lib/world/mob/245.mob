@@ -7,7 +7,7 @@ The groaning spirit of a female elf floats toward you, teeth bared.
 disheveled and hanging in strands about her pale, milky shoulders.  Her face, a
 mask of pain and anguish, is contorted and crazed.
 ~
-254076 0 0 0 160 0 0 0 -1000 E
+778364 0 0 0 160 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 2
@@ -21,7 +21,7 @@ A hulking knight with a blackened, charred skull and glowing eyes assaults you.
    The flesh literally drips from the body of this undead, sinning paladin.  It
 is well over six feet in height, weighing more than three hundred pounds.
 ~
-188540 0 0 0 160 0 0 0 -1000 E
+712828 0 0 0 160 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -64,7 +64,7 @@ The wrecked body of a mutated human shambles toward you, licking its lips.
 the caricature of a disgusting, undead thing - doomed to spend eternity feeding
 upon the flesh of corpses.
 ~
-188540 0 0 0 160 0 0 0 -1000 E
+712828 0 0 0 160 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -79,7 +79,7 @@ A living skeleton turns it empty eyes upon you and attacks.
 by the black magic of the Nether and transformed into what you see before you.
 
 ~
-188536 0 0 0 160 0 0 0 -1000 E
+712824 0 0 0 160 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -136,7 +136,7 @@ A shadow floats from a dark corner and attacks.
    It is very hard to get a solid look at the thing, its form is insubstantial
 and vaporous.
 ~
-254072 0 0 0 1048744 0 0 0 -1000 E
+778360 0 0 0 1048744 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -208,7 +208,7 @@ The fawning shade of a soul wishing for the End screeches at your intrusion.
    Its eyes blaze in righteous hatred, its mouth opens in a soundless snarl.
 You will NOT take its place in the Line.
 ~
-254072 0 0 0 160 0 0 0 -1000 E
+778360 0 0 0 160 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -237,7 +237,7 @@ A death tyrant floats at you, its gaping wounds dripping puss across the floor.
    Its body and torn and rent in many places, its wounds somehow seeming to give
 it strength.
 ~
-254076 0 0 0 0 0 0 0 -1000 E
+778364 0 0 0 0 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0
@@ -251,7 +251,7 @@ An undead mass of rotting flesh moves toward you, its mouth dripping gore.
    Its eyes glow with a red light, its flesh is all but gone, bones and decayed
 organs showing through.
 ~
-188536 0 0 0 0 0 0 0 -1000 E
+712824 0 0 0 0 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 0

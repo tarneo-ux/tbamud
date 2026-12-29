@@ -19,7 +19,7 @@ A twisted pile of cloth and bones lies here.
    You see an undead being whose sole purpose is to protect its barrow mound.
 Flesh hangs from its wretched body, and it looks more dead than alive.
 ~
-139338 0 0 0 1048592 0 0 0 0 E
+663626 0 0 0 1048592 0 0 0 0 E
 30 10 -8 6d6+300 5d5+5
 300 90000
 8 8 0
@@ -32,7 +32,7 @@ The groaning spirit of a long-dead woman floats here.
    This is the spirit of an evil female elf, a very rare thing indeed.  Her
 hair is wild and unkempt, and she is dressed in tattered rags.
 ~
-196684 0 0 0 524304 0 0 0 -1000 E
+720972 0 0 0 524304 0 0 0 -1000 E
 30 10 -8 6d6+300 5d5+5
 300 90000
 8 8 2
@@ -124,7 +124,7 @@ A Death Knight stands here, lowering at you.
    A hulking skeleton, its face a blackened skull covered with shards of
 shriveled rotting flesh, chillingly returns your gaze.
 ~
-172108 0 0 0 20 0 0 0 -1000 E
+696396 0 0 0 20 0 0 0 -1000 E
 31 10 -8 6d6+310 5d5+5
 310 96100
 8 8 1

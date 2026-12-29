@@ -55,6 +55,7 @@ int spell_save_type(int spellnum)
     return SAVING_REFLEX;
   case SPELL_BLINDNESS:
   case SPELL_CHILL_TOUCH:
+  case SPELL_DISINTEGRATE:
   case SPELL_POISON:
   case SPELL_FROST_BREATH:
   case SPELL_POISON_BREATH:
@@ -536,6 +537,8 @@ int spell_damage_type(int spellnum)
   case SPELL_HARM:
     return DAMAGE_DEATH;
   case SPELL_SPIRIT_GUARDIANS:
+  case SPELL_HOLY_WORD:
+  case SKILL_TURN_UNDEAD:
     return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
@@ -580,8 +583,8 @@ static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t si
   return total;
 }
 
-/* Magic users learn no stronger damage spell after level 30, so above it their
- * damage spells grow by this many tenths of a percent for each level. */
+/* Magic users learn almost no stronger damage spell after level 30, so above it
+ * their damage spells grow by this many tenths of a percent for each level. */
 #define MAGE_GROWTH_LEVEL  30
 #define MAGE_GROWTH_RATE   35
 
@@ -719,6 +722,10 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     roll = one_roll(5, 6, 0);
     break;
 
+  case SPELL_DISINTEGRATE:
+    roll = one_roll(20, 6, 0);
+    break;
+
     /* Multitarget spells: the damage of one hit */
   case SPELL_SCORCHING_RAY:
     roll = one_roll(2, 6, 1);
@@ -742,6 +749,9 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     break;
   case SPELL_FLAME_STRIKE:
     roll = one_roll(8, 8, 0);
+    break;
+  case SPELL_HOLY_WORD:
+    roll = one_roll(10, 8, 0);
     break;
 
   } /* switch(spellnum) */
@@ -884,13 +894,14 @@ int shield_strength(int spellnum, int level)
   return i < 0 ? 0 : (shields[i].base_points + level) * shields[i].percent / 100;
 }
 
-/* The shield on ch, or NULL. Its modifier is the temporary hit points left. */
+/* The shield on ch, or NULL. Its modifier is the temporary hit points left, or
+ * how many mirror images are: those take the place of a shield. */
 struct affected_type *shield_affect(struct char_data *ch)
 {
   struct affected_type *af;
 
   for (af = ch->affected; af; af = af->next)
-    if (is_shield_spell(af->spell))
+    if (is_shield_spell(af->spell) || af->spell == SPELL_MIRROR_IMAGE)
       return af;
   return NULL;
 }
@@ -899,7 +910,37 @@ int shield_points(struct char_data *ch)
 {
   struct affected_type *af = shield_affect(ch);
 
-  return af ? af->modifier : 0;
+  return af && af->spell != SPELL_MIRROR_IMAGE ? af->modifier : 0;
+}
+
+/* How many copies of the caster mirror image makes. */
+int mirror_image_count(int level)
+{
+  return level >= 42 ? 4 : level >= 30 ? 3 : 2;
+}
+
+/* How many copies of ch are left. */
+int mirror_images(struct char_data *ch)
+{
+  struct affected_type *af = shield_affect(ch);
+
+  return af && af->spell == SPELL_MIRROR_IMAGE ? af->modifier : 0;
+}
+
+/* Whether a blow that was about to land on ch strikes a copy instead. The copy is
+ * then gone. */
+bool image_takes_blow(struct char_data *ch)
+{
+  int images = mirror_images(ch);
+  struct affected_type *af;
+
+  if (!images || rand_number(1, images + 1) > images)
+    return FALSE;
+
+  af = shield_affect(ch);
+  if (--af->modifier <= 0)
+    affect_remove(ch, af);
+  return TRUE;
 }
 
 /* Let ch's shield take what it can of dam. Returns the damage it lets through.
@@ -909,7 +950,7 @@ int shield_absorb(struct char_data *ch, int dam)
   struct affected_type *af = shield_affect(ch);
   int absorbed;
 
-  if (!af || dam <= 0)
+  if (!af || dam <= 0 || af->spell == SPELL_MIRROR_IMAGE)
     return dam;
 
   absorbed = MIN(dam, af->modifier);
@@ -919,11 +960,10 @@ int shield_absorb(struct char_data *ch, int dam)
   return dam - absorbed;
 }
 
-/* Put a shield on ch, in place of any other. */
-static void raise_shield(struct char_data *ch, int spellnum, int level)
+/* Put a shield or mirror images on ch, in place of any others. */
+static void replace_shield(struct char_data *ch, int spellnum, int modifier)
 {
   struct affected_type af, *old;
-  int i = find_shield(spellnum);
 
   while ((old = shield_affect(ch)))
     affect_remove(ch, old);
@@ -931,12 +971,29 @@ static void raise_shield(struct char_data *ch, int spellnum, int level)
   new_affect(&af);
   af.spell = spellnum;
   af.duration = SHIELD_HOURS;
-  af.modifier = shield_strength(spellnum, level);
+  af.modifier = modifier;
   affect_to_char(ch, &af);
+}
 
-  send_to_char(ch, "%s Your shield will absorb %d damage.\r\n", shields[i].to_char, af.modifier);
+static void raise_shield(struct char_data *ch, int spellnum, int level)
+{
+  int i = find_shield(spellnum), points = shield_strength(spellnum, level);
+
+  replace_shield(ch, spellnum, points);
+  send_to_char(ch, "%s Your shield will absorb %d damage.\r\n", shields[i].to_char, points);
   act(shields[i].to_room, TRUE, ch, 0, 0, TO_ROOM);
 }
+
+/* A monster attacks whoever cast an unfriendly spell on it. */
+static void provoke(struct char_data *ch, struct char_data *victim)
+{
+  if (IS_NPC(victim) && !FIGHTING(victim) && AWAKE(victim) &&
+      !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
+    set_fighting(victim, ch);
+}
+
+/* How long the slow spell keeps someone from making extra attacks. */
+#define SLOW_SPELL_ROUNDS 5
 
 /* Every spell that does an affect comes through here.  This determines the
  * effect, whether it is added or replacement, whether it is legal or not, etc.
@@ -1112,10 +1169,37 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     act("Pale light springs up around you. Everyone can see you now!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
     act("Pale light springs up around $N and outlines $M.", FALSE, ch, 0, victim, TO_NOTVICT);
 
-    if (IS_NPC(victim) && !FIGHTING(victim) && AWAKE(victim) &&
-        !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
-      set_fighting(victim, ch);
+    provoke(ch, victim);
     return;
+
+  case SPELL_SLOW:
+    if (!pk_allowed(ch, victim)) {
+      send_to_char(ch, "Player killing is not permitted.\r\n");
+      return;
+    }
+    if (shopkeeper_is_protected(victim) || MOB_FLAGGED(victim, MOB_NOKILL)) {
+      send_to_char(ch, "This mob is protected.\r\n");
+      return;
+    }
+    provoke(ch, victim);
+    if (mag_savingthrow(ch, victim, savetype, level)) {
+      act("$N shrugs off your spell.", FALSE, ch, 0, victim, TO_CHAR);
+      act("$n's spell drags at you, but you shrug it off.", FALSE, ch, 0, victim, TO_VICT);
+      return;
+    }
+    victim->char_specials.slowed = MAX(victim->char_specials.slowed, SLOW_SPELL_ROUNDS);
+    act("$N slows down as if wading through mud!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You slow down as if wading through mud!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$N slows down as if wading through mud!", FALSE, ch, 0, victim, TO_NOTVICT);
+    return;
+
+  case SPELL_HASTE:
+    marker = TRUE;
+    af[0].duration = 2;
+    accum_duration = TRUE;
+    to_vict = "The world around you seems to slow down.";
+    to_room = "$n starts to move with a blur.";
+    break;
 
   case SPELL_INFRAVISION:
     af[0].duration = 12 + level;
@@ -1155,9 +1239,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       break;
     }
     /* A monster knows who did this, whether or not it worked. */
-    if (IS_NPC(victim) && !IS_NPC(ch) && !FIGHTING(victim) && AWAKE(victim) &&
-        !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
-      set_fighting(victim, ch);
+    if (!IS_NPC(ch))
+      provoke(ch, victim);
     return;
 
   case SPELL_PROT_FROM_EVIL:
@@ -1258,6 +1341,16 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
       send_to_char(ch, "That spell can only protect the one who casts it.\r\n");
     else
       raise_shield(ch, spellnum, level);
+    return;
+
+  case SPELL_MIRROR_IMAGE:
+    if (victim != ch) {
+      send_to_char(ch, "That spell can only protect the one who casts it.\r\n");
+      return;
+    }
+    replace_shield(ch, spellnum, mirror_image_count(level));
+    send_to_char(ch, "%d copies of you step out of the air.\r\n", mirror_images(ch));
+    act("Copies of $n step out of the air!", TRUE, ch, 0, 0, TO_ROOM);
     return;
 
   case SPELL_STRENGTH:
@@ -1407,6 +1500,9 @@ bool spared_by_area_attack(struct char_data *ch, struct char_data *tch, int atta
          shopkeeper_is_protected(tch);
 }
 
+/* How many levels below the caster someone has to be for a holy word to daze. */
+#define HOLY_WORD_LEVELS 5
+
 /* Every spell that affects an area (room) runs through here.  These are
  * generally offensive spells.  This calls mag_damage to do the actual damage.
  * All spells listed here must also have a case in mag_damage() in order for
@@ -1439,6 +1535,10 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
     to_char = "You call upon the heavens and columns of holy fire roar down!";
     to_room = "$n calls upon the heavens and columns of holy fire roar down!";
     break;
+  case SPELL_HOLY_WORD:
+    to_char = "You speak a holy word, and the air itself rings with it!";
+    to_room = "$n speaks a holy word, and the air itself rings with it!";
+    break;
   }
 
   begin_rescue_action();
@@ -1459,6 +1559,15 @@ void mag_areas(int level, struct char_data *ch, int spellnum, int savetype)
       continue;
     /* Doesn't matter if they die here so we don't check. -gg 6/24/98 */
     mag_damage(level, ch, tch, spellnum, savetype);
+
+    /* A holy word dazes the weaker ones, if they are still there. */
+    if (spellnum == SPELL_HOLY_WORD && !DEAD(tch) && IN_ROOM(tch) == room && FIGHTING(tch) &&
+        GET_LEVEL(tch) + HOLY_WORD_LEVELS <= level) {
+      act("$N reels from the holy word!", FALSE, ch, 0, tch, TO_CHAR);
+      act("You reel from the holy word!", FALSE, ch, 0, tch, TO_VICT | TO_SLEEP);
+      act("$N reels from the holy word!", FALSE, ch, 0, tch, TO_NOTVICT);
+      tch->char_specials.dazed = TRUE;
+    }
   }
   end_rescue_action();
 }

@@ -68,6 +68,7 @@ static int defense_used = 0;
 
 /* A dodge that only halves a blow. SKILL_DODGE itself is one that avoids it. */
 #define PARTIAL_DODGE (MAX_SKILLS + 1)
+#define MIRROR_IMAGE_STRUCK (MAX_SKILLS + 2)
 
 /* Whoever put the poison in the victim that is about to be hurt by it. The
  * victim damages itself, so that poison starts no fight, but the kill is theirs. */
@@ -752,6 +753,13 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
     act("$N parries, and turns aside half of your blow!", FALSE, ch, 0, victim, TO_CHAR);
     act("You parry, and turn aside half of $n's blow!", FALSE, ch, 0, victim, TO_VICT);
     act("$N parries, and turns aside half of $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
+  case MIRROR_IMAGE_STRUCK:
+    act("You strike a mirror image of $N, which bursts!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n strikes one of your mirror images, which bursts!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n strikes a mirror image of $N, which bursts!", FALSE, ch, 0, victim, TO_NOTVICT);
+    if (!mirror_images(victim))
+      send_to_char(victim, "That was the last of your mirror images.\r\n");
     break;
   }
 }
@@ -1544,6 +1552,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   /* There is no defense against a stab in the back. */
   if (dam && !stab_mult)
     defense = meet_blow(ch, victim);
+  if (dam && (!defense || defense_halves(defense)) && image_takes_blow(victim))
+    defense = MIRROR_IMAGE_STRUCK;
   if (defense && !defense_halves(defense))
     dam = 0;
 
@@ -1649,6 +1659,9 @@ static void extra_attacks(struct char_data *ch, struct char_data *victim)
     if (IS_NPC(ch) ? (i == 0 && GET_LEVEL(ch) >= MOB_SECOND_ATTACK_LEVEL) : skill_works(ch, skills[i]))
       attack(ch, victim, TYPE_UNDEFINED, (i + 1) * EXTRA_ATTACK_PENALTY);
   }
+
+  if (still_fighting(ch, victim) && affected_by_spell(ch, SPELL_HASTE))
+    attack(ch, victim, TYPE_UNDEFINED, EXTRA_ATTACK_PENALTY);
 
   if (still_fighting(ch, victim) && wielded_weapon(ch) && GET_EQ(ch, WEAR_HOLD) &&
       is_light_weapon(GET_EQ(ch, WEAR_HOLD)) && skill_works(ch, SKILL_TWO_WEAPON)) {
@@ -1775,6 +1788,16 @@ static void regenerate(void)
   }
 }
 
+/* Give magic users with arcane focus some mana back for each round of a fight. */
+static void focus_mana(void)
+{
+  struct char_data *ch;
+
+  for (ch = combat_list; ch; ch = ch->next_fighting)
+    if (GET_MANA(ch) < GET_MAX_MANA(ch) && skill_works(ch, SKILL_ARCANE_FOCUS))
+      GET_MANA(ch) = MIN(GET_MAX_MANA(ch), GET_MANA(ch) + GET_LEVEL(ch) / 5);
+}
+
 /* Bring everyone hampered by a feint, a dirty trick or a crippling strike a round
  * closer to getting over it. */
 static void end_tricks(void)
@@ -1808,6 +1831,7 @@ void perform_violence(void)
   bleed();
   poison_everyone();
   regenerate();
+  focus_mana();
   pick_up_weapons();
 
   for (ch = combat_list; ch; ch = next_combat_list) {

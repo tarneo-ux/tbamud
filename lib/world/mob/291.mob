@@ -61,7 +61,7 @@ A gibbering lesser ghoul is savaging for his next meal here.
 body twitches almost uncontrollably as he scans you deciding if it is worth the
 risk to try to make you his next meal.
 ~
-200 0 0 0 0 0 0 0 -5 E
+524488 0 0 0 0 0 0 0 -5 E
 15 15 1 3d3+150 2d2+2
 150 22500
 8 8 1
@@ -191,7 +191,7 @@ A shambling zombie patrols the area here
    A walking, rotting corpse.  This is one of the mistresses countless thralls.
 What they lack in individual strength, they make up for in numbers.
 ~
-36936 0 0 0 0 0 0 0 -50 E
+561224 0 0 0 0 0 0 0 -50 E
 10 17 4 2d2+100 1d2+1
 100 10000
 8 8 1
@@ -231,7 +231,7 @@ A Greater ghoul stands on the balcony gnawing on the leg bone of his last victim
 eternally hungry.  He likes to take his victims here to eat in peace.  Will you
 be his next victim.
 ~
-8268 0 0 0 16 0 0 0 -60 E
+532556 0 0 0 16 0 0 0 -60 E
 30 10 -8 6d6+300 5d5+5
 300 90000
 8 8 1

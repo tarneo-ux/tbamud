@@ -23,6 +23,7 @@
 #include "quest.h"
 #include "race.h"
 #include "constants.h"
+#include "shop.h"
 
 ACMD(do_assist)
 {
@@ -1068,6 +1069,63 @@ ACMD(do_trick)
     act("$n throws sand in $N's eyes!", FALSE, ch, 0, vict, TO_NOTVICT);
     vict->char_specials.blinded = TRICK_ROUNDS;
   }
+}
+
+/* Hold up a holy symbol against one of the undead, which flees or is hurt. */
+ACMD(do_turn)
+{
+  char arg[MAX_INPUT_LENGTH];
+  struct char_data *vict;
+  room_rnum room = IN_ROOM(ch);
+  int i;
+
+  if (IS_NPC(ch) || !GET_SKILL(ch, SKILL_TURN_UNDEAD)) {
+    send_to_char(ch, "You have no idea how.\r\n");
+    return;
+  }
+  one_argument(argument, arg);
+  if (!*arg && FIGHTING(ch) && IN_ROOM(FIGHTING(ch)) == room)
+    vict = FIGHTING(ch);
+  else if (!(vict = get_char_vis(ch, arg, NULL, FIND_CHAR_ROOM)) || vict == ch) {
+    send_to_char(ch, "Turn who?\r\n");
+    return;
+  }
+  if (!IS_NPC(vict) || !MOB_FLAGGED(vict, MOB_UNDEAD)) {
+    act("$N is not one of the undead.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (ROOM_FLAGGED(room, ROOM_PEACEFUL)) {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+  if (MOB_FLAGGED(vict, MOB_NOKILL) || shopkeeper_is_protected(vict)) {
+    send_to_char(ch, "This mob is protected.\r\n");
+    return;
+  }
+  if (is_player_pet(vict)) {
+    act("$N already does what someone tells $M.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+  act("You raise your hand and command $N to leave!", FALSE, ch, 0, vict, TO_CHAR);
+  act("$n raises $s hand and commands $N to leave!", FALSE, ch, 0, vict, TO_NOTVICT);
+  /* 101% is a complete failure */
+  if (rand_number(1, 101) > GET_SKILL(ch, SKILL_TURN_UNDEAD)) {
+    act("Nothing happens.", FALSE, ch, 0, vict, TO_CHAR);
+    return;
+  }
+
+  if (GET_POS(vict) >= POS_FIGHTING &&
+      !saving_throw(ch, vict, SAVING_WILL, spell_save_dc(ch, GET_LEVEL(ch)), 0)) {
+    /* It picks a direction at random, and may run into a wall. */
+    for (i = 0; i < 4 && !DEAD(vict) && IN_ROOM(vict) == room; i++)
+      do_flee(vict, NULL, 0, 0);
+    if (DEAD(vict) || IN_ROOM(vict) != room)
+      return;
+    act("$N has nowhere to go!", FALSE, ch, 0, vict, TO_CHAR);
+  }
+  damage(ch, vict, dice(2, 8) + GET_LEVEL(ch), SKILL_TURN_UNDEAD);
 }
 
 /* Finish off an opponent who has less than a fifth of their hit points left. */

@@ -113,6 +113,8 @@ static int high_mage_cost(struct char_data *ch, int cost)
 }
 
 int mag_manacost(struct char_data *ch, int spellnum) {
+  int cost;
+
   /* A racial spell never gets cheaper, unless ch's class knows it too. */
   if (!class_knows_spell(ch, spellnum) && race_knows_spell(ch, spellnum))
     return race_mana_cost(ch, SINFO.mana_max);
@@ -121,9 +123,12 @@ int mag_manacost(struct char_data *ch, int spellnum) {
   if (is_shield_spell(spellnum))
     return race_mana_cost(ch, shield_mana(spellnum, GET_LEVEL(ch)));
 
-  return high_mage_cost(ch, race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
+  cost = race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
-  SINFO.mana_min)));
+  SINFO.mana_min));
+
+  /* Mirror images do a shield's work, and don't get cheaper either. */
+  return spellnum == SPELL_MIRROR_IMAGE ? cost : high_mage_cost(ch, cost);
 }
 
 static char *obfuscate_spell(const char *unobfuscated) {
@@ -1185,6 +1190,21 @@ void mag_assign_spells(void) {
   spello(SPELL_PROT_FROM_ELEMENTS, "protection from elements", 50, 35, 3, POS_STANDING,
   TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You feel less protected from the elements.");
 
+  spello(SPELL_MIRROR_IMAGE, "mirror image", 45, 30, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your mirror images fade away.");
+
+  spello(SPELL_SLOW, "slow", 40, 25, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_HASTE, "haste", 90, 70, 2, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "You slow down to your usual speed.");
+
+  spello(SPELL_DISINTEGRATE, "disintegrate", 90, 75, 2, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_HOLY_WORD, "holy word", 90, 75, 3, POS_FIGHTING,
+  TAR_IGNORE, TRUE, MAG_AREAS, NULL);
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/
@@ -1248,5 +1268,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_CRIPPLING_STRIKE, "crippling strike");
   skillo(SKILL_VANISH, "vanish");
   skillo(SKILL_TWO_WEAPON, "two-weapon fighting");
+  skillo(SKILL_ARCANE_FOCUS, "arcane focus");
+  skillo(SKILL_TURN_UNDEAD, "turn undead");
 }
 

@@ -291,7 +291,7 @@ static void look_at_char(struct char_data *i, struct char_data *ch)
   }
 }
 
-/* Show ch what will hurt anyone who hits i. */
+/* Show ch what awaits anyone who hits i. */
 static void show_guard(struct char_data *i, struct char_data *ch)
 {
   struct affected_type *shield = shield_affect(i);
@@ -302,6 +302,8 @@ static void show_guard(struct char_data *i, struct char_data *ch)
     act("...$e is encased in jagged ice!", FALSE, i, 0, ch, TO_VICT);
   if (shield && shield->spell == SPELL_STORM_SHIELD)
     act("...$e is surrounded by a crackling storm!", FALSE, i, 0, ch, TO_VICT);
+  if (mirror_images(i))
+    act("...$e is surrounded by copies of $mself!", FALSE, i, 0, ch, TO_VICT);
   if (affected_by_spell(i, SPELL_SPIRIT_GUARDIANS))
     act("...$e is circled by guardian spirits!", FALSE, i, 0, ch, TO_VICT);
 }
@@ -936,7 +938,9 @@ ACMD(do_score)
   send_to_char(ch, "You have %d(%d) hit, %d(%d) mana and %d(%d) movement points.\r\n",
       GET_HIT(ch), GET_MAX_HIT(ch), GET_MANA(ch), GET_MAX_MANA(ch),
       GET_MOVE(ch), GET_MAX_MOVE(ch));
-  if ((shield = shield_affect(ch)))
+  if (mirror_images(ch))
+    send_to_char(ch, "You have %d mirror image%s left.\r\n", mirror_images(ch), mirror_images(ch) == 1 ? "" : "s");
+  else if ((shield = shield_affect(ch)))
     send_to_char(ch, "Your %s will absorb %d more damage.\r\n",
         skill_name(shield->spell), shield->modifier);
 

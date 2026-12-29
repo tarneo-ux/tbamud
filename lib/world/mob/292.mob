@@ -525,7 +525,7 @@ The liche that was MouseRider curses you horribly!
    This liche was once the troubled MouseRider.  Now he has finally lunged for
 power and achieved it, making him immortal.  Will you be able to stop him?
 ~
-10 0 0 0 0 0 0 0 -1000 E
+524298 0 0 0 0 0 0 0 -1000 E
 25 12 -5 5d5+250 4d4+4
 250 62500
 8 8 0
@@ -552,7 +552,7 @@ Tiersten looks at you with angry eyes and bared fangs!
    Tiersten, the patriarch of this odd, odd, family, turns out to be a vampire.
 And a demonologist to boot!  He growls incoherently at you as he attacks!
 ~
-10 0 0 0 16 0 0 0 -1000 E
+524298 0 0 0 16 0 0 0 -1000 E
 24 12 -4 4d4+240 4d4+4
 240 57600
 8 8 1
