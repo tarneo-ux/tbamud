@@ -4,8 +4,8 @@ the wizard~
 A wizard walks around behind the counter, talking to himself.
 ~
    The wizard looks old and senile, and yet he looks like a very powerful
-wizard.  He is equipped with fine clothing, and is wearing many fine rings and
-bracelets.
+wizard.  He wears fine clothes and many fine rings and bracelets.  He is in
+the middle of an argument with himself, and he seems to be losing.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -19,8 +19,9 @@ baker~
 the baker~
 The baker looks at you calmly, wiping flour from his face with one hand.
 ~
-   A fat, nice looking baker.  But you can see that he has many scars on his
-body.
+   He is a fat, friendly baker, and it takes you a moment to notice how many
+scars he has.  He never talks about them.  He does cut bread with alarming
+speed.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -29,13 +30,14 @@ body.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3018
 #3002
 grocer~
 the grocer~
 A grocer stands at the counter, with a slightly impatient look on his face.
 ~
-   A tall grocer, who moves two 200 pounds bag of flour around on his shoulders.
-
+   This tall grocer carries a two hundred pound sack of flour on each
+shoulder while he talks to you, and does not seem to have noticed.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -44,13 +46,14 @@ A grocer stands at the counter, with a slightly impatient look on his face.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3019
 #3003
 weaponsmith~
 the weaponsmith~
-A weaponsmith is standing here.
+A weaponsmith is standing here, testing an edge with one thumb.
 ~
-   He is a young weaponsmith, who still has lots to learn but he is still eager
-to sell you his latest implements of carnage and destruction.
+   He is young and still has lots to learn, and most of his fingers are
+bandaged.  He is very eager to sell you his latest work.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -59,13 +62,15 @@ to sell you his latest implements of carnage and destruction.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3020
 #3004
 armorer~
 the armorer~
 An armorer stands here displaying his new (and previously owned) armors.
 ~
-   An old but very strong armorer.  He has made more suits of armor in his
-life than you have ever seen.
+   This old armorer has made more suits of armor than you have ever seen.  He
+looks you up and down, and you can tell that he is measuring you, and that he
+is worried.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -74,13 +79,15 @@ life than you have ever seen.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3021
 #3005
 receptionists~
 the receptionist~
 A receptionist is standing behind the counter here, smiling at you.
 ~
-   You notice a tired look in her face.  She looks like she isn't paid well
-enough to put up with any crap from mud players with attitudes.
+   She has a tired look and a very sharp pencil.  She has seen every kind of
+adventurer there is, and she is not paid nearly enough to be impressed by one
+more.
 ~
 59419 0 0 0 65616 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -89,12 +96,14 @@ enough to put up with any crap from mud players with attitudes.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3022
 #3006
 captain stolar~
 Captain Stolar~
 A retired captain stands here, selling boats.
 ~
-   This captain has eaten more sharks than you have killed peas.
+   This captain has eaten more sharks than you have eaten peas.  He will tell
+you about each one if you let him sit down.
 ~
 26635 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -103,12 +112,14 @@ A retired captain stands here, selling boats.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3023
 #3007
 sailor~
 the sailor~
-A sailor stands here, waiting to help you.
+A sailor stands here, coiling a rope.
 ~
-   He looks like a strong, fit sailor.
+   He looks like a strong, fit sailor.  An old tattoo on his arm says MOTHER,
+and a newer one says SORRY, MOTHER.
 ~
 26634 0 0 0 0 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -117,26 +128,14 @@ A sailor stands here, waiting to help you.
 SpellReduction: 20
 WeaponReduction: 30
 E
-#3008
-uncle juan~
-Uncle Juan~
-Uncle Juan is here ready to take your order.
-~
-   He looks like he may or may not have a green card.
-~
-26635 0 0 0 0 0 0 0 900 E
-33 9 -9 6d6+418 5d5+5
-330 108900
-8 8 1
-E
 #3009
 wally watermaster~
 Wally the Watermaster~
 Wally the Watermaster is standing behind the counter.
 ~
-   Wally is a bit pudgy but looks very strong.  He has a glass of Midgaard
-Natural Spring Water in his hand.  When he notices you, he proudly displays his
-fine collection of contemporary waters.
+   Wally is a bit pudgy but looks very strong.  He holds a glass of Midgaard
+Natural Spring Water up to the light.  When he notices you, he proudly shows
+you his fine collection of waters, starting with the oldest.
 ~
 26635 0 0 0 16 0 0 0 800 E
 53 3 -21 10d10+795 8d5+8
@@ -150,10 +149,10 @@ postmasters~
 the postmaster~
 The head postmaster is standing here, waiting to help you with your mail.
 ~
-   The Postmaster seems like a happy old man, though a bit sluggish.  He worries
-about the reputation of the MMS (Midgaard Mail Service), as many people seem to
-think that it is slow.  Perhaps if he were to brush the cobwebs from his uniform
-it would help to make a better impression.
+   The postmaster is a happy old man, though a bit sluggish.  He worries
+about the good name of the MMS (Midgaard Mail Service), because many people
+seem to think that it is slow.  It might help if he brushed the cobwebs from
+his uniform.
 ~
 518154 0 0 0 65552 0 0 0 1000 E
 53 3 -21 10d10+795 8d5+8
@@ -162,14 +161,15 @@ it would help to make a better impression.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3024
 #3011
 travelling saleswoman woman~
 the travelling saleswoman~
 This saleswoman is laden with gadgets and gizmos that are outrageously priced.
 ~
-   A combination of good business sense, charming personality, and good looks
-has made her a success at pushing useless products on uneducated buyers.  Only
-on a rare occasion does she sell anything useful.
+   She has a warm smile, a quick tongue and a pack twice her own size.  She
+has talked kings into buying second crowns.  Now and then she even sells
+something useful.
 ~
 253962 0 0 0 0 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -183,9 +183,9 @@ kind soul~
 a kind soul~
 A very kind and caring soul is here looking out for those who need it.
 ~
-   She immediately reminds you of your mother.  Constantly worrying about
-everyone and everything.  She is always around to help out those who have hit
-hard times and need a little boost.
+   She reminds you at once of your mother.  She worries about everyone and
+everything, and she is always here to help those who have hit hard times and
+need a little boost.
 ~
 253962 0 0 0 0 0 0 0 0 E
 30 10 -8 6d6+390 5d5+5
@@ -194,26 +194,7 @@ hard times and need a little boost.
 WeaponReduction: 25
 E
 T 3016
-#3013
-newbie tour guide~
-the newbie tour guide~
-A newbie tour guide is here to help. "@RTell guide help@y" for assistance.@n
-~
-   This young lady has the sole purpose of helping those who need assistance.
-She will follow you around Midgaard and provide a walking tour of the local
-attractions.
-~
-10 0 0 0 2128 0 0 0 0 E
-10 17 4 2d2+120 1d2+1
-100 10000
-8 8 2
-WeaponReduction: 15
-SavingPara: 2
-SavingRod: 2
-SavingPetri: 2
-SavingBreath: 2
-SavingSpell: 2
-E
+T 3025
 #3020
 master mage guildmasters~
 the mages' guildmaster~
@@ -351,7 +332,9 @@ bartender~
 the bartender~
 A bartender watches you calmly, while he skillfully mixes a drink.
 ~
-   A tired looking Bartender who hates trouble in his bar.
+   He is a tired man who hates trouble in his bar.  He has heard every story
+about the pale light, and he charges the same for beer whether it is real or
+not.
 ~
 24586 0 0 0 0 0 0 0 900 E
 24 12 -4 4d4+312 4d4+4
@@ -359,6 +342,7 @@ A bartender watches you calmly, while he skillfully mixes a drink.
 8 8 1
 WeaponReduction: 20
 E
+T 3026
 #3041
 waiter~
 the waiter~
@@ -432,8 +416,9 @@ filthy~
 Filthy~
 Filthy is standing here, eager to serve you a special drink.
 ~
-   Filthy looks real, ehm, dirty.  He likes to keep his customers happy, but do
-not mess with him or else he'll get upset.
+   Filthy looks real, ehm, dirty.  He likes to keep his customers happy, but
+do not mess with him or else he'll get upset.  He is wiping a glass with a
+rag, and the glass is getting worse.
 ~
 26650 0 0 0 16 0 0 0 600 E
 33 9 -9 6d6+418 5d5+5
@@ -473,7 +458,8 @@ janitor~
 the janitor~
 A janitor is walking around, cleaning up.
 ~
-   What a tough job he has.
+   What a tough job he has.  He sweeps the same streets every day, and every
+night the adventurers come home.
 ~
 2120 0 0 0 0 0 0 0 800 E
 1 20 9 0d0+10 1d2+0
@@ -511,9 +497,10 @@ E
 #3064
 drunk~
 the drunk~
-A singing, happy Drunk.
+A singing, happy drunk sways here.
 ~
-   A drunk who seems to be too happy, and to carry too much money.
+   He seems to be too happy, and to carry too much money.  He saw a strange
+light on the hill last week.  He also saw two hills.
 ~
 10 0 0 0 0 0 0 0 400 E
 2 20 8 0d0+20 1d2+0
@@ -525,7 +512,8 @@ beggar~
 the beggar~
 A beggar is here, asking for a few coins.
 ~
-   The beggar looks like she is fed up with life.
+   She looks fed up with life.  When a coin lands in her cup, she bites it,
+thanks you and tells you to be careful after dark.
 ~
 10 0 0 0 0 0 0 0 400 E
 1 20 9 0d0+10 1d2+0
@@ -654,12 +642,12 @@ A large, trained wolf is here.
 BareHandAttack: 4
 E
 #3095
-cryogenicist cryo~
-the cryogenicist~
-The cryogenicist is here, playing with a canister of liquid nitrogen.
+keeper cold cryogenicist cryo~
+the keeper of the Cold Room~
+The keeper of the Cold Room stands here, wrapped in three blankets.
 ~
-   You notice a tired look in her face.  She looks like she isn't paid well
-enough to put up with any crap from mud players with attitudes.
+   She wears fur boots, a wool hat and an expression of great patience.  Her
+hands are blue.  She says that you stop noticing after the first ten years.
 ~
 26635 0 0 0 65616 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -668,4 +656,5 @@ enough to put up with any crap from mud players with attitudes.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 3027
 $

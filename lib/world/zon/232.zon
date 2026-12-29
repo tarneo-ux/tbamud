@@ -3,8 +3,8 @@ Ferret~
 Terringham~
 23200 23299 30 2 d 0 0 0 21 24
 O 0 23201 1 23200 	(a fountain)
-R 0 23262 3034 -1 	(an automatic teller machine)
-O 0 3034 99 23262 	(an automatic teller machine)
+R 0 23262 3034 -1 	(a banker's strongbox)
+O 0 3034 99 23262 	(a banker's strongbox)
 M 0 23205 1 23282 	(Sabertooth Tiger)
 M 0 23206 1 23282 	(Anaconda)
 M 0 23207 1 23257 	(the armorer)

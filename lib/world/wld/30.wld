@@ -1,13 +1,13 @@
 #3000
 The Reading Room~
-   You are in a small, simple room which is mostly empty, save a few
-wooden desks and benches.  To the east you hear the bustle of the Temple
-of Midgaard, a sharp contrast to the relative quiet of this peaceful
-room.
+   Tall shelves lean together in this quiet room, and the desks between them
+are polished by a great many elbows.  Travelers come here to read the board,
+borrow a teleporter and put off leaving.  The bustle of the temple drifts in
+from the east, but nobody ever brings it past the door.
 ~
 30 156 0 0 0 0
 D1
-You see the Temple of Midgaard.
+The Temple of Midgaard, loud and full of echoes.
 ~
 ~
 0 -1 3001
@@ -15,62 +15,86 @@ E
 credits info~
    Guilds: 20-23
 ~
+E
+shelves shelf books~
+   Histories, hymns and one well-thumbed book of tavern songs.  Somebody has
+been pulling out every volume that mentions lights in the sky, and has not
+put them back.
+~
+E
+desk desks~
+   Generations of students have carved their names here.  The newest carving
+says, 'I SAW IT TOO.'
+~
 S
 #3001
 The Temple Of Midgaard~
-   You are in the southern end of the temple hall in the Temple of Midgaard.
-The temple has been constructed from giant marble blocks, eternal in
-appearance, and most of the walls are covered by ancient wall paintings
-picturing Gods, giants and peasants.
-   Large steps lead down through the grand temple gate, descending the huge
-mound upon which the temple is built and ends on the temple square below.
-To the west, you see the Reading Room.  The donation room is in a small
-alcove to your east.
+   Marble pillars as wide as oaks hold up the roof of the temple hall, and
+old paintings of gods, giants and peasants cover the walls.  One patch of
+floor before the steps is worn into a shallow dip.  This is where the fallen
+wake.  A priest's ledger lies open on a stand beside it.
+   The altar is to the north.  The Reading Room is to the west and the
+donation room is in a small alcove to the east.  Broad steps lead down
+through the temple gate to the square.
 ~
 30 156 0 0 0 0
 D0
-At the northern end of the temple hall is a statue and a huge altar.
+A huge altar, with Odin seated behind it.
 ~
 ~
 0 -1 3054
 D1
-In the east, you see a small alcove with a rickety wooden sign which
-reads "Midgaard Donation Room."
+A small alcove with a rickety wooden sign which reads "Midgaard Donation
+Room."
 ~
 ~
 0 -1 3063
 D2
-You look down the huge stone steps at the temple square below.
+The huge stone steps go down to the temple square.
 ~
 ~
 0 -1 3005
 D3
-You see the Reading Room.
+The Reading Room.  It looks quiet in there.
 ~
 ~
 0 -1 3000
 D5
-You see the temple square.
+The temple square lies at the foot of the steps.
 ~
 ~
 0 -1 3005
 E
-paintings ancient wall peasants gods giants~
-   The paintings are numerous in style and quality.  But, they all have the same
-surreal quality that tugs at the mind to become lost in their depth and detail.
+paintings painting ancient wall walls peasants gods giants~
+   The paintings are the work of many hands, and they all have the same
+dreamlike quality that tugs at the mind.  In the oldest ones the dead lie
+down and rest.  In the newest one, still smelling of oil, the painter has
+shown them getting up.
+~
+E
+ledger book stand~
+   Each line is a name and a date.  The old pages are written in a slow,
+careful hand, with a blessing after each name.  On the last few pages the
+blessings stop, the writing gets smaller, and somebody has started counting
+in the margin.
+~
+E
+floor patch dip~
+   The marble has been worn down by people sitting up suddenly.  The dip is a
+little deeper than it was last year.
 ~
 S
 T 3017
 #3002
 The Clerics' Inner Sanctum~
-   This is the inner sanctum.  A picture of the mighty Thor, is hanging on
-the wall, just above the altar which is set against the western wall.  A well
-in the middle of the floor leads down into darkness.  Vile smells waft from
-the depths.
+   Candles burn in rows along the walls of the inner sanctum, and the air is
+thick with incense.  It almost covers the smell from the well in the middle
+of the floor.  A picture of the mighty Thor hangs above the altar on the
+western wall.  The bar is back to the east.
 ~
 30 12 0 0 0 0
 D1
-You see your favorite place, the bar of divination.
+Your favorite place, the Bar of Divination.
 ~
 ~
 0 -1 3003
@@ -80,20 +104,32 @@ impossible to climb back up.
 ~
 ~
 0 -1 7026
+E
+picture thor~
+   Thor is laughing, with his hammer over one shoulder.  Junior clerics touch
+the frame for luck before their first battle, and the corner has gone shiny.
+~
+E
+candles candle~
+   One candle at the end of the row is no shorter than it was this morning.
+A note under it says, 'Do not replace.  We are watching this one.'
+~
 S
 #3003
 The Bar Of Divination~
-   The bar is one of the finest in the land, lucky it is members only.  Fine
-furniture is set all around the room.  A small sign is hanging on the wall.
+   Deep chairs and polished tables make this one of the finest bars in the
+land, and it is lucky for the furniture that it is members only.  Clerics
+come here to compare miracles.  The entrance is to the south and the inner
+sanctum is to the west.  A small sign hangs on the wall.
 ~
 30 140 0 0 0 0
 D2
-You see the entrance.
+The entrance hall of the guild.
 ~
 ~
 0 -1 3004
 D3
-You see the inner sanctum.
+Candlelight and incense, from the inner sanctum.
 ~
 ~
 0 -1 3002
@@ -108,61 +144,75 @@ Free instructions provided by the waiter:
 S
 #3004
 The Entrance To The Clerics' Guild~
-   The entrance hall is a small modest room, reflecting the true nature of
-the Clerics.  The exit leads east to the temple square.  A small entrance to
-the bar is in the northern wall.
+   This small, plain hall is all that most people ever see of the Clerics'
+Guild, and the Clerics like it that way.  A row of muddy boots stands under a
+hand-lettered card.  The bar is through the doorway to the north, and the
+temple square is to the east.
 ~
 30 8 0 0 0 0
 D0
-You see the bar, richly decorated with really stylish furniture.
+The bar, richly decorated with really stylish furniture.
 ~
 ~
 0 -1 3003
 D1
-You see the Temple Square.
+The temple square, bright and busy.
 ~
 ~
 0 -1 3005
+E
+boots card~
+   The card says, 'WIPE YOUR FEET. THE GODS SEE EVERYTHING, AND THE FLOOR WAS
+JUST CLEANED.'
+~
 S
 #3005
 The Temple Square~
-   You are standing on the temple square.  Huge marble steps lead up to the
-temple gate.  The entrance to the Clerics' Guild is to the west, and the old
-Grunting Boar Inn, is to the east.  Just south of here you see the market
-square, the center of Midgaard.
+   The whole town seems to cross this square at least once a day.  Huge
+marble steps climb north to the temple gate, and pilgrims sit on them to eat
+their lunch.  The entrance to the Clerics' Guild is to the west, and the old
+Grunting Boar Inn is to the east.  The noise of the market comes from the
+south.
 ~
 30 0 0 0 0 1
 D0
-You see the temple.
+The marble steps climb to the temple gate.
 ~
 ~
 0 -1 3001
 D1
-You see the good old Grunting Boar Inn.
+The good old Grunting Boar Inn.
 ~
 ~
 0 -1 3006
 D2
-You see the Market Square.
+Market Square, the center of Midgaard.
 ~
 ~
 0 -1 3014
 D3
-You see the entrance to the Clerics' Guild.
+The plain doorway of the Clerics' Guild.
 ~
 ~
 0 -1 3004
+E
+steps pilgrims pilgrim~
+   The pilgrims share their bread with the pigeons and their opinions with
+everybody.  Half of them came to give thanks for waking up.  The other half
+came to ask why they did.
+~
 S
 #3006
 The Entrance Hall Of The Grunting Boar Inn~
-   You are standing in the entrance hall of the Grunting Boar Inn.  The hall
-has been wisely decorated with simple, functional furniture.  The heavy smell
-of dust and aging paper drifts in from the Post Office to the north.  A small
-staircase leads up to the reception and the bar is to the east.
+   Coats, cloaks and one suit of armor hang from the pegs in the entrance
+hall of the Grunting Boar Inn.  The smell of dust and old paper drifts in
+from the Post Office to the north, and loses to the smell of beer from the
+bar to the east.  A small staircase leads up to the reception.  The temple
+square is to the west.
 ~
 30 8 0 0 0 0
 D0
-You see the Midgaard Post Office.
+The Midgaard Post Office, behind a great deal of paper.
 ~
 ~
 0 -1 3062
@@ -172,27 +222,34 @@ Surprise!  You see the bar.
 ~
 0 -1 3007
 D3
-You see the temple square.
+The temple square.
 ~
 ~
 0 -1 3005
 D4
-You see the reception.
+The stairs creak all the way up to the reception.
 ~
 ~
 0 -1 3008
+E
+pegs coats cloaks armor suit~
+   The suit of armor has been here for years.  Nobody has come back for it,
+and nobody has checked whether it is empty.
+~
 S
 #3007
 The Grunting Boar~
-   You are standing in the bar.  The bar is set against the northern wall, old
-archaic writing, carvings and symbols cover its top.  A fireplace is built into
-the western wall, and through the southeastern windows you can see the temple
-square.  This place makes you feel like home.
-A small sign with big letters is fastened to the bar.
+   A fire burns in the western wall, the beams are black with smoke, and
+somebody at the back is always laughing.  This place makes you feel like
+home.  The long bar stands against the northern wall, its top covered in old
+carvings.  Through the southeastern windows you can see the temple square,
+and the regulars have dragged their table over there so that they can argue
+about the sky.
+   A small sign with big letters is fastened to the bar.
 ~
 30 136 0 0 0 0
 D3
-You see the exit to the entrance hall.
+The exit to the entrance hall.
 ~
 ~
 0 -1 3006
@@ -209,21 +266,33 @@ writing carving carvings symbols symbol~
    Although it is very hard to understand, you think it looks a lot like beer,
 poems about beer, and small beer-mugs.
 ~
+E
+regulars table windows window~
+   The regulars keep score of their argument in chalk on the tabletop.  REAL
+has fourteen marks.  NOT REAL has fourteen marks.  WHOSE ROUND IS IT has
+thirty-one.
+~
+E
+fire fireplace~
+   It is a good, honest fire.  It eats logs, leaves ash and goes out if you
+forget it.
+~
 S
 #3008
 The Reception~
-   You are standing in the reception.  The staircase leads down to the
-entrance hall.  An exit to the north leads to the Cryogenic Center.
-There is a small sign on the counter.
+   A thick rug, a long counter and a wall of brass keys make up the reception
+of the Grunting Boar.  The staircase leads back down to the entrance hall.
+Cold air creeps in through a stone archway to the north, which leads to the
+Cold Room.  There is a small sign on the counter.
 ~
 30 8 0 0 0 0
 D0
-You see the Cryogenic Center.
+Frost glitters on the archway of the Cold Room.
 ~
 ~
 0 -1 3064
 D5
-You see the entrance hall.
+The stairs lead down to the entrance hall.
 ~
 ~
 0 -1 3006
@@ -240,17 +309,22 @@ sign~
                              PAY YOUR RENT!
                 WE WON'T THINK TWICE BEFORE KICKING YOU OUT.
 ~
+E
+keys key~
+   Every room in the inn has a key here.  The key to room seven has a black
+ribbon on it, and a tag that reads, 'STILL ASLEEP.'
+~
 S
 #3009
 The Bakery~
-   You are standing inside the small bakery.  A sweet scent of danish and
-fine bread fills the room.  The bread and Danish are arranged in fine order
-on the shelves, and seem to be of the finest quality.
-A small sign is on the counter.
+   The whole street wakes up to the smell of this shop.  Loaves are stacked
+to the ceiling, and the danish pastries sit in perfect rows in front, where
+children can press their noses to the glass.  A small sign is on the counter,
+and the main street is to the south.
 ~
 30 136 0 0 0 0
 D2
-You see the main street.
+The main street, full of people pretending they are not hungry.
 ~
 ~
 0 -1 3013
@@ -269,16 +343,22 @@ sign~
    List - The baker will kindly tell you the price and sort of the bread in
           his bakery.
 ~
+E
+loaf loaves~
+   They are still warm.  One small loaf sits by itself on the top shelf, with
+a card that reads, 'BAKED LAST SPRING. STILL SOFT. NOT FOR SALE.'
+~
 S
 #3010
 The General Store~
-   You are inside the general store.  All sorts of items are stacked on shelves
-behind the counter, safely out of your reach.
-A small note hangs on the wall.
+   Rope, lanterns, bags, boxes and things without names are piled on the
+shelves behind the counter, safely out of your reach.  The grocer knows where
+everything is, and nobody else ever will.  A small note hangs on the wall.
+The main street is to the south.
 ~
 30 136 0 0 0 0
 D2
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3015
@@ -291,16 +371,22 @@ note~
           pay for your item.
   Sell  - Sell an item.
 ~
+E
+shelves shelf rope~
+   Something on the third shelf is ticking.  The grocer says it came like
+that.
+~
 S
 #3011
 The Weapon Shop~
-   The smell of worked metals and various quenching oils fills the room.  Every
-available space in the room including the ceiling is loaded with various
-equipment and weaponry.  There is a small note on the counter.
+   The smell of worked metal and quenching oil fills the room.  Every bit of
+space is loaded with weapons, and so is the ceiling, which makes tall
+customers nervous.  There is a small note on the counter.  The main street is
+to the south.
 ~
 30 136 0 0 0 0
 D2
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3016
@@ -313,210 +399,259 @@ note~
           pay for your item.
   Sell  - Sell an item.
 ~
+E
+ceiling weapons weapon~
+   Swords, spears and a very large axe hang from thin hooks.  The hooks look
+strong enough.  Probably.
+~
 S
 #3012
 Main Street~
-   You are at the end of the main street of Midgaard.  South of here is the
-entrance to the Guild of Magic Users.  The street continues east towards the
-market square.  The magic shop is to the north and to the west is the city
-gate.
+   Main Street ends here in the shadow of the western gate.  The windows of
+the magic shop flicker in odd colors to the north, and across the road to the
+south is the entrance to the Guild of Magic Users.  The street runs east
+towards the market square, and the city gate is to the west.
 ~
 30 0 0 0 0 1
 D0
-You see the magic shop.
+The magic shop.  The door handle is warm.
 ~
 ~
 0 -1 3033
 D1
-You see the main street.
+Main Street runs on towards the market square.
 ~
 ~
 0 -1 3013
 D2
-You see the entrance to the Guild of Magic Users.
+The entrance to the Guild of Magic Users.
 ~
 ~
 0 -1 3017
 D3
-You see the city gate.
+The two towers of the western gate.
 ~
 ~
 0 -1 3040
 S
 #3013
 Main Street~
-   You are on the main street passing through the City of Midgaard.  South of
-here is the entrance to the Armory, and the bakery is to the north.  East of
-here is the market square.
+   Carts rattle over the cobbles of Main Street, and people step around them
+without looking up.  The smell of fresh bread comes from the bakery to the
+north, and the sound of hammering comes from the Armory to the south.  The
+market square is to the east.
 ~
 30 0 0 0 0 1
 D0
-You see the bakery.
+The bakery.  You can smell it from here.
 ~
 ~
 0 -1 3009
 D1
-You see the market square.
+The market square.
 ~
 ~
 0 -1 3014
 D2
-You see the armory.
+The Armory, where somebody is hammering.
 ~
 ~
 0 -1 3020
 D3
-You see the main street.
+Main Street goes on towards the western gate.
 ~
 ~
 0 -1 3012
 S
 #3014
 Market Square~
-   You are standing on the market square, the famous Square of Midgaard.
-A large, peculiar looking statue is standing in the middle of the square.
-Roads lead in every direction, north to the temple square, south to the
-common square, east and westbound is the main street.
+   Stalls, songs and arguments fill the famous Square of Midgaard from
+sunrise until long after dark.  A large, peculiar statue stands in the
+middle, and everybody in town has agreed to meet somebody under it.  The
+temple square is to the north and the common square is to the south.  Main
+Street runs east and west.
 ~
 30 0 0 0 0 1
 D0
-You see the temple square.
+The temple square, below the marble steps.
 ~
 ~
 0 -1 3005
 D1
-You see the main street.
+Main Street, towards the eastern gate.
 ~
 ~
 0 -1 3015
 D2
-You see the common square.
+The common square.  The crowd is thinner there.
 ~
 ~
 0 -1 3025
 D3
-You see the main street.
+Main Street, towards the western gate.
 ~
 ~
 0 -1 3013
 E
-statue~
-   What you see is the Midgaard Worm, stretching around the Palace of Midgaard.
+statue worm~
+   What you see is the Midgaard Worm, stretching around the Palace of
+Midgaard with its tail in its mouth.  It is supposed to let go when the world
+ends.  Somebody checks every morning.
+~
+E
+stalls stall~
+   You can buy turnips, ribbons, hot chestnuts and small tin charms against
+the pale light.  The charm seller says that business is wonderful and that he
+does not believe a word of it.
 ~
 S
 #3015
 Main Street~
-   You are on the main street crossing through town.  To the north is the
-general store, and the main street continues east.  To the west you see and
-hear the market place, to the south a small door leads into the Pet Shop.
+   Main Street narrows here as the crowd from the market squeezes past.  The
+general store is to the north, with half of its stock out on the pavement.
+To the south a small door leads into the Pet Shop, and something behind it is
+howling.  The market square is to the west and the street goes on to the
+east.
 ~
 30 0 0 0 0 1
 D0
-You see the general store.
+The general store.
 ~
 ~
 0 -1 3010
 D1
-You see the main street.
+Main Street goes on towards the eastern gate.
 ~
 ~
 0 -1 3016
 D2
-You see the Pet Shop.
+The Pet Shop.  Something inside is looking back.
 ~
 ~
 0 -1 3031
 D3
-You see the market square.
+The market square, loud and crowded.
 ~
 ~
 0 -1 3014
 S
 #3016
 Main Street~
-   The main street, to the north is the weapon shop and to the south is the
-Guild of Swordsmen.  To the east you leave town and to the west the street
-leads to the market square.
+   Boots have worn two grooves in the cobbles here, one to the weapon shop on
+the north side of the street and one to the Guild of Swordsmen on the south.
+New recruits usually walk from the first to the second.  The city gate is to
+the east, and the street leads west to the market square.
 ~
 30 0 0 0 0 1
 D0
-You see the weapon shop.
+The weapon shop.
 ~
 ~
 0 -1 3011
 D1
-You see the city gate.
+The eastern gate of the city.
 ~
 ~
 0 -1 3041
 D2
-You see the swordsmen's guild.
+The Guild of Swordsmen.  Mind the flying chair.
 ~
 ~
 0 -1 3021
 D3
-You see the main street leading to the market square.
+Main Street, leading to the market square.
 ~
 ~
 0 -1 3015
 S
 #3017
 The Entrance To The Mages' Guild~
-   The entrance hall to this guild is a small, poor lighted room.
+   The lamps in this small hall burn low, and they turn a little to follow
+you.  Mages say that it saves on doormen.  The bar is to the south and the
+main street is to the north.
 ~
 30 8 0 0 0 0
 D0
-You see the main street.
+The main street, in ordinary daylight.
 ~
 ~
 0 -1 3012
 D2
-You see your favorite place, the Mages' Bar.
+Your favorite place, the Mages' Bar.
 ~
 ~
 0 -1 3018
+E
+lamps lamp~
+   They are brass, and they are pretending they were not looking at you.
+~
 S
 #3018
 The Mages' Bar~
-   The bar is one of the weirdest in the land.  Mystical images float around
-the air.  Illusions of fine furniture appear all around the room.
+   Nothing in this bar stays the way you left it.  Pictures drift through the
+air like smoke, and the fine furniture is an illusion that is only solid if
+you sit down with confidence.  The entrance is to the north and the
+laboratory is to the east.
 ~
 30 140 0 0 0 0
 D0
-You see the lobby.
+The entrance hall.
 ~
 ~
 0 -1 3017
 D1
-You see the laboratory.
+The laboratory.  Something in there just went pop.
 ~
 ~
 0 -1 3019
+E
+furniture chair chairs~
+   You look at the chair closely, and it becomes a stool out of spite.
+~
+E
+pictures picture images~
+   They change as you watch: a ship, a tower, a pale light on a hill.  The
+last one stays longer than the others.
+~
 S
 #3019
 The Mages' Laboratory~
-   This is the Magical Experiments Laboratory.  Dark smoke-stained stones arch
-over numerous huge oaken tables, most of these cluttered with strange- looking
-pipes and flasks.  The floor is covered with half-erased pentagrams and even
-weirder symbols, and a blackboard in a dark corner has only been partially
-cleaned, some painful-looking letters faintly visible.
+   Dark, smoke-stained arches hang over huge oak tables, and every table is
+cluttered with pipes, flasks and warning labels.  Half-erased pentagrams
+cover the floor.  A blackboard stands in a dark corner, only partly cleaned.
+The bar is back to the west.
 ~
 30 12 0 0 0 0
 D3
-You see the bar.
+The bar.
 ~
 ~
 0 -1 3018
+E
+blackboard board letters~
+   Under the smears you can read:
+
+   A flame uses fuel.  A spell uses strength.
+   THE PALE LIGHT USES ...
+
+The rest has been rubbed out, written again and rubbed out harder.
+~
+E
+flask flasks pipes labels~
+   The labels read DO NOT DRINK, DO NOT SHAKE and, on the largest one, DO NOT
+READ ALOUD.
+~
 S
 #3020
 The Armory~
-   The armory has a wide assortment of armor displayed on the walls and in the
-windows. Helmets, shields, and suits of armor are for sale. To the north is
-the main street. On the wall is a small note.
+   Helmets, shields and suits of armor stand in rows along the walls and in
+the windows, polished until you can see your own worried face in them.  A
+corner at the back is kept for armor that has had an owner before.  On the
+wall is a small note.  The main street is to the north.
 ~
 30 136 0 0 0 0
 D0
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3013
@@ -530,51 +665,69 @@ note~
         WE DON'T GIVE CREDIT; WE DON'T EXPECT TO RECEIVE CREDIT!
                              NO HAGGLING
 ~
+E
+corner armor~
+   The old armor has been mended with care.  One breastplate has a neat patch
+right over the heart, and a tag that says, 'Owner fine now.  Wanted something
+lighter.'
+~
 S
 #3021
 The Entrance Hall To The Guild Of Swordsmen~
-   The entrance hall to the Guild of Swordsmen.  A place where one has to be
-careful not to say something wrong (or right).  To the east is the bar and to
-the north is the main street.
+   Shields from a hundred old battles hang in the entrance hall to the Guild
+of Swordsmen.  This is a place where one has to be careful not to say
+something wrong (or right). The bar is to the east, and so is the noise.  The
+main street is to the north.
 ~
 30 8 0 0 0 0
 D0
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3016
 D1
-You see the swordsmen's bar, many noises comes from there.
+The swordsmen's bar.  Many noises come from there.
 ~
 ~
 0 -1 3022
+E
+shield shields~
+   Each one has a name scratched on the back.  A few have the same name
+scratched twice, with two different dates.
+~
 S
 #3022
 The Bar Of Swordsmen~
-   The bar of swordsmen, once upon a time beautifully furnished.  But now the
-furniture is all around you in small pieces.  To the south is the yard, and
-to the west is the entrance hall.
+   This bar was beautifully furnished once.  Now the furniture is all around
+you in small pieces, and the drinkers sit happily on barrels.  The practice
+yard is to the south, and the entrance hall is to the west.
 ~
 30 140 0 0 0 0
 D2
-You see the practice yard.
+The practice yard.
 ~
 ~
 0 -1 3023
 D3
-You see the entrance hall to the warriors' guild.
+The entrance hall to the warriors' guild.
 ~
 ~
 0 -1 3021
+E
+furniture pieces barrels~
+   The guild ordered new chairs last week.  You are standing on them.
+~
 S
 #3023
 The Tournament And Practice Yard~
-   This is the practice yard of the fighters.  To the north is the bar.
-A well leads down into darkness.
+   Sand covers the practice yard, raked smooth every morning and ruined by
+breakfast.  Battered wooden dummies stand along the fence.  In the middle of
+the yard an open well leads down into darkness, and new recruits are warned
+about it exactly once.  The bar is to the north.
 ~
 30 12 0 0 0 0
 D0
-You see the bar.
+The bar.
 ~
 ~
 0 -1 3022
@@ -584,75 +737,85 @@ impossible to climb back up.
 ~
 ~
 0 -1 7048
+E
+dummies dummy~
+   Each dummy has a face painted on it.  They all look a little like the
+armorer.
+~
 S
 #3024
 The Eastern End Of Poor Alley~
-   You are at the poor alley.  South of here is the Grubby Inn and to the
-east you see common square.  The alley continues further west.
+   The houses of Poor Alley lean so close together that neighbors can shake
+hands through the windows.  Washing hangs overhead and drips on whoever
+deserves it.  The door of the Grubby Inn is to the south.  The common square
+is to the east, and the alley goes on to the west.
 ~
 30 0 0 0 0 1
 D1
-You see the common square.
+The common square.
 ~
 ~
 0 -1 3025
 D2
-You see the Inn.
+The Grubby Inn.  The door sticks, and so does the handle.
 ~
 ~
 0 -1 3048
 D3
-You see the poor alley.
+Poor Alley goes on between the leaning houses.
 ~
 ~
 0 -1 3044
 S
 #3025
 The Common Square~
-   The common square, people pass you, talking to each other.  To the west is
-the poor alley and to the east is the dark alley.  To the north, this square
-is connected to the market square.  From the south you notice a nasty smell.
+   People who cannot afford the market do their business here, out of baskets
+and off the backs of carts.  Poor Alley is to the west and the dark alley is
+to the east.  The market square is to the north.  A nasty smell comes from
+the south, and nobody who lives here notices it any more.
 ~
 30 0 0 0 0 1
 D0
-You see the market square.
+The market square.
 ~
 ~
 0 -1 3014
 D1
-You see the dark alley.
+The dark alley.  It is well named.
 ~
 ~
 0 -1 3026
 D2
-You see the city dump.
+The city dump.
 ~
 ~
 0 -1 3030
 D3
-You see Poor Alley.
+Poor Alley.
 ~
 ~
 0 -1 3024
 S
 #3026
 The Dark Alley~
-   The dark alley, to the west is the common square and to the south is the
-Guild of Thieves.  The alley continues east.
+   The sun never quite reaches the bottom of this alley.  Shutters close as
+you walk by, one after another, and then open again behind you.  A door to
+the south has no sign on it, which is how you know that it is the Guild of
+Thieves.  The common square is to the west and the alley goes on to the east.
 ~
 30 0 0 0 0 1
 D1
-The alley continues east.
+The alley goes on towards the river.
 ~
 ~
 0 -1 3045
 D2
-You see the entrance to the thieves' guild.
+The entrance to the thieves' guild.
 ~
 ~
 0 -1 3027
 D3
-You see the common square.
+The common square.
 ~
 ~
 0 -1 3025
@@ -663,37 +826,38 @@ guild~
 S
 #3027
 The Entrance Hall To The Guild Of Thieves~
-   The entrance hall to the thieves' and assassins' guild.  A place where you
-can lose both your life and your money, if you are not careful.  To the north
-is the dark alley and to the east is the thieves' bar.
+   This is the entrance hall to the thieves' and assassins' guild, and it is
+a place where you can lose both your life and your money if you are not
+careful.  It looks completely empty.  That should worry you.  The dark alley
+is to the north and the bar is to the east.
 ~
 30 8 0 0 0 0
 D0
-You see the alley.
+The dark alley.
 ~
 ~
 0 -1 3026
 D1
-You see the thieves bar, where everything disappears.
+The thieves' bar, where everything disappears.
 ~
 ~
 0 -1 3028
 S
 #3028
 The Thieves' Bar~
-   The bar of the thieves.  Once upon a time this place was beautifully
-furnished, but now it seems almost empty.  To the south is the yard, and to
-the west is the entrance hall.
-   (Maybe the furniture has been stolen?!)
+   Pale squares on the walls show where the pictures used to hang, and marks
+on the floor show where the tables stood.  (Maybe the furniture has been
+stolen?!) The members drink standing up, with their backs to the wall.  The
+yard is to the south and the entrance hall is to the west.
 ~
 30 140 0 0 0 0
 D2
-You see the secret yard.
+The secret yard.
 ~
 ~
 0 -1 3029
 D3
-You see the entrance hall to the thieves' guild.
+The entrance hall to the thieves' guild.
 ~
 ~
 0 -1 3027
@@ -704,12 +868,14 @@ furniture~
 S
 #3029
 The Secret Yard~
-   The secret practice yard of thieves and assassins.  To the north is the
-bar.  A well leads down into darkness.
+   High walls hide this yard from every window in the city.  Bells hang from
+ropes, dummies and coat pockets, and a good thief can cross the whole yard
+without ringing one.  A well leads down into darkness, for anyone who has to
+leave in a hurry.  The bar is to the north.
 ~
 30 12 0 0 0 0
 D0
-You see the bar.
+The bar.
 ~
 ~
 0 -1 3028
@@ -719,34 +885,46 @@ impossible to climb back up.
 ~
 ~
 0 -1 7043
+E
+bells bell ropes dummies~
+   You only leaned closer to look, and one of them rang.
+~
 S
 #3030
 The Dump~
-   The dump, where the people from the city drop their garbage.  Through the
-garbage you can see a large junction of pipes, looks like the entrance to the
-sewer system.  North of here you see the common square.
+   Everything that Midgaard does not want ends up here, in soft gray hills
+that settle a little as you walk.  Under the garbage you can see a large
+junction of pipes, which looks like the entrance to the sewers.  The common
+square is to the north, and you miss it already.
 ~
 30 4 0 0 0 2
 D0
-You see the common square.
+The common square, where the air is better.
 ~
 ~
 0 -1 3025
 D5
-You see the sewers.
+The sewers.  You can smell how deep they go.
 ~
 grate~
 2 3005 7030
+E
+garbage hills hill~
+   Broken pots, fish bones and old boots.  The garbage collectors complain
+that the pile used to rot down by itself, and that lately some of it doesn't.
+~
 S
 T 3004
 #3031
 The Pet Shop~
-   The Pet Shop is a small crowded store, full of cages and animals of
-various sizes.  There is a sign on the wall.
+   Cages are stacked to the ceiling in this small, crowded shop, and every
+animal in them would like to come home with you.  The rottweiler would like
+to come home with you right now.  There is a sign on the wall.  The main
+street is to the north.
 ~
 30 140 0 0 0 0
 D0
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3015
@@ -762,6 +940,12 @@ sign~
   You can name the pet you buy with: 'buy <pet> <name>'
  Regards,
  The Shopkeeper
+~
+E
+cages cage animals~
+   Small wet noses press against the bars.  The cages are clean, the bowls
+are full, and one very old cat is asleep on top of them all as if it owned
+the place.
 ~
 S
 #3032
@@ -779,36 +963,44 @@ times their level.
 S
 #3033
 The Magic Shop~
-   Behind the counter you see various items, neatly placed in racks,
-presumably most of them are magic.
+   Neat racks behind the counter hold scrolls, wands and small bottles that
+glow when they think nobody is looking.  The place smells of dust and
+lightning.  Presumably most of the stock is magic.  The main street is to the
+south.
 ~
 30 136 0 0 0 0
 D2
-You see the main street.
+The main street.
 ~
 ~
 0 -1 3012
+E
+racks rack bottles~
+   An empty hook at the end of the rack is labeled, 'PALE LIGHT, BOTTLED.'
+Under it, in smaller letters, somebody has added, 'Escaped.  Or was never in
+there.  No refunds.'
+~
 S
 #3040
 Inside The West Gate Of Midgaard~
-   You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate.  Main Street leads
-east and Wall Road leads south from here.
+   Two small towers stand on either side of the heavy western gate, joined by
+a footbridge high above it.  The guards on duty nod to everybody who comes in
+and wish luck to everybody who goes out.  Main Street leads east, and Wall
+Road leads south along the inside of the city wall.
 ~
 30 0 0 0 0 1
 D1
-You see Main Street.
+Main Street leads into the city.
 ~
 ~
 0 -1 3012
 D2
-You see the road running along the inner side of the city wall.  You notice
-that it is called Wall Road.
+Wall Road runs along the inner side of the city wall.
 ~
 ~
 0 -1 3042
 D3
-The city gate is to the west.
+The western gate, and the forest beyond it.
 ~
 gate~
 1 3112 3052
@@ -836,23 +1028,24 @@ some kind of mortar.  It is far too high to climb.
 S
 #3041
 Inside The East Gate Of Midgaard~
-   You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate.  Main Street leads
-west from here.  To the south you see the Water Shop.
+   Two small towers stand on either side of the heavy eastern gate, joined by
+a footbridge high above it.  Farmers wait here in the mornings with their
+carts, and gossip while the guards poke at the hay.  Main Street leads west,
+and the Water Shop is to the south.
 ~
 30 0 0 0 0 1
 D1
-You see the city gate.
+The eastern gate, and the plains beyond it.
 ~
 gate~
 1 3112 3053
 D2
-You see the water shop.
+The Water Shop.
 ~
 ~
 0 -1 3058
 D3
-You see Main Street.
+Main Street leads into the city.
 ~
 ~
 0 -1 3016
@@ -880,17 +1073,18 @@ some kind of mortar.  It is far too high to climb.
 S
 #3042
 Wall Road~
-   You are walking next to the western city wall.  The road continues further
-south and the city gate is just north of here.
+   Wall Road runs in the shade of the western city wall, where moss grows
+between the stones and cats sleep on the warm ones.  The city gate is just
+north of here, and the road goes on to the south.
 ~
 30 0 0 0 0 1
 D0
-You see the city gate.
+The western gate.
 ~
 ~
 0 -1 3040
 D2
-The road continues further south.
+Wall Road goes on along the wall.
 ~
 ~
 0 -1 3043
@@ -899,32 +1093,40 @@ wall~
    It is built from large gray rocks that have been fastened to each other with
 some kind of mortar.  It is far too high to climb.
 ~
+E
+cats cat moss~
+   One of the cats opens an eye, decides that you are not a fish, and closes
+it.
+~
 S
 #3043
 Wall Road~
-   You are walking next to the western city wall.  Wall Road continues further
-north and south.  A small, poor alley leads east.
-Some letters have been written on the wall here.
+   The city wall towers over the road here, and somebody has written on it in
+large letters.  Wall Road goes on to the north and south.  Poor Alley
+squeezes in between two crooked houses to the east.
 ~
 30 0 0 0 0 1
 D0
-The road continues further north.
+Wall Road, towards the western gate.
 ~
 ~
 0 -1 3042
 D1
-Poor Alley leads east.
+Poor Alley.
 ~
 ~
 0 -1 3044
 D2
-The road continues further south.
+Wall Road, towards the bridge.
 ~
 ~
 0 -1 3047
 E
 wall writing letters~
-   It says 'Who watches the watchmen?  '
+   It says 'Who watches the watchmen?'
+
+Underneath, in much neater writing, it says 'The night watch does.
+Signed, the night watch.'
 ~
 E
 wall~
@@ -934,74 +1136,89 @@ some kind of mortar.  It is far too high to climb.
 S
 #3044
 Poor Alley~
-   You are on Poor Alley, which continues further east.  You see the
-city wall to the west.
+   Poor Alley begins here, between a patched wall and a door that has been
+painted a cheerful blue by somebody who ran out of paint halfway.  The people
+have very little, and will share it with you if you sit down for long enough.
+The alley leads east.  Wall Road is to the west, under the city wall.
 ~
 30 0 0 0 0 1
 D1
-The alley leads east.
+Poor Alley goes on between the houses.
 ~
 ~
 0 -1 3024
 D3
-The alley leads west.
+Wall Road, under the city wall.
 ~
 ~
 0 -1 3043
 S
 #3045
 The Dark Alley At The Levee~
-   You are standing in the alley which continues east and west.  South of
-here you see the levee.
+   The alley widens a little here, and a cool wind comes up from the river.
+Somebody has left a lamp in a window, with a clean wick and a full can of oil
+next to it.  The levee is to the south.  The alley goes on to the east and
+west.
 ~
 30 0 0 0 0 1
 D1
-The alley leads east.
+The alley ends at the city wall.
 ~
 ~
 0 -1 3046
 D2
-You see the levee.
+The levee, and the river behind it.
 ~
 ~
 0 -1 3049
 D3
-The alley leads west.
+The alley gets darker that way.
 ~
 ~
 0 -1 3026
+E
+lamp window~
+   A note is tucked under the lamp for whoever passes: 'If it goes out,
+please light it.  If it does NOT go out, please knock.'
+~
 S
 #3046
 The Eastern End Of The Alley~
-   You are standing at the eastern end of the alley, the city wall is just
-east, blocking any further movement.  A small warehouse is directly south of
-here.
+   The alley stops at the foot of the eastern city wall.  Old nets and broken
+oars are heaped in the corner, a long way from any boat.  A small warehouse
+stands directly to the south, and the only other way is back to the west.
 ~
 30 0 0 0 0 1
 D2
-You see the warehouse.
+The warehouse.  The door is not locked.
 ~
 ~
 0 -1 3050
 D3
-You see the alley.
+The alley.
 ~
 ~
 0 -1 3045
+E
+nets net oars~
+   They have been here so long that a family of mice has moved in, and seems
+to be doing well.
+~
 S
 #3047
 Wall Road~
-   You are standing on the road next to the western city wall, which
-continues north.  South of here is a bridge across the river.
+   Wall Road slopes down to the river here, and the stones underfoot are
+damp.  To the south a stone bridge crosses to the other half of the city.
+The road runs north along the wall.
 ~
 30 0 0 0 0 1
 D0
-You see the road.
+Wall Road runs along the wall.
 ~
 ~
 0 -1 3043
 D2
-You see the bridge.
+The bridge over the river.
 ~
 ~
 0 -1 3051
@@ -1013,59 +1230,81 @@ some kind of mortar.  It is far too high to climb.
 S
 #3048
 Grubby Inn~
-   You are inside the old Grubby Inn.  This place has not been cleaned for
-several decades; vile smells make you dizzy.
+   Nobody has cleaned the Grubby Inn for several decades, and by now nobody
+dares to start.  The smell makes you dizzy and the floor holds on to your
+boots.  All the same, the lamps are lit, the drinks are cheap, and no one
+here will ask where you got your money.  The alley is to the north.
 ~
 30 136 0 0 0 0
 D0
-You see the alley.
+Poor Alley, and air.
 ~
 ~
 0 -1 3024
+E
+floor~
+   You decide not to look too closely at the floor.  The floor seems
+relieved.
+~
 S
 #3049
 The Levee~
-   You are at the levee.  South of here you see the river gently flowing west.
-The river bank is very low making it possible to enter the river.
+   The levee slopes gently down to the river, low enough for a boat to be
+pushed off the bank.  Ropes and mooring posts line the edge, and gulls line
+the posts.  The river flows quietly past to the south, heading west.  The
+alley is to the north.
 ~
 30 128 0 0 0 1
 D0
-You see the alley.
+The alley.
 ~
 ~
 0 -1 3045
 D2
-You see the river flowing west.
+The river, flowing west.
 ~
 ~
 0 -1 3203
 S
 #3050
 The Deserted Warehouse~
-   You are inside the warehouse.  The room is decorated with various old
-items from ships.
+   Light falls through the gaps in the roof onto anchors, cracked figureheads
+and a ship's wheel with half its spokes.  The merchants who owned this
+warehouse are long gone.  The sailors never stopped using it.  The alley is
+to the north.
 ~
 30 8 0 0 0 0
 D0
-You see the alley.
+The alley.
 ~
 ~
 0 -1 3046
+E
+anchors anchor wheel~
+   Every piece came from a ship that did not get home, and the sailors keep
+them dusted.
+~
+E
+figurehead figureheads~
+   A wooden mermaid looks past you towards the river.  Her paint is as bright
+as the day it was put on.  The other figureheads have all faded.
+~
 S
 #3051
 On The Bridge~
-   You are standing on the stone bridge crosses the river.  The bridge is
-built out from the western city wall and the river flows west through an
-opening in the wall ten feet below the bridge.
+   This stone bridge crosses the river beside the western city wall.  Ten
+feet below, the water slides away through an opening in the wall and out into
+the world.  Wall Road is to the north, and the Concourse of the southern city
+is to the south.
 ~
 30 0 0 0 0 1
 D0
-You see the road.
+Wall Road.
 ~
 ~
 0 -1 3047
 D2
-You see the Concourse.
+The Concourse, in the southern part of the city.
 ~
 ~
 0 -1 3100
@@ -1086,18 +1325,19 @@ some kind of mortar.  It is far too high to climb.
 S
 #3052
 Outside The West Gate Of Midgaard~
-   You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate.  To the west you
-can see the edge of a big forest.
+   You stand outside the heavy western gate of Midgaard, under two small
+towers joined by a footbridge.  The road stops here, as if it had thought
+better of it.  A big forest begins to the west.  The trees nearest to the
+city have been cut back, and every year they come a little closer again.
 ~
 30 0 0 0 0 1
 D1
-The city gate is to the east.
+The western gate of Midgaard.
 ~
 gate~
 1 3112 3040
 D3
-The forest edge is to the west.
+The edge of the forest.
 ~
 ~
 0 -1 6092
@@ -1125,18 +1365,18 @@ some kind of mortar.  It is far too high to climb.
 S
 #3053
 Outside The East Gate Of Midgaard~
-   You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate.  To the east the
-plains stretch out in the distance.
+   You stand outside the heavy eastern gate of Midgaard, under two small
+towers joined by a footbridge.  To the east the plains stretch out into the
+distance, and the wind runs across them with nothing to stop it.
 ~
 30 0 0 0 0 1
 D1
-You see the plains.
+The open plains.
 ~
 ~
 0 -1 3503
 D3
-You see the city gate.
+The eastern gate of Midgaard.
 ~
 gate~
 1 3112 3041
@@ -1164,140 +1404,142 @@ some kind of mortar.  It is far too high to climb.
 S
 #3054
 By The Temple Altar~
-   You are by the temple altar in the northern end of the Temple of Midgaard.
-A huge altar made from white polished marble dominates this part of the temple.
-Towering behind the altar is a ten foot tall sitting statue of Odin, the King of
-the Gods. To the north, steps lead out the back of the temple towards the
-countryside.
+   A huge altar of polished white marble fills the northern end of the
+temple.  Behind it sits a ten foot tall statue of Odin, the King of the Gods,
+looking down at you as if you were late.  The temple hall is to the south.
+To the north, steps lead out the back of the temple towards the countryside.
 ~
 30 8 0 0 0 0
 D0
-You see the vast Midgaard countryside.
+The wide Midgaard countryside.
 ~
 ~
 0 -1 3059
 D2
-You see the southern end of the temple.
+The southern end of the temple.
 ~
 ~
 0 -1 3001
 E
 altar~
-   Even though the altar is more than ten feet long it appears to be made from a
-single block of white virgin marble.
+   The altar is more than ten feet long, and it appears to be made from a
+single block of flawless white marble.  Small offerings are lined up along
+the edge: coins, flowers, and a note that says 'Thank you, but please may I
+stay dead next time.'
 ~
 E
 statue odin king god~
-   The statue represents the one-eyed Odin sitting on a his throne.  He has
-long, gray hair and beard and a strict look on his face.  On top of the throne,
-just above his shoulders, his two ravens Hugin and Munin are sitting and at his
-feet are his wolves Gere and Freke.
+   The one-eyed Odin sits on his throne.  He has long, gray hair and beard
+and a strict look on his face.  On top of the throne, just above his
+shoulders, sit his two ravens, Hugin and Munin, and at his feet are his
+wolves, Gere and Freke.  The ravens are said to bring him news of everything
+that happens in the world.  The priests have noticed that they are facing
+north these days, and nobody remembers carving them that way.
 ~
 S
 #3058
 Ye Olde Water Shoppe~
-   You are standing in the center of a small wooden shop whose walls are
-covered with racks upon racks of water jugs.  Several large barrels with
-spigots are stacked in the corner.
+   Racks of jugs cover every wall of this small wooden shop, and several
+large barrels with spigots stand in the corner.  Hand-lettered cards describe
+each water in loving detail.  To you it all looks like water.  The eastern
+gate is to the north.
 ~
 30 136 0 0 0 0
 D0
-You see the East Gate.
+The eastern gate.
 ~
 ~
 0 -1 3041
+E
+cards card~
+   One card reads, 'BRIDGE WATER, SUMMER. Bold, with notes of moss and duck.'
+~
+E
+barrels barrel jugs~
+   They are filled with water.  You checked.
+~
 S
 #3059
 Behind The Temple Altar~
-   You are on a dirt path leading away from the Temple Altar which is south
-of here.  To the north, the path continues through the lush contryside of
-Midgaard towards the Dragonhelm Mountains far off to the north.
+   A dirt path starts at the back steps of the temple and wanders off to the
+north, as if it had all day.  The noise of the city fades behind you.  Far
+away you can see the Dragonhelm Mountains, blue in the distance.  The temple
+altar is to the south.
 ~
 30 0 0 0 0 1
 D0
-You see the lush, green countryside of Midgaard.
+The Great Field of Midgaard.
 ~
 ~
 0 -1 3060
 D2
-You see the Temple Altar.
+The temple altar.
 ~
 ~
 0 -1 3054
 S
 #3060
 The Great Field Of Midgaard~
-   You are walking on a wide dirt path through the lush, green, fresh
-Midgaard countryside.  You can see to the horizon to the north, east,
-and west; the busy city of Midgaard lies to the south.  All around you
-is healthy green grass and an occasional large oak tree.  The sun feels
-wonderful on your face and a pleasant wind blows through your hair.  Birds
-chirp quietly to themselves and you can smell the faint scent of flowers
-and freshly cut grass.  You feel like you could lie down in the grass and
-stay here forever, surrounded by powerful beauty in all directions.
-   The path you are on continues north through the field and south back
-to Midgaard.
+   Long grass rolls away on both sides of the path, dotted with a few old oak
+trees.  Larks sing somewhere above you, and it would be very easy to lie down
+here and stay for the afternoon.  The busy city of Midgaard lies to the
+south.  The path goes on to the north through the field.
 ~
 30 0 0 0 0 1
 D0
-You see more of the path through the Great Field.
+The path goes on through the Great Field.
 ~
 ~
 0 -1 3061
 D2
-You see the path which goes back to Midgaard.
+The path goes back to Midgaard.
 ~
 ~
 0 -1 3059
+E
+oak oaks tree trees~
+   Children have tied ribbons to the lowest branches, one for each wish.
+~
 S
 #3061
 The Great Field Of Midgaard~
-   You are walking on a wide dirt path through the lush, green, fresh
-Midgaard countryside.  You can see to the horizon to the north, east,
-and west; the busy city of Midgaard lies to the south.  All around you
-is healthy green grass and an occasional large oak tree.  The sun feels
-wonderful on your face and a pleasant wind blows through your hair.  Birds
-chirp quietly to themselves and you can smell the faint scent of flowers
-and freshly cut grass.  You feel like you could lie down in the grass and
-stay here forever, surrounded by powerful beauty in all directions.
-   A low stone building stands on the eastern side of the path.  These are the
-Proving Halls, where Midgaard trains new adventurers.  A small dirt path splits
-off of the main path and leads off to the west.
+   Paths meet here in the middle of the Great Field, and the grass is trodden
+flat by new boots.  A low stone building stands on the eastern side.  These
+are the Proving Halls, where Midgaard trains new adventurers.  A small dirt
+path splits off to the west, and the main path runs north and south.
 ~
 30 4 0 0 0 1
 D0
-The path continues northwards bringing you ever closer to the Dragonhelm
-Mountains.
+The path climbs towards the Dragonhelm Mountains.
 ~
 ~
 0 -1 3065
 D1
-The Proving Halls stand to the east, on the edge of the trail.
+The Proving Halls stand on the edge of the path.
 ~
 ~
 0 -1 18600
 D2
-You see more of the Field.
+The path goes back through the field.
 ~
 ~
 0 -1 3060
 D3
-There is a strange path leading towards a rusty gate to the west.
+A narrow path leads towards a rusty gate.
 ~
 ~
 0 -1 3066
 S
 #3062
 The Post Office~
-   You are in the central post office for Midgaard.  Piles of assorted mail
-lay untouched in the corners, collecting cobwebs.  Several large crates have
-been pried open by curious customs agents, and are now stacked along the west
-wall, hiding plenty of 'WANTED' posters.
-There is a sign posted on the wall here.
+   Mail lies in heaps in the corners of the central post office, collecting
+cobwebs.  Several large crates have been pried open by curious customs agents
+and stacked along the west wall, where they hide plenty of 'WANTED' posters.
+A sign is posted on the wall.  The Grunting Boar Inn is to the south.
 ~
 30 8 0 0 0 1
 D2
-You see the entrance to the Grunting Boar Inn and Tavern.
+The entrance hall of the Grunting Boar Inn.
 ~
 ~
 0 -1 3006
@@ -1321,10 +1563,12 @@ sign~
    **********************************************************
 ~
 E
-letters envelopes assorted~
-   Envelopes of all sizes are heaped into hugh piles around the room.  As you
-look closer, you see a letter that you had posted a full week ago, laying
-unnoticed and slightly rat-chewed towards the bottom of the pile.
+letters envelopes assorted mail heaps~
+   Envelopes of all sizes are heaped into huge piles around the room.  As you
+look closer, you see a letter that you had posted a full week ago, lying
+unnoticed and slightly rat-chewed towards the bottom of the pile.  Near the
+top is a small bundle marked, 'RETURN TO SENDER. HE SAYS HE IS NOT DEAD ANY
+MORE.'
 ~
 E
 cobwebs~
@@ -1339,60 +1583,77 @@ spices, and just about anything they might find useful or profitable.
 E
 WANTED posters poster wall~
    Faces of various known Killers and Thieves can barely be seen behind the
-crates on the west wall.  Some of them look quite familar, sorta like that guy
-who you saw in the Reception a minute ago...  But then again, they are rather
+crates on the west wall.  Some of them look quite familiar, sort of like that
+guy you saw in the Reception a minute ago... But then again, they are rather
 hard to see past the crates.
 ~
 S
 #3063
 The Midgaard Donation Room~
-   You are in a small, undecorated room just off of the main temple.  There
-are a couple of small wooden benches here where people occasionally sit
-while they wait for items to appear.  The temple is to the west.
+   Shelves and baskets fill this small alcove off the main temple.
+Adventurers leave what they no longer need, and take what they do.  The
+benches are worn, the blankets are clean, and there is usually soup.  The
+temple is to the west.
 ~
 30 28 0 0 0 1
 D3
-The busy temple is back west.
+The busy temple hall.
 ~
 ~
 0 -1 3001
+E
+shelves shelf baskets basket~
+   A card on the shelf reads, 'Take what you need.  Leave what you can.  You
+were new once.'
+~
+E
+soup~
+   It is the kind of soup that has never been allowed to run out.  Somebody
+just keeps adding to it.
+~
 S
 #3064
-The Cryogenic Center~
-   You are standing in an impossibly white sterile room with cylindrical
-body-length canisters lined up against the walls.  The Reception is to the
-south.
+The Cold Room~
+   Your breath turns to fog in this long stone vault.  Alcoves are cut into
+the walls on both sides, each one just big enough for a person to lie down,
+and a pale frost covers everything.  Guests who sleep here do not age, do not
+dream and do not snore.  Nobody knows who built it.  The inn was put here
+because the cold was here first.  The reception is to the south.
 ~
 30 8 0 0 0 1
 D2
-The Reception is to the south.
+The reception, and a warm rug.
 ~
 ~
 0 -1 3008
+E
+alcoves alcove guests guest~
+   Most of the alcoves are empty.  In the last one an old man in very old
+clothes is sleeping peacefully.  According to his tag he is paid up for
+another two hundred years.
+~
+E
+frost~
+   It shines very faintly, even in the corners where no lamp can reach.  The
+innkeeper says that all frost does that.  It doesn't.
+~
 S
 #3065
 The Great Field Of Midgaard~
-   You are walking on a wide dirt path through the lush, green, fresh
-Midgaard countryside.  You can see to the horizon to the north, east,
-and west; the busy city of Midgaard lies to the south.  All around you
-is healthy green grass and an occasional large oak tree.  The sun feels
-wonderful on your face and a pleasant wind blows through your hair.  Birds
-chirp quietly to themselves and you can smell the faint scent of flowers
-and freshly cut grass.  You feel like you could lie down in the grass and
-stay here forever, surrounded by powerful beauty in all directions.
-   The way north appears to be blocked by a large plot device and you cannot
-see any way around it.
+   The path climbs a little here and then stops at a rockslide.  Boulders the
+size of wagons have come down from the hills and buried the mountain road to
+the north.  The Dragonhelm Mountains look very close from here.  The path
+leads back through the field to the south.
 ~
 30 0 0 0 0 2
 D0
-Unfortunately the way north is blocked by a large plot device and there
-does not seem to be any way around it.
+The mountain road is buried under tons of rock.  Nobody is getting through
+until somebody clears it.
 ~
 ~
 0 -1 -1
 D2
-The path continues through the field to the south, past the Proving Halls
-on the eastern side of the path.
+The path goes back past the Proving Halls.
 ~
 ~
 0 -1 3061
@@ -1401,31 +1662,34 @@ plot device~
    What more is a plot device than something to block a certain direction for
 reasons beyond your comprehension.
 ~
+E
+rockslide rocks rock boulders boulder slide~
+   Moss has started to grow on the rocks.  At the bottom of the pile somebody
+has left a shovel, one full bucket and a note that says, 'Gone to lunch.'
+~
 S
 #3066
 The Dirt Path~
-   You are walking along a narrow dirt path through the lush, green,
-fresh Midgaard countryside.  You can see to the horizon to the north
-and east; the busy city of Midgaard lies to the south.  All around
-you is healthy green grass and an occasional large oak tree.  The sun
-feels wonderful on your face and a pleasant wind blows through your
-hair.  Birds chirp quietly to themselves and you can smell the faint
-scent of flowers and freshly cut grass.  You feel like you could lie
-down in the grass and stay here forever, surrounded by powerful beauty
-in all directions.
-   There is a large rusty gate sitting in a stone archway just to the
-west.
+   A narrow dirt path winds through the long grass here, and not many people
+have walked on it lately.  A large rusty gate sits in a stone archway just to
+the west, with nothing on either side to stop anyone from walking around it.
+The main path is to the east.
 ~
 30 0 0 0 0 2
 D1
-The path meets up with a larger path just to the east.
+The path meets a larger one.
 ~
 ~
 0 -1 3061
 D3
-There is a large rusty gate just to the west.
+A large rusty gate, standing open.
 ~
 ~
 0 -1 3600
+E
+gate archway arch~
+   The stones of the arch are laid in black and white squares.  You try
+walking around it, and find that you would rather not.
+~
 S
 $~

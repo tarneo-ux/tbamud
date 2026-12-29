@@ -304,16 +304,18 @@ A small box is here.~
 10 0 0 0
 5 50 10 0 0
 #3034
-atm teller banks machine~
-an automatic teller machine~
-An automatic teller machine has been installed in the wall here.~
+strongbox box bankers banks atm~
+a banker's strongbox~
+A banker's strongbox is bolted to the wall here.~
 ~
 12 cdeg 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0 0
 E
-atm teller bank machine~
-   There is a small note on the machine which says:
+strongbox box bankers bank atm~
+   The iron lid has a slot, a small brass wheel and no keyhole.  What goes into
+one strongbox can be taken out of any other, and the bank will not say how.  A
+notice on the front says:
 
 To use, type 'BALANCE', 'WITHDRAW <amount>', or 'DEPOSIT <amount>'.
 Please report any strange occurrences to the bank manager.
@@ -335,16 +337,17 @@ lightning dancing along the sides of the fountain.  It seems to be enchanted in
 some manner, as the water level seems to never lower.
 ~
 #3036
-cashcard card atm banks~
-a cashcard~
-A handy dandy cashcard is sitting on the ground here.~
+token bank banks cashcard card~
+a bank token~
+A brass bank token is lying on the ground here.~
 ~
 12 cdeg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1000 10 0 0
 E
-cashcard card atm~
-   There is some writing on the back of the card which reads:
+token bank cashcard card~
+   It is stamped with a strongbox on one side.  Coins pressed against it are
+simply gone, and safely in the bank.  Tiny letters on the back read:
 
 To use, type 'BALANCE', 'WITHDRAW <amount>', or 'DEPOSIT <amount>'.
 Please report any strange occurrences to the bank manager.
