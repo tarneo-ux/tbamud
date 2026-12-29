@@ -754,7 +754,7 @@ teleport~
 wait 1 sec
 set Sanctus 100
 set jade 400
-set newbie 500
+set newbie 18600
 set sea 600
 set camelot 775
 set arena 2000
@@ -763,7 +763,6 @@ set Orc 4401
 set monastery 4512
 set ant 4600
 set zodiac 5701
-set graveyard 7401
 set zamba 7500
 set oasis 9000
 set northern 10004
@@ -774,11 +773,9 @@ set omega 11501
 set hannah 12500
 set wyvern 14000
 set cardinal 17501
-set circus 18700
 set wester 20001
 set terringham 23200
 set dragon 23300
-set school 23400
 set mines 23500
 set aldin 23600
 set crystal 23800
@@ -822,7 +819,6 @@ set werith's 28900
 set lizard 29000
 set black 29100
 set kerofk 29202
-set froboz 29600
 set enclave 29700
 set desire 29801
 set ancalador 30000

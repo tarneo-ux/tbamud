@@ -11190,8 +11190,8 @@ Usage: teleport <zone>
 
 The teleporter is used to transfer players between zones.  Accessible zones
 are listed under HELP ZONES by being CAPITALIZED.  For example to teleport to:
-  74 Newbie GRAVEyard                   -- Jojen                       3- 5
-type: teleport grave
+ 169 Gibberling CAVES                   -- Tanto                       3-10
+type: teleport caves
    The teleporter may also be used to recall back to Midgaard at any time.
 
 Uncapitalized zones are linked through a capitalized zone.
@@ -14692,7 +14692,6 @@ rumble@*tbamud.com
    2 SANCTUS II                         -- Rumble                      1-34
    3 SANCTUS III                        -- Rumble                      1-34
    4 JADE Forest                        -- Unknown                    10-25
-   5 NEWBIE Farm                        -- Unknown                     1-10
    6 SEA of Souls                       -- Unknown                    10-25
    7 CAMELOT                            -- Lok                        20-30
    9 River Island Of Minos              -- Mahatma                     4-25
@@ -14707,7 +14706,6 @@ rumble@*tbamud.com
   25 High Tower of Magic                -- Skylar                      1-30
   26 High Tower Of Magic II             -- Skylar                      1-30
   27 MEMLIN Caves                       -- Detta                      17-25
-  28 MUDSCHOOL                          -- Welcor                      1- 3
   30 Northern MIDGAARD                  -- DikuMUD                     1-33
   31 Southern MIDGAARD                  -- DikuMUD                     1-33
   32 MIDGAARD                           -- DikuMUD                     1-33
@@ -14742,7 +14740,6 @@ rumble@*tbamud.com
   71 Second Sewer                       -- Redferne                    1-19
   72 Sewer Maze                         -- Redferne                    1-19
   73 Tunnels in the Sewer               -- Redferne                    1-19
-  74 Newbie GRAVEyard                   -- Jojen                       3- 5
   75 ZAMBA                              -- Shimmer                    14-18
   78 GIDEON                             -- Arina                       7-14
   79 Redferne's Residence               -- DikuMUD                    12-26
@@ -14765,15 +14762,13 @@ rumble@*tbamud.com
  150 King Welmar's Castle               -- CircleMUD                   1-33
  169 Gibberling CAVES                   -- Tanto                       3-10
  175 CARDINAL Wizards                   -- Unknown                    18-22
- 186 Newbie Zone                        -- Maynard                     1- 7
- 187 CIRCUS                             -- Wolfgaar Arina              2- 4
+ 186 NEWBIE Zone                        -- Maynard                     1- 7
  200 WESTERN Highway                    -- Talandra                    3- 7
  201 SAPPHIRE Islands                   -- Elixias                      all
  211 TAROT                              -- Parnassus                   1-30 
  220 The Enchanted KITCHEN              -- Exa                        10-20
  232 TERRINGHAM                         -- Ferret                     21-24 
  233 DRAGON Plains                      -- Unknown                    15-17
- 234 Newbie SCHOOL                      -- Ferret                      1- 4
  235 Dwarven MINES                      -- Unknown                    10-14
  236 ALDIN                              -- Welcor                     10-14
  237 Dwarven Trade Route                -- Welcor                      3-10
@@ -14830,7 +14825,6 @@ rumble@*tbamud.com
  293 KEROFK II                          -- Amanda Builder_5 of C.A.W.  5-25
  294 TRADE Road                         -- C.A.W                       1-18
  295 Makira's JUNGLE zone               -- Martin                      5-20
- 296 FROBOZ Factory                     -- C.A.W                       1- 6
  298 Castle Of DESIRE                   -- HoneyBear                   1-30
  299 Abandoned CATHEDRAL                -- Matrix of C.A.W.           40-43
  300 ANCALADOR                          -- Mercutio of C.A.W.         6-20
@@ -14839,7 +14833,6 @@ rumble@*tbamud.com
  303 CAMPUS III                         -- Matrix of C.A.W.            1-15
  304 Temple of the BULL                 -- Aten                       10-15
  305 CHESSBOARD                         -- Aten                        2-10
- 306 Newbie TREE                        -- Kaan                        1- 9
  307 CASTLE                             -- Kaan                       21-27
  308 BARON Cailveh                      -- Kaan                       25-37
  309 Keep of Baron WESTLAWN             -- Kaan                       26-35

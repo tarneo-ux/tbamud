@@ -1116,8 +1116,8 @@ E
 teleporter~
    This teleporter is used to transfer players between zones.  Accessible zones
 are listed under HELP ZONES by being CAPITALIZED.  For example to teleport to:
-  74 Newbie GRAVEyard                   -- Jojen                       3- 5
-type: teleport grave
+ 169 Gibberling CAVES                   -- Tanto                       3-10
+type: teleport caves
    The teleporter may also be used to recall back to Midgaard at any time.
 
 Uncapitalized zones are linked through a capitalized zone.
