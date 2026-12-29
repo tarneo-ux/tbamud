@@ -6,9 +6,10 @@ A huge, black doglike thing blasts from behind trees, attacking you!
    This demon dog is a Barghest, guardian of all things evil and cruel.
 ~
 108 0 0 0 0 0 0 0 -800 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+37 4 -13 7d7+748 6d5+14
+370 164280
 8 8 0
+SpellReduction: 14
 E
 #26601
 candle~
@@ -19,9 +20,10 @@ A corpse candle shimmers before you, trying to find it's way to Peace.
 and wound up roaming this forest in search of the Way.
 ~
 762056 0 0 0 0 0 0 0 -300 E
-27 11 -6 5d5+270 4d4+4
-270 72900
+38 4 -13 7d7+798 6d5+15
+380 173280
 8 8 0
+SpellReduction: 16
 E
 #26602
 cucubeth thing pale~
@@ -32,9 +34,10 @@ A strange, pale manlike thing ambles into view, slowly turning its head your way
 in some time.
 ~
 172616 0 0 0 0 0 0 0 -900 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+39 3 -14 7d7+875 6d5+17
+390 182520
 8 8 0
+SpellReduction: 18
 E
 #26603
 ankou king lord~
@@ -44,10 +47,11 @@ Lord Ankou, King of the Dead, rides his ghostly cart through the forest.
    This awful spectre of death rides his cart through the forest searching for
 dead souls that he may claim as his own.
 ~
-778328 0 0 0 65616 0 0 0 -1000 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+778328 0 0 0 65872 0 0 0 -1000 E
+40 3 -14 8d8+780 6d5+18
+400 192000
 8 8 1
+SpellReduction: 20
 E
 #26604
 spectre ghostly~
@@ -58,10 +62,11 @@ A ghostly spectre follows alongside it's Lord, guarding the captured souls.
 man or woman or if it ever was alive at all.
 ~
 782408 0 0 0 80 0 0 0 -900 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+38 4 -13 7d7+798 6d5+15
+380 173280
 8 8 0
 DamageType: 5
+SpellReduction: 16
 E
 #26605
 man hunter vampire~
@@ -72,9 +77,10 @@ A man stands here, a wooden stake sticking out of a backpack he is wearing.
 He raises one side of his upper lip in a snarl and attacks.
 ~
 72 0 0 0 0 0 0 0 100 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+37 4 -13 7d7+748 6d5+19
+370 164280
 8 8 1
+SpellReduction: 14
 E
 #26606
 buzzard~
@@ -84,9 +90,10 @@ A buzzard spots you and heads your way, watch out!
    This nasty, dirty bird looks hungry and mean and ready to bite your face off.
 ~
 42 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+37 4 -13 7d7+548 6d5+14
+370 164280
 8 8 0
 BareHandAttack: 8
+SpellReduction: 14
 E
 $
