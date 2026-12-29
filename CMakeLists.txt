@@ -456,7 +456,9 @@ if (EXISTS ${CMAKE_SOURCE_DIR}/src/conf.h)
 endif()
 
 # ========== Source-filer ==========
-file(GLOB SRC_FILES src/*.c)
+# CONFIGURE_DEPENDS looks for new files at every build. Without it, a file that
+# arrives with a pull is left out until the next configure, and linking fails.
+file(GLOB SRC_FILES CONFIGURE_DEPENDS src/*.c)
 
 # ========== Bygg kjørbar ==========
 add_executable(circle ${SRC_FILES})
