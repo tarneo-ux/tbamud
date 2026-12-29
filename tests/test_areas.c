@@ -166,7 +166,7 @@ static void init_uniform_zones(int count, int min_level, int max_level)
     snprintf(tmp, sizeof(tmp), "Custom Zone %04d", i + 1);
     heap_zone_names[i] = strdup(tmp);
     TEST_ASSERT_NOT_NULL(heap_zone_names[i]);
-    heap_zones[i].number = i + 1;
+    heap_zones[i].number = 10000 + i; /* clear of any real, renamed zone */
     heap_zones[i].name = heap_zone_names[i];
     heap_zones[i].min_level = min_level;
     heap_zones[i].max_level = max_level;
@@ -446,6 +446,17 @@ static void test_large_area_list_exceeds_max_string_length_without_truncation(vo
   TEST_ASSERT_FALSE(overlap_legend_shown());
 }
 
+static void test_renamed_zone_shows_former_name(void)
+{
+  add_zone("Hearthdown", 5, 19, TRUE);
+  add_zone("Dollhouse", 5, 10, TRUE);
+  zones[0].number = 277;
+
+  run_areas("");
+  TEST_ASSERT_TRUE(zone_shown("(was Shire)"));
+  TEST_ASSERT_NULL(strstr(strstr(shown, "Dollhouse"), "(was"));
+}
+
 static void test_large_overlapping_area_list_includes_overlap_legend(void)
 {
   const char *after_footer;
@@ -509,6 +520,7 @@ int main(void)
   RUN_TEST(test_off_grid_zone_is_hidden);
   RUN_TEST(test_single_level_query);
   RUN_TEST(test_large_area_list_exceeds_max_string_length_without_truncation);
+  RUN_TEST(test_renamed_zone_shows_former_name);
   RUN_TEST(test_large_overlapping_area_list_includes_overlap_legend);
   RUN_TEST(test_long_zone_name_exceeds_max_string_length_without_truncation);
   return UNITY_END();

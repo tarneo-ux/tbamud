@@ -1897,10 +1897,10 @@ set  food[19] 313
 set  food[20] 314
 set  food[21] 315
 set  food[22] 447
-set  food[23] 501
-set  food[24] 502
-set  food[25] 521
-set  food[26] 537
+set  food[23] 25608
+set  food[24] 28713
+set  food[25] 31588
+set  food[26] 32525
 set  food[27] 383
 set  food[28] 622
 set  food[29] 635
@@ -1923,7 +1923,7 @@ set  food[45] 2505
 set  food[46] 2506
 set  food[47] 2546
 set  food[48] 2710
-set  food[49] 2806
+set  food[49] 30818
 set  food[50] 3009
 set  food[51] 3010
 set  food[52] 3011
@@ -1978,7 +1978,7 @@ set  food[100] 6024
 set  food[101] 6106
 set  food[102] 6107
 set  food[103] 6420
-set  food[104] 7403
+set  food[104] 7
 set  food[105] 7507
 set  food[106] 7508
 set  food[107] 7509
@@ -2088,8 +2088,8 @@ set  food[210] 29412
 set  food[211] 29413
 set  food[212] 29414
 set  food[213] 29504
-set  food[214] 29602
-set  food[215] 29603
+set  food[214] 25409
+set  food[215] 30141
 set  food[216] 30105
 set  food[217] 30106
 set  food[218] 30107

@@ -2813,12 +2813,36 @@ static void append_area_text(char **buf, size_t *cap, size_t *len, const char *f
   }
 }
 
+/* Zones that have been renamed, with the name longtime players knew them by.
+ * Add a line here whenever a zone is renamed. */
+static const struct {
+  zone_vnum number;
+  const char *name;
+} former_zone_names[] = {
+  { 277, "Shire" }
+};
+
+/** Find the name a zone had before it was renamed.
+ * @param number The vnum of the zone.
+ * @retval const char * The old name, or NULL if the zone was never renamed. */
+static const char *former_zone_name(zone_vnum number)
+{
+  size_t i;
+
+  for (i = 0; i < sizeof(former_zone_names) / sizeof(former_zone_names[0]); i++)
+    if (former_zone_names[i].number == number)
+      return former_zone_names[i].name;
+
+  return NULL;
+}
+
 ACMD(do_areas)
 {
   int i, hilev=-1, lolev=-1, zcount=0, lev_set;
   size_t len = 0, cap = 4096;
   char arg[MAX_INPUT_LENGTH], *second, lev_str[MAX_INPUT_LENGTH], *buf;
   bool show_zone = FALSE, overlap = FALSE, overlap_shown = FALSE;
+  const char *old_name;
 
   one_argument(argument, arg);
 
@@ -2896,9 +2920,11 @@ ACMD(do_areas)
     if (show_zone) {
       if (overlap) overlap_shown = TRUE;
       lev_set = get_zone_levels(i, lev_str);
-      append_area_text(&buf, &cap, &len, "\tn(%3d) %s%-*s\tn %s%s\tn\r\n", ++zcount, overlap ? QRED : QCYN,
+      old_name = former_zone_name(zone_table[i].number);
+      append_area_text(&buf, &cap, &len, "\tn(%3d) %s%-*s\tn %s%s\tn%s%s%s\r\n", ++zcount, overlap ? QRED : QCYN,
                  count_color_chars(zone_table[i].name)+30, zone_table[i].name,
-                 lev_set ? "\tc" : "\tn", lev_set ? lev_str : "All Levels");
+                 lev_set ? "\tc" : "\tn", lev_set ? lev_str : "All Levels",
+                 old_name ? " (was " : "", old_name ? old_name : "", old_name ? ")" : "");
     }
   }
   append_area_text(&buf, &cap, &len, "%s%d%s area%s found.\r\n", QYEL, zcount, QNRM, zcount == 1 ? "" : "s");
