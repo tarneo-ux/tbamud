@@ -1,1349 +1,1648 @@
 #6200
-In The Forest~
-   The trail ends here where the mountains begin abruptly.
-Looking up, you note that the climb would be rough,
-hazardous, and probably not worth the effort; the energy
-barrier continues up the mountain side out of sight.  The
-only exit is back to the east.
+Where The Wall Meets The Mountain~
+   The trail and the wall of light both run into the mountain here, and only
+the trail stops.  The wall goes on up the bare rock until you lose sight of
+it.  The climb would be long, cold and pointless, so the only way is back to
+the east.
 ~
 62 0 0 0 0 3
 D1
+The trail follows the wall back into the forest.
 ~
 ~
 0 -1 6201
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   You can see the woods go on behind it, a little pale, as if through a
+glass of milk.  It goes up, and it goes down into the ground too.  Somebody
+has dug to check.
+~
+E
+hole ground spade~
+   It is a good deep hole, with a spade in it and a note: 'STILL WALL. -
+Bert'
 ~
 S
 #6201
-In The Forest~
-   To the west the mountains rise high up, rocky and
-lifeless.  The trail you are walking on heads west
-to the end of the forest, and back east.  Each way the
-strange energy barrier stands just to the north,
-inscrutable, magical, and impenetrable.
+Beside The Wall~
+   A wall of pale light hums along the north side of this trail, higher than
+the trees.  The branches that touch it are in full summer leaf, and the rest
+are bare.  The trail runs west to the mountains and east through the forest.
 ~
 62 0 0 0 0 3
 D1
+The trail goes on beside the wall.
 ~
 ~
 0 -1 6202
 D3
+The mountains, and the end of the trail.
 ~
 ~
 0 -1 6200
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   You push at it.  It pushes back, just as hard as you did and not a bit
+harder.  It seems to be a polite sort of wall.
+~
+E
+branches trees leaves~
+   One leaf has let go of its twig.  It has been hanging in the air next to
+it for some time.
 ~
 S
 #6202
-In The Forest~
-   This trail runs parallel to the energy barrier to your
-north, seemingly all the way up to the mountains to the
-west that form the boundries of this valley.  Walking
-along, you scare a small squirrel, which leaps through
-the barrier without a second thought!  Your hand is still
-repulsed by the magical field, however.
+The Picnic Table~
+   A picnic table stands here, facing the wall of light, with a painted sign
+beside it.  A squirrel runs over the table, takes a crust and jumps straight
+through the wall without slowing down.  The trail runs east and west.
 ~
 62 0 0 0 0 3
 D1
+The trail follows the wall to a crossing.
 ~
 ~
 0 -1 6203
 D3
+The trail goes on towards the mountains.
 ~
 ~
 0 -1 6201
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   The squirrel looks back at you from the other side.  You try to put your
+hand through after it, and you can't.
+~
+E
+sign table picnic~
+   The sign says, 'SEE THE WONDERFUL WALL! Sit!  Eat!  Do Not Lick!'  Under
+it is a column of tally marks, headed 'LICKED IT'.
 ~
 S
 #6203
-In The Forest~
-   The northern pathway stops abruptly here, halted by
-some sort of glowing energy barrier running through the
-woods.  A game trail, seemingly well traveled, runs east-
-west along the magical barrier's length.  Very strange.
+The Wall Of Light~
+   A trail comes up from the south here and stops with its nose against a
+wall of pale light.  The wall hums, and it runs off through the trees as
+straight as a ruler.  You can follow it east or west, or go back south into
+Haon-Dor.
 ~
 62 0 0 0 0 3
 D1
+The trail follows the wall.
 ~
 ~
 0 -1 6204
 D2
+The trail leads south, deeper into Haon-Dor.
 ~
 ~
 0 -1 6139
 D3
+The trail follows the wall.
 ~
 ~
 0 -1 6202
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   It is as smooth as water and as high as you can see.  Far up, it bends
+over like the lid of a box.  Somebody has gone to a lot of trouble to keep
+something in.  Or out.
+~
+E
+board notice sign~
+   A board has been nailed to a stump: 'ORKS BEHIND WALL. DANGER. Do not
+feed.'  Someone else has written, 'has anybody asked them?'
 ~
 S
 #6204
-In The Forest~
-   The energy barrier runs through the woods on its east-
-west course here, just north of the trail you are walking
-on.  A faint humming seems to eminate from the glowing
-field, pushing the normal sounds of the forest into the
-background.  For a short moment, you wonder if the field
-is keeping something in, or you out.  It makes you
-wonder...
+Beside The Wall~
+   The hum of the wall pushes all the other sounds of the forest into the
+background here.  It is one high, soft note that never stops for breath.
+Pebbles have been laid out in rows along the foot of the light.  The trail
+runs east and west.
 ~
 62 0 0 0 0 3
 D1
+The trail follows the wall to a corner.
 ~
 ~
 0 -1 6205
 D3
+The trail follows the wall to a crossing.
 ~
 ~
 0 -1 6203
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   You lay your ear against it.  For a moment you think that you hear
+somebody crying on the other side, a long way in.
+~
+E
+pebbles pebble rows stones~
+   It is a game of noughts and crosses.  The noughts are on this side and the
+crosses are on the other.  Nobody has made a move for a long time.  It is the
+orc's turn.
 ~
 S
 #6205
-In The Forest~
-   The energy field makes a sudden ninety-degree turn
-here, running to the north and west out of sight through
-the thickening woods.  The trail you are on curves to
-skirt the edge of the magical barrier in either direction.
-Curious... who or what is keeping this field in place,
-and for what purpose?
+The Corner Of The Wall~
+   The wall turns a corner here, as sharp as the corner of a house, and runs
+off to the north.  A bird's nest sits exactly on the bend, half in and half
+out.  The trail goes around the corner, north and west.
 ~
 62 0 0 0 0 3
 D0
+The trail follows the wall north.
 ~
 ~
 0 -1 6206
 D3
+The trail follows the wall west.
 ~
 ~
 0 -1 6204
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   Down by the ground, small neat letters have been drawn in the light
+itself: 'CORNER 2 OF 4. HOLDING. E.'
+~
+E
+nest bird eggs~
+   There are four eggs in it.  The two outside the wall have hatched and
+flown.  The two inside are still warm.
 ~
 S
 #6206
-In The Forest~
-   The woods thicken here, and surpisingly, you see a tree
-completely cut in half by the magical barrier running
-north-south here.  The tree looks healthy and unaffected
-by the energy field passing right through its center.
-Odd...
+The Divided Tree~
+   The wall cuts straight through the middle of an old beech tree here, and
+the tree doesn't seem to have noticed.  One half of it is gold and dropping
+its leaves.  The other half is green.  The trail runs north and south.
 ~
 62 0 0 0 0 3
 D0
+The trail follows the wall north.
 ~
 ~
 0 -1 6207
 D2
+The trail follows the wall to a corner.
 ~
 ~
 0 -1 6205
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   It passes through the wood without a mark.  It isn't cutting the tree.  It
+is only deciding which half is allowed to have an autumn.
+~
+E
+tree beech leaves~
+   Two hearts have been carved in the bark, one on each side of the light.
 ~
 S
 #6207
-In The Forest~
-   The magical energy barrier runs straight north-south,
-unaffected by dips in the grounds, intervening rocks and
-trees, everything.  From the north, you hear a faint
-rushing noise above the humming of the field.  The trail
-you are on continues to the north and south, only a few
-feet away from the barrier it follows.
+Beside The Wall~
+   The ground dips and rises here, and there are rocks and roots in the way,
+but the wall takes no notice of any of it.  You have to climb, and it
+doesn't.  You can hear running water to the north.  The trail runs north and
+south.
 ~
 62 0 0 0 0 3
 D0
+The wall changes color up there.
 ~
 ~
 0 -1 6208
 D2
+The trail goes on to a tree that has been cut in two.
 ~
 ~
 0 -1 6206
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   The top of the wall is perfectly level.  Whoever made this can't stand
+things that are crooked.
+~
+E
+rocks rock roots~
+   Someone has scratched on a rock: 'Bets on what the wall is for.  Dragon 3,
+Tax 7, Art 1.'
 ~
 S
 #6208
-In The Forest~
-   Here the field changes color, becoming almost
-transparent.  Beyond, you think you can make out a few
-shapes, but nothing too terribly distinct.  From the north
-comes the rushing sound of water, and through the trees
-you believe you can see a river cutting through the
-forest.  The trail you are on leads north-south through
-the woods, following the energy barrier all along its
-length.
+The Thin Place~
+   The wall is so thin here that you can see shapes moving behind it, slow
+and stooping.  The hairs on your arm lean towards the light to the west.  You
+think that you could push your way through, if you wanted to.  The trail runs
+north to a river and south through the woods.
 ~
 62 0 0 0 0 3
 D0
+A river runs through the trees.
 ~
 ~
 0 -1 6209
 D2
+The trail follows the wall south.
 ~
 ~
 0 -1 6207
 D3
+The wall is as thin as a curtain here.  You could walk into it.
 ~
 ~
 0 -1 6210
 E
-barrier energy~
-   You can see a clearing beyond, the barrier not fully blocking out the area
-behind.  You think it might be possible to push your way through, if the damn
-thing doesn't kill you first.
+barrier energy wall light~
+   It is worn, like the step of an old house.  A great many people have been
+pushed through at this very spot.  All of the footprints go in.
 ~
 S
 #6209
 The River's Edge~
-   A river flows through the forest here, its water clean
-and clear.  The energy barrier runs right out into the
-middle of the river, and then makes another ninety-degree
-turn to the west.  The water seems to have no problem
-penetrating the magical field, however.
-   The river seems too wide and too swift to cross here.
-It appears the only way to go is back to the south.
+   The wall walks straight out into the river here, and in the middle it
+turns west, as if it knew where it was going.  The clean water runs through
+it and never makes a ripple.  The river is too fast to cross, so you can only
+go back south.
 ~
 62 0 0 0 0 3
 D2
+The trail follows the wall into the woods.
 ~
 ~
 0 -1 6208
 E
-barrier energy~
-   You can faintly see the woods continue beyond it, but it seems there's no way
-through.  The field rises high up into the air, and seems to form a ceiling
-above the woods, preventing a flying entrance.  You'd also bet it extends deep
-into the ground.
+barrier energy wall light~
+   Small letters are drawn in the light, just over the water: 'CORNER 3 OF 4.
+HOLDING. E.'
+~
+E
+river water~
+   A paper boat comes out through the wall and floats away.  You are just
+able to read what is written on the side, in careful, crooked letters:
+'HELO.'
 ~
 S
 #6210
-Just Passing Through...~
-   The energy barrier seems to push against you
-ineffectively as you shove your way through it.  All your
-hairs stick up on your body from the static electricity,
-and electric shocks sting your body from every metallic
-piece of equipment you are carrying.  You think with a
-final shove, you can break through to the other side...
+Inside The Wall~
+   You are inside the wall.  It is all white, and every hair on your body is
+standing up.  Your buckles snap and spark, and one of your teeth has begun to
+hum.  You have the odd idea that something is counting you.  One good shove
+will take you out, to the east or to the west.
 ~
 62 4 0 0 0 5
 D1
+Out of the wall, back into Haon-Dor.
 ~
 ~
 0 -1 6208
 D3
+Out of the wall, on the side where the orcs live.
 ~
 ~
 0 -1 6211
 S
 #6211
-By The Barrier~
-   To the west the magical energy barrier crackles and
-hums to itself, almost looking harmless.  Almost -- all
-around on the ground are charred corpses and bodies.
-Several poles with skulls on top face to the west, warning
-travellers on the forest paths away from here.  The air
-smells of death and decay, and the air is very still.  You
-feel uncomfortable.
+The Row Of Skulls~
+   Skulls look at you from a row of poles here, all facing west with their
+backs to the wall of light.  Burned shapes lie in the grass at the foot of
+it.  They are the ones who tried to leave.  A path leads west into the woods,
+and the wall is to the east.
 ~
 62 4 0 0 0 3
 D1
+The wall of light.  It hums, almost kindly.
 ~
 ~
 0 -1 6210
 D3
+A path into the woods.
 ~
 ~
 0 -1 6212
 E
-corpse body bodies corpses skull skulls~
-   Demi-human, from the size.  The foreheads slop down to a blocky brow, and the
-braincase seems rather small.  On a hunch, you check one of the feet of a
-torched body.  Cloven, like a pig's...  Orcs.
+corpse body bodies corpses skull skulls shapes poles~
+   They were orcs.  The poles aren't a threat.  The orcs put them up to warn
+their own children: do not go near the light.
+~
+E
+barrier energy wall light~
+   It will let you through.  It won't let them.  Somebody made it so that it
+knows the difference.
 ~
 S
 #6212
-A Clearing In The Forest~
-   Several trails in the forest intersect here in a small
-clearing.  The dirt seems matted down, and you see many
-footprints in the soil.   Nearby you hear a bird's chirp
-abruptly cut off in a loud squawk, and then silence.  The
-paths seem well-traveled, the undergrowth matted down and
-the foliage hacked away to leave plenty of room or a
-traveller to pass in every cardinal direction, excepting
-the west path seems fairly overgrown...
-   You feel watched.
+The Signpost~
+   Four paths meet in this clearing, and the orcs have put up a signpost.  A
+bird sings somewhere close by, then squawks, and then there is one bird less.
+The paths lead north, east, south and west, and the one to the west is
+overgrown.
 ~
 62 0 0 0 0 3
 D0
+A path leads down to the river.
 ~
 ~
 0 -1 6213
 D1
+A path leads to the wall, and some poles with skulls on them.
 ~
 ~
 0 -1 6211
 D2
+A path leads into the hunting grounds.
 ~
 ~
 0 -1 6217
 D3
+An overgrown path.
 ~
 ~
 0 -1 6228
 E
+sign signpost post~
+   The arms say 'RIVVER', 'DETH', 'DINNER' and 'HOME, LONG WAY'.
+~
+E
 foot footprint footprints print prints~
-   Cloven hoofs, two feet...  They walk erect whatever they are.
+   They were made by split hooves, two to a person.  Whoever made them was
+limping.
 ~
 S
 #6213
-A Forest Trail~
-   The northern trail winds through the trees, heading
-from a forest clearings to the south to where there appears
-to be a river's edge to the north.  This trail appears to
-be well-used and you spot many tracks in the earth.  Again
-the hairs on the back of your neck stand up, and you wonder
-if you're being spied upon.
+The Fishbone Chimes~
+   Somebody has hung fish bones on threads from the branches here, and they
+click together in the wind.  It is a pleasant sound once you stop thinking
+about what it is.  The trail runs north to the river and south to a clearing.
 ~
 62 0 0 0 0 3
 D0
+The river.
 ~
 ~
 0 -1 6214
 D2
+A clearing with a signpost.
 ~
 ~
 0 -1 6212
+E
+bones bone threads fish~
+   They are sorted by size, and the smallest are painted blue.  An orc spent
+a whole afternoon on this, and was happy.
+~
 S
 #6214
-The River's Edge~
-   A beautiful river flows swiftly by, the current looking
-quite dangerous in fact.  Out in the center of the river
-you spot the energy barrier enclosure... no way out here.
-Looking up, you see a bird fly right through the barrier
-overhead and wonder as to the force field's nature.  This
-path leads south into the forest, and westwards along the
-river's edge.
+The Trout Pool~
+   The river runs fast and cold, and there is a deep place under the bank
+where the trout like to stand.  A flat stone has been worn smooth by people
+sitting on it.  A trail leads south into the forest, and a path follows the
+river west.
 ~
 62 0 0 0 0 2
 D2
+A trail into the forest.
 ~
 ~
 0 -1 6213
 D3
+The path goes on along the river.
 ~
 ~
 0 -1 6215
+E
+stone river trout water~
+   You lean over.  The trout look up, and one of them is very old and has a
+fish hook in its lip like an earring.
+~
+E
+barrier energy wall light~
+   It stands out there in the middle of the river, and it arches over your
+head from bank to bank.  A bird flies through it as if it were nothing.
+~
 S
 #6215
-The River's Edge~
-   The river flows on its course, unhampered by the energy
-barrier passing right down its center for as far as you
-can see in both directions.  The path you are on travels
-along the length of the river to the east and west
-in between the water and the forest's edge.  Once again you
-shiver and feel that unmistakeable sense that you are
-being watched.  Disturbing.
+The Paper Boats~
+   Little paper boats are caught in the reeds along this bank, dozens of
+them, gray and soft with water.  The path runs east and west between the
+river and the trees.
 ~
 62 0 0 0 0 2
 D1
+The path goes on to a deep pool.
 ~
 ~
 0 -1 6214
 D3
+The path ends at some big rocks.  Somebody is there.
 ~
 ~
 0 -1 6216
+E
+boats boat paper reeds~
+   You open one up.  It is a page from a notebook, in a fine and upright
+hand: '...Subject 9 no worse.  Subject 9 no better.  Subject 9 asks me what
+day it is.'  On the back a child has drawn a fish.
+~
 S
 #6216
-The River's Edge~
-   A large out-cropping of rock blocks this path along the
-river to the west, and you don't spot any way around it;
-the woods are too thick to the south, the river too swift
-to the north, the magical barrier above you.  This is a
-nice area, however, as evidenced by the amount of traffic
-this path gets.  From the marks in the grass, you guess
-that this is a favored resting spot.
+The Fishing Place~
+   A great shelf of rock shuts off the bank here and makes a warm, quiet
+corner out of the wind.  The grass has been pressed flat by somebody who
+comes here every day.  The only way is back to the east.
 ~
 62 0 0 0 0 2
 D1
+The path along the river.
 ~
 ~
 0 -1 6215
+E
+grass rock corner basket~
+   There is a lunch basket with the crusts left in it, a jar of worms, and a
+medical book with a duck drawn on every page.
+~
 S
 #6217
-A Forest Trail~
-   This well-used forest trail leads south.  Among the
-foot-tracks in the dirt, you spot a few animal tracks as
-well, leading you to believe that these trails are used by
-hunters.  Why would they be enclosed in this manner,
-however?
-   There is a clearing to the north, and the path
-continues to the south.
+The Flagged Snares~
+   Snares are set all along this trail, and next to each one there is a
+small, helpful flag.  The trail runs north to a clearing and south into the
+hunting grounds.
 ~
 62 0 0 0 0 3
 D0
+A clearing with a signpost.
 ~
 ~
 0 -1 6212
 D2
+The trail goes on into the forest.
 ~
 ~
 0 -1 6219
+E
+snare snares flag flags~
+   You read one of the flags.  'SNARE. NOT FOR ORKS. ORKS STEP OVER.' On the
+next, in another hand: 'Grut, that means YOU.'
+~
 S
 #6218
-A Forest Trail~
-   This trail leads north-south... obviously a gaming
-trail.  The woods, mostly deciduous trees with the
-accompanying ground foliage, crowd in to either side.
-A shrub to your left shows a fresh cutting wound...
-looks like a sharp object like a knife or machete did
-the damage.
-   A crackle in the leaves spins you around, to see
-nothing.  Something is watching you, you feel it.
-Where?
+The Watching Bush~
+   The bushes along this trail have been cut back with something sharp.  A
+twig snaps behind you, and you spin around, and there is nobody there at all,
+very loudly.  The trail runs north and south.
 ~
 62 0 0 0 0 3
 D0
+The trail leads up to stonier ground.
 ~
 ~
 0 -1 6233
 D2
+The trail bends, among some ferns.
 ~
 ~
 0 -1 6226
+E
+bushes bush twig~
+   Two eyes look out of the bush.  'Bush,' says the bush.
+~
 S
 #6219
-A Forest Trail~
-   The trail changes direction here, turning to the north
-and west.  A large tree to your south bears an interesting
-artifact; a rusty arrowhead embedded in the wood.  It
-looks as if the arrow had been  broken off at the head,
-the wood scratched at, and the arrowhead left behind.
-Otherwise, there doesn't seem to be much of interest in
-this particular section of the woods.
+The Target Oak~
+   A tall oak stands at the bend of this trail with a target painted on it.
+There are arrows in every tree nearby, and none in the oak.  The trail leads
+north and west.
 ~
 62 0 0 0 0 3
 D0
+The trail runs along a line of snares.
 ~
 ~
 0 -1 6217
 D3
+The trail goes on into the forest.
 ~
 ~
 0 -1 6220
+E
+oak target arrow arrows tree trees~
+   The nearest arrow is a hand's width from the edge.  Somebody has cut a
+proud date next to it.
+~
 S
 #6220
-A Forest Trail~
-   This is a winding east-west path through the thickening
-forest.  The grass along the path is matted down from
-frequent traffic.  The path continues to the east, and
-there seems to be a small clearing to the west.
-   A faint noise makes you stand stock still.  You could
-have sworn you heard a voice nearby.  Whatever it was, it
-wasn't speaking common.
+The Counting Voice~
+   The grass on this path is worn away by many feet, all of them in a hurry.
+You stand still and hear a voice, low and rough, just behind the trees.  It
+is counting.  The path runs east, and west to a small clearing.
 ~
 62 0 0 0 0 3
 D1
+The path leads to a big oak.
 ~
 ~
 0 -1 6219
 D3
+A small clearing.
 ~
 ~
 0 -1 6221
+E
+voice trees~
+   You can't see anyone.  '...four, five, SEVEN,' says the voice.  There is a
+long and unhappy pause.  'We was seven.'
+~
 S
 #6221
-A Small Clearing~
-   In the middle of this small clearing in the forest is a
-fairly large rock sticking up out of the ground.  Paths
-lead away to the east, west, and south from here.  The
-trees above block out the sky fairly effectively, also
-blotting out the glowing energy barrier above your head.
+The Hunters' Table~
+   A big, flat rock stands in the middle of this clearing like a table, and
+hunters have sat around it for many years.  The light of the wall shines down
+through the leaves overhead.  Paths lead east, south and west.
 ~
 62 0 0 0 0 3
 D1
+A well-worn path.
 ~
 ~
 0 -1 6220
 D2
+A small path leads to a bigger one.
 ~
 ~
 0 -1 6222
 D3
+The trail bends around the trees.
 ~
 ~
 0 -1 6227
 E
-rock boulder~
-   There is dried blood on it.
+rock boulder table blood~
+   There is dried blood on it, and a picture of the hunt scratched into the
+stone: ten orcs, and one enormous deer.  In the newest picture there are
+three orcs, and the deer is laughing.
 ~
 S
 #6222
-A Forest Trail~
-   A smaller northern path leads away from the main east-
-west trail here towards a clearing.  The main path leads
-windingly around the trees to the east and west, the woods
-blocking out whatever may be ahead.  Again you get that
-strange feeling of being watched.
+The Boot In The Tree~
+   An old boot hangs from a branch at this fork, with a bunch of herbs
+growing in it.  The main trail runs east and west, and a smaller path leads
+north to a clearing.
 ~
 62 0 0 0 0 3
 D0
+A small clearing with a rock in it.
 ~
 ~
 0 -1 6221
 D1
+The trail leads to another clearing.
 ~
 ~
 0 -1 6223
 D3
+The trail goes on along the wall.
 ~
 ~
 0 -1 6225
+E
+boot herbs~
+   They are healing herbs.  Half of them have been picked, and the rest have
+a tag: 'LEEVE SUM FOR NEXT ORK.'
+~
 S
 #6223
-A Forest Trail~
-   The trail leads east and west here through the forest.  To the west you spot
-an area where a smaller path breaks off from the main track.  Eastwards seems to
-be another small clearing that seems to be well used; there are many tracks
-leading in that direction.
+The Wrong Way Round~
+   Deer tracks cross this trail from every side, and all of them go east.
+Orc tracks follow them.  After that the orc tracks come back, faster, with
+deer tracks behind them.  The trail runs east and west.
 ~
 62 0 0 0 0 3
 D1
+A clearing, with something white in it.
 ~
 ~
 0 -1 6224
 D3
+The trail leads back to a fork.
 ~
 ~
 0 -1 6222
+E
+tracks track deer~
+   You measure one of the deer tracks with your hand, and then with both
+hands.  You decide to walk quietly.
+~
 S
 #6224
-The Dead End~
-   The ground has been cleared of vegetation in this small
-clearing, and several large, man-made salt licks lie on
-the ground and stand on poles here.  There are many animal
-tracks in the earth -- the salt licks must attract
-wildlife for miles around.  You think this would be a good
-place to hide and wait for dinner if you were a hunter...
+The Salt Licks~
+   Big lumps of salt stand on poles around this clearing, licked into strange
+and rather lovely shapes.  The hunters put them here to bring in the deer.
+The trail leads back to the west.
 ~
 62 0 0 0 0 3
 D3
+The trail goes back into the forest.
 ~
 ~
 0 -1 6223
+E
+salt lumps poles lick licks~
+   One has been licked into something like a swan.  One of the hunters has
+given it first prize.
+~
+E
+seat hide bushes~
+   There is a hiding place in the bushes, with a cushion.  The hunter who sat
+here wrote on the wall: 'NO DEER. NO DEER. DEER!! WE LOOKED AT EACHOTHER.
+COUDNT DO IT.'
+~
 S
 #6225
-A Forest Trail~
-   This trail leads east-west through the forest foliage,
-around the trees and up and down the slight rises.  The
-area is quiet and serene, except for the energy barrier
-keeping you in to the south.  For just a moment, you wonder
-if you're still being watched...
+The Trail Without Shadows~
+   The wall runs close along the south side of this trail, and its light lies
+across the ground like snow.  Nothing under it throws a shadow, and that
+includes you.  The trail runs east and west.
 ~
 62 0 0 0 0 3
 D1
+The trail leads to a fork.
 ~
 ~
 0 -1 6222
 D3
+The trail bends, among some ferns.
 ~
 ~
 0 -1 6226
+E
+barrier energy wall light~
+   From this side you can see where hands have been laid on it, hundreds of
+them, one over the other.  They are big hands, with small ones underneath.
+~
+E
+shadow snow ground~
+   You hold up your arm.  Nothing.  You feel a little less certain about
+yourself.
+~
 S
 #6226
-A Forest Trail~
-   The trail bends here, leading away to the north and
-east.  Far off the the distance you hear the squawk of a
-large bird-of-prey searching the skies for a meal.  The
-ferns around you rustle gently in the light breeze.
-Somehow, the threatening aura that pervades over the rest
-of the area seems absent here.  You feel almost relaxed...
+The Ferns~
+   Deep green ferns fill this bend of the trail, and a light breeze moves
+over them.  For the first time since you came through the wall, nobody is
+watching you.  You feel almost at home.  The trail leads north and east.
 ~
 62 4 0 0 0 3
 D0
+The trail goes on between some bushes.
 ~
 ~
 0 -1 6218
+D1
+The trail runs beside the wall.
+~
+~
+0 -1 6225
+E
+ferns fern stone~
+   In among the ferns is a small stone with flowers on it, and some words cut
+by a patient hand: 'HERE IS GRANMA. SHE GOT AWAY BEFORE THE LITE.'
+~
 S
 #6227
-A Forest Trail~
-   A bend in the forest trail allows you to go east and
-north here.  To the east you spot a small clearing, while
-northwards this trail seems to join a much larger one
-leading through the woods.  On the ground is half of a
-broken knife handle, made of bone and dried leather,
-useless now.  You wonder if the owner is watching you
-now -- something certainly is.
+Half A Knife~
+   Half of a bone knife sticks out of the mud on this bend, and somebody has
+stopped to put up a small fence around it.  The trail leads east to a
+clearing and north to a bigger trail.
 ~
 62 0 0 0 0 3
 D0
+A wider trail.
 ~
 ~
 0 -1 6232
 D1
+A small clearing.
 ~
 ~
 0 -1 6221
+E
+knife fence bone~
+   A tag on the fence says, 'DO NOT MOVE. LOOKING FOR UTHER HALF.' The mud
+has dried and the tag has faded, but the fence has been mended this week.
+~
 S
 #6228
-A Forest Trail~
-   This path leads from the main clearing to the west to
-intersect with a north-south path just to the east.  A
-small sapling on the north side of the trail has a rope
-tied around one of its top branches; an unused snare
-evidently.  You still feel as if you're being watched in
-the back of your mind, and adrenaline pumps into your
-brain like a lightning fuzz.
+The Big Snare~
+   A young tree has been bent over the trail here and tied down with a rope.
+It is the biggest snare in the forest, and there is an orc's left shoe
+hanging from the top of it.  The path runs east to a clearing and west to
+another trail.
 ~
 62 0 0 0 0 3
 D1
+A clearing with a signpost.
 ~
 ~
 0 -1 6212
 D3
+The path joins another trail.
 ~
 ~
 0 -1 6229
+E
+snare rope tree shoe~
+   You read the flag.  'SNARE. NOT FOR ORKS. TOLD YOU GRUT.'
+~
 S
 #6229
-A Forest Trail~
-   A north-south trail leads through the woods here, with
-a small side trail leading off to the east.  The trees
-provide adequate cover from the sky, but through a few
-holes in the foliage you spot the magical barrier above
-you, keeping you from escaping by flight.  You feel
-slightly captured.
+The Green Hall~
+   The branches meet over this trail like the roof of a long green hall.
+Through the gaps you can see the light of the wall, where the sky should be.
+The trail runs north and south, and a side path leads east.
 ~
 62 0 0 0 0 3
+D0
+The trail bends around a very odd tree.
+~
+~
+0 -1 6235
 D1
+An overgrown side path.
 ~
 ~
 0 -1 6228
 D2
+The trail joins a wider one.
 ~
 ~
 0 -1 6230
+E
+gaps light sky roof branches~
+   You wait for a cloud to go by.  It takes you a while to see that there is
+only one, and that it's always the same cloud.
+~
 S
 #6230
-A Forest Trail~
-   Two trails come together here, a large northern path
-heading away from tracks leading to the east and west.
-The western path seems to be the most traveled, and the
-east hardly at all.  There seems to be less trees around
-here... it seems as if many have been cut down by some
-sort of crude tools.  This land clearing appears to be
-especially true to the east.
+The Stumps~
+   Tree stumps stand all around this place where the trails come together,
+and every one of them has been used as a seat.  A strong smell comes from the
+east.  The trails lead north, east and west.
 ~
 62 0 0 0 0 3
 D0
+The trail goes in under the branches.
 ~
 ~
 0 -1 6229
 D1
+A clearing.  It smells dreadful.
 ~
 ~
 0 -1 6231
 D3
+The widest trail, with a lot of hoofprints on it.
 ~
 ~
 0 -1 6232
+E
+stumps stump seat~
+   Each stump has a mark cut into it for whoever sits there.  There are fifty
+or more.  On most of them, moss has begun to grow over the mark.
+~
 S
 #6231
-A Clearing~
-   The trees have been cut down around here, and many of
-the trunks hollowed out with sharp stones and lined with
-treated leather to make almost-waterproof tubs.  A foul
-smelling brown fluid, tannin evidently, fills many of
-these, soaking into various bits and pieces of animal
-hides.  Crude, but workable.
+The Tannery~
+   Hollow logs stand in rows here, full of a brown and terrible soup in which
+animal skins are soaking.  This is where the orcs make leather.  It's careful
+work, and your eyes are streaming.  The trail is to the west.
 ~
 62 0 0 0 0 3
 D3
+The trail, and air.
 ~
 ~
 0 -1 6230
+E
+logs log soup skins skin tubs tub leather~
+   A very small pair of boots is drying on a rack.  Next to it is a stick
+with a line of notches, to measure how a foot is growing.  The last ten
+notches are all in the same place.
+~
 S
 #6232
-A Forest Trail~
-   The trail is widening to the west, where the path leads
-all the way up to the side of the mountains that enclose
-this valley.  Many of the trees have been cut down around
-here, and it definitely looks as if the forest is ending.
-Eastwards the trail leads on into the thick of the forest.
-A small split off trail leads away to the south here.
+The Dragged Log~
+   The trail is as wide as a road here, and ruts show where logs were dragged
+along it.  A log has been left lying across the way with a face carved on the
+end.  The trail runs west towards the mountains and east into the forest, and
+a small path goes south.
 ~
 62 0 0 0 0 3
 D1
+The trail goes on to a place full of stumps.
 ~
 ~
 0 -1 6230
 D2
+A small path into the trees.
 ~
 ~
 0 -1 6227
 D3
+The trees thin out that way.
 ~
 ~
 0 -1 6233
+E
+log face ruts~
+   The face is an elf's, long and calm, with its eyes shut.  A great many
+axes have been thrown at it.
+~
 S
 #6233
-A Forest Trail~
-   The ground is growing more rocky here.  The trees and
-other foliage in the forest grow sparse here, finding it
-hard to find purchase in the soil.   The forest ends just
-to the west, with the trail you are on leading right on up
-to the side of the mountains.  A side trail leads south
-here, and the trail also leads back into the thick of the
-forest to the east.
+The Turnip Cart~
+   The soil is thin here, and so are the trees.  An old orc's cart stands
+beside the trail without its wheels, and somebody has planted turnips in it.
+The trail runs east and west, and a side trail leads south.
 ~
 62 0 0 0 0 3
 D1
+The trail leads into the thick of the forest.
 ~
 ~
 0 -1 6232
 D2
+A side trail, with bushes on both sides.
 ~
 ~
 0 -1 6218
 D3
+The trail climbs over rocks towards the mountain.
 ~
 ~
 0 -1 6234
+E
+cart turnips turnip~
+   They are fat, purple and just ripe.  They were just ripe last month as
+well, says a stick in the soil, with a mark on it for every time somebody
+came to look.
+~
 S
 #6234
-A Rocky Trail~
-   The ground is getting very rocky here, causing the
-trees of the woods to become more sparse.  Several bushes
-have found purchase in the soil, but not near enough to
-block free movement in this area.  The trail leads on up
-to what appears to be a cave in the side of the mountain
-to the west, and a side trail runs along the forest's edge
-to the north.  To the east, the trail runs deep into the
-forest out of sight.
+The Rocky Slope~
+   Bare rock shows through the ground on this slope, and the wind smells of
+smoke and sickness.  A dark hole opens in the side of the mountain to the
+west.  The trail leads east into the forest, and another one goes north along
+the edge of the trees.
 ~
 62 0 0 0 0 4
 D0
+A trail along the edge of the trees.
 ~
 ~
 0 -1 6241
 D1
+The trail leads down into the forest.
 ~
 ~
 0 -1 6233
 D3
+A cave, high in the side of the mountain.
 ~
 ~
 0 -1 6242
+E
+hole cave rock slope~
+   Steps have been cut in the rock, low and wide, so that people who are ill
+can be carried up them.
+~
 S
 #6235
-A Forest Trail~
-   The trail you are on bends around a large double-
-trunked tree and leads away to the north and west.  The
-green canopy of leaves overhead make this area fairly dark
-and ominous, and that creepy 'watched' feeling returns to
-hit you with full force.
+The Wedding Tree~
+   Two trees have grown so close together at this bend that they have become
+one, with two trunks and one head.  They look like a couple who have stopped
+arguing.  The trail leads south and west.
 ~
 62 0 0 0 0 3
 D2
+The trail runs straight, under the branches.
 ~
 ~
 0 -1 6229
 D3
+The trail goes on.  There are poles beside it.
 ~
 ~
 0 -1 6236
+E
+trees tree trunks trunk~
+   Ribbons are tied around it, blue for one trunk and red for the other.
+This is where the orcs used to get married.
+~
 S
 #6236
-A Forest Trail~
-   The trail continues here to the east and west, with a
-small trail splitting off towards a large clearing to the
-south.  Two wooden poles with skulls on top warn you away
-from the south, and succeed in making you feel quite
-uncomfortable.  Strange...
+The Two Chiefs~
+   Two wooden poles with skulls on them stand on either side of a path to the
+south.  Someone has put a wreath of leaves on each.  The trail runs east and
+west.
 ~
 62 0 0 0 0 3
 D1
+The trail leads to a tree with two trunks.
 ~
 ~
 0 -1 6235
 D2
+A large clearing, very quiet.
 ~
 ~
 0 -1 6237
 D3
+The trail goes on to a fork.
 ~
 ~
 0 -1 6238
+E
+skulls skull poles pole wreath~
+   These two were chiefs, long ago.  They guard the place where the orcs bury
+their own.  The wreaths are fresh.  The skulls look a little lonely.
+~
 S
 #6237
-A Large Clearing~
-   The earth has been upturned many times here, and
-several white rocks stick up from the ground in odd
-positions.
-   Graveyard.
-   This must be where they bury their dead -- just dig a
-hole and throw the corpse inside, ignoring any previous
-occupants in the ground.  How uncivilized... you hope you
-aren't taken care of in this matter when your time
-comes...
+The Empty Graves~
+   This is the orcs' graveyard, and every grave in it is open.  There are
+rows and rows of them, dug square and deep and swept clean of leaves.  White
+stones wait beside them.  The path is to the north.
 ~
 62 0 0 0 0 2
 D0
+The path, and two poles with skulls.
 ~
 ~
 0 -1 6236
+E
+graves grave stones stone rows holes~
+   The names have been cut already.  'MOGG. SLEEP WELL.' 'OLD TARRA. YOU
+EARNED IT.' You have a feeling that Mogg and Old Tarra are still waiting in
+the cave.  This place has been ready for them since the summer.
+~
 S
 #6238
-A Forest Trail~
-   The trail splits here, one fork heading north towards
-the rushing sounds of a river, and west where the forest
-seems to be thinning out a lot.  A sudden motion out of
-the corner of your eye catches your eyes, and you turn
-your head.  Nothing, there's nothing there at all.
-   You wonder if you're being stalked.
+The Tree With A Face~
+   Something moves at the edge of your eye, and when you turn your head there
+is only a tree with a surprised expression.  The trail splits here.  One way
+goes north to the river, one goes west to the edge of the forest, and one
+goes east.
 ~
 62 0 0 0 0 3
 D0
+You can hear the river.
 ~
 ~
 0 -1 6239
 D1
+The trail goes on.  There are poles beside it.
 ~
 ~
 0 -1 6236
 D3
+The forest ends that way.
 ~
 ~
 0 -1 6241
+E
+tree expression face~
+   The orcs have carved faces on all the trees here, so that anything that
+comes through at night will think that there are more of them.
+~
 S
 #6239
-A River's Edge~
-   The river flows swiftly on its course to the north.
-The trail you are on leads on by the water's edge to the
-west, and back into the forest to the south.  A large
-boulder is just to the west, blocking all travel in that
-direction.  Out in the center of the river, the 'roof' of
-the energy field meets the northern 'wall'.  The water
-passes right on through the magical barrier, however...
-the barrier is obviously porous to some materials.
+The Broken Raft~
+   The roof of the wall comes down to meet its own side in the middle of the
+river here, and there isn't a gap anywhere that is bigger than a fish.  A
+boulder blocks the bank to the east.  The path leads west along the water and
+south into the forest.
 ~
 62 0 0 0 0 2
 D2
+A trail into the forest.
 ~
 ~
 0 -1 6238
 D3
+The path follows the river towards the mountain.
 ~
 ~
 0 -1 6240
+E
+barrier energy wall light~
+   You can see where they tried.  There are ropes, a raft and a very long
+ladder, all of them broken, and all of them neatly tidied away against the
+boulder.
+~
+E
+boulder raft ladder ropes rope~
+   The raft has a name painted on it: 'TOMORROW'.
+~
 S
 #6240
-A River's Edge~
-   The river pours down the side of the mountains to the
-west, originating from a large hole in the face of one of
-the sheer rock protuberances.  The energy barrier climbs
-right up the mountain, and seals off any means of escape
-by that means.  The trail you are on runs by the side of
-the river to the east, and a path leads by the forest side
-to the south.
+The Falls~
+   The river jumps out of a hole in the mountain here and falls into a white
+pool.  The spray is cold and tastes of stone.  A path runs east along the
+river, and another goes south beside the forest.
 ~
 62 0 0 0 0 2
 D1
+The path runs along the river.
 ~
 ~
 0 -1 6239
 D2
+A trail along the edge of the trees.
 ~
 ~
 0 -1 6241
+E
+hole pool spray water river mountain~
+   The water comes from a long way in, out of the deep places under the
+hills.  Every now and then a gleam of white comes down with it, and goes by,
+and is gone.
+~
 S
 #6241
-A Rocky Trail~
-   The forest is just to your west, with a side trail
-leading deep inside from here.  The main trail you are on,
-however, heads north towards the river, and south near
-where a trail leads up to a cave in the mountain side.
-There doesn't seem to be a whole lot to capture your
-attention here...
+The Stone Collection~
+   The trail squeezes along between the forest and the bare side of the
+mountain.  Someone has laid out a row of stones here, sorted from gray to
+very slightly less gray.  The trail runs north and south, and a side trail
+leads east.
 ~
 62 0 0 0 0 4
 D0
+The river falls out of the mountain up there.
 ~
 ~
 0 -1 6240
 D1
+A side trail into the forest.
 ~
 ~
 0 -1 6238
 D2
+The trail goes down to a rocky slope.  There is a cave near it.
 ~
 ~
 0 -1 6234
+E
+stones stone row~
+   It is an orc child's collection.  One space in the middle of the row is
+marked, 'STILL LOOKING'.
+~
 S
 #6242
 A Cave Entrance~
-   You are half blinded by the differences of the outdoors
-illumination and the pure darkness of the cave.  A deep,
-cloying stench flows out from the cave mouth; the smells
-of decay, unwashed bodies, and sickness in one roiling
-odor.  Your stomach turns involuntarily, and you wonder
-about going back down the hill to the east, instead of
-going even further down the western tunnel.
+   It takes your eyes a moment to get used to the dark of the cave, and it
+takes your nose a good deal longer.  Sickness, smoke and too many people have
+been breathing the same air in here.  Cloaks hang in a row by the entrance.
+A tunnel leads west, and the slope is to the east.
 ~
 62 8 0 0 0 5
 D1
+Daylight, and a rocky slope.
 ~
 ~
 0 -1 6234
 D3
+A tunnel leads down into the mountain.
 ~
 ~
 0 -1 6243
+E
+cloaks cloak row~
+   There are sixty hooks and eleven cloaks.
+~
 S
 #6243
 A Tunnel Forking~
-   The tunnel forks here, one branch leading north, the
-other west.  Additionally, you can head back outside to
-the east, which seems like a very good idea to your
-tortured nasal passages.  Your eyes water from the stench,
-and you clench your left hand tightly to keep control of
-your bile.
-   Forcing your eyes open, you notice the warning signs
-painted around the tunnel to the north.
+   The tunnel forks here.  Warm, foul air comes up from the west.  The air
+from the north is cool and smells of soap, and somehow it's worse.  Signs
+have been painted all around the northern tunnel.  The way out is to the
+east.
 ~
 62 9 0 0 0 4
 D0
+The walls are very smooth that way.
 ~
 ~
 0 -1 6255
 D1
+The way out.
 ~
 ~
 0 -1 6242
 D3
+The tunnel goes down to where the orcs live.
 ~
 ~
 0 -1 6244
 E
 painting sign signs~
-   They are orcish, and you could swear they were all warning symbols.
+   They are orc signs, painted large for people who can't read.  There is an
+open hand, a shut eye and a tall figure with long ears.  Every one of them
+means the same thing: do not go with him.
 ~
 S
 #6244
 A Tunnel~
-   The floor is slick with the humidity that boils out of
-the lower reaches of this cave, bringing that most awful
-smell with it.  Again, you consider saving your nose the
-trip west and down the tunnel, and heading back east to
-the cave entrance.
+   The floor is wet and the walls are furry with smoke.  A rope has been
+strung along one side for people who can't walk without something to hold on
+to.  The tunnel runs east and west.
 ~
 62 9 0 0 0 4
 D1
+The tunnel leads up to a fork.
 ~
 ~
 0 -1 6243
 D3
+The tunnel goes on down.
 ~
 ~
 0 -1 6245
+E
+rope wall walls~
+   The rope is worn thin.  There is a knot in it every few steps, and at
+every knot the floor has been hollowed out by somebody having a rest.
+~
 S
 #6245
 A Tunnel~
-   The tunnel takes a deep dip here, and opens up into a
-largish cave to the west.  There seems to be a few faint
-lights from inside, and you hear some heavy breathing and
-low grunts from that direction.  The cave entrance to the
-east seems far too far away for your comfort...
+   The tunnel dips steeply here.  You can see a few small lights in the cave
+to the west, and hear somebody breathing with great care, as if it were a
+job.  The way up is to the east.
 ~
 62 9 0 0 0 5
 D1
+The tunnel climbs towards the way out.
 ~
 ~
 0 -1 6244
 D3
+A large cave, with a few dim lights.
 ~
 ~
 0 -1 6251
+E
+lights light cave~
+   They are lamps of animal fat, yellow and smelly, and they flicker.  You
+notice that the orcs have got nothing white in here at all, not even a cloth.
+~
 S
 #6246
-A Cave~
-    Heaps of rotting meat and cups of near-drinkable water
-sit here; the orc food stores.  You stand here and wonder
-in near-disbelief at how the orcs could find this stuff
-palatable.  They're orcs; its their nature and their
-stomachs you guess.  Oddly enough, you don't even care to
-catalog what they have available -- there's no chance you're
-going to take any of this...
+The Larder~
+   This is the orcs' larder.  There is a heap of gray meat, a row of cups and
+a barrel of turnips, and it isn't nearly enough.  The cave goes on to the
+east and south.
 ~
 62 8 0 0 0 4
 D1
+A quiet part of the cave.
 ~
 ~
 0 -1 6247
 D2
+Beds around a fire.
 ~
 ~
 0 -1 6249
+E
+meat heap cups cup barrel turnips~
+   The food is divided into piles with great fairness.  The biggest pile is
+for the sickroom, and the smallest has a crown scratched next to it.
+~
 S
 #6247
-A Cave~
-   A single corpse lies here, well away from a pile of
-similars to the east.  There are several sharpened stakes
-and rocks sitting about conveniently.  The way the corpse
-is lying, the stone next to its hand... this is a suicide
-area!  You look down upon the orc and comprehend its
-suffering in its twisted form.  How sad.
+The Quiet Ring~
+   Nobody talks in this part of the cave.  Furs are laid out in a ring here,
+and the orcs take turns to sit with whoever is having a bad night.  The cave
+goes on to the east, south and west.
 ~
 62 8 0 0 0 4
 D1
+A corner with a curtain in front of it.
 ~
 ~
 0 -1 6248
 D2
+The middle of the cave.
 ~
 ~
 0 -1 6250
 D3
+The orcs' larder.
 ~
 ~
 0 -1 6246
+E
+furs fur ring~
+   In the middle there is a cup of water, a comb and a wooden toy bear.  The
+bear has been held so much that it hasn't any ears left.
+~
 S
 #6248
-A Cave~
-   There are bodies here... corpses.  Orcs, the lot of
-them, every single one of them horribly disfigured in
-some senseless way; one whose arms were removed, another
-who lacks anything that could sensibly be called a face.
-A few twitch feebly with the last remains of life, the
-rest just decompose.  The dim sense of horror budding in
-your head blossoms as you realize the pile in the corner
-consists of dead orc children awaiting burial.
+Behind The Curtain~
+   A curtain of old skins hangs across this corner, and the sleepers lie
+behind it in rows.  They were brought back from the white room in the north.
+They breathe once in a long while, and they don't wake up.  The cave goes on
+to the south and west.
 ~
 62 12 0 0 0 4
 D2
+The mouth of the cave.
 ~
 ~
 0 -1 6251
 D3
+A quiet part of the cave.
 ~
 ~
 0 -1 6247
+E
+sleepers sleeper rows row curtain skins~
+   Each has a bracelet of white cord with a number on it.  The orcs have tied
+a second one beside it, made of colored wool, with a name.
+~
 S
 #6249
-A Cave~
-   A few sleeping pallets, made of moldy straw and
-stinking furs are arranged around a small firepit here.
-A wooden cup, carved by a crude tool and cruder hands
-sits near the ashes filled with water you consider
-undrinkable.  Somewhere to the east you hear an orc
-child's whining cry, and a voice hushes it urgently.
-Beware, orcs!  Adventurers are here!  Hide your children!
+The Families' Fire~
+   Straw beds stand around a small fire pit here.  As you come in, a child
+cries out, and a voice hushes it.  'Shh.  It's one of the tall ones.  Lie
+still.'  The cave goes on to the north, east and south.
 ~
 62 8 0 0 0 4
 D0
+The orcs' larder.
 ~
 ~
 0 -1 6246
 D1
+The middle of the cave.
 ~
 ~
 0 -1 6250
 D2
+A corner with an armchair in it.
 ~
 ~
 0 -1 6252
+E
+beds bed straw fire pit~
+   Under one of the beds are six pairs of eyes.  You look away, and you hear
+all six of them breathe out.
+~
 S
 #6250
-A Cave~
-   Several grass sleeping pallets are here, clustered
-around the remains of an old fire.  The sloping of the
-cave's ceiling allow for smoke ventilation towards the
-surface in here you note, lucky for the orcs.  A few
-strings of burnt meat still hang over the fire, untended
-and uneaten.  On the floor near your feet you spy a small,
-twisted piece of wire... one orc's idea of a treasured ring,
-no doubt.  Kicking the trinket away, you try to push the
-pity out of your heart for these wretches.
+The Big Fire~
+   This is the middle of the cave, where the biggest fire used to be.  The
+smoke has drawn a black tree across the ceiling.  A pot of something hangs
+over the ashes, with a spoon standing up in it.  The cave goes on in all four
+directions.
 ~
 62 8 0 0 0 4
 D0
+A quiet part of the cave.
 ~
 ~
 0 -1 6247
 D1
+The mouth of the cave.
 ~
 ~
 0 -1 6251
 D2
+The sleeping place.
 ~
 ~
 0 -1 6253
 D3
+Beds around a fire.
 ~
 ~
 0 -1 6249
+E
+wire ring floor~
+   A twist of copper wire lies near your foot.  It's a ring.  An orc made it
+for somebody, and dropped it when they heard you coming.
+~
+E
+tree ceiling smoke~
+   Somebody has climbed up there and painted red apples on it.
+~
 S
 #6251
-A Cave~
-   You are standing just inside a largish cave, about a
-hundred feet in diameter.  A few dim make-shift lanterns
-burning animal fat illuminate the area, just enough so you
-can see the rotted food on the floor, and a few bodies
-sprawled throughout the whole area.  Your disgust quickly
-turns to horror as you see a horrible creature, half...
-well, half something and half orc dash between two
-stalagmites.
+The Orc Cave~
+   The cave opens out here, high and dim, with a few fat lamps burning along
+the walls.  Something with too many elbows hurries away between two pillars
+of rock, and it covers its face as it goes.  The cave goes on to the north,
+south and west, and the tunnel out is to the east.
 ~
 62 8 0 0 0 4
 D0
+A corner with a curtain in front of it.
 ~
 ~
 0 -1 6248
 D1
+The tunnel leads up and out.
 ~
 ~
 0 -1 6245
 D2
+The sickroom.
 ~
 ~
 0 -1 6254
 D3
+The middle of the cave.
 ~
 ~
 0 -1 6250
+E
+wall walls drawing drawings pillars~
+   The children have drawn on the walls as high as they can reach.  There's a
+sun, a river and a deer.  There is one tall white figure, and it has been
+scratched out down to the rock.
+~
 S
 #6252
-A Cave~
-   This must be the orc chief's area.  There's an old
-prize -- a stolen timeworn human armchair sitting near
-the south wall as a throne.  A mammoth sleeping pallet
-made of piled furs is nearby.  Next to that is the pile
-of orc treasure; a pile of well-polished coppers.  You
-look at the pile of worthless coins and wonder at the
-image of orcish raiders.
-   These orcs aren't raiders, they are victims.
+The Chief's Corner~
+   An old armchair stands against the south wall, with a pile of furs next to
+it and a pile of polished coppers beside that.  This is a throne, a bedroom
+and a treasury.  The cave goes on to the north and east.
 ~
 62 8 0 0 0 4
 D0
+Beds around a fire.
 ~
 ~
 0 -1 6249
 D1
+The sleeping place.
 ~
 ~
 0 -1 6253
+E
+armchair chair throne~
+   The stuffing is coming out, and it has been put back in again with small,
+careful stitches.
+~
+E
+coppers copper pile treasure~
+   There are forty-one coins.  A note is propped up on them, in large crooked
+letters: 'TO MISTER ELF. THIS IS ALL WE GOT. PLEESE STOP.'
+~
+E
+scroll plan wall~
+   The chief's plans are scratched on the wall.  'FITE HIM.' 'DIG OUT.' 'ASK
+NICE.' 'ASK GOBLINS.' All of them have been crossed out.
+~
 S
 #6253
-A Cave~
-   Many sleeping pallets are arranged near the walls, each
-made of heavy fur padding for comfort and warmth.  Many
-are covered with blood and other, unidentifiable
-substances.  Looking around, your only coherent thought
-is, 'Don't want to know... don't want to know...'
+The Sleeping Place~
+   Thick beds of fur lie close together along the walls here, so that
+everyone can keep warm.  Most of them are empty.  Someone still shakes them
+out every morning.  The cave goes on to the north, east and west.
 ~
 62 8 0 0 0 4
 D0
+The middle of the cave.
 ~
 ~
 0 -1 6250
 D1
+The sickroom.
 ~
 ~
 0 -1 6254
 D3
+A corner with an armchair in it.
 ~
 ~
 0 -1 6252
+E
+beds bed furs fur cradle~
+   At the end of the row stands a cradle made of bent willow, brand new, with
+a blanket already in it.  It is the only hopeful thing in the room, and the
+whole cave has helped to make it.
+~
 S
 #6254
-A Cave~
-   This area of the cave is one vast orc sickroom.
-Mutated and mangled orcs lie on the floor, seeming quiet,
-lifeless.  They're not even worth your time, you think,
-unless you've the mercy to put them out of their misery.
-   You look at the corruption of nature's design and
-wonder what forces are at work here... the barrier, the
-orcs...  What's going on here?
+The Sickroom~
+   This is the sickroom.  The orcs who came back from the wizard lie here on
+straw, bent into shapes that no one was meant to have.  They ought to have
+died weeks ago.  You can see that they know it.  The cave goes on to the
+north and west.
 ~
 62 8 0 0 0 4
 D0
+The mouth of the cave.
 ~
 ~
 0 -1 6251
 D3
+The sleeping place.
 ~
 ~
 0 -1 6253
+E
+orcs orc straw sick~
+   One of them turns her head to you.  'He said it was medicine,' she
+whispers.  'The boy brought us soup.  Nice boy.  Tell him that it doesn't
+work.'
+~
+E
+light glow bandage bandages~
+   Under the bandages there is a faint white glow.  It keeps time, like a
+heartbeat, and they all beat together.
+~
 S
+T 6209
 #6255
-A Tunnel~
-   This forking off from the mail tunnel seems odd; the
-walls are strangely smooth, as if they were carved out by
-forces unknown.  The end is abrupt and short, but there is
-a steel door inset in the wall of the west side of the
-tunnel.  The smell from the lower tunnel doesn't seem
-nearly as bad here... this might be a good place to rest
-and catch your breath.
+A Smooth Tunnel~
+   The walls are as smooth as a plate here, and no pick ever touched them.
+The tunnel is short, clean and well aired, and it ends at a steel door in the
+west wall.  The smell of the orc cave stays politely behind you, to the
+south.
 ~
 62 13 0 0 0 4
 D2
+The tunnel fork.
 ~
 ~
 0 -1 6243
 D3
-A large steel door.  There seems to be no hinges or knob,
-but there is a small keyhole in the exact center of it.
+A large steel door.  There are no hinges and no handle, only a small, neat
+keyhole.
 ~
 door steel~
 2 6200 6256
+E
+door steel notice~
+   A brass plate is screwed to the door: 'E L S T A R. PLEASE WIPE YOUR
+HOOVES.'
+~
+E
+walls wall mat~
+   A door mat lies in front of the door.  It has never been stepped on by
+choice.
+~
 S
 #6256
-A Tunnel~
-   This section of man-made tunnel heads north from here,
-doors on either side.  A few glowing spots on the ceiling
-illuminate the area to almost a daylight level.  From the
-north you hear some horrible cries of pain and anguish
-that make you cringe inside and think twice about heading
-in that direction.
+A Bright Passage~
+   White lamps are set into the ceiling of this passage, and it is as bright
+as noon.  There is a steel door to the east and a wooden one to the west.
+From the north comes a sound that stops whenever you listen for it.
 ~
 62 8 0 0 0 0
 D0
+The passage leads to a large, bright room.
 ~
 ~
 0 -1 6258
 D1
+A steel door.
 ~
 door steel~
 2 6200 6255
 D3
-This is a normal, wooden door.
+This is a normal wooden door, with a wreath of dried lavender on it.
 ~
 door wooden~
 1 -1 6257
+E
+lamps lamp ceiling white~
+   They are the same lamps that you have seen on the road and in the village.
+Here there are hundreds, and somebody has numbered them.
+~
 S
 #6257
-A Bedroom~
-   This is a bedroom, catered to someone with a definite
-sense of taste.  There's a chest of drawers made of a
-solid section of oak tree.  In fact, most of the furniture
-here has that 'natural look' about it.  The bed is filled
-with soft down with an ornate table lamp close by.  Nice
-place.
+Elstar's Bedroom~
+   This is the bedroom of someone with excellent taste.  The furniture is
+carved from living oak, the books are in order, and the bed is made so
+perfectly that you can tell nobody uses it.  The door is to the east.
 ~
 62 8 0 0 0 0
 D1
-A normal, wooden door.
+A normal wooden door.
 ~
 door wooden~
 1 -1 6256
+E
+books book shelf~
+   'On Healing.'  'On Kindness To Patients.'  'On Grief.'  The last one has
+been read until the back broke.
+~
+E
+lamp table picture~
+   A small picture stands beside the lamp.  It shows an elven lady, laughing.
+A date is written under it, and beneath the date it says, 'If the light had
+come one day sooner.'
+~
+E
+bed~
+   There is a layer of dust on the pillow.
+~
 S
 #6258
-A Tunnel~
-   This tunnel opens up into a large room to the north,
-and to the south, leads towards a set of doors.  The light
-is crisp and bright, clearly showing the lack of tool
-marks on the hewn walls... magic?  The room just ahead is
-large, and also well-lighted, giving it an almost clinical
-atmosphere.  Somewhere in the recesses of that room
-something cries out in a horrible crackling voice.  Not
-good.
+A Bright Passage~
+   The passage opens into a large, bright room to the north.  A row of white
+coats hangs on the wall here, one of them cut down for a child.  A thin voice
+cries out somewhere ahead of you, and then says 'sorry'. The doors are back
+to the south.
 ~
 62 8 0 0 0 0
 D0
+A large, clean, white room.
 ~
 ~
 0 -1 6266
 D2
+The passage leads back to the doors.
 ~
 ~
 0 -1 6256
+E
+coats coat row~
+   There is a biscuit in the pocket of the small one, and a list: 'Feed mice.
+Take soup to the poorly orcs.  Do NOT go in the big room.'
+~
 S
 #6259
-The Laboratory~
-   A full fledge operating table is set up here, outfitted
-with a full set of restraints.  A ledge nearby has a whole
-array of sterile medical equipment on it, covered over by
-a clear lid.  There's a drain in the floor with gradients
-leading to it to carry away the blood.  For some reason,
-you don't imagine this as a voluntary operating theater...
+The White Table~
+   A white table stands under a ring of white lamps here, with straps on it
+that have been padded with lambswool.  Everything is spotless.  The bright
+room goes on to the east and south.
 ~
 62 8 0 0 0 0
 D1
+A bench covered with glassware.
 ~
 ~
 0 -1 6260
 D2
+Cages, very small ones.
 ~
 ~
 0 -1 6262
+E
+table straps strap lambswool~
+   He padded the straps himself.  You can see the small stitches.  It would
+be easier to look at if he hadn't.
+~
+E
+lamps lamp ring card~
+   A card hangs from the lamp: 'SUBJECT 31. One hour of light.  Heart stops
+at the usual time.  Subject does not.  Subject asks to go home.  Kept.'
+~
 S
 #6260
-The Laboratory~
-   Another table is set up will all sorts of alchemical
-apparatus here, vials and beakers, distillation equipment
-and et cetera.  The stuff looks expensive, but bulky and
-fragile; not good treasure to cart away with you at all.
+The Long Bench~
+   Glass bottles and copper pipes cover a long bench here, bubbling quietly
+to themselves.  An open notebook lies in the middle, with a pen beside it.
+The bright room goes on to the south and west, and there is a steel cell door
+to the east.
 ~
 62 8 0 0 0 0
 D1
-A steel cell door.
+A steel cell door.  Something hits it from the inside.
 ~
 door steel~
 1 6200 6261
 D2
+More of the room, with a rack on the wall.
 ~
 ~
 0 -1 6263
 D3
+A white table under a ring of lamps.
 ~
 ~
 0 -1 6259
+E
+notebook book notes pen page~
+   You read the open page.  'The light does not give life.  It only forbids
+the end.  The lamps come out of the old mines, and nobody I have sent there
+will say who makes them.  One came back.  He told me that it is not a who.'
+The last line has been underlined three times.
+~
+E
+bottles bottle pipes bench glass~
+   Each bottle has a polite label.  'For pain.'  'For more pain.'  'For me.'
+~
 S
 #6261
-A Cage~
-   This is a small, dirty cage, with only a bucket for
-wastes, another bucket for food, and a dirty towel for a
-bed.  The whole room has a terrible stench about it.
+A Bright Cage~
+   This cage is just big enough to lie down in.  It has a bucket, a folded
+towel and a white lamp behind a grating, and the lamp is never turned off.
+The door is to the west.
 ~
 62 8 0 0 0 0
 D3
@@ -1351,61 +1650,89 @@ A steel cell door.
 ~
 door steel~
 1 6200 6260
+E
+bucket towel floor wall walls~
+   Everything in the cage is clean, folded and bolted to the floor.  On the
+wall somebody has scratched a line for every day.  After a while the lines
+run into each other, and after that they only go around in circles.
+~
+E
+card label~
+   The card on the door says, 'SUBJECT 12. Was named Grola.  Answers to it no
+longer.  Be careful.'
+~
 S
 #6262
-The Laboratory~
-   Some small cages sit here, containing many different
-types of rodents.  Leaning down to look better, you are
-very surprised as a tiny, common garden mouse growls at
-you and tries to rip your face off through the bars.
-There are some bulges on its back, and it doesn't seem to
-be in a very good mood.  It quivers some, not fully in
-control of its motor functions.  Poor thing.
+The Mice~
+   Rows of small cages stand here, full of mice.  They run in their wheels,
+all of them, all at the same speed.  The bright room goes on to the north,
+east and south.
 ~
 62 8 0 0 0 0
 D0
+A white table under a ring of lamps.
 ~
 ~
 0 -1 6259
 D1
+More of the room, with a rack on the wall.
 ~
 ~
 0 -1 6263
 D2
+A bare corner.
 ~
 ~
 0 -1 6265
+E
+mice mouse cages wheels~
+   One of them stops, looks at you, growls like a dog and tries to bite
+through the bars.  The label on its cage says 'BUTTERCUP', in a child's
+writing, and there is a drawing of a slice of cheese.
+~
+E
+chart paper~
+   A chart on the wall shows how long a mouse lives.  The line goes along,
+and along, and off the edge of the paper, and continues on the wall.
+~
 S
 #6263
-The Laboratory~
-   A rack stands near the cages on the eastern wall,
-filled with shackles and manacles, bullwhips and worse.
-They all look well-used.  You give a shiver, and carry on.
+The Rack~
+   A rack on the wall here holds chains, cuffs and long steel hooks, sorted
+by size.  The bright room goes on to the north, south and west, and there is
+a steel cell door to the east.
 ~
 62 8 0 0 0 0
 D0
+A bench covered with glassware.
 ~
 ~
 0 -1 6260
 D1
-A steel cell door.
+A steel cell door.  You can hear breathing behind it.
 ~
 door cell~
 1 6200 6264
 D2
+The way in.
 ~
 ~
 0 -1 6266
 D3
+Cages, very small ones.
 ~
 ~
 0 -1 6262
+E
+rack chains cuffs hooks~
+   A notice hangs over it: 'THESE ARE FOR SAFETY.' It doesn't say whose.
+~
 S
 #6264
-A Cage~
-   This is a small, dirty cage, with only a bucket for
-wastes, another bucket for food, and a dirty towel for a
-bed.  The whole room has a terrible stench about it.
+A Bright Cage~
+   This cage has a bucket, a folded towel and a white lamp that is never
+turned off.  All four walls are dented, from the inside.  The door is to the
+west.
 ~
 62 8 0 0 0 0
 D3
@@ -1413,56 +1740,82 @@ A steel cell door.
 ~
 door steel~
 1 6200 6263
+E
+bucket towel floor wall walls~
+   Everything in the cage is clean, folded and bolted to the floor.  On the
+wall somebody has scratched a line for every day.  After a while the lines
+run into each other, and after that they only go around in circles.
+~
+E
+card label~
+   The card on the door says, 'SUBJECT 17. Was named Little Hurn.  No longer
+little.'
+~
 S
 #6265
-The Laboratory~
-   This is the southwest corner of the lab.  There's no
-equipment here, merely several pairs of heavy steel
-shackles on the southern wall.  There's also some a few
-small bloodstains on the floor beneath the shackles.
+The Corner~
+   Steel shackles are fixed to the south wall of this corner, and there are
+small brown stains on the white floor beneath them.  Somebody has tried very
+hard to scrub them out.  The bright room goes on to the north and east.
 ~
 62 8 0 0 0 0
 D0
+Cages, very small ones.
 ~
 ~
 0 -1 6262
 D1
+The way in.
 ~
 ~
 0 -1 6266
+E
+shackles stains stain floor~
+   The stains come back.  There is a tally on the wall: 'Scrubbed: 40 times.'
+It is the one place in the whole laboratory where he has written, 'I do not
+know why.'
+~
 S
 #6266
-The Laboratory~
-   This is a fairly roomy laboratory that extends to the
-north, with cages set on the east side of the room.  A
-metal table here is empty, although you can see some
-outlines in the dust that suggest books had laid here
-once.
+The White Room~
+   You stand just inside a large, clean, white room where nothing has a
+shadow.  A metal table by the door is empty.  The room goes on to the north
+and west, there is a steel cell door to the east, and the passage out is to
+the south.
 ~
 62 8 0 0 0 0
 D0
+A rack on the wall.
 ~
 ~
 0 -1 6263
 D1
-A steel cell door.
+A steel cell door.  It is very quiet behind it.
 ~
 cell door~
 1 6200 6267
 D2
+The passage out.
 ~
 ~
 0 -1 6258
 D3
+A bare corner.
 ~
 ~
 0 -1 6265
+E
+table dust metal~
+   Clean squares in the dust show where a row of books used to be.  A slip of
+paper is left: 'Lent to E. on condition that nobody is harmed.  - The
+Library, High Tower.'  It is stamped 'OVERDUE'.
+~
 S
 #6267
-A Cage~
-   This is a small, dirty cage, with only a bucket for
-wastes, another bucket for food, and a dirty towel for a
-bed.  The whole room has a terrible stench about it.
+A Bright Cage~
+   This cage has a bucket, a folded towel and a white lamp that is never
+turned off.  A row of paper boats has been pushed under the door.  The door
+is to the west.
 ~
 62 8 0 0 0 0
 D3
@@ -1470,5 +1823,21 @@ A steel cell door.
 ~
 door cell~
 1 6200 6266
+E
+bucket towel floor wall walls~
+   Everything in the cage is clean, folded and bolted to the floor.  On the
+wall somebody has scratched a line for every day.  After a while the lines
+run into each other, and after that they only go around in circles.
+~
+E
+card label~
+   The card on the door says, 'SUBJECT 3. The first to live.  Name not
+recorded.  I am sorry about that.'
+~
+E
+boats boat paper~
+   'HELO,' says every one of them, in a child's careful writing.  'ARE YOU
+BETTER NOW?'
+~
 S
 $~
