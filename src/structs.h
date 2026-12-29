@@ -929,13 +929,20 @@ struct char_player_data
   ubyte height;                  /**< PC / NPC height */
 };
 
+/** The highest an ability score can be on its own, race included. */
+#define MAX_BASE_SCORE  25
+/** The highest it can be with gear and spells on top. The tables in constants.c
+ * have a row for every score up to this one. */
+#define MAX_SCORE       40
+/** A player gains a point to put into an ability score every this many levels. */
+#define LEVELS_PER_STAT_POINT  4
+
 /** Character abilities. Different instances of this structure are used for
  * both inherent and current ability scores (like when poison affects the
  * player strength). */
 struct char_ability_data
 {
   sbyte str;     /**< Strength.  */
-  sbyte str_add; /**< Strength multiplier if str = 18. Usually from 0 to 100 */
   sbyte intel;   /**< Intelligence */
   sbyte wis;     /**< Wisdom */
   sbyte dex;     /**< Dexterity */
@@ -1037,6 +1044,7 @@ struct player_special_data_saved
   time_t   lastnews;            /**< Last time player read news */
   time_t   last_stand;          /**< When a half-orc last survived a felling blow */
   time_t   last_second_wind;    /**< When a warrior last used their second wind */
+  int      stat_points_used;    /**< Points from levels already put into ability scores */
   time_t   last_vanish;         /**< When a thief last vanished from a fight */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
 };

@@ -38,13 +38,13 @@ int parse_race_family(const char *arg);
 int parse_race_kind(int family, const char *arg);
 int parse_race(const char *arg);
 int parse_human_score(const char *arg);
+const char *score_name(int apply);
 int race_family(int race);
 const char *race_name(int race);
 
 /* Ability scores. */
 bool needs_human_score(const struct char_data *ch);
 int race_score_bonus(const struct char_data *ch, int apply);
-int mortal_score_limit(const struct char_data *ch, int apply);
 void apply_race_scores(struct char_data *ch);
 
 /* Traits. race_sees_in_dark() and race_exp_bonus() are declared in utils.h. */

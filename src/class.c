@@ -18,6 +18,7 @@
 #include "structs.h"
 #include "utils.h"
 #include "db.h"
+#include "comm.h"
 #include "spells.h"
 #include "interpreter.h"
 #include "constants.h"
@@ -247,8 +248,6 @@ void roll_real_abils(struct char_data *ch)
       }
   }
 
-  ch->real_abils.str_add = 0;
-
   switch (GET_CLASS(ch)) {
   case CLASS_MAGIC_USER:
     ch->real_abils.intel = table[0];
@@ -281,10 +280,12 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.wis = table[3];
     ch->real_abils.intel = table[4];
     ch->real_abils.cha = table[5];
-    if (ch->real_abils.str == 18)
-      ch->real_abils.str_add = rand_number(0, 100);
     break;
   }
+  /* New scores hold no points from levels, so those can be spent again. */
+  if (!IS_NPC(ch))
+    GET_STAT_POINTS_USED(ch) = 0;
+
   /* Works out aff_abils, race included. */
   affect_total(ch);
 }
@@ -349,6 +350,15 @@ int practices_per_level(struct char_data *ch)
   return 3;
 }
 
+/* The points ch has earned from levels and not yet put into a score. */
+int stat_points_left(struct char_data *ch)
+{
+  if (IS_NPC(ch))
+    return 0;
+
+  return MAX(0, MIN(GET_LEVEL(ch), LVL_IMMORT - 1) / LEVELS_PER_STAT_POINT - GET_STAT_POINTS_USED(ch));
+}
+
 /* This function controls the change to maxmove, maxmana, and maxhp for each
  * class every time they gain a level. */
 void advance_level(struct char_data *ch)
@@ -401,6 +411,9 @@ void advance_level(struct char_data *ch)
   }
 
   announce_race_spells(ch, GET_LEVEL(ch));
+
+  if (GET_LEVEL(ch) < LVL_IMMORT && GET_LEVEL(ch) % LEVELS_PER_STAT_POINT == 0)
+    send_to_char(ch, "You have gained a stat point!  Type 'improve' to use it.\r\n");
 
   snoop_check(ch);
   save_char(ch);

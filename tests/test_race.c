@@ -108,16 +108,66 @@ void test_racial_part_is_not_stored_or_added_twice(void)
     TEST_ASSERT_EQUAL_INT(14, ch.real_abils.con);
 }
 
-void test_only_the_raised_score_can_pass_18(void)
+void test_scores_stop_at_25_without_gear(void)
 {
-    ch.real_abils.con = ch.real_abils.wis = 18;
+    ch.real_abils.con = 24;
+    ch.real_abils.wis = 19;
     become(RACE_HILL_DWARF);
-    TEST_ASSERT_EQUAL_INT(20, GET_CON(&ch));
-    TEST_ASSERT_EQUAL_INT(18, GET_WIS(&ch));
-    ch.real_abils.con = ch.real_abils.wis = 25;
+    TEST_ASSERT_EQUAL_INT(25, GET_CON(&ch));
+    TEST_ASSERT_EQUAL_INT(19, GET_WIS(&ch));
+}
+
+void test_gear_takes_scores_up_to_40(void)
+{
+    struct obj_data belt;
+
+    memset(&belt, 0, sizeof(belt));
+    belt.affected[0].location = APPLY_STR;
+    belt.affected[0].modifier = 10;
+    GET_EQ(&ch, WEAR_WAIST) = &belt;
+
+    /* The gear goes on top of the 25, and nothing the 25 cut off comes back. */
+    ch.real_abils.str = 25;
+    become(RACE_HALF_ORC);
+    TEST_ASSERT_EQUAL_INT(35, GET_STR(&ch));
+    belt.affected[0].modifier = 30;
     affect_total(&ch);
-    TEST_ASSERT_EQUAL_INT(20, GET_CON(&ch));
-    TEST_ASSERT_EQUAL_INT(18, GET_WIS(&ch));
+    TEST_ASSERT_EQUAL_INT(40, GET_STR(&ch));
+    belt.affected[0].modifier = -30;
+    affect_total(&ch);
+    TEST_ASSERT_EQUAL_INT(0, GET_STR(&ch));
+    GET_EQ(&ch, WEAR_WAIST) = NULL;
+    affect_total(&ch);
+    TEST_ASSERT_EQUAL_INT(25, GET_STR(&ch));
+}
+
+void test_old_strength_percentages(void)
+{
+    TEST_ASSERT_EQUAL_INT(18, convert_exceptional_strength(18, 0));
+    TEST_ASSERT_EQUAL_INT(19, convert_exceptional_strength(18, 1));
+    TEST_ASSERT_EQUAL_INT(19, convert_exceptional_strength(18, 50));
+    TEST_ASSERT_EQUAL_INT(20, convert_exceptional_strength(18, 75));
+    TEST_ASSERT_EQUAL_INT(21, convert_exceptional_strength(18, 90));
+    TEST_ASSERT_EQUAL_INT(22, convert_exceptional_strength(18, 99));
+    TEST_ASSERT_EQUAL_INT(23, convert_exceptional_strength(18, 100));
+    TEST_ASSERT_EQUAL_INT(17, convert_exceptional_strength(17, 100));
+    TEST_ASSERT_EQUAL_INT(25, convert_exceptional_strength(25, 100));
+}
+
+void test_a_stat_point_every_four_levels(void)
+{
+    GET_LEVEL(&ch) = 3;
+    TEST_ASSERT_EQUAL_INT(0, stat_points_left(&ch));
+    GET_LEVEL(&ch) = 4;
+    TEST_ASSERT_EQUAL_INT(1, stat_points_left(&ch));
+    GET_STAT_POINTS_USED(&ch) = 1;
+    TEST_ASSERT_EQUAL_INT(0, stat_points_left(&ch));
+    GET_LEVEL(&ch) = 50;
+    TEST_ASSERT_EQUAL_INT(11, stat_points_left(&ch));
+    /* Losing levels never leaves anyone in debt. */
+    GET_STAT_POINTS_USED(&ch) = 12;
+    GET_LEVEL(&ch) = 20;
+    TEST_ASSERT_EQUAL_INT(0, stat_points_left(&ch));
 }
 
 void test_penalty_stops_at_three(void)
@@ -125,35 +175,6 @@ void test_penalty_stops_at_three(void)
     ch.real_abils.dex = 4;
     become(RACE_HILL_DWARF);
     TEST_ASSERT_EQUAL_INT(3, GET_DEX(&ch));
-}
-
-void test_strength_bonus_never_makes_a_warrior_weaker(void)
-{
-    int add, before, after, race;
-
-    ch.real_abils.str = 18;
-    for (add = 0; add <= 100; add++) {
-        ch.real_abils.str_add = add;
-        become(RACE_HUMAN);
-        before = STRENGTH_APPLY_INDEX(&ch);
-        for (race = RACE_HALF_ORC; race <= RACE_MOUNTAIN_DWARF; race += 2) {
-            become(race);
-            after = STRENGTH_APPLY_INDEX(&ch);
-            TEST_ASSERT_EQUAL_INT(20, GET_STR(&ch));
-            TEST_ASSERT_TRUE(str_app[after].tohit >= str_app[before].tohit);
-            TEST_ASSERT_TRUE(str_app[after].todam >= str_app[before].todam);
-            TEST_ASSERT_TRUE(str_app[after].carry_w >= str_app[before].carry_w);
-            TEST_ASSERT_TRUE(str_app[after].wield_w >= str_app[before].wield_w);
-        }
-    }
-}
-
-void test_strength_without_a_racial_bonus_still_becomes_a_percentage(void)
-{
-    ch.real_abils.str = 20;
-    become(RACE_HUMAN);
-    TEST_ASSERT_EQUAL_INT(18, GET_STR(&ch));
-    TEST_ASSERT_EQUAL_INT(20, GET_ADD(&ch));
 }
 
 void test_monsters_have_no_race(void)
@@ -936,10 +957,11 @@ int main(void)
     RUN_TEST(test_each_kind_changes_its_scores);
     RUN_TEST(test_human_raises_the_score_they_choose);
     RUN_TEST(test_racial_part_is_not_stored_or_added_twice);
-    RUN_TEST(test_only_the_raised_score_can_pass_18);
+    RUN_TEST(test_scores_stop_at_25_without_gear);
+    RUN_TEST(test_gear_takes_scores_up_to_40);
+    RUN_TEST(test_old_strength_percentages);
+    RUN_TEST(test_a_stat_point_every_four_levels);
     RUN_TEST(test_penalty_stops_at_three);
-    RUN_TEST(test_strength_bonus_never_makes_a_warrior_weaker);
-    RUN_TEST(test_strength_without_a_racial_bonus_still_becomes_a_percentage);
     RUN_TEST(test_monsters_have_no_race);
     RUN_TEST(test_save_bonuses);
     RUN_TEST(test_experience_bonus);

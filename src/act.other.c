@@ -342,6 +342,81 @@ ACMD(do_title)
   }
 }
 
+/* The field of real_abils that holds an APPLY_ score. */
+static sbyte *real_score(struct char_data *ch, int apply)
+{
+  switch (apply) {
+  case APPLY_STR: return &ch->real_abils.str;
+  case APPLY_DEX: return &ch->real_abils.dex;
+  case APPLY_INT: return &ch->real_abils.intel;
+  case APPLY_WIS: return &ch->real_abils.wis;
+  case APPLY_CON: return &ch->real_abils.con;
+  case APPLY_CHA: return &ch->real_abils.cha;
+  default:        return NULL;
+  }
+}
+
+/* What a score is without gear and spells, but with the race. The same sums as
+ * apply_race_scores() and affect_total(). */
+static int base_score(struct char_data *ch, int apply)
+{
+  int score = *real_score(ch, apply), bonus = race_score_bonus(ch, apply);
+
+  if (bonus > 0)
+    score += bonus;
+  else if (bonus < 0 && score > 3)
+    score = MAX(3, score + bonus);
+
+  return MIN(score, MAX_BASE_SCORE);
+}
+
+/* Put a point gained from levels into an ability score. */
+ACMD(do_improve)
+{
+  static const int scores[] = { APPLY_STR, APPLY_INT, APPLY_WIS, APPLY_DEX, APPLY_CON, APPLY_CHA };
+  char arg[MAX_INPUT_LENGTH];
+  int i, apply, left, next;
+
+  if (IS_NPC(ch))
+    return;
+
+  one_argument(argument, arg);
+  left = stat_points_left(ch);
+
+  if (!*arg) {
+    send_to_char(ch, "Your scores, without gear and spells:\r\n");
+    for (i = 0; i < 6; i++)
+      send_to_char(ch, "  %-13s %2d\r\n", score_name(scores[i]), base_score(ch, scores[i]));
+    if (left > 0)
+      send_to_char(ch, "You have %d stat point%s to use.  Type 'improve <stat>' to raise one by 1.\r\n",
+        left, left == 1 ? "" : "s");
+    else if ((next = (GET_LEVEL(ch) / LEVELS_PER_STAT_POINT + 1) * LEVELS_PER_STAT_POINT) < LVL_IMMORT)
+      send_to_char(ch, "You gain your next stat point at level %d.\r\n", next);
+    else
+      send_to_char(ch, "You have used all your stat points.\r\n");
+    return;
+  }
+
+  if (is_number(arg) || (apply = parse_human_score(arg)) == APPLY_NONE) {
+    send_to_char(ch, "Improve what?  Strength, intelligence, wisdom, dexterity, constitution or charisma?\r\n");
+    return;
+  }
+  if (left <= 0) {
+    send_to_char(ch, "You have no stat points to use.  You gain one every %d levels.\r\n", LEVELS_PER_STAT_POINT);
+    return;
+  }
+  if (base_score(ch, apply) >= MAX_BASE_SCORE) {
+    send_to_char(ch, "Your %s can't go past %d without gear or spells.\r\n", score_name(apply), MAX_BASE_SCORE);
+    return;
+  }
+
+  (*real_score(ch, apply))++;
+  GET_STAT_POINTS_USED(ch)++;
+  affect_total(ch);
+  save_char(ch);
+  send_to_char(ch, "Your %s is now %d.\r\n", score_name(apply), base_score(ch, apply));
+}
+
 static void print_group(struct char_data *ch)
 {
   struct char_data * k;

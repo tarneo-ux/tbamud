@@ -107,7 +107,7 @@ void test_natural_one_misses_and_twenty_hits(void)
     TEST_ASSERT_TRUE(attack_roll_hits(20, 0, 100));
 }
 
-/* The 3.5 modifier, with 18/xx carrying on from 18. */
+/* The 3.5 modifier. */
 void test_strength_damage(void)
 {
     ch.aff_abils.str = 9;
@@ -118,10 +118,37 @@ void test_strength_damage(void)
     TEST_ASSERT_EQUAL_INT(2, damage_bonus(&ch));
     ch.aff_abils.str = 18;
     TEST_ASSERT_EQUAL_INT(4, damage_bonus(&ch));
-    ch.aff_abils.str_add = 100;
-    TEST_ASSERT_EQUAL_INT(7, damage_bonus(&ch));
+    ch.aff_abils.str = 19;
+    TEST_ASSERT_EQUAL_INT(4, damage_bonus(&ch));
     ch.aff_abils.str = 25;
     TEST_ASSERT_EQUAL_INT(7, damage_bonus(&ch));
+    ch.aff_abils.str = 40;
+    TEST_ASSERT_EQUAL_INT(15, damage_bonus(&ch));
+}
+
+/* One row for every score up to the highest, and no score is worse than the
+ * one below it. */
+void test_score_tables_reach_the_highest_score(void)
+{
+    int i;
+
+    for (i = 1; i <= MAX_SCORE; i++) {
+        TEST_ASSERT_TRUE(str_app[i].tohit >= str_app[i - 1].tohit);
+        TEST_ASSERT_TRUE(str_app[i].todam >= str_app[i - 1].todam);
+        TEST_ASSERT_TRUE(str_app[i].carry_w >= str_app[i - 1].carry_w);
+        TEST_ASSERT_TRUE(str_app[i].wield_w >= str_app[i - 1].wield_w);
+        TEST_ASSERT_TRUE(dex_app[i].defensive >= dex_app[i - 1].defensive);
+        TEST_ASSERT_TRUE(dex_app_skill[i].hide >= dex_app_skill[i - 1].hide);
+        TEST_ASSERT_TRUE(con_app[i].hitp >= con_app[i - 1].hitp);
+        TEST_ASSERT_TRUE(int_app[i].learn >= int_app[i - 1].learn);
+        TEST_ASSERT_TRUE(wis_app[i].bonus >= wis_app[i - 1].bonus);
+    }
+    TEST_ASSERT_EQUAL_INT(15, str_app[MAX_SCORE].tohit);
+    TEST_ASSERT_EQUAL_INT(14, dex_app[MAX_SCORE].defensive);
+    TEST_ASSERT_EQUAL_INT(50, dex_app_skill[MAX_SCORE].hide);
+    TEST_ASSERT_EQUAL_INT(14, con_app[MAX_SCORE].hitp);
+    TEST_ASSERT_EQUAL_INT(75, int_app[MAX_SCORE].learn);
+    TEST_ASSERT_EQUAL_INT(12, wis_app[MAX_SCORE].bonus);
 }
 
 void test_damroll_adds_to_damage(void)
@@ -334,6 +361,7 @@ int main(void)
     RUN_TEST(test_attack_hits_on_reaching_armor_class);
     RUN_TEST(test_natural_one_misses_and_twenty_hits);
     RUN_TEST(test_strength_damage);
+    RUN_TEST(test_score_tables_reach_the_highest_score);
     RUN_TEST(test_damroll_adds_to_damage);
     RUN_TEST(test_level_damage);
     RUN_TEST(test_damage_dice);

@@ -1132,7 +1132,7 @@ int damage_with_count(struct char_data *ch, struct char_data *victim, int dam, i
  * base attack bonus: its hitroll is the whole of it. */
 int attack_bonus(struct char_data *ch)
 {
-  int bonus = GET_HITROLL(ch) + str_app[STRENGTH_APPLY_INDEX(ch)].tohit + race_attack_bonus(ch);
+  int bonus = GET_HITROLL(ch) + str_app[GET_STR(ch)].tohit + race_attack_bonus(ch);
 
   if (!IS_NPC(ch))
     bonus += base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
@@ -1181,7 +1181,7 @@ int level_damage(struct char_data *ch)
   /* In tenths, for the 0.8 and the halves in the average of the dice. */
   damage_dice(ch, &num, &size);
   missing = MIN(8 * GET_LEVEL(ch), 160) - 5 * num * (size + 1) -
-    10 * (str_app[STRENGTH_INDEX(ch->real_abils.str, ch->real_abils.str_add)].todam + GET_DAMROLL(ch));
+    10 * (str_app[ch->real_abils.str].todam + GET_DAMROLL(ch));
   for (af = ch->affected; af; af = af->next)
     if (af->location == APPLY_DAMROLL)
       missing += 10 * af->modifier;
@@ -1192,7 +1192,7 @@ int level_damage(struct char_data *ch)
 /* What Strength, damroll and a monster's level add to every hit. */
 int damage_bonus(struct char_data *ch)
 {
-  return str_app[STRENGTH_APPLY_INDEX(ch)].todam + GET_DAMROLL(ch) + level_damage(ch);
+  return str_app[GET_STR(ch)].todam + GET_DAMROLL(ch) + level_damage(ch);
 }
 
 /* The dice ch rolls for a hit: the weapon's, or bare hands. A monster's own dice

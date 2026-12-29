@@ -291,6 +291,17 @@ int parse_human_score(const char *arg)
   return i >= 1 && i <= NUM_HUMAN_SCORES ? human_scores[i - 1].apply : APPLY_NONE;
 }
 
+/* The name of an APPLY_ score, or an empty string. */
+const char *score_name(int apply)
+{
+  int i;
+
+  for (i = 0; i < NUM_HUMAN_SCORES; i++)
+    if (human_scores[i].apply == apply)
+      return human_scores[i].name;
+  return "";
+}
+
 /* A human who has not picked their score yet: anyone from before races. */
 bool needs_human_score(const struct char_data *ch)
 {
@@ -309,12 +320,6 @@ int race_score_bonus(const struct char_data *ch, int apply)
   if (apply == race->lowered)
     return -RACE_SCORE_CHANGE;
   return 0;
-}
-
-/* The highest a mortal's score can go, with gear and spells included. */
-int mortal_score_limit(const struct char_data *ch, int apply)
-{
-  return 18 + MAX(0, race_score_bonus(ch, apply));
 }
 
 /* Add the racial part to aff_abils, fresh from real_abils. */

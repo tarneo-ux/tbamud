@@ -1707,7 +1707,7 @@ Excluding the subfield () returns the value. Adding a subfield adjusts it.
 @uField@n            - @uvariable returns:@n
 
 cha/con/dex/int - Checks the stat. @RHELP TRIG-STAT@n. Subfield adjusts. 
-str/stradd/wis()  () is a subfield and allows a change to the variable.
+str/wis()       - () is a subfield and allows a change to the variable.
 alias           - The list of aliases of the mob or the player name. 
 align()         - The actor's alignment @RHELP ALIGN@n. Subfield adjusts.
 affect()        - Checks the actor for the affect. @RHELP AFFECT@n 
@@ -2570,8 +2570,8 @@ DAMROLL ROLL DAMAGEROLL DAMAGE-ROLL
    When you hit, your damage is the dice of your weapon (1d3 with bare hands)
 plus your damage bonus.  Both are shown in your score.  The bonus is made of:
 
-   Strength          1 for every 2 points above 10, so 4 at 18 and up to 7 at
-                     18/100.  A Strength below 10 takes damage away.
+   Strength          1 for every 2 points above 10, so 4 at 18, 7 at 25
+                     and 15 at 40.  A Strength below 10 takes damage away.
    Damroll           A bonus from some items.
 
    A critical hit does this damage two or more times over.
@@ -9613,7 +9613,6 @@ sex                 God    BOTH  MISC
 showvnums           Imm    PC    BINARY
 siteok              God    PC    BINARY
 str                 Imm    BOTH  NUMBER
-stradd              Imm    BOTH  NUMBER
 thief               God    PC    BINARY
 thirst              Imm    BOTH  MISC  
 title               God    PC    MISC  
@@ -10319,6 +10318,23 @@ Examples:
 
 See also: VSTAT, TSTAT, DETACH
 #51
+IMPROVE STAT-POINTS
+
+Usage: improve
+       improve <stat>
+
+   You gain a stat point at level 4 and every 4 levels after that, for 12 points
+by level 50.  Improve on its own lists your scores and the points you have left.
+With the name of a stat, it uses one point to raise that stat by 1, up to 25.
+You can't take a point back.  The name needs at least three letters.
+
+   Constitution gives more hit points at each level you gain from then on.  It
+adds none for the levels you already have.
+
+> improve str
+
+See also: STATS, SCORE
+#0
 STATISTICS STATS STRENGTH INTELLIGENCE WISDOM CONSTITUTION DEXTERITY CHARISMA 
 
 Statistics (Stats)- How your character measures up mentally and physically. 
@@ -10339,8 +10355,12 @@ Intelligence - How smart you are. Determines how much mana you gain per level,
                and how much you regain per hour, if you can outsmart your 
                opponent and hit him more often, and if you're undead, helps 
                control your followers.
+
+New characters start with 3 to 18 in each score, before their race changes it.
+You gain a stat point every 4 levels, and IMPROVE puts it into a score.  No
+score goes past 25 that way.  Gear and spells can take one as high as 40.
    
-See also: HITROLL, DAMROLL, AC
+See also: IMPROVE, HITROLL, DAMROLL, AC
 #0
 STEAL
 
@@ -10413,7 +10433,7 @@ Level       : Mage level 6.
 
 A person will gain 1 strength point (2 points if level of caster is greater
 than 18).  Casting it again starts the time over, but adds no more strength.
-Maximum strength is 18/100, or 20 for a race that raises Strength.
+Like other spells and gear, this can take Strength as high as 40.
 #0
 STYLISTICS ELASETH STYLE
 
@@ -11708,7 +11728,7 @@ Trig Usage: %actor.<stat>(<#>)%
             %actor.str(18) sets it to 18
 
 Checks the actor's stat. A number in the subfield sets.
-Stats include: cha, con, dex, int, str, stradd (only if str is 18).
+Stats include: cha, con, dex, int, str, wis.
 
 See also: STATS
 #51

@@ -71,8 +71,8 @@ room_rnum r_frozen_start_room = 0;
 int selfdelete_fastwipe = 0;
 
 /* constants.c – only needed when class.c is NOT in the build */
-__attribute__((weak)) const struct con_app_type con_app[26];
-__attribute__((weak)) const struct wis_app_type wis_app[26];
+__attribute__((weak)) const struct con_app_type con_app[MAX_SCORE + 1];
+__attribute__((weak)) const struct wis_app_type wis_app[MAX_SCORE + 1];
 
 /* class.c – only needed when class.c is NOT in the build */
 __attribute__((weak)) const char *class_menu = "";
@@ -374,6 +374,7 @@ STUB_ACMD(do_detach)
 STUB_ACMD(do_diagnose)
 STUB_ACMD(do_dig)
 STUB_ACMD(do_display)
+STUB_ACMD(do_improve)
 STUB_ACMD(do_drink)
 STUB_ACMD(do_drop)
 STUB_ACMD(do_eat)
@@ -695,8 +696,7 @@ __attribute__((weak)) const char *race_name(int race) { (void)race; return "None
 __attribute__((weak)) bool needs_human_score(const struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) int race_score_bonus(const struct char_data *ch, int apply)
 { (void)ch; (void)apply; return 0; }
-__attribute__((weak)) int mortal_score_limit(const struct char_data *ch, int apply)
-{ (void)ch; (void)apply; return 18; }
+__attribute__((weak)) const char *score_name(int apply) { (void)apply; return ""; }
 __attribute__((weak)) void apply_race_scores(struct char_data *ch) { (void)ch; }
 __attribute__((weak)) bool race_sees_in_dark(const struct char_data *ch, room_rnum room)
 { (void)ch; (void)room; return FALSE; }
