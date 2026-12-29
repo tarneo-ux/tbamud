@@ -222,11 +222,10 @@ vast amount of knowledge she possesses.  She is wearing fine magic clothing, and
 you notice that she is surrounded by a blue shimmering aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+2145 8d5+111
+53 0 -22 10d10+4745 12d8+106
 530 337080
 8 8 2
-SpellReduction: 20
-WeaponReduction: 30
+WeaponReduction: 45
 E
 #3021
 guildmasters master priest~
@@ -237,11 +236,11 @@ Your guildmaster is praying to your God here.
 a peaceful, loving look.  You notice that he is surrounded by a white aura.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+1945 8d5+84
+53 0 -22 10d10+3545 12d8+101
 530 337080
 8 8 1
-SpellReduction: 20
-WeaponReduction: 30
+SpellReduction: 6
+WeaponReduction: 60
 E
 #3022
 guildmasters master beggar thief~
@@ -253,7 +252,7 @@ way of the true thief.  She is to be dressed in poor clothing, having the
 appearance of a beggar.
 ~
 59419 0 0 0 16 0 0 0 1000 E
-53 0 -22 10d10+3145 8d5+116
+53 0 -22 10d10+5445 12d8+106
 530 337080
 8 8 2
 SpellReduction: 20
@@ -269,7 +268,7 @@ across his body proves that he was using arms before you were born.  He has a
 calm look on his face.
 ~
 59419 0 0 0 0 0 0 0 1000 E
-53 0 -22 10d10+3245 8d5+114
+53 0 -22 10d10+5445 12d8+111
 530 337080
 8 8 1
 SpellReduction: 20
@@ -285,7 +284,7 @@ He is here to guard the Mage's Guild and his superior knowledge of offensive as
 well as defensive spells make him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 900 E
-53 3 -21 10d10+795 8d5+8
+53 0 -21 10d10+4145 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -303,7 +302,7 @@ and his religious devotion combined with his superior skill makes him a deadly
 opponent.
 ~
 256010 0 0 0 80 0 0 0 1000 E
-53 3 -21 10d10+795 8d5+8
+53 0 -21 10d10+4145 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -321,7 +320,7 @@ to use them combined with his extraordinary stealth makes him a deadly opponent.
 
 ~
 256010 0 0 0 1572944 0 0 0 400 E
-53 3 -21 10d10+795 8d5+8
+53 0 -21 10d10+4145 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
@@ -338,7 +337,7 @@ chivalrous deeds.  His duty is to protect the Guild of Swordsmen and his extreme
 skill combined with his experience in warfare makes him a deadly opponent.
 ~
 256010 0 0 0 80 0 0 0 800 E
-53 3 -21 10d10+795 8d5+8
+53 0 -21 10d10+4145 10d8+105
 530 280900
 8 8 1
 SpellReduction: 20
