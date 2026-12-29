@@ -476,6 +476,31 @@ int armor_spell_bonus(int level)
   return faerie_fire_penalty(level);
 }
 
+/* How much armor class each of the armor spells adds. */
+static int armor_bonus(int spellnum, int level)
+{
+  switch (spellnum) {
+  case SPELL_MAGIC_ARMOR:
+    return 5;
+  case SPELL_ARCANE_ARMOR:
+    return 10;
+  default:
+    return armor_spell_bonus(level);
+  }
+}
+
+/* The armor spell on ch, or NULL. Only one can be on someone at a time. */
+struct affected_type *armor_affect(struct char_data *ch)
+{
+  struct affected_type *af;
+
+  for (af = ch->affected; af; af = af->next)
+    if ((af->spell == SPELL_ARMOR || af->spell == SPELL_MAGIC_ARMOR ||
+         af->spell == SPELL_ARCANE_ARMOR) && af->location == APPLY_AC)
+      return af;
+  return NULL;
+}
+
 /* How many missiles a magic missile cast at the given level fires: two, and one
  * more at levels 6, 11, 16 and 21. */
 int magic_missile_count(int level)
@@ -1032,18 +1057,41 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     to_vict = "You feel your strength wither!";
     break;
 
+  case SPELL_MAGIC_ARMOR:
+  case SPELL_ARCANE_ARMOR:
+    /* A scroll can be pointed at someone else. */
+    if (victim != ch) {
+      send_to_char(ch, "That spell can only protect the one who casts it.\r\n");
+      return;
+    }
+    /* Fall through. */
   case SPELL_ARMOR:
     af[0].location = APPLY_AC;
-    af[0].modifier = 10 * armor_spell_bonus(level);
+    af[0].modifier = 10 * armor_bonus(spellnum, level);
     af[0].duration = 24;
     accum_duration = TRUE;
 
     /* Casting it again adds time. The better bonus stays, and the two never add
-     * up. */
-    for (old = victim->affected; old; old = old->next)
-      if (old->spell == SPELL_ARMOR && old->location == APPLY_AC)
+     * up. Another armor spell takes its place, unless that one is weaker. */
+    if ((old = armor_affect(victim))) {
+      if (old->spell == spellnum)
         af[0].modifier = MAX(af[0].modifier, old->modifier);
-    to_vict = "You feel someone protecting you.";
+      else if (old->modifier > af[0].modifier) {
+        send_to_char(ch, "%s already protected by a stronger armor spell.\r\n",
+          victim == ch ? "You are" : "Your target is");
+        return;
+      } else
+        affect_from_char(victim, old->spell);
+    }
+    if (spellnum == SPELL_ARMOR)
+      to_vict = "You feel someone protecting you.";
+    else if (spellnum == SPELL_MAGIC_ARMOR) {
+      to_vict = "Plates of pale light settle around you.";
+      to_room = "Plates of pale light settle around $n.";
+    } else {
+      to_vict = "Glowing runes lock together around you like plate armor.";
+      to_room = "Glowing runes lock together around $n like plate armor.";
+    }
     break;
 
   case SPELL_BLESS:

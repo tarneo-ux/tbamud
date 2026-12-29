@@ -1205,6 +1205,12 @@ void mag_assign_spells(void) {
   spello(SPELL_HOLY_WORD, "holy word", 90, 75, 3, POS_FIGHTING,
   TAR_IGNORE, TRUE, MAG_AREAS, NULL);
 
+  spello(SPELL_MAGIC_ARMOR, "magic armor", 45, 30, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your magic armor fades away.");
+
+  spello(SPELL_ARCANE_ARMOR, "arcane armor", 75, 50, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your arcane armor fades away.");
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/

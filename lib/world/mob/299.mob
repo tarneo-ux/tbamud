@@ -9,9 +9,10 @@ Priest of the cathedral to ring the bells.  He is quite large, but appears
 smaller due to his deformity, and looks to be quite strong.
 ~
 10 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+41 3 -15 8d8+1045 6d5+20
+410 201720
 8 8 0
+SpellReduction: 20
 E
 #29901
 ghoul being~
@@ -23,9 +24,10 @@ translucent skin is taut about its bones and you think you can see strange
 little white movements underneath it.
 ~
 524366 0 0 0 16 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+40 3 -14 8d8+990 6d5+18
+400 192000
 8 8 0
+SpellReduction: 20
 E
 #29902
 ghoul being~
@@ -37,9 +39,10 @@ translucent skin is taut about its bones and you think you can see strange
 little white movements underneath it.
 ~
 524366 0 0 0 16 0 0 0 700 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+40 3 -14 8d8+990 6d5+18
+400 192000
 8 8 0
+SpellReduction: 20
 E
 #29903
 esmerelda priestess woman~
@@ -52,10 +55,11 @@ this time, isn't it?  And even stranger, you know her name...  How distinctly
 odd.  Anyways, Esmerelda seems to be watching the undead before her advancing
 ever so slowly, maybe you can try to save her!
 ~
-174 0 0 0 16 0 0 0 -900 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+57518 0 0 0 16 0 0 0 -900 E
+42 2 -16 8d8+1039 7d5+26
+420 211680
 8 8 2
+SpellReduction: 20
 E
 #29904
 priest man~
@@ -67,9 +71,10 @@ what looks to be obsidian.  He seems to be sorely beset by the undead before
 him.
 ~
 170 0 0 0 16 0 0 0 -750 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+40 3 -14 8d8+960 6d5+21
+400 192000
 8 8 1
+SpellReduction: 20
 E
 #29905
 wyrenthoth dracolich dragon undead~
@@ -85,10 +90,11 @@ collection of bones serves to form what looks to be a dragon, although the odd
 bone or two seems to be out of place.  It does appear that Wyrenthoth is a
 dracolich.
 ~
-524490 0 0 0 16 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+581834 0 0 0 16 0 0 0 900 E
+43 2 -16 8d8+1128 7d5+26
+430 221880
 8 8 0
+SpellReduction: 20
 E
 #29906
 vampire erich man~
@@ -100,10 +106,11 @@ red satin lining.  He has dark hair and cold green eyes that catch and reflect
 every movement.  Erich, as his name happens to be, is the master vampire in
 control of all of the evil undead which infest this cathedral.
 ~
-524334 0 0 0 16 0 0 0 -1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+581678 0 0 0 272 0 0 0 -1000 E
+43 2 -16 8d8+967 7d5+23
+430 221880
 8 8 1
+SpellReduction: 20
 E
 #29907
 giant zombie~
@@ -115,9 +122,10 @@ the...  It.  It is an enormous mass of rotting flesh and filth that smells, to
 put it bluntly, really bad.
 ~
 524298 0 0 0 16 0 0 0 1000 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+42 2 -16 8d8+1071 7d5+23
+420 211680
 8 8 0
+SpellReduction: 20
 E
 #29908
 skeleton human~
@@ -129,9 +137,10 @@ twitch, and looks around.  You are rather shocked, until you realize that it
 seems to be looking for someone in particular.
 ~
 524362 0 0 0 16 0 0 0 600 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+40 3 -14 8d8+990 6d5+17
+400 192000
 8 8 0
+SpellReduction: 20
 E
 #29909
 zombie~
@@ -144,9 +153,10 @@ seems to have a single purpose in mind (not that its mind could probably handle
 any more than that).
 ~
 524362 0 0 0 16 0 0 0 500 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+40 3 -14 8d8+1020 6d5+17
+400 192000
 8 8 0
+SpellReduction: 20
 E
 #29910
 shadow~
@@ -157,9 +167,10 @@ A shadow made of inky blackness moves along the wall towards you.
 at some point.  It looks rather malignant.  To put it mildly.
 ~
 524362 0 0 0 16 0 0 0 -800 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+40 3 -14 8d8+960 6d5+18
+400 192000
 8 8 0
+SpellReduction: 20
 E
 #29911
 wight~
@@ -173,9 +184,10 @@ it seems to be made of mummified flesh, stretched over pointed bones.  Also, it
 has strangely glowing red eyes.
 ~
 524362 0 0 0 16 0 0 0 -900 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+41 3 -15 8d8+1014 6d5+20
+410 201720
 8 8 0
+SpellReduction: 20
 E
 #29912
 wraith~
@@ -186,10 +198,11 @@ A strange humanoid shape moves towards you.  It is a wraith!
 but rather seems to be made of a strange electricity in the air.
 ~
 524362 0 0 0 16 0 0 0 -800 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+42 2 -16 8d8+1008 7d5+22
+420 211680
 8 8 0
 DamageType: 5
+SpellReduction: 20
 E
 #29913
 banshee form humanoid mother superior~
@@ -202,9 +215,10 @@ elf.  Looking closely at the clothing she wears, you notice that it appears to
 be the soul of the cathedral's Mother Superior.
 ~
 524362 0 0 0 16 0 0 0 800 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+42 2 -16 8d8+1008 7d5+22
+420 211680
 8 8 2
+SpellReduction: 20
 E
 #29914
 ghost abbott~
@@ -217,8 +231,9 @@ When you look at him, he stops singing for a minute, looks up at you, smiles
 sadly, and then continues his song.
 ~
 524362 0 0 0 16 0 0 0 750 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+42 2 -16 8d8+1039 7d5+22
+420 211680
 8 8 1
+SpellReduction: 20
 E
 $

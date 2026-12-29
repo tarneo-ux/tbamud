@@ -495,6 +495,8 @@ void init_spell_levels(void)
   spell_level(SPELL_SLOW, CLASS_MAGIC_USER, 26);
   spell_level(SKILL_ARCANE_FOCUS, CLASS_MAGIC_USER, 31);
   spell_level(SPELL_HASTE, CLASS_MAGIC_USER, 34);
+  spell_level(SPELL_MAGIC_ARMOR, CLASS_MAGIC_USER, 17);
+  spell_level(SPELL_ARCANE_ARMOR, CLASS_MAGIC_USER, 33);
   spell_level(SPELL_DISINTEGRATE, CLASS_MAGIC_USER, 42);
 
   /* CLERICS */
