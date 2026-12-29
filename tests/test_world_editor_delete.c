@@ -5023,8 +5023,8 @@ static void test_zedit_conditional_edit_deep_in_foreign_chain_saves(void)
   TEST_ASSERT_EQUAL_CHAR('O', zone_table[1].cmd[3].command);
 }
 
-/* Auto Set Stats gives longer fights above level 30, with more hit points, less
- * spell damage taken, and an average hit of about two thirds of the level. */
+/* Auto Set Stats gives longer fights above level 30, with more hit points,
+ * harder hits, and less damage taken from spells and weapons. */
 static void check_autoroll(int level, int hit_bonus, int dice, int size, int damroll, int reduction, int hide)
 {
   struct descriptor_data d;
@@ -5049,10 +5049,80 @@ static void test_medit_autoroll_above_level_30(void)
 {
   check_autoroll(5, 50, 1, 2, 0, 0, 0);
   check_autoroll(30, 300, 5, 5, 5, 0, 0);
-  check_autoroll(33, 379, 5, 5, 5, 6, 0);
-  check_autoroll(40, 600, 6, 5, 6, 20, 0);
-  check_autoroll(43, 645, 7, 5, 7, 20, 18);
-  check_autoroll(50, 750, 8, 5, 8, 20, 30);
+  check_autoroll(33, 670, 5, 5, 10, 6, 0);
+  check_autoroll(40, 1245, 6, 5, 18, 20, 0);
+  check_autoroll(43, 1410, 7, 5, 25, 20, 18);
+  check_autoroll(50, 1950, 8, 5, 42, 20, 30);
+}
+
+/* What Auto Set Stats gives a new monster of this level. */
+static struct char_data *autorolled(struct descriptor_data *d, struct oasis_olc_data *olc,
+                                    struct char_data *mob, int level)
+{
+  memset(d, 0, sizeof(*d));
+  memset(olc, 0, sizeof(*olc));
+  memset(mob, 0, sizeof(*mob));
+  d->olc = olc;
+  OLC_MOB(d) = mob;
+  GET_LEVEL(mob) = level;
+  medit_autoroll_stats(d);
+  return mob;
+}
+
+static void test_auto_set_stats_matches_the_high_level_zones(void)
+{
+  /* An ordinary monster of each zone's level, from its world file. */
+  static const struct { int level, hp, attack, damroll, exp; } zone[] = {
+    { 31,  533, 13,  9, 115320 }, /* DragonSpyre */
+    { 34,  719, 15, 10, 138720 }, /* Westlawn */
+    { 38, 1004, 16, 15, 173280 }, /* Lord Ankou */
+    { 40, 1246, 17, 18, 192000 }, /* Abandoned Cathedral */
+    { 46, 1665, 19, 32, 253920 }, /* Ghenna */
+    { 48, 1823, 20, 38, 276480 }
+  };
+  struct descriptor_data d;
+  struct oasis_olc_data olc;
+  struct char_data mob;
+  size_t i;
+  int advanced = CONFIG_MEDIT_ADVANCED;
+
+  CONFIG_MEDIT_ADVANCED = YES;
+  for (i = 0; i < sizeof(zone) / sizeof(zone[0]); i++) {
+    autorolled(&d, &olc, &mob, zone[i].level);
+    TEST_ASSERT_INT_WITHIN(5, zone[i].hp, GET_MOVE(&mob));
+    TEST_ASSERT_EQUAL_INT(zone[i].attack, GET_HITROLL(&mob));
+    TEST_ASSERT_EQUAL_INT(zone[i].damroll, GET_DAMROLL(&mob));
+    TEST_ASSERT_EQUAL_INT(zone[i].exp, GET_EXP(&mob));
+    TEST_ASSERT_EQUAL_INT(11, GET_STR(&mob));
+    TEST_ASSERT_EQUAL_INT(11, GET_DEX(&mob));
+  }
+  CONFIG_MEDIT_ADVANCED = advanced;
+}
+
+static void test_auto_set_stats_climbs_with_every_level(void)
+{
+  struct descriptor_data d;
+  struct oasis_olc_data olc;
+  struct char_data mob;
+  int level, hp = 0, attack = 0, damroll = 0, exp = 0;
+
+  for (level = 1; level <= LVL_IMPL; level++) {
+    autorolled(&d, &olc, &mob, level);
+    TEST_ASSERT_GREATER_THAN_INT(hp, GET_MOVE(&mob));
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(attack, GET_HITROLL(&mob));
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(damroll, GET_DAMROLL(&mob));
+    TEST_ASSERT_GREATER_THAN_INT(exp, GET_EXP(&mob));
+    TEST_ASSERT_LESS_OR_EQUAL_INT(MAX_MOB_EXP, GET_EXP(&mob));
+    hp = GET_MOVE(&mob);
+    attack = GET_HITROLL(&mob);
+    damroll = GET_DAMROLL(&mob);
+    exp = GET_EXP(&mob);
+  }
+  autorolled(&d, &olc, &mob, 30);
+  TEST_ASSERT_EQUAL_INT(300, GET_MOVE(&mob));
+  TEST_ASSERT_EQUAL_INT(10, GET_HITROLL(&mob));
+  TEST_ASSERT_EQUAL_INT(5, GET_DAMROLL(&mob));
+  TEST_ASSERT_EQUAL_INT(90000, GET_EXP(&mob));
 }
 
 int main(void)
@@ -5066,6 +5136,8 @@ int main(void)
   RUN_TEST(test_failed_delete_keeps_session_open_and_no_syserr);
   RUN_TEST(test_medit_copy_onto_existing_preserves_target_rnum_and_vnum);
   RUN_TEST(test_medit_copy_onto_new_mobile_keeps_nobody_rnum);
+  RUN_TEST(test_auto_set_stats_matches_the_high_level_zones);
+  RUN_TEST(test_auto_set_stats_climbs_with_every_level);
   RUN_TEST(test_add_mobile_existing_fixes_nobody_rnum_before_string_check);
   RUN_TEST(test_redit_delete_updates_other_open_redit_and_zedit);
   RUN_TEST(test_oedit_delete_updates_other_open_sedit_and_zedit);
