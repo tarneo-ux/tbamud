@@ -1103,7 +1103,7 @@ ACMD(do_score)
   if (AFF_FLAGGED(ch, AFF_OUTLINED))
     send_to_char(ch, "Pale light outlines you, so anyone can see you.\r\n");
 
-  if (affected_by_spell(ch, SPELL_ARMOR))
+  if (armor_affect(ch))
     send_to_char(ch, "You feel protected.\r\n");
 
   if (AFF_FLAGGED(ch, AFF_INFRAVISION))

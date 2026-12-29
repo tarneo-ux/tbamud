@@ -729,6 +729,51 @@ void test_protection_from_elements_halves_three_types(void)
     TEST_ASSERT_EQUAL_INT(20, resisted_damage(&ch, 20, DAMAGE_COLD));
 }
 
+void test_only_one_armor_spell_at_a_time(void)
+{
+    int base = GET_AC(&ch);
+
+    /* A better armor spell replaces a weaker one. */
+    mag_affects(33, &ch, &ch, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(base + 30, GET_AC(&ch));
+    mag_affects(33, &ch, &ch, SPELL_MAGIC_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(base + 50, GET_AC(&ch));
+    TEST_ASSERT_NULL(ch.affected->next);
+    mag_affects(33, &ch, &ch, SPELL_ARCANE_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(base + 100, GET_AC(&ch));
+    TEST_ASSERT_NULL(ch.affected->next);
+
+    /* A weaker one does nothing. */
+    mag_affects(33, &ch, &ch, SPELL_MAGIC_ARMOR, SAVING_WILL);
+    mag_affects(50, &ch, &ch, SPELL_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(base + 100, GET_AC(&ch));
+    TEST_ASSERT_NULL(ch.affected->next);
+    TEST_ASSERT_EQUAL_INT(24, ch.affected->duration);
+
+    /* Casting the same one again only adds time. */
+    mag_affects(33, &ch, &ch, SPELL_ARCANE_ARMOR, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(base + 100, GET_AC(&ch));
+    TEST_ASSERT_EQUAL_INT(48, ch.affected->duration);
+    TEST_ASSERT_NULL(ch.affected->next);
+
+    /* A mana shield is not an armor spell. */
+    mag_affects(35, &ch, &ch, SPELL_GREATER_MANA_SHIELD, SAVING_WILL);
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_ARCANE_ARMOR));
+    TEST_ASSERT_EQUAL_INT(170, shield_points(&ch));
+    affect_from_char(&ch, SPELL_GREATER_MANA_SHIELD);
+    affect_from_char(&ch, SPELL_ARCANE_ARMOR);
+    TEST_ASSERT_EQUAL_INT(base, GET_AC(&ch));
+}
+
+void test_magic_armor_protects_only_the_caster(void)
+{
+    place_mob();
+    mag_affects(33, &ch, &mob, SPELL_MAGIC_ARMOR, SAVING_WILL);
+    mag_affects(33, &ch, &mob, SPELL_ARCANE_ARMOR, SAVING_WILL);
+    TEST_ASSERT_NULL(mob.affected);
+    TEST_ASSERT_NULL(ch.affected);
+}
+
 void test_shield_protects_only_the_caster(void)
 {
     place_mob();
@@ -908,6 +953,8 @@ int main(void)
     RUN_TEST(test_spirit_guardians_and_sanctuary_end_each_other);
     RUN_TEST(test_greater_sanctuary_replaces_the_normal_one);
     RUN_TEST(test_protection_from_elements_halves_three_types);
+    RUN_TEST(test_only_one_armor_spell_at_a_time);
+    RUN_TEST(test_magic_armor_protects_only_the_caster);
     RUN_TEST(test_shield_protects_only_the_caster);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);

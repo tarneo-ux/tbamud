@@ -117,8 +117,10 @@
 #define SPELL_HASTE                  73
 #define SPELL_DISINTEGRATE           74
 #define SPELL_HOLY_WORD              75
+#define SPELL_MAGIC_ARMOR            76
+#define SPELL_ARCANE_ARMOR           77
 /** Total Number of defined spells */
-#define NUM_SPELLS                   75
+#define NUM_SPELLS                   77
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -313,6 +315,7 @@ int shield_mana(int spellnum, int level);
 int shield_strength(int spellnum, int level);
 struct affected_type *shield_affect(struct char_data *ch);
 int shield_points(struct char_data *ch);
+struct affected_type *armor_affect(struct char_data *ch);
 int shield_absorb(struct char_data *ch, int dam);
 bool is_elemental_shield(int spellnum);
 int mirror_image_count(int level);

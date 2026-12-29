@@ -681,7 +681,29 @@ level 34 and 5 at level 50.
 Casting it again adds more time and keeps the better bonus, but the bonuses do
 not add up.  It does not add to GROUP ARMOR either.
 
-See also: AC, GROUP-ARMOR, FAERIE-FIRE
+Only one armor spell can protect you at a time.  See MAGIC-ARMOR.
+
+See also: AC, GROUP-ARMOR, MAGIC-ARMOR, FAERIE-FIRE
+#0
+MAGIC-ARMOR ARCANE-ARMOR
+
+Usage       : cast 'magic armor'
+              cast 'arcane armor'
+Accumulative: Yes (Duration)
+Duration    : 24 Hours
+Level       : Mage level 17 (magic armor) and 33 (arcane armor).
+
+Armor made of magic makes you harder to hit.  You can only protect yourself.
+
+  Spell                  Adds to armor class
+  magic armor            5
+  arcane armor           10
+
+Only one armor spell can protect you at a time, counting ARMOR and GROUP ARMOR.
+A better one replaces the one you have, and a weaker one does nothing.  A mana
+shield is not an armor spell, so you can have both.
+
+See also: AC, ARMOR-SPELL, MANA-SHIELD, SPELLS
 #0
 ASCII-ART ART
 
@@ -8870,7 +8892,7 @@ hit points, it also shows the shield, as in 85H 60S.
 Casting takes a round, like any other spell, so the best time to raise a shield
 is before the fight.
 
-See also: ARMOR, FIRE-SHIELD, PROMPT, SPELLS
+See also: ARMOR, FIRE-SHIELD, MAGIC-ARMOR, PROMPT, SPELLS
 #0
 FIRE-SHIELD ICE-SHIELD STORM-SHIELD ELEMENTAL-SHIELDS
 
@@ -10068,7 +10090,8 @@ SPELLS
 67) greater sanctuary    68) lesser regeneration  69) greater regeneration 
 70) protection from elements
 71) mirror image         72) slow                 73) haste                
-74) disintegrate         75) holy word            
+74) disintegrate         75) holy word            76) magic armor          
+77) arcane armor         
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -10098,22 +10121,24 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Poison              14   |   Darkness            12   |
 | Fireball            15   |   Waterwalk           13   |
 | Charm Person        16   |   Dispel Evil         14   |
-| Mirror Image        18   |   Dispel Good         14   |
-| Ice Storm           19   |   Sanctuary           15   |
-| Identify            20   |   Call Lightning      15   |
-| Mana Shield         20   |   Heal                16   |
-| Teleport            21   |   Sense Life          18   |
-| Fly                 22   |   Lesser Regen.       18   |
-| Fire Shield         23   |   Harm                19   |
-| Chain Lightning     24   |   Group Recall        20   |
-| Enchant Weapon      26   |   Flame Strike        21   |
-| Slow                26   |   Group Heal          22   |
-| Ice Shield          27   |   Spirit Guardians    24   |
-| Clone               30   |   Prot. from Elements 25   |
-| Storm Shield        32   |   Remove Curse        26   |
-| Haste               34   |   Greater Sanctuary   35   |
-| Greater Mana Shield 35   |   Greater Regen.      38   |
-| Disintegrate        42   |   Holy Word           44   |
+| Magic Armor         17   |   Dispel Good         14   |
+| Mirror Image        18   |   Sanctuary           15   |
+| Ice Storm           19   |   Call Lightning      15   |
+| Identify            20   |   Heal                16   |
+| Mana Shield         20   |   Sense Life          18   |
+| Teleport            21   |   Lesser Regen.       18   |
+| Fly                 22   |   Harm                19   |
+| Fire Shield         23   |   Group Recall        20   |
+| Chain Lightning     24   |   Flame Strike        21   |
+| Enchant Weapon      26   |   Group Heal          22   |
+| Slow                26   |   Spirit Guardians    24   |
+| Ice Shield          27   |   Prot. from Elements 25   |
+| Clone               30   |   Remove Curse        26   |
+| Storm Shield        32   |   Greater Sanctuary   35   |
+| Arcane Armor        33   |   Greater Regen.      38   |
+| Haste               34   |   Holy Word           44   |
+| Greater Mana Shield 35   |                            |
+| Disintegrate        42   |                            |
 ----------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS
