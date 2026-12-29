@@ -1,866 +1,1054 @@
 #18600
-The Entrance To The Newbie Zone~
-   Ahhh... the entrance to the newbie zone!  Just the place you have
-been looking for.  Well, when you've readied yourself you can enter
-to the north.
+Outside The Proving Halls~
+   A low stone building stands at the edge of the Great Field, its doorway
+worn smooth by generations of boots.  Midgaard built the Proving Halls so
+that new adventurers could learn to fight somewhere close to home.  The way
+in is to the north.  A painted sign hangs beside the door.
 ~
 186 4 0 0 0 1
 D0
-You see the start of the newbie zone.
+The doorway leads into the first hall.
 ~
 ~
 0 -1 18601
 D3
-Back to the road that way... chickening out already?
+The road through the Great Field is back that way.
 ~
 ~
 0 -1 3061
+E
+sign painted~
+LESSON ONE: MOVING AND LOOKING
+Type NORTH, SOUTH, EAST, WEST, UP or DOWN to move, or just the first letter.
+Type LOOK to see the room again, and EXITS to see where you can go.
+Type LOOK SIGN, or LOOK and the name of anything you can see, to look closer.
+Type HELP if you are lost for words.
+~
 S
 #18601
-The Beginning Of The Passage~
-   You find yourself entering a long corridor.  You can hear the sound
-of creatures roaming about, but you can't tell where the sound emanates
-from exactly.
-   Exits lead to the east along the hallway, and south back to the
-entrance.
+The First Hall~
+   Your footsteps echo down a long stone corridor.  A weapon rack stands
+against the wall for anyone who arrives empty-handed, with a sign nailed
+above it.  Thumps and shouts come from somewhere further in.
+   The hall runs east, and the doorway to the south leads back outside.
 ~
 186 8 0 0 0 0
 D1
-More of the hallway there... how exciting!
+The hall goes on, scuffed by years of practice.
 ~
 ~
 0 -1 18602
 D2
-The entrance to the newbie zone... how dull
+Daylight shines through the doorway.
 ~
 ~
 0 -1 18600
+E
+sign~
+LESSON TWO: GEAR
+Type GET SWORD to take a sword from the rack, then WIELD SWORD to use it.
+Type WEAR ALL to put on everything you are carrying.
+Type EQUIPMENT to see what you wear, and INVENTORY to see what you carry.
+When something falls in a fight, GET ALL CORPSE takes what it had.
+~
+E
+rack weapon~
+   The rack is made of plain oak.  Somebody fills it again every few minutes,
+so nobody will mind if you take a sword.
+~
 S
 #18602
-The Dirty Hallway~
-   You continue wandering down the hallway.  Nothing much different here,
-but you are positive you here noises behind the door to the south, and
-coming from the east.  The walls are a bit slimy and moldy here... yeech,
-couldn't they hire someone to clean this place?  What will the newbies
-think?  Oh well, you can continue along the hallway to the east or west.
+The Practice Hall~
+   Straw litters the floor here, and most of it seems to have come out of the
+practice beasts.  Small claw marks run along the bottom of the wall, as if
+something the size of a dog has been sharpening its nails.  A sign hangs
+where nobody could miss it.
+   The hall runs east and west.  Something is moving behind the door to the
+south.
 ~
 186 8 0 0 0 0
 D1
-More of the hallway there... how exciting!
+The hall goes on to a crossing.
 ~
 ~
 0 -1 18603
 D2
-A small room lies to the south... you hear something moving about inside.
+A plain wooden door, with somebody pacing behind it.
 ~
 door~
 1 -1 18606
 D3
-More of the hallway there... how exciting!
+The first hall is back that way.
 ~
 ~
 0 -1 18601
+E
+sign~
+LESSON THREE: FIGHTING
+Type CONSIDER and a name to see how hard a fight will be. Always do this first.
+Type KILL and a name to attack. After that you keep swinging by yourself.
+Type SCORE to see your health, your level and how close the next one is.
+Practice beasts are stuffed with straw. Hit them as hard as you like.
+~
+E
+straw claw marks wall~
+   The claw marks are fresh.  They are far too small to worry about,
+probably.
+~
 S
 #18603
-A Nexus~
-   Well... you've reached an intersection of two passages, to the north
-and east, the passage brightens, while the darker hallway continues to
-the south.
+A Crossing~
+   Two parts of the Proving Halls meet here.  Lamplight shows under the doors
+to the north and east, where the older trainees spend their time.  The
+rougher practice hall runs west and south.  A sign is fixed between the two
+doors.
 ~
 186 8 0 0 0 0
 D0
-A brighter hallway leads off that way.
+A painted door with lamplight showing under it.
 ~
 door~
 1 -1 18644
 D1
-A brighter hallway leads off that way.
+A painted door with lamplight showing under it.
 ~
 door~
 1 -1 18646
 D2
-More of the hallway there... how exciting!
+The practice hall goes on that way.
 ~
 ~
 0 -1 18607
 D3
-More of the hallway there... how exciting!
+The practice hall goes on that way.
 ~
 ~
 0 -1 18602
+E
+sign~
+LESSON FOUR: DOORS
+Type OPEN DOOR NORTH or OPEN DOOR EAST, then walk through.
+Some doors are locked. You need to carry the right key, and then you can type
+UNLOCK and the name of the door before you open it.
+Please close the doors behind you. We will know if you don't.
+~
 S
 #18604
 A Narrow Passage~
-   The thin passage is plain and undecorated, but still clean.  It
-ends abruptly to the south at a small oak door, behind which you hear
-movement...
+   This passage is plain but well swept.  The smell of something bitter and
+boiling drifts through the small oak door to the south.  To the north the
+passage opens out under a high dome.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D0
-A large domed room.
+The passage opens into a large domed room.
 ~
 ~
 0 -1 18647
 D2
-A small cluttered room.
+A small oak door, stained around the handle.
 ~
 door~
 1 -1 18612
 S
 #18605
-The Dark Pit~
-   Ick... a dark damp dirty pit.  Even worse, what is that dark damp
-dirty thing looking at you from the corner?  Ewww... maybe you should
-go back up where it is a bit safer, unless you think you can tackle
-that thing in the corner.
+The Pit~
+   The floor is damp straw over old stone, and the walls have been scratched
+as high as a beast can reach.  Trainees are sent down here to find out what a
+real fight feels like.  The only way out is the ladder.
 ~
 186 9 0 0 0 0
 D4
-You see a ladder leading up
+The ladder leads up to an iron grate.
 ~
 grate~
 1 18608 18606
 S
 #18606
-A Small Room~
-   Hmmm... this is an interesting little room.  Ack, and there is
-an interesting little creature staring at you too.  He looks a bit
-surprised at your intrusion.  You can leave via the doors north or
-east, or you can stay and annoy him a bit more.  There also appears
-to be some type of well down here also, but it has a rather secure
-grate covering it.
+The Keeper's Room~
+   This is where the keeper of the halls sleeps, eats and looks after the
+beasts.  A small basket in the corner is lined with a scorched blanket, and
+it is empty.  A heavy iron grate covers a pit in the middle of the floor,
+with a sign chained to it.  There are doors to the north and east.
 ~
 186 8 0 0 0 0
 D0
-More of the hallway there... how exciting!
+The door leads back to the practice hall.
 ~
 door~
 1 -1 18602
 D1
-More of the hallway there... how exciting!
+The door leads to the south end of the practice hall.
 ~
 door~
 1 -1 18607
 D5
-A ladder leads down into darkness.
+A ladder leads down into the dark.
 ~
 grate~
 1 18608 18605
+E
+sign~
+LESSON FIVE: KEYS
+This grate is locked, and the keeper has the key. If you hold the key, type
+UNLOCK GRATE, then OPEN GRATE, then DOWN.
+The beast in the pit is not stuffed with straw. Use CONSIDER on it first.
+~
+E
+basket blanket~
+   It is the right size for a small dog.  Small dogs do not usually set fire
+to their blankets.
+~
 S
 #18607
-More Of The Hallway~
-   Oh joy!  More of this annoying passage.  Perhaps there is something
-more exciting through that door to the west?  Or you can keep searching
-the hallways to the north or south.
+The South Practice Hall~
+   The stones here are marked with dents, scrapes and one very clear outline
+of somebody who hit the wall at speed.  A sign hangs beside the outline.  The
+hall runs north and south, and there is a door to the west.
 ~
 186 8 0 0 0 0
 D0
-More of the hallway there... how exciting!
+The hall leads to a crossing.
 ~
 ~
 0 -1 18603
 D2
-More of the hallway there... how exciting!
+The hall leads to a corner.
 ~
 ~
 0 -1 18611
 D3
+A plain wooden door.
 ~
 door~
 1 -1 18606
+E
+sign~
+LESSON SIX: KNOWING WHEN TO RUN
+Type FLEE to get out of a fight. It costs a little experience, but dying
+costs more. Type TOGGLE WIMPY 5 to flee by yourself below 5 hit points.
+Those who fall wake up in the Temple of Midgaard. Nobody knows quite why.
+Do not make a habit of it.
+~
+E
+outline wall dents~
+   You can make out the arms, the legs and the surprise.
+~
 S
 #18608
-An Open Field By The Great Field~
-   Finally, you are in an open field... it is so nice to breathe fresh air
-again!  You can return to that dank, smelly place to the east, or take the
-exit to the north which appears to lead into a large field.
+A Field Beside The Halls~
+   Fresh air, at last.  The back door of the Proving Halls opens onto a quiet
+field, where the grass has been flattened by trainees lying on it.  The halls
+are to the east, and the road through the Great Field is to the north.
 ~
 186 4 0 0 0 0
 D0
-There appears to be a field road to the north.
+The road runs through the Great Field.
 ~
 ~
 0 -1 3061
 D1
-The end of that darn hallway lies back to the east.
+The back door of the Proving Halls.
 ~
 ~
 0 -1 18609
 S
 #18609
-The End Of The Passage~
-    Ahhh... at last, the end of the hallway... you can exit into open
-air to the west,or return to the east and make sure you didn't miss
-anything.
+The Back Door~
+   The practice hall ends here at an open doorway.  A breeze comes in from
+the field to the west, along with a few leaves that nobody has swept up.  The
+hall leads back to the east.
 ~
 186 8 0 0 0 0
 D1
-More of the hallway there... how exciting!
+The hall leads back inside.
 ~
 ~
 0 -1 18610
 D3
-An open field near The Great Field of Midgaard can be seen.
+Beyond the doorway is an open field.
 ~
 ~
 0 -1 18608
 S
 #18610
-A Brighter Hallway~
-   The hallway continues on in a east-west direction... and it seems to
-be brightening up to the west.
+The Long Benches~
+   Benches line both walls, covered with the names of trainees who sat here
+to catch their breath.  Daylight shows at the west end of the hall, and a
+corner lies to the east.  A sign hangs above the longest bench.
 ~
 186 8 0 0 0 0
 D1
-A corner in the passage lies to the east.
+The hall leads to a corner.
 ~
 ~
 0 -1 18611
 D3
-More of the hallway there... how exciting!
+Daylight shows at the end of the hall.
 ~
 ~
 0 -1 18609
+E
+sign~
+LESSON SEVEN: RESTING
+Type REST to heal faster, or SLEEP to heal faster still. Type STAND to get up,
+or WAKE if you were asleep. You cannot see trouble coming while you sleep.
+If you are hungry or thirsty, EAT or DRINK first.
+~
+E
+names bench benches~
+   There are hundreds of names.  One bench has a whole class carved into it,
+twelve names in a neat row, with a line under them and no date.
+~
 S
 #18611
-Another Corner~
-   Another corner of the passage, and just as untidy as the rest of
-this place (maybe more so?).  There is a door to the east though...
-wonder where that leads?  Oh, and the hallway continues west and
-north.
+A Corner~
+   The practice hall turns here, from north to west.  Bottles clink behind
+the door to the east, and a thin green smoke creeps out from under it.
 ~
 186 8 0 0 0 0
 D0
-More of the hallway there... how exciting!
+The hall leads north to the practice rooms.
 ~
 ~
 0 -1 18607
 D1
-You peer into a cluttered little room to the east.
+A wooden door, stained around the handle.
 ~
 door~
 1 -1 18612
 D3
-More of the hallway there... how exciting!
+The hall leads past some benches.
 ~
 ~
 0 -1 18610
 S
 #18612
-The Alchemist's Room~
-   Lots of bottles and flasks lie about this room, but it all looks like
-worthless clutter.  It appears whatever alchemist has been working here
-is really very adept at his art.  There are a lot of formulae and spells
-written on the walls too... couldn't he buy some paper?  There is a door
-to the north, and also a dark stairway in the corner leading down, with a
-large sign next to it that you probably should read...
+The Brewer's Room~
+   Bottles, flasks and drying herbs cover every shelf.  The brewer mixes
+salves for the trainees here, and has written the recipes on the walls to
+save on paper.  Doors lead north and west.
+   A dark stairway goes down in the corner.  A rope has been tied across it,
+and somebody has cut the rope.  A sign stands next to it.
 ~
 186 8 0 0 0 0
 D0
-A nice shiny hallway!
+A small oak door.
 ~
 door~
 1 -1 18604
 D3
-A corner in the passage lies to the west.
+A wooden door leads to the practice hall.
 ~
 door~
 1 -1 18611
 D5
-A shadowed stairway leading down.
+The stairs go down into the dark.  The air coming up is cold.
 ~
 ~
 0 -1 18632
 E
 sign stairs stairway~
-   The sign next to the stairs says: If you are below level 7 and alone, or
-below level 4 then bugger off!  Or else don't blame me if you die...
+THE LOWER HALLS ARE CLOSED
+Do not go down alone below level 7, or at all below level 4.
+It is dark, so take a jar of light from the shelf. Type HOLD JAR to use it.
+There is nobody down there. If you see somebody, do not follow them.
+~
+E
+rope~
+   The rope was cut from below.
+~
+E
+recipes walls wall~
+   Most of it is for bruises.
 ~
 S
 #18620
-A Turn In The Passage~
-   This corner is much like all the others... except you see a strange
-glow coming from the south.  Could be an exit... you hope.
+A Turn In The Dark~
+   The passage turns here, from east to south.  The walls are bare stone,
+furred with green mold.  To the south the mold stops growing, in a line as
+straight as a ruler, where a pale light touches the wall.
 ~
 186 9 0 0 0 0
 D1
-The passage continues east quite a ways.
+The passage runs on into the dark.
 ~
 ~
 0 -1 18621
 D2
-You see an odd red glow from that direction.
+A pale light comes from the south.
 ~
 ~
 0 -1 18629
 S
 #18621
-A T-Intersection In The Passage~
-   This is an intersection of a long east-west passage with a corridor
-leading south.  The air seems a bit clearer here though, as if you were
-approaching an exit.
+Where The Passages Meet~
+   Two passages meet here, one running east and west and the other going
+south.  The air is a little clearer to the west.  Boots have worn a groove
+down the middle of the floor, and the groove looks recent.
 ~
 186 9 0 0 0 0
 D1
+The passage leads to a corner.
 ~
 ~
 0 -1 18622
 D2
+The passage leads south.
 ~
 ~
 0 -1 18633
 D3
+The air is clearer that way.
 ~
 ~
 0 -1 18620
+E
+groove floor~
+   It is deep enough to trip on.  It would take a lot of people a very long
+time to walk this into the stone, or a few people who never stopped.
+~
 S
 #18622
-Another Corner~
-   The passage turns from north to west here.  The walls are still
-covered with the same disgusting green fungus you have seen all
-along, and you hear sounds of creatures moving all around you...
+A Moldy Corner~
+   The passage turns from south to west.  Green mold covers everything except
+a strip at shoulder height, where something has brushed past often enough to
+keep the wall clean.
 ~
 186 9 0 0 0 0
 D2
+The passage leads south.
 ~
 ~
 0 -1 18628
 D3
+The passage leads west.
 ~
 ~
 0 -1 18621
 S
 #18623
-A Corner In The Hallway~
-   You can hear creatures moving all around you... and it is not
-a comforting sound at all.  The furnishing is nothing to speak of
-either, plain gray brick walls with green fungus (or something)
-growing on them.
+The North Turn~
+   Plain gray brick shows through the mold where the passage turns from south
+to east.  If you stand still you can hear footsteps somewhere ahead, all in
+time with each other.
 ~
 186 9 0 0 0 0
 D1
+The passage leads to another turn.
 ~
 ~
 0 -1 18624
 D2
+The passage leads south.
 ~
 ~
 0 -1 18627
 S
 #18624
 Another Turn~
-   Hmmm... the passage turns south here.  You beginning to realize you
-can easily lose your bearings if you aren't careful, and you don't think
-you would like spending too much time here...
+   The passage turns from west to south.  Somebody has scratched a row of
+short lines into the wall here, the way a person counts days.  The first few
+hundred are neat.
 ~
 186 9 0 0 0 0
 D2
+The passage leads south.
 ~
 ~
 0 -1 18630
 D3
+The passage leads west.
 ~
 ~
 0 -1 18623
+E
+lines row wall~
+   The lines go on around the corner and out of sight.  Near the end they
+stop being lines and are only a groove.
+~
 S
 #18625
-A Large Room~
-   The passage opens into a large oval room.  There really isn't much of
-interest here though.
+The Old Mess Hall~
+   Long tables fill this oval room, set with twelve plates.  The plates are
+clean.  So is the pot, though it is still sitting on a fire that went out
+years ago.  Passages lead east and south.
 ~
 186 9 0 0 0 0
 D1
+A long passage leads east.
 ~
 ~
 0 -1 18626
 D2
+A narrow passage leads south.
 ~
 ~
 0 -1 18631
+E
+plates plate table tables pot~
+   There is no dust on the plates.  Somebody still lays the table.
+~
 S
 #18626
-A Long East-West Passage~
-   This is a long, narrow passage leading east and west.  The walls are
-damp and covered with mildew and fungus.  There is a very unhealthy air
-about this place and you're beginning to want out of here... soon.
+A Long Passage~
+   This long, narrow passage runs east and west.  Water drips through the
+ceiling and runs along the floor to the east.  Rows of wall hooks hold
+nothing but a few rotten straps.
 ~
 186 9 0 0 0 0
 D1
+The passage leads to a crossing.
 ~
 ~
 0 -1 18627
 D3
+The passage opens into a larger room.
 ~
 ~
 0 -1 18625
 S
 #18627
-A Crossing Of Corridors~
-   Here a narrow east-west passage crosses with a wider passage to the
-north and south.  The air is dank, and has an odor of decay and debris.
-Not a nice place at all really...
+The Lower Crossing~
+   A narrow passage running east and west crosses a wider one going north and
+south.  An old wooden board on the wall once told trainees which way to go,
+but the paint has run.
 ~
 186 9 0 0 0 0
 D0
+The passage leads north.
 ~
 ~
 0 -1 18623
 D1
+The passage leads to a small room.
 ~
 ~
 0 -1 18628
 D2
+The passage leads back toward the stairs.
 ~
 ~
 0 -1 18632
 D3
+The passage leads west, where water is dripping.
 ~
 ~
 0 -1 18626
+E
+board paint~
+   You can still read one line of it: 'CLASS ENDS WHEN I SAY SO.'
+~
 S
 #18628
-A Corner Room~
-   This room is hardly more than a crossing of passages.  You do sense a
-slight breeze wafting down the passage to the north though, but it smells
-altogether bad...
+A Small Corner Room~
+   This room is hardly more than a wide spot between two passages.  Practice
+swords lean in the corner, their wooden edges worn down until they are nearly
+round.  A cold draft comes from the north.
 ~
 186 9 0 0 0 0
 D0
+A cold draft comes from the north.
 ~
 ~
 0 -1 18622
 D3
+The passage leads to a crossing.
 ~
 ~
 0 -1 18627
+E
+swords sword edges~
+   They have been used every day for years.  They are too worn to be any use
+to you.
+~
 S
 #18629
-The Red Room~
-   It takes you a moment to realize that the red glow here is coming
-from a round portal on the floor.  It looks almost as if someone had
-painted a picture of a dirt running through a field on the floor of
-this room.  Oddly enough, it is so realistic you can feel the wind in
-the field coming out of the picture.
+The Pale Room~
+   There is no lamp in this room, but you can see every stone of it.  A round
+patch of the floor gives off a pale, steady light.  It has no flame and no
+warmth, and nothing it touches seems to have aged.  The dust, the mold and
+the damp all stop at its edge.
+   You can feel wind and smell grass coming up through it.  Passages lead
+north and east.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D0
+The passage leads into the dark.
 ~
 ~
 0 -1 18620
 D1
+The passage leads into the dark.
 ~
 ~
 0 -1 18630
 D5
+Through the light you can see a dirt road and a field.
 ~
 ~
 0 -1 3061
 E
-portal floor~
-   It looks as if you could go down into it...  But you can't be sure of where
-you will end up, or if you can get back.
+light patch floor glow~
+   It looks as if you could step down into it, and as if there is a road on
+the other side.  People in Midgaard argue over whether the darklight is real.
+They have not stood here.
 ~
 S
 #18630
 A Branching Passage~
-   The north-south passage branches to the east here.  There is a queer red
-glow coming from that way as well, along with a faint breeze.
+   The passage running north and south has a branch to the west.  A pale
+light comes from that way.  It throws no shadows, not even yours.
 ~
 186 9 0 0 0 0
 D0
+The passage leads north.
 ~
 ~
 0 -1 18624
 D2
+The passage leads south.
 ~
 ~
 0 -1 18634
 D3
-A very odd red glow emanates from that direction.
+A pale light comes from the west.
 ~
 ~
 0 -1 18629
 S
 #18631
-A Passage~
-   Ick... this place is just disgusting.  You try and stay clear of the
-walls, but the passage is so narrow you keep bumping them anyway.  You
-are almost convinced that the fungus coating the walls is grabbing at
-you too.
+A Tight Passage~
+   The passage is so narrow here that you have to turn your shoulders.  The
+mold is soft and cold, and it has grown over a dropped glove without
+disturbing it.  Ways lead north, east and south.
 ~
 186 9 0 0 0 0
 D0
+The passage opens into a larger room.
 ~
 ~
 0 -1 18625
 D1
+The passage leads toward the stairs.
 ~
 ~
 0 -1 18632
 D2
+The passage opens into darkness.
 ~
 ~
 0 -1 18638
 S
 #18632
-The Entrance~
-   It is dark, dank, disgusting and cold up here.  Plus you here the
-sounds of creatures all around you... and somehow they don't sound
-friendly.  It is probably wise to exercise some degree of caution
-here... no telling what you may run into here.
+The Foot Of The Stairs~
+   The stairs from the brewer's room end here in the cold and the dark.  This
+used to be the start of the hardest lessons in the Proving Halls.  Now the
+air smells of wet stone, and there are footsteps where there should not be
+any.  Passages lead north, south and west.
 ~
 186 9 0 0 0 0
 D0
+The passage leads to a crossing.
 ~
 ~
 0 -1 18627
 D2
+The passage leads south.
 ~
 ~
 0 -1 18635
 D3
+A tight passage leads west.
 ~
 ~
 0 -1 18631
 D4
+The stairs lead back up to the brewer's room.
 ~
 ~
 0 -1 18612
 S
 #18633
-Another Corner~
-   Well... what is there to say.  More fungus, more weird sounds, and a
-slight breeze from the north.  Bet you want to sign a lease, don't ya...
+The South Turn~
+   The passage turns from north to east.  A slight breeze comes from the
+north.  A helmet hangs on a peg here, polished until it shines.
 ~
 186 9 0 0 0 0
 D0
+A slight breeze comes from the north.
 ~
 ~
 0 -1 18621
 D1
+The passage leads east.
 ~
 ~
 0 -1 18634
+E
+helmet peg~
+   It will not come off the peg, which has rusted right through it.  Somebody
+has polished around the rust.
+~
 S
 #18634
-An Intersection Of Passages~
-   Cold, smelly, and coated with green fungus... just like last week's
-left-overs.  Furthermore you want nothing to do with either, you just
-want out right now.
+A Meeting Of Passages~
+   Passages meet here from the north, south and west.  A line of chalk marks
+on the floor shows trainees where to stand, twelve of them, evenly spaced.
+The chalk is fresh.
 ~
 186 9 0 0 0 0
 D0
+The passage leads north.
 ~
 ~
 0 -1 18630
 D2
+The passage leads south.
 ~
 ~
 0 -1 18637
 D3
+The passage leads west.
 ~
 ~
 0 -1 18633
+E
+chalk marks line~
+   Somebody draws them again whenever they wear away.
+~
 S
 #18635
-A Turn In The Passage~
-   This place is just plain nauseating... it certainly smells as if
-something (or someone) died in here.  You hope you aren't next, but
-from the sounds you hear all around you, it seems as if something has
-other ideas about that.
+A Bend In The Passage~
+   The passage bends from north to east.  It smells of old leather and wet
+straw, and the straw has been swept into a neat pile.
 ~
 186 9 0 0 0 0
 D0
+The passage leads back toward the stairs.
 ~
 ~
 0 -1 18632
 D1
+The passage leads east.
 ~
 ~
 0 -1 18636
 S
 #18636
 A Branch To The South~
-   The east-west passage branches of to the south here.  All around you
-is the odour of death.  Actually, the mold and fungus on the walls is
-doing great, but otherwise... well... you don't want to think about what
-else lives here.
+   The passage running east and west has a branch to the south, into a much
+larger space.  Voices come from there, counting out loud together.  They stop
+when you do.
 ~
 186 9 0 0 0 0
 D1
+The passage leads to a corner.
 ~
 ~
 0 -1 18637
 D2
+The branch opens into darkness.
 ~
 ~
 0 -1 18639
 D3
+The passage leads to a bend.
 ~
 ~
 0 -1 18635
 S
 #18637
-Yet Another Corner~
-   The passage turns here and heads north.  You sense something up ahead
-that way, but you aren't sure what.  You aren't sure if you want to know
-what either at this point.
+The East Turn~
+   The passage turns from west to north.  The bricks have been scrubbed clean
+here, all but one, where somebody has scratched a small unhappy face.
 ~
 186 9 0 0 0 0
 D0
+The passage leads north.
 ~
 ~
 0 -1 18634
 D3
+The passage leads west.
 ~
 ~
 0 -1 18636
 S
 #18638
-A Large Room~
-   You almost stumble as you enter this room... the sudden feeling of no
-walls on either side of you makes you a bit nervous.  Suddenly you are
-vulnerable on all sides.  You can't even tell how big a room this is,
-because it extends to the east farther than your light will reach...
+The Lower Practice Floor~
+   The walls fall away on both sides, and your light does not reach the far
+end.  This was the great practice floor, where a whole class could spar at
+once.  The boards have been worn into a shallow bowl by feet that never went
+home.  It goes on to the east.
 ~
 186 9 0 0 0 0
 D0
+A tight passage leads north.
 ~
 ~
 0 -1 18631
 D1
-The room extends into shadows...
+The practice floor goes on into the shadows.
 ~
 ~
 0 -1 18639
 S
 #18639
-A Large Room~
-   As you enter, you light glints of the wall to the east.  There appears
-to be words scrawled on the wall, and a crude picture.  To the west the
-room extends beyond the reach of your light, and the dark shadows make you
-paranoid... anything could be hiding there.  You are painfully aware of
-how exposed you are without walls around you.
+The Head Of The Class~
+   Here at the east end of the practice floor a teacher once stood to give
+lessons.  A slate covers most of the east wall, with writing on it and a
+rough drawing.  The dark goes on to the west, and it feels as if a whole
+class is sitting in it, waiting for you to begin.
 ~
 186 9 0 0 0 0
 D0
+The passage leads north.
 ~
 ~
 0 -1 18636
 D3
-The room extends as far as (and farther than) you can see...
+The practice floor goes on into the shadows.
 ~
 ~
 0 -1 18638
 E
-writing words~
-   The writing appears to say 'beware the Minotaur...  '
+slate writing words list~
+   Twelve names are written in a neat row.  Every one has been marked
+PRESENT, over and over, until the chalk is as thick as a finger.  Under them,
+in a shakier hand, are the words 'beware the Minotaur'.
 ~
 E
-wall~
-   There is a crude picture of a man with the head of a bull with some writing
-next to it.
+drawing picture wall~
+   It is a rough picture of a man with the head of a bull.  He is standing in
+front of a round, white light.
 ~
 S
 #18640
-The Statue's Room~
-   Here, the passage enters a small room.  Exits lead to the east and south,
-and you notice a wonderful, large (and tastefully done) statue to the north.
+The Founder's Room~
+   A fine statue of a grinning man in a jester's cap stands against the north
+wall, with a small plaque on its base and a sign beside it.  Lamps burn in
+every corner.  The hall goes on to the east, and a bright hallway leads
+south.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D1
-A long hallway, ending in a set of steps.
+A long hall ends at a set of marble steps.
 ~
 ~
 0 -1 18641
 D2
-The hall extends to the south where it seems to lighten somewhat.
+A bright hallway leads south.
 ~
 ~
 0 -1 18644
 E
-statue~
-   Upon closer inspection you see that the statue has a small plaque affixed to
-it.  The face looks remarkably familiar also.
+statue jester~
+   The face looks familiar.  It also looks as if it is about to tell you a
+joke that you have heard before.
 ~
 E
-plaque nameplate name~
-   It says:
+plaque nameplate name base~
+It says:
 Maynard, Death Jester of the Harlequins
+He built these halls.
+~
+E
+sign~
+LESSON EIGHT: YOUR GUILD
+Each level you gain lets you learn more. Go to the guildmaster of your class in
+Midgaard and type PRACTICE to see what you can learn there.
+From the Temple of Midgaard, the way to each guild is:
+  Magic users:  south, south, west, west, south, south, east
+  Clerics:      south, west, north, west
+  Thieves:      south, south, south, east, south, east, south
+  Warriors:     south, south, east, east, south, east, south
 ~
 S
 #18641
-The Hallway~
-   As you continue wandering down the hallway, you notice banners,
-pictures, and other fine decorations adorning the walls all along
-this passage.  It seems very different from the dismal passage where
-you entered.
+The Hall Of Banners~
+   Banners hang along both sides of this hall, one for each class that
+finished its training.  They are sewn with jokes, bad drawings and a great
+many names.  The hall runs east and west.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D1
-The hallway ends at a grand marble staircase.
+The hall ends at a grand marble staircase.
 ~
 ~
 0 -1 18642
 D3
-The passage leads into a small room.
+The hall leads to a small room with a statue.
 ~
 ~
 0 -1 18640
+E
+banner banners names~
+   The banners hang in order, year after year.  There is one empty hook, with
+a nail driven in under it so that nobody will use it.
+~
 S
 #18642
 The North Stairs~
-   Here, the hall opens into a wide room, with a high domed roof.  Now that
-that you have come clear of the enclosed passage, you can see that the stair
-leads upward to an open air balcony overlooking the area.  To the south the
-room continues, and another stair is visible matching the one in front of
-you.
+   The hall opens into a wide room under a high dome.  A marble stair curves
+up to an open balcony, and a matching stair stands at the south end of the
+room.  A sign is propped on the bottom step.  A bright hall leads west.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D2
-You see another staircase and two passages leading west and south.
+The south end of the room has a matching staircase.
 ~
 ~
 0 -1 18647
 D3
-An entrance to a bright passage.
+A hall hung with banners leads west.
 ~
 ~
 0 -1 18641
 D4
-An open air balcony.
+The stair leads up to an open balcony.
 ~
 ~
 0 -1 18643
 E
-staircase stair stairs~
-   They are constructed of smooth, beautiful marble
+staircase stair stairs marble~
+   The steps are smooth, white marble.  Trainees are told not to slide down
+the rail, and the rail is very shiny.
+~
+E
+sign~
+LESSON NINE: OTHER PEOPLE
+Type SAY and some words to talk to the room, or GOSSIP to talk to everybody.
+Type WHO to see who else is playing.
+To travel together, type FOLLOW and a name. The leader then types GROUP and
+the name of each follower. Fights are safer with friends.
 ~
 S
 #18643
-The Balcony~
-   Here you can look out and observe the world around.  Constructed in a
-semi-circle around the dome of the room, the balcony allows you to look
-out in almost any direction.  Wandering to the north end, you can see that
-the Great Fields north of Midgaard continue off towards the Dragonhelm
-Mountains to the north.
+The North Balcony~
+   The balcony runs in a half circle around the dome, high above the ground.
+From this end you can see the Great Field rolling north toward the Dragonhelm
+Mountains.  The balcony goes on to the south, and a stair leads down.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D2
-The south end of the balcony.
+The balcony curves around to the south.
 ~
 ~
 0 -1 18645
 D5
-Down the stairs to a large, domed room.
+The stair leads down into a large domed room.
 ~
 ~
 0 -1 18642
 E
 staircase stair stairs~
-   They are constructed of smooth, beautiful marble
+   The steps are smooth, white marble.
 ~
 S
 #18644
 A Bright Hallway~
-   Wow!  What a change from the dismal passage to the south.  Whoever
-keeps this room up must really like newbies.  The walls and floor are
-clean, and tastefully decorated.  You also notice an interesting design
-on the floor.
+   Lamps line this hallway, and the floor has been washed so often that the
+pattern in it is starting to fade.  The noise of the practice halls is only a
+murmur here.  A door stands to the south, and a small room lies to the north.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D0
 A small room with a statue in it.
 ~
 ~
 0 -1 18640
 D2
-A intersection of passages.
+A painted door leads to the practice halls.
 ~
 door~
 1 -1 18603
 E
-floor design~
-   It appears to be the Crest of the Harlequin Guild.
+floor design pattern crest~
+   It is the crest of the Harlequins, the guild that built the halls.
 ~
 S
 #18645
-The Balcony~
-   Here you can look out and observe the world around.  Constructed in a
-semi-circle around the dome of the room, the balcony allows you to look out
-in almost any direction.  Wandering to the south end, you can see the great
-city of Midgaard off to the south-west.
+The South Balcony~
+   The balcony runs in a half circle around the dome, high above the ground.
+From this end you can see the roofs and chimneys of Midgaard to the
+southwest, and the white walls of its temple.  The balcony goes on to the
+north, and a stair leads down.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D0
-The north end of the balcony.
+The balcony curves around to the north.
 ~
 ~
 0 -1 18643
 D5
-Back down the south staircase.
+The stair leads down into a large domed room.
 ~
 ~
 0 -1 18647
 E
 staircase stair stairs~
-   They are constructed of smooth, beautiful marble.
+   The steps are smooth, white marble.
 ~
 S
 #18646
 A Bright Hallway~
-   Wow!  What a change from the dismal passage to the west.  Whoever keeps
-this  room up must really like newbies.  The walls and floor are clean, and
-tastefully decorated.  You also notice an interesting design on the floor.
+   Lamps line this hallway, and somebody has set out a row of clean towels
+and a bucket of cold water.  The noise of the practice halls is only a murmur
+here.  A door stands to the west, and the hallway opens under a dome to the
+east.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D1
-The passage opens into a domed room with a grand marble staircase.
+The hallway opens into a domed room with a marble staircase.
 ~
 ~
 0 -1 18647
 D3
-A dark intersection of passages.
+A painted door leads to the practice halls.
 ~
 door~
 1 -1 18603
 E
-floor design~
-   It appears to be the crest of the Harlequin Guild.
+floor design pattern crest~
+   It is the crest of the Harlequins, the guild that built the halls.
+~
+E
+towels bucket water~
+   The water is very cold.  That is the point of it.
 ~
 S
 #18647
 The South Stairs~
-   Here, the hall opens into a wide room, with a high domed roof.  Now that
-that you have come clear of the enclosed passage, you can see that the stair
-leads upward to an open air balcony overlooking the area.  to the north the
-room continues, and another stair is visible matching the one in front of
-you.
+   The hall opens into a wide room under a high dome.  A marble stair curves
+up to an open balcony, and a matching stair stands at the north end of the
+room.  A bright hallway leads west, and a narrow passage leads south.
 ~
-186 9 0 0 0 0
+186 8 0 0 0 0
 D0
-Another stairway is to the north, as well as a passage to the west.
+The north end of the room has a matching staircase.
 ~
 ~
 0 -1 18642
 D2
-A narrow passage to the south, ending in a wood door.
+A narrow passage ends at a small oak door.
 ~
 ~
 0 -1 18604
 D3
-Back down the bright hallway.
+A bright hallway leads west.
 ~
 ~
 0 -1 18646
 D4
-An open air balcony.
+The stair leads up to an open balcony.
 ~
 ~
 0 -1 18645
 E
-staircase stair stairs~
-   They are constructed of smooth, beautiful marble.
+staircase stair stairs marble~
+   The steps are smooth, white marble.  Trainees are told not to slide down
+the rail, and the rail is very shiny.
 ~
 S
 $~

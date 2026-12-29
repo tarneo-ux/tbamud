@@ -232,23 +232,6 @@ while %item%
   * Loop back
 done
 ~
-#3012
-Newbie Tour Guide~
-0 e 0
-has entered the game.~
-%echo% This trigger commandlist is not complete!
-~
-#3013
-Newbie Tour Guide Loader~
-0 e 0
-has entered the game.~
-* By Rumble of The Builder Academy    tbamud.com 9091
-* Num Arg 0 means the argument has to match exactly. So trig will only fire off:
-* "has entered game." and not "has" or "entered" etc. (that would be num arg 1).
-* Figure out what vnum the mob is in so we can use zoneecho.
-eval inroom %self.room%
-%zoneecho% %inroom.vnum% %self.name% shouts, 'Welcome, %actor.name%!'
-~
 #3014
 Teleporter~
 1 c 3
@@ -260,6 +243,7 @@ wait 1 sec
 set sanctus 100
 set jade 400
 set newbie 18600
+set proving 18600
 set sea 600
 set camelot 775
 set spider 1999
@@ -573,6 +557,169 @@ if %actor.level% == 0
 end
 wait 3 sec
 %zoneecho% 3001 A booming voice announces, 'Welcome %actor.name% to the realm!'
+~
+#3018
+Baker Small Talk - 3001~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say That loaf on the top shelf? Do not eat it. It worries me.
+  break
+  case 2
+    emote whistles, and turns a tray of pastries.
+  break
+  case 3
+    say Bread is supposed to go stale. That is how you know it was bread.
+  break
+done
+~
+#3019
+Grocer Small Talk - 3002~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say If you break it, you bought it. If it breaks you, I never sold it.
+  break
+  case 2
+    emote moves a sack of flour, a barrel and a sleeping cat with one arm.
+  break
+  case 3
+    say Everybody wants lanterns this month. Nobody will tell me why.
+  break
+done
+~
+#3020
+Weaponsmith Small Talk - 3003~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say The pointed end goes in the other fellow. That is most of it, really.
+  break
+  case 2
+    emote sucks a cut thumb.
+  break
+  case 3
+    say Ask me about the axe on the ceiling. Not while you are under it, though.
+  break
+done
+~
+#3021
+Armorer Small Talk - 3004~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Buy the helmet. They always say they do not need the helmet.
+  break
+  case 2
+    emote taps a dent out of a shield.
+  break
+  case 3
+    say I had a man bring back his armor with a hole through the heart. He was wearing it.
+  break
+done
+~
+#3022
+Receptionist Small Talk - 3005~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Breakfast is at seven. Weapons stay off the table.
+  break
+  case 2
+    emote counts the keys, frowns, and counts them again.
+  break
+  case 3
+    say The guest in room seven? Still asleep. Since the spring. Paid in advance, though.
+  break
+done
+~
+#3023
+Captain Stolar Small Talk - 3006~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say A raft will float. A canoe will float and go where you point it.
+  break
+  case 2
+    emote squints at the river.
+  break
+  case 3
+    say Fish are biting. They bite, you land them, you put them in the pan, and lately they still look at you.
+  break
+done
+~
+#3024
+Postmaster Small Talk - 3010~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Next! Oh. You are the only one here. Next!
+  break
+  case 2
+    emote blows some dust off a letter and puts it back.
+  break
+  case 3
+    say I had three letters today for people I went to the funeral of. They came in and signed for them.
+  break
+done
+~
+#3025
+Kind Soul Small Talk - 3012~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Sit down, dear. You look like you have been dead.
+  break
+  case 2
+    emote folds a blanket.
+  break
+  case 3
+    say You wake up every time, and nobody asks who is waking you. Have some soup.
+  break
+done
+~
+#3026
+Bartender Small Talk - 3040~
+0 b 3
+~
+switch %random.4%
+  case 1
+    say One more word about lights, and the next round is on whoever said it.
+  break
+  case 2
+    emote slides a mug down the bar without looking.
+  break
+  case 3
+    %echo% One of the regulars says, 'It was on the hill, plain as day. And my grandfather was standing in it.'
+  break
+  case 4
+    %echo% One of the regulars says, 'Darklight, they call it. It is swamp gas.' Another says, 'We have no swamp.'
+  break
+done
+~
+#3027
+Cold Room Keeper Small Talk - 3095~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Speak quietly, please. They can't hear you, but I like it quiet.
+  break
+  case 2
+    emote breathes on her fingers.
+  break
+  case 3
+    say You will not age a day. That used to be the selling point.
+  break
+done
 ~
 #3099
 Test~

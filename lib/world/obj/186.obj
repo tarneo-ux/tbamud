@@ -1,7 +1,7 @@
 #18601
-sword newbie~
-a shiny newbie sword~
-A shiny newbie sword is lying here waiting to be possessed.~
+sword training~
+a training sword~
+A plain training sword is lying here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
@@ -9,17 +9,17 @@ A shiny newbie sword is lying here waiting to be possessed.~
 A
 19 1
 #18602
-vest newbie~
-a bright green newbie vest~
-A bright green newbie vest is lying here looking for a body to hug.~
+vest padded training~
+a padded training vest~
+A padded green training vest is lying here, leaking a little straw.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 4 1 0 0
 #18603
-helm helmet newbie~
-a bright newbie helm~
-A bright newbie helm is hoping a loose head will wander by.~
+helm helmet training~
+a training helm~
+A bright training helm is lying here.~
 ~
 9 ag 0 0 0 ae 0 0 0 0 0 0 0
 3 0 0 0
@@ -27,9 +27,9 @@ A bright newbie helm is hoping a loose head will wander by.~
 A
 5 1
 #18604
-cloak dark newbie~
-a dark newbie cloak~
-A dark newbie cloak is lying here hoping to smother you.~
+cloak dark patched~
+a patched dark cloak~
+A dark cloak with many patches is lying here in a heap.~
 ~
 9 ag 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
@@ -39,9 +39,9 @@ A
 A
 4 1
 #18605
-ring signet newbie~
-a newbie signet ring~
-A newbie signet ring is lying in the dust here.~
+ring signet~
+a Proving Halls signet ring~
+A signet ring is lying in the dust here.~
 ~
 9 fg 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
@@ -49,9 +49,9 @@ A newbie signet ring is lying in the dust here.~
 A
 17 -2
 #18606
-dagger newbie~
-a shiny newbie dagger~
-A shiny newbie dagger is lying here looking for a back to stab.~
+dagger training~
+a training dagger~
+A bright training dagger is lying here.~
 ~
 5 ag 0 0 0 ano 0 0 0 0 0 0 0
 1 1 4 11
@@ -59,9 +59,9 @@ A shiny newbie dagger is lying here looking for a back to stab.~
 A
 19 1
 #18607
-collar dragon~
-a pet dragon collar~
-Someone's pet dragon has escaped and left his collar here.~
+collar dragon small~
+a small dragon's collar~
+A small leather collar is lying here, singed at the edges.~
 ~
 9 g 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
@@ -71,17 +71,17 @@ A
 A
 17 -1
 #18608
-key newbie~
-a wee little key~
-A key with the newbie crest on it is here.~
+key keeper iron~
+the keeper's key~
+An iron key with a jester's cap on it is lying here.~
 ~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 1 0 0 0
 1 1 0 0
 #18609
 light jar~
-a brightly glowing jar~
-A jar of glowing fluid wants to brighten your day.~
+a jar of light~
+A jar of brightly glowing liquid is sitting here.~
 ~
 1 ag 0 0 0 a 0 0 0 0 0 0 0
 0 0 -1 0
@@ -89,9 +89,9 @@ A jar of glowing fluid wants to brighten your day.~
 A
 24 -1
 #18610
-horns horn~
+horns horn minotaur~
 the horns of the Minotaur~
-The horns of the great Minotaur lie here.~
+The horns of the Minotaur are lying here.~
 ~
 9 n 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
@@ -99,9 +99,9 @@ The horns of the great Minotaur lie here.~
 A
 1 1
 #18611
-hide skin~
+hide skin minotaur~
 the smelly hide of the Minotaur~
-The hide of the great Minotaur is lying here.~
+The hide of the Minotaur is lying here, and you can tell.~
 ~
 11 n 0 0 0 adk 0 0 0 0 0 0 0
 0 0 0 0
@@ -111,17 +111,17 @@ A
 A
 13 15
 #18612
-leggings newbie~
-some cool newbie leggings~
-A pair of neat looking leggings are here.~
+leggings training~
+a pair of training leggings~
+A pair of padded leggings is lying here.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 4 0 0 0
 4 200 0 0
 #18613
-sleeves newbie~
-some cool newbie sleeves~
-A set of nifty sleeves is here.~
+sleeves training~
+a pair of training sleeves~
+A pair of padded sleeves is lying here.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 4 0 0 0
@@ -129,9 +129,9 @@ A set of nifty sleeves is here.~
 A
 3 1
 #18614
-mace newbie~
-a glowing newbie mace~
-A finely crafted newbie mace is waiting for a worthy owner.~
+mace training polished~
+a polished training mace~
+A finely made training mace is lying here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7

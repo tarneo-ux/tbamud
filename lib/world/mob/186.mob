@@ -1,10 +1,11 @@
 #18601
-pitbeast beast~
+beast pit~
 the pit beast~
-The big, ugly pit-beast is standing here sizing you up.
+The pit beast lowers its head and paws at the straw.
 ~
-   Ick...  What a disgusting creature!  It is black and green and slimy and it
-is drooling everywhere...  Looks mean too.
+   It is black, broad and mostly teeth, with old scars along both sides.  The
+trainees who have beaten it are very proud of themselves.  The rest say the
+straw was slippery.
 ~
 14 0 0 0 0 0 0 0 -750 E
 5 19 7 1d1+50 1d2+0
@@ -12,13 +13,13 @@ is drooling everywhere...  Looks mean too.
 8 8 0
 E
 #18602
-newbie monster~
-the newbie monster~
-The newbie monster stands here looking confused.  Kill him!  Kill him!
+beast practice straw~
+the practice beast~
+A practice beast stuffed with straw shuffles about, looking for a fight.
 ~
-   What an odd looking little beast.  He looks harmless, but you never can tell.
-He is only about 4 feet tall, but he pretty muscular looking...  Maybe you
-should ask if he needs help?  Nah...  Kill him.
+   Somebody sewed this out of sacking, stuffed it with straw and asked the
+brewer to make it move.  It is about four feet tall, with button eyes, two
+pillowy fists and a great deal of enthusiasm.
 ~
 76 0 0 0 0 0 0 0 0 E
 2 20 8 0d0+20 1d2+0
@@ -26,13 +27,13 @@ should ask if he needs help?  Nah...  Kill him.
 8 8 1
 E
 #18603
-pet dragon baby newbie~
+dragon baby pet~
 the baby dragon~
-Someone's little pet dragon has gotten loose, and is sniffing about here.
+A baby dragon is sniffing about here, trailing a little smoke.
 ~
-   Awwww...  How cute!  A little baby dragon.  He's about 3 feet long and you
-just want to cuddle him to death...  No, you really want to kill him to tell the
-truth.  But, remember, even a little dragon can be a big problem.
+   It is about three feet long and very pleased to be out.  It has eaten part
+of somebody's boot, and would like the rest.  Even a small dragon can be a
+big problem.
 ~
 72 0 0 0 0 0 0 0 100 E
 4 19 7 0d0+40 1d2+0
@@ -40,39 +41,42 @@ truth.  But, remember, even a little dragon can be a big problem.
 8 8 1
 E
 #18604
-keeper guard monster newbie~
-the Newbie Guard~
-The Newbie Guard is here wondering where that dragon went.
+keeper guard halls~
+the keeper of the halls~
+The keeper of the halls is looking under the furniture for something.
 ~
-   The Guard also had the job of taking care of the Alchemist's pet dragon, but
-he doesn't seem to be doing a good job of it.  He looks at you and says, 'Have
-you seen that dragon?  Master will have my head if I don't find him.  '
+   The keeper mends the practice beasts, feeds the one in the pit and looks
+after the brewer's pet dragon.  Going by the empty basket, one of those jobs
+is not going well.  A key hangs from his belt.
 ~
 10 0 0 0 0 0 0 0 0 E
 3 19 8 0d0+30 1d2+0
 30 900
 8 8 1
 E
+T 18606
 #18605
-alchemist newbie~
-the Newbie Alchemist~
-The Newbie Alchemist is here trying to make something.
+brewer alchemist healer~
+the brewer~
+The brewer is stirring something green and muttering at it.
 ~
-   He is a funny looking, furry little dude.  He looks really busy trying to mix
-up a batch of something or other.
+   A small, whiskery man with stained fingers, he has patched up every
+trainee in the halls at least once.  He keeps glancing at the stairway in the
+corner, and he never turns his back to it.
 ~
 10 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 18600
 #18606
-crawler creepy bug thing newbie~
-the creepy crawler~
-A creepy little crawling thing is scuttling along the floor at your feet.
+crawler bug creepy~
+a creepy crawler~
+A six-legged crawler scuttles along the bottom of the wall.
 ~
-   Yuck!  If they'd ever clean this place maybe it wouldn't attract vermin like
-this disgusting, little, six-legged, brown bug.
+   It is a brown bug the size of a shoe.  The keeper leaves them alone,
+because they are good practice and they are free.
 ~
 72 0 0 0 0 0 0 0 -250 E
 1 20 9 0d0+10 1d2+0
@@ -80,26 +84,27 @@ this disgusting, little, six-legged, brown bug.
 8 8 0
 E
 #18607
-newbie zombie~
-the zombiefied newbie~
-A VERY gaunt looking newbie... it looks like a zombie!
+trainee lost class dead zombie~
+one of the lost class~
+A gaunt trainee in rotted practice clothes raises a worn sword.
 ~
-   This guy has been lost in here too long...  It is more zombie than man now.
-You would feel sorry for it, but it is moving in to attack!
+   The skin has gone gray and tight, and the eyes do not move.  The feet are
+placed exactly right.  Whoever this was has been practicing the same swing
+for years, and nobody ever told them to stop.
 ~
-108 0 0 0 0 0 0 0 -500 E
+524396 0 0 0 0 0 0 0 -500 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 0
 E
 #18608
-quasit imp thing~
-the quasit~
-A funny little imp-like thing (a quasit perhaps?) is sneaking about here.
+imp pale~
+the pale imp~
+A pale little imp darts from shadow to shadow, just out of reach.
 ~
-   Little green, vaguely humanoid shaped creature, with a long pointed tail.
-It is hard to say because before you ever get a good look at it, it darts back
-into the shadows.
+   It is a skinny thing, no taller than your knee, with a long pointed tail.
+Its skin gives off a faint white glow, as if it has been sitting too close to
+something.
 ~
 236 0 0 0 0 0 0 0 -800 E
 3 19 8 0d0+30 1d2+0
@@ -109,11 +114,11 @@ E
 #18609
 minotaur~
 the massive Minotaur~
-The Great Minotaur is wondering just what you'll taste like.
+The Minotaur stands with his back to a pale light, blocking the way.
 ~
-   A massive man, with the head of a bull.  He looks as strong as bull too, but
-not nearly as smart.  Actually, now that you consider it...  He looks a heck of
-a lot meaner than any bull you have ever seen...  And he is coming this way!
+   He is a huge man with the head of a bull.  He was brought here long ago to
+be the last test of the hardest class.  He should have died of old age by
+now, and he looks as though he would have liked to.
 ~
 1608 0 0 0 0 0 0 0 -1000 E
 7 18 5 1d1+70 1d2+1
@@ -121,86 +126,90 @@ a lot meaner than any bull you have ever seen...  And he is coming this way!
 8 8 1
 E
 #18610
-spectre ghost~
-the dark spectre~
-The dark spectre is lurking in the shadows.
+teacher spectre ghost~
+the teacher~
+The shadow of a teacher waits here, with one hand raised for silence.
 ~
-   The soul of a long since passed on adventurer...  It lurks here waiting for a
-chance to bring death to any who cross its path.
+   You can see the wall through her.  She came down to look for her class,
+and she found them.  The lesson has not ended, because she has not ended it,
+and she does not like people who arrive late.
 ~
 526410 0 0 0 1048596 0 0 0 -850 E
 6 18 6 1d1+60 1d2+1
 60 3600
-8 8 0
+8 8 2
 DamageType: 5
 E
 #18611
-newbie annoying jerk~
-the annoying newbie~
-A newbie is here annoying the hell out of you.
+garrick trainee loud~
+Garrick the loud trainee~
+Garrick is here, telling somebody how to do it properly.
 ~
-   What a jerk!  He won't shut up, and he keeps making the most irritating
-comments about everything.  Better silence him with cold, tempered steel
-MUHAHAHAHAHAHAHAHAHAHA!
+   Garrick has an opinion on your stance, your boots and your chances.  He is
+always looking for a sparring partner, because nobody spars with him twice.
 ~
 76 0 0 0 0 0 0 0 -500 E
 2 20 8 0d0+20 1d2+0
 20 400
 8 8 1
 E
+T 18605
 #18612
-newbie clueless moron~
-the clueless newbie~
-A newbie is here looking terribly confused.
+pim trainee nervous~
+Pim the nervous trainee~
+Pim is standing here, holding a practice manual upside down.
 ~
-   What a moron!  Every question that is answered in the help files, he will ask
-and he will probably ask 2 or 3 times too.  This guy just doesn't get it, best
-put him out of his misery.
+   This is Pim's first week.  He has read every sign in the halls twice and
+is fairly sure that he has understood some of them.
 ~
 76 0 0 0 0 0 0 0 0 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 1
 E
+T 18602
 #18613
-newbie talkative~
-the talkative newbie~
-A newbie is here talking a lot.
+wenna trainee cheerful~
+Wenna the cheerful trainee~
+Wenna is here, chatting to anyone who will listen.
 ~
-   Well, at least this gal seems pretty cool.  Talks a lot, but she's a
-friendly, interesting sort.  Seems to have a clue what she's doing also, unlike
-some others you might see.
+   Wenna knows everybody in the halls and most of their secrets.  She talks a
+lot, but she is friendly, and she is usually right.
 ~
 72 0 0 0 0 0 0 0 100 E
 3 19 8 0d0+30 1d2+0
 30 900
 8 8 2
 E
+T 18601
 #18614
-newbie lost~
-the lost newbie~
-A newbie is here wandering about aimlessly.
+tobin trainee tired~
+Tobin the tired trainee~
+Tobin is wandering about, looking for the way to bed.
 ~
-   Hmmm...  Looks like he has been around a while, but he wandered a little too
-far from home this time.  Don't think he knows quite where he is, maybe you
-should help him out?
+   Tobin has been here longer than most, and there is chalk dust on his
+sleeves.  He says that he hears counting at night, from under the floor, and
+that he is sleeping very badly.
 ~
 72 0 0 0 0 0 0 0 300 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 1
 E
+T 18603
 #18615
-newbie smart~
-the smart newbie~
-A newbie is here, and he looks quite sure of himself.
+aldric trainee senior~
+Aldric the senior trainee~
+Aldric is here, checking the straps on his armor.
 ~
-   Here is a guy who has it all together.  Nice equipment too, must have read
-the help files, Eh?
+   Aldric's gear is clean, his boots are laced and he has clearly read the
+signs.  He is due to finish his training soon, and has his banner half sewn
+already.
 ~
 76 0 0 0 0 0 0 0 500 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 18604
 $
