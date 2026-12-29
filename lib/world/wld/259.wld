@@ -32,7 +32,8 @@ Dark and Sinister Forest.  There are ghosts and spectres, rats and spiders,
 a cellar and an upper level, a ballroom and a study.  That sort of thing.
 This is a zone geared toward experience gain - the objs are minimal, in fact
 I do not believe I even included the objs file since there really wasn't
-anything to offer, just a two junk eqs.  The exp for the mobs is jacked up
+anything to offer, just a two junk eqs.  (Three pieces were added later, for
+the Fetch and the master and lady of the house.)  The exp for the mobs is jacked up
 to compensate for the lack of eq, as well as the gold the mobs carry.
 
 Links: 00e, 02n, 04w, 06s, 07
@@ -188,7 +189,7 @@ the east is the front door .
 D1
 ~
 door~
-2 0 25931
+1 0 25931
 D3
 ~
 ~

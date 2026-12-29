@@ -47,7 +47,7 @@ Zone 266 is linked to the following zones:
 259 Haunted Mansion                at 26657 (east ) ---> 25904
 264 Banshide                       at 26664 (south) ---> 26428
 264 Banshide                       at 26665 (north) ---> 26419
-The exits to 252 and 259 are closed until those zones are ready.
+The exits to 252 are closed until that zone is ready.
 
    * In room 26659, the reset has moved object 26604 to neck, since there is no
 face slot here.  If you have a face slot, this should be moved back to face.
@@ -1087,11 +1087,9 @@ D2
 ~
 0 0 26642
 D3
-Every door and window you can see has been nailed shut from the outside.
-Nobody is getting into that house for now.
 ~
 ~
-0 0 -1
+0 0 25900
 S
 #26644
 Dark and Sinister Forest~
@@ -1187,11 +1185,9 @@ D1
 ~
 0 0 26644
 D2
-Every door and window you can see has been nailed shut from the outside.
-Nobody is getting into that house for now.
 ~
 ~
-0 0 -1
+0 0 25902
 D3
 ~
 ~
@@ -1229,11 +1225,9 @@ house, very old and ugly.  There are no lights of any kind coming from it.
 ~
 266 1 0 0 0 3
 D0
-Every door and window you can see has been nailed shut from the outside.
-Nobody is getting into that house for now.
 ~
 ~
-0 0 -1
+0 0 25906
 D1
 ~
 ~
@@ -1434,11 +1428,9 @@ D0
 ~
 0 0 26658
 D1
-Every door and window you can see has been nailed shut from the outside.
-Nobody is getting into that house for now.
 ~
 ~
-0 0 -1
+0 0 25904
 D2
 ~
 ~

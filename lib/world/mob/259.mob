@@ -7,11 +7,12 @@ A Fetch, dressed in black tattered robes which seem to float about its body, sta
 The primary function of a Fetch is to foretell death.  The question is - is this
 Fetch foretelling your death, or someone else's?
 ~
-253978 0 0 0 88 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+778266 0 0 0 344 0 0 0 0 E
+40 3 -14 8d8+840 6d5+25
+800 192000
 8 8 0
-BareHandAttack: 16
+BareHandAttack: 8
+SpellReduction: 20
 E
 #25901
 mother spectre ghost~
@@ -23,10 +24,11 @@ home, possibly even older.  She constantly wrings her hands, looking about as if
 in search for someone or something.
 ~
 778344 0 0 0 1104 0 0 0 -200 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+39 3 -14 7d7+791 6d5+17
+780 182520
 8 8 2
 DamageType: 5
+SpellReduction: 18
 E
 #25902
 web spiderweb~
@@ -38,9 +40,10 @@ stare at it for hours and travel its full length.  Strange, it seems almost as
 if it might have just moved...
 ~
 253994 0 0 0 80 0 0 0 -500 E
-26 12 -5 5d5+260 4d4+4
-260 67600
+38 4 -13 7d7+798 6d5+15
+760 173280
 8 8 0
+SpellReduction: 16
 E
 #25903
 man spectre ghost~
@@ -51,11 +54,12 @@ A spectre of a distinguished man floats a foot above the chair at the desk, inte
 obviously intent on your destruction.
 ~
 526378 0 0 0 262224 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
-290 84100
+39 3 -14 7d7+819 6d5+19
+780 182520
 8 8 1
 BareHandAttack: 12
 DamageType: 5
+SpellReduction: 18
 E
 #25904
 churel woman moaning~
@@ -66,9 +70,10 @@ A moaning churel floats through the house, weeping for all the lost children.
 ankles, and the constant moaning is enough to drive a crazy man sane.
 ~
 720968 0 0 0 0 0 0 0 -300 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+38 4 -13 7d7+798 6d5+15
+760 173280
 8 8 2
+SpellReduction: 16
 E
 #25905
 spider~
@@ -78,10 +83,11 @@ A large black spider crawls along the floor just ahead of you.
    It has hair all over its small but grotesque body.
 ~
 65608 0 0 0 0 0 0 0 -300 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+37 4 -13 7d7+748 6d5+14
+740 164280
 8 8 0
 BareHandAttack: 4
+SpellReduction: 14
 E
 #25906
 phantom howling~
@@ -93,10 +99,11 @@ only a vague humanish shape, baleful glowing eyes, and what appears to a flowing
 robe cloak all about it.
 ~
 688232 0 0 0 0 0 0 0 -800 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+37 4 -13 7d7+723 6d5+14
+740 164280
 8 8 0
 BareHandAttack: 9
+SpellReduction: 14
 E
 #25907
 apparition angry screeching~
@@ -107,10 +114,11 @@ A Screeching Apparition comes flying at you, screaming its anger and hatred.
 and shot through with streaks of reddish-orange flames.
 ~
 622634 0 0 0 0 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
-300 90000
+39 3 -14 7d7+847 6d5+16
+780 182520
 8 8 0
 BareHandAttack: 12
+SpellReduction: 18
 E
 #25908
 rat scurrying~
@@ -122,9 +130,10 @@ straight, you would almost think this rat meant to attack you!  Best not to find
 out - better kill it.
 ~
 72 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+250 4d4+4
-250 62500
+37 4 -13 7d7+648 6d5+13
+740 164280
 8 8 0
 BareHandAttack: 8
+SpellReduction: 14
 E
 $
