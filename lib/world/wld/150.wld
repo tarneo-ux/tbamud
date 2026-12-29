@@ -85,7 +85,7 @@ Castle, evidently built not so much for strength as for beauty.
 It is not totally without defenses, though, for it is surrounded
 by a deep moat, and its windows are just narrow slits for archers
 to shoot through.  To the north there is a drawbridge across the
-moat.
+moat.  The road goes on to the east, past a silver signpost.
 ~
 150 0 0 0 0 1
 D0
@@ -93,11 +93,21 @@ You see the drawbridge.
 ~
 ~
 0 -1 15004
+D1
+The King's Road goes on east to a wooden gate.
+~
+~
+0 -1 30800
 D3
 The King's Road continues in a straight line to the west.
 ~
 ~
 0 -1 15002
+E
+sign post signpost silver~
+   Baron Cailveh's tower lies to the east.  His knights and family are a match
+for heroes of level 35 to 37.  The people of his town are levels 25 to 32.
+~
 S
 #15004
 On The Drawbridge~

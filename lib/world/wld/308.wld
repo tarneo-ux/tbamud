@@ -5,7 +5,7 @@ short distance to the southeast a small settlement is visible.  The gate appears
 to be more of a stopping point for travelers to stop for directions or to make
 certain that the Baron is indeed in his tower rather than a checkpoint for a
 military operation - although there are guards who man it.  To the west is the
-short stretch of the King's Highway before it turns north, headind far from
+short stretch of the King's Highway before it turns north, heading far from
 Cailveh's lands.
 ~
 308 0 0 0 0 0
@@ -13,11 +13,16 @@ D2
 ~
 ~
 0 0 30801
+D3
+The King's Road.
+~
+~
+0 0 15003
 E
 credits info~
    *Baron Cailveh's Tower
 * Built by Kaan for Dibrova
-Level: 50 - 120
+Level: 25 - 37
 82 rooms
 38 mobs
 22 objs

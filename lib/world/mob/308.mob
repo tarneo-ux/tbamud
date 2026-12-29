@@ -8,10 +8,11 @@ to be called 'in shape'.  His eyes are a bit hollowed, as are most men's eyes
 spent too long reading from books.  His hair is all but vanished except for two
 thin lines on the sides of his head.
 ~
-16394 0 0 0 0 0 0 0 800 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+16394 0 0 0 256 0 0 0 800 E
+37 4 -13 7d7+598 6d5+18
+370 164280
 8 8 1
+SpellReduction: 14
 E
 #30801
 melinna cailvah's wife baroness~
@@ -24,9 +25,10 @@ and his wife that she deal with the more mundane matters so that he might
 continue his studies without significant interruption.
 ~
 24586 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+36 4 -12 7d7+725 6d5+13
+360 155520
 8 8 2
+SpellReduction: 12
 E
 #30802
 gilzaan son eldest~
@@ -39,9 +41,10 @@ lightly, and makes it a point to make himself known to as many of the prominent
 men of the area that he can.
 ~
 6216 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
-340 115600
+36 4 -12 7d7+655 6d5+11
+360 155520
 8 8 1
+SpellReduction: 12
 E
 #30803
 necromocis son younger~
@@ -54,9 +57,10 @@ from many years of study and dedication.  His father's work with healing will
 certainly go on even after his father has passed on.
 ~
 20490 0 0 0 0 0 0 0 600 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+36 4 -12 7d7+655 6d5+11
+360 155520
 8 8 1
+SpellReduction: 12
 E
 #30804
 astronomer court~
@@ -95,9 +99,10 @@ thick, full robe of dark wool with the hood pulled up over his head.  He
 radiates a very mysterious aura.
 ~
 10 0 0 0 0 0 0 0 -500 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+36 4 -12 7d7+655 6d5+11
+360 155520
 8 8 1
+SpellReduction: 12
 E
 #30807
 petitioner humble~
@@ -148,9 +153,10 @@ A lab assistant works about the tables, mixing various chemicals.
 be held in place with an iron will.  Her work is her life.
 ~
 10 0 0 0 0 0 0 0 600 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+35 5 -11 7d7+611 5d5+10
+350 147000
 8 8 2
+SpellReduction: 10
 E
 #30811
 guard door holy warrior~
@@ -161,9 +167,10 @@ A door guard stands post at the door, clicking his heels sharply as you enter.
 certainly seems to take his job very seriously.
 ~
 10 0 0 0 0 0 0 0 400 E
-32 10 -9 6d6+320 5d5+5
-320 102400
+35 5 -11 7d7+611 5d5+11
+350 147000
 8 8 1
+SpellReduction: 10
 E
 #30812
 maid chamber~
@@ -188,9 +195,10 @@ Cailveh would come through with a few meals and maybe a bit of spare change for
 the road.
 ~
 18442 0 0 0 0 0 0 0 100 E
-31 10 -8 6d6+310 5d5+5
-310 96100
+35 5 -11 7d7+611 5d5+10
+350 147000
 8 8 1
+SpellReduction: 10
 E
 #30814
 farmhand man old~
@@ -357,9 +365,10 @@ A well-dressed gentleman sits at the bar, sipping a tankard of ale.
 anyone.  He is obviously not a local.
 ~
 10 0 0 0 0 0 0 0 100 E
-33 9 -9 6d6+330 5d5+5
-330 108900
+35 5 -11 7d7+611 5d5+13
+350 147000
 8 8 1
+SpellReduction: 10
 E
 #30827
 woman flirtatious~
@@ -507,5 +516,20 @@ The tailor awaits to serve you.
 32 10 -9 6d6+320 5d5+5
 320 102400
 8 8 1
+E
+#30838
+knight silver holy warrior~
+a silver knight~
+A knight in polished silver plate keeps a silent watch.
+~
+   Cailveh may be a healer at heart, but the knights sworn to his church are not.
+This one has a maul resting on one shoulder and a small silver cross painted on
+the other, and has marked every step you took on the way here.
+~
+2074 0 0 0 0 0 0 0 700 E
+36 4 -12 7d7+655 6d5+14
+360 155520
+8 8 1
+SpellReduction: 12
 E
 $
