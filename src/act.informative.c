@@ -2819,6 +2819,8 @@ static const struct {
   zone_vnum number;
   const char *name;
 } former_zone_names[] = {
+  { 40, "Mines of Moria" },
+  { 41, "Mines of Moria" },
   { 186, "Newbie Zone" },
   { 277, "Shire" }
 };

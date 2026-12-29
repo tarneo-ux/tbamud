@@ -1,1323 +1,1824 @@
 #4000
-The Hills~
-   You are on a path leading north, small hills surround you.
-You feel the forces of evil approach you from the north.  Off
-in the distance to the northeast you can see the beginning of
-a large mountain range.
+The Wagon Road~
+   The road climbs between low, bare hills, and the wind goes before it as if
+to warn somebody.  Heavy wagons have been using it, and they have crushed the
+old milestone flat.  The road leads north into the hills and south to the
+plains.
 ~
 40 4 0 0 0 4
 D0
+The road climbs on between the hills.
 ~
 ~
 0 -1 4001
 D2
+The plains, and a small path.
 ~
 ~
 0 -1 3500
+E
+milestone stone~
+   You can still read half of it: 'MOUNT HARROW MINE, 2 MILES. SHIFTS DAY AND
+NIGHT.' The word NIGHT has been underlined, and it looks fresh.
+~
 S
 #4001
-The Hills~
-   You are on a small path leading north, dark threatening hills
-surround you on almost all sides.  A fair distance off to the
-north, you can see the enormous shadow of a strangely solitaire
-mountain.
+The Wagon Road~
+   A single mountain stands up ahead of you with its head in a cloud.  This
+is Mount Harrow.  The road is scattered with broken white glass on both
+sides, where a wagon must have hit a rock, and no grass has died there.  The
+road runs north and south.
 ~
 40 4 0 0 0 4
 D0
+The road ends at the foot of the mountain.
 ~
 ~
 0 -1 4002
 D2
+The road goes down between the hills.
 ~
 ~
 0 -1 4000
+E
+glass grass~
+   All the grass on the hills is brown for the winter.  Around the glass it
+is as green as paint, and every blade stands perfectly still in the wind.
+~
+E
+mountain cloud harrow~
+   You think that you can hear a tapping from it, very faint and very
+regular, like a clock in another room.
+~
 S
 #4002
-The End Of The Path~
-   The path stops here, to the north is a single mountain and around
-you are some threatening hills.  A small trail leads up the hillside
-through the rocks to a dark cave located to the north.  Off to the
-northeast, you can see the southern end of what appears to be a large
-mountain range.
+The Gates Of Mount Harrow~
+   The road ends here, in front of two iron gates that have been taken off
+their hinges and leaned politely against the rock.  Behind them is the mouth
+of the old mine.  Six crates stand in a neat row by the roadside, waiting for
+somebody.  A notice has been nailed up.  The mine is to the north, and the
+road leads south.
 ~
 40 4 0 0 0 4
 D0
+The mouth of the mine.  It breathes out cold air.
 ~
 ~
 0 -1 4010
 D2
+The wagon road leads back through the hills.
 ~
 ~
 0 -1 4001
+E
+notice sign~
+   'DANGER. MOUNT HARROW MINE. SHUT BY ORDER OF THE KING UNDER THE HILLS.'
+Someone has added with a piece of coal: 'Upper tunnels are kobolds and orks.
+Lower down it gets BAD. If you can't beat a bear, don't go near the canteen.'
+~
+E
+crates crate row mark lamps~
+   Each crate is stamped with a miner's pick over a closed eye.  They are
+full of white lamps.  The nails have been hammered in perfectly straight, and
+there isn't one footprint around them but yours.
+~
+E
+gates gate hinges~
+   The chain is still on them, and the lock is still locked.  The bars were
+lifted off from the inside.
+~
 S
 #4010
-The Cave~
-   You are standing in a small cave, about fifteen feet across at
-the widest point and about forty feet long.  Off to the south you
-sense fresh air and you surmise that the entrance must be located
-off in that direction.  To the north a small tunnel continues into
-the mountain.
+The Miners' Hall~
+   This cave was the miners' front hall.  A long row of pegs is cut into the
+wall, with a brass number under each of them, and a big slate hangs by the
+way in.  Fresh air blows in from the south.  A narrow tunnel leads north, and
+somewhere down there a pick is ringing.
 ~
 40 9 0 0 0 2
 D0
+A narrow tunnel leads into the mountain.
 ~
 ~
 0 -1 4011
 D2
+Fresh air, and the wagon road.
 ~
 ~
 0 -1 4002
+E
+slate board~
+   'SHIFT 9,117. IN: 40. OUT:' Nothing has been written after that.  There is
+a piece of chalk on a string, and the end of it is still sharp.
+~
+E
+pegs peg numbers number brass~
+   Miners hang their number on a peg when they go down, and take it off again
+when they come up.  There are forty numbers hanging here, and they have been
+polished today.
+~
 S
 #4011
-The Tunnel~
-   You force your way into a narrow tunnel, aided by the wet walls
-which help you slide through the passageway.  The smell of mouldy
-moss is growing greater the farther north you head, but you can smell
-fresh air off to the south as a light breeze wafts past you.
+The Squeeze~
+   You have to turn sideways to get through here, and the wet walls help you
+along like a hand on your back.  It smells of old moss.  Words have been cut
+into the rock at the height of a dwarf's nose.  The tunnel leads north and
+south.
 ~
 40 9 0 0 0 3
 D0
+The tunnel leads to a meeting of ways.
 ~
 ~
 0 -1 4014
 D2
+The miners' hall, and some daylight.
 ~
 ~
 0 -1 4010
+E
+words rock wall walls~
+   'If you are stuck here, you have had too many pies.  - Mrs.  Stubb,
+Canteen'
+~
 S
 #4012
-The Tunnel~
-   You find yourself at a turn in this narrow tunnel.  The tunnel
-appears to open up to the north into a cave of some sort while to
-the east it leads onwards through the mountain.
+The Bad Corner~
+   Carts used to turn around here, and the corner has been padded with old
+sacks where they always hit it.  The tunnel opens into a cave to the north,
+and goes on through the mountain to the east.
 ~
 40 9 0 0 0 3
 D0
+A cave, large and dark.
 ~
 ~
 0 -1 4016
 D1
+A dusty tunnel.
 ~
 ~
 0 -1 4013
+E
+sacks corner padding~
+   '11 DAYS WITHOUT A BUMP' says a board over the sacks.  As you read it, the
+11 turns over with a click, and becomes a 12.
+~
 S
 #4013
-The Tunnel~
-   Standing in the middle of the dusty floor of this tunnel, you can
-see that it is not a highly travelled passageway.  It looks to lead
-in an east-west direction.
+The Cart Track~
+   Thick, gray dust lies over the floor of this tunnel, with a clean pair of
+cart tracks running through the middle.  The tunnel runs east and west.
 ~
 40 9 0 0 0 3
 D1
+The tunnel leads to a meeting of ways.
 ~
 ~
 0 -1 4014
 D3
+The tunnel turns a corner.
 ~
 ~
 0 -1 4012
+E
+tracks track dust~
+   A cart comes out of the dark and rolls by, creaking, at a walking pace.
+It is full of rock.  Nobody is pushing it.  You flatten yourself against the
+wall, and it slows down a little, as if it were saying thank you.
+~
 S
 #4014
-The Tunnel~
-   You find yourself at a small intersection of sorts in this tunnel.
-The main tunnel appears to curve from south to west but there is an
-entrance into a cave to the north.  The entrance itself looks to be
-unnatural and much more recent than the tunnel or even the cave.
+The Notice Pillar~
+   Three tunnels and a cave come together here around a pillar of rock that
+is covered with old notices.  The newest thing on it is a hundred years old.
+The cave is to the north, and tunnels lead south and west.
 ~
 40 9 0 0 0 3
 D0
+A cave.  Something white lies in the corner.
 ~
 ~
 0 -1 4018
 D2
+The Squeeze, and then the way out.
 ~
 ~
 0 -1 4011
 D3
+A dusty tunnel with cart tracks.
 ~
 ~
 0 -1 4013
+E
+notices notice pillar~
+   'LOST: one left glove.'  'FOUND: one left glove, still in use.'  'CHOIR
+PRACTICE TONIGHT, AFTER THE BELL.' A pencil hangs there, and the choir list
+is full.
+~
 S
 #4015
-The Tunnel~
-   You clamber on through this narrow tunnel.  The walls are damp
-with condensation and the weight of the rock above you is beginning
-to make you feel almost claustrophobic.  The tunnel makes a jagged
-turn from west to north here.
+The Tired Props~
+   The weight of the whole mountain seems to lean on the props of this
+tunnel, and they creak when you walk under them.  Somebody has chalked a face
+on each one, holding up the roof and not enjoying it.  The tunnel turns a
+sharp corner here, north and west.
 ~
 40 9 0 0 0 3
 D0
+A wider passage, with smooth walls.
 ~
 ~
 0 -1 4019
 D3
+The notice pillar, down a drop.  You won't be able to climb back up here.
 ~
 ~
 0 -1 4014
+E
+props prop faces face~
+   The last one has a speech bubble: 'I have been holding this for a CENTURY.
+Has the bell gone yet?'
+~
 S
 #4016
-The Large Cave~
-   You find yourself in a fairly large cave.  Large enough that the
-eastern and western ends are almots completely shrouded in darkness.
-A small tunnel breaks through the southern wall, and it too is full
-of shadows.
+The Meeting Cave~
+   Your light doesn't reach the ends of this cave.  Rows of low stone benches
+fill the middle of it, all facing the same way.  The cave goes on to the east
+and west, and a small tunnel leads south.
 ~
 40 9 0 0 0 2
 D1
+The eastern end of the cave.
 ~
 ~
 0 -1 4017
 D2
+A tunnel with a padded corner.
 ~
 ~
 0 -1 4012
 D3
+The western end of the cave.
 ~
 ~
 0 -1 4023
+E
+benches bench stone~
+   This was the miners' chapel, or their theater, or most likely both.  A
+hymn book lies on one bench, and a false beard on another.
+~
 S
 #4017
-The Large Cave~
-   You move along the cave to the west end of it and find that there
-appears to be no other exit from here.  The walls are fairly smooth
-and look to have been naturally carved out of the rock by the passage
-of water.
+The Stage~
+   A low stage has been cut from the rock at this end of the cave, and a
+painted canvas hangs behind it.  There is no other way out of here, and the
+rest of the cave is to the west.
 ~
 40 9 0 0 0 2
 D3
+Rows of benches in the dark.
 ~
 ~
 0 -1 4016
+E
+stage canvas painting curtain~
+   It shows a green hill with a very blue sky.  The dwarf who painted it had
+clearly been told about the sky by somebody else.
+~
+E
+poster bill~
+   'TONIGHT! "HOME TIME", a comedy in three acts.  Curtain up as soon as the
+bell rings.'
+~
 S
 #4018
-The Cave~
-   You find yourself at the southern end of a cave as it begins
-to turn into a tunnel which leads off to the south.  The cave
-continues northwards deeper into the darkness.
-You notice a large pile of bones in the corner.
+The Bone Corner~
+   A drift of old bones fills the corner of this cave.  They aren't the
+miners' bones.  These are from whatever has moved in since.  The cave goes on
+to the north, and a tunnel leads south.
 ~
 40 9 0 0 0 2
 D0
+The cave goes on into the dark.
 ~
 ~
 0 -1 4025
 D2
+A tunnel, and a pillar covered with notices.
 ~
 ~
 0 -1 4014
 E
-pile bones~
-   You had better watch out - some of the bones are human!
+pile bones bone drift corner~
+   Sheep, goats, a cow, and some that were wearing boots.  You had better
+watch out.  They have been stacked by a kobold with a good sense of order.
 ~
 S
 #4019
-The Tunnel~
-   You stand in the middle of a fairly wide passageway that leads
-in a north-south direction.  The walls are quite smooth, almost as
-if a river had gouged them out of the earth.
+The Silent Bells~
+   The walls of this passage are as smooth as glass, worn away by a river
+that left long ago.  A line of little brass bells hangs along the roof on a
+wire.  The passage runs north and south.
 ~
 40 9 0 0 0 3
 D0
+Many tunnels meet up there.
 ~
 ~
 0 -1 4026
 D2
+The tunnel gets narrower, and creaks.
 ~
 ~
 0 -1 4015
+E
+bells bell wire brass~
+   These are the alarm bells, for falls of rock.  You flick one.  It swings,
+and it doesn't make any sound.  None of them do.  There isn't a bell in this
+whole mine that will ring.
+~
 S
 #4020
-The Hole~
-   You are standing in a small alcove off the main tunnel.  There is
-a fairly wide hole broken through the floor of the alcove.  The only
-other exit is to the north.
+The Ladder Shaft~
+   There is a wide, square hole in the floor of this alcove, with a ladder
+going down into it.  This is a shaft to the lower mine.  A number has been
+painted over it.  The way back is to the north.
 ~
 40 13 0 0 0 3
 D0
+The tunnel.
 ~
 ~
 0 -1 4027
 D5
+The ladder goes down a long way.  You can hear picks.
 ~
 ~
 0 -1 4064
+E
+number paint~
+   It is a zero.  Under it someone has written the miners' rule for the old
+workings: 'COUNT DOWN TO COME UP.'
+~
+E
+ladder shaft hole~
+   Fifty-two rungs, and all of them are oiled.  A notice says, 'ONE AT A
+TIME. This means you, Durk.'
+~
 S
 #4021
-The Hole~
-   As you stand at the end of this tunnel, you notice a large hole
-sitting in the floor by the northwestern corner of the walls.  The
-tunnel itself leads off towards the east.  The air here feels very
-damp and you feel like your clothes are becoming sticky with sweat.
+The Deep Hole~
+   A hole opens in the corner of the floor at the end of this tunnel, and the
+rock is damp and slippery all around it.  A cold, golden glimmer comes up out
+of the dark.  The tunnel leads east.
 ~
 40 13 0 0 0 3
 D1
+A damp tunnel.
 ~
 ~
 0 -1 4022
 D5
+Handholds lead down into the dark.  This goes to the deepest part of the
+mine.
 ~
 ~
 0 -1 4115
+E
+glimmer hole handholds warning~
+   A warning is cut into the edge of the hole, in letters as long as your
+arm: 'NOT THIS WAY. WE WENT TOO FAR DOWN. - Stubb, Foreman'
+~
 S
 #4022
-The Damp Tunnel~
-   You are standing in the middle of a damp tunnel.  The moisture
-in the air is so thick that you can almost seem it seeping into your
-clothes.  The tunnel continues to the north and west.  A large cave
-opens up to the east.
+The Pump Tunnel~
+   You can see the wet hanging in the air here, and your clothes are already
+heavy with it.  Rusty pumps stand along the wall.  The damp tunnel leads
+north, east and west.
 ~
 40 9 0 0 0 3
 D0
+The tunnel is even wetter that way.
 ~
 ~
 0 -1 4024
 D1
+A large cave.
 ~
 ~
 0 -1 4023
 D3
+The end of the tunnel.  There is a glimmer on the floor.
 ~
 ~
 0 -1 4021
+E
+pumps pump rust~
+   The handle of the last pump is going up and down, slowly, with nobody
+holding it.  It isn't connected to anything.  It has worn its own shape into
+the wall.
+~
 S
 #4023
-The Large Cave~
-   You are in the western part of the large cave, to the east you can
-see a tunnel.  The air near the tunnel entrance is heavy with moisture,
-giving you a feeling as if you were standing in the rain.  The walls
-of the cave are almost totally shrouded in darkness and shadow as is
-the southern end of the cavern.
+The Tool Wall~
+   Tools are laid out along the walls at this end of the cave, sharpened and
+ready.  The air by the tunnel to the west is thick with water.  The cave goes
+on to the east.
 ~
 40 9 0 0 0 2
 D1
+Rows of benches in the dark.
 ~
 ~
 0 -1 4016
 D3
+A damp tunnel, with pumps in it.
 ~
 ~
 0 -1 4022
+E
+tools tool picks pick shovels~
+   There are places for forty picks, and all forty places are empty.  You
+listen.  You could count the picks ringing below you if you wanted to.  You
+decide not to.
+~
 S
 #4024
-The Damp Tunnel~
-   The tunnel you are in now is very humid, and the air seems to almost
-hang with moisture.  The walls drip with an almost constant water flow,
-and the ground is covered with small pools of stagnent water.
-   The tunnel leads away to the south, and to the west you can feel that
-the air is even damper than here.
+The Duck Pond~
+   Water runs down the walls here and gathers in pools on the floor, and a
+row of ducks has been carved along the edge of the biggest one.  The tunnel
+leads away to the south.  To the west it slopes down, and the water goes with
+it.
 ~
 40 9 0 0 0 3
 D2
+The tunnel, and a row of rusty pumps.
 ~
 ~
 0 -1 4022
 D3
+The tunnel slopes down steeply, and the rock is wet.
 ~
 ~
 0 -1 4059
+E
+ducks duck pools pool water~
+   The last duck in the row is only half finished.  A chisel floats in the
+pool beside it.  It isn't an iron chisel's place to float, and it doesn't
+seem to know that.
+~
 S
 #4025
-The Cave~
-   You find yourself standing in the northern end of a reasonably
-large cave.  The cave wall to the east has an opening that appears
-to lead to a junction of several tunnels.
+The Miners' Sky~
+   The roof of this cave glitters where the miners stuck bits of mica into
+the clay, one for every child who was born to them.  It is quite a sky.  The
+cave goes on to the south, and an opening leads east to a place where many
+tunnels meet.
 ~
 40 9 0 0 0 2
 D1
+A meeting of many tunnels.
 ~
 ~
 0 -1 4026
 D2
+The cave goes on.  There is something white in the corner.
 ~
 ~
 0 -1 4018
+E
+roof mica sky stars~
+   You try to count them and give up.  One of them, near the middle, is a
+tiny white lamp.
+~
 S
 #4026
 The Many Tunnels~
-   You find yourself standing in the midst of an intersection
-of numerous tunnels.  There is a musty smell emanating from the
-tunnel to the north, whilst the one to the west appears to open
-up almost immediately into a cave.  The tunnels to the south and
-east are totally shrouded in darkness.
+   Tunnels go off in every direction from here.  A signpost stands in the
+middle with an arm for each of them, and it was clearly made by a tidy mind.
+The tunnels lead north, east, south and west.
 ~
 40 9 0 0 0 3
 D0
+A small tunnel with a bad smell.
 ~
 ~
 0 -1 4028
 D1
+The tunnel leads to the shaft, and to the far side of the mountain.
 ~
 ~
 0 -1 4027
 D2
+A passage with smooth walls.
 ~
 ~
 0 -1 4019
 D3
+A cave with a glittering roof.
 ~
 ~
 0 -1 4025
+E
+signpost sign post arms arm~
+   'NORTH: PACKING. EAST: SHAFT, AND FRESH AIR. SOUTH: OUT. WEST: STARS.' A
+fifth arm points straight down.  It says, 'NO.'
+~
 S
 #4027
-The Tunnel~
-   You find yourself at an elbow turn in the tunnel as it turns to the
-west and north.  You spot a small alcove hidden in the shadows just to
-the south of you, and you can feel a breeze coming from somewhere to the
-north you believe.
+Peg's Corner~
+   The tunnel turns a corner here.  The wind that comes down from the north
+smells of grass, and somebody has set a stool here to enjoy it.  There is an
+alcove in the shadows to the south.  The tunnel leads north and west.
 ~
 40 9 0 0 0 3
 D0
+A cave, with fresh air blowing through it.
 ~
 ~
 0 -1 4029
 D2
+An alcove, with a ladder going down.
 ~
 ~
 0 -1 4020
 D3
+A meeting of many tunnels.
 ~
 ~
 0 -1 4026
+E
+stool~
+   'PEG'S BREAK STOOL', it says.  'FIVE MINUTES.' The seat is warm.
+~
 S
 #4028
-The Smelly Tunnel~
-   You are in a fairly small north-south leading tunnel.  There
-is a a small light visible off to the north.  As you stop for a
-moment, you notice a strange smell from the north.
+The Straw Tunnel~
+   It smells dreadful in here, and there is a gray light at the northern end.
+Straw is scattered over the floor, clean and yellow and new.  The tunnel runs
+north and south.
 ~
 40 9 0 0 0 3
 D0
+A cave with a hole in its roof.  That is where the smell comes from.
 ~
 ~
 0 -1 4030
 D2
+A meeting of many tunnels.
 ~
 ~
 0 -1 4026
+E
+straw~
+   It is packing straw.  A thin trail of it leads north, and it has been
+swept to one side so that nobody will slip.
+~
 S
 #4029
-The Cave~
-   You are in a cave that is filled with fresh air, you sense the
-wind blowing from the north.  To the south you see a small tunnel
-continue into the mountain.
+The Back Door~
+   This cave is a doorway in the northern side of the mountain, and the wind
+blows right through it.  Boots stand here in a row, waiting for people to
+come back from a walk.  A tunnel leads south into the mountain, and there is
+a green valley to the north.
 ~
 40 9 0 0 0 2
 D0
+A small green valley.
 ~
 ~
 0 -1 4031
 D2
+A tunnel leads into the mountain.
 ~
 ~
 0 -1 4027
+E
+boots boot row~
+   They are dwarf boots, very wide and very old, and spiders have made homes
+in them.  Someone has polished the spiders' boots as well.
+~
 S
 #4030
-The Light Cave~
-   You are in a light cave, through a hole large above you, you
-see the sky.  A small tunnel to the south is the only way out.
-You notice the source of the strange smell, all around you there
-are corpses of several monsters.
+The Packing Cave~
+   Daylight falls through a great hole in the roof of this cave, onto a
+loading crane and a floor covered with straw.  This is where the lamps are
+packed.  The bodies of several monsters lie around the walls, and they are
+the source of the smell.  The only way out is a tunnel to the south.
 ~
 40 8 0 0 0 2
 D2
+A tunnel with straw on the floor.
 ~
 ~
 0 -1 4028
 E
-corpse corpses~
-   Looking at the corpses lying around the cave, they all appear to have been
-torn to shreds by some large creature.  As a further not too unexpected point to
-note, they all smell terrible.
+corpse corpses bodies monsters~
+   They came in here to steal the lamps, and sat down to look at them, and
+never thought about getting up again.  They all smell terrible.
+~
+E
+crane crates crate lamps straw~
+   You watch from the wall.  A lid lifts itself.  A handful of straw goes in,
+and a lamp, and more straw.  The lid goes down, and four nails go into it,
+tap, tap, tap, tap.  A stamp comes down with the pick and the closed eye.
+There is nobody here.  There has never been anybody here.
+~
+E
+hole roof sky~
+   The sky up there is blue.  You hadn't known how much you had missed it.
 ~
 S
 #4031
-The Valley~
-   You are in a small valley, surrounded by hills and a mountain to
-the south.  In the mountain there is a cave.  To the north you can
-enter the hills.  There is a small trail leading up a steep hill to
-the east.
+The Green Valley~
+   You are out in the open air, in a small green valley with hills all around
+it.  The mountain blocks out the south, with a cave at its foot.  Hills lie
+to the north, and a trail climbs away to the east.
 ~
 40 0 0 0 0 2
 D0
+A path winds up into the hills.
 ~
 ~
 0 -1 4032
 D1
-You spot a small trail leading into the hills to the east.
+A steep trail climbs between the mountains.
 ~
 ~
 0 -1 4045
 D2
+A cave in the foot of Mount Harrow.
 ~
 ~
 0 -1 4029
+E
+grass valley hills~
+   A sheep looks at you, chews, and looks away.  It has seen people come out
+of that cave before, and they all stand there breathing like that.
+~
 S
 #4032
-The Foothills~
-   You are on a winding path that leads through the foothills on the
-north side of Mount Moria.  The path continues north.
+The Cairn~
+   The path winds along through heather on the north side of Mount Harrow.  A
+cairn has been built beside it, and everyone who gets this far seems to have
+added a stone.  The path runs north and south.
 ~
 40 0 0 0 0 4
 D0
+The path comes to a fork.
 ~
 ~
 0 -1 4033
 D2
+A small green valley.
 ~
 ~
 0 -1 4031
+E
+cairn stone stones heather~
+   One of the stones has a note under it: 'Six went in.  Five came out.  One
+of us stayed to finish the shift.'
+~
 S
 #4033
-The Intersection In The Foothills~
-   You stand at a point by a small path that splits off here.  The
-path continues north and south while a rough trail leads east into
-the mountains.
+The Fork In The Foothills~
+   A rough trail leaves the path here and goes east into the mountains.  A
+traveler has left a very strange signpost at the fork.  The path runs north
+and south.
 ~
 40 0 0 0 0 4
 D0
+The path goes on through long grass.
 ~
 ~
 0 -1 4034
 D1
+A rough trail into the mountains.
 ~
 ~
 0 -1 4037
 D2
+The path winds down past a cairn.
 ~
 ~
 0 -1 4032
+E
+signpost sign post~
+   'GOOD VIEW, EAST. LION, ALSO EAST. Decide what matters to you.'
+~
 S
 #4034
-The Grassy Area In The Foothills~
-   The grass here is unusually high.  You notice several areas where
-someone or something large has crushed spots of it down.  Several
-very large rocks litter this area.  You can go north towards the end
-of the foothills, west to go deeper into the foothills, or south to
-a small path intersection.
+The Long Grass~
+   The grass grows as high as your chest here, except in some round places
+where something very heavy has been sitting down.  Large rocks lie about like
+toys.  The path runs north and south, and a track leads west.
 ~
 40 0 0 0 0 2
 D0
+The path comes down to the edge of the hills.
 ~
 ~
 0 -1 4035
 D2
+The path goes on to a fork.
 ~
 ~
 0 -1 4033
 D3
+A track, with footprints as big as bathtubs.
 ~
 ~
 0 -1 4042
+E
+rocks rock toys~
+   They have been arranged as a small house, with a door and two windows and
+a tiny rock family.  One of them has been given a hat.
+~
 S
 #4035
-At The Foothills' End~
-   You find yourself standing at the northern edge of the foothills
-where they meet the plains which lie to the north.  You can head back
-into the foothills to the south or the plains to the north.
+The End Of The Hills~
+   The hills run out here, as if they had got tired, and the plains begin.
+You can see an enormous amount of nothing to the north.  The path leads north
+onto the plains and south into the foothills.
 ~
 40 0 0 0 0 4
 D0
+The plains, flat and wide.
 ~
 ~
 0 -1 4036
 D2
+The path leads into the foothills.
 ~
 ~
 0 -1 4034
+E
+nothing plains~
+   You look at it for a while.  After the tunnels, it's the nicest nothing
+you have ever seen.
+~
 S
 #4036
 The Plains~
-   You are in the plains.  The path leads to the south.  As you look
-around you notice a small almost invisible trail leading away to the
-west towards a copse of trees.
+   The plains go on forever here, under a sky that is much too big for them.
+The path leads south to the hills.  An almost invisible trail runs west to a
+small group of trees.
 ~
 40 0 0 0 0 2
 D2
+The path leads to the foothills.
 ~
 ~
 0 -1 4035
 D3
+A group of trees.  The air over them shimmers.
 ~
 ~
 0 -1 4075
+E
+trail sky~
+   The trail only shows from the corner of your eye.  When you look straight
+at it, it pretends to be grass.
+~
 S
 #4037
-The Path Through The Foothills~
-   You stand on a path that leads through the foothills in an
-east-west direction.  Some distance off to the west you can see
-a small intersection of paths and off to the east you see that
-the path seems to come to an end as part of the mountain chain
-juts out of the ground, blocking your view of the sky.
+The Whispering Hills~
+   The path squeezes between two hills that lean towards each other as if
+they were sharing a secret.  It runs east to the mountains and west to a
+fork.
 ~
 40 0 0 0 0 4
 D1
+The foot of a large mountain.
 ~
 ~
 0 -1 4038
 D3
+A fork in the path.
 ~
 ~
 0 -1 4033
+E
+hills hill secret~
+   You stop between them to listen.  It sounds like wind, mostly.  It might
+also have been, 'Don't look now, but...'
+~
 S
 #4038
 The Base Of The Mountain~
-   You find yourself standing at the bottom of a large mountain in
-the mountain chain which begins at Mount Moria and stretches north
-towards the top of the world.  A small path leads off through the
-foothills towards the west, where you can see plains quite a ways
-away.  To the east you spot a small worn trail leading up the side
-of the mountain.
+   You are at the bottom of a large mountain, one of a whole family of them
+that marches away to the north.  A small trail goes up its side to the east.
+Tufts of yellow fur are caught on the rocks.  The path leads west.
 ~
 40 0 0 0 0 5
 D1
+A narrow trail climbs the mountain.
 ~
 ~
 0 -1 4039
 D3
+The path runs back between the hills.
 ~
 ~
 0 -1 4037
+E
+fur tufts tuft~
+   It is lion's fur.  Claw marks on the rock next to it show how high the
+lion can reach.  It is higher than you can.
+~
 S
 #4039
 A Trail Up The Mountain~
-   You stand partway up the mountainside on a narrow yet well worn
-trail.  The trail curves its way up the side of the mountain towards
-the top and westwards down the mountain into the foothills below.
+   You are halfway up the mountain on a trail about as wide as a brave
+person.  Somebody has set iron rings into the rock to hold on to.  The trail
+goes up to the top and west down to the foot.
 ~
 40 0 0 0 0 5
 D3
+The trail leads down to the foot of the mountain.
 ~
 ~
 0 -1 4038
 D4
+The trail climbs on to the top.
 ~
 ~
 0 -1 4040
+E
+rings ring iron~
+   A label is tied to one of them: 'PROPERTY OF THE HARROW MINE CLIMBING
+CLUB. Members: Peg, Durk.  Durk is afraid of heights.'
+~
 S
 #4040
 The Mountain Top~
-   You find yourself at what is essentially the summit of this mountain.
-It certainly seemed taller from the ground didn't it?  The plateau you
-stand on is close to thirty metres across and a small gouge in the north
-side of it looks to lead to a small cavern.  A small trail leads down
-towards a valley that was hidden away on the east side of the mountain.
+   You have reached the top, and it certainly looked taller from the ground.
+From this flat, windy place you can see half of the world.  A deep gouge
+leads north to a cave.  Trails go down on both sides, one to the west and one
+to the east.
 ~
 40 0 0 0 0 5
 D0
+A gouge in the rock leads to the mouth of a cave.  It smells of cat.
 ~
 ~
 0 -1 4041
 D1
+A trail twists down towards a hidden valley.
 ~
 ~
 0 -1 4076
 D5
+The trail goes down the western side.
 ~
 ~
 0 -1 4039
+E
+view world mountains~
+   You can see the forest of Miden'Nir, the smoke over Midgaard and, if you
+squint, the round hills of Hearthdown.  There are far more white lights down
+there than you had thought.  From up here they look like frost.
+~
 S
 #4041
 The Lion's Den~
-   Following the gouge down to the cave entrance, you clamber through
-the small entranceway only to find yourself in what appears to be the
-living den of a large carnivorous animal!
+   This is the den of a big cat.  There are bones, a scratching post that
+used to be a pine tree and a flat stone that catches the sun.  The only way
+out is to the south, unless the owner comes home.
 ~
 40 9 0 0 0 2
 D2
+The way out.  Hurry.
 ~
 ~
 0 -1 4040
+E
+bones post pine stone~
+   A very small dwarf's helmet lies among the bones.  It has been licked
+clean and slept on.  There is a kitten's tooth in it, and it doesn't look
+like a trophy so much as a bed.
+~
 S
 #4042
-The Level Foothills~
-   You continue to move through the foothills and notice that off in
-the distance to the west, you can see a rather large cave entrance in
-the side of a large hill.  The hill seems to jut up from the rest of
-the foothills quite unnaturally.  A path leads off towards the east
-as it seems to begin from nothing here.
+The Flattened Hills~
+   The hills are lower here, as though somebody had been sitting on them.
+You can see the mouth of a very large cave to the west.  The track runs east
+and west.
 ~
 40 0 0 0 0 2
 D1
+Long grass, and some large rocks.
 ~
 ~
 0 -1 4034
 D3
+The mouth of a very large cave.
 ~
 ~
 0 -1 4043
+E
+track hills footprints~
+   The footprints go out in the morning and come home in the evening.  In the
+middle of the way they stop, turn all the way around and kick a stone.  This
+is somebody with nothing to do.
+~
 S
 #4043
 The Cave Entrance~
-   You stand in a large tunnel, much larger than it seemed from
-the outside.  The ceiling is at least twenty feet above, and the
-width of the tunnel runs at least fifteen feet.  You can feel the
-fresh air coming from the east, and off to the west, it looks to
-lead into darkness.
+   This cave mouth is four times as high as you are, and the ceiling has a
+dent in it.  A line of rocks stands by the entrance, sorted into 'good' and
+'very good'. The cave goes on to the west, and the hills are to the east.
 ~
 40 8 0 0 0 2
 D1
+The hills, and daylight.
 ~
 ~
 0 -1 4042
 D3
+A cavern.  Something in there is sighing.
 ~
 ~
 0 -1 4044
+E
+rocks rock line~
+   You can't see any difference.  A picture has been scratched on the wall
+beside them: a very large person throws a rock, and a lot of very small
+people clap.
+~
 S
 #4044
 The Hill Giant Cave~
-   You find yourself inside a rather large cavern.  The ceiling stands
-at least twenty five feet above you, if not more.  The walls are so far
-away, that the shadows of the room obscure them almost completely.  Out
-of all of the grandeur in this cave however, nothing seems to catch your
-eye quite as much as the enormous table standing in the middle of the
-sandy floor.  It stands tall enough for you to walk under it without the
-need to hunch over.  A large tunnel leads out of the eastern wall of the
-cavern.
+   The walls of this cavern are so far away that the shadows of the rocks
+don't reach them.  There is a bed made of a haystack, a cup made of a barrel
+and a board game with nobody on the other side of it.  The way out is to the
+east.
 ~
 40 9 0 0 0 2
 D1
+The mouth of the cave.
 ~
 ~
 0 -1 4043
+E
+game board~
+   It's a game for two.  The giant has been moving the pieces for both sides,
+and has been cheating, and is losing anyway.
+~
+E
+bed haystack cup barrel~
+   Under the haystack is a pile of letters, all saying the same thing: 'DEER
+FREND. DO YOU LIKE ROCKS.' None of them has an address.
+~
 S
 #4045
 The Steep Trail~
-   This trail leads up a steep hill to a point where it levels out as
-it begins to pass between the mountains that surround you.  It continues
-through the hills to the east and heads down to the valley to the west.
+   This trail climbs so steeply that it has given up and turned into steps.
+Someone has numbered them, and has left out the worst ones to be kind.  The
+trail runs east between the mountains and west down to the valley.
 ~
 40 4 0 0 0 5
 D1
-The rocky trail continues.
+The rocky trail goes on between the mountains.
 ~
 ~
 0 -1 4046
 D3
-The valley lies at the bottom of the steep trail.
+The green valley lies at the bottom of the trail.
 ~
 ~
 0 -1 4031
+E
+steps step numbers~
+   '86. 87. 88. NEARLY THERE. 90. (LIAR.) 91.'
+~
 S
 #4046
 Between The Mountains~
-   The trail between the mountains seems almost endless as you continue
-to trek along it.  It continues to both the east and west.
+   The mountains stand close on both sides of this trail, and your footsteps
+come back to you a little later than they should.  The trail runs east and
+west, and it does go on.
 ~
 40 4 0 0 0 5
 D1
-The trail continues eastwards.
+The trail goes on to the east.
 ~
 ~
 0 -1 4047
 D3
-The trail continues westwards.
+The trail goes on to the west.
 ~
 ~
 0 -1 4045
+E
+echo footsteps mountains~
+   You say hello.  'Hello,' say the mountains.  You walk on for a while.
+'Hello?'  say the mountains.
+~
 S
 #4047
 The Foothills~
-   After a long trek, you find yourself in the foothills again.  You spot
-a narrow trail leading away to the northwest not too far distant to the
-west.
+   You are out in the foothills again after a long walk, and your feet have
+written a formal complaint.  The trail bends away to the east from here.  To
+the west it goes back between the mountains.
 ~
 40 4 0 0 0 5
 D1
-You can head towards the narrow trail this way.
+The trail turns towards the northwest.
 ~
 ~
 0 -1 4049
 D3
-The trail leading back through the mountains seems to go on forever.
+The trail back between the mountains seems to go on forever.
 ~
 ~
 0 -1 4046
+E
+feet foothills~
+   You sit on a stone and shake out your boots.  There is a dead moth, some
+mountain and a small white splinter of glass.
+~
 S
 #4048
 The Foothills~
-   A short trek through the foothills and you find yourself facing a
-trail that leads between the mountains to the west.  The trail through
-them looks to be very long and probably quite tiring.  You spot a narrow
-trail leading away to the northwest not too far distant to the west.
+   The trail comes up to the mountains here, and there is a bench for people
+who would like to think again.  It runs west between the mountains and east
+through the foothills.
 ~
 40 4 0 0 0 5
 D1
-You can head towards the narrow trail this way.
+The trail turns towards the northwest.
 ~
 ~
 0 -1 4049
 D3
-The trail leading through the mountains seems to go on forever.
+The trail between the mountains seems to go on forever.
 ~
 ~
 0 -1 4046
+E
+bench~
+   'IN MEMORY OF ANNIS, WHO THOUGHT AGAIN', says the plate.  'She lived to be
+ninety-one and was never eaten by anything.'
+~
 S
 #4049
 The Foothills~
-   You are at a point on the trail where it turns slowly from an
-almost straight westwards trail into a trail meandering towards
-the northwest.
+   The trail makes a slow turn here, and you can smell sand on the wind from
+the north.  A caravan stopped at this spot, and it left the ashes of its
+fires in a careful ring.  The trail leads north, and west to the mountains.
 ~
 40 4 0 0 0 4
 D0
-A small trail leads away to the northwest.
+The trail leads away, and the grass gets drier.
 ~
 ~
 0 -1 5628
 D3
-A trail heads towards the mountains to the west.
+The trail leads to the mountains.
 ~
 ~
 0 -1 4048
+E
+ashes fire fires ring caravan~
+   Somebody has written in the ash with a stick: 'Don't buy the lamps.  The
+camels won't lie down.'
+~
 S
 #4050
-The Tunnel~
-   You are at a bend in the tunnel here.  It turns from an eastwards
-heading to a southwards one.  The walls are cold and seem to be damp
-with moisture.  you can see some greenish moss growing up near the
-roof of the passageway on the northern wall.
+The Coat Hooks~
+   Green moss grows on the cold walls at this bend in the tunnel.  A row of
+coats hangs here, stiff with age.  The tunnel leads east and south.
 ~
 40 9 0 0 0 3
 D1
+The tunnel gets narrow, and the floor is rough.
 ~
 ~
 0 -1 4051
 D2
+The tunnel goes on to a corner.
 ~
 ~
 0 -1 4053
+E
+coats coat row moss~
+   In the pocket of the nearest one is a list: 'Candles.  Boot grease.
+Something nice for Hulda.'  The coat smells of soap.  The moss hasn't touched
+it.
+~
 S
 #4051
-The Tunnel~
-   Standing in this part of the tunnel, you notice that not only does
-the tunnel get suddenly narrower, but the floor does not seem to be
-nearly as smooth as it was before.  In fact, the floor drops almost
-five feet in jagged steps as you look eastward.  The western path
-seems to be quite smooth however.
+The Hurried Digging~
+   The tunnel gets tight here, and the floor is all broken stone.  The
+digging was faster in this part, and nobody stopped to tidy up.  The tunnel
+runs east and west.
 ~
 40 9 0 0 0 3
 D1
+The floor is smoother that way.  You can hear water.
 ~
 ~
 0 -1 4052
 D3
+The tunnel gets wider.
 ~
 ~
 0 -1 4050
+E
+stone stones floor walls marks~
+   The pick marks get deeper and closer together as they go east.  In the
+beginning the miners were cutting rock.  By the end of it, they were running.
+~
 S
 #4052
-The Tunnel~
-   Continuing along the tunnel, you find that the floor has begun
-to smooth itself out once more.  Looking about, you notice a small
-spring of water bubbling up near the southern wall.
+The Tin Cup Spring~
+   A small spring bubbles up by the south wall, with a tin cup on a chain
+beside it.  The tunnel goes down to the east from here, into the deep part of
+the mine.  To the west it is narrow and rough.
 ~
 40 9 0 0 0 3
 D1
+The tunnel goes down, and the air is cold.
 ~
 ~
 0 -1 4100
 D3
+The tunnel gets narrow, and the floor is rough.
 ~
 ~
 0 -1 4051
+E
+spring water cup chain~
+   The water is clear, and it tastes of stone and, very faintly, of light.
+~
+E
+sign wall warning~
+   A foreman's sign is screwed to the wall: 'LOWER MINE. EXPERIENCED MINERS
+ONLY. By experienced I mean FRIGHTENED. - Stubb'
+~
 S
 #4053
-The Tunnel~
-   You continue along the tunnel to find yourself at a right
-angle turn.  The passage leads north and east from here.  The
-way to the north seems to be a longer tunnel which continues
-on through the gloom of the underearth.  The way to the east
-is a fresh change from what would normally be found this far
-underground in that the tunnel seems to open  up into a fairly
-large and well lit cave.
+The Mirror Corner~
+   The tunnel makes a right angle here, and a mirror has been hung in the
+corner so that nobody will be hit by a cart.  It leads north, and east to
+where you can see firelight.
 ~
 40 9 0 0 0 3
 D0
+The tunnel goes on to a bend.
 ~
 ~
 0 -1 4050
 D1
+A cave, with firelight on the walls.
 ~
 ~
 0 -1 4054
+E
+mirror corner~
+   You look into it.  You see the tunnel behind you, and a line of short
+people walking along it with lamps on their heads, going to work.  You turn
+around.  You are alone.
+~
 S
 #4054
-The Light Cave~
-   The cave you stand in now is lit by an eerie flickering light,
-which probably comes from the enormous fire which is burning a
-short distance to the south in what looks to be the middle of
-the cave.  The flickering light creates some really strange and
-almost frightening shadows on the walls, almost hiding the two
-tunnels that lead away from here, one to the east and one to the
-west.
+The Miners' Canteen~
+   This is the north side of the miners' canteen.  Long tables stand in rows,
+laid for forty, and the light of a huge fire dances over the plates.  The
+fire is to the south.  There is a low tunnel to the east, and another way out
+to the west.
 ~
 40 8 0 0 0 2
 D1
+A low, damp tunnel.  The number 8 is painted next to it.
 ~
 ~
 0 -1 4055
 D2
+The great fire.
 ~
 ~
 0 -1 4056
 D3
+The tunnel leads to a corner with a mirror.
 ~
 ~
 0 -1 4053
+E
+tables table plates plate~
+   A place card stands at each plate.  DURK. PEG. HULDA. STUBB. The bread is
+fresh.  Somebody has already taken a bite out of Durk's.
+~
 S
 #4055
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exit from here looks to be off to the west.
+Old Workings, Number 8~
+   You stand in a small, damp tunnel that was dug for a few steps and then
+given up.  The ceiling is so low that you have to crouch.  The only way out
+is to the west.
 ~
 40 9 0 0 0 3
 D3
+The miners' canteen.
 ~
 ~
 0 -1 4054
+E
+number wall paint~
+   An 8 is painted on the wall.  'Wrong way,' it says under it.  'The way up
+is on the OTHER side of the fire.  Go south.'
+~
 S
 #4056
-The Light Cave~
-   The cave you stand in now is lit by an eerie flickering light,
-which comes from the enormous fire which is burning right in
-front of you in the middle of this large cave.  The fire gives
-off more than enough light to see both the north and south ends
-of the cave.
+The Great Fire~
+   An enormous fire burns in the middle of this cave, under an iron pot that
+you could take a bath in.  The stew in it has been bubbling for a hundred
+years.  The canteen goes on to the north and south.
 ~
 40 8 0 0 0 2
 D0
+The north side of the canteen.
 ~
 ~
 0 -1 4054
 D2
+The south side of the canteen.
 ~
 ~
 0 -1 4061
 E
-fire~
-   The fire seems to have been burning for quite a long time.  The ceiling is
-covered with soot from the smoke, and ashes are littered all over the floor of
-the cave.
+fire ashes logs~
+   It burns without any wood.  You look for the coals, and there are only
+ashes, all over the floor of the cave, and they are cold.
+~
+E
+pot stew~
+   A sign on the ladle says, 'STIR ME.' As you watch, it does.  The stew
+smells wonderful, and you can see the steam, and there isn't any heat in it
+at all.  'Seconds after the bell,' says the menu.
 ~
 S
 #4057
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the north and south.
+Old Workings, Number 3~
+   You stand in a small, damp tunnel, and the ceiling hangs low over your
+head.  Three sets of footprints go into the dark, and one of them is yours.
+You can go north or south.  The rubble behind you has slipped, and you can't
+get back over it.
 ~
 40 9 0 0 0 3
 D0
+A low tunnel.  The number 8 is painted next to it.
 ~
 ~
 0 -1 4055
 D2
+A low tunnel.  The number 2 is painted next to it, and somebody has added a
+skull.
 ~
 ~
 0 -1 4062
+E
+number wall paint~
+   A 3 is painted on the wall.  The numbers count how far it is to the
+ladder.  To come up, you count down.
+~
 S
 #4058
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the south and west.
+Old Workings, Number 2~
+   You stand in a small, damp tunnel where the walls have been patched with
+barrel staves.  You can go south, or crawl west over some rubble that looks
+ready to slip.
 ~
 40 9 0 0 0 3
 D2
+A low tunnel.  The number 1 is painted next to it.
 ~
 ~
 0 -1 4063
 D3
+A low tunnel.  The number 3 is painted next to it.  The rubble will slip
+behind you.
 ~
 ~
 0 -1 4057
+E
+number wall paint~
+   A 2 is painted on the wall.  'You were CLOSER a minute ago,' it says.
+'Everybody does it.'
+~
 S
 #4059
-The Tunnel~
-   You are standing in a tunnel deep inside the heart of Mount Moria.  A
-small rivulet of water runs alongside the wall to the north as the tunnel
-seems to lead slightly down towards the east.
-   The tunnel continues on to the east as it plunges deeper into the earth,
-and upwards a bit towards the west where the air seems to be quite damp.
+The Slide~
+   You have slid down into the heart of the mountain.  A thread of water runs
+along the north wall, in a gutter that somebody cut for it with great care.
+You can climb back up the wet rock to the west if you take your time, and the
+tunnel goes on to the east.
 ~
 40 13 0 0 0 3
 D1
+The tunnel levels out.  There is a pool.
 ~
 ~
 0 -1 4060
 D3
+Wet rock.  It is a hard climb, but there are places to put your feet.
 ~
 ~
 0 -1 4024
+E
+water gutter rock~
+   You look back up at the slide.  Somebody has carved 'WHEEE' into the wall,
+all the way down.
+~
 S
 #4060
-The Tunnel~
-   You stand in a section of this small tunnel which seems to be
-almost level.  There is a small pool of water collecting beside
-the north wall indicating perhaps a low spot on the floor.  The
-pool is being fed by a small rivulet which is coursing along the
-northern wall from the west, but yet the water level in the pool
-does not seem to be changing.
-   Looking either way down the tunnel, you can see that the tunnel
-climbs to the west, and to the east, a strange flickering light
-shows that the tunnel opens up into a cave of sorts.
+The Pool Of Small Fish~
+   The tunnel is almost level here, and the water stops to rest in a small
+pool.  White fish no longer than a finger hang in it without moving.  The
+tunnel leads east towards a glow, and west to where the rock is wet and
+steep.
 ~
 40 9 0 0 0 3
 D1
+A cave, with firelight on the walls.
 ~
 ~
 0 -1 4061
 D3
+The tunnel climbs to the foot of a slide.
 ~
 ~
 0 -1 4059
+E
+fish pool water~
+   They are swimming as hard as they can, and they stay where they are.  One
+of them is a little ahead of the others.  It has been a very long race.
+~
 S
 #4061
-The Light Cave~
-   The cave you stand in now is lit by an eerie flickering light,
-which probably comes from the enormous fire which is burning a
-short distance to the north in what looks to be the middle of
-the cave.  The flickering light creates some really strange and
-almost frightening shadows on the walls, almost hiding the two
-tunnels that lead away from here, one to the west and one to the
+The Miners' Canteen~
+   This is the south side of the miners' canteen.  The great fire is to the
+north, and it throws long shadows of tables and chairs over the walls.  The
+shadows have dwarves sitting in them.  There are ways out to the west and
 south.
 ~
 40 8 0 0 0 2
 D0
+The great fire.
 ~
 ~
 0 -1 4056
 D2
+A low, damp tunnel.  The number 4 is painted next to it.
 ~
 ~
 0 -1 4065
 D3
+The tunnel leads past a small pool.
 ~
 ~
 0 -1 4060
+E
+shadows shadow dwarves wall~
+   They are eating, and one of them is telling a story with his arms.  There
+is nobody in the chairs.  You sit down quietly, and all the shadows turn
+their heads.
+~
+E
+sign map rule~
+   A sign hangs by the southern tunnel: 'OLD WORKINGS. To the ladder: 4, 3,
+2, 1, up.  To the big cave: 4, 3, then south.  If you meet a tall man with
+scars, you have found number 2 the hard way.  LEVEL TWELVE, AND HE BITES.'
+~
 S
 #4062
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the east and west.
+Old Workings, Number 2~
+   You stand in a small, damp tunnel, and somebody has been living here.
+There is a bedroll, a heap of armor and a wall covered with scratches.  You
+can go east, or squeeze west through a gap that opens only one way.
 ~
 40 9 0 0 0 3
 D1
+A low tunnel.  The number 1 is painted next to it.
 ~
 ~
 0 -1 4063
 D3
+You can see firelight through the gap.  You couldn't squeeze back in again.
 ~
 ~
 0 -1 4061
+E
+number wall paint scratches~
+   A 2 is painted on the wall.  Around it somebody has scratched the names of
+all the fights he won.  He won every one, and he is still fighting them.
+~
 S
 #4063
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the east and north.
+Old Workings, Number 1~
+   You stand in a small, damp tunnel.  A draft comes from the east, and it
+smells of oiled wood.  You can go north or east.
 ~
 40 9 0 0 0 3
 D0
+A low tunnel.  The number 2 is painted next to it.
 ~
 ~
 0 -1 4058
 D1
+A small chamber.  The number 0 is painted next to it.
 ~
 ~
 0 -1 4064
+E
+number wall paint~
+   A 1 is painted on the wall, with a smiling face in it.
+~
 S
 #4064
-The Tunnel~
-   You stand in a small chamber beneath the earth.  The chamber
-closes down to tunnel size to the west as the only obvious exit
-leads away in that direction.  Before heading off that way, you
-decide to look around the cave.  The walls are slightly damp to
-the touch, and the ceiling is very smooth.  Almost right in the
-center of the ceiling, a well rounded hole has been made.
+The Foot Of The Ladder~
+   You stand in a small chamber at the foot of a ladder.  The rungs shine
+with oil, and far above you there is a square of gray.  A low tunnel leads
+west into the old workings.
 ~
 40 9 0 0 0 3
 D3
+A low tunnel.  The number 1 is painted next to it.
 ~
 ~
 0 -1 4063
 D4
+The ladder.  It goes up to the upper tunnels.
 ~
 ~
 0 -1 4020
+E
+number zero wall paint sign~
+   A 0 is painted on the wall.  'OLD WORKINGS', it says under it.  'The
+numbers tell you how far you are from this ladder.  Some of the tunnels only
+go one way.  Count down to come up.  If you are counting UP, stop it.'
+~
 S
 #4065
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the east and north.  To the north,
-you can see the entrance to what looks to be a large and well lit cave.
+Old Workings, Number 4~
+   You stand in a small, damp tunnel just outside the canteen, and you can
+still smell the stew.  Hats have been left here in a pile.  You can go north
+or east.  The tunnel to the east looks as if it goes only one way.
 ~
 40 9 0 0 0 3
 D0
+The miners' canteen, and the fire.
 ~
 ~
 0 -1 4061
 D1
+A low tunnel.  The number 3 is painted next to it.  You will have to drop
+down into it.
 ~
 ~
 0 -1 4066
+E
+number wall paint~
+   A 4 is painted on the wall.  'Mind the drop,' it says.  'And read the
+numbers, I didn't paint them for fun.  - Peg'
+~
+E
+hats hat pile~
+   They are hard hats, forty of them, with a candle on every one.  The
+candles are lit.
+~
 S
 #4066
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the east, south, and north.  To the
-south, the tunnel looks to open up into a cavern.
+Old Workings, Number 3~
+   You stand in a small, damp tunnel where three ways meet.  To the south it
+opens into a very large cave.  You can also go east, or north past a line of
+red paint.
 ~
 40 9 0 0 0 3
 D0
+A low tunnel.  The number 2 is painted next to it, with a skull.  It only
+goes one way.
 ~
 ~
 0 -1 4062
 D1
+A low tunnel.  The number 2 is painted next to it, with a flower.
 ~
 ~
 0 -1 4067
 D2
+A very large cave.  You can hear your own breath in it.
 ~
 ~
 0 -1 4069
+E
+number wall paint line skull flower~
+   A 3 is painted on the wall.  'There are two number 2s,' it says.  'One of
+them is Peg's fault.  TAKE THE FLOWER.'
+~
 S
 #4067
-The Maze~
-   You stand in yet another small and damp tunnel.  The ceiling hangs
-quite low overhead and the passage twists off into darkness.  The only
-exits from here look to be off to the west and north.
+Old Workings, Number 2~
+   You stand in a small, damp tunnel, and somebody has painted flowers all
+over it, blue and yellow and red.  You can go north or west.
 ~
 40 9 0 0 0 3
 D0
+A low tunnel.  The number 1 is painted next to it.  It only goes one way.
 ~
 ~
 0 -1 4063
 D3
+A low tunnel.  The number 3 is painted next to it.
 ~
 ~
 0 -1 4066
+E
+number wall paint flowers flower~
+   A 2 is painted on the wall, in the middle of a sunflower.  The paint is
+still wet, and it comes off blue on your finger.  It has been wet for a
+hundred years.
+~
 S
 #4068
-The Large Cave~
-   You find yourself in what is perhaps the largest cave you
-have ever been in.  It stretches through the darkness to the
-east and south.  The cave is nigh filled with echoes created
-by the sound of your breathing.  Stalactites and stalagmites
-hang down from the ceiling and climb upwards from the ground
-of the cavern respectively.
+The Great Cave~
+   This is the largest cave that you have ever been in.  Stone hangs from the
+roof and grows up from the floor, and some of it has met in the middle and
+stayed together.  Mushrooms grow at your feet.  The cave goes on to the east
+and south.
 ~
 40 9 0 0 0 2
 D1
+The cave goes on, under a hanging bridge.
 ~
 ~
 0 -1 4069
 D2
+The cave goes on.  There is a dark shape there.
 ~
 ~
 0 -1 4070
+E
+stone stones pillar pillars~
+   The dwarves have carved a small bow tie on one pillar and a veil on the
+one beside it.
+~
 S
 #4069
-The Large Cave~
-   You find yourself in what is perhaps the largest cave you
-have ever been in.  It stretches through the darkness to the
-west and south.  The cave is nigh filled with echoes created
-by the sound of your breathing.  Stalactites and stalagmites
-hang down from the ceiling and climb upwards from the ground
-of the cavern respectively.  A narrow tunnel leads away from
-the cave to the north.
+The Great Cave~
+   A rope bridge hangs high above you in the dark of this great cave, and you
+can see it sway, as if people were walking over it.  Mushrooms grow along the
+wall.  The cave goes on to the south and west, and a small tunnel leads
+north.
 ~
 40 9 0 0 0 2
 D0
+A low, damp tunnel.  The number 3 is painted next to it.
 ~
 ~
 0 -1 4066
 D2
+The cave goes on.  A tunnel leads out of it on the far side.
 ~
 ~
 0 -1 4071
 D3
+The cave goes on, among pillars of stone.
 ~
 ~
 0 -1 4068
+E
+bridge rope ropes~
+   It goes from one side of the cave to the other, and both ends of it have
+fallen down.  It stays up anyway.  Nobody has told it.
+~
 S
 #4070
-The Large Cave~
-   You find yourself in what is perhaps the largest cave you
-have ever been in.  It stretches through the darkness to the
-east and north.  The cave is nigh filled with echoes created
-by the sound of your breathing.  Stalactites and stalagmites
-hang down from the ceiling and climb upwards from the ground
-of the cavern respectively.
+The Great Cave~
+   A big digging engine stands in this part of the cave, all wheels and iron
+teeth, with mushrooms growing on the seat.  The cave goes on to the north and
+east.
 ~
 40 9 0 0 0 2
 D0
+The cave goes on, among pillars of stone.
 ~
 ~
 0 -1 4068
 D1
+The cave goes on.  A tunnel leads out of it on the far side.
 ~
 ~
 0 -1 4071
+E
+engine wheels teeth machine seat~
+   The wheels aren't turning.  The dwarves broke it themselves, with hammers,
+on the last day.  It must have taken them hours.  There is chalk on the side:
+'NO DEEPER.'
+~
 S
 #4071
-The Large Cave~
-   You find yourself in what is perhaps the largest cave you
-have ever been in.  It stretches through the darkness to the
-west and south.  The cave is nigh filled with echoes created
-by the sound of your breathing.  Stalactites and stalagmites
-hang down from the ceiling and climb upwards from the ground
-of the cavern respectively.  A narrow tunnel leads away from
-the cave to the east.
+The Great Cave~
+   Every breath that you take in this cave comes back to you from the other
+side.  Something has knocked a rough hole through the eastern wall, and there
+is a tunnel behind it.  Mushrooms grow in the rubble.  The cave goes on to
+the north and west.
 ~
 40 9 0 0 0 2
 D0
+The cave goes on, under a hanging bridge.
 ~
 ~
 0 -1 4069
 D1
+A narrow tunnel, through a hole in the wall.
 ~
 ~
 0 -1 4072
 D3
+The cave goes on.  There is a dark shape there.
 ~
 ~
 0 -1 4070
+E
+hole rubble wall echo~
+   The rubble lies on this side.  Whatever made the hole was coming out.
+~
 S
 #4072
-The Tunnel~
-   You stand in a narrow tunnel.  It makes a turn from east to south
-here as it heads through the rock of the mountain.  The western wall
-of the tunnel looks to have broken through a small, natural crack in
-the rock to lead into what appears to be a fairly large cave.
+The Oldest Tunnel~
+   This narrow tunnel is the oldest part of the mine, and its walls are black
+with the smoke of a thousand years of candles.  It leads east and south, and
+there is a hole in the wall to the west.
 ~
 40 9 0 0 0 3
 D1
+The tunnel ends not far from here.
 ~
 ~
 0 -1 4073
 D2
+The tunnel gets smaller.
 ~
 ~
 0 -1 4074
 D3
+A very large cave.
 ~
 ~
 0 -1 4071
+E
+walls wall smoke candles~
+   People have written in the soot with their fingers.  They are only names
+and dates, and the oldest ones are higher up.  They've been getting shorter,
+it seems, or the floor has been getting tired.
+~
 S
 #4073
-The End Of The Tunnel~
-   The tunnel comes to a sudden halt here.  How very bizarre.  The
-only exit is back to the west, where the tunnel leads back through
-the mountain.  There is absolutely nothing of any interest down at
-the end of this passageway either.  How odd.
+The Bell Room~
+   The tunnel comes to a sudden stop here, in a small round room with a high
+roof.  You would say that there was absolutely nothing in it, if you didn't
+look up.  The only way out is to the west.
 ~
 40 9 0 0 0 3
 D3
+The tunnel leads back through the mountain.
 ~
 ~
 0 -1 4072
+E
+up roof bell~
+   A great bronze bell hangs up there in the dark.  This is the bell for the
+end of the shift.  There is dust on it as thick as a blanket.  A few threads
+hang from the clapper, where the rope used to be.
+~
+E
+rope threads clapper~
+   The rope was cut, up high, with a sharp knife.  It was done on the last
+day.  Whoever did it didn't want the shift to be over.
+~
+E
+nothing wall floor~
+   A line is cut into the wall under the bell: 'WHEN I RING, GO HOME.'
+~
 S
 #4074
-The Hole~
-   You are at a small hole in the floor.  Alas, you can only leave
-north because to leave down into the unknown, you must be able to
-fit through the hole, which is far too small for you!
+The Small Hole~
+   There is a small hole in the floor here with white light coming up through
+it.  It is far too small for you to fit through, although you do try.  The
+tunnel leads back to the north.
 ~
 40 9 0 0 0 3
 D0
+The tunnel gets bigger.
 ~
 ~
 0 -1 4072
 D5
-The small hole in the floor refuses to give up its secrets about
-what can be found below.
+The hole is as wide as your hand.  The light down there is moving.
 ~
 ~
 0 -1 -1
 E
-hole floor~
-   The small hole in the floor refuses to give up its secrets about what can be
-found below.
+hole floor light~
+   You put your eye to it.  A long, long way down, small lights go to and fro
+in rows, and you hear picks, dozens of them, keeping time.  One of the lights
+stops.  It tips back, as if somebody were looking up.  Then it goes on again.
 ~
 S
 #4075
 The Copse Of Trees~
-   Standing in this copse of trees gives you an eerie feeling.  Off to
-the east you can see the plains, and just to the north a strange shadow
-seems to be changing shape constantly and almost seems to beckon you to
-enter it.
+   The trees in this copse all lean away from its northern side.  There is a
+shadow there that belongs to nothing, and it changes its shape when you
+aren't looking.  The plains are to the east.
 ~
 40 0 0 0 0 4
 D0
-There is a strange shadow forming before you.
+The shadow.  It is about the size of a door.
 ~
 ~
 0 -1 2500
 D1
+The plains.
 ~
 ~
 0 -1 4036
+E
+shadow shape door~
+   For a moment it is a tower, tall and thin with one lit window.  A brass
+plate hangs on the nearest tree: 'THE HIGH TOWER OF MAGIC. Students, wipe
+your feet.  Others, are you SURE?'
+~
 S
 #4076
 On A Mountain Trail~
-   You find yourself on a mountain trail twisting down towards a small
-hidden valley located in the shadow of another mountain a short distance
-to the east.  The trail is fairly rough going and looks to dip down into
-the small valley before climbing up the side of the other mountain.  As
-you look at the valley from a closer vantage point, you realize that it
-is much smaller than you had expected, being maybe thirty feet long.  It
-is quite surprising how deceptive distances can be this high up in the
-mountains, isn't it?
+   The trail twists down the far side of the mountain, towards a small valley
+that somebody has tried to hide.  It goes west up to the top and down into
+the valley.
 ~
 40 0 0 0 0 5
 D3
+The top of the mountain.
 ~
 ~
 0 -1 4040
 D5
+A hidden valley, in the shadow of the next mountain.
 ~
 ~
 0 -1 4077
+E
+valley trail~
+   It was hidden with great skill.  Bushes were planted, rocks were moved,
+and then someone put up a railing.
+~
 S
 #4077
 In The Hidden Valley~
-   This valley seems to be a complete waste of a climb down the
-mountainside.  Of course, there is always the carefully hidden
-trail that you just noticed on the eastern side of the valley,
-leading up the eastern mountain that is blocking most of the sky
-from you.
+   You have climbed all the way down to a small, dull valley.  It seems like
+a complete waste of a mountain.  Then you see the signpost.  A trail that was
+trying not to be noticed goes up the mountain to the east, and the way back
+is up.
 ~
 40 0 0 0 0 5
 D1
+A steep trail, nearly hidden by bushes.
 ~
 ~
 0 -1 6400
 D4
+The trail twists back up the mountain.
 ~
 ~
 0 -1 4076
+E
+signpost sign post bushes~
+   The arm that points east says, 'THE TOWER. NO SALESMEN.' On the back is
+written, 'NO LAMPS EITHER. HE MEANS IT.'
+~
 S
 #4078
 In The Hidden Valley~
-   This small valley is hidden away in the shadow of the large
-mountain to the east.  The trail leading up it to the east seems
-to vanish before your eyes, but you are quickly able to find it
-once again.  A trail leads up the mountain to the west as well.
+   This small valley lies in the shadow of the big mountain to the east.  The
+trail that brought you down from there has already gone back to looking like
+bushes.  You can climb up out of the valley to the west, or look for the
+trail again to the east.
 ~
 40 0 0 0 0 5
 D1
+Bushes.  The trail is in there somewhere.
 ~
 ~
 0 -1 6400
 D4
+The trail twists up the mountain.
 ~
 ~
 0 -1 4076
+E
+bushes trail bush~
+   You find it again on the third try.  One of the bushes has a door handle.
+~
 S
 $~

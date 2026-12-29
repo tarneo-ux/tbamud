@@ -1,441 +1,553 @@
 #4100
-The Tunnel~
-   As you continue along this tunnel which heads deeper and deeper into
-the earth, you notice that the tunnel must be a lot steeper than you
-previously expected as there is a small rivulet of water gushing down
-the one side of the tunnel.  The tunnel appears to extend straight to
-the east for quite some distance.
+The Way Down~
+   The tunnel goes down and down, much more steeply than you thought, and a
+wind blows up it from below.  It smells of cold and of nothing else.  The
+tunnel runs east and west.
 ~
 41 13 0 0 0 3
 D1
+The tunnel goes on down.
 ~
 ~
 0 -1 4101
 D3
+You can hear a small spring up there.
 ~
 ~
 0 -1 4052
+E
+wind~
+   You wet a finger and hold it up.  The wind blows for a while, and then it
+is drawn back in again.  And then it blows.
+~
 S
 #4101
-The Long Tunnel~
-   The tunnel seems to be slightly sloped here as it continues in its
-east-west direction.  The tunnel walls are far apart, almost allowing
-for four people to travel abreast with ease.  The walls do not seem to
-be very damp, but there is a small rivulet running along the northern
-wall of the tunnel.
+The Dwarves' Road~
+   Four people could walk side by side in this long tunnel.  The dwarves cut
+wide roads when they expected good news.  Pictures have been carved along the
+walls.  The tunnel runs east and west, and slopes down to the east.
 ~
 41 9 0 0 0 3
 D1
+The long tunnel goes on.
 ~
 ~
 0 -1 4102
 D3
+The tunnel climbs, and there is a draft.
 ~
 ~
 0 -1 4100
+E
+pictures picture carvings walls wall~
+   In the first one a dwarf finds a small bright stone.  In the next,
+everyone is dancing.  In the third they are digging, and in the fourth
+they're digging, and in the fifth.
+~
 S
 #4102
-The Long Tunnel~
-   As you travel along this long tunnel, you begin to wonder just
-how long it is.  The walls are fairly far apart, but you can see
-that they begin to close in rather rapidly to the east.  In fact,
-the manner in which they come together almost reminds you of a
-funnel.
+The Last Picture~
+   The walls draw in towards each other here, and the carvings stop.  One
+last picture has been started, and never finished.  The tunnel runs east and
+west.
 ~
 41 9 0 0 0 3
 D1
+The tunnel is narrower that way.
 ~
 ~
 0 -1 4103
 D3
+The tunnel is wide, and there are carvings on the walls.
 ~
 ~
 0 -1 4101
+E
+picture carving walls wall~
+   It shows a line of dwarves, all looking down at something.  The sculptor
+had carved every face but one.  You think that the last one was his own.
+~
 S
 #4103
-The Long Tunnel~
-   You are standing in a long east-west tunnel.  It is not all that
-wide at this point, perhaps wide enough for two people to stand side
-by side without impeding each other.  Off to the west it appears that
-the tunnel opens up some more while to the east it dives further down
-into the earth, and you can see a small hole about two feet in diameter
-about waist height in the southern wall.
+The Golden Hole~
+   Two people could just pass each other here.  There is a hole in the south
+wall at the height of your waist, and gold light comes out of it.  The tunnel
+gets wider to the west, and to the east it dives down into the earth.
 ~
 41 9 0 0 0 3
 D1
+The tunnel dives down.
 ~
 ~
 0 -1 4104
 D2
+A hole, just big enough to crawl through.  There is a golden light on the
+other side.
 ~
 ~
 0 -1 4106
 D3
+The tunnel gets wider.
 ~
 ~
 0 -1 4102
+E
+hole light gold~
+   The edge of the hole has been worn smooth by a great many knees.  A coin
+is stuck in a crack beside it, where someone was in too much of a hurry to
+dig it out.
+~
 S
 #4104
-The Long Tunnel~
-   You find yourself in a small bulbous cavern ending.  The somewhat
-circular 'room' is about thirty feet in diameter and you can see one
-exit from it; a tunnel leading sharply upwards from the western wall.
-The walls of this cavern are quite indistinct and you cannot see any
-moss or dampness on them whatsoever.
+The Bubble~
+   The tunnel ends in a round cavern like the inside of a bubble.  There
+isn't any moss here, or any damp, or any dust.  Your footsteps don't make a
+sound.  The only way out is to the west.
 ~
 41 9 0 0 0 3
 D3
+The tunnel climbs back up.
 ~
 ~
 0 -1 4103
+E
+walls wall floor bubble~
+   You touch the wall.  Later you find that you have been standing with your
+hand on it for a long time, thinking of nothing.  Your leg has gone to sleep.
+You leave.
+~
 S
 #4105
-The Golden Cave~
-   You are standing in what appears to be the north-east corner of
-this large cavern.  The cave is lit by the eerie, soft, golden light
-which looks to be emanating from the walls themselves.  The cave
-itself is enormous, extending quite a distance to the west and south.
+The Golden Cavern~
+   The walls of this great cavern shine with a soft golden light.  In the
+northeast corner the white has eaten through it in one large patch, and it
+hurts your eyes.  The cavern goes on to the south and west.
 ~
 41 8 0 0 0 1
 D2
+The cavern goes on.  The gold is stronger there.
 ~
 ~
 0 -1 4108
 D3
+The cavern goes on.
 ~
 ~
 0 -1 4106
 E
-light gold golden~
-   It looks good, but as you look closely you notice that it has no value.
+light gold golden walls wall seam~
+   It's gold that isn't gold, soft and warm like the end of a summer day.
+The dwarves called it evening stone.  White threads run all through it, thin
+as hairs, and each one is a little longer than it was when you began to look.
+~
+E
+patch white corner~
+   The rock has gone as clear as glass.  A miner's pick stands in the middle
+of it, buried up to the handle.  Somebody hit the seam here, once, and that
+was enough.
 ~
 S
 #4106
-The Golden Cave~
-   You are standing in what appears to be the north-west corner of
-this large cavern.  The cave is lit by the eerie, soft, golden light
-which looks to be emanating from the walls themselves.  The cave
-itself is enormous, extending quite a distance to the east and south.
-There is a hole in the northern wall, about two feet in diameter.
-All that can be seen through the hole is darkness.
+The Golden Cavern~
+   You stand in an enormous cavern full of golden light, and for a moment you
+forget why you came.  There is a hole in the north wall.  The cavern goes on
+to the east and south.
 ~
 41 8 0 0 0 1
 D0
+There is a hole in the northern wall, about two feet across.
 ~
 ~
 0 -1 4103
 D1
+The cavern goes on.  There is a white glare in the corner.
 ~
 ~
 0 -1 4105
 D2
+The cavern goes on.  Somebody has set up a desk farther along.
 ~
 ~
 0 -1 4109
 E
-light gold golden~
-   It looks good, but as you look closely you notice that it has no value.
+light gold golden walls wall seam~
+   It's gold that isn't gold, soft and warm like the end of a summer day.
+The dwarves called it evening stone.  White threads run all through it, thin
+as hairs, and each one is a little longer than it was when you began to look.
+~
+E
+sign note warning~
+   A neat card is pinned up by the hole: 'RESEARCH IN PROGRESS. The mage is
+level thirteen, and he has not had his tea.  Do not disturb.'
 ~
 S
 #4107
-The Passage~
-   You are standing at the elbow turn of a small passageway.  It turns
-quite sharply to the south and west.  To the south, it appears that the
-passage continues, but to the west you can see what almost appears to
-be a golden light.
+The Blanket Corner~
+   This small passage turns a sharp corner.  Someone has hung a blanket
+across the western side to shut out the golden light, and a warrior's boots
+stand next to it.  The passage goes south, and the light is to the west.
 ~
 41 9 0 0 0 3
 D2
+The passage goes on.
 ~
 ~
 0 -1 4113
 D3
+Golden light shines around the edges of the blanket.
 ~
 ~
 0 -1 4108
+E
+blanket boots~
+   A note is pinned to the blanket: 'Keep SHUT. You know what happened to
+Harl.'  Next to it is a drawing of a man who is sitting down and smiling.
+~
 S
 #4108
-The Golden Cave~
-   You are standing in what appears to be the south-east corner of
-this large cavern.  The cave is lit by the eerie, soft, golden light
-which looks to be emanating from the walls themselves.  The cave
-itself is enormous, extending quite a distance to the west and north.
-A crack in the wall to the east appears to lead into a passageway of
-sorts.
+The Golden Cavern~
+   The golden light is at its best in this part of the cavern, warm and deep
+like honey.  A man sits against the wall, smiling, with an empty cup in his
+hand.  The cavern goes on to the north and west, and a passage leads east.
 ~
 41 8 0 0 0 1
 D0
+The cavern goes on.  There is a white glare in the corner.
 ~
 ~
 0 -1 4105
 D1
+A blanket hangs over the way into a small passage.
 ~
 ~
 0 -1 4107
 D3
+The cavern goes on.
 ~
 ~
 0 -1 4109
 E
-light gold golden~
-   It looks good, but as you look closely you notice that it has no value.
+light gold golden walls wall seam~
+   It's gold that isn't gold, soft and warm like the end of a summer day.
+The dwarves called it evening stone.  White threads run all through it, thin
+as hairs, and each one is a little longer than it was when you began to look.
+~
+E
+man harl cup~
+   This is Harl.  He sat down to rest his feet, and that was in the spring.
+He is alive, and he is quite happy, and his beard has grown into the wall.
+'Just a minute,' he says.
 ~
 S
 #4109
-The Golden Cave~
-   You are standing in what appears to be the middle of the western
-wall of this large cavern.  The cave is lit by the eerie, soft, golden
-light which looks to be emanating from the walls themselves.  The cave
-itself is enormous, extending quite a distance to the east, south,
-and north.
+The Golden Cavern~
+   Row upon row of small lamps stand on the floor here, along the western
+side of the golden cavern.  They are empty and dark.  As you watch, one of
+them fills up with white, slowly, from the bottom, like a glass under a tap.
+The cavern goes on to the north, east and south.
 ~
 41 8 0 0 0 1
 D0
+The cavern goes on.
 ~
 ~
 0 -1 4106
 D1
+The cavern goes on.  The gold is stronger there.
 ~
 ~
 0 -1 4108
 D2
+The cavern goes on.  There is a desk, and somebody at it.
 ~
 ~
 0 -1 4114
 E
-light gold golden~
-   It looks good, but as you look closely you notice that it has no value.
+light gold golden walls wall seam~
+   It's gold that isn't gold, soft and warm like the end of a summer day.
+The dwarves called it evening stone.  White threads run all through it, thin
+as hairs, and each one is a little longer than it was when you began to look.
+~
+E
+lamps lamp glass row rows~
+   Nobody blows the glass, and nobody pours the light.  When a lamp is full
+it isn't there any more, and an empty one stands in its place.  You look at
+your feet, and you are standing in the only gap.
 ~
 S
 #4110
-The Hole~
-   You find yourself standing in a small alcove as the tunnel comes to
-a somewhat sudden end.  Looking about you suddenly notice a rather big
-hole in the floor of the tunnel.  In fact, it seems that another step
-forward and you would have fallen into it.
-   The tunnel itself leads to the west, and looking down into the hole
-in the floor reveals little beyond the fact that it seems to be very
-deep and very dark.  There is a very strange smell emanating from the
-hole, it almost smells like something down there is rotting.
+The King's Rope~
+   The tunnel stops at the edge of a big hole.  One more step, and you would
+have been in it.  It is very deep, a smell of something rotten comes up from
+it, and there is one speck of white at the bottom.  The tunnel leads back to
+the west.
 ~
 41 13 0 0 0 3
 D3
+The tunnel, with orange moss on the walls.
 ~
 ~
 0 -1 4111
 D5
-Before you head down, you drop a rock to see how deep the hole is...
-After about five minutes, it still hasn't hit bottom.  Thus, for
-reasons of sanity, you decide not to go this way.
+It goes straight down.  For reasons of sanity, you decide not to.
 ~
 ~
 0 -1 -1
 E
-hole floor~
-   Before you head down, you drop a rock to see how deep the hole is...  After
-about five minutes, it still hasn't hit bottom.  Thus, for reasons of sanity,
-you decide not to go this way.
+hole floor smell speck~
+   You drop in a pebble and count.  You stop counting at sixty.  After that,
+somebody throws it back.
+~
+E
+glove message paper king rope~
+   A rope has been tied to an iron pin here, and it hangs down into the dark.
+A dwarf's glove lies beside it, worked with gold, with a paper tucked into
+it: 'To my son.  I have found out who opened our mine, and it was nobody.
+The same light is under our own hall.  I am going down to see how far it
+reaches.  Do not wait for me.  Go home, and stop them digging.'
 ~
 S
 #4111
-The Tunnel~
-   The walls of this small tunnel are almost completely covered in a
-strange orange moss that flakes off to the touch.  The tunnel leads
-in an east-west direction and the air within is very damp and very
-stagnant.  There is no detectable breeze at all but a strange smell
-emanates from the east.  There is a small, almost unnoticed hole in
-the southern wall.
+The Orange Tunnel~
+   Orange moss covers the walls of this tunnel, and it comes off on
+everything.  The dry skins of very big snakes hang from the props like
+washing.  The tunnel runs east and west, and a narrow crawlway leads south.
 ~
 41 9 0 0 0 3
 D1
+The tunnel ends not far from here.
 ~
 ~
 0 -1 4110
 D2
-The hole looks very small.  You will probably have to crawl through
-it.
+A very narrow crawlway.
 ~
 ~
 0 -1 4126
 D3
+The tunnel gets wider.
 ~
 ~
 0 -1 4112
 E
 moss walls wall~
-   The moss on the walls is orange.  When you touch it, it feels very scrubby
-and flakes off to the touch leaving a slight orange tinge on your fingertips.
+   It flakes off at a touch and leaves your fingertips orange.  It's the only
+thing down here that has died and fallen off as it should, and you feel
+friendly towards it.
+~
+E
+skins skin snake snakes~
+   The newest of them is still warm.
 ~
 S
 #4112
-The Tunnel~
-   The tunnel in which you currently stand is fairly wide (very wide
-relative to almost all the other tunnels around here it seems) and
-yet the air is quite damp.  The walls have a thin coating of moisture
-upon them which looks and feels somewhat oiley.  The tunnel leads in
-an east-west direction.
+The Rainbow Tunnel~
+   The wet walls of this wide tunnel shine with all the colors of a soap
+bubble.  The tunnel runs east and west.
 ~
 41 9 0 0 0 3
 D1
+The tunnel narrows, and the walls turn orange.
 ~
 ~
 0 -1 4111
 D3
+The tunnel meets a passage.
 ~
 ~
 0 -1 4113
 E
-wall walls moisture coat coating~
-   The coating of moisture on the walls has strange little patterns of color
-weaving through it, almost as if someone had spilled oil on a horizontal water
-surface.
+wall walls moisture coat coating colors~
+   It looks as if someone had spilled oil on water.  You can see your face in
+it, a little older on one side than on the other.
 ~
 S
 #4113
-The Passage~
-   This north-south passageway looks to be a natural creation, except
-that the walls looks to have been roughly hewn in order to smooth them
-a somewhat to make passage easier.  The walls still meander as the
-passage makes its way deeper into the bowels of the earth.  A bizarre
-shadow in the eastern wall leads you to suspect that a small passage
-meets the tunnel there.
+The Dartboard Passage~
+   The people who use this passage have smoothed the walls so that crates
+won't catch on them.  A dartboard hangs here, with an elf on it, a dwarf on
+it and a tax collector on it.  The passage runs north and south, and a wide
+tunnel leads east.
 ~
 41 9 0 0 0 3
 D0
+The passage turns a corner.
 ~
 ~
 0 -1 4107
 D1
+A wide tunnel.  The walls shine.
 ~
 ~
 0 -1 4112
 D2
+The passage goes on.
 ~
 ~
 0 -1 4116
+E
+dartboard board elf dwarf darts~
+   The tax collector has the most holes.
+~
 S
 #4114
-The Golden Cave~
-   You are standing in what appears to be the south-west corner of
-this large cavern.  The cave is lit by the eerie, soft, golden light
-which looks to be emanating from the walls themselves.  The cave
-itself is enormous, extending quite a distance to the north and a
-strange shadow formation seems to indicate a passage entrance to the
-west.
+The Mage's Corner~
+   A desk, a lamp and a tall stack of notebooks stand in this corner of the
+golden cavern, with a tea towel hung up to dry.  The lamp is an oil lamp.
+The cavern goes on to the north, and there is a dark passage to the west.
 ~
 41 8 0 0 0 1
 D0
+The cavern goes on.  The floor is covered with small lamps.
 ~
 ~
 0 -1 4109
 D3
+A dark passage.
 ~
 ~
 0 -1 4115
 E
-light gold golden~
-   It looks good, but as you look closely you notice that it has no value.
+light gold golden walls wall seam~
+   It's gold that isn't gold, soft and warm like the end of a summer day.
+The dwarves called it evening stone.  White threads run all through it, thin
+as hairs, and each one is a little longer than it was when you began to look.
+~
+E
+letters letter desk notebooks notebook books~
+   You read the letter on top.  'To the Masters of the High Tower.  I ask
+again for your help.  I told Elstar what is down here, and he thanked me and
+ordered a hundred lamps.  It is not a who.  It is a WORK, and it is not
+finished, and it does not know how to stop.  Did we do this?  Please look in
+the cellar.'  It has been sent back unopened.
+~
+E
+crack wall south~
+   There is a door shape in the south wall, but it has no handle on this
+side.
 ~
 S
 #4115
-The Dark Passage~
-   You find yourself in a small passage ending.  It is quite dark in here.
-As you look about the damp walls, you notice that the passageway almost
-appears to curve upwards towards the ceiling.  Looking up, you notice that
-there is a small hole, just large enough to pass through.  Looking closely
-at the curved part of the wall, it appears that someone (or something) has
-carved small handholds into the wall to ease passage upwards.  The tunnel
-itself leads off to the east.
+The Climb~
+   You are in the dark end of a small passage.  Handholds have been cut into
+the wall, and they curve up to a hole in the ceiling that is just big enough
+for you.  The passage leads east towards a golden light.
 ~
 41 9 0 0 0 3
 D1
+A golden light.
 ~
 ~
 0 -1 4114
 D4
+Handholds lead up through a hole.
 ~
 ~
 0 -1 4021
+E
+handholds wall hole ceiling~
+   They were cut from below, by somebody climbing.  Each one is a bit rougher
+than the last.  The highest one was made with fingernails.
+~
 S
 #4116
-The Passage~
-   You find yourself in quite an ordinary passageway which leads north
-and south.  It looks to be wide enough for two people to walk side by
-side with plenty of room.  The passage appears to be almost rectangular
-in form.  Far off to the south you can see the pinpoint of a light.
+The Ordinary Passage~
+   This passage is so ordinary that it is almost suspicious.  It is neat,
+square and dry, and two people could walk through it side by side.  The
+passage runs north and south, and there is a point of light far off to the
+south.
 ~
 41 9 0 0 0 3
 D0
+The passage goes on.  You can hear the thud of darts.
 ~
 ~
 0 -1 4113
 D2
+The passage goes on, towards the light.
 ~
 ~
 0 -1 4120
 E
-light~
-   Well, you can't see where it comes from...
+light point~
+   Well, you can't see where it comes from.  It is yellow, at least, and
+that's something.  You had begun to miss yellow.
 ~
 S
 #4117
 The Secret Tunnel~
-   You are currently standing in a narrow passageway that does not seem
-to have been heavily visited at any time.  It leads northwards towards
-a lit room and south towards what appears to be a chamber.
+   Nobody has used this narrow passage for a long time.  Cobwebs hang across
+it, and you can see that you're the first to break them.  The passage runs
+south to a chamber.  To the north is a lit room, behind a door that only
+opens from this side.
 ~
 41 9 0 0 0 3
 D0
+A door.  Golden light shines underneath it.  It will shut behind you.
 ~
 ~
 0 -1 4114
 D2
+A small, round chamber.
 ~
 ~
 0 -1 4122
+E
+cobwebs web webs door~
+   The spider sits in the middle of the last one and watches you ruin it.
+She sighs, and starts over.  She looks as if she likes the work.
+~
 S
 #4118
-The Cave~
-   This rather large cave is surprisingly very well lit.  There are
-about twenty torches spread about the room set in sconces which hang
-several feet above your head.  The dancing shadows created by the
-flickering flames catch your eyes for a few minutes and threaten to
-hold you entranced.
-   Looking about the cave, it appears to continue to the west and
-south.  In the north wall a strange vertical crack looks as if it may
-lead somewhere.
+The Lamp Sellers' Camp~
+   Twenty torches light up this large cave.  Bedrolls lie against the walls,
+and washing hangs between them.  The camp goes on to the south and west, and
+there is a narrow crack in the north wall.
 ~
 41 8 0 0 0 1
 D0
-It looks like quite the tight fit.
+A crack in the wall, just wide enough for you.
 ~
 ~
 0 -1 4126
 D2
+The camp goes on.  There is a table there.
 ~
 ~
 0 -1 4123
 D3
+The camp goes on.
 ~
 ~
 0 -1 4119
+E
+torches torch sconces flames~
+   They are real torches, twenty of them, smoky and hot and badly made.
+Somebody walks around all night putting in new ones.  The thieves sell the
+white lamps by the wagonload, and they won't have a single one in the room
+where they sleep.
+~
+E
+bedrolls bedroll washing~
+   Each bedroll has a rope tied to it, and the other end is tied to a ring in
+the wall.  'So nobody goes for a walk at night,' says a note.  'We've lost
+four.'
+~
 S
 #4119
-The Cave~
-   This rather large cave is surprisingly very well lit.  There are
-about twenty torches spread about the room set in sconces which hang
-several feet above your head.  The dancing shadows created by the
-flickering flames catch your eyes for a few minutes and threaten to
-hold you entranced.
-   Looking about the cave, it appears to continue to the east and
+The Lamp Sellers' Camp~
+   Crates are stacked up to the ceiling in this part of the torchlit cave,
+with their stamps turned to the wall.  The camp goes on to the east and
 south.
 ~
 41 8 0 0 0 1
 D1
+The camp goes on, among some bedrolls.
 ~
 ~
 0 -1 4118
 D2
+The camp goes on.
 ~
 ~
 0 -1 4124
@@ -444,37 +556,53 @@ The rock wall to the west looks odd for some strange reason.
 ~
 wall rock~
 1 -1 4121
+E
+torches torch sconces flames~
+   They are real torches, twenty of them, smoky and hot and badly made.
+Somebody walks around all night putting in new ones.  The thieves sell the
+white lamps by the wagonload, and they won't have a single one in the room
+where they sleep.
+~
+E
+crates crate stamps stamp~
+   One of them has been turned around, and somebody has drawn an open eye
+over the closed one.  The next day it was closed again.  He has written down
+the dates.  He did it eleven times.
+~
+E
+wall rock west~
+   One part of the rock wall to the west has no soot on it.  It looks odd, as
+if it could be opened.
+~
 S
 #4120
-The Passage~
-   You stand in a fairly normal passage, slightly wider than is
-necessary for one person, but not quite wide enough for two.  The
-ceiling dips here rather surprisingly, or wait, is that because the
-floor climbs upwards toward it?  The tunnel seems to narrow slightly
-more as you look to the south, and widens up somewhat as you look
-northward.  The light to the south continues to flicker.
+The Duck Passage~
+   The ceiling dips in the middle of this passage, and somebody has painted
+'DUCK' on it.  Below that is a very good picture of a duck.  The passage runs
+north and south.
 ~
 41 9 0 0 0 3
 D0
+The passage goes on.  It looks very ordinary.
 ~
 ~
 0 -1 4116
 D2
+The passage ends in torchlight.
 ~
 ~
 0 -1 4125
 E
-light~
-   It nearly is enough to light the passage.
+light duck picture ceiling~
+   The torchlight from the south is nearly enough to see by.  The duck has a
+dent in the middle of its forehead, and so will you.
 ~
 S
 #4121
 The Secret Tunnel~
-   You stand in a very unnatural hallway, about ten feet across and
-about ten or twelve feet up.  The passageway funnels down towards
-the west where it leads to a doorway that looks to be about five feet
-across.  The east end of the tunnel comes to a sudden end at a very
-smooth rock wall.
+   This hallway is much too tall and much too smooth, and nobody with a pick
+ever made it.  Large boot prints cross the floor.  It gets narrower to the
+west and leads to a doorway, and to the east it ends at a flat rock wall.
 ~
 41 9 0 0 0 3
 D1
@@ -483,6 +611,7 @@ The rock wall to the east looks like it might be able to be moved.
 wall rock~
 1 -1 4119
 D3
+A doorway, five feet wide.  You can hear something big breathing.
 ~
 ~
 0 -1 4122
@@ -490,106 +619,152 @@ E
 wall rock~
    The rock wall to the east looks like it might be able to be moved.
 ~
+E
+prints print boot floor scratches~
+   They aren't boot prints.  Those are bare feet.  The scratches next to them
+are a message from a thief: 'TROLL. LEVEL TWELVE. TURN ROUND.'
+~
 S
 #4122
 The Secret Chamber~
-   You stand in a small chamber that you never would have thought
-could exist.  This small, almost perfectly round cave does not
-appear to be a natural formation at all, since the walls are far
-too smooth and the doorways to the north and east are both almost
-exactly five feet wide and eleven feet tall.
+   This chamber is perfectly round, and the light lies on the walls like the
+skin on a cup of milk.  A nest of blankets, bones and broken crates fills
+most of the floor.  There is a tall doorway to the east and another to the
+north.
 ~
 41 9 0 0 0 3
 D0
+A narrow passage, full of cobwebs.
 ~
 ~
 0 -1 4117
 D1
+A tall, smooth hallway.
 ~
 ~
 0 -1 4121
+E
+nest blankets bones crates~
+   The troll came here to eat the thieves, and found the lamps.  It has built
+its nest around one of them, and it has pulled out all its own claws to stop
+itself from scratching at the glass.
+~
+E
+walls wall chamber~
+   It is the shape of a bell, you think, seen from the inside.
+~
 S
 #4123
-The Cave~
-   This rather large cave is surprisingly very well lit.  There are
-about twenty torches spread about the room set in sconces which hang
-several feet above your head.  The dancing shadows created by the
-flickering flames catch your eyes for a few minutes and threaten to
-hold you entranced.
-   Looking about the cave, it appears to continue to the west and
-north.
+The Lamp Sellers' Camp~
+   A long table takes up this corner of the torchlit cave, with ledgers, cold
+sausages and a game of cards on it.  The camp goes on to the north and west.
 ~
 41 8 0 0 0 1
 D0
+The camp goes on, among some bedrolls.
 ~
 ~
 0 -1 4118
 D3
+The camp goes on, towards the way out.
 ~
 ~
 0 -1 4124
+E
+torches torch sconces flames~
+   They are real torches, twenty of them, smoky and hot and badly made.
+Somebody walks around all night putting in new ones.  The thieves sell the
+white lamps by the wagonload, and they won't have a single one in the room
+where they sleep.
+~
+E
+ledger ledgers book cards sausages~
+   'Monday, 60 lamps at the gate.  Tuesday, 60 lamps.  Wednesday, sat up to
+see who brings them.  Thursday, 60 lamps.  Who sat up on Wednesday?  We used
+to be eleven.'
+~
 S
 #4124
-The Cave~
-   This rather large cave is surprisingly very well lit.  There are
-about twenty torches spread about the room set in sconces which hang
-several feet above your head.  The dancing shadows created by the
-flickering flames catch your eyes for a few minutes and threaten to
-hold you entranced.
-   Looking about the cave, it appears to continue to the east and
-north.  There is a passageway leading out of the western wall of the
-cave which looks to turn northwards.
+The Lamp Sellers' Camp~
+   Swords and helmets lie around a whetstone in this part of the torchlit
+cave.  The people here are well armed, and all of them sit with their backs
+to the wall.  The camp goes on to the north and east, and a passage leads out
+to the west.
 ~
 41 8 0 0 0 1
 D0
+The camp goes on.  There are crates there.
 ~
 ~
 0 -1 4119
 D1
+The camp goes on.  There is a table there.
 ~
 ~
 0 -1 4123
 D3
+The end of a narrow passage.
 ~
 ~
 0 -1 4125
+E
+torches torch sconces flames~
+   They are real torches, twenty of them, smoky and hot and badly made.
+Somebody walks around all night putting in new ones.  The thieves sell the
+white lamps by the wagonload, and they won't have a single one in the room
+where they sleep.
+~
+E
+whetstone swords helmets sword helmet~
+   A sign says, 'WE ARE NOT AFRAID OF THE DARK.' Someone has added, 'we miss
+it'.
+~
 S
 #4125
-The Passage~
-   You are at the end of a narrow passage which leads away from
-here to the north.  The southern wall is bare and almost seems to
-dance with the shadows created by the flickering light emanating
-from the cave to the east.
+The Dancing Shadows~
+   The passage ends here, and the shadows from the torches dance on the bare
+south wall.  Someone has drawn around them with charcoal, again and again, to
+see if they were moving properly.  The passage leads north, and there is a
+torchlit cave to the east.
 ~
 41 8 0 0 0 3
 D0
+The passage goes on.
 ~
 ~
 0 -1 4120
 D1
+A cave full of torchlight.
 ~
 ~
 0 -1 4124
+E
+shadows shadow charcoal wall~
+   There are twenty drawings, and all of them are different.  'Good', says a
+small note under the last one.  You can almost feel how glad he was.
+~
 S
 #4126
 The Crawlway~
-   You are in a very narrow crawlway.  To back out of it, you would have
-to move carefully in order to not catch anything on the jutting rocks of
-the ceiling and walls.  The diameter of the crawlway is about two feet,
-and is a rather tight squeeze.  You'd better hope that there aren't any
-worms or similar creatures down this way since it might be difficult to
-defend yourself in here.
+   You have to go on your stomach here, with rock over you and rock under
+you, and small sharp stones finding every soft part in between.  The crawlway
+leads north and south.
 ~
 41 877 0 0 0 5
 D0
-You can see a small hole marking the north exit of the crawlway.
+The crawlway opens into a tunnel with orange walls.
 ~
 ~
 0 -1 4111
 D2
-You can see the light emanating from the southern exit of the crawlway.
+There is torchlight at the end of the crawlway.
 ~
 ~
 0 -1 4118
+E
+rock rocks stones ceiling~
+   A bit of paper is jammed into a crack, right in front of your nose: 'IF
+YOU CAN READ THIS, BREATHE OUT.'
+~
 S
 $~

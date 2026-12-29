@@ -1,13 +1,11 @@
 #4000
 snake large~
 the snake~
-A large dreadful snake is at your feet, hissing at you.
+A large, dreadful snake is at your feet, hissing at you.
 ~
-   This heavy-bodied snake is about 5 feet long.  It is gray with black
-crossbands that are chevron-shaped.  These rattlesnakes are generally passive if
-not disturbed or pestered in some way.  When a rattlesnake is encountered, the
-safest reaction is to back away -- it will not try to attack you if you leave it
-alone.
+   It is as thick as your arm, gray with black bands, and it shakes its
+rattle at you.  It came for the bodies and stayed for the warm patch of sun.
+Leave it alone and it will leave you alone.
 ~
 10 0 0 0 16 0 0 0 -200 E
 11 17 3 2d2+132 1d2+1
@@ -21,8 +19,8 @@ snake green~
 the green snake~
 A small green snake is here, and it doesn't look too friendly...
 ~
-   It looks harmless.  It appears to be a slender garter snake.  It is about 2
-feet long and starts slithering away as you approach.
+   It is two feet long and very slim, and it wears an expression of deep
+offense.  Somebody has been tying knots in it.
 ~
 10 0 0 0 0 0 0 0 -100 E
 7 18 5 1d1+70 1d2+1
@@ -33,9 +31,10 @@ T 4000
 #4002
 centipede~
 the centipede~
-A small centipede is here, making its way across the floor.
+A small centipede is here, putting on its boots, you could swear.
 ~
-   It looks completely harmless.
+   It looks completely harmless.  It has a long way to go, and it is doing it
+one leg at a time.
 ~
 10 0 0 0 0 0 0 0 100 E
 3 19 8 0d0+30 1d2+0
@@ -45,21 +44,26 @@ E
 #4003
 kobold~
 the kobold~
-An ugly kobold is here, searching for dinner.
+An ugly kobold is here, collecting things.
 ~
-   It looks ugly.
+   It has a sack full of old buttons, bent nails and one left glove.  It
+keeps the upper tunnels very tidy.  You are not in the right place, and it
+means to put you on a pile.
 ~
 76 0 0 0 0 0 0 0 -100 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 0
 E
+T 4001
 #4004
 orc~
 the orc~
-The orc walks around, looking for someone to kill.
+An orc walks around here, looking for someone to kill.
 ~
-   You notice an evil look in its eyes...
+   He got out of the valley before the wall of light went up, and he left
+people behind in it.  He has been angry ever since, and he isn't particular
+about whom he shows it to.
 ~
 108 0 0 0 0 0 0 0 -400 E
 5 19 7 1d1+50 1d2+0
@@ -71,7 +75,8 @@ orc large~
 the orc~
 A large orc is here, looking really mean.
 ~
-   He looks dreadful.
+   He has made himself king of the pump tunnel, and he wears a ring to prove
+it.  Nobody has come to argue.  He would like somebody to.
 ~
 76 0 0 0 0 0 0 0 -500 E
 7 18 5 1d1+70 1d2+1
@@ -81,9 +86,11 @@ E
 #4050
 warrior~
 the warrior~
-A tall warrior is here.  He has more scars than anyone you have ever seen.
+A tall warrior is here. He has more scars than anyone you have ever seen.
 ~
-   He seems to be a strong, brainless fighter.
+   He came down here to guard the lamps, a long time ago, and he won every
+fight.  After a while he didn't stop between them.  His eyes are open very
+wide.  'NEXT,' he says.
 ~
 110 0 0 0 0 0 0 0 -300 E
 12 16 2 2d2+144 2d2+2
@@ -94,35 +101,38 @@ E
 #4051
 warrior~
 the warrior~
-A tall warrior is here.
+A tall warrior is here, guarding something that he won't look at.
 ~
-   He seems to know his way with weapons.
+   He knows his way with weapons.  The lamp sellers pay him well.  He keeps a
+plain candle in his belt, and he touches it now and then for luck.
 ~
 108 0 0 0 0 0 0 0 -400 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 4002
 #4052
 hobgoblin~
 the hobgoblin~
-A small hobgoblin stands here.
+A small hobgoblin stands here, holding a map upside down.
 ~
-   The hobgoblin looks quite lost.
+   All the goblins moved up to the forest last autumn.  He went back for his
+hat.  He has been trying to find the way out ever since.
 ~
 76 0 0 0 0 0 0 0 -300 E
 6 18 6 1d1+60 1d2+1
 60 3600
 8 8 1
 E
+T 4003
 #4053
 snake~
 the snake~
-A brown snake watches you.
+A brown snake watches you from the rubble.
 ~
-   The snake looks quite mean.  It stretches about 4 feet long.  The color
-pattern is variable, but the back is drab brown.  The snake stands its ground
-and hisses at you.
+   It is four feet long and the color of old rope, which is how it has caught
+so many people.  It hisses, and it doesn't back away.
 ~
 10 0 0 0 0 0 0 0 -600 E
 10 17 4 2d2+120 1d2+1
@@ -136,7 +146,8 @@ centipede~
 the centipede~
 A white centipede is here.
 ~
-   The centipede doesn't really seem to notice you.
+   It has lived in the dark for so long that it has lost its color and its
+eyes.  It walks along with the numbers on the wall, and it's never lost.
 ~
 10 0 0 0 0 0 0 0 -100 E
 5 19 7 1d1+50 1d2+0
@@ -146,9 +157,10 @@ E
 #4055
 hobgoblin~
 the hobgoblin~
-A large hobgoblin is here.
+A large hobgoblin is here, with a purple mustache.
 ~
-   The hobgoblin looks quite dangerous.
+   He looks quite dangerous.  He has found the miners' medicine chest, and he
+has been working his way through it by color.
 ~
 76 0 0 0 0 0 0 0 -500 E
 10 17 4 2d2+120 1d2+1
@@ -156,12 +168,14 @@ A large hobgoblin is here.
 8 8 1
 WeaponReduction: 15
 E
+T 4005
 #4056
 orc~
 the orc~
 An orc is here, looking for something (or perhaps someone?) to eat.
 ~
-   Well, he doesn't seem to be friendly.
+   He has tried the stew in the canteen.  He ate forty bowls of it, and he is
+exactly as hungry as before.  He is hoping that you are different.
 ~
 108 0 0 0 0 0 0 0 -800 E
 8 18 5 1d1+80 1d2+1
@@ -173,7 +187,8 @@ lion mountain~
 the mountain lion~
 A mountain lion is here, growling at you viciously.
 ~
-   The lion looks very nasty with huge claws and big teeth.
+   It has huge claws, big teeth and beautiful yellow fur.  It thinks of this
+mountain as its own, and of you as lunch that has walked up by itself.
 ~
 104 0 0 0 0 0 0 0 -100 E
 5 19 7 1d1+50 1d2+0
@@ -185,8 +200,8 @@ giant hill~
 the hill giant~
 A hill giant is here, tossing some rocks around.
 ~
-   The hill giant looks like he's about 9 feet tall.  By his actions you quickly
-come to the conclusion that he isn't very intelligent.
+   He is nine feet tall, and he isn't very clever, and he is so bored that he
+could cry.  'CATCH,' he says hopefully.  Nobody ever has.
 ~
 65608 0 0 0 0 0 0 0 0 E
 13 16 2 2d2+156 2d2+2
@@ -194,4 +209,5 @@ come to the conclusion that he isn't very intelligent.
 8 8 1
 WeaponReduction: 15
 E
+T 4004
 $

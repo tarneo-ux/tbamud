@@ -8,8 +8,9 @@ A black demon blade is here.~
 8 1000 80 0
 E
 blade black demon~
-   You'll become as evil as the weapon, if you use it as you sense the forces of
-evil controlling the weapon...
+   The blade is so black that it looks like a hole in the air.  White light
+goes into it and doesn't come out.  You can feel it thinking, and it is
+thinking about you.
 ~
 #4101
 gloves swordmans~
@@ -20,8 +21,9 @@ A pair of finely crafted gloves are lying on the ground here.~
 0 0 0 0
 1 350 80 0
 E
-gloves swordsmans~
-   They look like the right kind of equipment to use when fighting.
+gloves swordmans~
+   They are made of soft, strong leather, and they have been looked after.
+'A SWORDSMAN IS ONLY AS GOOD AS HIS GRIP' is stitched along the cuffs.
 ~
 A
 18 2
@@ -37,7 +39,8 @@ A scroll which reads 'ysafg', it looks very fragile and quite old.~
 1 150 10 0
 E
 scroll ysafg~
-   It looks informative.
+   It's a page from the mage's notes.  It looks informative, and 'ysafg' is
+how he writes when he is very tired.
 ~
 #4103
 slime mould green~
@@ -48,8 +51,9 @@ A green slime mould is here.  Stinks like you wouldn't believe!~
 24 0 0 0
 1 20 8 0
 E
-smile mould~
-   It wasn't meant to be food -- at least, certainly not for humans.
+slime mould green~
+   It wasn't meant to be food -- at least, certainly not for humans.  It
+wobbles when you speak to it.
 ~
 #4104
 slime mould green~
@@ -60,7 +64,8 @@ A green slime mould is here.  Stinks like you wouldn't believe!~
 24 0 0 1
 1 20 8 0
 E
-smile mould~
-   It wasn't meant to be food -- at least, certainly not for humans.
+slime mould green~
+   It wasn't meant to be food -- at least, certainly not for humans.  This
+one is a slightly different green.
 ~
 $~
