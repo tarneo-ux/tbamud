@@ -1,35 +1,42 @@
 #3100
 The Northwest End Of The Concourse~
-   You are at the concourse, the city wall is just west.  A small promenade
-goes east, and the bridge is just north of here.  The concourse continues
-south along the city wall.
+   The Concourse starts here at the foot of the bridge, where the western
+city wall comes down to the river.  Old men fish over the railing and
+complain about the fish.  The promenade runs east along the bank, the
+Concourse goes south along the wall, and the bridge is to the north.
 ~
 31 0 0 0 0 1
 D0
-You see the Bridge.
+The stone bridge over the river.
 ~
 ~
 0 -1 3051
 D1
-You see the promenade.
+The promenade, with its white benches.
 ~
 ~
 0 -1 3101
 D2
-The promenade continues far south.
+The Concourse follows the city wall.
 ~
 ~
 0 -1 3127
+E
+men fish railing~
+   'Used to be you caught a fish and that was the end of it,' says one of
+them.  The bucket at his feet splashes.
+~
 S
 #3101
 The Promenade~
-   The river gently flows westwards just north of here.  The promenade
-continues further east and to the west you see the city wall.  Park Road
-leads south from here.
+   Lime trees shade this end of the promenade, and the river slides by to the
+north without any hurry.  Couples walk here in the evening and pretend to
+look at the water.  The promenade goes on to the east, Park Road leads south,
+and the Concourse is to the west.
 ~
 31 0 0 0 0 1
 D1
-The promenade continues.
+The promenade follows the river.
 ~
 ~
 0 -1 3102
@@ -39,72 +46,79 @@ Park Road leads south.
 ~
 0 -1 3131
 D3
-You see the Concourse.
+The Concourse, under the city wall.
 ~
 ~
 0 -1 3100
 S
 #3102
 The Promenade~
-   The river gently flows westwards just north of here.  The promenade
-continues both east and west.  South of here you see the entrance to
-the park, and a small building seems to be just west of the entrance.
+   Children chase each other around the benches here, and nurses call after
+them in tired voices.  The gate of the park is to the south, with a small
+building beside it that smells of coffee and cake.  The promenade runs east
+and west along the river.
 ~
 31 0 0 0 0 1
 D1
-You see the promenade.
+The promenade follows the river.
 ~
 ~
 0 -1 3103
 D2
-You see the park entrance.
+The park entrance.
 ~
 ~
 0 -1 3105
 D3
-You see the promenade.
+The promenade follows the river.
 ~
 ~
 0 -1 3101
 S
 #3103
 The Promenade~
-   The river gently flows westwards just north of here.  The promenade
-continues both east and west.  A small path leads south.  Looking across
-the river you see the levee.
+   The river is wide and slow here, and you can see the levee on the other
+side with its ropes and gulls.  At dusk people gather at the railing to see
+whether anything shines on the northern hills.  Emerald Avenue leads south,
+and the promenade runs east and west.
 ~
 31 0 0 0 0 1
 D1
-You see the Concourse.
+The promenade ends at the city wall.
 ~
 ~
 0 -1 3104
 D2
-The small path leads south.
+Emerald Avenue leads south.
 ~
 ~
 0 -1 3132
 D3
-You see the promenade.
+The promenade follows the river.
 ~
 ~
 0 -1 3102
+E
+railing hills hill~
+   Somebody has scratched a row of small marks into the railing, one for each
+night.  Most of them are crossed out.  Five are not.
+~
 S
 #3104
 The Northeast End Of The Concourse~
-   You are at the Concourse.  The city wall is just east and a small
-promenade goes west.  Looking across the river you see a building that
-resembles a warehouse.  The Concourse continues south along the city
-wall.
+   The promenade ends here at the eastern city wall.  Across the river stands
+an old warehouse, and its crooked roof looks back at you from the water.  The
+Concourse goes south along the wall, and the promenade follows the river to
+the west.
 ~
 31 0 0 0 0 1
 D2
-The Concourse continues south.
+The Concourse follows the city wall.
 ~
 ~
 0 -1 3130
 D3
-You see the promenade.
+The promenade, with its white benches.
 ~
 ~
 0 -1 3103
@@ -116,123 +130,170 @@ some kind of mortar.  It is far too high to climb.
 S
 #3105
 The Park Entrance~
-   You are standing just inside the small park of Midgaard.  To the north is
-the promenade and a small path leads south into the park.  To your east is
-the famous Park Cafe.
+   An iron arch covered in roses marks the entrance to Midgaard's small park.
+A board beside it lists everything you may not do on the grass.  The
+promenade is to the north and a path leads south under the trees.  To the
+east is the famous Park Cafe.
 ~
 31 4 0 0 0 1
 D0
-You see the promenade.
+The promenade and the river.
 ~
 ~
 0 -1 3102
 D1
-You see Park Cafe.
+Park Cafe.  Something smells wonderful.
 ~
 ~
 0 -1 3106
 D2
-You see the park.
+A path leads into the park.
 ~
 ~
 0 -1 3108
+E
+board rules~
+   NO running.  NO shouting.  NO swords.
+NO fireballs.  YES, that means you.
+Please do not feed the adventurers.
+~
+E
+roses arch~
+   The roses are in bloom.  The gardener has stopped telling people how early
+they are.
+~
 S
 #3106
 Park Cafe~
-   You are inside Park Cafe, a very cozy place with many tables and
-seats where you can relax and enjoy the view.  To the east you can
-see the entrance to the park.
+   Round tables, striped cushions and the smell of fresh coffee make this the
+most comfortable room in Midgaard.  The big windows look out over the park.
+Everybody in the southern city comes here sooner or later, and the owner
+knows how each of them takes their tea.  The park entrance is to the west.
 ~
 31 136 0 0 0 0
 D3
-You see the park entrance.
+The park entrance, under its arch of roses.
 ~
 ~
 0 -1 3105
+E
+tables table windows window cushions~
+   One small table by the window is always kept free.  The card on it reads,
+'RESERVED for Old Tom.  Yes, we went to the funeral too.  He was in on
+Tuesday.'
+~
 S
 #3107
 A Small Path In The Park~
-   You are walking along a small path through the park.  The path continues
-south and east.
+   The path bends here between tall hedges, and for a few steps you cannot
+hear the city at all.  A robin watches you from a branch and gives nothing
+away.  The path leads east and south.
 ~
 31 0 0 0 0 1
 D1
+The path leads towards the park entrance.
 ~
 ~
 0 -1 3108
 D2
+The path leads down to the pond.
 ~
 ~
 0 -1 3113
 S
 #3108
 A Small Path In The Park~
-   You are standing on a small path inside the park.  The park entrance is
-just north of here, and Park Cafe is just east of the entrance.  The path
-leads further east and west.
+   Sunlight falls through the leaves and moves about on the gravel.  The park
+entrance is just to the north, with Park Cafe beside it.  The path splits
+here, one way going east and the other going west, and both of them end up at
+the ducks.
 ~
 31 0 0 0 0 1
 D0
-You see the northern park entrance.
+The park entrance.
 ~
 ~
 0 -1 3105
 D1
+The path runs under the trees.
 ~
 ~
 0 -1 3109
 D3
+The path bends between tall hedges.
 ~
 ~
 0 -1 3107
 S
 #3109
 A Small Path In The Park~
-   You are on a small path running through the park.  It continues west and
-south and just north of here you see the southern wall of Park Cafe.
+   A single tree stands apart from the others at this bend in the path, its
+leaves a deep and perfect green.  The grass under it is worn away by people
+who came to look.  You can hear plates and laughter from the back of the
+cafe.  The path leads west and south.
 ~
 31 0 0 0 0 1
 D2
+The path leads down to the pond.
 ~
 ~
 0 -1 3115
 D3
+The path leads towards the park entrance.
 ~
 ~
 0 -1 3108
+E
+tree leaves leaf~
+   It kept every leaf through the whole winter, with snow on the branches.
+The gardener counted.  It hasn't grown a new one either.
+~
 S
 #3110
 Cityguard HeadQuarters~
-   You are inside a tidy office.
+   Everything in this office is tidy, and all of it is lined up with
+something else.  A map of the city covers one wall, stuck full of colored
+pins, and a row of helmets hangs beside it in order of size.  The guards on
+duty look as if you have just interrupted bad news.  Park Road is to the
+east.
 ~
 31 8 0 0 0 0
 D1
-You see Park Road.
+The door to Park Road.
 ~
 door~
 1 3105 3111
+E
+map pins pin~
+   Red pins are thefts and blue pins are fights.  There are seven white pins
+too, all of them near the graveyard.  Next to those somebody has written,
+'Walked home.  No crime committed.  ASK CHIEF.'
+~
 S
 #3111
 Park Road~
-   The road continues north and south.  A building is just west of here, you
-notice a sign on the door.  The park entrance is to the east.
+   Boots march past here at all hours, and even the pigeons keep in line.  A
+solid building stands to the west with a sign on the door.  The park entrance
+is to the east, and Park Road runs north and south.
 ~
 31 0 0 0 0 1
 D0
+Park Road leads to the promenade.
 ~
 ~
 0 -1 3131
 D1
-You see the park entrance.
+The western entrance to the park.
 ~
 ~
 0 -1 3112
 D2
+Park Road goes on to the south.
 ~
 ~
 0 -1 3118
 D3
-You see the Cityguard HeadQuarters.
+The Cityguard HeadQuarters.
 ~
 door~
 1 3105 3110
@@ -247,165 +308,207 @@ building door sign~
 S
 #3112
 The Western Park Entrance~
-   You are standing at the western end of the park.  A small path leads east
-into the park and going west through the entrance you will reach Park Road.
+   A little white gate stands open at the western end of the park, propped
+with a flowerpot.  A path leads east under the trees, and Park Road is to the
+west.
 ~
 31 4 0 0 0 1
 D1
+The path leads to the pond.
 ~
 ~
 0 -1 3113
 D3
+Park Road.
 ~
 ~
 0 -1 3111
 S
 #3113
 A Path In The Park~
-   You are in the park.  The paths lead north and west.  Westward is the
-park entrance and to the east you see a small pond.
+   The path comes down to the western edge of the pond, where the ducks hold
+their meetings.  They stop talking when you arrive.  The water is to the
+east, the park entrance is to the west, and another path climbs north between
+the hedges.
 ~
 31 0 0 0 0 1
 D0
+The path climbs between tall hedges.
 ~
 ~
 0 -1 3107
 D1
-You see the pond.
+The pond.  It looks cold.
 ~
 ~
 0 -1 3114
 D3
-You see the western park entrance.
+The western park entrance.
 ~
 ~
 0 -1 3112
 S
 #3114
 The Pond~
-   You are swimming around in the pond, feeling rather stupid.  You can get
-back on the path from the eastern and western end of the pond.
+   You are swimming around in the pond, feeling rather stupid.  The ducks
+feel it too, on your behalf.  You can climb back to the path at the eastern
+and western ends of the pond.
 ~
 31 0 0 0 0 6
 D1
+The path, dry and sensible.
 ~
 ~
 0 -1 3115
 D3
+The path, dry and sensible.
 ~
 ~
 0 -1 3113
+E
+water pond bottom~
+   Coins shine on the bottom, one for every wish.  A few of them seem to
+shine a little more than coins should.
+~
 S
 #3115
 A Path In The Park~
-   You are in the park.  The paths lead north and east.  Eastward is the
-park entrance and to the west you see a small pond.
+   The path runs along the eastern edge of the pond, past a stone worn smooth
+by people who sit down to feed the ducks.  The water is to the west and the
+park entrance is to the east.  Another path climbs north to a tall green
+tree.
 ~
 31 0 0 0 0 1
 D0
+The path climbs towards a tall green tree.
 ~
 ~
 0 -1 3109
 D1
+The eastern park entrance.
 ~
 ~
 0 -1 3116
 D3
+The pond.  It looks cold.
 ~
 ~
 0 -1 3114
 S
 #3116
 The Eastern Park Entrance~
-   You are standing at the eastern end of the park.  A small path leads west
-into the park.  Going east through the entrance you will reach Emerald
-Avenue.
+   Two stone lions guard the eastern end of the park, and generations of
+children have polished their noses.  A path leads west to the pond, and
+Emerald Avenue is to the east.
 ~
 31 4 0 0 0 1
 D1
+Emerald Avenue.
 ~
 ~
 0 -1 3117
 D3
+The path leads to the pond.
 ~
 ~
 0 -1 3115
+E
+lions lion~
+   One of them looks fierce.  The other one had the same sculptor, but on a
+Friday.
+~
 S
 #3117
 Emerald Avenue~
-   You are standing on the north end of Emerald Avenue.  To the north is the
-promenade and to the west is the park entrance.  To the east is the not very
-big Town Hall of Midgaard.
+   The finest street in Midgaard begins here, and it would like you to know
+it.  The doorsteps are scrubbed and the door knockers shine.  To the east is
+the not very big Town Hall.  The park entrance is to the west, and Emerald
+Avenue runs north and south.
 ~
 31 0 0 0 0 1
 D0
+Emerald Avenue leads to the promenade.
 ~
 ~
 0 -1 3132
 D1
+The not very big Town Hall.
 ~
 ~
 0 -1 3137
 D2
+Emerald Avenue goes on to the south.
 ~
 ~
 0 -1 3119
 D3
+The eastern park entrance.
 ~
 ~
 0 -1 3116
 S
 #3118
 Park Road~
-   You are on Park Road which leads north and south.
+   Neat little houses line Park Road here, each with a neat little hedge and
+somebody behind the curtain.  Off-duty guards live on this street, and nobody
+has ever dared to burgle it.  The road runs north and south.
 ~
 31 0 0 0 0 1
 D0
+Park Road leads past the guards' headquarters.
 ~
 ~
 0 -1 3111
 D2
+Park Road bends towards the crossing.
 ~
 ~
 0 -1 3135
 S
 #3119
 Emerald Avenue~
-   You are standing at a bend on Emerald Avenue.  The road leads north and
-west.
+   Emerald Avenue bends here around a garden wall that nobody was willing to
+sell.  An old lady looks over the top of it, just to be sure that you are not
+going to make an offer.  The avenue leads north and west.
 ~
 31 0 0 0 0 1
 D0
+Emerald Avenue leads to the Town Hall.
 ~
 ~
 0 -1 3117
 D3
+Emerald Avenue bends towards the crossing.
 ~
 ~
 0 -1 3133
 S
 #3120
 The Road Crossing~
-   You are in the middle of the road cross.  Roads lead in all directions.
-A huge black iron chain as thick as a tree trunk is fastened into the ground
-at the center of the road cross.  Its other end leads directly upwards towards
-the sky.
-A road sign is here.
+   Every road in the southern city meets here, around a black iron chain as
+thick as a tree trunk.  One end is fastened into the ground.  The other end
+goes straight up into the sky.  People who live here walk around it and talk
+about something else.  Roads lead in all directions, and a road sign stands
+at the corner.
 ~
 31 0 0 0 0 1
 D0
+Emerald Avenue.
 ~
 ~
 0 -1 3133
 D1
+Park Road.
 ~
 ~
 0 -1 3136
 D2
+Emerald Avenue.
 ~
 ~
 0 -1 3134
 D3
+Park Road.
 ~
 ~
 0 -1 3135
@@ -427,109 +530,149 @@ Someone has added the following with red paint:
 E
 chain~
    The chain reaches the clouds high above you.  It must take some really
-powerful magic to hold such a chain in place.
+powerful magic to hold such a chain in place.  If you put your hand on it,
+you can feel it hum.
 ~
 S
 #3121
 Emerald Avenue~
-   You are standing at a bend on Emerald Avenue.  The road leads south and
-east.
+   The houses get older and closer together at this bend in Emerald Avenue,
+and flower boxes hang from every window.  Somebody is practicing the flute,
+and somebody else is asking them to stop.  The avenue leads south and east.
 ~
 31 0 0 0 0 1
 D1
+Emerald Avenue bends towards the crossing.
 ~
 ~
 0 -1 3134
 D2
+Emerald Avenue leads down to the Concourse.
 ~
 ~
 0 -1 3125
 S
 #3122
 Park Road~
-   You are on Park Road which leads south and north.  Elm Street is east of
-here.
+   Park Road runs straight and quiet here, past gardens full of cabbages.  To
+the east is Elm Street, where the lamps are lit early.  The road goes north
+to the crossing and south to the Concourse.
 ~
 31 0 0 0 0 1
 D0
+Park Road bends towards the crossing.
 ~
 ~
 0 -1 3136
 D1
+Elm Street.  The children have all been called in.
 ~
 ~
 0 -1 3123
 D2
+Park Road leads down to the Concourse.
 ~
 ~
 0 -1 3126
 S
 #3123
 Elm Street~
-   You are on Elm street.  Park Road is to the west and Elm Street continues
-in eastward direction.
+   Every house on Elm Street has a light in the bedroom window, even in the
+daytime.  The people here are polite, pale and drink a great deal of coffee.
+Nobody on this street sleeps well, and they would rather not say why.  Park
+Road is to the west and Elm Street goes on to the east.
 ~
 31 0 0 0 0 1
 D1
+Elm Street goes on to a tall old tree.
 ~
 ~
 0 -1 3124
 D3
+Park Road.
 ~
 ~
 0 -1 3122
+E
+light lights window windows house houses~
+   A curtain moves.  Four long scratches run down the window frame.  It was
+probably a cat.
+~
 S
 #3124
 The End Of Elm Street~
-   You are at the end of Elm Street.
+   Elm Street ends in a small round square.  A skipping rope has been left
+lying on the stones, and you have the feeling that somebody was singing here
+until just before you came.  The only way out is to the west.
 ~
 31 0 0 0 0 1
 D3
+Elm Street, and its lighted windows.
 ~
 ~
 0 -1 3123
+E
+rope skipping~
+   It is only a rope.  The song it goes with is about counting, and you find
+that you know most of the words.
+~
 S
 #3125
 Emerald Avenue~
-   You are on Emerald Avenue which continues north.  The Concourse is south
-of here.
+   Emerald Avenue is not quite so fine at this end.  The doorsteps are still
+scrubbed, but now you can see the people doing it, and they say good morning.
+The avenue leads north, and the Concourse is to the south.
 ~
 31 0 0 0 0 1
 D0
+Emerald Avenue goes on to the north.
 ~
 ~
 0 -1 3121
 D2
+The Concourse, under the city wall.
 ~
 ~
 0 -1 3128
 S
 #3126
 Park Road~
-   You are on Park Road which continues north.  The Concourse is south of
-here.
+   The last houses on Park Road have their shutters closed on the south side.
+A woman is sweeping her step, and she looks towards the graveyard now and
+then, the way you look at a pot that might boil over.  Park Road leads north,
+and the Concourse is to the south.
 ~
 31 0 0 0 0 1
 D0
+Park Road goes on to the north.
 ~
 ~
 0 -1 3122
 D2
+The Concourse, and an iron grate behind it.
 ~
 ~
 0 -1 3129
+E
+woman shutters~
+   'My husband knocks at that one,' she says, and points to a shutter with
+her broom.  'I tell him he can come in when he explains himself.'
+~
 S
 #3127
 On The Concourse~
-   You are at the southwest corner of the city wall.  The Concourse leads
-both north and east.
+   The Concourse turns here at the southwest corner of the city wall.  The
+South Gate opens to the west, and farmers rest their carts beside it before
+the long ride home.  The Concourse leads north and east along the wall.
 ~
 31 0 0 0 0 1
 D0
+The Concourse follows the wall to the bridge.
 ~
 ~
 0 -1 3100
 D1
+The Concourse follows the wall.
 ~
 ~
 0 -1 3128
@@ -541,34 +684,42 @@ Through the South Gate you can see a small path leading southwards.
 S
 #3128
 On The Concourse~
-   The Concourse continues both east and west.  Emerald Avenue is north of
-here.
+   The city wall throws a long shadow over the Concourse here, and washing
+dries slowly on the lines.  Emerald Avenue leads north.  The Concourse runs
+east and west.
 ~
 31 0 0 0 0 1
 D0
+Emerald Avenue.
 ~
 ~
 0 -1 3125
 D1
+The Concourse goes on past the graveyard.
 ~
 ~
 0 -1 3129
 D3
+The Concourse goes on to the South Gate.
 ~
 ~
 0 -1 3127
 S
 #3129
 On The Concourse~
-   The Concourse continues both east and west.  Park Road is north of here
-and an iron grate leads south to the graveyard.
+   An iron grate is set in the wall to the south, and behind it lies the
+graveyard.  Fresh flowers have been pushed through the bars.  Next to them,
+lately, people have started to leave sandwiches.  Park Road leads north, and
+the Concourse runs east and west.
 ~
 31 0 0 0 0 1
 D0
+Park Road.
 ~
 ~
 0 -1 3126
 D1
+The Concourse goes on along the wall.
 ~
 ~
 0 -1 3130
@@ -578,132 +729,166 @@ Through the solid iron bars you see the graveyard.
 grate~
 2 3106 3150
 D3
+The Concourse goes on along the wall.
 ~
 ~
 0 -1 3128
+E
+flowers sandwiches sandwich~
+   A note on the top one says, 'In case you are hungry, dear.  You always
+were.'
+~
 S
 #3130
 On The Concourse~
-   You are at the southeast corner of the city wall.  The Concourse leads
-both north and west.
+   The Concourse turns at the southeast corner of the city wall.  It is a
+quiet spot, and somebody has chalked a hopscotch court on the stones.  It has
+a great many squares.  The Concourse leads north and west.
 ~
 31 0 0 0 0 1
 D0
+The Concourse follows the wall to the river.
 ~
 ~
 0 -1 3104
 D3
+The Concourse goes on past the graveyard.
 ~
 ~
 0 -1 3129
 S
 #3131
 Park Road~
-   You are at Park Road which continues north and south.
+   Park Road leaves the river here between two rows of lamp posts.  The
+lamplighter's ladder leans against the last one, and he is up there, frowning
+at the flame.  The road runs north and south.
 ~
 31 0 0 0 0 1
 D0
+The promenade and the river.
 ~
 ~
 0 -1 3101
 D2
+Park Road leads past the park.
 ~
 ~
 0 -1 3111
+E
+lamplighter lamp posts flame ladder~
+   'I didn't light this one,' he says.
+~
 S
 #3132
 Emerald Avenue~
-   You are at Emerald Avenue which continues north and south.  Penny Lane leads
-east from here.
+   Emerald Avenue starts at the river here, broad and clean and lined with
+very important trees.  Penny Lane leads east, and somebody down there is
+whistling.  The avenue runs north and south.
 ~
 31 0 0 0 0 1
 D0
+The promenade and the river.
 ~
 ~
 0 -1 3103
 D1
+Penny Lane.  There is a tune in the air.
 ~
 ~
 0 -1 3139
 D2
+Emerald Avenue leads to the Town Hall.
 ~
 ~
 0 -1 3117
 S
 #3133
 Emerald Avenue~
-   You are standing at a bend on Emerald Avenue.  To the east the road goes on
-and to the south is the Road Crossing.
+   Emerald Avenue bends here on its way down to the crossing.  The windows on
+this corner rattle softly whenever the wind pulls at the great chain.  The
+avenue leads east and south.
 ~
 31 0 0 0 0 1
 D1
+Emerald Avenue leads towards the Town Hall.
 ~
 ~
 0 -1 3119
 D2
+The road crossing, and the great iron chain.
 ~
 ~
 0 -1 3120
 S
 #3134
 Emerald Avenue~
-   You are standing at a bend on Emerald Avenue.  To the west the road goes on
-and to the north is the Road Crossing.
+   Emerald Avenue bends here on its way south from the crossing.  A long
+shadow lies across the road, as thin as a pencil line, and it takes you a
+moment to see that it belongs to the chain.  The avenue leads west and north.
 ~
 31 0 0 0 0 1
 D0
+The road crossing, and the great iron chain.
 ~
 ~
 0 -1 3120
 D3
+Emerald Avenue goes on to the south.
 ~
 ~
 0 -1 3121
 S
 #3135
 Park Road~
-   You are at a bend on Park Road.  To the north the road goes on and to the
-east is the Road Crossing.
+   Park Road bends here past a bakery that closed long ago.  The sign still
+says FRESH EVERY DAY, and people still slow down to smell the air.  The road
+leads north and east.
 ~
 31 0 0 0 0 1
 D0
+Park Road leads past the park.
 ~
 ~
 0 -1 3118
 D1
+The road crossing, and the great iron chain.
 ~
 ~
 0 -1 3120
 S
 #3136
 Park Road~
-   You are at a bend on Park Road.  To the south the road goes on and to the
-west is the Road Crossing.
+   Park Road bends here around a horse trough and a bench full of people with
+opinions.  They will tell you the way to anywhere, all of them at once.  The
+road leads south and west.
 ~
 31 0 0 0 0 1
 D2
+Park Road leads towards Elm Street.
 ~
 ~
 0 -1 3122
 D3
+The road crossing, and the great iron chain.
 ~
 ~
 0 -1 3120
 S
 #3137
 The Waiting Room~
-   You are standing in the waiting room at the town hall.  Wooden chairs stand
-along the walls and a long desk with a typewriter is placed in the middle of
-the room.
+   Wooden chairs stand along the walls of the waiting room at the Town Hall,
+and some of them have been waited in for years.  A long desk in the middle of
+the room is buried in letters.  The Mayor's office is to the east, and
+Emerald Avenue is to the west.
 ~
 31 8 0 0 0 0
 D1
-It looks like some kind of office.
+The Mayor's office.  You can hear snoring.
 ~
 ~
 0 -1 3138
 D3
-The exit west leads to Emerald Avenue.
+The door to Emerald Avenue.
 ~
 ~
 0 -1 3117
@@ -713,26 +898,28 @@ chair chairs~
 ~
 E
 desk~
-   An extremely heavy desk.  It is so large that it doesn't even need drawers.
-Everything can be stored on its top.
+   It is an extremely heavy desk, and it is so large that it doesn't even
+need drawers.  An inkwell, a jar of quills and a tray marked COMPLAINTS stand
+on top of it.
 ~
 E
-typewriter~
-   It is an ancient Quifatronic T-1000 mk I.  These machines are known for their
-incredible durability, and for their even more incredible weight.  They make a
-Cray II look like a laptop.
+letters letter complaints tray~
+   The top one reads, 'My late uncle has come back and wants his house.  I
+live in it.  Please advise.'  Under it is one in a shakier hand: 'My nephew
+will not get out of my house.'  Both are stamped PENDING.
 ~
 S
 #3138
 The Mayor's Office~
-   You are in the not very big office of the Mayor of Midgaard.  A large and
-polished but completely empty desk is standing in front of an armchair that
-looks so comfortable that it most of all resembles a bed with the head end
-raised slightly.
+   You are in the not very big office of the Mayor of Midgaard.  A large,
+polished and completely empty desk stands in front of an armchair that looks
+so comfortable that it most of all resembles a bed.  Portraits of earlier
+mayors look down from the wall, all of them asleep.  The waiting room is to
+the west.
 ~
 31 8 0 0 0 0
 D3
-The waiting room is to the west.
+The waiting room.
 ~
 ~
 0 -1 3137
@@ -747,124 +934,172 @@ chair armchair~
 as in a bed.  All auditoriums should be equipped with these things.  A shame
 that there wouldn't be room for the students too, though.
 ~
+E
+portraits portrait mayors~
+   It is a proud tradition.  The third one from the left has opened an eye.
+~
 S
 #3139
 Penny Lane~
-   You are on Penny Lane.  Emerald Avenue is to the west and Penny Lane
-continues in eastward direction.
+   The sky always seems to be a little bluer over Penny Lane.  A barber has
+filled his window with portraits of his customers, and he can tell you a
+story about every head.  Emerald Avenue is to the west, and the lane goes on
+to the east.
 ~
 31 0 0 0 0 1
 D1
+Penny Lane goes on around the corner.
 ~
 ~
 0 -1 3140
 D3
+Emerald Avenue.
 ~
 ~
 0 -1 3132
+E
+barber window portraits portrait~
+   Everybody who walks by stops to say hello to the barber.  A few of the
+portraits have been turned to face the wall, and then, more recently, turned
+back again.
+~
 S
 #3140
 Penny Lane~
-   You are on Penny Lane.  The narrow road continues north and west.
+   Penny Lane turns a corner here.  A nurse sells paper flowers from a tray,
+and a banker hurries by in the rain without a coat, although it isn't raining
+on anybody else.  The lane leads north and west.
 ~
 31 0 0 0 0 1
 D0
+The end of Penny Lane.
 ~
 ~
 0 -1 3141
 D3
+Penny Lane leads back to the avenue.
 ~
 ~
 0 -1 3139
 S
 #3141
 The End Of Penny Lane~
-   You are at the end of Penny Lane.  The only exit appears to be south.
+   Penny Lane ends in a sunny little yard with ivy on the walls and cats on
+the ivy.  People toss a coin here for luck, which is how the lane got its
+name, or so they say.  The only exit is to the south.
 ~
 31 0 0 0 0 1
 D2
+Penny Lane.
 ~
 ~
 0 -1 3140
 S
 #3150
 A Gravel Road In The Graveyard~
-   You are on a well-kept gravel road that leads north-south through the
-graveyard.  On both sides of the road grow dark evergreen trees.  An iron
-grate is to the north.
+   The noise of the city stops at the grate, as if it had been told to wait
+outside.  A well-kept gravel road leads south between dark evergreen trees,
+with rows of old stones on both sides.  The iron grate is to the north.
 ~
 31 0 0 0 0 2
 D0
-Through the solid iron bars you see the Concourse.
+The iron grate leads back to the city.
 ~
 grate~
 2 3106 3129
 D2
-The gravel road continues southward.
+The gravel road goes on between the trees.
 ~
 ~
 0 -1 3151
+E
+stones stone rows graves~
+   These are the old graves, soft with moss.  They have been quiet for three
+hundred years, and you find yourself hoping that they stay that way.
+~
 S
 #3151
 A Gravel Road In The Graveyard~
-   You are on a well-kept gravel road that leads north-south through the
-graveyard.  On both sides of the road grow dark evergreen trees.
+   The stones along the road are newer here, and people still bring flowers.
+Some of the flowers have dried up, as flowers do.  Others look as if they
+were cut this morning, and the ribbon on them has faded to white.  The gravel
+road runs north and south.
 ~
 31 0 0 0 0 2
 D0
-The gravel road continues northwards.
+The gravel road leads back to the grate.
 ~
 ~
 0 -1 3150
 D2
-The gravel road continues southward.
+The gravel road goes on between the trees.
 ~
 ~
 0 -1 3152
+E
+flowers ribbon~
+   You touch a petal.  It is cool and smooth, and it doesn't smell of
+anything at all.
+~
 S
 #3152
 A Gravel Road In The Graveyard~
-   You are on a well-kept gravel road that leads north-south through the
-graveyard.  On both sides of the road grow dark evergreen trees.
+   One grave beside the road is only half filled, with a spade standing in
+the earth.  The gravel around it has been raked so often that it lies in
+perfect lines.  The evergreens lean in close.  The road runs north and south.
 ~
 31 0 0 0 0 2
 D0
-The gravel road continues northwards.
+The gravel road leads towards the grate.
 ~
 ~
 0 -1 3151
 D2
-The gravel road continues southward.
+The gravel road goes on between the trees.
 ~
 ~
 0 -1 3153
+E
+grave spade earth~
+   The stone reads, 'TOM.  HE IS AT REST.'  Below that somebody has added
+'AGAIN', three times, in three different hands.  The hole is empty.  The
+Sexton must be on his tea break.
+~
+E
+gravel lines~
+   Somebody has walked across the raked lines in bare feet.  The tracks lead
+away from the grave, and they are not in a hurry.
+~
 S
 #3153
 A Gravel Road In The Graveyard~
-   You are on a well-kept gravel road that leads north-south through the
-graveyard.  On both sides of the road grow dark evergreen trees.
+   The trees stand so close here that it is always evening on the road.  No
+birds sing.  It is not a frightening silence, more the kind you get when
+somebody has just stopped talking.  The road runs north, and to the south it
+opens out in front of a small building.
 ~
 31 0 0 0 0 1
 D0
-The gravel road continues northwards.
+The gravel road goes on between the trees.
 ~
 ~
 0 -1 3152
 D2
-The gravel road continues southward to an open space before a small
-building.
+An open space in front of a small chapel.
 ~
 ~
 0 -1 3154
 S
 #3154
 In Front Of The Chapel~
-   You are on an open space before a small chapel.  A gravel road leads north
-through the graveyard and the chapel entrance is to the south.
+   A small stone chapel stands at the end of the road, older than the city
+wall and older than the graves.  Light shows in its windows, brown and
+steady.  The gravel road leads north through the graveyard, and the chapel
+door is to the south.
 ~
 31 0 0 0 0 2
 D0
-The gravel road continues northwards.
+The gravel road leads back between the trees.
 ~
 ~
 0 -1 3153
@@ -873,12 +1108,17 @@ The chapel door is made of dark wood.
 ~
 door~
 1 -1 3155
+E
+chapel windows light~
+   You watch the light in the window for a while.  Candlelight should
+flicker.
+~
 S
 #3155
 Inside The Chapel~
-   You are in a small, dark chapel.  The dark brown glass in the tiny windows
-do not let much light through.  A few rows of worn wooden benches stand here
-and an ancient altar sits in the middle of the floor.
+   It is dark and very still in this small chapel.  Dark brown glass in the
+tiny windows lets in hardly any light.  A few rows of worn wooden benches
+face an ancient altar in the middle of the floor.  The door is to the north.
 ~
 31 9 0 0 0 0
 D0
@@ -892,9 +1132,11 @@ glass windows~
 ~
 E
 altar~
-   The altar looks very old...  You examine the floor around the altar and
-notice that it seems less dusty than the rest of the room...  Someone must clean
-here regularly...  Maybe that old guy in Park Cafe, he looked like that sort...
+   The altar looks very old... You examine the floor around it and notice
+that it is less dusty than the rest of the room... Someone must clean here
+regularly... Maybe that old guy in Park Cafe, he looked like that sort...
+There is a ring of wax on the stone where a candle stands, and the wax is as
+old as the altar.
 ~
 E
 benches rows~
