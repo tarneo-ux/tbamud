@@ -7,7 +7,7 @@ A small winged balrog is here gazing at you with demonic red eyes
 and tear your soul apart.
 ~
 72 0 0 0 0 0 0 0 -100 E
-43 2 -16 8d8+1225 7d5+29
+43 2 -16 8d8+1540 7d5+29
 430 221880
 8 8 1
 SpellReduction: 20
@@ -21,7 +21,7 @@ The Elder Balrog is here...gnawing happily on your body.
    Well hes trying to consume you, bones and all.  Yuck.
 ~
 59464 0 0 0 16 0 0 0 -150 E
-45 1 -17 9d9+1417 7d5+37
+45 1 -17 9d9+1783 7d5+37
 450 243000
 8 8 1
 SpellReduction: 20
@@ -35,7 +35,7 @@ The Grand High Balrog is here, kicking your ass.
    Hes umm, killing you
 ~
 59464 0 0 0 16 0 0 0 -200 E
-45 1 -17 9d9+1383 7d5+36
+45 1 -17 9d9+1740 7d5+36
 450 243000
 8 8 2
 SpellReduction: 20
@@ -49,7 +49,7 @@ A human slave is chained to the wall here.
    He looks pretty pathetic, maybe you should end his misery
 ~
 14 0 0 0 0 0 0 0 50 E
-43 2 -16 8d8+1032 7d5+24
+43 2 -16 8d8+1299 7d5+24
 430 221880
 8 8 1
 SpellReduction: 20
@@ -64,7 +64,7 @@ Kerjim, lord of the balrogs sits here on his throne.
 eyes glow as red as blood.  He looks very angry.
 ~
 59402 0 0 0 272 0 0 0 -500 E
-46 1 -18 9d9+1311 7d5+40
+46 1 -18 9d9+1582 7d5+40
 460 253920
 8 8 0
 SpellReduction: 20
@@ -79,7 +79,7 @@ Lileth stands here in all her magnificence.
 shoulders, adorned with precious jewelry from all over the cosmos.
 ~
 59402 0 0 0 16 0 0 0 30 E
-46 1 -18 9d9+1552 7d5+42
+46 1 -18 9d9+1871 7d5+42
 460 253920
 8 8 2
 SpellReduction: 20
@@ -93,7 +93,7 @@ The Undead Corpse is here, attempting to persuade you to join the living dead
    Hes just a rotted corpse, with gangly ripped arms and a detachable head
 ~
 524298 0 0 0 16 0 0 0 -500 E
-44 2 -17 8d8+1287 7d5+31
+44 2 -17 8d8+1618 7d5+31
 440 232320
 8 8 0
 SpellReduction: 20

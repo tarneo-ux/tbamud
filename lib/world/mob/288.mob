@@ -69,7 +69,7 @@ A tiny white dwarf is trying to sneak away from duty.
 But somehow he manages to escape.  Though tiny, it can take a lot of hits!
 ~
 76 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 1
 E
@@ -121,7 +121,7 @@ The wild pegasus is grazing peacefully.
    It is the legendary horse with wings on its back.
 ~
 138 0 0 0 0 0 0 0 300 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 0
 E
@@ -148,7 +148,7 @@ The Pleiades are here, weeping for the loss of their sisters.
 one knows; even the Gods themselves have forgotten.
 ~
 10 0 0 0 0 0 0 0 300 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 2
 E
@@ -191,7 +191,7 @@ Aries is sitting here, welcoming you.
 of Spring.  He looks as if he is expecting you.
 ~
 10 0 0 0 0 0 0 0 700 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -220,7 +220,7 @@ Gemini is looking for his brother; have you seen him?
 seen.  You can't find any imperfections on him.
 ~
 74 0 0 0 0 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 E
@@ -234,7 +234,7 @@ Gemini is hiding from his brother, grinning evilly at you.
 How can there be such a contrast?  You wonder ...
 ~
 238 0 0 0 16 0 0 0 -1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 E
@@ -249,7 +249,7 @@ shell.  Legend is that he was crushed by Hercules when he was sent by Hera to
 kill him.  So Hera made Cancer a constellation for his work.
 ~
 74 0 0 0 0 0 0 0 0 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 1
 E
@@ -293,7 +293,7 @@ Libra, the fair and just, is staring at you, weighing up the sins of your past.
 Now all he can see from you is greed and bloodshed.
 ~
 74 0 0 0 0 0 0 0 1000 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -321,7 +321,7 @@ Sagittarius the centaur is waiting to let go of his well aimed arrow ...
 
 ~
 74 0 0 0 0 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 E
@@ -336,7 +336,7 @@ ancient war but now the gods have decided to put him here, to live out the rest
 of his days in peace.
 ~
 74 0 0 0 0 0 0 0 700 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
@@ -350,7 +350,7 @@ The beautiful Aquarius is standing here, holding THE vessel.
 hand with holding the vessel.
 ~
 74 0 0 0 0 0 0 0 1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 2
 E
@@ -378,7 +378,7 @@ Pisces the fish, is jealous of your approach...
 So he becomes jealous of any living thing which is more handsome than him.
 ~
 106 0 0 0 0 0 0 0 -1000 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 E

@@ -8,7 +8,7 @@ dark eyes, rather scrawny in demeanor, but a very wise lad trained from the
 north.
 ~
 256090 0 0 0 8448 0 0 0 550 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 Str: 18
@@ -38,7 +38,7 @@ it protrudes from his narrow fleshy lips which he occasionally puffs while
 wiping down the bar.
 ~
 522266 0 0 0 0 0 0 0 220 E
-34 9 -10 7d6+340 5d5+5
+34 9 -10 7d6+431 5d5+5
 340 115600
 8 8 1
 Str: 18
@@ -86,7 +86,7 @@ simple leather tunic and pants made of soft brown and helps in the Armory.  He
 has the same dark black hair, dark eyes and a thick beard.
 ~
 522330 0 0 0 2424 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 Str: 20
@@ -112,7 +112,7 @@ gown adorned with flowers and hems sewn by her own hand and it fits the
 flattering curves she has.  Her shoes are black made of calf skin.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 BareHandAttack: 13
@@ -140,7 +140,7 @@ not too welcome here in Saint Brigid by the folk here but he is known for being
 a just and fair man when it comes to his skills to appraisal.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 Str: 20
@@ -164,7 +164,7 @@ headband on his forehead.  He has brown hair, a burly face and he is really well
 built from head to toe.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 Str: 20
@@ -193,7 +193,7 @@ orderly.  She wears a simple green and brown jumper with a brown tunic and
 boots.  For her age she still seems to shine brightly.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 BareHandAttack: 13
@@ -220,7 +220,7 @@ patterns and colors incorporated in Charity's gowns as she taught her the trade.
 Her shoes are brown leather.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 BareHandAttack: 13
@@ -248,7 +248,7 @@ anyone would want to know that she is a witch.  There is a tattoo on her left
 thigh.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 BareHandAttack: 13
@@ -670,7 +670,7 @@ headband on his forehead.  He has brown hair, a burly face and he is really well
 built from head to toe.
 ~
 522330 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 Str: 20

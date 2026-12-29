@@ -7,7 +7,7 @@ The Father, Padrick lies in everlasting slumber next to his bride, Siobian.
 slumber.
 ~
 2058 0 0 0 0 0 0 0 -600 E
-39 3 -14 7d7+791 6d5+18
+39 3 -14 7d7+996 6d5+18
 390 182520
 5 5 1
 BareHandAttack: 6
@@ -21,7 +21,7 @@ The Mother, Siobian, lies in eternal rest next to her husband, Padrick.
    Siobian lies at rest, but her eyes remain open - she must be enchanted.
 ~
 6154 0 0 0 0 0 0 0 -700 E
-39 3 -14 7d7+734 6d5+16
+39 3 -14 7d7+924 6d5+16
 390 182520
 5 5 2
 BareHandAttack: 6
@@ -36,7 +36,7 @@ The Goddess Cathari, in all her splendid wisdom, rests here in her golden throne
 behold...  A true Goddess.  Maybe you should try killing her...
 ~
 256026 0 0 0 524664 0 0 0 -1000 E
-40 3 -14 8d8+840 6d5+25
+40 3 -14 8d8+1059 6d5+25
 400 192000
 5 5 2
 BareHandAttack: 6
@@ -51,7 +51,7 @@ A Howler Banshee moves gracefully past you, ignoring the fact that you are here.
 otherworldly grace.
 ~
 38984 0 0 0 0 0 0 0 -700 E
-37 4 -13 7d7+748 6d5+14
+37 4 -13 7d7+942 6d5+14
 370 164280
 8 8 2
 SpellReduction: 14
@@ -65,7 +65,7 @@ A Wailer Banshee floats past you, her feet barely touching the ground.
 she seems to float.
 ~
 36936 0 0 0 0 0 0 0 -800 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 380 173280
 8 8 2
 BareHandAttack: 6
@@ -80,7 +80,7 @@ A Firshee Banshee strolls past you, all elegance and formality.
 specimen he is.
 ~
 6216 0 0 0 0 0 0 0 -600 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 380 173280
 8 8 1
 SpellReduction: 16
@@ -94,7 +94,7 @@ A visiting Toreador cousin kneels in worship before the Mother and Father.
 acknowledge your presence.
 ~
 26 0 0 0 0 0 0 0 -400 E
-37 4 -13 7d7+748 6d5+14
+37 4 -13 7d7+942 6d5+14
 370 164280
 5 5 2
 BareHandAttack: 13

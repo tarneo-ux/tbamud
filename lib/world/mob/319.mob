@@ -154,7 +154,7 @@ A merman gives a gasp as he realizes you've spotted him and dives under.
 sea.
 ~
 202 0 0 0 0 0 0 0 700 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 1
 E
@@ -167,7 +167,7 @@ A mermaid's eyes get very wide and afraid as she spots you.
 was.
 ~
 10 0 0 0 0 0 0 0 800 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 2
 E
@@ -179,7 +179,7 @@ A water elemental swirls in with a rush of water and wind.
    It is in constant motion, churning and swirling with force and fury.
 ~
 239626 0 0 0 0 0 0 0 700 E
-33 9 -9 6d6+330 5d5+5
+33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 0
 E
@@ -193,7 +193,7 @@ that they owned their section of the seas.  Indeed, many seafarers might not
 argue that.
 ~
 254490 0 0 0 0 0 0 0 900 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 0
 BareHandAttack: 12

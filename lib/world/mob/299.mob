@@ -9,7 +9,7 @@ Priest of the cathedral to ring the bells.  He is quite large, but appears
 smaller due to his deformity, and looks to be quite strong.
 ~
 10 0 0 0 0 0 0 0 0 E
-41 3 -15 8d8+1045 6d5+20
+41 3 -15 8d8+1315 6d5+20
 410 201720
 8 8 0
 SpellReduction: 20
@@ -25,7 +25,7 @@ translucent skin is taut about its bones and you think you can see strange
 little white movements underneath it.
 ~
 524366 0 0 0 16 0 0 0 700 E
-40 3 -14 8d8+990 6d5+18
+40 3 -14 8d8+1246 6d5+18
 400 192000
 8 8 0
 SpellReduction: 20
@@ -40,7 +40,7 @@ translucent skin is taut about its bones and you think you can see strange
 little white movements underneath it.
 ~
 524366 0 0 0 16 0 0 0 700 E
-40 3 -14 8d8+990 6d5+18
+40 3 -14 8d8+1246 6d5+18
 400 192000
 8 8 0
 SpellReduction: 20
@@ -57,7 +57,7 @@ odd.  Anyways, Esmerelda seems to be watching the undead before her advancing
 ever so slowly, maybe you can try to save her!
 ~
 57518 0 0 0 16 0 0 0 -900 E
-42 2 -16 8d8+1039 7d5+26
+42 2 -16 8d8+1308 7d5+26
 420 211680
 8 8 2
 SpellReduction: 20
@@ -73,7 +73,7 @@ what looks to be obsidian.  He seems to be sorely beset by the undead before
 him.
 ~
 170 0 0 0 16 0 0 0 -750 E
-40 3 -14 8d8+960 6d5+21
+40 3 -14 8d8+1209 6d5+21
 400 192000
 8 8 1
 SpellReduction: 20
@@ -93,7 +93,7 @@ bone or two seems to be out of place.  It does appear that Wyrenthoth is a
 dracolich.
 ~
 581834 0 0 0 16 0 0 0 900 E
-43 2 -16 8d8+1128 7d5+26
+43 2 -16 8d8+1419 7d5+26
 430 221880
 8 8 0
 SpellReduction: 20
@@ -110,7 +110,7 @@ every movement.  Erich, as his name happens to be, is the master vampire in
 control of all of the evil undead which infest this cathedral.
 ~
 581678 0 0 0 272 0 0 0 -1000 E
-43 2 -16 8d8+967 7d5+23
+43 2 -16 8d8+1218 7d5+23
 430 221880
 8 8 1
 SpellReduction: 20
@@ -126,7 +126,7 @@ the...  It.  It is an enormous mass of rotting flesh and filth that smells, to
 put it bluntly, really bad.
 ~
 524298 0 0 0 16 0 0 0 1000 E
-42 2 -16 8d8+1071 7d5+23
+42 2 -16 8d8+1348 7d5+23
 420 211680
 8 8 0
 SpellReduction: 20
@@ -142,7 +142,7 @@ twitch, and looks around.  You are rather shocked, until you realize that it
 seems to be looking for someone in particular.
 ~
 524362 0 0 0 16 0 0 0 600 E
-40 3 -14 8d8+990 6d5+17
+40 3 -14 8d8+1246 6d5+17
 400 192000
 8 8 0
 SpellReduction: 20
@@ -158,7 +158,7 @@ seems to have a single purpose in mind (not that its mind could probably handle
 any more than that).
 ~
 524362 0 0 0 16 0 0 0 500 E
-40 3 -14 8d8+1020 6d5+17
+40 3 -14 8d8+1284 6d5+17
 400 192000
 8 8 0
 SpellReduction: 20
@@ -172,7 +172,7 @@ A shadow made of inky blackness moves along the wall towards you.
 at some point.  It looks rather malignant.  To put it mildly.
 ~
 524362 0 0 0 16 0 0 0 -800 E
-40 3 -14 8d8+960 6d5+18
+40 3 -14 8d8+1209 6d5+18
 400 192000
 8 8 0
 SpellReduction: 20
@@ -189,7 +189,7 @@ it seems to be made of mummified flesh, stretched over pointed bones.  Also, it
 has strangely glowing red eyes.
 ~
 524362 0 0 0 16 0 0 0 -900 E
-41 3 -15 8d8+1014 6d5+20
+41 3 -15 8d8+1276 6d5+20
 410 201720
 8 8 0
 SpellReduction: 20
@@ -204,7 +204,7 @@ A strange humanoid shape moves towards you.  It is a wraith!
 but rather seems to be made of a strange electricity in the air.
 ~
 524362 0 0 0 16 0 0 0 -800 E
-42 2 -16 8d8+1008 7d5+22
+42 2 -16 8d8+1269 7d5+22
 420 211680
 8 8 0
 DamageType: 5
@@ -222,7 +222,7 @@ elf.  Looking closely at the clothing she wears, you notice that it appears to
 be the soul of the cathedral's Mother Superior.
 ~
 524362 0 0 0 16 0 0 0 800 E
-42 2 -16 8d8+1008 7d5+22
+42 2 -16 8d8+1269 7d5+22
 420 211680
 8 8 2
 SpellReduction: 20
@@ -239,7 +239,7 @@ When you look at him, he stops singing for a minute, looks up at you, smiles
 sadly, and then continues his song.
 ~
 524362 0 0 0 16 0 0 0 750 E
-42 2 -16 8d8+1039 7d5+22
+42 2 -16 8d8+1308 7d5+22
 420 211680
 8 8 1
 SpellReduction: 20

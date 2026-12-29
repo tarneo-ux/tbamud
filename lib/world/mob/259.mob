@@ -8,7 +8,7 @@ The primary function of a Fetch is to foretell death.  The question is - is this
 Fetch foretelling your death, or someone else's?
 ~
 778266 0 0 0 344 0 0 0 0 E
-40 3 -14 8d8+840 6d5+25
+40 3 -14 8d8+1059 6d5+25
 800 192000
 8 8 0
 BareHandAttack: 8
@@ -24,7 +24,7 @@ home, possibly even older.  She constantly wrings her hands, looking about as if
 in search for someone or something.
 ~
 778344 0 0 0 1104 0 0 0 -200 E
-39 3 -14 7d7+791 6d5+17
+39 3 -14 7d7+996 6d5+17
 780 182520
 8 8 2
 DamageType: 5
@@ -40,7 +40,7 @@ stare at it for hours and travel its full length.  Strange, it seems almost as
 if it might have just moved...
 ~
 253994 0 0 0 80 0 0 0 -500 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 760 173280
 8 8 0
 SpellReduction: 16
@@ -54,7 +54,7 @@ A spectre of a distinguished man floats a foot above the chair at the desk, inte
 obviously intent on your destruction.
 ~
 526378 0 0 0 262224 0 0 0 0 E
-39 3 -14 7d7+819 6d5+19
+39 3 -14 7d7+1031 6d5+19
 780 182520
 8 8 1
 BareHandAttack: 12
@@ -70,7 +70,7 @@ A moaning churel floats through the house, weeping for all the lost children.
 ankles, and the constant moaning is enough to drive a crazy man sane.
 ~
 720968 0 0 0 0 0 0 0 -300 E
-38 4 -13 7d7+798 6d5+15
+38 4 -13 7d7+1004 6d5+15
 760 173280
 8 8 2
 SpellReduction: 16
@@ -83,7 +83,7 @@ A large black spider crawls along the floor just ahead of you.
    It has hair all over its small but grotesque body.
 ~
 65608 0 0 0 0 0 0 0 -300 E
-37 4 -13 7d7+748 6d5+14
+37 4 -13 7d7+942 6d5+14
 740 164280
 8 8 0
 BareHandAttack: 4
@@ -99,7 +99,7 @@ only a vague humanish shape, baleful glowing eyes, and what appears to a flowing
 robe cloak all about it.
 ~
 688232 0 0 0 0 0 0 0 -800 E
-37 4 -13 7d7+723 6d5+14
+37 4 -13 7d7+911 6d5+14
 740 164280
 8 8 0
 BareHandAttack: 9
@@ -114,7 +114,7 @@ A Screeching Apparition comes flying at you, screaming its anger and hatred.
 and shot through with streaks of reddish-orange flames.
 ~
 622634 0 0 0 0 0 0 0 -1000 E
-39 3 -14 7d7+847 6d5+16
+39 3 -14 7d7+1066 6d5+16
 780 182520
 8 8 0
 BareHandAttack: 12
@@ -130,7 +130,7 @@ straight, you would almost think this rat meant to attack you!  Best not to find
 out - better kill it.
 ~
 72 0 0 0 0 0 0 0 -500 E
-37 4 -13 7d7+648 6d5+13
+37 4 -13 7d7+817 6d5+13
 740 164280
 8 8 0
 BareHandAttack: 8

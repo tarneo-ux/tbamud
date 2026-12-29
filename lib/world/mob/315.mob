@@ -9,7 +9,7 @@ think that perhaps looks can be deceiving and that you might not want to mess
 with him.
 ~
 182344 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 BareHandAttack: 9
@@ -285,7 +285,7 @@ A man is here selling candles.
 
 ~
 188426 0 0 0 0 0 0 0 300 E
-32 10 -9 6d6+320 5d5+5
+32 10 -9 6d6+405 5d5+5
 320 102400
 8 8 1
 E
@@ -311,7 +311,7 @@ A glass blower is here, her items carefully stacked on portable wooden shelf.
 everywhere.
 ~
 188426 0 0 0 0 0 0 0 200 E
-31 10 -8 6d6+310 5d5+5
+31 10 -8 6d6+393 5d5+5
 310 96100
 8 8 2
 E
@@ -697,7 +697,7 @@ smiles and you can see chunks of her last "victim" in her teeth, you turn away
 quickly in disgust.
 ~
 170056 0 0 0 0 0 0 0 500 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 BareHandAttack: 14
@@ -755,7 +755,7 @@ making the rent payment, so they rely heavily on the business from this shop to
 support most of their payment.
 ~
 16394 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 1
 E
@@ -769,7 +769,7 @@ Headquarters in a snap - just type NEWBIE and you will be instantly
 transported.  '
 ~
 16394 0 0 0 0 0 0 0 0 E
-34 9 -10 6d6+340 5d5+5
+34 9 -10 6d6+430 5d5+5
 340 115600
 8 8 2
 E

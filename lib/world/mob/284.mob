@@ -7,7 +7,7 @@ Shamus, the wandering liege, wants to protect you from the evil here.
 He has heard tales of this city of evil, and has come here as a missionary.
 ~
 6220 0 0 0 16 0 0 0 1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 2
 SpellReduction: 20
@@ -22,7 +22,7 @@ A twisted pile of cloth and bones lies here.
 Flesh hangs from its wretched body, and it looks more dead than alive.
 ~
 663626 0 0 0 1048592 0 0 0 0 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 0
 SpellReduction: 20
@@ -37,7 +37,7 @@ The groaning spirit of a long-dead woman floats here.
 hair is wild and unkempt, and she is dressed in tattered rags.
 ~
 720972 0 0 0 524304 0 0 0 -1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 2
 SpellReduction: 20
@@ -53,7 +53,7 @@ tripartite pupil, and a hundred lashless inhuman eyes set above many
 sharp-toothed mouths..
 ~
 10316 0 0 0 16 0 0 0 -666 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 0
 SpellReduction: 20
@@ -69,7 +69,7 @@ vaguely humanoid in appearance, he seems to contain the blood of some large
 carnivore.
 ~
 76 0 0 0 16 0 0 0 -1000 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -84,7 +84,7 @@ A Broken One stands here looking gruesome.
 human foot, and various other body parts that don't match.
 ~
 8268 0 0 0 16 0 0 0 -1000 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -98,7 +98,7 @@ A Bullywug is standing here, ready to defend his master's lair.
    This guy looks kinda like a ninja turtle, except he's a frog.
 ~
 8266 0 0 0 1048592 0 0 0 -699 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -112,7 +112,7 @@ A large plant that reeks of carrion stands here stinking up the place.
    You see a giant, venus fly trap with 6 inch fangs.
 ~
 213006 0 0 0 16 0 0 0 -1000 E
-48 0 -19 9d9+1512 8d5+38
+48 0 -19 9d9+1823 8d5+38
 480 276480
 8 8 0
 SpellReduction: 20
@@ -128,7 +128,7 @@ dragon.  It has the hindquarters of a large, black gorgon and the forequarters
 of a huge, tawny lion, with brownish-black wings like those of a dragon.
 ~
 254026 0 0 0 20 0 0 0 100 E
-49 0 -20 9d9+1653 8d5+45
+49 0 -20 9d9+1993 8d5+45
 490 288120
 8 8 0
 SpellReduction: 20
@@ -143,7 +143,7 @@ A Death Knight stands here, lowering at you.
 shriveled rotting flesh, chillingly returns your gaze.
 ~
 712780 0 0 0 20 0 0 0 -1000 E
-48 0 -19 9d9+1584 8d5+43
+48 0 -19 9d9+1910 8d5+43
 480 276480
 8 8 1
 SpellReduction: 20
@@ -159,7 +159,7 @@ Known for assuming various shapes, this animal is highly dangerous and you
 would do best to exit its lair immediately.
 ~
 59406 0 0 0 272 0 0 0 -1000 E
-50 0 -20 10d10+1537 8d5+49
+50 0 -20 10d10+1855 8d5+49
 500 300000
 8 8 0
 SpellReduction: 20
@@ -174,7 +174,7 @@ The Derro is standing here, barking orders.
 pasty white, but he looks stout enough.
 ~
 8270 0 0 0 1040 0 0 0 -250 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 1
 SpellReduction: 20
@@ -189,7 +189,7 @@ An errant Elf is here, looking for denizens of evil.
 pale complexion.  Though small, he appears to be very lithe and agile.
 ~
 4300 0 0 0 16 0 0 0 1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 1
 SpellReduction: 20
@@ -204,7 +204,7 @@ A Genie is levitating here with an evil grin on his face.
 some baggy purple pants, and a bracelet which sparkles with a multi-hued color.
 ~
 253962 0 0 0 20 0 0 0 0 E
-49 0 -20 9d9+1653 8d5+45
+49 0 -20 9d9+1993 8d5+45
 490 288120
 8 8 1
 SpellReduction: 20
@@ -219,7 +219,7 @@ A woman sits here on the bed, with her back to you.
 ugly.  But I guess you are about to see HOW ugly.
 ~
 57358 0 0 0 16 0 0 0 -1000 E
-48 0 -19 9d9+1584 8d5+42
+48 0 -19 9d9+1910 8d5+42
 480 276480
 8 8 2
 SpellReduction: 20
@@ -233,7 +233,7 @@ A big, stupid Orc is lumbering through here.
    He's just ugly as sin...  Lets leave it at that.
 ~
 76 0 0 0 0 0 0 0 -1000 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -248,7 +248,7 @@ There is a barkeep standing here, waiting to take your order.
 over his face...  He even has safety pins through his eyelids.
 ~
 8266 0 0 0 16 0 0 0 -100 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -263,7 +263,7 @@ A citizen of Ghenna stands here.
 city.
 ~
 76 0 0 0 0 0 0 0 666 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 1
 SpellReduction: 20
@@ -279,7 +279,7 @@ here.
 carries a heart shaped box made of crepe paper.
 ~
 16460 0 0 0 16 0 0 0 1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 2
 SpellReduction: 20
@@ -295,7 +295,7 @@ rune-like scars from head to toe.  Shrouded in vermillion, he wields a sword of
 stunning beauty, which sings through the air as he attacks you.
 ~
 253962 0 0 0 272 0 0 0 -1000 E
-50 0 -20 10d10+1500 8d5+51
+50 0 -20 10d10+1811 8d5+51
 500 300000
 8 8 1
 SpellReduction: 20
@@ -308,7 +308,7 @@ a claw toed foot protruding from the wall~
    It looks just like a foot sticking out of the wall.
 ~
 10 0 0 0 0 0 0 0 0 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 0
 SpellReduction: 20
@@ -322,7 +322,7 @@ A claw fingered arm protrudes out of the wall.
    It looks just like an arm sticking out of the wall.
 ~
 10 0 0 0 0 0 0 0 0 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 0
 SpellReduction: 20
@@ -337,7 +337,7 @@ A large statue of a humanoid male has been cut out of the granite here.
 feet tall, casting a long shadow over you.
 ~
 8206 0 0 0 20 0 0 0 0 E
-48 0 -19 9d9+1512 8d5+38
+48 0 -19 9d9+1823 8d5+38
 480 276480
 8 8 0
 SpellReduction: 20
@@ -353,7 +353,7 @@ nipples protrude conspicuously from a leather push-up bra.  A thong around her
 waist disappears into her crotch, which hasn't been waxed in a millenia.
 ~
 16398 0 0 0 0 0 0 0 -1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 2
 SpellReduction: 20
@@ -368,7 +368,7 @@ A doll sits here leaning against the wall, forgotten by the child who owns it.
 looks like it is made of plastic.
 ~
 32778 0 0 0 16 0 0 0 1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 0
 SpellReduction: 20
@@ -383,7 +383,7 @@ A young, innocent looking woman is sitting here reading a magazine.
 this.  She notices your gaze, and gives you a cloying look.
 ~
 2062 0 0 0 0 0 0 0 1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 2
 SpellReduction: 20
@@ -398,7 +398,7 @@ Lester the molester is here with a pair of womens panties on his head.
 corners of his mouth.
 ~
 2062 0 0 0 16 0 0 0 -1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 1
 SpellReduction: 20
@@ -413,7 +413,7 @@ A toothless whore is sitting here on the bed, inviting you to join her.
 nightmare.
 ~
 2058 0 0 0 16 0 0 0 -1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 2
 SpellReduction: 20
@@ -427,7 +427,7 @@ A dwarf is lying here, stunned.
    You see nothing special.
 ~
 10 0 0 0 1048576 0 0 0 1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 6 6 1
 SpellReduction: 20
@@ -441,7 +441,7 @@ A Maedar stands here in the darkness smacking his lips.
    You see a muscular, hairless humanoid male dressed in a tunic.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-47 1 -19 9d9+1445 7d5+34
+47 1 -19 9d9+1743 7d5+34
 470 265080
 8 8 1
 SpellReduction: 20
@@ -455,7 +455,7 @@ A Maedar stands here in the darkness smacking his lips.
    You see a muscular, hairless humanoid male dressed in a tunic.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-48 0 -19 9d9+1512 8d5+38
+48 0 -19 9d9+1823 8d5+38
 480 276480
 8 8 1
 SpellReduction: 20
@@ -471,7 +471,7 @@ crusade.  Dressed in light armor, he seeks out evil doers in order to eradicate
 them from the face of the planet.
 ~
 141388 0 0 0 1572880 0 0 0 1000 E
-48 0 -19 9d9+1512 8d5+38
+48 0 -19 9d9+1823 8d5+38
 480 276480
 8 8 1
 SpellReduction: 20
@@ -486,7 +486,7 @@ A wimpy little dragon is standing here, looking at you with deep blue eyes.
 What a pansy he is too!
 ~
 32840 0 0 0 16 0 0 0 1000 E
-46 1 -18 9d9+1138 7d5+25
+46 1 -18 9d9+1375 7d5+25
 460 253920
 8 8 1
 SpellReduction: 20
@@ -500,7 +500,7 @@ The biggest cockroach you have ever seen is standing here, looking down at you.
    You see a cockroach about 8 feet tall - apparently a mutant breed.
 ~
 16394 0 0 0 16 0 0 0 -351 E
-46 1 -18 9d9+1380 7d5+32
+46 1 -18 9d9+1665 7d5+32
 460 253920
 8 8 0
 SpellReduction: 20
@@ -517,7 +517,7 @@ in mouths of many teeth.  It also has about 40 long, retractable, flexible eye
 stalks that wave at you menacingly.
 ~
 122954 0 0 0 16 0 0 0 -1000 E
-49 0 -20 9d9+1690 8d5+45
+49 0 -20 9d9+2037 8d5+45
 490 288120
 8 8 0
 SpellReduction: 20
