@@ -24,14 +24,16 @@ knife long curved~
 a long, curved knife~
 A long curved knife.~
 ~
-5 j 0 0 0 an 0 0 0 0 0 0 0
-1 1 8 3
-2 350 0 0 0
+5 0 0 0 0 an 0 0 0 0 0 0 0
+1 3 7 11
+2 350 0 41 0
 E
 knife long curved~
    This long knife has a long curved blade with a bone handle.  The blade is
 very plain, but looks surprisingly sharp.
 ~
+A
+18 2
 A
 19 2
 #29902
@@ -40,8 +42,8 @@ a sapphire amulet~
 A strange sapphire amulet rests on the ground here.~
 ~
 9 g 0 0 0 ac 0 0 0 0 0 0 0
-0 0 0 0
-10 200 0 0 0
+5 0 0 0
+4 200 0 42 0
 E
 amulet sapphire~
    This necklace is comprised of a large sapphire hanging on a brass chain.
@@ -53,9 +55,9 @@ runes~
    My mistake.  They are *totally* indecipherable.
 ~
 A
-2 -1
+12 40
 A
-5 2
+13 40
 #29903
 key ivory bone~
 an ivory key~
@@ -111,7 +113,7 @@ An elegant ivory staff rests here, giving off a strange pure white light.~
 ~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
 15 3 3 36
-20 800 0 0 0
+20 800 0 40 0
 E
 staff ivory~
    This staff is really weird.  Not only is it carved from a beautiful white
@@ -137,14 +139,16 @@ sword rune~
 the rune sword~
 A strange sword lies here.~
 ~
-5 j 0 0 0 an 0 0 0 0 0 0 0
-1 3 6 3
-10 500 0 0 0
+5 0 0 0 0 an 0 0 0 0 0 0 0
+1 4 8 3
+10 500 0 43 0
 E
 sword rune~
    The sword looks rather strange, and has cryptic runes engraved into the
 blade.
 ~
+A
+18 2
 A
 19 2
 #29910
@@ -193,9 +197,9 @@ cape black satin~
 a black cape with a red satin lining~
 A strange black cape lies here.~
 ~
-9 j 0 0 0 ak 0 0 0 0 0 0 0
-5 0 0 0
-3 400 0 0 0
+9 0 0 0 0 ak 0 0 0 0 0 0 0
+8 0 0 0
+3 400 0 43 0
 E
 cape black satin~
    This cape seems to be rather black.  It feels like it is made of velvet or
@@ -203,17 +207,19 @@ some similar material.  Turning it over, you notice that the inside lining is
 made of red satin.  A small gold link holds the neck of the cape together.
 ~
 A
-3 1
+3 3
 A
-4 1
+4 3
+A
+12 50
 #29914
 necklace onyx~
 an onyx necklace~
 A strange necklace made of onyx stones lies here.~
 ~
-9 gh 0 0 0 ac 0 0 0 0 0 0 0
+9 g 0 0 0 ac 0 0 0 0 0 0 0
 5 0 0 0
-5 1 0 0 0
+5 500 0 43 0
 E
 necklace onyx~
    This necklace is pretty much just a string with a number of black onyx stones
@@ -221,15 +227,19 @@ attached to it.  It gives you a sinister feeling simultaneously with a feeling
 of wonderment.
 ~
 A
-5 -2
+18 1
+A
+19 1
+A
+13 40
 #29915
 halberd giant~
 a giant halberd~
 A tremendously large halberd stained with blood rests here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 4 8 3
-30 800 0 0 0
+3 5 7 3
+20 800 0 42 0
 E
 halberd giant~
    This has got to be the largest weapon you have ever seen.  Sure, halberds are
@@ -238,21 +248,183 @@ you've seen.  How any mortal can even hope to use it, you are not sure, but it
 is definitely something you wouldn't want to get hit by....
 ~
 A
-18 -2
-A
-19 3
+19 2
 #29916
 avenger holy sword~
 the Holy Avenger~
 A beautiful sword glowing white is floating upright here.~
 ~
 5 akl 0 0 0 an 0 0 0 0 0 0 0
-1 3 6 3
-10 800 0 0 0
+1 5 7 3
+10 800 0 43 0
 E
 avenger holy sword~
    This beautiful weapon has been forged out of an unknown metal and seems to
 glow with an inner light of its own.  The hilt is made of what seems to be gold
 tightly wrapped with a silken material.
 ~
+A
+18 2
+A
+19 1
+A
+13 30
+#29917
+mace obsidian~
+an obsidian mace~
+A mace of black glass lies here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 5 6 7
+9 500 0 40 0
+E
+mace obsidian~
+   The head is a single piece of obsidian, and it has never chipped.
+~
+A
+18 2
+A
+19 1
+A
+4 2
+#29918
+staff ebony priestess~
+the staff of the High Priestess~
+A long ebony staff lies here.~
+~
+5 aop 0 0 0 an 0 0 0 0 0 0 0
+0 3 6 7
+5 900 0 42 0
+E
+staff ebony priestess~
+   Silver letters run around the staff, and they are different every time you look.
+~
+A
+3 3
+A
+12 50
+A
+13 30
+#29919
+gloves ringer bell~
+the bell ringer's gloves~
+A pair of worn leather gloves lies here.~
+~
+9 0 0 0 0 ah 0 0 0 0 0 0 0
+8 0 0 0
+3 300 0 41 0
+E
+gloves ringer bell~
+   The palms are worn as smooth as glass from years on the bell ropes.
+~
+A
+1 2
+A
+18 1
+A
+13 30
+#29920
+belt rope abbott~
+the Abbott's rope belt~
+A knotted rope belt lies here.~
+~
+9 0 0 0 0 al 0 0 0 0 0 0 0
+7 0 0 0
+2 300 0 42 0
+E
+belt rope abbott~
+   It has three knots in it, one for each vow.
+~
+A
+3 2
+A
+4 2
+A
+12 40
+#29921
+veil white~
+a white veil~
+A white veil drifts just above the floor.~
+~
+9 b 0 0 0 ae 0 0 0 0 0 0 0
+8 0 0 0
+1 500 0 42 0
+E
+veil white~
+   The lace is as clean as the day it was made.  It hums a hymn very quietly.
+~
+A
+3 3
+A
+4 3
+A
+12 50
+#29922
+shield bone dracolich~
+a dracolich bone shield~
+A large shield made from a single bone lies here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+10 0 0 0
+9 900 0 43 0
+E
+shield bone dracolich~
+   It was cut from the shoulder of a dragon.  It is always cold.
+~
+A
+5 2
+A
+13 50
+#29923
+bracers bone wight~
+a pair of wight bone bracers~
+A pair of yellowed bone bracers lies here.~
+~
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+9 0 0 0
+5 300 0 41 0
+E
+bracers bone wight~
+   The bones are tied together with strips of dried skin.
+~
+A
+1 2
+A
+2 2
+A
+13 30
+#29924
+boots shadow black~
+a pair of shadow boots~
+A pair of boots stands here, or perhaps only the shadow of one.~
+~
+9 0 0 0 0 ag 0 0 0 0 0 0 0
+8 0 0 0
+2 300 0 40 0
+E
+boots shadow black~
+   They have no weight at all, and they make no sound.
+~
+A
+2 2
+A
+13 30
+A
+14 30
+#29925
+robe grey wraith~
+a wraith's grey robe~
+A thin grey robe hangs in the air here.~
+~
+9 b 0 0 0 ad 0 0 0 0 0 0 0
+10 0 0 0
+4 700 0 42 0
+E
+robe grey wraith~
+   Small sparks run through the cloth when you touch it.
+~
+A
+12 40
+A
+13 50
 $~
