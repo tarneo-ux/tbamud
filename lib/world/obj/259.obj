@@ -1,1 +1,57 @@
-$
+#25900
+bracelet mourning silver~
+a silver mourning bracelet~
+A tarnished silver bracelet lies here, set with a lock of black hair.~
+~
+11 a 0 0 0 am 0 0 0 0 0 0 0
+0 0 0 0
+2 500 0 39 0
+E
+bracelet mourning silver~
+   Under the glass is a lock of a child's hair, tied with a thread of blue
+ribbon.
+~
+A
+5 2
+A
+12 30
+A
+13 30
+#25901
+watch chain gold pocket~
+a gold watch chain~
+A heavy gold watch chain has been left here.~
+~
+9 a 0 0 0 al 0 0 0 0 0 0 0
+7 0 0 0
+2 800 0 39 0
+E
+watch chain gold pocket~
+   It is long enough to go around a waist.  The watch on the end of it stopped a
+little after midnight.
+~
+A
+18 1
+A
+12 30
+A
+13 30
+#25902
+leggings black tattered~
+some tattered black leggings~
+A pair of tattered black leggings floats just above the ground.~
+~
+9 b 0 0 0 af 0 0 0 0 0 0 0
+10 0 0 0
+4 1000 0 40 0
+E
+leggings black tattered~
+   The cloth moves on its own, as if there were always a wind.
+~
+A
+2 2
+A
+12 30
+A
+13 40
+$~
