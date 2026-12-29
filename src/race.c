@@ -153,8 +153,8 @@ static const struct {
   { APPLY_STR, "Strength",     "damage, chance to hit, and carrying weight" },
   { APPLY_DEX, "Dexterity",    "armor class, Reflex saves and thief skills" },
   { APPLY_CON, "Constitution", "hit points each level, and Fortitude saves" },
-  { APPLY_INT, "Intelligence", "a magic user's mana, and how hard their spells are to resist" },
-  { APPLY_WIS, "Wisdom",       "Will saves; a cleric's mana, and how hard their spells are to resist" },
+  { APPLY_INT, "Intelligence", "a magic user's mana and spell strength" },
+  { APPLY_WIS, "Wisdom",       "Will saves; a cleric's mana and spell strength" },
   { APPLY_CHA, "Charisma",     "almost nothing, apart from controlling charmed monsters" }
 };
 #define NUM_HUMAN_SCORES ((int) (sizeof(human_scores) / sizeof(human_scores[0])))
