@@ -9,10 +9,11 @@ wearing a huge Scotch sword at his side.  He is also drinking from a huge bottle
 of Scotch whiskey, probably not the single-malt variety.
 ~
 190682 0 0 0 524400 0 0 0 200 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 25
 Str: 23
 E
 #28701
@@ -25,7 +26,7 @@ ought to avoid him, because the good priest fought for King Korbor before he
 took holy orders, and still carries a sturdy club.
 ~
 10456 0 0 0 8200 0 0 0 900 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -38,7 +39,7 @@ Zeb Rykalp, sheriff of Ofingia, watches you closely.
 the Midgaarders, and is ever-vigilant for evil.
 ~
 10588 0 0 0 8 0 0 0 700 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -52,9 +53,10 @@ two in him Dorig would be invincible.  At least, he would think himself
 invincible.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28704
 carpenter joel~
@@ -65,9 +67,10 @@ Joel Kreb, the village carpenter, rests with an axe close at hand.
 is intended for wood, but for flesh and bone, particularly of goblin-kind.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28705
 maxtrum halfling shopkeeper~
@@ -79,9 +82,10 @@ money, which would be wonderful, if only his customers didn't so often find
 their pockets lighter after leaving his store, though they bought nothing.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28706
 churt elf elven alchemist~
@@ -94,9 +98,10 @@ surprise.  He is a powerful wizard, having practiced such great spells as
 mind that one.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28707
 dek ranger elf elven leatherworker~
@@ -107,9 +112,10 @@ A retired elven ranger works here as a leatherworker.
 alike!  You ought to be scared, too, you shrimp.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28708
 marya woman baker~
@@ -122,9 +128,10 @@ She has bashed more goblins with her rolling pin than Jewish rye has caraway
 seeds.
 ~
 190686 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28709
 serathana priestess librarian~
@@ -137,9 +144,10 @@ peacetime.  You can see Sara's long spear hung on the wall where she can
 instantly reach it.
 ~
 190494 0 0 0 524400 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #28710
 kelek guard captain~
@@ -149,9 +157,10 @@ Passing guards raise their visors in salute to Sir Kelek, their captain.
    He did not reach this rank by staying close by the Newbie Zone.
 ~
 14618 0 0 0 0 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #28711
 king korbor~
@@ -162,7 +171,7 @@ Clad in bright mail and girt with a sword, King Korbor goes to war.
 drive off the goblins which threaten his realm.
 ~
 14618 0 0 0 0 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -187,9 +196,10 @@ Sir Mischa guards his town from evil creatures.
    This knight could easily kill Curley GreenLeaf.
 ~
 6472 0 0 0 0 0 0 0 700 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #28714
 guard~
@@ -516,9 +526,10 @@ ugly as a toad.  He is larger than any goblin you have seen, in fact; maybe
 Toadstool is orcish or half-orcish.
 ~
 6248 0 0 0 0 0 0 0 -500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #28740
 goblin~
@@ -543,9 +554,10 @@ of you, and wonders what flavor you'd add to his concoction.  Oops!  Should have
 stayed still, you idiot.
 ~
 46 0 0 0 0 0 0 0 -800 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28742
 mimic barrel~
@@ -557,9 +569,10 @@ No, I doubt it.  Besides, there is something queer about that cask.  Did it just
 move?
 ~
 196618 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #28743
 mimic cabinet~
@@ -570,9 +583,10 @@ A cabinet marked `Magical Items Only' stands in the corner.
 Common Speech.  Perhaps it's a trap.
 ~
 196618 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #28744
 hybrid centipede cementipede~
@@ -621,10 +635,11 @@ A peculiar green mold looks at you from the wall.
    Looks at you?  Molds don't usually have EYES!  But this one does.
 ~
 196682 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
 BareHandAttack: 1
+WeaponReduction: 15
 Str: 3
 Dex: 3
 Int: 3
@@ -699,9 +714,10 @@ A great boulder nearly blocks the tunnel.
    Where did that thing come from?  It didn't just MOVE, did it?  Hmmm...
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #28754
 goblin~
@@ -789,9 +805,10 @@ A hill giant `encourages' the slaves with a huge flint-studded whip.
 you stay much longer.  Like any evil giant, he loves causing pain.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28761
 mimic pig iron~
@@ -801,9 +818,10 @@ A glowing iron pig cools in the sand, away from the others.
    This iron pig seems to be chuckling softly.  Odd.
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #28762
 ogre~
@@ -813,9 +831,10 @@ A large ogre trudges about, pushing boulders that must weigh tons.
    He looks very strong.
 ~
 6346 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28763
 elf elven~
@@ -839,9 +858,10 @@ A large red dragon stands here, angry that you disturbed his rest.
 
 ~
 90218 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 4 8 0
+WeaponReduction: 20
 E
 #28765
 troll guard~
@@ -851,10 +871,11 @@ A huge troll of the Olog-Hai stands guard here.
    Oh dear!  Time to leave the way you came in!
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 24
 Int: 3
 Wis: 3
@@ -894,9 +915,10 @@ A fine iron-bound chest would catch any cabinetmaker's eye.
    The chest was truly the work of a master carpenter.
 ~
 196618 0 0 0 0 0 0 0 -10 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #28769
 goblin moragd~
@@ -906,9 +928,10 @@ Moragd the Goblin stands here.
    Moragd is a great goblin warrior, son of Gorgh the Knob-headed.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28770
 goblin gorgh~
@@ -919,9 +942,10 @@ Gorgh the Knob-Headed stands here.
 world.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28771
 goblin Khos~
@@ -931,9 +955,10 @@ Khos the Greatnosed stands here.
    Khos, Gorgh, and Moragd are the three best soldiers of the Great Goblin.
 ~
 6378 0 0 0 0 0 0 0 -900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #28772
 goblin~
@@ -957,10 +982,11 @@ Grunting Boar the other day with Pippin.  Anyway, the Great Goblin has hired him
 as a bodyguard.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 25
 E
 #28774
 giant guard Throm~
@@ -972,10 +998,11 @@ weapon shop the other day?  Anyway, the Great Goblin has hired this renowned
 giant to guard his person.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 20
 Str: 25
 Int: 3
 Wis: 3
@@ -989,9 +1016,10 @@ Tarus the Swordpupil guards the Great Goblin.
 human is one of the Great Goblin's bodyguards.
 ~
 6254 0 0 0 16 0 0 0 -900 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #28776
 great goblin~
@@ -1003,7 +1031,7 @@ it.  This goblin is quite strong, and quite ugly, and has quite a few guards
 around him.  Kill him, and King Korbor will repay you handsomely.
 ~
 6254 0 0 0 0 0 0 0 -990 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E

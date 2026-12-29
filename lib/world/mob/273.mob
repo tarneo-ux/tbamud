@@ -6,10 +6,11 @@ A facehugger stage alien sees you and springs!
    A facehugger is trying to wrap it's tail around your throat!
 ~
 36968 0 0 0 524288 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 25
 E
 #27301
 alien~
@@ -20,10 +21,11 @@ A slime drooling alien is here waiting for lunch!
 
 ~
 4200 0 0 0 524288 0 0 0 -1000 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
 BareHandAttack: 9
+WeaponReduction: 25
 Str: 22
 Dex: 22
 E
@@ -36,10 +38,11 @@ The queen alien is here laying eggpods!
 
 ~
 129038 0 0 0 524352 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 2
 BareHandAttack: 9
+WeaponReduction: 25
 Str: 24
 Dex: 20
 E
@@ -54,10 +57,11 @@ your size and already has a nice polished human skull hanging from his trophy
 belt.  It looks like you are next!
 ~
 96492 0 0 0 524372 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 25
 Str: 24
 Dex: 24
 Int: 22
@@ -71,10 +75,11 @@ Captain Vance Marshal is here in his exoskeleton armor!
 you had survived as long as he has on this cursed space station!
 ~
 2222 0 0 0 80 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 25
 Str: 20
 Dex: 20
 Int: 19
@@ -91,10 +96,11 @@ such speed on all fours that there is just no way you can out run it.  You must
 stand and fight this black monstrosity!
 ~
 2152 0 0 0 524368 0 0 0 -500 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
 BareHandAttack: 9
+WeaponReduction: 25
 Str: 24
 Dex: 23
 Int: 12
@@ -110,9 +116,10 @@ about her...  Not to mention her weapons!  Man is she ever glad to see a
 smiling HUMAN face!
 ~
 2252 0 0 0 80 0 0 0 500 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 2
+WeaponReduction: 25
 Str: 23
 Dex: 19
 E
@@ -127,9 +134,10 @@ have invaded his ship.  He will have to 'discuss' it with his crew-members after
 he finishes polishing your skull!
 ~
 6382 0 0 0 80 0 0 0 -1000 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 Str: 23
 Dex: 23
 E
@@ -143,8 +151,9 @@ species of alien aggressors.  How he has managed to stay alive this long is
 anyone's guess.  He must be extremely resourceful!
 ~
 2508 0 0 0 0 0 0 0 367 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 $

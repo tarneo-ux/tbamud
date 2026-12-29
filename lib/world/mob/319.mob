@@ -8,9 +8,10 @@ Through to the next life, instead wreaking his vengeance on all those who cross
 the place where he himself perished.
 ~
 714794 0 0 0 0 0 0 0 -700 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #31901
 squid giant~
@@ -21,9 +22,10 @@ A giant squid moves through the water at a lightning pace.
 decide to make a meal of you.
 ~
 104 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #31902
 dragon turtle~
@@ -34,9 +36,10 @@ An enormous dragon turtle glides across the surface of the sea, searching for fo
 you are here, but it is larger than a killer whale.  And stronger.
 ~
 76 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 0
+WeaponReduction: 20
 E
 #31903
 pelican~
@@ -47,10 +50,11 @@ A pelican glides over the surface of the water, skimming for food.
 morsel to eat.
 ~
 72 0 0 0 0 0 0 0 100 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 20
 E
 #31904
 whale killer~
@@ -61,10 +65,11 @@ A killer whale skims just under the surface of the water.
 - could it just be your imagination?!?
 ~
 65608 0 0 0 0 0 0 0 200 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
 BareHandAttack: 9
+WeaponReduction: 20
 E
 #31905
 great white shark~
@@ -75,10 +80,11 @@ A curved fin is visible swimming very near to you.
 a shark, it is probably best left alone.
 ~
 204872 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #31906
 sea elf~
@@ -89,9 +95,10 @@ The head of a sea elf pokes out of the water nearby.
 sea.
 ~
 2120 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #31907
 crab red~
@@ -102,9 +109,10 @@ A small red crab bobs at the top of the water.
 seems like it might be looking at you, even smiling...
 ~
 72 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #31908
 jellyfish fish mass gooey~
@@ -114,10 +122,11 @@ A gooey mass of greenish yuck is floating on the surface.
    That damn stuff is alive!  Its a jellyfish!
 ~
 72 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
 BareHandAttack: 1
+WeaponReduction: 25
 E
 #31909
 walrus~
@@ -128,9 +137,10 @@ The dark colored head of a walrus is all that is visible from here.
 sees you and gives a bark.
 ~
 72 0 0 0 0 0 0 0 400 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #31910
 seal~
@@ -140,10 +150,11 @@ A seal gracefully leaps the waves as it happily plays on the surface.
    It barks and claps it fins as plays, noisily voicing its delight.
 ~
 72 0 0 0 0 0 0 0 700 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 5
+WeaponReduction: 25
 E
 #31911
 merman~

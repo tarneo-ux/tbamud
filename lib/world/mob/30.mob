@@ -188,9 +188,10 @@ everyone and everything.  She is always around to help out those who have hit
 hard times and need a little boost.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 3016
 #3013
@@ -203,9 +204,10 @@ She will follow you around Midgaard and provide a walking tour of the local
 attractions.
 ~
 10 0 0 0 2128 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 SavingPara: 2
 SavingRod: 2
 SavingPetri: 2
@@ -352,9 +354,10 @@ A bartender watches you calmly, while he skillfully mixes a drink.
    A tired looking Bartender who hates trouble in his bar.
 ~
 24586 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 #3041
 waiter~
@@ -364,9 +367,10 @@ A waiter is going around from one place to another.
    A tired looking waiter.
 ~
 24586 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #3042
 waiter~
@@ -377,9 +381,10 @@ A man now leads a quiet, peaceful life as a waiter is standing here.
 recognize his face.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #3043
 waiter~
@@ -390,9 +395,10 @@ A waiter who seems to have reached contact with his God is standing here.
 begin to worship your God.  Naaah.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #3044
 waiter~
@@ -402,9 +408,10 @@ A waiter who knows where all his customers keep their money is standing here.
    Hmmm...  Wonder where he got that coin he is playing with.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #3045
 waiter~
@@ -415,9 +422,10 @@ A waiter is here.
 firebreathers.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 #3046
 filthy~
@@ -440,7 +448,7 @@ A Peacekeeper is standing here, ready to jump in at the first sign of trouble.
    He looks very strong and wise.  Looks like he doesn't answer to ANYONE.
 ~
 6232 0 0 0 16 0 0 0 1000 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 BareHandAttack: 10
@@ -454,9 +462,10 @@ A cityguard stands here.
    A big, strong, helpful, trustworthy guard.
 ~
 6216 0 0 0 16 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 3009
 #3061
@@ -545,9 +554,10 @@ A cityguard is here, guarding the gate.
    A big, strong, helpful, trustworthy guard.
 ~
 6218 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 3009
 #3068
@@ -558,10 +568,11 @@ An oozing green gelatinous blob is here, sucking in bits of debris.
    A horrid looking thing; it is huge, greenish, and looks like the blob.
 ~
 256216 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
 BareHandAttack: 6
+WeaponReduction: 20
 E
 T 3011
 #3089
@@ -572,9 +583,10 @@ There is a Pet Shop Boy standing here cuddling something furry in his hands.
    As you look at him, he opens his hands to reveal a rat!
 ~
 26634 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3090
 kitten pets~

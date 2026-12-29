@@ -8,7 +8,7 @@ visitor into the tower before they enter for security.  He is rather satisfied
 with his duties now and carries an arrogant smirk.
 ~
 12378 0 0 0 0 0 0 0 150 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 300 25000
 8 8 1
 E
@@ -24,7 +24,7 @@ for inspection.  He stands proud and tall for the safety of the people of Los
 Torres.
 ~
 12378 0 0 0 0 0 0 0 175 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 325 24000
 8 8 1
 E
@@ -39,9 +39,10 @@ not want to be bothered, she has many, many errands to run.  She looks in her
 purse, counts her money and checks for her ID cards.
 ~
 72 0 0 0 0 0 0 0 25 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #11703
 hired assassin~
@@ -54,9 +55,10 @@ to where he is.  He has been ordered by the government to kidnap any people who
 are planning to attack them.
 ~
 8316 0 0 0 0 0 0 0 -200 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 200 18000
 8 8 1
+WeaponReduction: 15
 E
 #11704
 zulthan waiter~
@@ -69,9 +71,10 @@ is very short. He is also a bit on the pudgy side as well, though he doesn't
 seem to care.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 11700
 #11705
@@ -85,9 +88,10 @@ and purple stains on it.  She lazily will take her customer's orders and she
 seems to have an obsession with lace, due to the decor in the room.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 11706
 #11706
@@ -101,7 +105,7 @@ a scar in his left cheek that looks like a slash from a weapon or a claw of
 sorts.
 ~
 16394 0 0 0 65536 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 4 8 1
 E
@@ -117,10 +121,11 @@ boots'.  He is wearing a black robe over what seems to be flowing black pants
 and a black shirt.
 ~
 74 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+200 4d5+4
+20 14 -2 4d4+260 4d5+4
 0 0
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 20
 E
 T 11707
 #11708
@@ -135,9 +140,10 @@ She is mumbling to herself as she carefully watches to anyone opposing the
 government.
 ~
 2074 0 0 0 524288 0 0 0 -200 E
-14 16 1 3d2+140 2d4+2
+14 16 1 3d2+168 2d4+2
 450 21000
 8 8 2
+WeaponReduction: 15
 E
 #11709
 assassin chieftain~
@@ -151,7 +157,7 @@ has long black hair that flies out from behind her veiled head.  She has a very
 tall and skinny figure and she stands with her hand on her hip.
 ~
 10266 0 0 0 80 0 0 0 -200 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 1000 29500
 8 8 2
 E
@@ -167,9 +173,10 @@ face.  He has a stubbled beard growing from lack of grooming and he smells like
 a skunk in an exhaust pipe!
 ~
 72 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 4 8 1
+WeaponReduction: 15
 E
 T 11729
 #11711
@@ -184,7 +191,7 @@ random people for a laugh, and makes lewd gestures at those who have
 disrespected him before.
 ~
 10 0 0 0 0 0 0 0 -50 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -200,9 +207,10 @@ covered in dirt, though it is hard to tell through her bushy medium length hair.
 
 ~
 138 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 12500
 8 8 2
+WeaponReduction: 15
 E
 T 11730
 #11713
@@ -217,7 +225,7 @@ hair is blonde with a white streak of hair down the right.  His eyes are colored
 differently, one being brown and one being hazel.
 ~
 26 0 0 0 0 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -231,9 +239,10 @@ interest instead of who she is supposed to represent.  She constantly sends off
 any messages of complaint to her, and is blatantly corrupt.
 ~
 10 0 0 0 0 0 0 0 -150 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 17500
 8 8 2
+WeaponReduction: 15
 E
 #11715
 government official cecille~
@@ -246,10 +255,11 @@ up five seconds ago and its rather irritating.  She seems like she would be
 easily persuaded to believe one way or the other even if its unjust.
 ~
 10250 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 11500
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #11716
 government official thedoric~
@@ -263,7 +273,7 @@ as he meets with people.  He tends to favor those who agree with him, and maybe
 he's a bit irrational when it comes to those who don't...
 ~
 10266 0 0 0 0 0 0 0 -250 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 250 32400
 8 8 1
 BareHandAttack: 7
@@ -280,7 +290,7 @@ from the council, though he looks like he could use some help.  Maybe you should
 say hello to him?
 ~
 10 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -296,10 +306,11 @@ stepping right in front of the path so that no one will go through.  He has a
 bald head and is also wearing a pair of black sunglasses.
 ~
 262170 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 25
 E
 T 11719
 T 11720
@@ -331,9 +342,10 @@ The artist paints another picture.
 disgust trying to think of ideas for his next masterpiece.
 ~
 10 0 0 0 0 0 0 0 50 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #11721
 journalist~
@@ -345,9 +357,10 @@ sheet of questions to ask the citizens of Los Torres.  The questions mainly deal
 with the government, though most people seem unwilling to answer them.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #11722
 fat chef~
@@ -359,9 +372,10 @@ curly mustache.  He is wearing a big poofy hat that chefs normally wear and a
 big white apron that somehow manages to fit around his grandiose waist.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 #11723
 crying man~
@@ -372,9 +386,10 @@ A crying man mopes on one of the pews about how he lost his wedding ring.
 repeatedly for some reason, making all the citizens nearby uncomfortable.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 T 11727
 #11724
@@ -399,9 +414,10 @@ She carries a bunch of towels in her hand and is busy doing the laundrywork to
 care about anything else.
 ~
 10 0 0 0 0 0 0 0 150 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #11726
 karate instructor~
@@ -414,7 +430,7 @@ currently practicing one of his forms right now with his eyes closed, thinking
 about what he is doing.
 ~
 10 0 0 0 64 0 0 0 100 E
-15 15 1 3d3+150 3d2+3
+15 17 1 3d3+172 3d2+3
 150 23500
 8 8 1
 BareHandAttack: 13
@@ -430,9 +446,10 @@ having dust in the room, as she keeps slapping them out of the air with a
 feather duster.
 ~
 10 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 2
+WeaponReduction: 15
 E
 #11728
 little alex~
@@ -472,9 +489,10 @@ has a green dress on and she is aggravated by the mess that all of her students
 had made when they left.
 ~
 10 0 0 0 0 0 0 0 50 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 2
+WeaponReduction: 15
 E
 #11731
 janitor~
@@ -486,9 +504,10 @@ T-shirt and blue jeans, and seems very cranky.  HE is unhappy that he has to
 clean up the messes that people make on the walls.
 ~
 10 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 E
 $

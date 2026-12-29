@@ -10,9 +10,10 @@ safest reaction is to back away -- it will not try to attack you if you leave it
 alone.
 ~
 10 0 0 0 16 0 0 0 -200 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 T 4000
 #4001
@@ -85,9 +86,10 @@ A tall warrior is here.  He has more scars than anyone you have ever seen.
    He seems to be a strong, brainless fighter.
 ~
 110 0 0 0 0 0 0 0 -300 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #4051
 warrior~
@@ -123,9 +125,10 @@ pattern is variable, but the back is drab brown.  The snake stands its ground
 and hisses at you.
 ~
 10 0 0 0 0 0 0 0 -600 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 T 4000
 #4054
@@ -148,9 +151,10 @@ A large hobgoblin is here.
    The hobgoblin looks quite dangerous.
 ~
 76 0 0 0 0 0 0 0 -500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #4056
 orc~
@@ -185,8 +189,9 @@ A hill giant is here, tossing some rocks around.
 come to the conclusion that he isn't very intelligent.
 ~
 65608 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 $

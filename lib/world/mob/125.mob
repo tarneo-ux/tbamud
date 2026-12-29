@@ -89,9 +89,10 @@ he used to be one of the Kings most elite guards.  He truly must have been a
 fierce opponent in battle if the rumors are true.
 ~
 16394 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12506
 doctor~
@@ -102,9 +103,10 @@ A doctor was busy performing an amputation before you interrupted him.
 He tries to ignore you and get back to his work.
 ~
 10 0 0 0 0 0 0 0 400 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #12507
 troll crazed~
@@ -153,9 +155,10 @@ A woman who lost her home and husband in the battle.
 home and husband.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #12511
 broken man~
@@ -166,9 +169,10 @@ A man weeps in misery at the loss of everything he has ever known.
 He just wants to know why.
 ~
 72 0 0 0 0 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12512
 stray dog~
@@ -204,9 +208,10 @@ Atropos is here selling baked items.
 flower everywhere.  Atropos says, 'What can I get ya today?  '
 ~
 16394 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12564
 Elina~
@@ -216,9 +221,10 @@ Elina is here greeting you.
    She smiles warmly and looks like she really wants to help.
 ~
 10 0 0 0 0 0 0 0 600 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #12566
 taber man short fat~
@@ -231,9 +237,10 @@ sets his cleaver down and beams a smile at you as he begins to show you his cuts
 of meat.
 ~
 16394 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12569
 ascepleptous~
@@ -243,9 +250,10 @@ Ascepleptous the healer is here, tending to the wounded.
    He has a gentle hand and friendly smile as he gives aid to those in need.
 ~
 20490 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #12597
 the elite guard~
@@ -257,9 +265,10 @@ present day exulted position as an elite guard.  She seems very proud of
 herself.
 ~
 10 0 0 0 0 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 Str: 25
 Dex: 25
 Int: 25

@@ -9,7 +9,7 @@ holding a multi-colored staff.  Although he appears to be older than the oldest
 man, he seems to have an inner strength which most mortals cannot overcome.
 ~
 74 0 0 0 16 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -25,7 +25,7 @@ halfling of peace, he will fight you to the death if you attempt to take away
 that which belongs to him.
 ~
 74 0 0 0 20 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
@@ -177,9 +177,10 @@ The Thain commands respect from all Shire folk.
 he's in office, the Shire will always remain a safe haven for Shire folk.
 ~
 72 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 E
 #27713
 innkeeper~
@@ -190,9 +191,10 @@ The Innkeeper stands here awaiting your order.
 local gossip.  In his younger days, he was quite a seasoned traveller.
 ~
 74 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #27714
 miller~
@@ -232,7 +234,7 @@ wears on his countenance is solemn and tragic.  He cares not for this world any
 longer and wearies of it.
 ~
 10 0 0 0 0 0 0 0 600 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 6 6 1
 E
@@ -246,7 +248,7 @@ dwarves of his land.  His glowing eyes peer out of his bushy face and stare
 beyond your gaze.
 ~
 10 0 0 0 0 0 0 0 200 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 6 6 1
 E
@@ -259,9 +261,10 @@ the shopkeeper smiles and patiently waits for you to buy something.
 like you.
 ~
 10 0 0 0 0 0 0 0 600 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 #27719
 grocer~
@@ -273,9 +276,10 @@ However, he also knows that it's worth protecting and so will do everything in
 his power to prevent riff-raff like you from stealing it.
 ~
 10 0 0 0 0 0 0 0 600 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 #27720
 blacksmith~
@@ -286,9 +290,10 @@ The blacksmith bids you welcome to his humble store.
 and armor would certainly help him in any fight against riff-raff like you.
 ~
 10 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #27721
 battle master~
@@ -299,9 +304,10 @@ The battle master offers to train any aspiring fighters.
 
 ~
 10 0 0 0 0 0 0 0 350 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #27722
 halfling youth~
@@ -408,9 +414,10 @@ The Innkeeper stands here awaiting your order.
 local gossip.  In his younger days, he was quite a seasoned traveller.
 ~
 10 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #27731
 receptionist~
@@ -420,9 +427,10 @@ The receptionist sits here, signing forms.
    He is a very professional looking type.
 ~
 10 0 0 0 0 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #27732
 sheriff~
@@ -448,9 +456,10 @@ of dark curls.  Busily writing down orders, she scurries from one customer to
 another, grabbing plates and setting them down on tables.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #27734
 elderly tailor~
@@ -462,8 +471,9 @@ bent and frail looking.  Wrinkled, calloused hands caress the fabric in his
 hands expertly, as though this is a trade he has held his whole life.
 ~
 10 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 $

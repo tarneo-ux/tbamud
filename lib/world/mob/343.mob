@@ -37,9 +37,10 @@ eyes, big nose, giant ears, freckles among the zits on his face and green teeth
 under the braces he wears in his mouth, EEEW..
 ~
 516186 0 0 0 2424 0 0 0 325 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 14
@@ -118,9 +119,10 @@ this one does not exactly like his job in this world and looks a little bit pink
 from the booze. It also appears very depressed and down on its luck.
 ~
 1040458 0 0 0 589840 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 SavingPara: 3
 SavingRod: 3
 SavingPetri: 3
@@ -137,9 +139,10 @@ a dragon on the back and wears sandals.  Although she is not oriental, she has
 black hair, deep brown eyes and a narrow trim figure.
 ~
 520204 0 0 0 0 0 0 0 350 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 Str: 16
 Dex: 17
 Int: 13
@@ -162,9 +165,10 @@ chest and able to tear the victim in half with its bare hands.  It has an
 expressionless look on its face despite its red glowing eyes.
 ~
 520266 0 0 0 2424 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16
@@ -188,9 +192,10 @@ wispy arms and legs and a huge center body.  It has yellow glowing eyes and a
 bluish electrical glow about it.
 ~
 520266 0 0 0 133500 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 Str: 16
 Dex: 16
 Int: 16

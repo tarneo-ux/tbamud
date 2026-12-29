@@ -46,9 +46,10 @@ A huge diamond golem is standing guard here.
    It looks quite strong.
 ~
 256090 0 0 0 16 0 0 0 500 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 0
+WeaponReduction: 20
 E
 #2504
 mage young~
@@ -59,9 +60,10 @@ A young mage wanders about, oblivious to all.
 Then again, he may just have a headache.
 ~
 200 0 0 0 16 0 0 0 450 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 2501
 #2505
@@ -72,9 +74,10 @@ Strick is here levitating drinks to his customers.
    He looks rather harmless, but then again so does a sleeping dragon.
 ~
 10 0 0 0 16 0 0 0 750 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #2506
 tatorious wizard~
@@ -84,9 +87,10 @@ Tatorious the wizard is here counting his earnings.
    Tatorious winks at you mischievously.
 ~
 10 0 0 0 16 0 0 0 900 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #2507
 ezmerelda cook~
@@ -97,9 +101,10 @@ Ezmerelda the cook is here stirring a large pot of something.
 certainly fits what you would expect in a tower fulls of mages.
 ~
 10 0 0 0 16 0 0 0 -500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 2501
 #2508
@@ -110,9 +115,10 @@ The cook's assistant is here assisting the cook.
    This young man is busy adding strange ingredients to the large pot.
 ~
 4298 0 0 0 16 0 0 0 -200 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 T 2501
 #2509
@@ -126,7 +132,7 @@ mouth, whether to keep him from screaming, or to silence his spell casting you
 cannot tell.  He looks quite mad, no doubt he has been mistreated horribly.
 ~
 202 0 0 0 0 0 0 0 100 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -138,7 +144,7 @@ The Jailor is here enjoying a comfortable nap.
    He looks rather dirty.
 ~
 10 0 0 0 16 0 0 0 100 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 4 4 1
 E
@@ -176,7 +182,7 @@ A pair of disembodied eyes floats here glaring at you.
    The eyes smoulder with hatred.
 ~
 98408 0 0 0 80 0 0 0 -600 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -188,9 +194,10 @@ A visiting mage is here snoring away in peaceful slumber.
    He looks quite sleepy.
 ~
 206 0 0 0 16 0 0 0 250 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 4 4 1
+WeaponReduction: 15
 E
 T 2501
 #2515
@@ -279,9 +286,10 @@ The instructor screams at your interruption and attacks you.
    He looks quite angry at your interruption.
 ~
 170 0 0 0 16 0 0 0 300 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 2501
 #2522
@@ -305,7 +313,7 @@ A spell teacher screams at your interruption and attacks.
    The teacher is quite fierce and rather frightening.
 ~
 170 0 0 0 16 0 0 0 300 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -334,7 +342,7 @@ people living here, and what toll the magic draws...  This man might be as young
 as you.
 ~
 206 0 0 0 16 0 0 0 400 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -362,7 +370,7 @@ The battle mistress is here teaching the fine uses of a dagger.
 user.
 ~
 67754 0 0 0 16 0 0 0 200 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 2
 E
@@ -376,7 +384,7 @@ A spell teacher is here relaxing.
 spells, and inattentive students.
 ~
 74 0 0 0 16 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 5 5 1
 E
@@ -390,9 +398,10 @@ An aged wizard is sleeping here.
 better not wake him up.
 ~
 232 0 0 0 16 0 0 0 350 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 4 8 1
+WeaponReduction: 20
 E
 T 2501
 #2530
@@ -404,9 +413,10 @@ A scribe is here working on some manuscripts.
 
 ~
 206 0 0 0 16 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 2501
 #2531
@@ -418,7 +428,7 @@ A scribe is here working diligently on some translations.
 she is translating.
 ~
 206 0 0 0 16 0 0 0 500 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
@@ -432,9 +442,10 @@ The Master Scribe is here looking a little upset
 master scribe screams 'How dare you interrupt my important work???  '
 ~
 234 0 0 0 16 0 0 0 100 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2533
@@ -446,7 +457,7 @@ The scribe's assistant is here folding parchments.
 those ones are rolled and sealed with wax.
 ~
 234 0 0 0 16 0 0 0 100 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -460,9 +471,10 @@ The Enchanter is here placing a dweomer upon well made sword.
 destroy the weapon or make it many times more powerful than it already is.
 ~
 170 0 0 0 16 0 0 0 -200 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2535
@@ -473,9 +485,10 @@ A well crafted sword lies on the work table here.
    It looks quite sharp.
 ~
 256170 0 0 0 16 0 0 0 -500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #2536
 alchemist~
@@ -487,9 +500,10 @@ wildly, and he starts to drool.  The Mad Alchemist throws back his head and
 cackles with insane glee!
 ~
 234 0 0 0 16 0 0 0 150 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2537
@@ -502,9 +516,10 @@ the gateway before he loses his soul to the creatures on the other side of it.
 
 ~
 234 0 0 0 16 0 0 0 -200 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2538
@@ -515,9 +530,10 @@ The Master Charmer utters the words, 'uuuzzldctz'.
    The Master Charmer sizes you up, always looking for a new pet.
 ~
 42 0 0 0 16 0 0 0 -400 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2539
@@ -528,7 +544,7 @@ A wooden golem stands a silent vigil here, guarding the stairs.
    He looks flammable.
 ~
 258154 0 0 0 16 0 0 0 100 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 0
 E
@@ -540,9 +556,10 @@ The Master Spellbinder is here re-charging a blackened wand.
    The Master Spellbinder snarls at you and attacks.
 ~
 234 0 0 0 16 0 0 0 -500 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2541
@@ -554,9 +571,10 @@ The Golem Maker is here chiseling some stone.
 of fussing over it.
 ~
 170 0 0 0 16 0 0 0 300 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2542
@@ -567,9 +585,10 @@ A granite golem stands here waiting to do its master's bidding.
    It looks like a statue, until you see it shamble towards you.
 ~
 258154 0 0 0 16 0 0 0 300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 0
+WeaponReduction: 20
 E
 #2543
 golem bronze~
@@ -579,7 +598,7 @@ A bronze golem stands here shining in the light.
    He looks rather dim witted.
 ~
 258154 0 0 0 16 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -592,9 +611,10 @@ A flesh golem stands guard here
 resemble anything human.
 ~
 258154 0 0 0 16 0 0 0 200 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #2545
 golem cloth~
@@ -617,9 +637,10 @@ An adamantite golem stands here looking very dangerous.
 somewhat un-intelligent.
 ~
 258154 0 0 0 16 0 0 0 350 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #2547
 golem clay~
@@ -629,7 +650,7 @@ A clay golem stands guard here.
    This large golem almost looks like it is made of dirt.
 ~
 258154 0 0 0 16 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -642,9 +663,10 @@ An enormous multi-colored three-headed dragon growls at you.
 stands a small harmless looking old man.
 ~
 206 0 0 0 16 0 0 0 150 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2549
@@ -658,9 +680,10 @@ which serve as eyes can be seen through the shadow.  The Necromancer shrieks
 some obscenities and orders his minions to attack.
 ~
 234 0 0 0 16 0 0 0 -950 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 T 2501
 #2550
@@ -671,7 +694,7 @@ An animated skeleton screams silently and attacks.
    It feels no pain, and hacks at you ruthlessly.
 ~
 712874 0 0 0 16 0 0 0 -500 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -684,7 +707,7 @@ An undead giant lumbers towards you.
 zombie.
 ~
 712812 0 0 0 16 0 0 0 -500 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -698,9 +721,10 @@ her mouth should be, comes a disgusting giggling sound that makes your skin
 crawl with revulsion.
 ~
 108 0 0 0 16 0 0 0 -450 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 2501
 #2553
@@ -711,9 +735,10 @@ The Librarian has fallen asleep at his desk here.
    He looks like a rather peaceful old man.
 ~
 234 0 0 0 16 0 0 0 450 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 4 8 1
+WeaponReduction: 20
 E
 T 2501
 #2554
@@ -726,9 +751,10 @@ has given up his station in the mage guild hierarchy in order to serve the Great
 Master in hopes of gleaning secrets one could never hope to uncover alone.
 ~
 110 0 0 0 16 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2555
@@ -741,7 +767,7 @@ contentedly.  It looks rather harmless, until you notice its very large claws.
 
 ~
 74 0 0 0 524304 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
@@ -753,9 +779,10 @@ The Master of Neutrality is here contemplating the balance of the Universe.
    He looks quite peaceful.
 ~
 2894 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 2501
 #2557
@@ -768,9 +795,10 @@ must have been beautiful, now the scar combined with what seems to be a
 permanent scowl make her looks quite fearsome.
 ~
 110 0 0 0 16 0 0 0 -750 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
+WeaponReduction: 20
 E
 T 2501
 #2558
@@ -782,7 +810,7 @@ A black cat with its fur up hisses at you.
 question.
 ~
 74 0 0 0 524304 0 0 0 -800 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 0
 E
@@ -794,9 +822,10 @@ The Master of the Black Robes is here plotting vile deeds.
    The Master glares at you.
 ~
 3662 0 0 0 16 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 2501
 #2560
@@ -808,9 +837,10 @@ A white robed apprentice screams at your desecration of goodness.
 unworthy of this honor!  '
 ~
 174 0 0 0 16 0 0 0 750 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 T 2501
 #2561
@@ -821,7 +851,7 @@ A white cat is here preening its fur.
    It seems to be nothing more than a large ball of fluff with claws.
 ~
 74 0 0 0 524304 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -833,9 +863,10 @@ The Master of Goodness is here frowning at your intrusion.
    He looks like a self-righteous bastard.
 ~
 3406 0 0 0 16 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 2501
 #2563
@@ -847,9 +878,10 @@ A large calico cat is lounging about here.
 beautiful jewel encrusted collar about its neck is its only adornment.
 ~
 74 0 0 0 524304 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #2564
 guildmaster grand mistress~
@@ -862,9 +894,10 @@ appearance through the use of strong magicks.  The Grand Mistress pets her
 familiar and smiles at you in confidence.
 ~
 2062 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 2501
 $

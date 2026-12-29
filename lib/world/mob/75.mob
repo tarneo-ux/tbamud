@@ -7,9 +7,10 @@ A small doe stands here grazing.
 hangs from an old wound on its side.
 ~
 14 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 Str: 12
 Dex: 18
 Int: 9
@@ -25,9 +26,10 @@ protruding from its mouth.  As it shifts its head around looking for the way out
 its eyes shine red.
 ~
 30 0 0 0 1048592 0 0 0 -200 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 T 7505
 #7508
@@ -39,7 +41,7 @@ A giant fruit bat hangs here sleeping.
 tree.  Its black wings are wrapped around its body like a cozy blanket.
 ~
 8206 0 0 0 0 0 0 0 1000 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 4 4 1
 BareHandAttack: 3
@@ -59,10 +61,11 @@ gold bands around the upper part of both his arms and has a white cloth tied
 around his waist.
 ~
 4122 0 0 0 16 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 Str: 14
 Dex: 12
 Int: 10
@@ -75,10 +78,11 @@ A black kitten is lying here sleeping.
    A black kitten looks like a cute, fuzzy ball.
 ~
 10 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 4 4 1
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #7514
 large fat man~
@@ -90,9 +94,10 @@ He has a large brown cloth wrapped around his waist.  His skin is sweaty and
 oily, he smells horrible.
 ~
 4110 0 0 0 8192 0 0 0 300 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 Dex: 8
 E
 #7515
@@ -105,10 +110,11 @@ she had big brown eyes and a very dark tan.  She wears a yellow dress tied
 around the neck and waist.
 ~
 74 0 0 0 8200 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 Str: 8
 Dex: 20
 Int: 10
@@ -122,9 +128,10 @@ A short woman stands here.
 She is barefoot and wears only a white dress tied at one shoulder.
 ~
 2248 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 Str: 13
 Dex: 15
 E
@@ -138,10 +145,11 @@ carries a small bow and arrow as he searches around looking for something to aim
 at for target practice.
 ~
 254040 0 0 0 524288 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 E
 #7522
 barkeeper woman~
@@ -152,9 +160,10 @@ The barkeeper is standing here.
 smiles at you revealing several gaps where she is missing teeth.
 ~
 10 0 0 0 0 0 0 0 -300 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 T 7522
 #7523
@@ -168,10 +177,11 @@ its tail.  The tail is extremely long and is probably more than half the length
 of this strange reptile.
 ~
 67660 0 0 0 4 0 0 0 -100 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 2
+WeaponReduction: 15
 Str: 8
 Int: 7
 Wis: 7
@@ -185,10 +195,11 @@ A native woman sits here.
 brightly colored dress.  Her black hair is held back with a pearl hair piece.
 ~
 2058 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #7525
 man fisherman ~
@@ -200,9 +211,10 @@ He has a dark tan and is quite muscular.  His clothing is a simple cloth wrapped
 around his waist.
 ~
 83994 0 0 0 0 0 0 0 -200 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 Str: 14
 Dex: 14
 Wis: 12
@@ -217,10 +229,11 @@ It stands slightly bent over a little over six feet in height.  It glares its
 sharp teeth at you.
 ~
 4106 0 0 0 0 0 0 0 -300 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 15
 Str: 10
 Dex: 14
 Int: 6
@@ -235,10 +248,11 @@ A thick vine is blocking the path.
 green base with small yellow leaves.
 ~
 4110 0 0 0 64 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 10
+WeaponReduction: 15
 Str: 15
 Dex: 9
 Int: 9
@@ -254,9 +268,10 @@ can see he is tall and thin.  The large hood of the robe drapes over his eyes
 only leaving his long white beard visible.
 ~
 1802 0 0 0 524288 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 Str: 12
 Dex: 13
 Int: 15
@@ -274,10 +289,11 @@ that glows onto this lovely flower enhancing its beauty is actually glowing from
 within the flower.
 ~
 18446 0 0 0 64 0 0 0 -500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 10
+WeaponReduction: 15
 Str: 15
 Dex: 12
 E
@@ -291,10 +307,11 @@ about the room as it sniffs the air.  As it lifts its head you can see it has
 very long front teeth on both the top and bottom of its mouth.
 ~
 76 0 0 0 0 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #7539
 man witch doctor~
@@ -306,7 +323,7 @@ He is softly chanting strange incantations.  He sways his arms around tossing
 black powder into a large pewter bowl set in the center of the pentagram.
 ~
 172042 0 0 0 0 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 12
@@ -326,10 +343,11 @@ ten feet.  Its talons look large enough to grasp large cows making the perfect
 size dinner.
 ~
 18462 0 0 0 65536 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 15
 Str: 15
 Dex: 16
 Wis: 10
@@ -344,10 +362,11 @@ of jewelry, and unlike the natives he is well dressed.  Something about him
 doesn't look quite right.
 ~
 24668 0 0 0 0 0 0 0 -400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 Dex: 20
 E
 T 7552
@@ -361,9 +380,10 @@ gentleman attire but new.  His hair is short and black with a touch of gray at
 the temples.
 ~
 18442 0 0 0 0 0 0 0 -300 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 Str: 15
 Dex: 15
 Int: 19
@@ -378,9 +398,10 @@ A refined lady stands here gracefully.
 pearls and strands of gold.  She wears a long, flowing, white gown.
 ~
 16666 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 Str: 10
 Dex: 15
 Int: 13
@@ -395,9 +416,10 @@ A  cook is here preparing a dish for a banquet.
 her.  Her black hair is pulled back and covered with a large scarf.
 ~
 2074 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #7567
 voodoo doll~
@@ -407,10 +429,11 @@ A cloth doll is lying here.
    The cloth doll looks tortured from needles poked into its eyes.
 ~
 16906 0 0 0 1572868 0 0 0 -1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 5 5 0
 BareHandAttack: 13
+WeaponReduction: 15
 E
 T 7567
 #7570
@@ -421,10 +444,11 @@ The guard stands here in front of the door.
    The guard is wearing silver armor.  He stares at you watching you closely.
 ~
 22554 0 0 0 16 0 0 0 200 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 15
 Dex: 10
 Int: 12
@@ -439,10 +463,11 @@ A black panther crouches down ready to strike!
 green eyes shine out from under is sleek, black fur.
 ~
 28730 0 0 0 1572868 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 Str: 12
 Dex: 14
 E
@@ -456,9 +481,10 @@ A young servant girl stands here waiting.
 cloth tied around her head to hold back her long black hair.
 ~
 118794 0 0 0 8196 0 0 0 200 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #7573
 kiona woman empress~
@@ -470,7 +496,7 @@ long robe about her but has removed everything else except some gold jewelry and
 a elegant hair comb holding her black hair up.
 ~
 253978 0 0 0 73736 0 0 0 1000 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 6 6 2
 Dex: 9
@@ -487,10 +513,11 @@ A sea turtle is standing here.
 sits here in the sand it uses its back legs to dig into the sand.
 ~
 4106 0 0 0 128 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #7585
 native woman girl~
@@ -501,9 +528,10 @@ A young native woman is playing at the waters edge.
 then continues running in and out of the water.
 ~
 26 0 0 0 0 0 0 0 100 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #7588
 old man~
@@ -513,9 +541,10 @@ An old man is standing here.
    The old man peers over his glasses at you.
 ~
 138 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 7588
 #7589
@@ -527,9 +556,10 @@ The young man is standing here selling fruit.
 at.
 ~
 14 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 7589
 #7590
@@ -542,9 +572,10 @@ He wears a long blue robe with gold embroidery.  He has thin, long, white, hair
 growing from the top of his head to the bottom of his chin.
 ~
 253962 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 Str: 12
 Dex: 8
 Int: 18
@@ -561,10 +592,11 @@ back is standing up as it looks around.  Foam drips from the corner of its mouth
 as it bares its teeth.
 ~
 2062 0 0 0 1572880 0 0 0 -100 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 Str: 13
 Dex: 13
 Int: 10

@@ -7,9 +7,10 @@ Samantha smiles as you enter her shop.
 She is very pleased to see you.
 ~
 188442 0 0 0 65616 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #23401
 newbie training mob~
@@ -144,9 +145,10 @@ The Armorer is watching you eagerly.
 have been in a battle or two.  He has a kind looking face.
 ~
 188426 0 0 0 80 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #23495
 Brownie~

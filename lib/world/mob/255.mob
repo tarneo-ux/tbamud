@@ -35,10 +35,11 @@ The Captain blurs into focus, just as he slams his weapon into your head!
 And much meaner!
 ~
 763962 0 0 0 65556 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 25
 E
 #25503
 ghost cook pirate~
@@ -49,10 +50,11 @@ The ghost of the pirate cook blurs into focus before your eyes.  Is that a meat 
 enough for that.
 ~
 755770 0 0 0 65540 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 E
 #25504
 first mate ghost pirate~
@@ -62,10 +64,11 @@ The ghost of the First Mate comes flying at you, a silent scream of fury on it's
    This man must have been a maniac even when he was alive!
 ~
 712824 0 0 0 65540 0 0 0 -1000 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 25
 E
 #25505
 sailor old man~
@@ -76,10 +79,11 @@ An old sailor sits before the fire, cross-legged, staring at the flames.
 domain.
 ~
 2074 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 6 6 1
 BareHandAttack: 5
+WeaponReduction: 20
 E
 #25506
 bones pile~
@@ -89,9 +93,10 @@ A pile of bones suddenly rises up, comes to life and attacks!
    Horror of horrors, RUN!
 ~
 753706 0 0 0 4 0 0 0 -1000 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 0
 BareHandAttack: 9
+WeaponReduction: 15
 E
 $

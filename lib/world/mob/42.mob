@@ -7,10 +7,11 @@ A red dragon is curled up here.
 toward you, breathing a small cloud of smoke.
 ~
 188474 0 0 0 0 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 20
 E
 #4201
 king dragons~
@@ -22,10 +23,11 @@ narrows his eyes and breathes a cloud of sulfur smoke into your face, making you
 cough and take a step backwards.
 ~
 42 0 0 0 48 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 25
 Str: 25
 Dex: 20
 Int: 25
@@ -40,10 +42,11 @@ A dragon hatchling is lying here curled up into a ball
    It looks up at you and breathes a small tongue of flame.
 ~
 253982 0 0 0 56 0 0 0 -10 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 20
 E
 #4203
 troll~
@@ -53,9 +56,10 @@ A large, hulking troll is standing here.
    It looks big, and very hungry...
 ~
 253978 0 0 0 56 0 0 0 -1000 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
+WeaponReduction: 20
 E
 #4204
 dragon guard~
@@ -65,10 +69,11 @@ A dragon is here, blocking your way
    He looks at you, and you see a dangerous glint in his eye...
 ~
 253978 0 0 0 120 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 25
 E
 #4205
 elf slave enslaved servant~
@@ -79,10 +84,11 @@ An elf is here, mopping the floor.
 by the dragons long ago.
 ~
 256010 0 0 0 0 0 0 0 1000 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 2
 BareHandAttack: 7
+WeaponReduction: 20
 E
 #4206
 dragon green~
@@ -93,10 +99,11 @@ A green dragon is standing here!
 already seen you, so there is no good in running.
 ~
 254076 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+220 3d3+3
+22 13 -3 4d4+286 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 20
 E
 #4207
 dragon king ~
@@ -108,9 +115,10 @@ narrows his eyes and breathes a cloud of sulfur smoke into your face, making you
 cough and take a step backwards.
 ~
 83982 0 0 0 16 0 0 0 -800 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 Str: 20
 Dex: 20
 Int: 20

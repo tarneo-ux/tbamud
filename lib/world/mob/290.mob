@@ -7,9 +7,10 @@ A sea serpent swims around here.
 way.
 ~
 76 0 0 0 1048592 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 0
+WeaponReduction: 15
 E
 #29001
 lizardman sentry~
@@ -19,9 +20,10 @@ A lizardman sentry sentries here.
    He seems to be doing a good job sentrying.
 ~
 170 0 0 0 16 0 0 0 -150 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #29002
 lizardman wizard~
@@ -32,7 +34,7 @@ A lizardman wizard is conjuring here.
 Yet.
 ~
 10 0 0 0 0 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 6 1
 E
@@ -44,9 +46,10 @@ A large water elemental is swimming about here.
    It seems to be part of the conjuring spell the wizard is casting.
 ~
 42 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #29004
 lizardman guard~
@@ -57,9 +60,10 @@ A lizardman guard is guarding this area from people like you.
 proven by the simple fact that you are still here.
 ~
 14 0 0 0 16 0 0 0 -100 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #29005
 lizardman prince~
@@ -69,9 +73,10 @@ The lizardman prince glares at you.
    His glare is very unnerving.  Maybe you should attack him...
 ~
 14 0 0 0 16 0 0 0 -350 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 #29006
 hooper old man~
@@ -83,8 +88,9 @@ his head forward and looks over his glasses at you.  'Is there something that
 you would like to buy?  ', he asks politely.
 ~
 188618 0 0 0 16 0 0 0 250 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 $

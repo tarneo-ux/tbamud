@@ -6,10 +6,11 @@ A butler walks up to you and states, 'please follow me, sir.'
    Dressed all in black, looking like a very capable and dependable man.
 ~
 200 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 20
 E
 #26101
 five headed demon~
@@ -20,10 +21,11 @@ A huge five headed demon rises up up on its haunches and attacks!
 I guess that means you!
 ~
 194586 0 0 0 16 0 0 0 -1000 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #26102
 man~
@@ -33,9 +35,10 @@ A man sits here, chatting happily with a handsome older woman.
    Looks like he just might get lucky.
 ~
 256026 0 0 0 16 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
+WeaponReduction: 15
 E
 #26103
 woman~
@@ -45,7 +48,7 @@ A woman sits here, chatting with a young man.
    Looks like a socialite who has seen better days.
 ~
 256026 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 6 6 2
 E
@@ -57,7 +60,7 @@ A balding man sits in a recliner, feet up, before the fire.
    Man, that looks comfey!
 ~
 253962 0 0 0 16 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 6 6 1
 E
@@ -69,7 +72,7 @@ A servant walks by, stiff backed and formal.
    Black slacks, white shirt, black overcoat - you know, a servant.
 ~
 6344 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -81,7 +84,7 @@ A maid walks by, ignoring you and all others as she goes about her business.
    Black dress, white smock.  She looks quite a bit like a maid.
 ~
 4296 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 2
 E
@@ -95,7 +98,7 @@ herself.  Strangely, she seems almost proud of those stains, almost as if they
 were decorations from battles past.
 ~
 2058 0 0 0 0 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 2
 BareHandAttack: 5
@@ -133,10 +136,11 @@ The Face suddenly comes alive, out of the picture, and attacks you!
    By the Gods, what IS it?
 ~
 229418 0 0 0 1572864 0 0 0 -1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #26112
 bear cat~
@@ -160,9 +164,10 @@ The man jumps up from the bed and although he has not a stitch on him, attacks!
    This guy must've been a little, err, busy?  When you landed in his room.
 ~
 42 0 0 0 80 0 0 0 100 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #26114
 woman cowering~
@@ -184,7 +189,7 @@ A vampiress stands naked in the shower, mouth open wide, gleefully slurping the 
    As beautiful as she may seem, she is ten times as dangerous.
 ~
 524318 0 0 0 65536 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 2
 BareHandAttack: 4
@@ -197,9 +202,10 @@ Old Marty stands behind the bar, mixing drinks.
    Good Old Marty, what a guy.
 ~
 188442 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #26117
 ma~
@@ -209,10 +215,11 @@ Ma sits here in her rockin' chair, knittin' away the time.
    -Ma asks, 'Are you one of Inna's friends?  '
 ~
 6154 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 2
 BareHandAttack: 13
+WeaponReduction: 25
 E
 #26118
 pa~
@@ -222,10 +229,11 @@ Pa sits with his whittlin' knife, whittlin' on some wood.
    -'Looks like another one of them damn hippies, Ma', Pa says.
 ~
 4106 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 1
 BareHandAttack: 10
+WeaponReduction: 25
 E
 #26119
 Dragon ancient~
@@ -236,10 +244,11 @@ An Ancient Dragon is resting on it's haunches in the center of the floor, one ey
 whoop your ass.
 ~
 2058 0 0 0 73808 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 25
 E
 #26120
 martin~
@@ -250,10 +259,11 @@ Martin dangles about four feet off the floor from a rope.
 Always so busy...  Guess he got this one thing done, though.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 0 0 1
 BareHandAttack: 10
+WeaponReduction: 25
 E
 #26121
 receptionist~
@@ -263,7 +273,7 @@ A receptionist sits at her desk, filing her nails.
    Undefined
 ~
 10 0 0 0 112 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 6 6 2
 E
@@ -275,9 +285,10 @@ Inna is here, busily brewing some kind of potion.
    Dressed in a white alchemist's robe, she still looks stunning.
 ~
 6282 0 0 0 0 0 0 0 100 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 6 6 1
+WeaponReduction: 25
 E
 #26123
 igor~
@@ -287,8 +298,9 @@ Igor is mixing a brew here.
    Looking tall, regal and powerful, you have to respect this man.
 ~
 6282 0 0 0 0 0 0 0 100 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 $

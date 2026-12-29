@@ -10,10 +10,11 @@ its large, ugly talons.  It stops clawing just enough to see you and bare its
 hideous teeth in a screeching hiss.
 ~
 14 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 2
+WeaponReduction: 15
 E
 T 3800
 #3801
@@ -27,9 +28,10 @@ odor.  The corpse seems to be human, but the head has been horribly bashed in.
 
 ~
 524314 0 0 0 65536 0 0 0 -100 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 3804
 #3802

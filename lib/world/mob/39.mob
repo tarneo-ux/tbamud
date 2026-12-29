@@ -6,10 +6,11 @@ A eunuch stands here, guarding the harem.
    He doesn't have any expression, nor anything special about him.
 ~
 10282 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 17
 Dex: 15
 Int: 13
@@ -25,10 +26,11 @@ seeing everything there is possible to see.  She is a traveler, judging by her
 semi-poor clothes, and probably not possessing of a lot of material wealth.
 ~
 2248 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 10
+WeaponReduction: 15
 Str: 14
 Dex: 13
 Int: 14
@@ -43,10 +45,11 @@ A man is here, wandering aimlessly.
 see.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 Str: 15
 Dex: 13
 Int: 12
@@ -80,9 +83,10 @@ carried in the two bags at his waist.  He politely encourages you to buy some of
 his works, unlike some of the people around DEMANDING you buy their wares.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 16
 Dex: 10
 Int: 16
@@ -97,10 +101,11 @@ A woman yells here, selling kitchenware.
 by to buy her wonderful kitchenware!
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #3918
 man selling furniture~
@@ -110,9 +115,10 @@ A man stands here, selling his furniture.
    This man is selling his furniture, and would like your business.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 14
 Int: 13
 Wis: 13
@@ -142,9 +148,10 @@ Degruziel's advisor stands here, looking important.
    He looks like he thinks himself very important.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 10
 Int: 16
 Wis: 12
@@ -159,10 +166,11 @@ doesn't look like the kind of person to mess with without thinking about it
 first.
 ~
 6216 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 Str: 13
 Dex: 13
 Int: 13
@@ -177,9 +185,10 @@ An elite patrolman is here, walking Haven and looking for trouble.
 make him angry.
 ~
 6216 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 Str: 15
 Dex: 15
 Int: 15
@@ -194,10 +203,11 @@ An elite guard stands here, protecting the innocent.
 bad idea to cross him.
 ~
 6154 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 Str: 15
 Dex: 15
 Int: 15
@@ -212,10 +222,11 @@ A citizen is here, resting and looking about himself happily.
 sits here, enjoying all of the life that goes on around him.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 1
 BareHandAttack: 7
+WeaponReduction: 15
 E
 #3925
 talented bard~
@@ -226,9 +237,10 @@ A bard is here, singing to a strummed tune.
 him coin...  Or buy him supper.
 ~
 2186 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 12
 Int: 15
 Wis: 14
@@ -259,10 +271,11 @@ wouldn't take any crap from anyone.  Some of the men in the room give her
 fearful glances if she so much as makes a slight threatening move.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 1
+WeaponReduction: 15
 E
 #3928
 mud snake mudsnake~
@@ -284,10 +297,11 @@ Little bubbles pip up through the water here.
    There is something strange about those bubbles...
 ~
 650 0 0 0 1048576 0 0 0 -100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #3930
 yappy dog~
@@ -368,9 +382,10 @@ intelligence.  He looks around at the opulence around him with disgust, appalled
 at such wasteful spending.  After all, this money could go to help the poor!
 ~
 6472 0 0 0 0 0 0 0 750 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 14
 Dex: 13
 Int: 15
@@ -386,10 +401,11 @@ demeanor and speech is of the high born, but she acts like a harlot, using her
 feminine allure on everyone nearby.
 ~
 2248 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 Str: 9
 Dex: 13
 Int: 15
@@ -406,9 +422,10 @@ manner shows he was born rich and has never known poverty as anything but
 missing a meal.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3938
 manor guard~
@@ -420,9 +437,10 @@ It must be important to him at least.  He closely scrutinizes everyone that
 walks past.
 ~
 6410 0 0 0 0 0 0 0 250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 14
 Dex: 14
 E
@@ -435,9 +453,10 @@ Degruziel's bodyguard stands here, watching him protectively.
 everyone that might wish harm his master...  By putting them six feet under.
 ~
 6410 0 0 0 0 0 0 0 500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 15
 Dex: 15
 Int: 12
@@ -473,10 +492,11 @@ inconspicuous, but apparently that isn't the case.  Dodging around and trying to
 walk quietly is only getting this filcher noticed.
 ~
 2264 0 0 0 1572864 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 13
 Dex: 14
 Int: 15
@@ -492,9 +512,10 @@ with a deft twist.  As he sees you looking his way he tries to fit into the
 shadows.
 ~
 72 0 0 0 0 0 0 0 -300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3943
 small child~
@@ -521,10 +542,11 @@ clothes.  His black moustache is slightly crooked.  It looks as if he messed up
 his trimming slightly.
 ~
 2062 0 0 0 0 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 6
+WeaponReduction: 15
 Str: 14
 Dex: 13
 Int: 15
@@ -538,10 +560,11 @@ A shadowy form is here.
    You can't really make out the features.
 ~
 2152 0 0 0 1572864 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 3
+WeaponReduction: 15
 Str: 14
 Dex: 15
 Int: 15
@@ -555,9 +578,10 @@ A man is here, sleeping in his bedroll.
    He is quite obviously asleep in his bedroll, and that is that.
 ~
 2058 0 0 0 0 0 0 0 -50 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 4 4 1
+WeaponReduction: 15
 E
 #3947
 black clad bully~
@@ -570,10 +594,11 @@ a nice guy.  He is clad all in black, and would blend in well with any shadows.
 
 ~
 2152 0 0 0 1572864 0 0 0 -550 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 Str: 16
 Dex: 15
 Int: 13
@@ -589,10 +614,11 @@ why somebody would want to be the king of this place is a sign of insanity in
 itself.  Some people are just different...  Whatever floats your boat.
 ~
 2218 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 1
+WeaponReduction: 15
 Str: 14
 Dex: 12
 Int: 16
@@ -634,10 +660,11 @@ A halfwit sits here, drooling.
 all day, watching their drool accumulate into a small puddle.
 ~
 142 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 6 1
 BareHandAttack: 6
+WeaponReduction: 15
 E
 #3952
 gibbering mad man~
@@ -648,10 +675,11 @@ A gibbering madman stands here, talking to the wall.
 language that only they can understand.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 1
+WeaponReduction: 15
 Str: 12
 Dex: 13
 Int: 14
@@ -667,10 +695,11 @@ once been a handsome man, but now he has scars across his cheeks.  The look like
 they might have been caused by fingernails.  Perhaps his own.
 ~
 2190 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 E
 #3954
 ships cook~
@@ -681,9 +710,10 @@ The ship's cook stands here, brandishing a baked bread nastily.
 brandishes a herring at his simmering delights.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 16
 Dex: 16
 Wis: 13
@@ -699,10 +729,11 @@ battles.  His left horn is broken in half, and scars mark his brown fur.  He
 doesn't look like someone you would want to mess with.
 ~
 26634 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 15
 E
 T 3906
 #3956
@@ -715,9 +746,10 @@ flowing blue robes.  She can always be seen mixing a potion or two, or helping
 people find things in her shop.
 ~
 26634 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 T 3905
 #3957
@@ -730,9 +762,10 @@ love in life is his money, and your money.  He would love to hold your money for
 you while you are out adventuring.
 ~
 26634 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 Str: 13
 Dex: 13
 Int: 16
@@ -782,10 +815,11 @@ A sunbather lies here, enjoying lying in the sand.
 stars all night.  She doesn't appear to have a care in the world.
 ~
 2186 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 2
 BareHandAttack: 1
+WeaponReduction: 15
 Str: 14
 Dex: 13
 Int: 13
@@ -799,10 +833,11 @@ A citizen is here, strolling past.
    He looks as if he is enjoying the fine scenery.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 15
 Dex: 15
 Int: 14
@@ -816,10 +851,11 @@ A citizen is here, strolling past.
    She looks as if she is enjoying the fine scenery.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 Str: 14
 Dex: 14
 Int: 15
@@ -833,10 +869,11 @@ A king crab is here, looking mean.
    The king crab does @RNOT@n like intruders in his lair.
 ~
 42 0 0 0 1048576 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 11
+WeaponReduction: 15
 E
 #3964
 woman~
@@ -848,10 +885,11 @@ Captain as if she doesn't really see him, but there is a wide smile on her face
 as if she is remembering something pleasant.
 ~
 2186 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 15
 Dex: 16
 Int: 13
 Wis: 14
@@ -866,10 +904,11 @@ has no work to do now that the ship is in the port.  He wears a soft smile, as
 though his daydream is good.  He also doesn't like people in his quarters...
 ~
 2090 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 15
 Str: 16
 Dex: 15
 Int: 14
@@ -885,10 +924,11 @@ will drop all of its fish onto the deck.  He has a spare net draped over his
 shoulder, in case the current one needs repairs.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 5
+WeaponReduction: 15
 E
 #3967
 fish pitcher~
@@ -900,10 +940,11 @@ the deck without even looking.  He knows there is and always will be cartmen
 down there waiting for him to throw a fish down into their carts.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 15
 Str: 16
 Dex: 15
 E
@@ -917,10 +958,11 @@ filled so that he may hurry away to the market and the vendor that wishes to
 purchase the fish.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #3969
 hurrying cart man~
@@ -931,10 +973,11 @@ A man speeds through the crowd here with his cart.
 he is going, and he isn't going to stop for anything if he can help it.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 14
 Dex: 12
 Int: 15
@@ -949,9 +992,10 @@ A patron of the bar stands here, singing loudly.
 in a loud clear voice, a bawdy sailing song.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 13
 Dex: 14
 Int: 10
@@ -969,10 +1013,11 @@ look at you, but you know he wishes you to buy a drink if you wish to stay any
 length of time.
 ~
 26634 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 Str: 16
 Dex: 13
 E
@@ -989,10 +1034,11 @@ some of the people nearby looking at him with obvious disgust, but some just
 plain don't care.  They see enough of his kind since the tavern was built.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 1
+WeaponReduction: 15
 Str: 8
 Dex: 7
 Int: 7
@@ -1010,9 +1056,10 @@ of Haven.  He impatiently taps his fingers on the counter as he waits for you to
 tell him what you wish of him.
 ~
 26634 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 Str: 16
 Dex: 15
 Int: 15
@@ -1033,10 +1080,11 @@ and such from one side of his cart to the other.  From his dress he looks like a
 sailor, as do most of the people in Haven.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 Str: 17
 Dex: 12
 Int: 10
@@ -1124,9 +1172,10 @@ Degruziel's Master of Torture stands here, looking very sinister.
 you.
 ~
 18474 0 0 0 0 0 0 0 -500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #3980
 Tiama head cook~
@@ -1137,10 +1186,11 @@ Tiama, the Head Cook of Haven, stands here covered from head to toe in flour.
 as if she isn't afraid to give any of the kitchen girls a good whack.
 ~
 18442 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 5
+WeaponReduction: 15
 E
 #3981
 Degruziel Lord Haven~
@@ -1153,10 +1203,11 @@ on the mace at his belt, as if he wouldn't be afraid to use it if things got out
 of hand.
 ~
 18714 0 0 0 16 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 6 6 1
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #3982
 rich guest~
@@ -1169,10 +1220,11 @@ wine he so casually sips looks as though it could be sold for enough money to
 feed a fishing family for weeks.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 1
+WeaponReduction: 15
 E
 #3983
 manservant~
@@ -1197,9 +1249,10 @@ would she get the job as stablemaster?  She talks to the horses as if she speaks
 their language.
 ~
 2058 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 #3985
 stableboy~
@@ -1225,10 +1278,11 @@ received from hauling things to and fro all day have given her bulging muscles.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #3987
 swearing cart man~
@@ -1240,10 +1294,11 @@ expletives coming from his mouth make the people around him wince and cover
 their children's ears.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 15
 E
 #3988
 prancing horse~
@@ -1254,9 +1309,10 @@ A prancing horse stands here, tossing its pretty head.
 It looks more like a rider's horse, not a cart horse, and is full of spirit.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #3989
 loud merchant~
@@ -1268,10 +1324,11 @@ today.  He keeps his hand on his weapon as if he knows it well, probably to ward
 off thieves.
 ~
 72 0 0 0 0 0 0 0 500 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 15
 E
 #3990
 sailor~
@@ -1282,10 +1339,11 @@ A sailor stands here, walking like he belongs on the sea.
 He also looks like he could hold his own in a fight.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 15
 Str: 16
 Dex: 15
 Wis: 13
@@ -1300,9 +1358,10 @@ Haven very well.  He also appears very confused, listening intently and trying
 to figure out what people around him are saying.
 ~
 2120 0 0 0 0 0 0 0 200 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3992
 admirer~
@@ -1368,10 +1427,11 @@ A citizen of Haven
 looks as though he is talking to himself about the market prices.
 ~
 2120 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 13
+WeaponReduction: 15
 E
 #3997
 elite gatekeeper~
@@ -1384,9 +1444,10 @@ from the merchants and tourists, so his days pass slowly as he wishes for
 excitement.
 ~
 6154 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 T 3900
 #3998

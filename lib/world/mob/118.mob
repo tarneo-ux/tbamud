@@ -9,9 +9,10 @@ remaining constant is her peaceful expression and her eyes, which remain
 serenely closed as though she is deep in some dream state.
 ~
 188426 0 0 0 64 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 0 10000
 6 6 2
+WeaponReduction: 15
 E
 T 11804
 #11801
@@ -25,9 +26,10 @@ streaking her face.  Her expression is focused and intense, piercingly aware of
 all around her.
 ~
 26 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 T 11800
 T 11801
@@ -45,9 +47,10 @@ leaving the white canvas of paper covered with the smeared dark outlines of
 hands.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 T 11814
 T 11818
@@ -80,9 +83,10 @@ exciting.  She fidgets constantly, as though a little hyper, and her small
 fingers are blistered from constant coloring or writing.
 ~
 10 0 0 0 24 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 T 11807
 T 11815
@@ -115,9 +119,10 @@ another child.  Her long dark hair is uncut, and her naturally pretty face has
 been carefully made up, eyes sparkling as she prepares food for the family.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 E
 T 11815
 #11807
@@ -133,9 +138,10 @@ fact that his hand is mauled and deformed, only three fingers grasping the
 trumpet where there should be five.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 11815
 #11808
@@ -184,9 +190,10 @@ twitching like a demon's hand.  Moving fast and furtively, it makes no sound as
 it stalks its potential prey, an unnatural chill clouding the air around it.
 ~
 104 0 0 0 524368 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 0 10000
 8 8 0
+WeaponReduction: 15
 E
 T 11816
 #11811
@@ -219,9 +226,10 @@ half-finished, and his expression is cold and distant, firmly fixed on the
 strange magic his hands are creating.
 ~
 253978 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 11833
 #11814
@@ -303,9 +311,10 @@ cracking across his face.  His hands move quickly, roughly adjusting the live
 roses, crushing the thorny dead ones, his hands scarlet-stained with blood.
 ~
 253962 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 11815
 #11819
@@ -351,10 +360,11 @@ glossy and segmented.  Two sleek silver-webbed wings extend from either side of
 its back, several wiry black legs curled cautiously close to its abdomen.
 ~
 254152 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 0 10000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 T 11816
 T 11829
@@ -370,10 +380,11 @@ just darkness where its mouth, nose, and ears should be.  Only two red eyes
 blaze like burning coals from the blackness.
 ~
 72 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 15
 E
 T 11816
 T 11832
@@ -442,9 +453,10 @@ stubble spreading over his face and rust-colored stains covering his
 three-fingered right hand.
 ~
 10 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 11815
 #11827
@@ -475,9 +487,10 @@ feature, even its movements clumsy and unnatural as it waddles on two bloated,
 hairy legs.
 ~
 72 0 0 0 0 0 0 0 -1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 T 11816
 T 11861
@@ -684,9 +697,10 @@ hair trail down her back, drifting in front of her face as she wanders,
 examining everything curiously.
 ~
 10 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 T 11893
 T 11895

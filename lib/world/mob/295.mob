@@ -7,7 +7,7 @@ A nasty looking lion stands here!
 not really hungry!
 ~
 2168 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 9
@@ -21,7 +21,7 @@ A gate guard stands here.
 can tell that you have stumbled on a rather uncivilized person!
 ~
 8234 0 0 0 16 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -35,7 +35,7 @@ difference.  This guy has bits of meat and blood all over him.  Guess where it
 came from!
 ~
 6186 0 0 0 0 0 0 0 -100 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 11
@@ -49,7 +49,7 @@ A happy cannibal stands here.
 from a sweet young girl who stumbled into the camp!
 ~
 2090 0 0 0 0 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -75,9 +75,10 @@ A cannibal woman looks at you lustfully!
 She looks worse than the male cannibal's do, and that is saying something!
 ~
 138 0 0 0 0 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 2
+WeaponReduction: 15
 E
 #29506
 chief cannibal~
@@ -88,9 +89,10 @@ The cannibal chief looks very annoyed at your intrusion!
 meal.  Just hope that you don't end up as the next course!
 ~
 6186 0 0 0 0 0 0 0 -300 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
+WeaponReduction: 20
 E
 #29507
 snake~
@@ -100,7 +102,7 @@ A greater climbing tree snake slithers here!
    This snake looks mean, no doubt about it.  Watch out for the fangs!
 ~
 6186 0 0 0 0 0 0 0 -50 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 BareHandAttack: 4
@@ -127,10 +129,11 @@ A large ape stands here.
 
 ~
 40974 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 15
 E
 #29510
 a female ape~
@@ -140,10 +143,11 @@ A female ape jumps about wildly!
    She looks the same as the large apes really.  Smelly dirty, and horrible.
 ~
 142 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #29511
 ape chief~
@@ -153,9 +157,10 @@ The ape chief looks at you and roars!!
    Like the other apes, but bigger, meaner, and a whole lot smellier!
 ~
 192538 0 0 0 16 0 0 0 -20 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
 BareHandAttack: 5
+WeaponReduction: 20
 E
 $

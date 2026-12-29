@@ -19,9 +19,10 @@ Yevaud, the Usurper of Midgaard is here, grinning evilly at you.
    Old, scaly, but still with a lot of bite in him left.
 ~
 3598 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 1
+WeaponReduction: 20
 E
 T 6301
 #6303
@@ -57,9 +58,10 @@ The queen wasp is here, thinking how tasty you look.
    You notice a glazed look in her eyes.
 ~
 42 0 0 0 0 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #6306
 spider drone~
@@ -82,9 +84,10 @@ An ethereal spider strides here, traveling to different worlds.
 without a magical weapon.
 ~
 76 0 0 0 524492 0 0 0 300 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 2
+WeaponReduction: 15
 E
 #6308
 slave human~
@@ -96,9 +99,10 @@ serves the spider Empress, Arachnos, though whether it is by choice or because
 he was beguiled, you are not fully certain.
 ~
 2124 0 0 0 0 0 0 0 -50 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #6309
 quasit~
@@ -109,9 +113,10 @@ A quasit blinks in and out, grinning at you.
 a magical treasure!
 ~
 204 0 0 0 524372 0 0 0 -300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 6301
 #6310
@@ -122,9 +127,10 @@ The bird spider snaps its powerful jaws.
    The Bird Spider has very powerful jaws.
 ~
 42 0 0 0 16 0 0 0 -800 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #6311
 hermit~
@@ -148,9 +154,10 @@ The Donjonkeeper eyes you and wonders how pure your soul is.
 be allowed to remain here safely.
 ~
 2318 0 0 0 16 0 0 0 1000 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 T 6301
 #6313
@@ -161,7 +168,7 @@ The guardian is obviously not doing his job.
    He looks like a lazy bum who sleeps half the time.
 ~
 104 0 0 0 524304 0 0 0 250 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 4 4 1
 E
@@ -175,9 +182,10 @@ being one of her many slaves.  She does not possess the venomous fangs of normal
 spiders, but then, as you realize, she does not need them.
 ~
 92686 0 0 0 65616 0 0 0 -1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 T 6301
 #6315
@@ -192,9 +200,10 @@ will never give up here fight against evil, though, and will continue her work
 in whatever manner presents itself.
 ~
 26894 0 0 0 16 0 0 0 1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 T 6301
 #6316
@@ -218,7 +227,7 @@ A wyrmkin that has grown a bit stares at you inquisitively.
 though there is a first time for everything...
 ~
 10 0 0 0 16 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -230,9 +239,10 @@ Mahatma, that silly thief, is here, stealing everything.
    This professional thief has constructed a trap to catch unwary travellers.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 T 6300
 $

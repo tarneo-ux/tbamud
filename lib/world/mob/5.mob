@@ -160,10 +160,11 @@ Farmer Pete is here, busily working.
 reflects in the sunlight.
 ~
 10 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 7
+WeaponReduction: 15
 E
 T 520
 #522
@@ -450,10 +451,11 @@ A beautiful butterfly is here.
 creature you have ever seen.
 ~
 10 0 0 0 0 0 0 0 600 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 15
 E
 #584
 arthur man~
@@ -464,10 +466,11 @@ Arthur is sitting here in his rocking chair, warming himself by the fire.
 and hunt in his spare time.
 ~
 10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 9
+WeaponReduction: 15
 E
 T 584
 #586
@@ -479,10 +482,11 @@ A coyote is here.
 tear you open.
 ~
 10 0 0 0 0 0 0 0 -800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #587
 hawk~

@@ -189,9 +189,10 @@ A large bird flies around here.
    You see nothing special...
 ~
 72 0 0 0 0 0 0 0 0 E
-27 11 10 5d5+270 4d4+4
+27 11 10 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #10378
 Rabbit~
@@ -201,9 +202,10 @@ A brown rabbit hops around happily.
    It looks like a brown fluffy rabbit.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 2
+WeaponReduction: 15
 E
 #10379
 Rabbit~
@@ -213,9 +215,10 @@ A white rabbit hops around happily.
    It looks like a small white fluffy rabbit.
 ~
 10 0 0 0 0 0 0 0 0 E
-13 16 2 2d2+130 2d2+2
+13 16 2 2d2+156 2d2+2
 130 16900
 8 8 1
+WeaponReduction: 15
 E
 #10398
 Gambler~
@@ -226,9 +229,10 @@ A Gambler is here gambling away his money.
 his head.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #10399
 Biker~

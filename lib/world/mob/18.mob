@@ -35,10 +35,11 @@ A flying hunter killer zooms past you, it's turbines whining.
 purpose of hunting down humans and killing them.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 12
+WeaponReduction: 25
 E
 #1812
 hunter killer tank~
@@ -61,10 +62,11 @@ A centurion runs past.
    This four legged gun pod is fast and deadly accurate.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 12
+WeaponReduction: 25
 E
 #1814
 silverfish~
@@ -75,10 +77,11 @@ A silverfish is trying to sneak up on you.
 hideouts and explodes, sending razor sharp shrapnel in all directions.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 10
+WeaponReduction: 25
 E
 #1816
 T1000~
@@ -130,10 +133,11 @@ the wounded, run messages, help with the equipment.  No one is free until the
 machines are destroyed.
 ~
 14 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #1820
 guerilla officer~
@@ -157,10 +161,11 @@ A german shepherd sniffs your hand.
    The resistance uses this dog to detect terminators.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #1822
 kyle reese~

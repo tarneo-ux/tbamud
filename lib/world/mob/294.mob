@@ -9,7 +9,7 @@ of his knife in his hands.  A tiny voice in your head says very clearly,
 'Uh-oh.  ' You feel chilled...  Distant.
 ~
 10 0 0 0 16 0 0 0 -1000 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -35,7 +35,7 @@ rough and scarred from frequent accidents with needles and leather-knives...
 A hazard of the trade.
 ~
 188426 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -50,7 +50,7 @@ your scrutiny and slowly examines you.  You squirm under her penetrating gaze.
 
 ~
 188426 0 0 0 0 0 0 0 500 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 2
 E
@@ -65,7 +65,7 @@ thing.  His hair seems greasy and useless on his balding pate.  He sneers at
 you and motions for you to take a number.
 ~
 10 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -79,7 +79,7 @@ he reads.  He puts his book down with a sigh as you come in.  Sakifan says,
 'May I help you?  '
 ~
 10 0 0 0 0 0 0 0 750 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -92,7 +92,7 @@ The Brewermaster oversees the work and marks upon a clipboard.
 you like to chip in with the work?  Pays well...  '
 ~
 10 0 0 0 0 0 0 0 600 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -107,7 +107,7 @@ temple to the north!  He examines it again, and then slaps it down onto a sheaf
 of similar papers on his desk.
 ~
 10 0 0 0 0 0 0 0 100 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -121,7 +121,7 @@ survived the holocaust with only a few minor bruises to show for it.  You're
 not sure if you want to mess with him or not.
 ~
 188426 0 0 0 0 0 0 0 -300 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -135,7 +135,7 @@ here.  He grins snaggle-toothedly at you and tries to sell you an anchor.  You
 don't think you need it.
 ~
 188426 0 0 0 0 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -148,7 +148,7 @@ The Landlord asks you how long you'll be staying.
 Payment in advance.
 ~
 10 0 0 0 0 0 0 0 -500 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -162,7 +162,7 @@ mines or fields.  He has devoted his life to ensuring the protection of others.
 
 ~
 72 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -231,7 +231,7 @@ training.  You don't think he would have gotten so successful by letting just
 anyone knock over his operation here.
 ~
 10 0 0 0 0 0 0 0 350 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E

@@ -36,9 +36,10 @@ A small mongoose slinks along the ground, hunting snakes.
 She sniffs you and appears to be looking for food in your hand.
 ~
 104 0 0 0 0 0 0 0 10 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 2
+WeaponReduction: 15
 E
 #5303
 pyramid watcher~
@@ -62,9 +63,10 @@ A sneaky tomb thief moves about in search of treasure.
    The thief brushes against you briefly, then slinks back into the shadows.
 ~
 200 0 0 0 1638400 0 0 0 -250 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 5303
 #5305
@@ -78,7 +80,7 @@ stolen recently from under the nose of the hapless guardians of this pyramid.
 Someday he might get caught, but not today...
 ~
 2140 0 0 0 589824 0 0 0 -300 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
@@ -106,9 +108,10 @@ A mummy reaches for you, disturbed by your presence.
 animated by the distempered spirit of a long-deceased person.
 ~
 712808 0 0 0 65616 0 0 0 -600 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #5308
 sand man sandman~
@@ -120,9 +123,10 @@ sands of the desert floor.  It seems quite large and strong and at home in the
 heat and sandy winds.
 ~
 190584 0 0 0 65552 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 #5309
 efreeti efreet~
@@ -133,10 +137,11 @@ The efreeti stands here, sheathed in a column of fire.
 with disdain and scorn, arms folded across his mighty chest.
 ~
 256026 0 0 0 65552 0 0 0 -600 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 1
 DamageType: 1
+WeaponReduction: 20
 E
 T 5304
 #5310
@@ -149,9 +154,10 @@ outward into the room.  The sandstone of the caryatid is smooth with age, but
 you can still make out a deadly stone sword in the hands of each figure.
 ~
 260122 0 0 0 65536 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 2
+WeaponReduction: 20
 E
 #5311
 djinn genie~
@@ -164,9 +170,10 @@ smiles down at you congenially, arms folded across his blue-tinged skin, and
 strokes his goatee.
 ~
 256026 0 0 0 65552 0 0 0 600 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 T 5302
 #5312
@@ -180,7 +187,7 @@ pieces.  They tend to be quite jealous of the sharper wits of their older
 cousins.
 ~
 92280 0 0 0 65536 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -195,7 +202,7 @@ hind legs of a mighty cat.  Right now she is confused, having just heard a
 puzzling riddle from a cousin criosphinx.
 ~
 92186 0 0 0 65552 0 0 0 100 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 2
 E
@@ -210,9 +217,10 @@ the body of a well-furred feline with eagle-like wings.  He delights in riddles,
 and in poking occasional fun at his easily confused lesser cousins.
 ~
 92186 0 0 0 65552 0 0 0 300 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 1
+WeaponReduction: 20
 E
 T 5305
 #5315
@@ -226,9 +234,10 @@ Tales are told of pharaohs that were rendered permanently deaf by the mighty
 roar of this sphinx.
 ~
 92186 0 0 0 65552 0 0 0 400 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 T 5305
 #5316
@@ -242,9 +251,10 @@ it, although you can still make out the features of the handsome face that once
 advised many rulers.
 ~
 256026 0 0 0 65552 0 0 0 500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 T 5305
 #5317
@@ -259,9 +269,10 @@ soft black, his skin a deep chocolate, and his tall frame is totally still, his
 chest not even moving to breathe.
 ~
 714842 0 0 0 65552 0 0 0 150 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 T 5302
 $

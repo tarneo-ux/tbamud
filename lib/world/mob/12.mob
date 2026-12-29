@@ -6,9 +6,10 @@ The Immortal Innkeeper is organizing her books here.
    She appears to be having no problem tallying things up.
 ~
 188426 0 0 0 65536 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #1201
 postmaster~
@@ -18,9 +19,10 @@ The Immortal Postmaster is hard at work here.
    Scary...  A postal worker...  Working?
 ~
 10 0 0 0 65536 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 2
+WeaponReduction: 15
 E
 #1202
 being amorphous spirit wandering~
@@ -32,9 +34,10 @@ final sins by doing menial labor in this realm's purgatory.  In this case,
 those chores seem to be cleaning up after the immortals of the land.
 ~
 778316 0 0 0 589840 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 T 3011
 #1203
@@ -89,10 +92,11 @@ what you can see, it has no eyes, yet it can make it's way about without bumping
 into things.
 ~
 253978 0 0 0 65656 0 0 0 1000 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
 DamageType: 2
+WeaponReduction: 25
 E
 #1207
 cluster faeries faery~
@@ -150,9 +154,10 @@ white faux fur trim.  A red Santa hat is perched jauntily on her short brown
 curls with the pompom bouncing against her left ear with every movement.
 ~
 90158 0 0 0 66576 0 0 0 -1000 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 2
+WeaponReduction: 25
 E
 #1212
 scoreboard mob~
@@ -179,10 +184,11 @@ has a long line of genealogy dating back to the times of Confucius.  He is
 Gina's favorite pet and doesn't look too dangerous.
 ~
 188506 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 25
 E
 #1233
 hidden mob~

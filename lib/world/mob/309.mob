@@ -23,9 +23,10 @@ can make so well.  He carries the barrels, one on each shoulder, a bead of
 sweat running down the bridge of his nose.
 ~
 76 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30902
 serf worker~
@@ -37,9 +38,10 @@ from the workers of the area.  The serf carts dirt from dry areas onto the
 road, trying to dry up the areas of the road that are muddiest.
 ~
 4106 0 0 0 0 0 0 0 300 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #30903
 muddy little boy~
@@ -51,9 +53,10 @@ that his life is less than perfect with such a fine pile of mud right outside
 his front door?
 ~
 10 0 0 0 0 0 0 0 400 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30904
 sad little girl~
@@ -65,9 +68,10 @@ will instantly be a mess from the muddy yard, but she does not wish to stay
 indoors all day.
 ~
 10 0 0 0 0 0 0 0 600 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30905
 serf man~
@@ -78,9 +82,10 @@ A man makes his way home after a long day's work.
 skin rather than a covering of extra mess.
 ~
 72 0 0 0 0 0 0 0 700 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30906
 wizened old woman~
@@ -91,9 +96,10 @@ An old woman with a wrinkled and careworn face stands outside her hovel.
 she watches the children at play.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30907
 young child~
@@ -104,9 +110,10 @@ A young child plays outside his home under the watchful eyes of his mother.
 to do nothing but labor for others.
 ~
 10 0 0 0 0 0 0 0 600 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30908
 gilsby innkeep man servant~
@@ -119,9 +126,10 @@ seen them go and holds within his old head many secrets to the keep and the
 surrounding area.
 ~
 16394 0 0 0 0 0 0 0 800 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30909
 tired man~
@@ -132,9 +140,10 @@ A tired-looking man leans on a table, tiredly sipping at his ale.
 over with all his weight on those elbows.
 ~
 10 0 0 0 0 0 0 0 400 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30910
 man beady eyes secretive~
@@ -160,9 +169,10 @@ A woman sits upon a barrel working the leather of a harness.
 she presents upon first look.
 ~
 10 0 0 0 0 0 0 0 600 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 2
+WeaponReduction: 25
 E
 #30912
 little boy playing~
@@ -173,9 +183,10 @@ A little boy plays on the stacks of hay, laughing in delight.
 once in a while to assure himself that he is truly ascending.
 ~
 10 0 0 0 0 0 0 0 800 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 1
+WeaponReduction: 25
 E
 #30913
 little girl~
@@ -188,9 +199,10 @@ her eyes of the boy and there is a slight smile at the corners of her mouth.
 
 ~
 10 0 0 0 0 0 0 0 700 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30914
 cow old~
@@ -201,9 +213,10 @@ An old cow with sagging udders lazily wanders the field.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #30915
 nag mare old~
@@ -214,9 +227,10 @@ An old nag slowly makes its way around the area, looking for fresh grass.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30916
 local man fishing~
@@ -228,9 +242,10 @@ passes.  It doesn't appear that he really cares whether or not he catches
 anything, he is just enjoying the quiet.
 ~
 10 0 0 0 0 0 0 0 600 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30917
 woman basket~
@@ -241,9 +256,10 @@ A woman hoists a large wicker basket on one shoulder, carrying it through the ya
 obviously heavy and awkward.
 ~
 72 0 0 0 0 0 0 0 500 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30918
 man keg~
@@ -254,9 +270,10 @@ A man pushes a wooden keg through the keep, taking it to another room.
 sure that the dining and kitchen area is always well-stocked with ale.
 ~
 72 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30919
 watchman soldier~
@@ -329,9 +346,10 @@ A raggedy commoner walks past.
 common man's - brown jerkin with a pair of sandals.
 ~
 72 0 0 0 0 0 0 0 200 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30924
 foreman man boss~
@@ -342,9 +360,10 @@ The foreman of the farm crew stands scribbling in a clipboard.
 and filth from head to toe.
 ~
 10 0 0 0 0 0 0 0 100 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #30925
 donld smithy~
@@ -386,9 +405,10 @@ to the full extent.  Her hair is done up high in a nest of sorts, stray wisps
 falling about her face.
 ~
 72 0 0 0 0 0 0 0 600 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30928
 cook~
@@ -399,9 +419,10 @@ A cook hustles about the kitchen, staying clear of Salida's spoon.
 the many juices and fluids of the food he prepares.
 ~
 10 0 0 0 0 0 0 0 400 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30929
 cook~
@@ -412,9 +433,10 @@ A cook works feverishly at scrubbing the pots and pans for the next meal.
 sweat and grime.  But she is smiling.  Who can understand women?
 ~
 10 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30930
 salida chief cook~
@@ -426,9 +448,10 @@ woman's spoon and the lashings it will endow.  Just the same, she runs a great
 kitchen with great food.
 ~
 10 0 0 0 0 0 0 0 -50 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 2
+WeaponReduction: 25
 E
 #30931
 pig stray~
@@ -439,9 +462,10 @@ A stray pig runs about the yard, snorting and oinking.
 and twists about in the mud.
 ~
 10 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #30932
 old man serf~
@@ -452,9 +476,10 @@ An old man, one of the original serfs of the area, lounges on the floor.
 you let him alone.
 ~
 10 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 1
+WeaponReduction: 25
 E
 #30933
 stableman man servant~
@@ -467,9 +492,10 @@ at Warrior's Keep have that same desire - to one day be a proud warrior who
 fights at the Baron's side.
 ~
 10 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30934
 roscoe chief stablemaster  horse breaker~
@@ -508,9 +534,10 @@ A mischievous child darts through the kitchen, stealing any scraps she can find.
 dodging around piles of pots and pans.
 ~
 10 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 2
+WeaponReduction: 25
 E
 #30937
 noble man conniving~
@@ -535,9 +562,10 @@ A young noble listens as the secretive one whispers.
 listens raptly, nodding every now and again to what is being said.
 ~
 10 0 0 0 0 0 0 0 800 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 #30939
 haughty noble~
@@ -548,9 +576,10 @@ A haughty noble listens to it all with an air of disdain.
 disagree more or be more bored - but he doesn't leave.
 ~
 10 0 0 0 0 0 0 0 200 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 1
+WeaponReduction: 25
 E
 #30940
 bold noblewoman~
@@ -561,9 +590,10 @@ A noblewoman stands boldly with the men, taking her chances at being laughed out
 whispers, worried more about her status being called down.
 ~
 10 0 0 0 0 0 0 0 100 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 2
+WeaponReduction: 25
 E
 #30941
 visiting merchant~
@@ -574,9 +604,10 @@ A visiting merchant walks through the yard, enjoying some time to himself.
 must be stashed away somewhere in one of the guest rooms.
 ~
 72 0 0 0 0 0 0 0 300 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 1
+WeaponReduction: 25
 E
 #30942
 bud alemaster~
@@ -589,8 +620,9 @@ is proud of one thing only - the man loves his beer.  Crisp and clean, always
 cold-filtered, never heat pasteurized.
 ~
 10 0 0 0 0 0 0 0 1000 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 1
+WeaponReduction: 25
 E
 $

@@ -6,7 +6,7 @@ Your guildmaster stands here.
    An old man peering through ancient tomes rests here.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -18,7 +18,7 @@ Your guildmaster stands here.
    An older man wrapped in purple, long-flowing robes meditates here.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -30,7 +30,7 @@ Your guildmaster stands here.
    A smaller man dressed in black robes stands here waiting to train you.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -44,7 +44,7 @@ knife and throws it at you.  It lands in the wall next to your left ear.  'We
 will now begin', is all he says.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 15 0 3d3+160 2d2+2
+16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
@@ -58,9 +58,10 @@ As you attempt to sneak a peek under her veil you notice a small moon-shaped
 birthmark on her left cheek.
 ~
 26635 0 0 0 16 0 0 0 800 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 6 2
+WeaponReduction: 15
 E
 #5405
 bartender man mage old~
@@ -85,7 +86,7 @@ Brother John, lead singer for the Lokettes stands on stage.
 
 ~
 74 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -161,9 +162,10 @@ A banker stands here waiting to help you.
    This small halfling seems adept at counting money.
 ~
 26634 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5413
 ahkeem tailor~
@@ -264,7 +266,7 @@ The foreman stands here screaming at the workers.
 looking at his watch.
 ~
 74 0 0 0 0 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -276,9 +278,10 @@ A construction worker steadily works here.
    A large sweaty looking man doesn't even return your glance.
 ~
 74 0 0 0 0 0 0 0 10 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5421
 statue brahman~
@@ -289,7 +292,7 @@ The statue of Brahman stands here.
 magical combat.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -303,7 +306,7 @@ The statue of Siva stands here.
 Brahman in magical combat.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -316,7 +319,7 @@ The statue of Indra stands here.
    This statue looks like an enormous elephant.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -329,7 +332,7 @@ The statue of Yama stands here.
    This is a statue of the God of Death.  It is covered with odd runes.
 ~
 256026 0 0 0 16 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -343,7 +346,7 @@ The statue of Surya stands here.
 aura.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -357,7 +360,7 @@ The statue of Kali stands here.
 with silver runes.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -371,7 +374,7 @@ The statue of Brihaspati stands here.
 weathered marble.
 ~
 256026 0 0 0 16 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -385,7 +388,7 @@ The statue of Puchan stands here.
 it had been dragged a long way down a dusty road.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -398,9 +401,10 @@ Aziz the Human Canon stands here.
    This big and burly man grins at you as he draws his sword.
 ~
 200 0 0 0 16 0 0 0 0 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 8 8 1
+WeaponReduction: 15
 E
 #5430
 mustafah human robber~
@@ -435,9 +439,10 @@ Kareem the Dwarven Mercenary stands here.
    This short stocky fellow has a chest the girth of a barrel.
 ~
 200 0 0 0 16 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #5433
 nomad merchant~
@@ -462,9 +467,10 @@ A bodyguard sizes you up.
    The large half-orc quickly glances you over and returns to his duties.
 ~
 6202 0 0 0 16 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 T 5405
 #5435
@@ -488,9 +494,10 @@ A strong dockworker walks by moving crates.
 from the boats like it was a box of lilies.
 ~
 72 0 0 0 0 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 1
+WeaponReduction: 15
 E
 #5437
 man taxcollector~
@@ -514,7 +521,7 @@ Gord the Rogue stand here.
 everyone around him watch their purses guardedly.
 ~
 204 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -527,7 +534,7 @@ Chulainn the Knight stands here.
 you quizzically.
 ~
 6348 0 0 0 16 0 0 0 800 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -540,7 +547,7 @@ Daghdha the Arch-Magi stands here.
 
 ~
 72 0 0 0 16 0 0 0 200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -553,7 +560,7 @@ Curley GreenLeaf stands here.
    Curley constantly fiddles with his hair that gave him his namesake.
 ~
 204 0 0 0 16 0 0 0 0 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -614,9 +621,10 @@ Lugh the Librarian sits behind a desk.
    The huge hulking mass rises as someone asks him a question.
 ~
 26650 0 0 0 0 0 0 0 300 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 6 1
+WeaponReduction: 15
 E
 #5447
 dirt dust devil~
@@ -640,9 +648,10 @@ body of a four-legged beast.  She licks her lips as she looks at you greedily.
 
 ~
 588 0 0 0 0 0 0 0 -500 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 2
+WeaponReduction: 15
 E
 #5449
 dervish~
@@ -664,9 +673,10 @@ The Sultan rests here on his throne.
    You see a large wealthy man in red robes smiling at you.
 ~
 26906 0 0 0 16 0 0 0 200 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 1
+WeaponReduction: 15
 E
 #5451
 harem girl~
@@ -690,7 +700,7 @@ The Jailer sleeps here, snoring loudly.
 fallen out of grace with the Sultan.
 ~
 142 0 0 0 0 0 0 0 -100 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 4 4 1
 E
@@ -703,9 +713,10 @@ A eunuch stands here watching over the girls.
 castrated for the ladies' safety.
 ~
 42 0 0 0 16 0 0 0 0 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #5454
 sultans favorite girl nichole~
@@ -716,9 +727,10 @@ Nichole, the Sultan's favorite girl rests on a mound of pillows.
 bad she is about to kill you.
 ~
 42 0 0 0 16 0 0 0 100 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 2
+WeaponReduction: 15
 E
 #5455
 allah~
@@ -728,9 +740,10 @@ Allah is here.
    You see the all-knowing Allah.
 ~
 257306 0 0 0 524304 0 0 0 1000 E
-11 17 3 2d2+110 1d2+1
+11 17 3 2d2+132 1d2+1
 110 12100
 5 5 0
+WeaponReduction: 15
 E
 T 5404
 #5456
@@ -806,9 +819,10 @@ A guard stands here, protecting the innocent.
    You see a trained fighter, ready to help those in need.
 ~
 200 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 5405
 #5462
@@ -819,9 +833,10 @@ A guard stands here, watching the gate.
    You see a trained fighter, ready to defend the city.
 ~
 74 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 T 5405
 #5463
@@ -832,7 +847,7 @@ The Chief of the Sultan's Guard stands here.
    You see a large man skilled in hunting and killing.
 ~
 72 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -912,9 +927,10 @@ A very large ray with a wicked looking tail swims here.
    You see a large ray with sharp fangs and a barbed tail.
 ~
 231466 0 0 0 144 0 0 0 -500 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #5470
 cryohydra~
@@ -972,9 +988,10 @@ A behir slithers on the ground.
    You see a large snake-like reptile with more than a dozen legs.
 ~
 100456 0 0 0 65536 0 0 0 -300 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
+WeaponReduction: 15
 E
 #5475
 chimera creature lion goat dragon~
@@ -999,7 +1016,7 @@ A couatl hovers here.
 color of the rainbow.
 ~
 92186 0 0 0 65680 0 0 0 300 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -1024,9 +1041,10 @@ The pegasus stands here, flexing its wings.
 thoroughbreds you have seen in stables.
 ~
 104522 0 0 0 144 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #5479
 elriva~
@@ -1079,7 +1097,7 @@ An Elite Royal Guard stands here smiling happily.
 some heavy training.
 ~
 30746 0 0 0 16 0 0 0 1000 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
@@ -1108,9 +1126,10 @@ Stitch, the leather dude reclines in his chair.
 sucker, uhm, customer to walk in his store.
 ~
 26634 0 0 0 16 0 0 0 -500 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 1
+WeaponReduction: 25
 E
 #5485
 gardener elf~
@@ -1121,9 +1140,10 @@ A small elf stands here tending the garden.
 garden.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5486
 nightmare demon horse~
@@ -1134,9 +1154,10 @@ A large horse, black as night, stands here.
 shoulder it breathes flame from his nostrils and leaps to attack you.
 ~
 26634 0 0 0 590032 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 0
+WeaponReduction: 15
 E
 #5487
 wolverine wolf~
@@ -1147,7 +1168,7 @@ A large wolf like creature leaps out from the darkness.
 on it.
 ~
 42 0 0 0 589824 0 0 0 -351 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
@@ -1159,9 +1180,10 @@ You see an incredibly life-like painting of the Sultan's mother.
    Boy is she ugly.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5489
 mayor rabbit~
@@ -1171,9 +1193,10 @@ The Mayor of New Thalos stands here.
    You see a chubby rabbit dressed in his best suit.
 ~
 72 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #5490
 chef~
@@ -1183,8 +1206,9 @@ The chef stands here making dinner.
    You see a very large human who seems to taste everything he makes.
 ~
 10 0 0 0 0 0 0 0 400 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 $

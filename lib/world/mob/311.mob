@@ -8,9 +8,10 @@ hindquarters of a goat, the forequarters of a strong lion and the wings of a
 black dragon.  It is enormously and evilly impressive.
 ~
 10 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+210 3d3+3
+21 13 -2 4d4+273 3d3+3
 210 44100
 8 8 0
+WeaponReduction: 20
 E
 #31101
 gorgimera~
@@ -21,9 +22,10 @@ A gorgimera turns two of its heads your way as you enter the cave.
 managed to stay alive due to its brute strength and ferocity.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #31102
 dracolich guardian~
@@ -34,9 +36,10 @@ The undead remains of a huge dragon rises as you approach.
 moving jerkily as it moves to block your progress into the cave.
 ~
 524298 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+230 3d3+3
+23 13 -3 4d4+299 3d3+3
 230 52900
 8 8 0
+WeaponReduction: 20
 E
 #31103
 dragon black~
@@ -47,9 +50,10 @@ A black dragon moves about in the darkness of the room.
 is an enormous thing, its bulk seeming endless.
 ~
 10 0 0 0 0 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 #31104
 dragon blue~
@@ -61,9 +65,10 @@ stature was not only stupid enough to enter into its lair, but also somehow
 wily enough to get past the guardian.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
+WeaponReduction: 25
 E
 #31105
 dragon red~
@@ -73,9 +78,10 @@ A red dragon tosses back its head and jets a plume of fire into the air.
    The dragon appears less than pleased that you have intruded upon its domain.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+300 5d5+5
+30 10 -8 6d6+390 5d5+5
 300 90000
 8 8 0
+WeaponReduction: 25
 E
 #31106
 dragon white~
@@ -87,9 +93,10 @@ detracts from its powerful evil.  Do not be distracted by the beauty and wealth
 of this creature.  It will kill you.
 ~
 10 0 0 0 0 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #31107
 dragon green~
@@ -101,9 +108,10 @@ its own refuse.  It is old and no longer has the desire to fight and rampage.
 It must soon find a successor.
 ~
 10 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
+WeaponReduction: 25
 E
 #31108
 dragon topaz~
@@ -113,9 +121,10 @@ A topaz dragon storms in a rage at you, screeching its anger.
    So much for a little PR work, here.
 ~
 10 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #31109
 dragon crystal~
@@ -127,9 +136,10 @@ extremely pleased that you are here, indeed looks ready to engage in
 conversation.
 ~
 10 0 0 0 0 0 0 0 0 E
-29 11 -7 5d5+290 4d4+4
+29 11 -7 5d5+377 4d4+4
 290 84100
 8 8 0
+WeaponReduction: 25
 E
 #31110
 dragon emerald~
@@ -139,9 +149,10 @@ An emerald dragon instantly assumes a defensive posture as you enter.
    It does not attack, however it looks more than ready for a fight.
 ~
 10 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+280 4d4+4
+28 11 -6 5d5+364 4d4+4
 280 78400
 8 8 0
+WeaponReduction: 25
 E
 #31111
 dragon faerie~
@@ -152,9 +163,10 @@ A strange, small lizard with wings and a big grin flies at you.
 spiked teeth and a forked tongue.
 ~
 10 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+260 4d4+4
+26 12 -5 5d5+338 4d4+4
 260 67600
 8 8 0
+WeaponReduction: 25
 E
 #31112
 fire drake~
@@ -166,10 +178,11 @@ breath seems more than sufficient to give it some credibility as a dangerous
 foe.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+250 4d4+4
+25 12 -5 5d5+325 4d4+4
 250 62500
 8 8 0
 DamageType: 1
+WeaponReduction: 25
 E
 #31113
 gryphon guardian~
@@ -179,9 +192,10 @@ A gryphon stands proudly before the entrance into the cave.
    It blocks entry with a firm look and a level stare.
 ~
 10 0 0 0 0 0 0 0 0 E
-27 11 -6 5d5+270 4d4+4
+27 11 -6 5d5+351 4d4+4
 270 72900
 8 8 0
+WeaponReduction: 25
 E
 #31114
 wyvern~
@@ -191,8 +205,9 @@ A long, leathery brown serpent flies at you with its teeth bared.
    It speeds directly for you, intent on a strong, aggressive attack.  Run?
 ~
 10 0 0 0 0 0 0 0 0 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 8 8 0
+WeaponReduction: 20
 E
 $

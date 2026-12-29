@@ -41,10 +41,11 @@ some many others in this place. Perhaps the most startling aspect of him is his
 white lab coat that is now almost red wit the stains of blood.
 ~
 18458 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 14
+WeaponReduction: 15
 E
 T 34504
 T 34505

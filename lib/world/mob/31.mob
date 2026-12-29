@@ -31,7 +31,7 @@ The Chief Guard is looking very upset.
    A very angry chief.
 ~
 46 0 0 0 16 0 0 0 800 E
-17 15 0 3d3+170 2d2+2
+17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
@@ -43,9 +43,10 @@ A cityguard stands here, looking very upset.
    A big, strong, angry guard.
 ~
 46 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #3104
 secretary~
@@ -57,9 +58,10 @@ busy today.  ' The Secretary says 'Please sit down and have a seat in the
 meantime.  '
 ~
 10 0 0 0 0 0 0 0 900 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 2
+WeaponReduction: 15
 E
 #3105
 mayor~
@@ -69,9 +71,10 @@ The Mayor is sitting in his huge chair, snoring loudly.
    He is a stocky, middle-aged man with thin, gray hair.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-24 12 -4 4d4+240 4d4+4
+24 12 -4 4d4+312 4d4+4
 240 57600
 4 4 1
+WeaponReduction: 20
 E
 #3106
 crier~

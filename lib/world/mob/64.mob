@@ -21,10 +21,11 @@ A cloaked and clawed demon of decay comes at you viciously!
 I guess that means you!
 ~
 194618 0 0 0 16 0 0 0 -1000 E
-12 16 2 2d2+120 2d2+2
+12 16 2 2d2+144 2d2+2
 120 14400
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #6402
 book monster guardian~
@@ -34,9 +35,10 @@ A mound of books rise up into a human shape and tries to hit you!
    Ironically enough, the book-monster's head is War and Peace.  Hmm.
 ~
 260154 0 0 0 16 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 0
+WeaponReduction: 15
 E
 #6403
 bad feeling~
@@ -47,7 +49,7 @@ A bad feeling chokes your throat.
 tangible...  Magic?
 ~
 260154 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
@@ -60,7 +62,7 @@ Your worst nightmare coalesces in front of you and attacks!
 your deepest, darkest fears personified!
 ~
 260154 0 0 0 16 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 0
 E
@@ -73,7 +75,7 @@ A guardian guards the door.  It looks at you and attacks!
 guarding.
 ~
 194618 0 0 0 16 0 0 0 0 E
-18 14 0 3d3+180 3d3+3
+18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 BareHandAttack: 9
@@ -88,7 +90,7 @@ It looks ready and able to take out vengeance on anyone silly enough to enter
 the pentagram that contains its power.
 ~
 16394 0 0 0 80 0 0 0 0 E
-19 14 -1 3d3+190 3d3+3
+19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 0
 E

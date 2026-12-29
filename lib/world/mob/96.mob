@@ -36,10 +36,11 @@ He dons a purple cone-shaped hat on his head, and he is dressed in ragged blue
 robes.
 ~
 10 0 0 0 16 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 E
 T 9603
 T 9604
@@ -66,10 +67,11 @@ appearance.  Standing about a foot high, the lanky white speedster expertly
 bounds around you, eluding your grasp.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 10
+WeaponReduction: 15
 E
 #9618
 fox red wily~
@@ -81,10 +83,11 @@ stops momentarily and stares at you, then continues his everlasting search for
 rabbits.
 ~
 65608 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #9626
 demon bear~
@@ -95,10 +98,11 @@ A demonic bear with blood-red eyes snarls at you.
 pulsate eerily, and it raises a blunt claw, making ready to swipe at you.
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 15
 E
 #9634
 rat~
@@ -123,10 +127,11 @@ light, and this monster is a full 3 foot long, maybe even longer.  Teeth working
 in a mad frenzy, it looks ready to kill.
 ~
 42 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
 BareHandAttack: 4
+WeaponReduction: 15
 E
 #9647
 knight old~
@@ -138,9 +143,10 @@ he still finds the strength to wield his sword and armor.  What a valiant man.
 
 ~
 10 0 0 0 0 0 0 0 569 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 18
 E
 T 9647
@@ -153,10 +159,11 @@ A small hairy gremlin hops about recklessly.
 Although he looks weak, appearances can be deceiving.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 8
+WeaponReduction: 15
 E
 T 9650
 #9654
@@ -169,10 +176,11 @@ wrinkles.  He has sandy blond hair, but no beard.  His blue eyes seem to
 penetrate into one's very soul.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 3
+WeaponReduction: 15
 E
 T 9654
 T 9666

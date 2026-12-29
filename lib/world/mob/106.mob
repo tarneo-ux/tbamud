@@ -8,10 +8,11 @@ with.  Than again, with the aura of calmness oozing out of him.  Maybe taking a
 rest next to him would not be such a big risk.
 ~
 188426 0 0 0 0 0 0 0 1000 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
 BareHandAttack: 12
+WeaponReduction: 15
 Str: 3
 Dex: 3
 Int: 3
@@ -27,10 +28,11 @@ dark cloth.  The eyes peering out behind the mask look to be slightly crazed and
 definitely blood thirsty.
 ~
 254010 0 0 0 8312 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
 BareHandAttack: 6
+WeaponReduction: 15
 Str: 20
 Dex: 20
 Int: 20
@@ -88,9 +90,10 @@ craziness, but he calls eccentricity.  He is the motivation behind all the
 rebels.
 ~
 254474 0 0 0 0 0 0 0 -350 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 6 8 1
+WeaponReduction: 15
 E
 #10609
 elcardorian infantry~
@@ -116,9 +119,10 @@ years of experience and training.  He has probably led more men into battle than
 you've ever met.
 ~
 72 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #10611
 elcardorian military captain~
@@ -130,9 +134,10 @@ the Captain's responsibility that everyone within the city behaves.  More often
 than not this includes crushing any rebel uprisings.
 ~
 328 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #10613
 sick dying man~
@@ -176,9 +181,10 @@ was above the law because of his position he held within the government.  Now he
 has been humbled by chains and torture.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #10616
 suncas prison guard~
@@ -190,9 +196,10 @@ bored and lax.  Of course so few of the prisoners stay long enough down here to
 even attempt to escape so a guard is more for looks than need.
 ~
 260168 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 E
 #10617
 panhandler bum beggar~
@@ -219,9 +226,10 @@ holds his tools and works the forge with a love for the craft that only the
 gifted can possess.
 ~
 10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 2
+WeaponReduction: 15
 Str: 20
 Dex: 20
 Int: 15
@@ -256,9 +264,10 @@ realm.  It is just about as famous as its outrageous prices.  This stocky old
 man makes some of the finest in the city, and he prices it that way too.
 ~
 10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 20
 Dex: 20
 Int: 20
@@ -288,9 +297,10 @@ and will has been drained from him.  Too bad it will soon be too late for you to
 know what happened to him.
 ~
 10 0 0 0 0 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 5 5 1
+WeaponReduction: 15
 Str: 5
 Dex: 5
 Int: 5
@@ -320,9 +330,10 @@ running what.  The grocer could care less about rebels.  As long as people need
 food and supplies, he's happy.
 ~
 10 0 0 0 0 0 0 0 1000 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 10000
 8 8 1
+WeaponReduction: 15
 Str: 15
 Dex: 25
 Int: 25
@@ -358,8 +369,9 @@ rebel which is apparent by the symbol on the head hilt of the dagger.  Who is he
 stalking?
 ~
 76 0 0 0 0 0 0 0 0 E
-14 16 1 2d2+140 2d2+2
+14 16 1 2d2+168 2d2+2
 140 19600
 8 8 1
+WeaponReduction: 15
 E
 $

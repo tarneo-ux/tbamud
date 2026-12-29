@@ -5023,7 +5023,7 @@ static void test_zedit_conditional_edit_deep_in_foreign_chain_saves(void)
   TEST_ASSERT_EQUAL_CHAR('O', zone_table[1].cmd[3].command);
 }
 
-/* Auto Set Stats gives longer fights above level 30, with more hit points,
+/* Auto Set Stats gives longer fights from level 10 up, with more hit points,
  * harder hits, and less damage taken from spells and weapons. */
 static void check_autoroll(int level, int hit_bonus, int dice, int size, int damroll, int reduction, int hide)
 {
@@ -5045,10 +5045,17 @@ static void check_autoroll(int level, int hit_bonus, int dice, int size, int dam
   free(d.olc);
 }
 
-static void test_medit_autoroll_above_level_30(void)
+static void test_medit_autoroll_lengthens_fights(void)
 {
   check_autoroll(5, 50, 1, 2, 0, 0, 0);
-  check_autoroll(30, 300, 5, 5, 5, 0, 0);
+  check_autoroll(9, 90, 1, 2, 1, 0, 0);
+  check_autoroll(10, 120, 1, 2, 1, 0, 15);
+  check_autoroll(14, 168, 2, 2, 2, 0, 15);
+  check_autoroll(15, 172, 2, 2, 2, 0, 0);
+  check_autoroll(19, 218, 3, 3, 3, 0, 0);
+  check_autoroll(20, 260, 3, 3, 3, 0, 20);
+  check_autoroll(25, 325, 4, 4, 4, 0, 25);
+  check_autoroll(30, 390, 5, 5, 5, 0, 25);
   check_autoroll(33, 670, 5, 5, 10, 6, 0);
   check_autoroll(40, 1245, 6, 5, 18, 20, 0);
   check_autoroll(43, 1410, 7, 5, 25, 20, 18);
@@ -5109,7 +5116,8 @@ static void test_auto_set_stats_climbs_with_every_level(void)
   for (level = 1; level <= LVL_IMPL; level++) {
     autorolled(&d, &olc, &mob, level);
     TEST_ASSERT_GREATER_THAN_INT(hp, GET_MOVE(&mob));
-    TEST_ASSERT_GREATER_OR_EQUAL_INT(attack, GET_HITROLL(&mob));
+    /* It drops once, by 1, at the level where a second attack makes up for it. */
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(level == 15 ? attack - 1 : attack, GET_HITROLL(&mob));
     TEST_ASSERT_GREATER_OR_EQUAL_INT(damroll, GET_DAMROLL(&mob));
     TEST_ASSERT_GREATER_THAN_INT(exp, GET_EXP(&mob));
     TEST_ASSERT_LESS_OR_EQUAL_INT(MAX_MOB_EXP, GET_EXP(&mob));
@@ -5119,7 +5127,7 @@ static void test_auto_set_stats_climbs_with_every_level(void)
     exp = GET_EXP(&mob);
   }
   autorolled(&d, &olc, &mob, 30);
-  TEST_ASSERT_EQUAL_INT(300, GET_MOVE(&mob));
+  TEST_ASSERT_EQUAL_INT(390, GET_MOVE(&mob));
   TEST_ASSERT_EQUAL_INT(10, GET_HITROLL(&mob));
   TEST_ASSERT_EQUAL_INT(5, GET_DAMROLL(&mob));
   TEST_ASSERT_EQUAL_INT(90000, GET_EXP(&mob));
@@ -5223,6 +5231,6 @@ int main(void)
   RUN_TEST(test_zedit_row0_dead_live_slot_clears_if_flag_on_save);
   RUN_TEST(test_zedit_uncond_chain_hint_only_when_conditional_would_save);
   RUN_TEST(test_zedit_conditional_edit_deep_in_foreign_chain_saves);
-  RUN_TEST(test_medit_autoroll_above_level_30);
+  RUN_TEST(test_medit_autoroll_lengthens_fights);
   return UNITY_END();
 }

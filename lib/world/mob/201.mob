@@ -7,10 +7,11 @@ A very unhappy crab crawls around the area.
 When danger approaches, it uses its razor-sharp pincers to defend itself.
 ~
 76 0 0 0 1048576 0 0 0 0 E
-10 17 2 2d2+100 1d2+1
+10 17 2 2d2+120 1d2+1
 0 10000
 8 8 0
 BareHandAttack: 8
+WeaponReduction: 15
 E
 T 20110
 #20102
@@ -23,7 +24,7 @@ It's white and near translucent, and you can see its insides which looks like
 silverish ribbons.
 ~
 16426 0 0 0 1572868 0 0 0 -200 E
-15 15 1 3d3+150 2d2+2
+15 17 1 3d3+172 2d2+2
 0 22500
 8 8 0
 BareHandAttack: 1
@@ -38,10 +39,11 @@ painted black.  Its beck is yellow, which it uses to break the shells of crabs,
 its main food source.
 ~
 72 0 0 0 524416 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 0 40000
 8 8 0
 BareHandAttack: 4
+WeaponReduction: 20
 E
 T 20111
 #20104
@@ -54,10 +56,11 @@ complexion, and her voluptuous, full lips are the main features of this
 marvelous creature.
 ~
 16410 0 0 0 8272 0 0 0 0 E
-20 14 -2 4d4+200 3d3+3
+20 14 -2 4d4+260 3d3+3
 200 40000
 8 8 2
 BareHandAttack: 8
+WeaponReduction: 20
 E
 T 20113
 T 20114
@@ -70,9 +73,10 @@ Tryny the Widow~
 with streaks of gray, and her face has numerous wrinkles on it.
 ~
 10 0 0 0 8192 0 0 0 0 E
-10 17 4 2d2+100 1d2+1
+10 17 4 2d2+120 1d2+1
 100 0
 8 8 2
+WeaponReduction: 15
 E
 T 20129
 T 20134
