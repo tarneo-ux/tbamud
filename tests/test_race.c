@@ -673,6 +673,7 @@ void test_elemental_shield_outlasts_its_hit_points(void)
 
 void test_spirit_guardians_and_sanctuary_end_each_other(void)
 {
+    GET_LEVEL(&ch) = 40;
     mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
     mag_affects(50, &ch, &ch, SPELL_SPIRIT_GUARDIANS, SAVING_WILL);
     TEST_ASSERT_FALSE(AFF_FLAGGED(&ch, AFF_SANCTUARY));
@@ -690,8 +691,24 @@ void test_spirit_guardians_and_sanctuary_end_each_other(void)
     REMOVE_BIT_AR(AFF_FLAGS(&ch), AFF_SANCTUARY);
 }
 
+void test_spirit_guardians_stay_beside_a_sanctuary_from_level_41(void)
+{
+    GET_LEVEL(&ch) = 41;
+    mag_affects(41, &ch, &ch, SPELL_GREATER_SANCTUARY, SAVING_WILL);
+    mag_affects(41, &ch, &ch, SPELL_SPIRIT_GUARDIANS, SAVING_WILL);
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_GREATER_SANCTUARY));
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+
+    affect_from_char(&ch, SPELL_GREATER_SANCTUARY);
+    mag_affects(41, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
+    TEST_ASSERT_TRUE(affected_by_spell(&ch, SPELL_SPIRIT_GUARDIANS));
+    affect_from_char(&ch, SPELL_SANCTUARY);
+    affect_from_char(&ch, SPELL_SPIRIT_GUARDIANS);
+}
+
 void test_greater_sanctuary_replaces_the_normal_one(void)
 {
+    GET_LEVEL(&ch) = 40;
     mag_affects(50, &ch, &ch, SPELL_SANCTUARY, SAVING_WILL);
     mag_affects(50, &ch, &ch, SPELL_GREATER_SANCTUARY, SAVING_WILL);
     TEST_ASSERT_FALSE(affected_by_spell(&ch, SPELL_SANCTUARY));
@@ -951,6 +968,7 @@ int main(void)
     RUN_TEST(test_shield_absorbs_until_it_is_used_up);
     RUN_TEST(test_elemental_shield_outlasts_its_hit_points);
     RUN_TEST(test_spirit_guardians_and_sanctuary_end_each_other);
+    RUN_TEST(test_spirit_guardians_stay_beside_a_sanctuary_from_level_41);
     RUN_TEST(test_greater_sanctuary_replaces_the_normal_one);
     RUN_TEST(test_protection_from_elements_halves_three_types);
     RUN_TEST(test_only_one_armor_spell_at_a_time);

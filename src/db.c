@@ -1813,6 +1813,11 @@ static void interpret_espec(const char *keyword, const char *value, int i, int n
     mob_proto[i].mob_specials.spell_reduction = num_arg;
   }
 
+  CASE("WeaponReduction") {
+    RANGE(0, MAX_WEAPON_REDUCTION);
+    mob_proto[i].mob_specials.weapon_reduction = num_arg;
+  }
+
   CASE("Str") {
     RANGE(3, 25);
     mob_proto[i].real_abils.str = num_arg;

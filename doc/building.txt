@@ -896,7 +896,7 @@ rooms and objects also.
 
 4.6 E-Spec Keywords Valid in tbaMUD 
 The only keywords supported are BareHandAttack, DamageType, SpellReduction, 
-Str, StrAdd, Int, Wis, Dex, Con, Cha, SaveFort, SaveReflex and SaveWill. 
+WeaponReduction, Str, StrAdd, Int, Wis, Dex, Con, Cha, SaveFort, SaveReflex and SaveWill. 
 However, the E-Specs have been designed such that new ones are quite easy to add.
 
 BareHandAttack This controls the description of violence given during battles,
@@ -924,6 +924,9 @@ who resists that type takes half damage.
 
 SpellReduction The percentage taken off the damage of every spell that hits the 
 mobile, from 0 to 90.
+
+WeaponReduction The percentage taken off the damage of every weapon, bare hand 
+and fighting skill that hits the mobile, from 0 to 90.
 
 Str, Int, Wis, Dex, Con, Cha The mobile’s Strength, Intelligence, Wisdom, 
 Dexterity, Constitution and Charisma, respectively. These values should be 

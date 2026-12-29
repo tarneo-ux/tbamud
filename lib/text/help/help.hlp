@@ -5551,8 +5551,27 @@ saving throw.  Weapons, kicks and breath weapons are not affected.
 
    Auto Set Stats gives 2% for each level above 30, up to 20% from level 40.
 
-See also: MEDIT-MENU, MEDIT-STANDARDS
+See also: MEDIT-MENU, MEDIT-STANDARDS, MEDIT-WEAPON-REDUCTION
 #51
+MEDIT-WEAPON-REDUCTION WEAPON-REDUCTION
+
+E) Weap. red.: @y0%@n
+   How much of a blow the mobile's tough hide stops, from 0 to 90 percent.  It
+counts against every weapon, bare hands, and skills such as kick, backstab and
+execute.  Spells, breath weapons and turn undead are not affected.
+
+   Auto Set Stats gives 6% for each level above 40, up to 30% from level 45.
+
+See also: MEDIT-MENU, MEDIT-STANDARDS, MEDIT-SPELL-REDUCTION
+#51
+TOUGH-HIDES TOUGH-HIDE
+
+Many monsters above level 40 have a hide that stops part of every blow, whether
+it comes from a weapon, bare hands, or a skill such as kick or backstab.  Most
+stop 6% for each level above 40, up to 30% from level 45.  Spells ignore it.
+
+See also: DAMAGE-TYPES, SPIRIT-GUARDIANS
+#0
 MEDIT-EXPERIENCE MEDIT-XP MEDIT-ALIGNMENT
 
 (B) Exp Points:  [    115600]  (E) Alignment: [ 1000]
@@ -5667,6 +5686,7 @@ Here is our autoroll standard, entering mob level will calculate the following:
       GET_HIT(OLC_MOB(d))     = mob_lev/5;           /* number of hitpoint dice */
       GET_MANA(OLC_MOB(d))    = mob_lev/5;           /* size of hitpoint dice   */
       GET_SPELL_REDUCTION(OLC_MOB(d)) = 2 for each level above 30, up to 20;
+      GET_WEAPON_REDUCTION(OLC_MOB(d)) = 6 for each level above 40, up to 30;
       GET_HITROLL(OLC_MOB(d)) = mob_lev/3;           /* attack bonus 0-18       */
       GET_DAMROLL(OLC_MOB(d)) = mob_lev/6;           /* damroll 0-9             */
       GET_AC(OLC_MOB(d))      = 10+(mob_lev*6+9)/10; /* AC 11 to 43             */
@@ -5694,6 +5714,7 @@ A) NPC Flags : @cISNPC@n                               @RHELP MEDIT-NPC@n
 B) AFF Flags : @cNOBITS@n                              @RHELP MEDIT-AFF@n
 C) Dam. Type : @ynone@n                                @RHELP MEDIT-DAMAGE-TYPE@n
 D) Spell red.: @y0%@n                                  @RHELP MEDIT-SPELL-REDUCTION@n
+E) Weap. red.: @y0%@n                                  @RHELP MEDIT-WEAPON-REDUCTION@n
 S) Script    : @cNot Set.@n                            @RHELP SCRIPT-MENU@n
 W) Copy mob
 X) Delete Mob                                      @RHELP MEDIT-DELETE@n   
@@ -9019,6 +9040,9 @@ You cannot have spirit guardians and a sanctuary at the same time.  Casting one
 ends the other, whoever casts it.  If something you wear gives you a sanctuary,
 the spirits cannot reach you.
 
+From level 41 the spirits grow stronger.  They add a fifth of your level instead
+of a tenth, and you can have them and a sanctuary at the same time.
+
 See also: DAMAGE-TYPES, SANCTUARY, SPELLS
 #0
 SANCTUARY
@@ -9031,7 +9055,7 @@ Level       : Cleric level 15.
 A sanctuary blocks 30% of all damage, from blows and from spells.  Some monsters
 and items have a sanctuary of their own, which blocks as much.
 
-A sanctuary ends spirit guardians.  You cannot have both.
+A sanctuary ends spirit guardians.  You cannot have both until level 41.
 
 See also: ARMOR, BLESS, GREATER-SANCTUARY, SPIRIT-GUARDIANS
 #0
@@ -9045,7 +9069,7 @@ Level       : Cleric level 35.
 A greater sanctuary blocks half of all damage, from blows and from spells.  It
 takes the place of a normal sanctuary, and the two never add up.
 
-It also ends spirit guardians.  You cannot have both.
+It also ends spirit guardians.  You cannot have both until level 41.
 
 See also: SANCTUARY, SPIRIT-GUARDIANS
 #0

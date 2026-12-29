@@ -1060,6 +1060,8 @@ struct player_special_data
 
 /** The most spell damage a mob can shrug off, in percent. */
 #define MAX_SPELL_REDUCTION 90
+/** The most weapon and skill damage a mob's tough hide can stop, in percent. */
+#define MAX_WEAPON_REDUCTION 90
 
 /** Special data used by NPCs, not PCs */
 struct mob_special_data
@@ -1068,6 +1070,7 @@ struct mob_special_data
   byte attack_type;   /**< The primary attack type (bite, sting, hit, etc.) */
   byte damage_type;   /**< DAMAGE_ type of its attacks without a weapon */
   byte spell_reduction; /**< Percent taken off the damage of spells that hit it */
+  byte weapon_reduction; /**< Percent taken off the damage of weapons and fighting skills */
   byte default_pos;   /**< Default position (standing, sleeping, etc.) */
   byte damnodice;     /**< The number of dice to roll for damage */
   byte damsizedice;   /**< The size of each die rolled for damage. */

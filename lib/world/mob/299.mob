@@ -13,6 +13,7 @@ smaller due to his deformity, and looks to be quite strong.
 410 201720
 8 8 0
 SpellReduction: 20
+WeaponReduction: 6
 E
 #29901
 ghoul being~
@@ -60,6 +61,7 @@ ever so slowly, maybe you can try to save her!
 420 211680
 8 8 2
 SpellReduction: 20
+WeaponReduction: 12
 E
 #29904
 priest man~
@@ -95,6 +97,7 @@ dracolich.
 430 221880
 8 8 0
 SpellReduction: 20
+WeaponReduction: 18
 E
 #29906
 vampire erich man~
@@ -111,6 +114,7 @@ control of all of the evil undead which infest this cathedral.
 430 221880
 8 8 1
 SpellReduction: 20
+WeaponReduction: 18
 E
 #29907
 giant zombie~
@@ -126,6 +130,7 @@ put it bluntly, really bad.
 420 211680
 8 8 0
 SpellReduction: 20
+WeaponReduction: 12
 E
 #29908
 skeleton human~
@@ -188,6 +193,7 @@ has strangely glowing red eyes.
 410 201720
 8 8 0
 SpellReduction: 20
+WeaponReduction: 6
 E
 #29912
 wraith~
@@ -203,6 +209,7 @@ but rather seems to be made of a strange electricity in the air.
 8 8 0
 DamageType: 5
 SpellReduction: 20
+WeaponReduction: 12
 E
 #29913
 banshee form humanoid mother superior~
@@ -219,6 +226,7 @@ be the soul of the cathedral's Mother Superior.
 420 211680
 8 8 2
 SpellReduction: 20
+WeaponReduction: 12
 E
 #29914
 ghost abbott~
@@ -235,5 +243,6 @@ sadly, and then continues his song.
 420 211680
 8 8 1
 SpellReduction: 20
+WeaponReduction: 12
 E
 $

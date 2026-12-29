@@ -11,6 +11,7 @@ He has heard tales of this city of evil, and has come here as a missionary.
 470 265080
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28401
 ghenna barrow wight~
@@ -25,6 +26,7 @@ Flesh hangs from its wretched body, and it looks more dead than alive.
 470 265080
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28402
 ghenna banshee~
@@ -39,6 +41,7 @@ hair is wild and unkempt, and she is dressed in tattered rags.
 470 265080
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28403
 ghenna argos~
@@ -54,6 +57,7 @@ sharp-toothed mouths..
 470 265080
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28404
 ghenna bugbear~
@@ -69,6 +73,7 @@ carnivore.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28405
 ghenna broken one~
@@ -83,6 +88,7 @@ human foot, and various other body parts that don't match.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28406
 ghenna bullywug~
@@ -96,6 +102,7 @@ A Bullywug is standing here, ready to defend his master's lair.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28407
 ghenna plant~
@@ -109,6 +116,7 @@ A large plant that reeks of carrion stands here stinking up the place.
 480 276480
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28408
 ghenna gorgimera~
@@ -124,6 +132,7 @@ of a huge, tawny lion, with brownish-black wings like those of a dragon.
 490 288120
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28409
 ghenna death knight~
@@ -138,6 +147,7 @@ shriveled rotting flesh, chillingly returns your gaze.
 480 276480
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28410
 ghenna deep dragon~
@@ -153,6 +163,7 @@ would do best to exit its lair immediately.
 500 300000
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28411
 ghenna derro~
@@ -167,6 +178,7 @@ pasty white, but he looks stout enough.
 470 265080
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28412
 ghenna elf~
@@ -181,6 +193,7 @@ pale complexion.  Though small, he appears to be very lithe and agile.
 470 265080
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28413
 ghenna efreeti genie~
@@ -195,6 +208,7 @@ some baggy purple pants, and a bracelet which sparkles with a multi-hued color.
 490 288120
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28414
 ghenna medusa~
@@ -209,6 +223,7 @@ ugly.  But I guess you are about to see HOW ugly.
 480 276480
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28415
 ghenna stupid orc~
@@ -222,6 +237,7 @@ A big, stupid Orc is lumbering through here.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28416
 ghenna barkeep~
@@ -236,6 +252,7 @@ over his face...  He even has safety pins through his eyelids.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28417
 ghenna citizen~
@@ -250,6 +267,7 @@ city.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28418
 ghenna avon lady~
@@ -265,6 +283,7 @@ carries a heart shaped box made of crepe paper.
 460 253920
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28423
 ghenna swordmaster~
@@ -280,6 +299,7 @@ stunning beauty, which sings through the air as he attacks you.
 500 300000
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28431
 ghenna wall foot~
@@ -292,6 +312,7 @@ a claw toed foot protruding from the wall~
 460 253920
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28432
 ghenna wall arm~
@@ -305,6 +326,7 @@ A claw fingered arm protrudes out of the wall.
 460 253920
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28433
 ghenna statue stone golem~
@@ -319,6 +341,7 @@ feet tall, casting a long shadow over you.
 480 276480
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28458
 ghenna dominatrix woman~
@@ -334,6 +357,7 @@ waist disappears into her crotch, which hasn't been waxed in a millenia.
 470 265080
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28464
 ghenna doll golem~
@@ -348,6 +372,7 @@ looks like it is made of plastic.
 470 265080
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28471
 ghenna woman prostitute~
@@ -362,6 +387,7 @@ this.  She notices your gaze, and gives you a cloying look.
 460 253920
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28472
 ghenna lester molester~
@@ -376,6 +402,7 @@ corners of his mouth.
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28475
 ghenna whore~
@@ -390,6 +417,7 @@ nightmare.
 460 253920
 8 8 2
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28481
 ghenna dead dwarf~
@@ -403,6 +431,7 @@ A dwarf is lying here, stunned.
 460 253920
 6 6 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28485
 ghenna maedar~
@@ -416,6 +445,7 @@ A Maedar stands here in the darkness smacking his lips.
 470 265080
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28486
 ghenna maedar master~
@@ -429,6 +459,7 @@ A Maedar stands here in the darkness smacking his lips.
 480 276480
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28487
 ghenna roger dodger~
@@ -444,6 +475,7 @@ them from the face of the planet.
 480 276480
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28489
 ghenna deep dragon dragonet~
@@ -458,6 +490,7 @@ What a pansy he is too!
 460 253920
 8 8 1
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28494
 ghenna cockroach~
@@ -471,6 +504,7 @@ The biggest cockroach you have ever seen is standing here, looking down at you.
 460 253920
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 #28497
 ghenna deepspawn~
@@ -487,5 +521,6 @@ stalks that wave at you menacingly.
 490 288120
 8 8 0
 SpellReduction: 20
+WeaponReduction: 30
 E
 $

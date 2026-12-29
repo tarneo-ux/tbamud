@@ -862,10 +862,10 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "Pos: %s, Fighting: %s", buf, FIGHTING(k) ? GET_NAME(FIGHTING(k)) : "Nobody");
 
   if (IS_NPC(k))
-    send_to_char(ch, ", Attack type: %s, Damage type: %s, Spell reduction: %d%%",
+    send_to_char(ch, ", Attack type: %s, Damage type: %s, Spell reduction: %d%%, Weapon reduction: %d%%",
       attack_hit_text[(int) k->mob_specials.attack_type].singular,
       damage_types[(int) k->mob_specials.damage_type],
-      k->mob_specials.spell_reduction);
+      k->mob_specials.spell_reduction, k->mob_specials.weapon_reduction);
 
   if (k->desc) {
     sprinttype(STATE(k->desc), connected_types, buf, sizeof(buf));

@@ -316,6 +316,7 @@ int shield_strength(int spellnum, int level);
 struct affected_type *shield_affect(struct char_data *ch);
 int shield_points(struct char_data *ch);
 struct affected_type *armor_affect(struct char_data *ch);
+bool greater_guardians(struct char_data *ch);
 int shield_absorb(struct char_data *ch, int dam);
 bool is_elemental_shield(int spellnum);
 int mirror_image_count(int level);
