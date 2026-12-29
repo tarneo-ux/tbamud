@@ -8,6 +8,11 @@ A glowing dagger glows here.~
 1 1000 300 0 0
 A
 18 3
+E
+dagger glowing~
+   It gives off a clean white shine.  'A. W.' is engraved on it, and 'FOR
+LETTERS ONLY'.
+~
 #6401
 platemail glowing plate mail~
 the glowing platemail~
@@ -16,6 +21,11 @@ Some glowing platemail lies in a heap here.~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
 50 300 10 0 0
+E
+platemail glowing plate mail~
+   It was made for a king, and it has a crown on the chest.  He must have
+been in a great hurry to get out of it.
+~
 #6402
 agate gem~
 an agate~
@@ -24,6 +34,10 @@ A small gem lies here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 500 50 0 0
+E
+agate gem~
+   It is a pretty stone, with rings in it like a very small pond.
+~
 #6403
 jade jewel~
 a piece of jade~
@@ -32,6 +46,10 @@ A small jewel gleams here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 1000 100 0 0
+E
+jade jewel~
+   It is carved in the shape of a snail.  It was somebody's favorite.
+~
 #6404
 sculpture~
 a piece of sculpture~
@@ -53,6 +71,10 @@ A small vial filled with a red fluid lies in the dust here.~
 10 0 0 0 0 a 0 0 0 0 0 0 0
 7 39 39 39
 5 480 21 0 0
+E
+vial dragons blood~
+   The label says, 'Dragon's blood.  GIVEN FREELY (she was asleep).'
+~
 #6406
 amulet~
 an amulet~
@@ -63,6 +85,11 @@ An odd looking amulet has been discarded here.~
 3 200 30 0 0
 A
 2 3
+E
+amulet~
+   It has a small eye on it, and the eye is shut.  If you shake it, the eye
+opens and looks annoyed.
+~
 #6407
 pole tent~
 a tent pole~
@@ -71,6 +98,11 @@ A tent pole has been tossed away here.~
 3 ag 0 0 0 ao 0 0 0 0 0 0 0
 25 5 5 38
 10 250 50 0 0
+E
+pole tent~
+   It is a pole for a very big tent.  A king's, probably.  Something in it
+still wants to go bang.
+~
 #6408
 bag powder wealth~
 a bag of powder of wealth~
@@ -79,6 +111,11 @@ A small bag filled with powder of wealth lies here.~
 20 ag 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 1 1000 0 0 0
+E
+bag powder wealth~
+   It is as light as nothing, and it glitters like money.  A warning on the
+bag says, 'Do not sneeze.'
+~
 #6409
 desk~
 a desk~
@@ -87,6 +124,11 @@ There is an ebony desk here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 100 13 0 0
 0 0 0 0 0
+E
+desk~
+   It is made of ebony, and one end of it is covered in black rock.  There is
+a drawer in it that isn't.
+~
 #6410
 book chaos~
 the Book of Chaos~
@@ -95,6 +137,11 @@ A book with a title written in moving letters rests here.~
 3 abgh 0 0 0 ao 0 0 0 0 0 0 0
 20 1 1 26
 25 1000 250 0 0
+E
+book chaos~
+   The title says 'Chaos', and then 'Shoac', and then 'Oh, Sac'. It is bound
+in something that is still moving.
+~
 #6411
 book elder~
 the Book of the Elder~
@@ -103,6 +150,11 @@ A gray-bound book lies here.~
 3 abg 0 0 0 ao 0 0 0 0 0 0 0
 30 1 1 28
 25 300 50 0 0
+E
+book elder~
+   It is old, gray and patient.  The first page says, 'You will want to sit
+down for this.'
+~
 #6412
 lens occluded~
 the Occluded Lens~
@@ -115,6 +167,11 @@ A
 12 20
 A
 4 1
+E
+lens occluded~
+   You look through it, and everything is a little further away, and a little
+clearer, and you can see what people are about to say.
+~
 #6413
 mevais herb leaf~
 a leaf of mevais~
@@ -140,8 +197,8 @@ bottle peska~
    It is a milky concoction, with strange motes floating in it.
 ~
 #6415
-staff rand~
-Rand's staff~
+staff wick~
+Wick's staff~
 There is a metal-shod staff here.~
 ~
 9 agnop 0 0 0 ao 0 0 0 0 0 0 0
@@ -151,6 +208,12 @@ A
 12 5
 A
 17 5
+E
+staff wick~
+   It is shod with metal at the foot, and it is worn smooth where a hand held
+it.  It has a line of small writing: 'If found, please return to A. Wick, THE
+TOWER. Please KNOCK.'
+~
 #6416
 chest wooden~
 a wooden chest~
@@ -159,6 +222,10 @@ There is a wooden chest here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 500 13 0 0
 0 0 0 0 0
+E
+chest wooden~
+   It is a plain wooden chest.  'KEEP OUT' is written on the lid.
+~
 #6417
 chest wooden~
 a wooden chest~
@@ -167,6 +234,10 @@ There is a wooden chest here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 500 13 0 0
 0 0 0 0 0
+E
+chest wooden~
+   It is a plain wooden chest.  'I SAID KEEP OUT' is written on the lid.
+~
 #6418
 chest wooden~
 a wooden chest~
@@ -175,6 +246,10 @@ There is a wooden chest here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 500 13 0 0
 0 0 0 0 0
+E
+chest wooden~
+   It is a plain wooden chest.  'OH, GO ON THEN' is written on the lid.
+~
 #6419
 basin water~
 a water basin~
@@ -183,6 +258,11 @@ A basin filled with crisp, clean water is here.~
 17 a 0 0 0 0 0 0 0 0 0 0 0
 100 100 0 0
 0 0 0 0 0
+E
+basin water~
+   The water is crisp and clean.  It fills itself up again, but only when you
+aren't looking.
+~
 #6420
 food~
 some food~

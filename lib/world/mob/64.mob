@@ -3,8 +3,9 @@ goat mountain~
 the mountain goat~
 A mountain goat nibbles at a piece of grass here.
 ~
-   This goat is acclimated to the rugged terrain of the mountains.  It looks at
-you and shies away a little.
+   It is at home on slopes where you can hardly stand.  It chews, and it
+looks at you, and shies away a little.  An old army helmet hangs from one of
+its horns, and it wears it well.
 ~
 200 0 0 0 0 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -12,13 +13,16 @@ you and shies away a little.
 8 8 1
 BareHandAttack: 4
 E
+T 6401
 #6401
 demon decay~
 the Demon of Decay~
 A cloaked and clawed demon of decay comes at you viciously!
 ~
-   This demon has pure malevolence for anything living.  Oops!  You're living!
-I guess that means you!
+   It came here to turn a whole tower into dust, four hundred years ago, and
+it hasn't managed so much as a teaspoon.  It has pure hatred for everything
+that lasts.  Oops!  You've lasted quite a while yourself!  I guess that means
+you!
 ~
 194618 0 0 0 16 0 0 0 -1000 E
 12 16 2 2d2+144 2d2+2
@@ -27,12 +31,15 @@ I guess that means you!
 BareHandAttack: 8
 WeaponReduction: 15
 E
+T 6403
 #6402
 book monster guardian~
 the Book Monster~
-A mound of books rise up into a human shape and tries to hit you!
+A mound of books rises up into a human shape and tries to hit you!
 ~
-   Ironically enough, the book-monster's head is War and Peace.  Hmm.
+   Its legs are encyclopedias, its fists are dictionaries, and its head is a
+very long novel that everybody says they have read.  It has seen what you did
+to the corner of that page.
 ~
 260154 0 0 0 16 0 0 0 0 E
 14 16 1 2d2+168 2d2+2
@@ -45,21 +52,24 @@ bad feeling~
 a Bad Feeling~
 A bad feeling chokes your throat.
 ~
-   It resembles a lot of other bad feelings you've had, but a lot more
-tangible...  Magic?
+   It resembles a lot of other bad feelings you've had, but it is a lot more
+solid... It has a candle in what might be its hand.  'Did I forget
+something?'  it asks you.  'Was it the stove?  Was it the door?  Was it you?'
 ~
 260154 0 0 0 16 0 0 0 0 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
+T 6402
 #6404
 nightmare~
 Your Worst Nightmare~
-Your worst nightmare coalesces in front of you and attacks!
+Your worst nightmare rises up in front of you and attacks!
 ~
-   It looks like you deepest, darkest fears personified.  Wait a minute!  It IS
-your deepest, darkest fears personified!
+   It looks like your deepest, darkest fears come to life.  Wait a minute!
+It IS your deepest, darkest fears come to life!  It only used to be somebody
+else's, but it isn't fussy.
 ~
 260154 0 0 0 16 0 0 0 0 E
 19 16 -1 3d3+218 3d3+3
@@ -69,10 +79,11 @@ E
 #6405
 guardian~
 the Guardian~
-A guardian guards the door.  It looks at you and attacks!
+A guardian guards the door. It looks at you and attacks!
 ~
    The guardian guards the door.  That's about all its brain can handle:
-guarding.
+guarding.  Nobody told it what it was guarding, or when to stop.  It would
+have been a good question.
 ~
 194618 0 0 0 16 0 0 0 0 E
 18 16 0 3d3+207 3d3+3
@@ -83,16 +94,18 @@ E
 #6406
 small god~
 a small God~
-A small god entrapped by the wizard looks at you with an insane expression.
+A small god, trapped by the wizard, looks at you with a mad expression.
 ~
-   Four hundred years of imprisonment doesn't do much for one's disposition.
-It looks ready and able to take out vengeance on anyone silly enough to enter
-the pentagram that contains its power.
+   Four hundred years in prison don't do much for anyone's temper.  This used
+to be a kind little god, the god of Enough, who told people when to stop.
+Nobody has told HIM when to stop.  He looks ready to take it out on anyone
+silly enough to step into his pentagram.
 ~
 16394 0 0 0 80 0 0 0 0 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 0
 E
+T 6404
 T 6400
 $
