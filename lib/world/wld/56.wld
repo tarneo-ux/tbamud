@@ -286,15 +286,10 @@ The Headwaters Of The River Of Lost Souls~
    You are at the headwaters of what is oft called the darkest river
 in the land.  Looking at the swampy water pooling in this rocky valley,
 you can see why the water downstream is so dark.  The rock walls reach
-up around you blocking all exits except that to the north up onto the
-banks, and to the south where the river flows.
+up around you, blocking all exits except the one to the south, where the
+river flows.
 ~
 56 0 0 0 0 7
-D0
-There is a small path leading away from the bank just to the north.
-~
-~
-0 -1 1500
 D2
 The waters of this swampy pool are flowing slowly towards the south.
 ~

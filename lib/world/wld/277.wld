@@ -10,6 +10,11 @@ The dimly lit path leads north through the dense forest.
 ~
 ~
 0 -1 27701
+D2
+The path leads south between the hills, back into Haon-Dor.
+~
+~
+0 -1 6078
 E
 credits info~
    #SHOPS  (in merc format)
@@ -74,8 +79,8 @@ The dimly lit path leads south through the dense forest.
 0 -1 27701
 S
 #27703
-Entrance to the Shire~
-   The green Shire looms ahead, little halflings scurrying here and there
+Entrance to Hearthdown~
+   Green Hearthdown lies ahead, little halflings scurrying here and there
 amongst peaceful animals and gently waving crops.  Lush grasses thrive here,
 wisps of smoke unfurling from the tiny embedded chimneys in the hillsides.
 Bywater road can be seen travelling from east to west.
@@ -99,9 +104,9 @@ To the west runs Bywater Road.
 S
 #27704
 Bywater Road~
-   This road continues on to the east, the busiest street in all of Shiredom,
+   This road continues on to the east, the busiest street in all of Hearthdown,
 well evidenced by the worn surface, smoothed by the constant travels of hobbit
-feet.  Much of the lush, flourishing Shire stretches to the west, and a little
+feet.  Much of lush, flourishing Hearthdown stretches to the west, and a little
 general store stands to the north.
 ~
 277 0 0 0 0 1
@@ -116,14 +121,14 @@ To the east runs Bywater Road.
 ~
 0 -1 27706
 D3
-To the west you see the entrance to the Shire.
+To the west you see the entrance to Hearthdown.
 ~
 ~
 0 -1 27703
 S
 #27705
 The General Store~
-   This is the general store of the Shire, the many wooden shelves stacked full
+   This is the general store of Hearthdown, the many wooden shelves stacked full
 with various items of usefulness and other goodies.  The smell of pipeweed
 lingers warmly in the air, along with miscellaneous spices from some nearby
 cooking.  The only exit is to the south.
@@ -138,9 +143,9 @@ S
 #27706
 Bywater Road~
    Bywater Road continues peacefully on to both the east and west, murmuring
-sounds of Shire life breaking the quietness.  A few wooden steps lead to the
-north and a little blacksmith's shop there, while to the south lies a pleasant
-looking nursery.
+sounds of Hearthdown life breaking the quietness.  A few wooden steps lead to
+the north and a little blacksmith's shop there, while to the south lies a
+pleasant looking nursery.
 ~
 277 0 0 0 0 1
 D0
@@ -166,7 +171,7 @@ To the west runs Bywater Road.
 S
 #27707
 The House of Arms~
-   Here is the finest weapons and armor shop in all of Shiredom, many fine
+   Here is the finest weapons and armor shop in all of Hearthdown, many fine
 daggers and other blades displayed proudly along the walls and within various
 cabinets.  A few humble pieces of armor can be seen, most in fine shape
 although they look rarely used.
@@ -180,11 +185,11 @@ The only exit lies to the south.
 S
 #27708
 Kid'n Keep~
-   This one-stop nursery appears to be a convienient place for Shire parents to
-leave their children in safekeeping.  The sounds of children's giggling fills
-the air while the nursemaids can be heard sighing in exasperation.  Little
-wooden toys scattered across the floor where little feet have kicked them in
-their haste to run around and play.
+   This one-stop nursery appears to be a convienient place for Hearthdown
+parents to leave their children in safekeeping.  The sounds of children's
+giggling fills the air while the nursemaids can be heard sighing in
+exasperation.  Little wooden toys scattered across the floor where little feet
+have kicked them in their haste to run around and play.
 ~
 277 8 0 0 0 0
 D0
@@ -222,9 +227,9 @@ To the west runs Bywater Road.
 0 -1 27706
 S
 #27710
-Shiriff Post of the Eastern Shire~
+Shiriff Post of Eastern Hearthdown~
    This formally furnished building is the Shiriff Post which acts as the
-nucleus for the three shiriffs of the Eastern Shire.  Rich, warm hues of
+nucleus for the three shiriffs of Eastern Hearthdown.  Rich, warm hues of
 polished wood make the place seem welcoming, despite its stern purpose of
 keeping the local law in place.  A door offers passage to the east.
 ~
@@ -242,7 +247,7 @@ To the west you can see Bywater Road.
 S
 #27711
 Thain's Office~
-   This is the office of the Thain, the police protectorate of the great Shire.
+   This is the office of the Thain, the police protectorate of all Hearthdown.
 Brightly lit, and well built from the finest rich woods, this building has an
 air of importance and respect not common to hobbit dwellings.  An open window
 allows fresh green-scented air to flow in, a door to the west leading the way to
@@ -283,9 +288,9 @@ S
 #27713
 Bywater Road~
    Stretching lazily to the north, Bywater Road continues on, offering easy
-passage through much of Shiredom.  Strong smells of baking and frying mushrooms
-permeate the air from the residences to the east and west.  To the south, the
-Ivy Bush inn stands, much fabled for its hospitality and services.
+passage through much of Hearthdown.  Strong smells of baking and frying
+mushrooms permeate the air from the residences to the east and west.  To the
+south, the Ivy Bush inn stands, much fabled for its hospitality and services.
 ~
 277 0 0 0 0 1
 D0
@@ -294,18 +299,18 @@ To the north runs Bywater Road.
 ~
 0 -1 27712
 D1
-You spy the private dwelling of a Shire folk to the east.
+You spy the private dwelling of a Hearthdown folk to the east.
 ~
 ~
 0 -1 27715
 D2
-To the south you see the Ivy Bush, a favorite haunt of Shire urbanites and
+To the south you see the Ivy Bush, a favorite haunt of Hearthdown urbanites and
 seasoned travelers.
 ~
 ~
 0 -1 27716
 D3
-You spy the private dwelling of a Shire folk to the west.
+You spy the private dwelling of a Hearthdown folk to the west.
 ~
 ~
 0 -1 27714
@@ -314,7 +319,7 @@ S
 A Smial~
    This humble smial is basically a hole in the ground which serves as the
 proper dwelling place for halflings.  Little round windows allow a view of the
-green Shirelands outside, the curving walls and gentle colors making this home
+green hills outside, the curving walls and gentle colors making this home
 a very restful place to be in.
 ~
 277 8 0 0 0 0
@@ -341,9 +346,9 @@ S
 #27716
 The Ivy Bush~
    This is the much loved Ivy Bush, one of the most famous inns in all of
-Shiredom.  Local folk and seasoned travelers alike fill the confines of the room
-with gay and lively talk.  Hearty laughter echoes off the rounded walls, and the
-high notes of inebriated hobbits singing from time to time.
+Hearthdown.  Local folk and seasoned travelers alike fill the confines of the
+room with gay and lively talk.  Hearty laughter echoes off the rounded walls,
+and the high notes of inebriated hobbits singing from time to time.
 ~
 277 8 0 0 0 0
 D0
@@ -375,7 +380,7 @@ and other creatures scurrying about obliviously.
 ~
 277 0 0 0 0 1
 D1
-To the east you see the entrance to the Shire.
+To the east you see the entrance to Hearthdown.
 ~
 ~
 0 -1 27703
@@ -531,7 +536,7 @@ A hidden portal reveals a passageway down.
 S
 #27726
 Took Hill~
-   Here at the peak of Took Hill almost all of the Shire can be seen, vibrant
+   Here at the peak of Took Hill almost all of Hearthdown can be seen, vibrant
 green and sparkling with fresh floating pollen.  Clear water trickles lazily by,
 small animals scurrying past to lap at the pure Brandwine water, larger cattle
 and deer peacefully grazing in the far stretching fields.  Sounds of joyful
@@ -643,11 +648,11 @@ To the south runs Bywater Road.
 S
 #27732
 Delving Lane~
-   Delving Lane runs north and south in this small borough of the Shire.  To the
-south stands Brandywine Bridge.  The Green Dragon, the undisputed leader in the
-art of innkeeping, offers rest and comfort to the east.  Little fireflies dance
-in clusters here beneath the larger trees, glowing lights winking in and out of
-exis tance from the shadows.
+   Delving Lane runs north and south in this small borough of Hearthdown.  To
+the south stands Brandywine Bridge.  The Green Dragon, the undisputed leader in
+the art of innkeeping, offers rest and comfort to the east.  Little fireflies
+dance in clusters here beneath the larger trees, glowing lights winking in and
+out of existence from the shadows.
 ~
 277 0 0 0 0 1
 D0
@@ -840,8 +845,8 @@ S
 Gamgee Residence~
    This modest home appears to be the house of whomever owns the surrounding
 lands.  The air is somewhat musty and the smell is reminiscent of a stable.  In
-fact, in comparison to the urban riches of the Shire proper, this is little more
-than a shack.
+fact, in comparison to the urban riches of Hearthdown proper, this is little
+more than a shack.
 ~
 277 8 0 0 0 0
 D2
@@ -908,7 +913,7 @@ S
 Shiriff Post of Delving Lane~
    You are in the Shiriff Post which acts as the nucleus for the three shiriffs
 of Delving Lane.  As you examine the shiriffs on duty, you come to realize
-that the halflings of the Shire are not to be reckoned with.  You cower with
+that the halflings of Hearthdown are not to be reckoned with.  You cower with
 awe.  The only exit is to the west.
 ~
 277 8 0 0 0 0
@@ -1064,10 +1069,10 @@ You see a halfling hole.
 0 -1 27755
 S
 #27753
-Shiriff Post of the Lower Shire~
+Shiriff Post of Lower Hearthdown~
    You are in the shiriff Post which acts as the nucleus for the three shiriffs
-of the Lower Shire.  As you examine the shiriffs on duty, you come to realize
-that the halflings of the Shire are not to be reckoned with.  You cower with
+of Lower Hearthdown.  As you examine the shiriffs on duty, you come to realize
+that the halflings of Hearthdown are not to be reckoned with.  You cower with
 awe.  The only exit is to the east.
 ~
 277 9 0 0 0 0

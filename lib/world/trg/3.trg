@@ -805,7 +805,7 @@ set wasteland 27000
 set sundhaven 27119
 set smurfville 27400
 set sparta 27501
-set shire 27700
+set hearthdown 27700
 set oceania 27800
 set notre 27900
 set khanjar 28100

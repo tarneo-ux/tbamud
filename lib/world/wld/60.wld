@@ -1793,11 +1793,17 @@ attention.
 S
 #6078
 In The Dense Forest Between The Hills~
-   You are at the end of a small shaded path leading between the trees.  The
-forest is quite thick here, and the ground is very rough and hilly, halting
-your progress.  The path lies to the south.
+   The small shaded path narrows here as it climbs between rough, wooded hills.
+The forest is quite thick, but a dimly lit path slips between two of the hills
+to the north, and a faint smell of cooking drifts down it.  The shaded path
+leads back to the south.
 ~
 60 0 0 0 0 4
+D0
+A dimly lit path leads north between the hills.
+~
+~
+0 -1 27700
 D2
 The path winds its way between the trees.
 ~
@@ -1805,8 +1811,8 @@ The path winds its way between the trees.
 0 -1 6075
 E
 hills hill~
-   The terrian is very hilly and rough to the north and west.  You have heard
-that there is a halfling village somewhere in the hills.
+   The terrain is very hilly and rough to the north and west.  The halfling
+village of Hearthdown lies somewhere beyond the hills to the north.
 ~
 E
 tree trees~

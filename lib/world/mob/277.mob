@@ -140,7 +140,7 @@ E
 #27710
 sheriff~
 a sheriff~
-A sheriff of the Shire looks for signs of trouble.
+A sheriff of Hearthdown looks for signs of trouble.
 ~
    The sheriff is over waist high, quite tall for a halfling.  His eyes are ever
 roaming, looking for signs of trouble from riff-raff like you.  In his belt is a
@@ -155,7 +155,7 @@ E
 #27711
 sheriff~
 a sheriff~
-A sheriff of the Shire looks for signs of trouble.
+A sheriff of Hearthdown looks for signs of trouble.
 ~
    The sheriff is over waist high, quite tall for a halfling.  His eyes are ever
 roaming, looking for signs of trouble from riff raff like you.  In his belt is a
@@ -170,11 +170,11 @@ E
 #27712
 thain~
 the Thain~
-The Thain commands respect from all Shire folk.
+The Thain commands respect from all Hearthdown folk.
 ~
    A personable yet serious halfling, the Thain looks at you and yells a deep
 'Hullo'.  He walks about comfortably, secure in the knowledge that as long as
-he's in office, the Shire will always remain a safe haven for Shire folk.
+he's in office, Hearthdown will always remain a safe haven for Hearthdown folk.
 ~
 72 0 0 0 0 0 0 0 400 E
 14 16 1 2d2+168 2d2+2
@@ -435,11 +435,11 @@ E
 #27732
 sheriff~
 a sheriff~
-A sheriff of the Shire looks for the lost halfling youth.
+A sheriff of Hearthdown looks for the lost halfling youth.
 ~
    The sheriff is over waist high, quite tall for a halfling.  He looks at you,
-smiles and asks you if you have seen a halfling youth somewhere outside the
-shire.
+smiles and asks you if you have seen a halfling youth somewhere outside
+Hearthdown.
 ~
 10 0 0 0 0 0 0 0 150 E
 8 18 5 1d1+80 1d2+1

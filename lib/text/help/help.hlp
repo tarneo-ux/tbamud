@@ -664,6 +664,7 @@ areas 15-   list all areas with a level range higher than 15
 areas 5-12  list areas in the level range 5 to 12
 
 Any areas that 'overlap' the specified range are shown in red.
+A zone that has been renamed shows its old name after its levels.
 
 See Also: ZONES
 #0
@@ -10408,7 +10409,6 @@ This is a listing of stock areas.
 9   River Island Of Minos       -- Mahatma of HexOynx
 12  God Simplex                 -- CircleMUD, modified by Taz of Tazmania
 120 Rome                        -- Onivel of JediMUD
-15  The Straight Path           -- Steppin
 150 King Welmar's Castle        -- CircleMUD*
 186 Newbie Zone                 -- Maynard of StrangeMUD
 25  The High Tower of Magic     -- Skylar of SillyMUD*
@@ -14697,7 +14697,6 @@ rumble@*tbamud.com
    9 River Island Of Minos              -- Mahatma                     4-25
   11 Frozen Castle                      -- Detta                      25-30 
   12 God Simplex                        -- CircleMUD                    all
-  15 Straight Path                      -- Steppin                    13-30  
   16 CAMELOT II                         -- Lok                        20-30
   17 CAMELOT III                        -- Lok                        20-30
   19 SPIDER Swamp                       -- Detta                      15-20
@@ -14807,7 +14806,7 @@ rumble@*tbamud.com
  274 SMURFVILLE                         -- Brett & Andy                4- 8
  275 New SPARTA                         -- Naved                       1-10
  276 New SPARTA II                      -- Naved                       1-10
- 277 SHIRE                              -- Unknown                    14-18
+ 277 HEARTHDOWN                         -- Unknown                     5-19
  278 OCEANIA                            -- Questor                    21-24
  279 NOTRE Dame                         -- Apollo                     10-15
  281 Forest of KHANJAR                  -- Methem                      1- 8

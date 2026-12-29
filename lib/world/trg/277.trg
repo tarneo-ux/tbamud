@@ -1,5 +1,5 @@
 #27700
-Shire Gossip~
+Hearthdown Gossip~
 0 b 40
 ~
 eval one %random.22%
