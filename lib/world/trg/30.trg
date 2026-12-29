@@ -262,7 +262,6 @@ set jade 400
 set newbie 500
 set sea 600
 set camelot 775
-set nuclear 1800
 set spider 1999
 set arena 2000
 set tower 2200
@@ -286,7 +285,6 @@ set oasis 9000
 set domiae 9603
 set northern 10004
 set south 10101
-set dbz 10301
 set orchan 10401
 set elcardo 10604
 set iuel 10701
@@ -310,16 +308,13 @@ set aldin 23601
 set crystal 23875
 set pass 23901
 set maura 24000
-set enterprise 24100
 set new 24200
 set valley 24300
 set prison 24457
 set nether 24500
 set yard 24700
 set elven 24801
-set jedi 24901
 set dragonspyre 25000
-set ape 25100
 set vampyre 25200
 set windmill 25300
 set village 25400
@@ -339,13 +334,11 @@ set vice 26728
 set desert 26900
 set wasteland 27001
 set sundhaven 27119
-set station 27300
 set smurfville 27400
 set sparta 27501
 set shire 27700
 set oceania 27800
 set notre 27900
-set motherboard 28000
 set khanjar 28100
 set kerjim 28200
 set haunted 28300
