@@ -6,6 +6,11 @@ A small sword lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 6 11
 3 60 10 0
+E
+sword small~
+   It is short, chipped and very well balanced.  'LEFTENANT' has been
+scratched into the handle, and there is a tooth mark in it.
+~
 #3501
 sword long~
 a fine long sword~
@@ -16,6 +21,10 @@ A long sword has been left here.~
 8 600 10 0
 A
 19 2
+E
+sword long~
+   It is a plain, beautiful sword, with a long, bright blade.
+~
 #3502
 club wooden~
 a wooden club~
@@ -24,6 +33,11 @@ A simple looking wooden club is here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
 3 12 10 0
+E
+club wooden~
+   It is a lump of wood with a smaller lump of wood for a handle.  One end is
+dented to the shape of the owner's own forehead.
+~
 #3503
 jacket studded leather~
 a studded leather jacket~
@@ -32,6 +46,11 @@ A studded leather jacket is lying on the ground.~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
 20 500 10 0
+E
+jacket studded leather~
+   The studs have been polished by somebody with a great many empty hours in
+the night.
+~
 #3504
 spear small~
 a small spear~
@@ -40,29 +59,36 @@ A small spear lies here.~
 5 m 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 11
 15 500 120 0
+E
+spear small~
+   It is only small if you aren't a goblin.  The shaft is wrapped with black
+cloth, so that it won't shine.
+~
 #3505
-corpse mutilated~
-a mutilated corpse~
-A mutilated corpse has been left on the ground here.~
+corpse mutilated body covered~
+a covered body~
+A body lies here, covered with a blanket.~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 20 0 -1 0
 0 0 0 0
 E
-corpse mutilated~
-   Looks to be an aftermath of whatever caused this carnage.
+corpse mutilated body covered~
+   It is one of the wagon's crew.  The cheeks still have some color.  You
+find yourself waiting for a breath, and it doesn't come, and it doesn't come.
 ~
 #3506
-mutilated carcass~
-a mutilated carcass~
-A mutilated carcass has been left on the ground here.~
+mutilated carcass horse fallen~
+a fallen horse~
+One of the wagon horses lies here, still in its harness.~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 20 0 -1 0
 0 0 0 0
 E
-carcass mutilated~
-   Looks to be an aftermath of whatever caused this carnage.
+mutilated carcass horse fallen~
+   The poor beast fell between the shafts.  A dagger is no use to a horse,
+but somebody lost one here.  There is not one fly on it, and there should be.
 ~
 #3507
 dagger ornate~
@@ -74,8 +100,9 @@ A beautiful looking dagger is stuck in the ground.~
 4 1000 500 0
 E
 dagger ornate~
-   The hilt of this dagger looks to be two intertwined snakes.  At the end of
-it, there is a small red ruby.
+   The hilt is made of two silver snakes, wound together, with a small red
+ruby at the end.  This is no goblin's knife.  There is something blue and
+sticky on the blade.
 ~
 A
 18 5
@@ -91,7 +118,8 @@ A small toy is spinning about on the ground here.~
 1 25 600 0
 E
 gyroscope toy~
-   As the gyroscope spins around and around you find yourself almost hypnotized
-by its movement.
+   It is a small brass wheel in a ring.  It spins around and around and holds
+your eye.  And then, by and by, it slows down, wobbles and falls over.  It is
+lovely to watch it stop.
 ~
 $~
