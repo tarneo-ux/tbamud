@@ -1,10 +1,12 @@
 #3500
 wyvern~
 the wyvern~
-A monstrous wyvern slowly circles just above your head.
+A wyvern circles slowly just above your head.
 ~
-   This huge winged creature looks really menacing as it circles only inches
-above your head, flapping its wings and squawking very loudly.
+   It is a huge, leathery beast with a sting in its tail, and it came here
+weeks ago for an easy meal.  It keeps swooping down, sniffing, and going up
+again.  Its wings shake.  It has been flying in the same circle for a very
+long time, and it takes this out on you.
 ~
 66122 0 0 0 0 0 0 0 -700 E
 8 18 5 1d1+80 1d2+1
@@ -14,23 +16,26 @@ E
 #3501
 goblin mountain~
 the goblin~
-A mountain goblin is wandering around mumbling to himself...
+A mountain goblin wanders around here, mumbling to himself.
 ~
-   You see before you a small and twisted creature with knotted muscles and
-disgustingly green skin.  Doesn't look like the type you'd invite to dinner.
+   He is small, green and knotted like an old rope, with red eyes and purple
+bags under them.  He has a blanket over one shoulder and a club over the
+other.  He hasn't slept since autumn, and somehow this is your fault.
 ~
 6248 0 0 0 0 0 0 0 -250 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 1
 E
+T 3501
 #3502
 goblin lieutenant~
 the goblin lieutenant~
-A goblin lieutenant stands here, attempting to get his men in order.
+A goblin lieutenant is here, trying to get his men to stand in a line.
 ~
-   The goblin lieutenant is rather angry, and looking for one of his men to beat
-up upon, but maybe you will do just fine...
+   He shouts very quietly, because somebody's grandmother is lying down.  He
+has written his orders on his hand, and they say 'STAND UP STRAIGHT' and
+'FIND SOMEWHERE DARK'. You are neither, so he draws his sword.
 ~
 6728 0 0 0 16 0 0 0 -600 E
 7 18 5 1d1+70 1d2+1
@@ -40,37 +45,43 @@ E
 #3503
 goblin leader~
 the goblin leader~
-The goblin leader surveys the room.
+The goblin leader is here, frowning at a map.
 ~
-   The leader doesn't look too happy that you have found him here.  He grabs for
-his shortsword and lunges for your neck.
+   He is big for a goblin, and he brought his whole tribe out of the deep
+without losing one of them.  He is too tired to be proud of it.  When he sees
+your lamp he grabs his spear.  'NO,' he says.  'No more light!'
 ~
 6670 0 0 0 16 0 0 0 -900 E
 9 17 4 1d1+90 1d2+1
 90 8100
 8 8 1
 E
+T 3502
 #3504
 boy small~
 the small boy~
-A small boy sits here, licking his wounds.
+A small boy sits here with his arms around his knees.
 ~
-   The poor boy has numerous cuts and scratches, but appears to be all right.
-He is apparently the only survivor of the ambush.
+   He is about eight years old, scratched all over, and he has given his coat
+away.  His father drove the wagon.  A toy gyroscope spins on the palm of his
+hand, and as long as it spins he doesn't cry.  You couldn't harm him, and you
+wouldn't let anybody else try.
 ~
-138 0 0 0 0 0 0 0 500 E
+262282 0 0 0 0 0 0 0 500 E
 4 19 7 0d0+40 1d2+0
 40 1600
 5 5 1
 E
+T 3506
+T 3508
 #3505
 innkeeper~
 the Innkeeper~
-The Innkeeper stands here, cleaning glasses.
+The Innkeeper is here, polishing a glass that is already clean.
 ~
-   The Innkeeper now spends most of his days waiting for customers, while the
-nights are spent watching out for goblins.  His inn is no longer the happy place
-that is used to be in days past.
+   He is a cheerful man who has had nobody to be cheerful at.  He has a plan
+for the goblins, and he will tell you about it.  It needs twelve people.  So
+far he has himself, and he is looking at you.
 ~
 6218 0 0 0 0 0 0 0 400 E
 10 17 4 2d2+120 1d2+1
@@ -78,30 +89,38 @@ that is used to be in days past.
 8 8 1
 WeaponReduction: 15
 E
+T 3503
 #3506
 bard~
 the bard~
-A sullen bard is here, drinking away his problems.
+A sullen bard is here, drinking with his fingers in his ears.
 ~
-   You can smell the alcohol on his breath from across the room.  This poor bard
-has been sitting here quite a while, drinking himself into oblivion.
+   He was hired to play one evening at a birthday party in Hearthdown.  He
+stayed for nine weeks, and then he climbed out of a window.  His fingertips
+are bandaged.  His foot is tapping under the table, and he hits it with his
+fist to make it stop.
 ~
 6218 0 0 0 16 0 0 0 600 E
 8 18 5 1d1+80 1d2+1
 80 6400
 6 6 1
 E
+T 3504
 #3507
 horseman dark~
 the dark horseman~
-A dark horseman is here, mounted on his black steed.
+A dark horseman is here, swaying in his saddle.
 ~
-   The man is obviously an outlaw, and has no qualms about slashing you into
-little bits.
+   He wears black, and his eyes are red and wide open.  He and his friends
+robbed a wagon because they thought that it carried silver.  They haven't
+slept since, and neither have the horses.  He looks at you as if you were one
+more thing that wouldn't go away.
 ~
 4296 0 0 0 589824 0 0 0 -900 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 3505
+T 3507
 $
