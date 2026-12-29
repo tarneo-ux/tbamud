@@ -86,7 +86,7 @@ A rusty key has been left here.~
 1 1 10 0 0
 E
 key rusty~
-   The key is a fairly large rusty key.  You notice a lot of dirt it.
+   The key is a fairly large rusty key.  There is fresh earth on it.
 ~
 #3107
 key wooden~
@@ -203,12 +203,13 @@ a candlestick~
 A pewter candlestick is standing here.~
 ~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
-0 0 24 0
+0 0 -1 0
 5 150 10 0 0
 E
 candlestick~
    It is a rather old-looking three-armed candlestick made from pewter.  Its
-candles are a yellowish white color.
+candles are a yellowish white color.  They burn without flickering, and no
+wax runs down them.
 ~
 #3117
 tree elm~

@@ -1,46 +1,54 @@
 #3100
-maid~
-the Maid~
-The Maid is waiting for your order.
+cafe owner maid~
+the cafe owner~
+The owner of the cafe stands here, waiting for your order.
 ~
-   She is very beautiful with golden hair, and deep blue eyes.  A good reason
-for coming here more often, you think to yourself.
+   She built this place up from one table and a borrowed kettle.  She
+remembers every name, every birthday and every unpaid bill, and she still
+sets a place for the customers who should not be coming in any more.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 2
 E
+T 3100
 #3101
 sexton~
 the Sexton~
 A Sexton is sitting here, drinking hot tea.
 ~
-   The Sexton looks like he is relaxing after another grave-digging job.
+   His hands are rough and there is fresh earth on his boots.  He has dug the
+same grave four times this month.  He would like somebody to tell him why,
+but not until he has finished his tea.
 ~
 10 0 0 0 0 0 0 0 800 E
 3 19 8 0d0+30 1d2+0
 30 900
 6 6 1
 E
+T 3101
 #3102
 chief guard~
 the Chief Guard~
 The Chief Guard is looking very upset.
 ~
-   A very angry chief.
+   He is a very angry man with a very thin folder.  Nothing in it is against
+the law, and that is what upsets him.
 ~
 46 0 0 0 16 0 0 0 800 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 3102
 #3103
 cityguard guard~
 the upset cityguard~
 A cityguard stands here, looking very upset.
 ~
-   A big, strong, angry guard.
+   He is a big, strong, angry guard.  He had the night shift at the
+graveyard, and he has asked not to have it again.
 ~
 46 0 0 0 0 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -49,13 +57,13 @@ A cityguard stands here, looking very upset.
 WeaponReduction: 15
 E
 #3104
-secretary~
+secretary clerk~
 the Secretary~
-A secretary is sitting at the desk, typing away on the typewriter.
+A secretary is sitting at the desk, writing quickly with a quill.
 ~
-   She looks very busy.  The Secretary says 'Sorry, but the Mayor is extremely
-busy today.  ' The Secretary says 'Please sit down and have a seat in the
-meantime.  '
+   She looks very busy, and there is ink on her nose.  She answers the
+letters, runs the city and tells everybody that the Mayor is extremely busy
+today.
 ~
 10 0 0 0 0 0 0 0 900 E
 12 16 2 2d2+144 2d2+2
@@ -63,12 +71,14 @@ meantime.  '
 8 8 2
 WeaponReduction: 15
 E
+T 3103
 #3105
 mayor~
 the Mayor~
 The Mayor is sitting in his huge chair, snoring loudly.
 ~
-   He is a stocky, middle-aged man with thin, gray hair.
+   He is a stocky, middle-aged man with thin, gray hair.  He was elected by a
+large majority, and he slept through it.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 24 12 -4 4d4+312 4d4+4
@@ -81,19 +91,22 @@ crier~
 the Town Crier~
 The Town Crier is here, weeping quietly.
 ~
-   He is very good at his job - completely dissolved in tears.
+   His job is to read out the names of the dead.  He was always good at it,
+and he never cried until this year, when some of them came to listen and
+asked him to read it again.
 ~
 200 0 0 0 0 0 0 0 900 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 1
 E
+T 3104
 #3120
 swan~
 the swan~
 A swan is swimming around in the pond.
 ~
-   The white swan is very elegant.
+   The white swan is very elegant, and it knows.
 ~
 10 0 0 0 0 0 0 0 1000 E
 1 20 9 0d0+10 1d2+0
@@ -105,7 +118,8 @@ duckling~
 the duckling~
 A duckling is swimming around in the pond.
 ~
-   The duckling is adorable, it looks most of all like a tiny furball.
+   The duckling is adorable, and it looks most of all like a tiny furball.
+It has been a duckling for two summers now.
 ~
 10 0 0 0 0 0 0 0 1000 E
 1 20 9 0d0+10 1d2+0
@@ -117,7 +131,7 @@ sparrow~
 the sparrow~
 A sparrow is flapping around on the ground.
 ~
-   The sparrow looks like it is enjoying life.
+   The sparrow looks like it is enjoying life.  It has found a crumb.
 ~
 200 0 0 0 0 0 0 0 1000 E
 1 20 9 0d0+10 1d2+0
@@ -129,7 +143,8 @@ duck~
 the duck~
 A duck is here, quacking happily.
 ~
-   The duck is quite fat.  It looks like it is enjoying life.
+   The duck is quite fat.  It looks like it is enjoying life, and other
+people's lunches.
 ~
 72 0 0 0 0 0 0 0 1000 E
 1 20 9 0d0+10 1d2+0
