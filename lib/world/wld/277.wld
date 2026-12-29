@@ -1,12 +1,13 @@
 #27700
 A Dimly Lit Path~
-   This dark path winds through a deep, black forest, tree branches waving
-silently in the mild air.  Ahead the lights and sounds of a peaceful village can
-be heard faintly, smells of farm animals and cooking food wafting on the breeze.
+   Small lanterns no bigger than apples hang along this path, one for every
+ten steps, and the dark trees keep a polite distance from them.  You can hear
+a fiddle, a long way off, and somebody laughing.  The path leads north
+through the trees, and south between the hills to Haon-Dor.
 ~
 277 0 0 0 0 3
 D0
-The dimly lit path leads north through the dense forest.
+The lanterns lead on through the trees.
 ~
 ~
 0 -1 27701
@@ -40,1115 +41,1516 @@ This is the classic Shire area. It is in a mixed format, part Merc 2.2, part sta
 Links
 50u
 ~
+E
+lanterns lantern~
+   These are the old kind, with a wick and a smell of oil.  Somebody has to
+walk out here every evening to light them.
+~
 S
 #27701
 A Dimly Lit Path~
-   This little winding path is not lit very well, dim shadows looming from the
-deep, dark forest all around.  The bustling sounds of people and the workings of
-a little village can be heard coming from the north, the light shining brighter
-from that direction.
+   The path crosses a ditch on a plank here, and somebody has painted a white
+line down the middle so that you won't fall off on your way home.  The fiddle
+is louder now.  The path leads north towards a warm glow and south under the
+trees.
 ~
 277 0 0 0 0 3
 D0
-The dimly lit path leads north through the dense forest.
+There is a warm glow ahead.
 ~
 ~
 0 -1 27702
 D2
-The dimly lit path leads south through the dense forest.
+The lanterns lead back through the trees.
 ~
 ~
 0 -1 27700
+E
+plank line ditch~
+   Lying in the ditch are four hats, a shoe and a trombone.  It must be quite
+a party.
+~
 S
 #27702
 A Dimly Lit Path~
-   The forest seems fairly sparse here, growing denser to the south and less so
-to the north.  Waving shadows dance across the ongoing path, growing less and
-less noticeable as the radiating light from the northern village increases.
+   The trees end here at a low hedge, clipped into the shapes of teapots.
+Beyond it you can see round windows shining in the hillsides.  The lanterns
+along this last stretch are new, and their light is white and doesn't
+flicker.  The path leads north into the village and south into the forest.
 ~
 277 0 0 0 0 3
 D0
-The dimly lit path leads to a village.
+Hearthdown, with its round windows.
 ~
 ~
 0 -1 27703
 D2
-The dimly lit path leads south through the dense forest.
+The path leads back into the forest.
 ~
 ~
 0 -1 27701
+E
+lanterns lantern light~
+   They have no wick, no oil and no door to put them in by.  The moths won't
+go near them.
+~
+E
+hedge teapots teapot~
+   One of the teapots has a robin's nest in the spout.
+~
 S
 #27703
 Entrance to Hearthdown~
-   Green Hearthdown lies ahead, little halflings scurrying here and there
-amongst peaceful animals and gently waving crops.  Lush grasses thrive here,
-wisps of smoke unfurling from the tiny embedded chimneys in the hillsides.
-Bywater road can be seen travelling from east to west.
+   Green hills with round doors in them rise on every side, and smoke curls
+from a hundred small chimneys.  This is Hearthdown, where supper is served
+four times a day.  Halflings hurry by with baskets, chairs and trays, and all
+of them seem to be late for the same thing.  Kettle Road runs east and west,
+and a path leads south into the forest.
 ~
 277 0 0 0 0 1
 D1
-To the east runs Bywater Road.
+Kettle Road, and the shops.
 ~
 ~
 0 -1 27704
 D2
-To the south you see a dimly lit path which leads to a dense forest.
+A path hung with small lanterns leads into the forest.
 ~
 ~
 0 -1 27702
 D3
-To the west runs Bywater Road.
+Kettle Road, towards the river and the party.
 ~
 ~
 0 -1 27718
+E
+halflings baskets chairs trays~
+   'Can't stop!'  says one of them.  'It's the birthday!'  You ask whose.
+'Still Nan's!'  he says, and runs.
+~
 S
 #27704
-Bywater Road~
-   This road continues on to the east, the busiest street in all of Hearthdown,
-well evidenced by the worn surface, smoothed by the constant travels of hobbit
-feet.  Much of lush, flourishing Hearthdown stretches to the west, and a little
-general store stands to the north.
+Kettle Road~
+   Every house on this part of Kettle Road has a brass kettle hanging over
+the door, and it is considered rude to walk by without looking impressed.
+The general store is to the north.  The road runs east, and leads west to the
+way out of the village.
 ~
 277 0 0 0 0 1
 D0
-The general store lies to the north.
+The general store.
 ~
 ~
 0 -1 27705
 D1
-To the east runs Bywater Road.
+Kettle Road goes on past the shops.
 ~
 ~
 0 -1 27706
 D3
-To the west you see the entrance to Hearthdown.
+The entrance to Hearthdown.
 ~
 ~
 0 -1 27703
+E
+kettles kettle~
+   They are polished every day.  One of them is steaming, although there is
+no fire under it, and the family has gone to the party.
+~
 S
 #27705
 The General Store~
-   This is the general store of Hearthdown, the many wooden shelves stacked full
-with various items of usefulness and other goodies.  The smell of pipeweed
-lingers warmly in the air, along with miscellaneous spices from some nearby
-cooking.  The only exit is to the south.
+   Shelves, barrels and drawers fill this store from floor to ceiling, and
+every drawer has a label.  The shopkeeper can find anything in less than a
+minute and will talk about it for ten.  A large space on the counter stands
+empty, with a card on it.  The road is to the south.
 ~
 277 8 0 0 0 0
 D2
-The only exit lies to the south.
+Kettle Road.
 ~
 ~
 0 -1 27704
+E
+card space counter~
+   The card says, 'WHITE LAMPS: SOLD OUT AGAIN. More on Thursday.  Please do
+not ask where from.'
+~
+E
+drawers drawer labels label shelves~
+   STRING. LONG STRING. STRING, NOT FOR SALE. BUTTONS. THINGS THAT WERE IN
+POCKETS.
+~
 S
 #27706
-Bywater Road~
-   Bywater Road continues peacefully on to both the east and west, murmuring
-sounds of Hearthdown life breaking the quietness.  A few wooden steps lead to
-the north and a little blacksmith's shop there, while to the south lies a
-pleasant looking nursery.
+Kettle Road~
+   The road is chalked all over with hopscotch and very bad drawings of cows.
+A few wooden steps lead north to the House of Arms.  To the south is the
+nursery, and you can hear that it is full.  The road runs east and west.
 ~
 277 0 0 0 0 1
 D0
-Steps lead to a friendly looking weaponry and armory.
+The House of Arms, up a few wooden steps.
 ~
 ~
 0 -1 27707
 D1
-To the east runs Bywater Road.
+Kettle Road goes on to a bend.
 ~
 ~
 0 -1 27709
 D2
-To the south lies Kid'n Keep, the local nursery.
+Kid'n Keep, the village nursery.  Mind your ankles.
 ~
 ~
 0 -1 27708
 D3
-To the west runs Bywater Road.
+Kettle Road, towards the general store.
 ~
 ~
 0 -1 27704
+E
+drawings drawing cows cow chalk~
+   Under the last cow somebody small has drawn a lady with a cake.  She has
+rays coming out of her, like the sun.
+~
 S
 #27707
 The House of Arms~
-   Here is the finest weapons and armor shop in all of Hearthdown, many fine
-daggers and other blades displayed proudly along the walls and within various
-cabinets.  A few humble pieces of armor can be seen, most in fine shape
-although they look rarely used.
+   Fine daggers shine in the cabinets here, next to three small helmets and
+one large one that is used for umbrellas.  Hearthdown has not had a war for a
+very long time, and the blacksmith seems to take it personally.  The road is
+to the south.
 ~
 277 8 0 0 0 0
 D2
-The only exit lies to the south.
+The steps lead down to Kettle Road.
 ~
 ~
 0 -1 27706
+E
+cabinets cabinet daggers helmets~
+   Most of these blades have only ever been used on cheese.  They are
+extremely sharp.
+~
 S
 #27708
 Kid'n Keep~
-   This one-stop nursery appears to be a convienient place for Hearthdown
-parents to leave their children in safekeeping.  The sounds of children's
-giggling fills the air while the nursemaids can be heard sighing in
-exasperation.  Little wooden toys scattered across the floor where little feet
-have kicked them in their haste to run around and play.
+   Wooden animals, wet socks and half a biscuit cover the floor of the
+village nursery.  The noise is tremendous.  On a normal day the children go
+home at five.  The road is to the north, and the nursemaids keep looking at
+it.
 ~
 277 8 0 0 0 0
 D0
-The only exit lies to the north.
+Kettle Road, and peace and quiet.
 ~
 ~
 0 -1 27706
+E
+animals toys biscuit socks~
+   You pick up a wooden duck.  Somewhere behind you, somebody very small
+begins to scream.  You put it back.
+~
+E
+list note wall~
+   A list hangs on the wall: 'BACK SOON, just at the party!'  There are
+eleven weeks of signatures under it.
+~
 S
 #27709
 A Bend in the Road~
-   Bywater Road curves around from the west to the south, tall crops and various
-orchard trees filling the air with the scent of plant life, as well as the
-buzzing of various bees about their work.  A large, imposing building lies to
-the east and a homey looking Inn stands further to the south.
+   Kettle Road bends here around an old apple tree with a bench built around
+its trunk.  The tailor's shop is to the north.  To the east stands a solid
+building with a sign that says 'Warden Post'. The road leads south and west.
 ~
 277 0 0 0 0 1
 D0
+The tailor's shop.
 ~
 ~
 0 0 27758
 D1
-A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.
+A large building.  A sign reads 'Warden Post'.
 ~
 ~
 0 -1 27710
 D2
-To the south runs Bywater Road.
+Kettle Road goes on to the inn.
 ~
 ~
 0 -1 27712
 D3
-To the west runs Bywater Road.
+Kettle Road goes on past the shops.
 ~
 ~
 0 -1 27706
+E
+tree apple bench~
+   The bench has a brass plate on it: 'For Grandad, who liked to sit here.'
+Grandad is sitting there.  He lifts his hat to you.
+~
 S
 #27710
-Shiriff Post of Eastern Hearthdown~
-   This formally furnished building is the Shiriff Post which acts as the
-nucleus for the three shiriffs of Eastern Hearthdown.  Rich, warm hues of
-polished wood make the place seem welcoming, despite its stern purpose of
-keeping the local law in place.  A door offers passage to the east.
+Warden Post Of Eastern Hearthdown~
+   Polished wood and well-stuffed armchairs make this look more like a
+sitting room than a guard post, and the row of truncheons by the door has
+been arranged like flowers.  Three wardens watch over the eastern village
+from here.  A door leads east to the High Warden's office, and the road is to
+the west.
 ~
 277 8 0 0 0 0
 D1
-A door offers passage to the office of the Thain.
+A door leads to the office of the High Warden.
 ~
 door~
 1 0 27711
 D3
-To the west you can see Bywater Road.
+Kettle Road.
 ~
 ~
 0 -1 27709
+E
+truncheons book board~
+   A notice hangs over them: 'Complaints about the noise from the party must
+be made in writing.  We are at the party.'
+~
 S
 #27711
-Thain's Office~
-   This is the office of the Thain, the police protectorate of all Hearthdown.
-Brightly lit, and well built from the finest rich woods, this building has an
-air of importance and respect not common to hobbit dwellings.  An open window
-allows fresh green-scented air to flow in, a door to the west leading the way to
-the Shiriff Post.
+The High Warden's Office~
+   The High Warden of Hearthdown looks after the peace of the whole village
+from behind this enormous desk.  Bookshelves line the walls, and a window
+stands open to let in the smell of cut grass.  A glass case on the wall is
+empty.  The door to the west leads back to the warden post.
 ~
 277 8 0 0 0 0
 D3
-A door offers passage to the Shiriff Post.
+The door leads back to the warden post.
 ~
 door~
 1 0 27710
+E
+case glass wall~
+   The brass plate under it says, 'SHIELD OF OLD CAPTAIN BRAMBLE. ON LOAN.'
+Somebody has crossed out ON LOAN and written STOLEN.
+~
+E
+desk papers~
+   A half-finished letter lies on it: 'To whoever is selling those lamps.  I
+would like to buy one.  No, I mean, stop.'
+~
 S
 #27712
-Bywater Road~
-   Bywater Road runs from north to south, little dust clouds kicking up as the
-air wafts lazily about, carrying golden scents of honeysuckle and luscious ripe
-fruits.  Bright pollen sparkles here and there like tiny fireflies dancing in
-the breeze.  The sounds of an instructor's monotone voice can be heard faintly,
-perhaps from the grounds to the east.
+Kettle Road~
+   Honeysuckle grows over the garden walls on both sides of the road, and fat
+bees bump into you and apologize.  The clack of wooden swords comes from the
+training grounds to the east.  Kettle Road runs north and south.
 ~
 277 0 0 0 0 1
 D0
-To the north runs Bywater Road.
+Kettle Road leads up to a bend.
 ~
 ~
 0 -1 27709
 D1
-The Shiriff Training Grounds lies to the east.
+The wardens' training grounds.
 ~
 ~
 0 -1 27717
 D2
-To the south runs Bywater Road.
+Kettle Road goes on to the inn.
 ~
 ~
 0 -1 27713
+E
+honeysuckle bees bee~
+   The bees are working late.  The flowers have been open since spring, and
+nobody has told the bees that it is over.
+~
 S
 #27713
-Bywater Road~
-   Stretching lazily to the north, Bywater Road continues on, offering easy
-passage through much of Hearthdown.  Strong smells of baking and frying
-mushrooms permeate the air from the residences to the east and west.  To the
-south, the Ivy Bush inn stands, much fabled for its hospitality and services.
+Kettle Road~
+   Kettle Road ends here in front of the Thirsty Badger, the oldest inn in
+the village.  The inn is to the south, and a line of empty mugs leads up to
+the door.  There are round front doors to the east and west, one painted red
+and the other painted a slightly better red.  The road leads north.
 ~
 277 0 0 0 0 1
 D0
-To the north runs Bywater Road.
+Kettle Road.
 ~
 ~
 0 -1 27712
 D1
-You spy the private dwelling of a Hearthdown folk to the east.
+A round red door.
 ~
 ~
 0 -1 27715
 D2
-To the south you see the Ivy Bush, a favorite haunt of Hearthdown urbanites and
-seasoned travelers.
+The Thirsty Badger.  You can hear singing.
 ~
 ~
 0 -1 27716
 D3
-You spy the private dwelling of a Hearthdown folk to the west.
+A round door, in a slightly better red.
 ~
 ~
 0 -1 27714
+E
+mugs mug line~
+   The mugs are counted every morning.  They are used to work out who went
+home, and how.
+~
 S
 #27714
-A Smial~
-   This humble smial is basically a hole in the ground which serves as the
-proper dwelling place for halflings.  Little round windows allow a view of the
-green hills outside, the curving walls and gentle colors making this home
-a very restful place to be in.
+A Burrow~
+   Everything in this burrow is round: the door, the windows, the rug and
+most of the family portraits.  A pot of soup stands ready on the stove for
+anyone who drops in.  The door is to the east.
 ~
 277 8 0 0 0 0
 D1
-The only exit lies to the east.
+Kettle Road.
 ~
 ~
 0 -1 27713
+E
+soup pot stove~
+   The soup is hot.  The stove isn't lit.  It is a very good soup, and it has
+been a very good soup for three weeks.
+~
 S
 #27715
-A Smial~
-   This little round hobbit dwelling is warm and cozy, welcoming colors and
-comfortably padded wooden furniture making it a most hospitable place.  Gentle
-heat wafts from a flickering fireplace, the smells of some savoury stew filling
-the room deliciously.
+A Burrow~
+   This burrow smells of stew, wood smoke and freshly ironed shirts.  Two
+armchairs are drawn up to the fire, and between them is a game of draughts
+that somebody is clearly about to lose.  The door is to the west.
 ~
 277 8 0 0 0 0
 D3
-The only exit lies to the west.
+Kettle Road.
 ~
 ~
 0 -1 27713
+E
+draughts game armchairs~
+   A note is pinned to the board: 'Do NOT move anything.  I will be back from
+the party in a minute.  I know where everything was.'  There is dust on the
+pieces.
+~
 S
 #27716
-The Ivy Bush~
-   This is the much loved Ivy Bush, one of the most famous inns in all of
-Hearthdown.  Local folk and seasoned travelers alike fill the confines of the
-room with gay and lively talk.  Hearty laughter echoes off the rounded walls,
-and the high notes of inebriated hobbits singing from time to time.
+The Thirsty Badger~
+   The Thirsty Badger is all low beams, loud voices and plates of food as big
+as cartwheels.  A stuffed badger over the bar wears a paper party hat.  The
+regulars will tell you any story you like as long as you pay for it in beer.
+The road is to the north.
 ~
 277 8 0 0 0 0
 D0
-The only exit lies to the north.
+Kettle Road, if you can find the door.
 ~
 ~
 0 -1 27713
+E
+badger hat~
+   The badger looks surprised.  The regulars say that it was not always
+holding a mug.
+~
+E
+beams beam~
+   Every beam has a dent in it at the height of a human forehead, and every
+dent has a name and a date.
+~
 S
 #27717
-Shiriff Training Grounds~
-   The sounds of mock battle and feigned death cries echo loudly around this
-place, clanging of weapons and scuffling as young halflings train in defense.
-The ground is grassless and muddy where grappling hobbits have worn away the
-grass, the air saturated with the smell of sweat.
+Warden Training Grounds~
+   Wardens train here in a muddy yard, with much shouting and a good deal of
+falling over.  Straw dummies stand in a row along the wall, all of them drawn
+with long legs and big, mean faces.  They look a bit like you.  The road is
+to the west.
 ~
 277 0 0 0 0 0
 D3
-The only exit lies to the west.
+Kettle Road.
 ~
 ~
 0 -1 27712
+E
+dummies dummy straw~
+   A sign hangs around the first one's neck: 'HUMAN. AIM FOR THE KNEES.'
+~
 S
 #27718
-Bywater Road~
-   This long dusty road continues unbroken to the east and to the west,
-straggling bits of grass and plantlife gradually pushing at the borders as they
-flourish.  Cattle can be seen grazing lazily amongst the fields, small rabbits
-and other creatures scurrying about obliviously.
+Kettle Road~
+   The road runs between fields here, where cows look up as you pass and
+rabbits don't bother.  To the south stands a watch house with a sign that
+says 'Warden Post'. Kettle Road runs east into the village and west towards
+the river.
 ~
 277 0 0 0 0 1
 D1
-To the east you see the entrance to Hearthdown.
+The entrance to Hearthdown.
 ~
 ~
 0 -1 27703
 D2
-A large, imposing building lies to the south.  A sign reads 'Shiriff Post'.
+An old watch house.  A sign reads 'Warden Post'.
 ~
 ~
 0 -1 27719
 D3
-To the west runs Bywater Road.
+Kettle Road goes on towards the bridge.
 ~
 ~
 0 -1 27720
+E
+fields cows cow rabbits~
+   A scarecrow stands in the middle of the field with its arms out.  A white
+lamp hangs from each hand.  There isn't a single bird in sight.
+~
 S
 #27719
-Shiriff Post of the Bridge~
-   This old looking building is made with darkly-stained wood, several small
-windows allowing an unblocked watch of the road for the Shiriffs on duty.  The
-clear Brandywine River can be seen gurgling smoothly past, tall reeds swaying
-gently beside it.
+Warden Post Of The Bridge~
+   This old watch house has one small window for each direction and a teapot
+for each window.  Three wardens look after the bridge from here, and the
+logbook lies open on the table.  The road is to the north.
 ~
 277 8 0 0 0 0
 D0
-The only exit is to the north.
+Kettle Road.
 ~
 ~
 0 -1 27718
+E
+logbook book table~
+   'Midnight.  Boat on the river, no lights.  Two in the morning.  Boat on
+the river, one light, WHITE. Asked them to stop.  They gave us a lamp.  Nice
+people.'
+~
 S
 #27720
-Bywater Road~
-   A little stone bridge lies to the north, intersecting with this long east to
-west road.  The ruts of wagon wheels line the path here as though this section
-is well travelled, a small grocery shop to the south catering to hungry
-venturers.
+Kettle Road~
+   Wagon wheels have worn deep ruts into the road here, where it meets the
+way to the bridge.  Honeywater Bridge is to the north.  A small grocer's shop
+is to the south, with crates of apples outside.  Kettle Road runs east and
+west.
 ~
 277 0 0 0 0 1
 D0
-Brandywine Bridge offers safe passage across the tumultuous river.
+Honeywater Bridge.
 ~
 ~
 0 -1 27731
 D1
-To the east runs Bywater Road.
+Kettle Road leads back to the village.
 ~
 ~
 0 -1 27718
 D2
-You see the Grocer's Delight to the south.
+The Grocer's Delight.
 ~
 ~
 0 -1 27721
 D3
-To the west runs Bywater Road.
+Kettle Road goes on past the mill.
 ~
 ~
 0 -1 27722
+E
+ruts wheels~
+   One set of ruts is much deeper than the others.  It comes over the bridge
+and turns off towards the mill.
+~
 S
 #27721
 The Grocer's Delight~
-   Tempting scents of newly baked goods fill the air, brightly colored fruits
-and vegetables glistening in neatly lined baskets.  Various dried meats hang on
-metal hooks against the wall, salted pork and beef jerky amongst them.  A small
-section is set aside for the locally made treats; apple tarts and hard toffees
-set just high enough to escape little hobbit childrens reach.
+   Hams hang from the ceiling, cheeses sit on the shelves like small moons,
+and the smell of fresh bread is almost unfair.  Toffees are kept in jars on
+the very top shelf, out of the reach of children and most of their parents.
+The road is to the north.
 ~
 277 8 0 0 0 0
 D0
-The only exit is to the north.
+Kettle Road.
 ~
 ~
 0 -1 27720
+E
+cheeses cheese hams ham~
+   You read the labels.  'MILD. STRONG. VERY STRONG. DO NOT OPEN INDOORS.'
+~
+E
+toffees jars jar~
+   A row of small sticky handprints goes up the shelves, and stops one shelf
+short.
+~
 S
 #27722
-Bywater Road~
-   A gentle green hill can be seen rising to the west, the crystal blue
-Brandywine River winding through the land to the north.  The air is crisp and
-slightly moist, the only sounds the babbling river and louder trickling from a
-southern watermill.
+Kettle Road~
+   You can hear the mill wheel from here, turning with a slow, wet thump.
+Willows trail their fingers in the river to the north, and there is flour on
+everything.  The mill is to the south, a small hill rises to the west, and
+Kettle Road leads east.
 ~
 277 0 0 0 0 1
 D1
-To the east runs Bywater Road.
+Kettle Road leads back to the bridge.
 ~
 ~
 0 -1 27720
 D2
-An entrance to the watermill lies to the south.
+The yard of the watermill.
 ~
 ~
 0 -1 27723
 D3
-A small hill to the west blocks your view.
+Tumble Hill.  You can hear music behind it.
 ~
 ~
 0 -1 27726
+E
+flour willows willow river~
+   There are footprints in the flour on the road.  They are too big for a
+halfling, and they go to the mill and don't come back.
+~
 S
 #27723
 Entrance to a Watermill~
-   This large watermill seems quite busy, sounds of bustling workers and the
-creaking of the mill itself breaking the characteristic serenity of this place.
-Rough, red stones make up the majority of the structure, emanating a cool
-dampness.
+   Sacks of grain are piled up in the yard of the watermill, and workers run
+in and out with more.  The big red stones of the wall are cool and wet when
+you touch them.  The mill is to the south and the road is to the north.
 ~
 277 0 0 0 0 0
 D0
-You see Bywater Road to the north.
+Kettle Road.
 ~
 ~
 0 -1 27722
 D2
-A watermill meets your gaze.
+The watermill.  It is loud in there.
 ~
 ~
 0 -1 27724
+E
+sacks sack grain~
+   Forty sacks, each marked with an ear of wheat.  At the bottom of the pile
+is a crate, marked with something else and covered with a cloth.
+~
+E
+crate cloth mark~
+   The mark is a miner's pick over a closed eye.  A worker sees you looking,
+and sits down on it.
+~
 S
 #27724
 The Watermill~
-   Slightly messy with scattered objects and tools in use, this part of the mill
-is loud with the sound of scurrying workers and the splashing of continuously
-churning water.  The air is cold and wet, a slight film of moisture clinging to
-most of the stone surfaces.
+   The great wheel thunders outside, the millstones grumble inside, and
+everybody shouts to be heard over both.  A slate on the wall keeps count of
+the day's work.  A wooden door leads south to the back of the mill, and the
+yard is to the north.
 ~
 277 8 0 0 0 0
 D0
-You see the entrance.
+The yard.
 ~
 ~
 0 -1 27723
 D2
-A wooden door leads to the rear of the watermill.
+A wooden door leads to the back of the mill.  It looks damp.
 ~
 door~
 1 0 27725
+E
+slate count wall~
+   'SACKS IN: 40. SACKS OUT: 40. CRATES IN: 6. CRATES OUT: what crates?'
+~
+E
+millstones wheel stones~
+   Flour pours out from between the stones, white as snow.
+~
 S
 #27725
 Back of the Watermill~
-   This damp, dimly let room is quite chilled, mildew and various moulds
-staining the curving stony walls.  The place is slightly grimy where water has
-mixed with dust, the sound of miserable dripping echoing in the empty space,
-apparently abandoned for the most part.
+   Nobody works in this back room, and nobody has swept it.  Water drips from
+the ceiling and green mold climbs the walls.  All the same, wet footprints
+cross the floor from the door to the middle of the room, where they stop.
+The mill is to the north.
 ~
 277 8 0 0 0 0
 D0
-A watermill meets your gaze.
+The mill, and dry feet.
 ~
 ~
 0 -1 27724
 D5
-A hidden portal reveals a passageway down.
+A trapdoor is hidden in the floorboards.  Cold air blows up through the
+cracks.
 ~
 ~
 0 -1 27746
+E
+footprints footprint floor floorboards trapdoor~
+   The footprints stop at a square of boards that is cleaner than the rest.
+You can get your fingers under the edge.
+~
 S
 #27726
-Took Hill~
-   Here at the peak of Took Hill almost all of Hearthdown can be seen, vibrant
-green and sparkling with fresh floating pollen.  Clear water trickles lazily by,
-small animals scurrying past to lap at the pure Brandwine water, larger cattle
-and deer peacefully grazing in the far stretching fields.  Sounds of joyful
-celebration can be heard coming from the west, wisps of smoke unfurling like
-banners on the horizon.
+Tumble Hill~
+   From the top of Tumble Hill you can see almost all of Hearthdown, with its
+round doors, its smoking chimneys and the Honeywater winding through the
+middle.  The grass is worn down in long stripes, because children come here
+to roll.  The road is to the east.  To the west is a field full of tables,
+lanterns and noise.
 ~
 277 0 0 0 0 4
 D1
-To the east runs Bywater Road.
+Kettle Road.
 ~
 ~
 0 -1 27722
 D3
-You see a grassy field to the west.
+The party.  You can smell cake.
 ~
 ~
 0 -1 27728
+E
+stripes grass~
+   At the bottom of the longest stripe is a small sign: 'RECORD: Pim
+Turnbuckle, all the way to the river.'
+~
+E
+village view chimneys river~
+   You count the lights in the windows.  More than half of them are white
+now, and they don't flicker.
+~
 S
 #27727
 Northern End of a Grassy Field~
-   Green grasses ripple gently like the waves of an ocean as the breeze flows
-serenly past.  Splashes of white and yellow stand out brightly where patches of
-clover and daisies grow, puffy dandelion heads explode into seedlings, sending
-miniature twirling parachutes through the air.
+   The fireworks are kept up here at the northern end of the field, at what
+everyone hopes is a safe distance.  Empty rocket sticks stand in the grass
+like a small burned forest.  The party is to the south.
 ~
 277 0 0 0 0 2
 D2
-You see a grassy field.
+The middle of the party.
 ~
 ~
 0 -1 27728
+E
+rocket rockets sticks fireworks~
+   The sticks are counted in bundles of ten.  You stop counting at three
+hundred.
+~
 S
 #27728
-A Grassy Field~
-   This large field is festively decorated, great tables of food spread out and
-colorful banners strewn about the trees.  It seems to be a birthday party
-judging by the joyful chants and songs that spontaneously erupt, filling the air
-with the sound of laughter and merriment.
+The Birthday Party~
+   Long tables bend under pies and puddings here, and colored lanterns swing
+between the trees.  In the place of honor stands a cake with a hundred and
+thirty candles.  This is Old Nan Bramble's birthday party.  A chalkboard by
+the drinks says that it is the eleventh week.  A roped-off corner is set
+aside for the fireworks.  The field goes on to the north, south and west, and
+a hill rises to the east.
 ~
 277 0 0 0 0 2
 D0
-You see a grassy field.
+The northern end of the field, where the fireworks are kept.
 ~
 ~
 0 -1 27727
 D1
-A small hill to the east blocks your view.
+Tumble Hill, and the way back to the village.
 ~
 ~
 0 -1 27726
 D2
-You see a grassy field.
+The southern end of the field, where the band is playing.
 ~
 ~
 0 -1 27729
 D3
-You see a grassy field.
+The western end of the field.  It looks quieter.
 ~
 ~
 0 -1 27730
+E
+cake candles candle~
+   Somebody cuts you a slice.  When you look back, the cake is whole.  The
+candles burn with small white flames, and there isn't one drop of wax on the
+icing.
+~
+E
+nan bramble~
+   A tiny old lady dances by with a fiddler half her age.  She is a hundred
+and thirty years old, and she has not sat down since the first song.  'I feel
+WONDERFUL,' she says.  She says it to everybody, every time, in just the same
+way.
+~
+E
+chalkboard board~
+   WEEK 11. Under it is a list of who has gone home.  It is empty.
+~
+E
+rope corner warning sign fireworks~
+   A board hangs on the rope: 'DANGER! Wizard at work.  He is very old and
+very strong, and he does NOT like to be poked.  Yes, Pim, this means you.'
+~
 S
 #27729
 Southern End of a Grassy Field~
-   Little flowers and grasses flourish peacefully here, the sounds of music and
-clapping coming from the north.  Little pieces of colored party confetti floats
-in the breeze along with the seedlings, smells of fresh cooking and baking
-saturating the air.
+   The band plays here on a stage made of barrels and doors.  The fiddlers
+have bandaged fingers and the drummer is asleep, and still the music goes on
+without missing a beat.  The party is to the north.
 ~
 277 0 0 0 0 2
 D0
-You see a grassy field.
+The middle of the party.
 ~
 ~
 0 -1 27728
+E
+band fiddlers fiddler drummer stage~
+   'Can't seem to find the end of this one,' says the first fiddler, smiling.
+The smile does not go all the way up.  'We've been round the chorus since
+Tuesday.'
+~
 S
 #27730
 Western End of a Grassy Field~
-   Glistening green grass is dotted here and there with splashes of yellow
-clover and vibrant red poppies dancing in the breeze.  The sounds of partying
-and joyful shouts fill the air, several tables laid out to the east and the
-smell of all sorts of food wafting temptingly.
+   It is a little quieter at this end of the field.  People have come here to
+lie in the clover and hold their stomachs.  A row of chairs faces west, where
+the sun goes down, and somebody has turned them all around to face the cake
+instead.  The party is to the east.
 ~
 277 0 0 0 0 2
 D1
-You see a grassy field.
+The middle of the party.
 ~
 ~
 0 -1 27728
+E
+chairs chair clover~
+   A halfling grandmother is lying in the clover with a hat over her face.
+'I only want to go home, dear,' she says.  'I just don't want to be the
+first.'
+~
 S
 #27731
-Brandywine Bridge~
-   The clear water of the Brandywine River flows beneath this solidly built
-bridge, bright colored fish swiming with the current.  The cool water looks
-invitingly refreshing, pale smooth pebbles lining the ground beneath and tall
-reeds bending in the breeze, caressing the water as it rushes past.  Delving
-Lane extends to the north, while Bywater Road can be seen to the south.
+Honeywater Bridge~
+   The clear, brown Honeywater runs under this little stone bridge, and big
+lazy trout hang in the shade of the arch.  Three generations of anglers have
+worn a dip into the wall with their elbows.  Dibble Lane is to the north and
+Kettle Road is to the south.
 ~
 277 0 0 0 0 1
 D0
-You see Delving Lane.
+Dibble Lane.
 ~
 ~
 0 -1 27732
 D2
-To the south runs Bywater Road.
+Kettle Road.
 ~
 ~
 0 -1 27720
+E
+trout fish river water~
+   The water really is the color of honey.  At the bottom, among the pebbles,
+something small and white is shining.  It might be a piece of a lamp.
+~
+E
+wall dip~
+   Somebody has carved 'NO FISHING' into the stone.  Somebody else has added,
+'ON MONDAYS.'
+~
 S
 #27732
-Delving Lane~
-   Delving Lane runs north and south in this small borough of Hearthdown.  To
-the south stands Brandywine Bridge.  The Green Dragon, the undisputed leader in
-the art of innkeeping, offers rest and comfort to the east.  Little fireflies
-dance in clusters here beneath the larger trees, glowing lights winking in and
-out of existence from the shadows.
+Dibble Lane~
+   Fireflies blink under the big chestnut trees on Dibble Lane, even in the
+daytime, when they are only guessing.  To the east a goose with blue spots
+swings on a painted sign over the door of an inn.  The lane goes north, and
+the bridge is to the south.
 ~
 277 0 0 0 0 1
 D0
-You see Delving Lane.
+Dibble Lane goes on past the farm.
 ~
 ~
 0 -1 27733
 D1
-The Green Dragon offers food, drink, and above all hospitality for mere gold.
+The Spotted Goose.  You can smell pudding.
 ~
 ~
 0 -1 27744
 D2
-Brandywine Bridge offers safe passage across the tumultuous river.
+Honeywater Bridge.
 ~
 ~
 0 -1 27731
+E
+sign goose~
+   The painter could not do feet, so the goose is standing in long grass.
+~
+E
+fireflies firefly~
+   They stay close to the old oil lantern at the corner.  There is a white
+lamp across the lane, and the air around it is empty.
+~
 S
 #27733
-Delving Lane~
-   Delving Lane continues from north to south, a large building lying to the
-east.  The road is gently paved here, cobbled stone carefully laid to ease the
-passage of riders and wagons.  An unpleasant smell lingers in the air of various
-farm animals, the sounds of braying and mooing coming from the west.
+Dibble Lane~
+   The lane is paved with round cobbles here, and most of the cobbles are
+paved with something the cows left.  To the west a gate leads to a farm.  To
+the east is a building with a sign that says 'Warden Post'. Dibble Lane runs
+north and south.
 ~
 277 0 0 0 0 1
 D0
-You see Delving Lane.
+Dibble Lane leads up to a grand round door.
 ~
 ~
 0 -1 27734
 D1
-A large, imposing building lies to the east.  A sign reads 'Shiriff Post'.
+A large building.  A sign reads 'Warden Post'.
 ~
 ~
 0 -1 27745
 D2
-You see Delving Lane.
+Dibble Lane leads down to the bridge.
 ~
 ~
 0 -1 27732
 D3
-You see a grassy field.
+A farm gate, and a field with a bull in it.
 ~
 ~
 0 -1 27738
+E
+gate notice~
+   A notice is nailed to the gate: 'NO HAWKERS. NO WHITE LAMPS. Eggs, yes.  -
+T. Turnbuckle'
+~
 S
 #27734
-Delving Lane~
-   Stretching to the north and the south, Delving Lane is well-tended, beautiful
-flowers of various colors blooming on either side, and large trees lining the
-path, shading it with long graceful branches.  Little sunflower seeds lie
-scattered around, as if some traveller stopped for a brief snack.
+Dibble Lane~
+   Sunflowers taller than you stand on both sides of the lane, like guests
+waiting to be let in.  To the north is the finest house in Hearthdown.  White
+light pours from every one of its windows, and all the curtains are shut.
+The lane leads south.
 ~
 277 0 0 0 0 1
 D0
-A large, magnificent house meets your steady gaze.  Above the round door a
-sign reads 'Bag End'.
+A grand house with a round door.  The sign says 'Lamplight House'. The light
+under the door never moves.
 ~
 ~
 1 -1 27735
 D2
-You see Delving Lane.
+Dibble Lane.
 ~
 ~
 0 -1 27733
+E
+sunflowers sunflower~
+   They don't follow the sun.  Every one of them is facing the house.
+~
+E
+house door windows sign paper~
+   A paper is pinned to the door under the brass sign: 'WARNING, by order of
+the High Warden.  The owner of this house is not himself.  He is stronger
+than he looks and he does not sleep.  If you are new to adventuring, turn
+around.'
+~
 S
 #27735
-Bag End~
-   This home looks comfortable and well-furnished, a palace by humble halfling
-standards.  On the wall, a banner reads "Home Sweet Home", and various drawings
-of maps can be seen pinned here and there.  A solid oak door to the east leads
-to a pantry, while a cozy bedroom lies to the west.
+Lamplight House~
+   This must have been a lovely home once.  The armchairs are deep, the
+shelves are full of maps, and 'Home Sweet Home' is stitched on a banner over
+the fire.  Now a white lamp stands on every surface, and there isn't a shadow
+in the room.  A solid oak door leads east.  A bedroom is to the west, and the
+lane is to the south.
 ~
 277 8 0 0 0 0
 D1
-Through the keyhole you see what looks like a well stocked pantry.
+An oak door.  Somebody is walking up and down behind it.
 ~
 door~
 1 -1 27737
 D2
-You see Delving Lane.
+Dibble Lane, and ordinary daylight.
 ~
 ~
 0 -1 27734
 D3
-You see a bedroom.  It looks like the beds have recently been slept in.
+A bedroom.  You can hear two people not speaking to each other.
 ~
 ~
 0 -1 27736
+E
+lamps lamp light~
+   There are forty of them.  The one on the mantelpiece has a label tied to
+it: 'The first.  Thursday, the best day of my life.'  It is hard to look away
+from.
+~
+E
+maps map shelves~
+   He used to travel.  The last map has a route marked in red ink, all packed
+and planned for the spring.  Which spring, it doesn't say.
+~
+E
+banner~
+   Every stitch is perfect.  He has had a great deal of time.
+~
 S
 #27736
 Bedroom~
-   This private bedroom is sufficiently grand to give the impression that the
-owner is one of considerable wealth.  There are two beds to the side, neither of
-which are made, and portraits of halflings hang on the wall, apparently the
-likenesses of a long family line of distinguished hobbits.  A cozy flame
-flickers in the stone fireplace, keeping the room warm and comfortable.
+   Two beds stand on opposite sides of this grand bedroom, with a chalk line
+drawn down the middle of the floor.  Portraits of round-faced halflings look
+down from the walls.  The owner has given this room to his guests.  He says
+that he doesn't need a bed any more.  The main room is to the east.
 ~
 277 8 0 0 0 0
 D1
-Through the doorway you see the main room of Bag End.
+The main room, white and bright.
 ~
 ~
 0 -1 27735
+E
+line chalk~
+   On one side of the line everything is neat.  On the other side is a large
+pile of beard clippings.  Neither guest will say who drew it.
+~
+E
+portraits portrait halflings~
+   The last portrait is of the owner.  It was painted sixty years ago, and he
+could have sat for it this morning.
+~
 S
 #27737
 Pantry~
-   This large pantry is stocked with large shelves full of food and drink on all
-sides, substantial amounts even for a halfling to eat.  There is an eerie
-feeling of some unnatural magic in this part of the house, a slight chill to the
-atmosphere, and occasionally it seems as though the floor creaks of its own
-accord.
+   Shelves of jam, cheese and pickles reach up to the ceiling in this pantry,
+and thick dust lies over all of it.  Nobody has eaten here for a very long
+time.  A path is worn into the floorboards, around and around and around.
+The main room is to the west, and there is a trapdoor in the floor.
 ~
 277 8 0 0 0 0
 D3
-Beyond the door you see the main room of Bag End.
+An oak door leads back to the main room.
 ~
 door~
 1 -1 27735
 D5
-It's anyone's guess as to where the trapdoor leads.
+The trapdoor leads down into the dark.  He gets his lamps that way.
 ~
 ~
 0 -1 27756
+E
+shelves jam cheese pickles dust~
+   You open a jar of jam.  It is as fresh as the day it was made, and it
+tastes of nothing at all.
+~
+E
+path floorboards floor~
+   He must have walked a thousand miles in this one small room.
+~
 S
 #27738
 A Grassy Field~
-   This large grazing field is peaceful and almost wholly untouched by gardening
-hands.  The grass has been left to grow wild and plentiful, kept trimmed by the
-constant munching of the various cattle animals here.  The smell of a pig pen is
-unmistakeable in the air, sounds of scuffling and grunts coming from the south.
+   Honest mud and plain green grass surround you in the middle of the
+Turnbuckle farm.  The bull thinks that this is his field, and he would like
+to talk to you about it.  A barn is to the north, a pig pen is to the south,
+and the gate to the lane is to the east.
 ~
 277 0 0 0 0 2
 D0
-You see a large barn.
+A big red barn.
 ~
 ~
 0 -1 27742
 D1
-You see Delving Lane.
+The farm gate, and Dibble Lane.
 ~
 ~
 0 -1 27733
 D2
-A rather large pig pen is to the south.
+The pig pen.  You can smell it from here.
 ~
 ~
 0 -1 27739
+E
+mud grass~
+   The grass here is brown at the tips.  It is late in the year, after all.
+Everywhere else in the village seems to have forgotten.
+~
 S
 #27739
 Pig Pen~
-   The ground here is thick and muddy, sticking slickly to everything it
-touches.  Various slops and leftovers have been spilt on the ground, being
-scavenged and trodden into the mud by the resident farm animals, their smell
-hanging rankly in the air.
+   The mud is deep, warm and very interesting, if you are a pig.  Turnips,
+peelings and somebody's left boot float in the trough.  The field is to the
+north, and a stony path leads west.
 ~
 277 0 0 0 0 1
 D0
-You see a grassy field.
+The field, and firmer ground.
 ~
 ~
 0 -1 27738
 D3
-A small path winds its way eastward.
+A stony path leads towards a farmhouse.
 ~
 ~
 0 -1 27740
+E
+trough turnips boot peelings~
+   The pigs have eaten the right boot already.
+~
 S
 #27740
 A Stony Path~
-   Little colored pebbles have been embedded in this bumpy little path that
-winds through the grass.  A small residence can be seen at the northern end of
-the trail.  The rest of the land seemingly left to the farm animals, the noisy
-din of pigs grunting and scuffling coming from the east.
+   Colored pebbles have been pressed into this path in the shapes of stars,
+fish and one large, wobbly heart.  A small farmhouse is to the north.  The
+pig pen is to the east.
 ~
 277 0 0 0 0 1
 D0
-To the north you see a modest house.
+A small farmhouse with a crooked chimney.
 ~
 ~
 0 -1 27741
 D1
-A rather large pig pen is to the east.
+The pig pen.
 ~
 ~
 0 -1 27739
+E
+pebbles heart stars fish~
+   Inside the heart it says 'T + M', and below that, in smaller pebbles,
+'STILL.' That kind of still seems to be all right.
+~
 S
 #27741
-Gamgee Residence~
-   This modest home appears to be the house of whomever owns the surrounding
-lands.  The air is somewhat musty and the smell is reminiscent of a stable.  In
-fact, in comparison to the urban riches of Hearthdown proper, this is little
-more than a shack.
+The Turnbuckle Farmhouse~
+   This farmhouse is one crooked room with a scrubbed table, a smoky fire and
+a dog's basket.  It is poorer than the burrows in the village, and somehow a
+good deal warmer.  A tallow candle on the windowsill has burned down to a
+stump.  The path is to the south.
 ~
 277 8 0 0 0 0
 D2
-You see a small path winding its way southward.
+A stony path.
 ~
 ~
 0 -1 27740
+E
+candle stump windowsill~
+   Farmer Turnbuckle has a whole box of them.  He lights a new one every
+night, and every night he watches it burn down, and then he goes to bed.
+~
+E
+basket dog~
+   The basket is empty and clean.  Somebody has laid a flower in it, and the
+flower has wilted.
+~
 S
 #27742
 A Barn~
-   This cozy barn is warm with the heat of the resident animals here, although
-unfortunately the smell lingers along with them.  The atmosphere is restful and
-feels very safe, as though nothing bad in the world could touch these
-garden-like lands.
+   Dusty sunlight falls through the planks of this old barn onto hay, harness
+and large, sleepy animals.  It is a peaceful place.  The coop is to the north
+and the field is to the south.
 ~
 277 8 0 0 0 0
 D0
-You see a chicken coop to the north.
+The chicken coop.
 ~
 ~
 0 -1 27743
 D2
-You see a grassy field.
+The field.  Look out for the bull.
 ~
 ~
 0 -1 27738
+E
+hay harness~
+   There is a dent in the hay in the shape of a halfling who should have been
+working.
+~
 S
 #27743
 A Chicken Coop~
-   This moderately sized coop is filled with wafting white feathers and the
-scattered corn for the feeding chickens.  The sound of clucking and claws
-scratching at ground can be heard continuously as the resident animals go about
-their normal living.
+   Feathers drift through the air of the coop, and a dozen small heads all
+turn sideways to look at you with one eye.  The hens sit on their nests like
+queens.  The barn is to the south.
 ~
 277 8 0 0 0 0
 D2
-You see a large barn.
+The barn.
 ~
 ~
 0 -1 27742
+E
+nests nest feathers hens~
+   Each nest has a name painted over it.  The one that says 'Duchess' has a
+cushion.
+~
 S
 #27744
-The Green Dragon~
-   This lively inn is the Green Dragon, the undisputed leader in the art of
-innkeeping.  The air is filled with the sounds of clinking glasses and laughter,
-animated conversations and tales of great and seasoned adventurers mix with the
-constant murmur of local gossip.  A flickering fire lights the place with a
-gentle glow, warming it cozily and providing a center of gathering for the
-joyful storytellers.
+The Spotted Goose~
+   The Spotted Goose is known for its puddings all the way to Midgaard.  A
+log fire crackles, the plates come out of the kitchen in a steady stream, and
+the storytellers have the best seats.  Stairs lead up to the rooms.  The lane
+is to the west.
 ~
 277 8 0 0 0 0
 D3
-You see Delving Lane.
+Dibble Lane.
 ~
 ~
 0 -1 27732
 D4
-You see the reception.
+The stairs lead up to the rooms.
 ~
 ~
 0 -1 27757
+E
+fire logs~
+   'We tried one of the white lamps in here,' says a waitress.  'The beer
+stayed cold and the pies stayed hot.  And nobody told a single story all
+night.  So we put it in the cellar.'
+~
 S
 #27745
-Shiriff Post of Delving Lane~
-   You are in the Shiriff Post which acts as the nucleus for the three shiriffs
-of Delving Lane.  As you examine the shiriffs on duty, you come to realize
-that the halflings of Hearthdown are not to be reckoned with.  You cower with
-awe.  The only exit is to the west.
+Warden Post Of Dibble Lane~
+   Somebody at this warden post likes to knit, and every truncheon on the
+wall wears a small wool cover.  Three wardens look after Dibble Lane from
+here.  A cell in the corner is being used for potatoes.  The lane is to the
+west.
 ~
 277 8 0 0 0 0
 D3
-You see Delving Lane.
+Dibble Lane.
 ~
 ~
 0 -1 27733
+E
+cell potatoes~
+   A tag on the door says, 'In for one night.  Released to the kitchen.'
+~
+E
+covers cover truncheons wool~
+   They are very neat, and they make the truncheons look like a row of sleepy
+caterpillars.
+~
 S
 #27746
 A Dark Tunnel~
-   This cramped underground tunnel is dark and stifling, the miserable sound of
-dripping echoes along the stoney walls, and perhaps the sound of faint
-whipsering.  Bone-chillingly cold, this passage seems to actively discourage
-travellers from continuing further.
+   You are in a low, cold tunnel that has been cut with pickaxes and good
+intentions.  Water drips from the roof.  Drag marks run along the floor to
+the east, and there is a trapdoor over your head.
 ~
 277 9 0 0 0 0
 D1
-You see a dark tunnel.
+The tunnel goes on.  You see a white gleam on the wall.
 ~
 ~
 0 -1 27747
 D4
-You see a portal which leads to a small room.
+A trapdoor leads up into the back of the mill.
 ~
 ~
 0 -1 27725
+E
+marks drag floor~
+   Something heavy was pulled along here, many times.  Each crate has left a
+thin trail of white dust.
+~
 S
 #27747
-Smuggler's Storage~
-   The cavern opens widely here, allowing room for the many storage materials
-that lie scattered around.  The place seems to echo with random scuffling and
-scurrying sounds, as it would if infested with rats; although the noises are
-somewhat too loud.
+The Smugglers' Store~
+   Crates are stacked to the roof of this cavern, and each one is packed with
+straw and small white lamps.  The straw nearest to the glass is as green as
+new grass.  Something is scratching about behind the pile.  The tunnel leads
+east and west.
 ~
 277 9 0 0 0 0
 D1
-You see a dark tunnel.
+The cavern goes on.
 ~
 ~
 0 -1 27748
 D3
-You see a dark tunnel.
+The tunnel leads towards the mill.
 ~
 ~
 0 -1 27746
+E
+lamps lamp straw~
+   You hold one up.  There is nothing inside the glass at all, only light.
+It isn't warm.  For as long as you hold it, you aren't hungry or tired, and
+you don't much want to put it down.
+~
+E
+mark marks side stamp~
+   Every crate is stamped with a miner's pick over a closed eye.  It is the
+sign of the old mines, up in the mountains.  They have been shut for a
+hundred years.
+~
 S
 #27748
-Smuggler's Storage~
-   The jagged walls lean closely in, dark shadows flickering subtly in the thin
-beams of light that pierce from the west.  Rivulets of cold water trickle lazily
-along the stone, mixing with the dust to create a layer of slippery mud.
+The Smugglers' Store~
+   The rock leans in close here, wet and black.  This is where the smugglers
+keep whatever is too good to sell.  An upturned barrel with cards and a
+ledger on it serves as an office.  The tunnel leads east and west.
 ~
 277 9 0 0 0 0
 D1
-You see a dark tunnel.
+The tunnel leads to a meeting of ways.
 ~
 ~
 0 -1 27749
 D3
-You see a dark tunnel.
+The cavern where the crates are kept.
 ~
 ~
 0 -1 27747
+E
+ledger book cards barrel~
+   'Received from below, 60. Sold, 60. Price: whatever they ask, which is
+nothing.  They only want us to keep sending the empty crates back.'  On the
+next page, in a different hand: 'Has anybody looked to see if they ARE
+empty?'
+~
 S
 #27749
 A Three-way Intersection~
-   In the darkness, three yawning openings can be seen, each looking as damp and
-cold as the others, although the sounds of scurrying seem to grow louder to the
-north, the path perhaps a little lighter to the west.
+   Three tunnels meet here in the dark.  Somebody has scratched signs into
+the rock, low down, where a halfling would put them.  One tunnel leads north,
+one leads east and one leads west.
 ~
 277 9 0 0 0 0
 D0
-You see a dark tunnel.
+The tunnel leads up under the village.
 ~
 ~
 0 -1 27751
 D1
-You see a dark tunnel.
+The tunnel smells of dust.
 ~
 ~
 0 -1 27750
 D3
-You see a dark tunnel.
+There is a faint white gleam that way.
 ~
 ~
 0 -1 27748
+E
+signs sign rock~
+   North says 'HOME.' West says 'WORK.' East has been scratched out.
+~
 S
 #27750
 End of a Dark Tunnel~
-   The cavernous tunnel comes abruptly to an end, this small room cloaked in
-almost absolute darkness and musty with dampness and age.  The black floor is
-slick with mud and various slimes, sticky cobwebs clinging to every dreary
-surface.
+   The tunnel comes to an end here in a small, dry pocket of rock.  Cobwebs
+hang from the roof in gray curtains.  Somebody walled this place up once, and
+somebody else took the wall down again.  The only way out is to the west.
 ~
 277 9 0 0 0 0
 D3
-You see a dark tunnel.
+The tunnel leads back to the meeting of ways.
 ~
 ~
 0 -1 27749
+E
+wall stones cobwebs~
+   Words are scratched on the inner side of the loose stones: 'I told them we
+have to stop.  I told them what it is.  They were so kind about it.'
+~
 S
 #27751
-A dark tunnel~
-   You stand inside a small underground tunnel.  The ceiling is so low that
-you must crouch to avoid hitting your head.  The tunnel continues north and
-south.  To the west you see a Shirriff Post while to the east lies a small
-home.  All you can see is darkness.
+A Dark Tunnel~
+   The roof of this tunnel is so low that you have to crouch.  This is Lower
+Hearthdown, where the poorer families live.  Little round doors open off the
+tunnel to the east and west, and there are candle stubs in the niches.  The
+tunnel runs north and south.
 ~
 277 9 0 0 0 0
 D0
-You see a dark tunnel.
+The tunnel goes on.
 ~
 ~
 0 -1 27752
 D1
-You see a halfling hole.
+A small round door.
 ~
 ~
 0 -1 27754
 D2
-You see a dark tunnel.
+The tunnel gets colder that way.
 ~
 ~
 0 -1 27749
 D3
-Above a great oak door you see a sign which reads 'Shirriff Post'.
+A great oak door.  A sign reads 'Warden Post'.
 ~
 ~
 0 -1 27753
+E
+candle stubs niches niche~
+   They are plain wax candles.  Down here nobody can afford a white lamp.
+That is what they say, anyway, and they say it a little too quickly.
+~
 S
 #27752
-A dark tunnel~
-   You stand inside a small underground tunnel.  The ceiling is so low that
-you must crouch to avoid hitting your head.  The tunnel continues north and
-south.  To the west lies a small home.  All you can see is darkness.
+A Dark Tunnel~
+   You crouch in a low tunnel where the walls have been patched with old
+doors, table tops and part of a boat.  Somebody has hung up a picture of a
+sunny window.  The tunnel runs north and south, and there is a small home to
+the west.
 ~
 277 9 0 0 0 0
 D0
-You see a dark tunnel.
+The tunnel goes on to a dead end.
 ~
 ~
 0 -1 27756
 D2
-You see a dark tunnel.
+The tunnel leads on through Lower Hearthdown.
 ~
 ~
 0 -1 27751
 D3
-You see a halfling hole.
+A small round door.
 ~
 ~
 0 -1 27755
+E
+picture window~
+   It has curtains.  Somebody has painted the view very carefully, with the
+hill, the river, and no lamps.
+~
 S
 #27753
-Shiriff Post of Lower Hearthdown~
-   You are in the shiriff Post which acts as the nucleus for the three shiriffs
-of Lower Hearthdown.  As you examine the shiriffs on duty, you come to realize
-that the halflings of Hearthdown are not to be reckoned with.  You cower with
-awe.  The only exit is to the east.
+Warden Post Of Lower Hearthdown~
+   This is the smallest warden post in Hearthdown, and it has the most to do.
+A map of the tunnels hangs on the wall with a great many question marks on
+it.  Three wardens look after the lower village from here.  The tunnel is to
+the east.
 ~
 277 9 0 0 0 0
 D1
-You see a dark tunnel.
+The tunnel.
 ~
 ~
 0 -1 27751
+E
+map question marks~
+   The tunnel to the mill is marked, 'We know.  We told him upstairs.  He has
+one on his desk.'
+~
 S
 #27754
-A halfling hole~
-   You stand inside a rather crudely built halfling hole.  The many passageways
-and winding paths remind you of a rodent's lair.  The air is musty and damp
-and you feel the need for fresh air.
+A Halfling Hole~
+   This hole was dug by somebody in a hurry, and added to by everybody since.
+Passages, cupboards and beds are cut straight into the earth.  It is stuffy,
+but the floor has been swept, and there is a jar of buttercups on the table.
+The tunnel is to the west.
 ~
 277 9 0 0 0 0
 D3
-You see a dark tunnel.
+The tunnel.
 ~
 ~
 0 -1 27751
+E
+buttercups jar flowers~
+   They are a few days old and starting to droop.  It is strangely nice to
+see.
+~
 S
 #27755
-A halfling hole~
-   You stand inside a rather crudely built halfling hole.  The many passageways
-and winding paths remind you of a rodent's lair.  The air is musty and damp
-and you feel the need for fresh air.
+A Halfling Hole~
+   Rough shelves and small beds line the walls of this halfling hole, and a
+line of washing hangs across the middle of it.  It smells of onions and wet
+wool.  The tunnel is to the east.
 ~
 277 9 0 0 0 0
 D1
-You see a dark tunnel.
+The tunnel.
 ~
 ~
 0 -1 27752
+E
+beds bed washing~
+   One bed has a white glow coming from under the blanket.  A small voice
+says, 'Go away.  I'm not asleep.  I'm never asleep.'
+~
 S
 #27756
-End of a dark tunnel~
-   You are at one end of a dark tunnel.  The tunnel continues to the south
-while on the ceiling you can make out a trapdoor.
+End Of A Dark Tunnel~
+   The tunnel stops here under a trapdoor.  Something is walking on the
+boards above you, around and around, and a little dust falls down with every
+step.  The tunnel leads back to the south.
 ~
 277 9 0 0 0 0
 D2
-You see a dark tunnel.
+The tunnel leads back through Lower Hearthdown.
 ~
 ~
 0 -1 27752
 D4
-A trapdoor on the ceiling reveals a passageway.
+A trapdoor.  White light shines through the cracks.
 ~
 ~
 0 -1 27737
+E
+steps dust boards crates~
+   You wait for the steps to stop.  They don't.
+~
 S
 #27757
-The Inn of the Green Dragon~
-   You are standing in the Inn of the Green dragon.  Large paintings of
-halflings at work, and halflings at play adorn the walls.  Comfortable
-benches and seats line the walls.  A stairway leads down.
+The Rooms Of The Spotted Goose~
+   Upstairs at the Spotted Goose the ceilings are low, the quilts are thick
+and there is a jug of hot water outside every door.  Paintings of halflings
+at work and at play hang along the landing.  The receptionist has a desk at
+the top of the stairs, which lead back down.
 ~
 277 24 0 0 0 0
 D5
+The stairs lead down to the fire and the puddings.
 ~
 ~
 0 -1 27744
+E
+paintings painting~
+   The paintings of halflings at play are much larger, and there are more of
+them.
+~
+E
+quilts quilt~
+   You press one with your hand.  Your eyes close by themselves.
+~
 S
 #27758
 The Tailor's~
-   Yards of various types of fabric are spread carefully out for display,
-examples of handsewn gowns and garments hanging from the ceiling or modelled by
-wooden stick figures.  Baskets of different colored threads and ribbons sit on
-a table in the center of the room, allowing the buyer to choose exactly what
-they want.
+   Bolts of cloth in every color are laid out on long tables, and
+half-finished gowns hang from the ceiling like quiet guests.  Baskets of
+ribbon and thread stand ready in the middle of the room.  The road is to the
+south.
 ~
 277 8 0 0 0 0
 D2
+Kettle Road, and the old apple tree.
 ~
 ~
 0 0 27709
+E
+gowns gown~
+   They are all party clothes, and they are all the same three sizes, let out
+a little more each week.
+~
+E
+ribbon thread baskets~
+   One of the reels is labeled, 'For Nan's hem.  She has danced through
+four.'
+~
 S
 $~

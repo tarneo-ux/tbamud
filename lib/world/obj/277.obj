@@ -8,16 +8,27 @@ The rainbow staff lies here.~
 8 500 0 0 0
 A
 4 1
+E
+rainbow staff~
+   Seven colors run up and down this staff, always a little ahead of your
+eye.  It smells of gunpowder.
+~
 #27701
-sting~
-Sting~
-Sting lies here.~
+thistle sting~
+Thistle~
+A small elven blade called Thistle lies here.~
 ~
 5 abk 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 10
 1 1000 0 0 0
 A
 2 2
+E
+thistle sting~
+   It is a small, sharp elven blade, with a purple flower worked into the
+hilt.  It glows blue when something is wrong.  It has been glowing for a long
+time.
+~
 #27702
 sign~
 a sign~
@@ -28,13 +39,14 @@ A sign demands your attention.~
 0 0 0 0 0
 E
 sign~
-   Welcome to Hearthdown.  As you enter Hearthdown from Haon-Dor you come under
-the jurisdiction of the Thain, the peacekeeper of Hearthdown.  Consequently, by
-entering these lands you agree to obey our laws.  If you break these laws, you
-will be severely punished.  We do not like riff raff in our peaceful town.
+   Welcome to Hearthdown.  As you enter the village from Haon-Dor, you come
+under the protection of the High Warden.  Kindly obey our laws, wipe your
+feet and shut the gate.  We do not like riff-raff in our peaceful town.
 
-The Thain
-Peacekeeper of Hearthdown
+The High Warden
+Keeper of the Peace of Hearthdown
+
+   Underneath, in chalk: 'If you are here for the party, it is STILL on.'
 ~
 #27703
 pipeweed bread~
@@ -54,10 +66,15 @@ A silvery cloak lies here.~
 3 100 0 0 0
 A
 24 -2
+E
+silvery cloak~
+   The cloth is light and cool, and it shines like a fish in a stream.  There
+are a few tiny burn holes along the hem, all of different colors.
+~
 #27705
-one ring~
-the One Ring~
-The One Ring is here.~
+unfading one ring~
+the Unfading Ring~
+A plain, bright ring lies here.~
 ~
 9 g 0 0 0 abo 0 0 0 0 0 0 0
 0 0 0 0
@@ -66,6 +83,12 @@ A
 17 10
 A
 12 20
+E
+unfading one ring~
+   It is a plain gold band without a scratch on it.  The inside should be
+worn smooth, but it looks as if it was made this morning.  When you put it
+down, your hand feels older.
+~
 #27706
 elven bow~
 an elven bow~
@@ -76,6 +99,11 @@ An elven bow lies here.~
 10 200 0 0 0
 A
 18 2
+E
+elven bow~
+   The bow is made of pale wood, carved with leaves.  It hums a little when
+you draw it, like somebody trying to remember a song.
+~
 #27707
 mithril axe~
 a mithril axe~
@@ -86,16 +114,27 @@ A mithril axe lies here.~
 12 400 0 0 0
 A
 19 2
+E
+mithril axe~
+   The head of this axe is bright mithril, and very light for its size.  A
+pick over an open eye is stamped on the blade, the old sign of the dwarven
+mines.  On the crates you have seen, the eye was closed.
+~
 #27708
-thain girth~
-the thain girth~
-The girth of the thain lies here.~
+high warden girth belt thain~
+the High Warden's girth~
+A very long belt lies here.~
 ~
 9 n 0 0 0 al 0 0 0 0 0 0 0
 5 0 0 0
 4 1000 0 0 0
 A
 4 2
+E
+high warden girth belt thain~
+   This belt holds up the dignity of Hearthdown.  It has been let out nine
+times, and there is room for a tenth.
+~
 #27709
 tiny dagger~
 a tiny dagger~
@@ -128,6 +167,11 @@ A lantern is on the floor.~
 1 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 20 0
 4 50 0 0 0
+E
+lantern~
+   It is an honest tin lantern, with a wick and a little oil.  It will burn
+for a while, and then it will go out.
+~
 #27713
 bardiche long weapon~
 a bardiche~
@@ -175,18 +219,17 @@ crispy shell breaking easily to reveal the soft white seed.  Its salty nutty
 flavour a tasty and nutritious snack.
 ~
 #27717
-water trickle Brandywine water~
+water trickle honeywater brandywine~
 a trickle of water~
-A trickle of water flows from the Brandywine.~
+A trickle of water flows from the Honeywater.~
 ~
 23 0 0 0 0 0 0 0 0 0 0 0 0
 99 99 15 0
 0 0 0 0 0
 E
-water trickle Brandywine water~
-   This little trickle of sparkling water comes straight from the Brandywine
-River, winding its way gently through the surrounding reeds and dissipating
-gradually into the well-watered grasslands.
+water trickle honeywater brandywine~
+   This little trickle of sparkling water comes straight from the Honeywater.
+It winds through the reeds and loses itself in the grass.
 ~
 #27718
 plate toad hole toad-in-the-hole~
@@ -779,17 +822,16 @@ A
 #27758
 wooden crate~
 a wooden crate~
-A wooden crate stands amongst the shadows.~
+A wooden crate stands in the shadows.~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 99 0 -1 0
 0 0 0 0 0
 E
 wooden crate~
-   Made of damp and mouldy wooden boards, this crate looks more likely to fall
-apart than be of any use in containing its contents.  A layer of dust and
-cobwebs covers the grimey surface, as if this box has been left untouched for a
-long time.
+   The boards are damp and moldy, and dust and cobwebs cover the lid.  This
+one has been here longer than the others.  A miner's pick over a closed eye
+is burned into the side, the sign of the old mines in the mountains.
 ~
 #27759
 string black pearls~
@@ -850,20 +892,19 @@ pile gold coins~
 use, but still obviously valuable.
 ~
 #27763
-paladin's bejewelled shield~
-Paladin's shield~
+captain bramble's bejewelled shield paladin's~
+Captain Bramble's shield~
 A bejewelled shield sparkles here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 5 0 0 0
 3 1000 5 0 0
 E
-paladin's bejewelled shield~
-   This shield is inscribed with the name of Paladin Took II, and seems to be
-the shield that would have been used against Lotho in the Battle of Bywater.
-Gilded with gold and silver, several precious gems are studded here and there,
-rubies, sapphires, and emeralds all testifying to the wealth and pride of the
-owner.
+captain bramble's bejewelled shield paladin's~
+   The name of old Captain Bramble is written around the edge of this shield,
+and rubies, sapphires and emeralds are set into the gold.  She carried it
+when the river bandits came, and it has a real dent in it.  It belongs in a
+glass case in the High Warden's office.
 ~
 #27764
 chest small~
@@ -875,9 +916,9 @@ A small chest stands here, covered over with a dirty cloth.~
 0 0 0 0 0
 E
 chest small~
-   This decrepit wooden chest is made from dark mouldy boards, almost completely
-rotted away with various fungi, and the continual dampness that has soaked
-through the wood.
+   The boards of this chest are dark and soft with rot, and a dirty cloth has
+been laid over it.  Somebody has folded the corners of the cloth under very
+neatly, as you would for a friend.
 ~
 #27765
 old skeleton~
@@ -889,9 +930,9 @@ An old skeleton lies crumpled here.~
 5 1 0 0 0
 E
 old skeleton~
-   This intact pile of bones is obviously the long decayed form of a hobbit,
-seeming proof that murder exists even amongst these normally peace-loving
-people.  There is no telling how long this skeleton has been here, although the
-thick layer of dust seems to indicate many years.
+   This was a halfling, and he was the first of the smugglers.  The thick
+dust says that he has been here for many years.  There is an empty lamp in
+his hand with its glass broken from the outside.  He is the only thing in
+these tunnels that ever came to an end.
 ~
 $~
