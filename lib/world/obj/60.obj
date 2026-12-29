@@ -145,6 +145,8 @@ sign~
                          --------
 
  This is the Forest of Haon-Dor.  Enter at your own risk.
+ Keep to the paths.  Leave the bear alone.
+ If something looks dead, check.
 ~
 E
 pole~
@@ -196,13 +198,19 @@ A
 A
 1 -2
 #6017
-carcass board~
+carcass boar~
 the carcass of a boar~
 .A hidden carcass of a boar.~
 ~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 100 0 0 0
 0 0 0 0
+E
+carcass boar~
+   It was a very large boar.  The crows have picked it clean along one side, and
+as you watch, the side you are not looking at seems to have more meat on it than
+before.
+~
 #6018
 slab meat~
 a large slab of meat~
