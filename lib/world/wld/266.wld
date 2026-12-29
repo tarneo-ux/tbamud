@@ -13,7 +13,7 @@ Thursdays...  Yeah, that's it.
 D2
 ~
 ~
-0 0 26354
+0 0 5610
 D5
 ~
 ~
@@ -31,12 +31,13 @@ players not only have to contend with Ankou as the highest level mob, but
 also his minions who will fight for their Lord to the death.  The code for
 the minions to follow Ankou can be found on the snippets page. This was
 originally intended to connect to the farmlands, at their western-most side
-at the chasm.  The lack of a way out of this zone is intentional, just a
-little thing to get players stark raving mad when visiting here if they forget
-to bring a recall.
+at the chasm.  Here it connects to the ledge around the valley in the New
+Thalos wilderness instead.  There is no climbing back up.  The only way out
+on foot is under the rocks in the north-east corner (26686), through the
+pentagram (26694) and back to the top of the cliff.
 
 Zone 266 is linked to the following zones:
-263 Farmlands                      at 26600 (south) ---> 26354
+056 New Thalos Wilderness          at 26600 (south) ---> 5610
 252 Castle of the Vampyre          at 26633 (east ) ---> 25200
 252 Castle of the Vampyre          at 26634 (south) ---> 25200
 259 Haunted Mansion                at 26643 (west ) ---> 25900
@@ -46,6 +47,7 @@ Zone 266 is linked to the following zones:
 259 Haunted Mansion                at 26657 (east ) ---> 25904
 264 Banshide                       at 26664 (south) ---> 26428
 264 Banshide                       at 26665 (north) ---> 26419
+The exits to 252, 259 and 264 are closed until those zones are ready.
 
    * In room 26659, the reset has moved object 26604 to neck, since there is no
 face slot here.  If you have a face slot, this should be moved back to face.
@@ -832,9 +834,11 @@ D0
 ~
 0 0 26632
 D1
+A wall of cold mist hides whatever is there.  Each time you step into it, you
+come back out where you went in.
 ~
 ~
-0 0 25200
+0 0 -1
 D3
 ~
 ~
@@ -859,9 +863,11 @@ D1
 ~
 0 0 26667
 D2
+A wall of cold mist hides whatever is there.  Each time you step into it, you
+come back out where you went in.
 ~
 ~
-0 0 25200
+0 0 -1
 D3
 ~
 ~
@@ -1081,9 +1087,11 @@ D2
 ~
 0 0 26642
 D3
+Every door and window you can see has been nailed shut from the outside.
+Nobody is getting into that house for now.
 ~
 ~
-0 0 25900
+0 0 -1
 S
 #26644
 Dark and Sinister Forest~
@@ -1179,9 +1187,11 @@ D1
 ~
 0 0 26644
 D2
+Every door and window you can see has been nailed shut from the outside.
+Nobody is getting into that house for now.
 ~
 ~
-0 0 25902
+0 0 -1
 D3
 ~
 ~
@@ -1219,9 +1229,11 @@ house, very old and ugly.  There are no lights of any kind coming from it.
 ~
 266 1 0 0 0 3
 D0
+Every door and window you can see has been nailed shut from the outside.
+Nobody is getting into that house for now.
 ~
 ~
-0 0 25906
+0 0 -1
 D1
 ~
 ~
@@ -1377,9 +1389,11 @@ D2
 ~
 0 0 26654
 D3
+Fallen trees and thorns choke the slope down into the hollow.  There is no way
+through them for now.
 ~
 ~
-0 0 26400
+0 0 -1
 S
 #26656
 Dark and Sinister Forest~
@@ -1422,9 +1436,11 @@ D0
 ~
 0 0 26658
 D1
+Every door and window you can see has been nailed shut from the outside.
+Nobody is getting into that house for now.
 ~
 ~
-0 0 25904
+0 0 -1
 D2
 ~
 ~
@@ -1580,9 +1596,11 @@ D1
 ~
 0 0 26656
 D2
+Fallen trees and thorns choke the slope down into the hollow.  There is no way
+through them for now.
 ~
 ~
-0 0 26428
+0 0 -1
 S
 #26665
 Dark and Sinister Forest~
@@ -1596,9 +1614,11 @@ forest.  Looks very ominous, caution is advised.
 ~
 266 1 0 0 0 3
 D0
+Fallen trees and thorns choke the slope down into the hollow.  There is no way
+through them for now.
 ~
 ~
-0 0 26419
+0 0 -1
 D1
 ~
 ~
@@ -2250,5 +2270,10 @@ slip away as the room begins to spin around you.  Trying to get a grip on
 yourself in this maddening scene, you notice an entryway opening up before you.
 ~
 266 0 0 0 0 0
+D0
+Through the entryway you can see open sky and the edge of a high cliff.
+~
+~
+0 0 26600
 S
 $~

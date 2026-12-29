@@ -132,13 +132,27 @@ S
 The Ledge Around The Valley~
    You are walking around a small ledge overlooking a large valley
 deep within the eastern mountains.  The ledge turns north following
-the shape of the valley and a steep trail continues to the east.
+the shape of the valley and a steep trail continues to the east.  A
+weathered sign has been wedged between two rocks.
 ~
 56 0 0 0 0 5
+D0
+The ledge runs on north to the edge of a very high cliff.
+~
+~
+0 -1 26600
 D1
 ~
 ~
 0 -1 5611
+E
+sign weathered~
+   The Realm of Lord Ankou lies in the dark forest below.  Only heroes of level
+37 to 40 should go down, and Lord Ankou is best left to the strongest of them.
+Bring a light.  You can climb down the cliff, but you can not climb back up.
+If you have no scroll of recall, look for small tracks in the rocks in the far
+north-east of the forest.
+~
 S
 #5611
 A Path Through The Mountains~
