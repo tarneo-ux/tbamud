@@ -6,6 +6,12 @@ A glinting key of diamond has been left here.~
 18 cdq 0 0 0 ao 0 0 0 0 0 0 0
 2500 0 0 0
 2 1 0 0 0
+E
+key diamond~
+   It's as long as your hand, and it's cut out of one diamond, and it's cold.
+'If found', it says on the side, very small, 'you're probably dead.  If not,
+WELL DONE.'
+~
 #2501
 oven black~
 an oven~
@@ -14,6 +20,12 @@ an oven~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 1000 5 -1 0
 0 0 0 0 0
+E
+oven black~
+   It's black, and twelve feet high, and it's got a bread smell and another
+smell.  There's a coal sack beside it, tied up with a ribbon, and nobody's
+allowed to touch that.
+~
 #2502
 locker~
 a meat locker~
@@ -34,6 +46,11 @@ a spice rack~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 50 0 -1 0
 10 150 50 0 0
+E
+rack spice~
+   It hangs in the air, and turns slowly.  'SALT. PEPPER. BASIL. BASIL'S
+BROTHER. NOT THAT ONE.' There's a gap where the last one was.
+~
 #2504
 slice bread traveller~
 a slice of traveller's bread~
@@ -42,6 +59,11 @@ A slice of traveller's bread is here looking very tasty.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 15 0 0 0
 1 12 3 0 0
+E
+slice bread traveller~
+   It's hard, and brown, and it's got a small map of the road on the crust.
+You could walk for a day on it.  You could walk ON it.
+~
 #2505
 chunk meat~
 a large chunk of meat~
@@ -50,6 +72,11 @@ A large chunk of meat is here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 24 0 0 1
 2 20 5 0 0
+E
+chunk meat~
+   It's large, and red, and there's no label on it.  You've been in the
+kitchen for too long to ask.
+~
 #2506
 sandwich~
 a finger sandwich~
@@ -82,6 +109,11 @@ A cabinet is here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 5000 5 -1 0
 0 0 0 0 0
+E
+cabinet~
+   It's oak, with iron on it.  'BLADES, plain', says a card.  'For people who
+want one that goes blunt.'  He's underlined that, and it looks fond.
+~
 #2509
 bar silver~
 a bar of silver~
@@ -90,6 +122,10 @@ A bar of silver has been left here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 10 1000 500 0 0
+E
+bar silver~
+   It's two pounds of silver, and that's one foot.
+~
 #2510
 bar gold~
 a bar of gold~
@@ -98,6 +134,11 @@ A bar of gold has been left here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 11 200 75 0 0
+E
+bar gold~
+   It's gold, and heavy, and there's a tooth mark on the end.  Somebody
+hadn't believed it.
+~
 #2511
 bar mithril~
 a bar of mithril~
@@ -106,6 +147,11 @@ A bar of mithril has been left here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 12 300 95 0 0
+E
+bar mithril~
+   It weighs next to nothing, and it shines like a good idea.  'NOT for
+feet', says the tag.
+~
 #2512
 bar adamantite~
 a bar of adamantite~
@@ -114,14 +160,25 @@ A bar of adamantite has been left here.~
 8 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 15 500 100 0 0
+E
+bar adamantite~
+   It's black, and you can hardly lift it.  Three hammers have been broken on
+it.  Somebody's kept the score on the side.
+~
 #2513
 hammer mithril~
 a mithril hammer~
-A mithril hammer has been left here~
+A mithril hammer has been left here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 19 1000 100 0 0
+E
+hammer mithril~
+   It's light, and it rings when you put it down.  He's worn a hollow into
+the handle with his thumb, in forty years.  It's the only part of it that he
+likes to show people.
+~
 A
 18 2
 A
@@ -134,6 +191,11 @@ A chest is here.~
 15 a 0 0 0 0 0 0 0 0 0 0 0
 5000 15 1316 0
 0 0 0 0 0
+E
+chest~
+   It's huge, and there's a glow around the lock.  'My own work', says the
+lid.  'NOT feet.'
+~
 #2515
 key~
 a small key~
@@ -142,6 +204,11 @@ A small key has been left here.~
 18 cdq 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key~
+   It's small, and warm, and it keeps on turning around in your hand, to see
+where you're going.
+~
 #2516
 long sword~
 a long sword~
@@ -150,6 +217,11 @@ A long sword has been left here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
 8 1000 100 0 0
+E
+long sword~
+   It's long, and plain, and perfectly balanced.  There's a name on it.
+'Margaret'.
+~
 A
 18 1
 A
@@ -162,6 +234,11 @@ A finely crafted dagger made of silver is on the ground here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
 5 150 120 0 0
+E
+dagger silver~
+   It's silver, and there's a line of tiny leaves along the edge.  He'd made
+it for somebody, and he'd never asked her.
+~
 A
 18 2
 A
@@ -174,6 +251,11 @@ A curved scimitar is here in a jewel-covered sheath.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 2 2 6 3
 10 175 19 0 0
+E
+scimitar~
+   It's as curved as a smile, and the sheath's covered in jewels.  He'd been
+on holiday.  You can tell.
+~
 A
 13 3
 #2519
@@ -203,11 +285,16 @@ A large cabinet with a silver finish is here.~
 #2522
 key old~
 an old key~
-An old key is here~
+An old key is here.~
 ~
 18 cdq 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key old~
+   It's old, and it's got a bit of string on it, with a tooth mark.  The
+Jailor chews it when he thinks.
+~
 #2523
 key silvery~
 a silvery key~
@@ -406,20 +493,30 @@ A leather backpack is here.~
 9 750 50 0 0
 #2545
 cup brew herbal tea~
-a herbal brew~
+an herbal brew~
 A herbal brew is here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 5 5 11 1
 10 11 5 0 0
+E
+cup brew herbal tea~
+   It's hot, and it smells of a meadow.  The cup says 'DRINK ME' and, on the
+bottom, 'You didn't even ASK.'
+~
 #2546
 waybread~
-a waybread~
+a loaf of waybread~
 A loaf of waybread has been left here.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 32 0 0 0
 3 65 5 0 0
+E
+waybread~
+   It's flat, and it's wrapped up in a leaf.  One bite fills you up, and the
+second one makes you wish that you'd stopped.
+~
 #2547
 cleaver~
 a meat cleaver~
@@ -428,14 +525,24 @@ A meat cleaver is sticking in the wall here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 1
 8 600 100 0 0
+E
+cleaver~
+   It's as broad as a book, and it's been sharpened so often that it's got
+shy.  She throws it when she's thinking.
+~
 #2548
 shackles chain~
 some chain shackles~
-Some chain shackles have been discarded here~
+Some chain shackles have been discarded here.~
 ~
 13 gh 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
 15 750 1000 0 0
+E
+shackles chain~
+   They're iron, and they're worn smooth on the inside.  He's scratched a row
+of tiny lamps on them, and crossed out one.
+~
 A
 12 -50
 A
@@ -448,6 +555,11 @@ A long dagger that seems to be made of silver is here.~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 11
 5 120 50 0 0
+E
+dagger silvery~
+   It's long, and it looks like silver, and it isn't.  'PRACTICE', it says.
+It'll still go in.
+~
 A
 18 1
 #2550
@@ -458,6 +570,10 @@ A scroll is here.~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
 21 4 17 38
 5 300 100 0 0
+E
+scroll~
+   It's got a red seal, and somebody's broken it, and mended it with jam.
+~
 #2551
 scroll bound~
 a bound scroll~
@@ -466,6 +582,11 @@ A bound scroll is here blowing in the breeze.~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
 16 1 2 34
 3 950 300 0 0
+E
+scroll bound~
+   It's tied up with a black ribbon.  'Only read this if you've ALREADY read
+it', it says on the outside.
+~
 A
 17 -6
 #2552
@@ -476,6 +597,11 @@ A long cylindrical tube is rolling around here.~
 15 g 0 0 0 a 0 0 0 0 0 0 0
 100 5 -1 0
 8 500 50 0 0
+E
+tube cylinder~
+   It's made for scrolls, and it's got a cork in each end.  You look through
+it.  You look like somebody with one eye.
+~
 #2553
 scroll old~
 an old scroll~
@@ -484,6 +610,11 @@ An old scroll has been left here.~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
 10 12 -1 -1
 2 500 100 0 0
+E
+scroll old~
+   It's brown, and it cracks when you unroll it.  Somebody's folded it into a
+boat, and back again.
+~
 #2554
 scroll blue~
 a scroll written on blue paper~
@@ -492,6 +623,11 @@ A blue scroll has been left here.~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
 24 24 -1 -1
 5 200 150 0 0
+E
+scroll blue~
+   The paper's as blue as a good day.  The ink on it only shows if you mean
+it.
+~
 #2555
 pouch leather~
 a leather pouch~
@@ -500,6 +636,11 @@ A leather pouch is on the ground here.~
 15 g 0 0 0 ao 0 0 0 0 0 0 0
 150 0 -1 0
 2 175 5 0 0
+E
+pouch leather~
+   It's leather, with burn marks, and it clinks.  'If lost', it says, 'RUN. I
+don't mean ME.'
+~
 #2556
 spoon silver~
 a silver stirring spoon~
@@ -508,6 +649,11 @@ A silver stirring spoon has been left here.~
 12 g 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 565 90 0 0
+E
+spoon silver~
+   It's silver at one end, and it isn't there at the other.  He's got to buy
+a new one each month.
+~
 A
 24 -1
 #2557
@@ -526,6 +672,10 @@ A bright red potion is here.~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
 15 15 -1 -1
 2 150 50 0 0
+E
+potion red~
+   It's bright red, and it smells of strawberries, and of a day in bed.
+~
 #2559
 potion green~
 a green potion~
@@ -534,17 +684,22 @@ A green potion is here.~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
 20 4 2 14
 2 150 15 0 0
+E
+potion green~
+   It's green, and it moves to the side of the bottle that's nearest to you.
+~
 #2560
 potion effervescent~
 an effervescent potion~
-An effervescent potion is bubbling away here~
+An effervescent potion is bubbling away here.~
 ~
 10 g 0 0 0 ao 0 0 0 0 0 0 0
 16 18 19 20
 2 1000 150 0 0
 E
 potion effervescent~
-   Ahh!  Schwepes Sparkling Soda a refreshing drink.
+   Ahh!  It bubbles, and it tickles your nose.  'Makes you go UP', says the
+label.  It doesn't say what you do after that.
 ~
 #2561
 white milky potion~
@@ -554,6 +709,11 @@ A milky white potion is here.~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
 14 42 -1 -1
 2 750 50 0 0
+E
+white milky potion~
+   It's white, and thick, and it's got a skin on it.  A cat's drawn on the
+bottle.  The cat looks doubtful.
+~
 #2562
 staff black~
 a black staff~
@@ -562,6 +722,11 @@ A black staff is leaning against the wall here.~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
 18 2 2 2
 5 500 50 0 0
+E
+staff black~
+   It's black, and it's got a claw mark on it, from the other side of
+something.
+~
 #2563
 flute golden~
 a golden flute~
@@ -570,6 +735,11 @@ A golden flute has been left here.~
 4 fg 0 0 0 ao 0 0 0 0 0 0 0
 22 1 1 7
 4 150 50 0 0
+E
+flute golden~
+   It's gold, and it plays one tune.  Everybody who hears it says that it's
+THEIR tune.
+~
 A
 3 -5
 #2564
@@ -580,6 +750,11 @@ A small figurine in the shape of a humanoid is standing here.~
 4 g 0 0 0 ao 0 0 0 0 0 0 0
 21 10 10 32
 4 600 65 0 0
+E
+figurine humanoid small~
+   It's as big as your thumb, and it's in the shape of a man, and he's got
+his arms up.  He was looking the other way a moment ago.
+~
 #2565
 belt holster~
 a holstered belt~

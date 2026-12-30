@@ -1,17 +1,32 @@
 #2500
 Near Death Trap Whirlpool - 2529~
-2 g 100
+2 bg 100
 ~
-* Near Death Trap stuns actor
-wait 10 sec
-%send% %actor% You begin to lose consciousness from lack of oxygen.
-wait 2 sec
-%send% %actor% You try to breathe in the putrid water and gag.
-set stunned %actor.hitp% + 2
-%damage% %actor% %stunned%
-wait 2 sec
-%send% %actor% The current lessens and you float to the surface.
-%send% %actor% The Gods must favor you this day.
+* It takes nine tenths of what the player has left, and washes them up.
+wait 4 sec
+%echo% You go around, and around, and you're out of breath.
+wait 3 sec
+%echo% Something lets go of your ankles.  The pool doesn't like the taste of you.
+wait 1 sec
+set target %self.people%
+while %target%
+  set next %target.next_in_room%
+  if %target.is_pc%
+    if %target.level% < 31
+      set hurt %target.hitp%
+      eval hurt %hurt% * 9 / 10
+      %send% %target% You're washed up at the edge of the pool, more dead than alive.
+      %teleport% %target% 2525
+      %force% %target% look
+      if %hurt% > 0
+        %damage% %target% %hurt%
+      end
+    end
+  else
+    %teleport% %target% 2525
+  end
+  set target %next%
+done
 ~
 #2501
 Magic User - 4,7,8,10,14-18,20-34,36-38,40-41,48-49,52-54,56-57,59-60,62,64~
@@ -107,5 +122,300 @@ if %actor%
     dg_cast 'heal' %actor%
   end
 end
+~
+#2504
+Energy field lets you out again - 2592~
+2 bg 100
+~
+wait 6 sec
+%echo% A voice says, 'Is that one of mine?  It hasn't got any HORNS.'
+wait 5 sec
+%echo% The field crackles, and spits you out.
+wait 1 sec
+set target %self.people%
+while %target%
+  set next %target.next_in_room%
+  if %target.is_pc%
+    if %target.level% < 31
+      %teleport% %target% 2590
+      %force% %target% look
+    end
+  else
+    %teleport% %target% 2590
+  end
+  set target %next%
+done
+~
+#2505
+Lost adventurer's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say I've tried north. I've tried all FOUR of the norths.
+  break
+  case 2
+    emote draws a small cross on a map, and looks around, and rubs it out.
+  break
+done
+~
+#2506
+Edgar's small talk~
+0 b 4
+~
+switch %random.3%
+  case 1
+    say Pardon me, can you tell me where to buy cups?
+  break
+  case 2
+    say They said it was next to the bakery. Is this next to the bakery?
+  break
+  case 3
+    emote bows to a shadow, and asks it about cups.
+  break
+done
+~
+#2507
+Parcel mage's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say Mind your back! Parcel!
+  break
+  case 2
+    say It's two hundred and thirteen, with this one.
+  break
+  case 3
+    emote shakes a parcel, and listens to it, and remembers that he isn't supposed to.
+  break
+done
+~
+#2508
+Strick's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote looks at a glass, and it fills itself, and flies off.
+  break
+  case 2
+    say If a lamp burns for ever, then somebody's paying for it. That's all I'll say. I run a BAR.
+  break
+done
+~
+#2509
+Tatorious's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say For you? Half price! Half of WHAT is a very good question.
+  break
+  case 2
+    emote winks at you, and something in your purse goes 'clink'.
+  break
+done
+~
+#2510
+Ezmerelda's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say Eat! You're all bones! I can SEE them, dear, it's a spell.
+  break
+  case 2
+    emote stirs the pot, and the pot stirs back.
+  break
+done
+~
+#2511
+Cook's helper's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote puts a second piece of bread on a tray, and looks to see if anyone has noticed.
+  break
+  case 2
+    say I only take the soup down. I don't READ anything.
+  break
+done
+~
+#2512
+Prisoner's signs~
+0 b 4
+~
+switch %random.3%
+  case 1
+    emote points at you, and then at the wall, and then holds up his fingers. How many?
+  break
+  case 2
+    emote tears off a slip of paper, and writes on it, and hides it in the straw.
+  break
+  case 3
+    emote draws a lamp in the dust, and puts his hand over it, and shakes his head.
+  break
+done
+~
+#2513
+Jailor's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    %echo% The Jailor mumbles, 'I haven't opened ANY of them', and turns over.
+  break
+  case 2
+    %echo% The Jailor snores, and stops, and looks at the mail bag with one eye.
+  break
+done
+~
+#2514
+Kitten's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    emote says 'mew', as loudly as it can, and it isn't very loud.
+  break
+  case 2
+    emote looks at your hood, and then at the door, and then at your hood.
+  break
+done
+~
+#2515
+Bored student's small talk~
+0 b 1
+~
+switch %random.2%
+  case 1
+    emote yawns, and so does everybody else.
+  break
+  case 2
+    emote draws a very small magic missile in the margin. It goes off.
+  break
+done
+~
+#2516
+The talk about the light~
+0 b 5
+~
+switch %random.3%
+  case 1
+    say And so, my friends, we found a light that cannot go out! Yes. Thank you.
+  break
+  case 2
+    say And you'll be asking, WHERE does it come from? Well. Excuse me. My water.
+  break
+  case 3
+    emote drinks some water, for quite a long time, and turns over two pages at once.
+  break
+done
+~
+#2517
+Battle mistress's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say AGAIN! And look where it's GOING, this time!
+  break
+  case 2
+    say Everybody goes down in the end. It isn't the going down that's wrong. It's nobody CATCHING you.
+  break
+done
+~
+#2518
+Tired teacher's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say He only asked them to read the letters. That's all that he did.
+  break
+  case 2
+    emote stirs a second cup of coffee, and puts it in front of the empty chair.
+  break
+done
+~
+#2519
+Label scribe's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote writes 'With the compliments of', and flexes her hand, and writes it again.
+  break
+  case 2
+    say Four hundred and one. Do you know, I had a book to finish.
+  break
+done
+~
+#2520
+Master Scribe's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say WHO invites two hundred and thirty people, and forgets to say WHEN?
+  break
+  case 2
+    emote crosses something out, and moans about the price of candles.
+  break
+done
+~
+#2521
+Enchanter's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say A FOOT! Forty years at the forge, and they want a FOOT!
+  break
+  case 2
+    emote whispers to a sword, and it blushes.
+  break
+done
+~
+#2522
+Alchemist's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say It's got to be CLEAR! So clear that the GHERKINS don't know!
+  break
+  case 2
+    emote drinks something, and looks at the bottle, and says, 'Oh. The blue one.'
+  break
+done
+~
+#2523
+Summoner's small talk~
+0 b 4
+~
+switch %random.2%
+  case 1
+    say Not yet. Not yet. NOT yet. ...There. That's enough. That's ENOUGH.
+  break
+  case 2
+    say I only OPEN it. I don't pull. I've told them that, and they just write it down.
+  break
+done
+~
+#2524
+Charmer's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say You'd like to give me your boots. No? You WOULD, you know.
+  break
+  case 2
+    emote smiles, and you find that you're smiling, too, and stop it.
+  break
+done
 ~
 $~
