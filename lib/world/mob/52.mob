@@ -1,11 +1,14 @@
 #5200
-beholder~
-the mighty beholder~
-You meet a beholder's deadly gaze!
+great eye~
+the Great Eye~
+The Great Eye turns around, all of it, and looks at you!
 ~
-   It has a large central eye that projects an anti-magic ray and ten eye-stalks
-atop the round body which can do anything from charm you to disintegrate you.
-Beholders are not known for their personality.
+   It's as big as a house, and round, and it hangs in the air without a
+sound.  There's one huge eye in the middle, and ten small ones on stalks, and
+each of them can do something else to you.  There's a silver ring around it,
+where a lamp stand had been.  It isn't angry.  It's curious, and it has been
+so since it got out, and it can't look at a thing without breaking it.  It
+looks at you.
 ~
 92202 0 0 0 65552 0 0 0 -870 E
 25 12 -5 5d5+325 4d4+4
@@ -13,15 +16,17 @@ Beholders are not known for their personality.
 8 8 0
 WeaponReduction: 25
 E
+T 5204
 T 5201
 #5201
 lamia beast~
 the lamia~
-A strange lamia stands here waiting for her next meal.
+A strange lamia stands here, waiting for her next meal.
 ~
-   This is a creature with the upper torso of a beautiful woman, but the lower
-body of a four-legged beast.  She licks her lips as she looks at you greedily.
-
+   She's a woman to the waist, and a beast on four legs from there on.  She
+licks her lips as she looks at you greedily.  They'd lived in the hills
+before, and were rather shy.  Then one night the whole city went away, and
+left the door open.
 ~
 588 0 0 0 0 0 0 0 -1000 E
 12 16 2 2d2+144 2d2+2
@@ -35,8 +40,8 @@ mimic chest~
 the mimic~
 A strong chest lies in one corner of the room.
 ~
-   A strong, wooden chest bound with iron straps and a heavy padlock on the
-front.
+   It's a strong wooden chest, bound with iron straps, with a heavy padlock
+on the front.  The padlock is a bit wet.
 ~
 196618 0 0 0 0 0 0 0 10 E
 11 17 3 2d2+132 1d2+1
@@ -45,14 +50,13 @@ front.
 WeaponReduction: 15
 E
 #5203
-mimic boulder skeleton skeletons~
+mimic boulder bed~
 the mimic~
-Two skeletons lie crushed under a large boulder.
+A large boulder lies here, on top of somebody's bed.
 ~
-   This large boulder seems to have been dropped here at some point, since there
-aren't any boulders native to this area.  The two skeletons beneath it are
-simply that, bones...  No rags or anything else appears to be attached to them.
-
+   It seems to have been dropped here at some point, since there aren't any
+boulders in the city.  There's nobody under it.  They'd all got out.  The
+boulder seems to be a bit sorry about that.  Boulders shouldn't.
 ~
 196618 0 0 0 0 0 0 0 -10 E
 14 16 1 2d2+168 2d2+2
@@ -65,8 +69,8 @@ mimic floor~
 the mimic~
 The stone floor of this house has been ripped apart.
 ~
-   What a mess, you wonder to yourself what could have caused this rampant
-destruction.
+   What a mess.  You wonder what could have done it.  You could swear that
+there was more floor over there a second ago, and that it had fewer teeth.
 ~
 196618 0 0 0 0 0 0 0 -140 E
 11 17 3 2d2+132 1d2+1
@@ -79,8 +83,8 @@ mimic pottery shards~
 the mimic~
 Some broken shards of pottery lie strewn about the floor.
 ~
-   The pottery shards appear to have been part of a large vase at one point,
-probably before the city fell.
+   They must have been part of a large vase.  They fit together very well.
+They're doing it right now.
 ~
 196618 0 0 0 0 0 0 0 200 E
 11 17 3 2d2+132 1d2+1
@@ -93,8 +97,9 @@ mimic planks wooden~
 the mimic~
 A few wooden planks lie stacked on a low shelf.
 ~
-   The fact that these planks still rest on this shelf leads you to believe that
-someone has been here before you...
+   They've come through all of this without a scratch, and they're blue.
+You'd nearly believe that they were part of the door, if the door weren't
+somewhere else.  One of the knots blinks.
 ~
 196618 0 0 0 0 0 0 0 0 E
 11 17 3 2d2+132 1d2+1
@@ -105,22 +110,26 @@ E
 #5207
 lizard horned~
 the horned lizard~
-A small horned lizard flicks his tongue and slithers away.
+A small horned lizard flicks his tongue, and slithers away.
 ~
-   A cute little lizard -- that is, if you like reptiles!
+   A cute little lizard -- that is, if you like reptiles!  He's got a ribbon
+around his neck, and he's quite fat.  Somebody feeds him.
 ~
 138 0 0 0 0 0 0 0 300 E
 3 19 8 0d0+30 1d2+0
 30 900
 8 8 0
 E
+T 5203
 #5208
 golem stone~
 the stone golem~
-In the corner you see a large, stone golem faithfully standing watch.
+A large stone golem stands in the corner, faithfully keeping watch.
 ~
-   It is a big chunk of rock that has been magically formed into a giant stone
-creature.  He stands here still guarding the city.
+   It's a big chunk of rock that has been magically formed into a giant.  It
+had been told to watch the horizon, and let nobody in.  It's still doing it.
+Somebody has hung a scarf around its neck, against the wind.  It doesn't feel
+the wind.  It hasn't taken off the scarf.
 ~
 256266 0 0 0 80 0 0 0 800 E
 25 12 -5 5d5+325 4d4+4
@@ -131,11 +140,13 @@ E
 #5209
 lamia beast~
 the lamia~
-A strange lamia stands here waiting for her next meal.
+A lean lamia slinks past here, looking for her next meal.
 ~
-   This is a creature with the upper torso of a beautiful woman, but the lower
-body of a four-legged beast.  She licks her lips as she looks at you greedily.
-
+   She's a woman to the waist, and a beast on four legs from there on.  She
+licks her lips as she looks at you greedily.  They'd lived in the hills
+before, and were rather shy.  Then one night the whole city went away, and
+left the door open.  This one is young, and lean, and has got somebody's
+necklace on.
 ~
 106 0 0 0 64 0 0 0 -500 E
 9 17 4 1d1+90 1d2+1
@@ -143,4 +154,23 @@ body of a four-legged beast.  She licks her lips as she looks at you greedily.
 8 8 2
 E
 T 5201
+#5210
+samira woman sultan daughter~
+Samira~
+A young woman stands in the gate, with a sword in both hands.
+~
+   She's nineteen, and she's covered in soot, and she's got the Sultan's
+eyes.  She's looking over your shoulder into the city.  It's still that
+night, for her.  She's told Hassan to go, and she's told her father to go,
+and she's counting.  Somebody has put a coat around her since then, a fine
+red one, and she hasn't noticed.  She'll talk to you if you SAY something
+about her FATHER, or the GATE, or NEW THALOS.
+~
+516122 0 0 0 0 0 0 0 1000 E
+10 17 4 2d2+120 1d2+1
+0 0
+8 8 2
+E
+T 5202
+T 5205
 $

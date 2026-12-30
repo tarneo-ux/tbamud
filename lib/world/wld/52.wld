@@ -1,962 +1,1361 @@
 #5200
-The Grand Gate Of Thalos~
-   You stand in the archway of a gigantic stone archway.  The two
-steel gates have been forced open and have rusted in place.  A hollow
-gust of wind blows by you into the deserted, and seemingly destroyed,
-city.
+The Lion Gate Of Old Thalos~
+   You stand in the Lion Gate of Old Thalos.  Two steel gates hang from their
+hinges, bent inward, and a stone lion looks down at you from the arch.  There
+used to be two.  Smoke hangs over the city to the west, and doesn't rise and
+doesn't fall.  The desert is to the east.
 ~
 52 0 0 0 0 1
 D1
-The desert sands stretch on for miles and miles.
+Sand, and footprints.  All of them lead away.
 ~
 ~
 0 -1 5044
 D3
-You see devastation everywhere.  Houses lie in ruin and skeletons litter
-the streets.  You see strange beasts stalking the shadows.
+You see Main Street, or what's left of it.  Something moves between the
+houses.
 ~
 ~
 0 -1 5201
+E
+gates gate hinges~
+   They'd held for an hour and nine minutes.  You know that because somebody
+has kept count on the wall, in chalk, one stroke for each minute.  The last
+stroke is only half as long.
+~
+E
+lion lions arch~
+   There's a bit of bread between its paws.  The children used to leave it
+there.  It's still soft.
+~
+E
+strokes chalk wall~
+   Next to the strokes there's a list.  'Lemon Street OUT. Street of Bells
+OUT. Fig Row OUT. Temple' and then nothing.
+~
 S
 #5201
-Main Street~
-   This was once a magnificent street, but now is in total ruin.  The
-streets are barren and windswept and the silence is unending.  To the south
-you see a ruined cottage while north leads into a dark back alley.  Howls
-and screams echo through the deserted city.
+Main Street, Among The Bundles~
+   This was the finest street in the east.  Bundles, chairs and shoes lie all
+over it, where people had let go of them.  There's a dark alley to the north,
+and a small guard house to the south.  Main Street leads west into the city,
+and the Lion Gate is to the east.
 ~
 52 0 0 0 0 1
 D0
-It seems to be a dark alley.
+You see a dark alley.
 ~
 ~
 0 -1 5239
 D1
-The entrance to the city lies this way.
+You see the Lion Gate, and a bit of clean sky.
 ~
 ~
 0 -1 5200
 D2
-A ruined shack lies to the south.
+You see a small guard house.
 ~
 ~
 0 -1 5235
 D3
-Main Street lies this way.
+Main Street goes on this way.
 ~
 ~
 0 -1 5202
+E
+bundles bundle chairs shoes~
+   You pick up a shoe.  It's warm.  You put it down again, just as it was.
+~
+E
+doors door blue~
+   All the doors in this street were blue.  They're lying in it now.
+~
 S
 #5202
-Main Street~
-   This was once a magnificent street, but now is in total ruin.  The
-streets are barren and windswept and the silence is unending.  On one
-side is a collapsed house while on the other is the entrance to a large
-ruined mansion.  Eerie sounds echo within the mansion.  Near the center of
-town you see a large domed building, relatively intact.
+Main Street, Below The Pillars~
+   You can see the big dome of the temple over the roofs from here, with a
+hole in the top.  The city hall is to the south, behind black pillars, and a
+house has been blown to bits to the north.  Main Street leads east to the
+gate, and a garden path begins to the west.
 ~
 52 0 0 0 0 1
 D0
-The remnants of a store lie this way.
+There's a hole in the row of houses, with a front step.
 ~
 ~
 0 -1 5236
 D1
+Main Street goes on this way, to the gate.
 ~
 ~
 0 -1 5201
 D2
-It looks like what used to be the main building in the city.
+You see the city hall.
 ~
 ~
 0 -1 5232
 D3
-A withered garden path lies this way.
+You see a garden with black trees.
 ~
 ~
 0 -1 5203
+E
+dome temple hole~
+   The hole is round, and the edges are bent inward.  It came down from
+above.
+~
+E
+pillars~
+   Somebody has pinned a note to one.  'Halima says LEAVE IT. We've gone to
+the gate.  If you read this, then come after us.  We'll save you a place.'
+~
 S
 #5203
-A Garden Path~
-   A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are bare.
-Vines and ivy snake up the sides of the temple and entangle themselves
-around your feet.  A sudden volley of howls pierces the air.
+A Garden Path, East Of The Temple~
+   A path goes in a circle around the great temple in the middle of the city.
+The trees are black, and the ivy has got as far as your ankles.  The temple
+is to the west, and Main Street is to the east.  The path leads north and
+south.
 ~
 52 0 0 0 0 1
 D0
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5204
 D1
-This is the main street leading to the city's entrance.
+You see Main Street.
 ~
 ~
 0 -1 5202
 D2
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5206
 D3
-Inside the temple, small patches of light shoot through each doorway as
-well as a few holes in the ceiling.
+You see the temple.  Light falls through the roof, in spots.
 ~
 ~
 0 -1 5250
+E
+trees tree fig ivy~
+   They're fig trees.  They stood on every corner in this city.  Every one of
+them is black on the side that faces the temple, and there's a fig on the
+other side, quite ripe.
+~
 S
 #5204
-A Garden Path~
-   A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are bare.
-Vines and ivy snake up the sides of the temple and entangle themselves
-around your feet.
+A Garden Path, North Of The Temple~
+   The garden path goes around the northern side of the temple here.  There's
+a bench, and somebody's left a book on it, face down, to keep the page.  The
+temple is to the south, and a side street leads north.  The path leads east
+and west.
 ~
 52 0 0 0 0 1
 D0
-A side street leads of to the northern half of the city.
+You see a side street with small houses.
 ~
 ~
 0 -1 5211
 D1
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5203
 D2
-Inside the temple, small patches of light shoot through each doorway as
-well as a few holes in the ceiling.
+You see the temple.  Light falls through the roof, in spots.
 ~
 ~
 0 -1 5250
 D3
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5205
+E
+book bench~
+   It's a love story.  There are nine pages to go.  You read them.  They get
+each other.  You put it back, and you hope that somebody has told her.
+~
+E
+trees tree fig ivy~
+   They're fig trees.  They stood on every corner in this city.  Every one of
+them is black on the side that faces the temple, and there's a fig on the
+other side, quite ripe.
+~
 S
 #5205
-A Garden Path~
-   A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are bare.
-Vines and ivy creep up the sides of the temple and entangle themselves
-around your feet.
+A Garden Path, West Of The Temple~
+   The garden path goes around the western side of the temple here, and the
+market begins to the west.  The temple is to the east, and the path leads
+north and south.  A chessboard stands on a wall.
 ~
 52 0 0 0 0 1
 D0
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5204
 D1
-Inside the temple, small patches of light shoot through each doorway as
-well as a few cracks in the ceiling.
+You see the temple.  Light falls through the roof, in spots.
 ~
 ~
 0 -1 5250
 D2
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5206
 D3
-What looks like a market place lies this way.
+You see a market place.  It's very quiet.
 ~
 ~
 0 -1 5207
+E
+chessboard board chess wall~
+   Two old men played here every day.  White had a mate in two, and had seen
+it, and hadn't said.  He was going to let the other one take his move back.
+~
+E
+trees tree fig ivy~
+   They're fig trees.  They stood on every corner in this city.  Every one of
+them is black on the side that faces the temple, and there's a fig on the
+other side, quite ripe.
+~
 S
 #5206
-A Garden Path~
-   A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are bare.
-Vines and ivy creep up the sides of the temple and entangle themselves
-around your feet.
+A Garden Path, South Of The Temple~
+   The garden path goes around the southern side of the temple here.  A swing
+hangs from a black tree, and it's stopped at the top.  The temple is to the
+north, and a side street leads south.  The path leads east and west.
 ~
 52 0 0 0 0 1
 D0
-Inside the temple, small patches of light shoot through each doorway as
-well as a few cracks in the ceiling.
+You see the temple.  Light falls through the roof, in spots.
 ~
 ~
 0 -1 5250
 D1
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5203
 D2
-A small side street leads to the southern half of the city.
+You see a side street with bigger houses.
 ~
 ~
 0 -1 5212
 D3
-The garden path continues around the building.
+The garden path goes on around the temple.
 ~
 ~
 0 -1 5205
+E
+swing~
+   It stands out in the air, as if there were somebody on it who had just
+seen something.  You take hold of it, and bring it down gently.  When you
+look back it's up there again.
+~
+E
+trees tree fig ivy~
+   They're fig trees.  They stood on every corner in this city.  Every one of
+them is black on the side that faces the temple, and there's a fig on the
+other side, quite ripe.
+~
 S
 #5207
-The Market Place~
-   You stand in the middle of a large square lined on each side with
-baskets, carts, and stands of all shapes and sizes.  Abandoned, these
-little shops still contain some of their goods once sold to a demanding
-public.
+The Old Market~
+   This is the middle of the market.  You know it.  It's the same market as
+the one in New Thalos, stall for stall, and there's nobody in it.  There's
+jewellery on the ground to the north, and a cart of fruit to the south.  The
+garden is to the east, and the market goes on to the west.
 ~
 52 0 0 0 0 1
 D0
-A small table has been toppled over, spilling fine jewellery and gems
-onto the ground.
+You see a table on its side, and something that glitters.
 ~
 ~
 0 -1 5225
 D1
-A small garden path encircles a large domed temple in the center of the
-city.
+You see the garden around the temple.
 ~
 ~
 0 -1 5205
 D2
-Rotted remains of fruits and vegetables lie strewn about.
+You see a big cart.  Flies live there.
 ~
 ~
 0 -1 5220
 D3
-The market place continues.
+The market goes on this way.
 ~
 ~
 0 -1 5208
+E
+market stalls stall~
+   They'd built it again from memory, over there, all of them together.
+They've even put the pothole in the same place.
+~
+E
+fountain statue~
+   There's no fountain here, and no statue.  There's only a round, clean spot
+in the middle, where people had stood close together, and looked up.
+~
 S
 #5208
-The Market Place~
-   You stand at the end of the market square.  Stands and carts line
-each side, filled with remnants of fine foods and exquisite goods.
+The End Of The Old Market~
+   The market ends here.  Every stand still has its awning up, and its scales
+out, and a small sign with the price.  You catch yourself feeling for your
+purse.  The tapestries are to the north, the meat stand is to the south, and
+the middle of the market is to the east.
 ~
 52 0 0 0 0 1
 D0
-Tattered carpets and ruined bales of silk sit idly by a run down stand.
+You see heaps of cloth beside a stand.
 ~
 ~
 0 -1 5222
 D1
-The center of the market lies this way.
+You see the middle of the market.
 ~
 ~
 0 -1 5207
 D2
-From the massive stench, this must have been a meat and poultry stand.
-It lies totally bare.
+You see hooks, and you smell what used to be on them.
 ~
 ~
 0 -1 5217
+E
+scales sign price prices awning~
+   'FIGS, as many as you can carry: 1.' It's a different price from the one
+in New Thalos.  It's a nicer one.
+~
 S
 #5209
-A Side Street~
-   This small side street leads east and west into back alleys while
-to the south you see the temple.  The incessant howling tears at your
-mind.
+A Side Street, By The Barricade~
+   Somebody made a stand in this street.  There's a cart across it, and a
+table on the cart, and a bed on the table.  Alleys lead east and west, and
+the street goes on to the south, towards the temple.  Something howls, and
+something else answers.
 ~
 52 0 0 0 0 1
 D1
+You see an alley full of steam.
 ~
 ~
 0 -1 5243
 D2
+The street goes on this way.
 ~
 ~
 0 -1 5210
 D3
+You see an alley.
 ~
 ~
 0 -1 5228
+E
+cart table bed~
+   One man held this for an hour, so that the carts could get out behind him.
+There are small, tidy footprints behind the bed, in one place, turning this
+way and that.  He must have been very quick.  They walk away at the end, on
+their own feet.
+~
 S
 #5210
-A Side Street~
-   You are in the common section of the city.  Ruined buildings made of
-clay and stone is all the view has to offer.  Most of these homes are
-nothing but piles of rubble, but some look almost safe enough to venture
-into.
-   The street continues north and south and buildings line the street.
+Lemon Street~
+   Small houses of clay and stone stood along this street, wall to wall, so
+that you could hear what your neighbor had for dinner.  Most of them are
+rubble.  There's a doorway to the east and a clay house to the west.  The
+street leads north and south.
 ~
 52 0 0 0 0 1
 D0
+You see something piled across the street.
 ~
 ~
 0 -1 5209
 D1
-A small doorway leads into a partially collapsed house.
+You see a small doorway.  The house behind it is nearly whole.
 ~
 ~
 1 -1 5244
 D2
+The street goes on this way, towards the temple.
 ~
 ~
 0 -1 5211
 D3
-A small clay dwelling sits here.
+You see a small clay house.
 ~
 ~
 0 -1 5226
+E
+sign street rubble~
+   A tile with a lemon on it is stuck to a bit of wall.  'LEMON STREET.'
+You've seen that name before, on a brick, under another city.
+~
 S
 #5211
-A Side Street~
-   This small side street leads away from the garden path to the south.
-Around you stand large piles or rubble where the houses of commoners
-used to be.  A lone howl makes you worry greatly about your safety here.
+The Street Of Bells~
+   You can hear the wind play on something in the rubble here, one note, very
+soft.  There's a tall house to the east, and a stone one with a straw roof to
+the west.  The street leads north, and the garden is to the south.
 ~
 52 0 0 0 0 1
 D0
+The street goes on this way.
 ~
 ~
 0 -1 5210
 D1
-An unusually tall dwelling stands looming over you.
+You see a tall house.  It leans.
 ~
 ~
 0 -1 5237
 D2
-A garden path circles around the temple.
+You see the garden around the temple.
 ~
 ~
 0 -1 5204
 D3
-Here lies a small stone house with a thatched roof.
+You see a stone house.  Its roof has come down to have a look.
 ~
 ~
 0 -1 5227
+E
+note rubble bell bells~
+   It's a small bell.  There was one on every house here.  'THE STREET OF
+BELLS', says a tile.  They'd rung them all, that night, until there wasn't
+anybody left to ring.
+~
 S
 #5212
-A Side Street~
-   This small side street leads south away from the temple into the
-business section of town.  The destruction that leveled this city was not
-biased; these important looking buildings have been almost totally
-destroyed.  There is a hole in the wall of a very large structure to the
-east.
+Gold Street~
+   The rich people lived on this side of the temple, and it didn't help.  The
+smithy is to the west, and there's a hole in the wall of the city hall to the
+east.  The street goes on to the south, and the garden is to the north.
 ~
 52 0 0 0 0 1
 D0
-A small garden path encircles the temple.
+You see the garden around the temple.
 ~
 ~
 0 -1 5206
 D1
-This possibly could be the city hall.
+You see a hole, and the city hall behind it.
 ~
 ~
 0 -1 5232
 D2
+The street goes on this way.
 ~
 ~
 0 -1 5213
 D3
-Inside the building you see long pieces of metal, an oven, and some
-anvils.
+You see an oven, and some anvils.
 ~
 ~
 0 -1 5221
+E
+hole wall~
+   It's as round as a coin, and the edges have run like wax.  Something
+looked at this wall.  That's all that it did.  It looked.
+~
 S
 #5213
-A Side Street~
-   This small side street is lined with the remains of once great
-buildings.  To the west is a dark, foreboding structure while to the
-east lies the entrance to a small tavern.  The street continues north
-and south.
+Gold Street, By The Tavern~
+   The dark building to the west was the guild house, and the cheerful heap
+to the east was a tavern.  Bits of colored paper lie in the street between
+them.  It leads north and south.
 ~
 52 0 0 0 0 1
 D0
+The street goes on this way.
 ~
 ~
 0 -1 5212
 D1
-From the looks of it, this was once a two story abode.  The entire second
-floor has collapsed leaving a very little part of the bar still free
-from debris.
+You see half of a tavern.
 ~
 ~
 0 -1 5230
 D2
+The street goes on to its end.
 ~
 ~
 0 -1 5214
 D3
-This seems to be the only guild house in the entire city.  Its dark nature
-makes you wonder about its origins.
+You see the guild house.
 ~
 ~
 0 -1 5219
+E
+paper bits~
+   It was the harvest feast.  They'd been dancing.  It's the same paper as in
+the dance hall over there, only this has come down.
+~
 S
 #5214
-A Side Street~
-   You are at the end of a long street leading to the center of the city.
-A long dark alley runs east and west.
+The End Of Gold Street~
+   The street ends here at a long, dark alley.  A clean square on the wall
+shows where a mirror used to hang.  There's a shop to the east that you'd
+take for rubble, the alley leads west, and the street goes back to the north.
 ~
 52 0 0 0 0 1
 D0
+You see the street.
 ~
 ~
 0 -1 5213
 D1
+You see a heap of rubble, with a door bell.
 ~
 ~
 0 -1 5229
 D3
+You see a dark alley.
 ~
 ~
 0 -1 5218
+E
+wall square mirror~
+   They had taken all the mirrors down, on the last day.  A paper is still
+stuck to the wall.  'IT CAN SEE YOU IF YOU CAN SEE IT. Cover your windows.
+By order.'  Then they'd had just enough time to laugh about it.
+~
 S
 #5215
-Under A Ruined Watchtower~
-   You stand at the base of a tall watchtower built to protect the city
-from invaders.  From the looks of things, it did not do a good job.
+Under The South-West Watchtower~
+   You're at the bottom of a tall watchtower, and it's in one piece.  It'd
+been built to keep out an army, and no army came.  Alleys lead north and
+east, and a stair goes up.
 ~
 52 0 0 0 0 1
 D0
+You see an alley.  Hold your nose.
 ~
 ~
 0 -1 5216
 D1
+You see an alley.
 ~
 ~
 0 -1 5218
 D4
+You see the stair.  It's sound.
 ~
 ~
 0 -1 5247
+E
+tower stair watchtower~
+   'KEEP YOUR EYES ON THE HORIZON', it says over the door.  They had.  All of
+them.  It came from above.
+~
 S
 #5216
-A Back Alley~
-   This alley leads to the rear of what used to be a meat stand.  You wince
-at the stench.  South is one of the city watchtowers.
+The Alley Of The Cats~
+   This alley goes behind the meat stand, and your nose wants to go back.
+The stand is to the north, and one of the watchtowers is to the south.
 ~
 52 0 0 0 0 1
 D0
-You see the back-side of the market place meat stand.
+You see the back of the meat stand.
 ~
 ~
 0 -1 5217
 D2
-A tall watchtower stands a silent vigil over the city.
+You see a tall watchtower.
 ~
 ~
 0 -1 5215
+E
+alley bowls cats bowl~
+   There's a row of little bowls along the wall, for the cats.  'With love
+from the butcher', it says on them.  You'd never have thought it of him.
+~
 S
 #5217
-The Meat Stand~
-   A large stand has been set up here with metal hooks and wooden racks
-in the background.  Hanging on the hooks are very small scraps of meat
-and other game.  This stand is relatively empty, and a sudden burst of
-howling and screaming makes you realize why this is so.
+The Old Meat Stand~
+   This was the butcher's stand.  The hooks are here, and the block, and a
+few scraps that nobody would want.  Something has been at them, and it's
+howling now, not far enough away.  The market is to the north, the fruit cart
+is to the east, and an alley is to the south.
 ~
 52 0 0 0 0 1
 D0
-The market place lies this way.
+You see the market.
 ~
 ~
 0 -1 5208
 D1
-This is a cart full of rotted vegetables and fruits.
+You see a big cart.  Flies live there.
 ~
 ~
 0 -1 5220
 D2
+You see an alley.
 ~
 ~
 0 -1 5216
+E
+block hooks scraps~
+   There's a line of cuts in the block, very neat, and then one that goes
+right through.  A cleaver's shape is missing from the wall.  He'd thrown it
+at something.  He had gone after it to get it back.
+~
 S
 #5218
-A Back Alley~
-   A narrow alley leads east to a wider street and west to one of
-the city watchtowers.
+The Alley Of Handprints~
+   This alley is so narrow that you could touch both walls, and somebody has:
+there's a line of small sooty handprints on each side, low down.  The street
+is to the east, and a watchtower is to the west.
 ~
 52 0 0 0 0 1
 D1
-A small side street greets you.
+You see a street.
 ~
 ~
 0 -1 5214
 D3
-A tall watchtower stands a silent vigil over the city.
+You see a tall watchtower.
 ~
 ~
 0 -1 5215
+E
+handprints prints walls hands~
+   They'd gone along here in the dark, a whole class of them, in a row.  At
+the end there's one big print, up high.  That'd be the teacher.
+~
 S
 #5219
-The Guild House~
-   You are standing in what once was this city's ONLY guild house.
-Tables and chairs have been smashed and broken weapons lie strewn about
-the floor as if some massive battle had taken place here.  Draped along
-the back wall is a tattered, jet-black banner with the symbol of the
-Darkside set upon it.
+The Old Guild House~
+   This was the only guild house in the city.  Mages, thieves, warriors and
+priests all had to share it, and they'd never agreed on anything, not even on
+the curtains.  The tables have been pushed against the door from the inside,
+all together.  The street is to the east.
 ~
 52 8 0 0 0 1
 D1
-A small side street runs past the building.
+You see the street.
 ~
 ~
 0 -1 5213
+E
+tables door curtains~
+   They'd held it for a while.  There are four sorts of scorch marks on the
+wall, and they're all pointing the same way.  They'd got on very well, in the
+end.
+~
+E
+banner list~
+   A black banner hangs at the back.  Each guild has sewn its own sign on it,
+and crossed out the other three.  Somebody has undone all of the crossings
+out.
+~
 S
 #5220
-The Produce Stand~
-   A large cart sits here carrying rotted fruit and vegetables.  Flies
-swarm all about what seems to be the last remaining bits of food left
-in the city.
+The Old Fruit Cart~
+   A big cart of fruit stands here by the place where a fountain ought to be.
+The fruit has gone, and the flies haven't.  The market is to the north, and
+the meat stand is to the west.
 ~
 52 0 0 0 0 1
 D0
-The market place is deserted.
+You see the market.
 ~
 ~
 0 -1 5207
 D3
-A strong stench emanates from the meat stand next to you.
+You see a stand with hooks.
 ~
 ~
 0 -1 5217
+E
+cart fruit flies bowl~
+   There's a stool behind the cart, and a second one, with a cushion.  A
+sheet of music is pinned to the awning.  'For Leila, to sing while I sell.'
+There's a wooden bowl for the coins.  There's a clean ring beside it, where
+another bowl just like it had stood.
+~
 S
 #5221
-The Smithy~
-   In here you find tools and anvils used to make various weapons
-and items.  The walls have been stripped clean and only a few incomplete
-pieces of armor and weaponry are left.
+The Old Smithy~
+   There are three anvils in this smithy, and the walls have been stripped
+bare.  They'd given away every blade that they had, on the last evening, and
+nobody wrote it down.  The oven's still warm.  The street is to the east.
 ~
 52 8 0 0 0 1
 D1
-A small side street runs past the building.
+You see the street.
 ~
 ~
 0 -1 5212
+E
+anvils anvil oven~
+   A mold for a breastplate lies here.  It's thin.  There's a new line
+scratched all around it, a finger's breadth further out, and a word:
+'THICKER.' You've met the man who wrote that.
+~
+E
+walls wall hooks~
+   There's a name under each hook, in chalk.  The third one says 'Samira'.
+It's a long hook, for a long sword.
+~
 S
 #5222
 The Tapestry Stand~
-   Tattered and torn tapestries and rugs lie heaped in piles.  Fancy
-robes and various articles of clothing are now just rags.  You stare at
-the strange piles for a long time until a piercing howl makes you
-think these might be beds.
+   Carpets and robes lie about here in heaps, all torn.  The heaps have a
+hollow in the middle, and they're warm.  You think of beds, and then you
+think of whose.  The jewellery stand is to the east, an alley is to the
+north, and the market is to the south.
 ~
 52 0 0 0 0 1
 D0
+You see an alley.
 ~
 ~
 0 -1 5223
 D1
-A fine jewellery stand lies in ruin next to you.
+You see a table on its side.
 ~
 ~
 0 -1 5225
 D2
-The market place is deserted.
+You see the market.
 ~
 ~
 0 -1 5208
+E
+robes heaps carpets hollow~
+   They're full of short, yellow hairs.
+~
+E
+table coat pins~
+   There's a tailor's table under all of it, with a half finished coat,
+brown, and only one sleeve.  The other sleeve isn't here.  The chalk on the
+lining says 'Ahkeem!  Smaller stitches!  Your loving Master.'
+~
 S
 #5223
-A Back Alley~
-   A narrow alley leads north to one of the city watchtowers while
-to the south there lies a market stand full of torn clothes and rugs.
+The Alley Of Washing~
+   Clothes lines run across this alley, and the washing's still on them.
+It's dry by now.  There's a watchtower to the north and a stand full of rags
+to the south.
 ~
 52 0 0 0 0 1
 D0
-A tall watchtower stands a silent vigil over the city.
+You see a tall watchtower.
 ~
 ~
 0 -1 5224
 D2
+You see heaps of cloth.
 ~
 ~
 0 -1 5222
+E
+washing clothes lines~
+   There's one of everything in four sizes.  You feel as if you had met them.
+~
 S
 #5224
-Under The Watchtower~
-   You stand under one of the city watchtowers built to protect
-the city from invaders.  Obviously, it failed.
+Under The North-West Watchtower~
+   One of the four watchtowers stands here, and the guard's supper is on the
+bottom step, with a bite out of it.  There's an alley to the east and another
+one to the south, and a stair goes up.
 ~
 52 0 0 0 0 1
 D1
+You see an alley.
 ~
 ~
 0 -1 5228
 D2
+You see an alley with washing in it.
 ~
 ~
 0 -1 5223
 D4
-Above you looms a tall watchtower.
+You see the stair.  It's sound.
 ~
 ~
 0 -1 5246
+E
+supper step bite stair~
+   It's bread and lentils.  He'd put it down to have a look at something.
+He'd left the spoon in it, so as to come right back.
+~
 S
 #5225
 The Jewellery Stand~
-   A table has been tipped over, spilling fine jewellery and gems
-across the market place.  Most of these trinkets are battered and
-tarnished and few would have any value anymore.
+   A table has been tipped over here, and rings and chains lie all over the
+ground, and nobody's come for them.  They'd walked straight across them.  The
+market is to the south, and the tapestry stand is to the west.
 ~
 52 0 0 0 0 1
 D2
-The market place is deserted.
+You see the market.
 ~
 ~
 0 -1 5207
 D3
-Next to you is a stand full of ruined clothes and rugs.
+You see heaps of cloth.
 ~
 ~
 0 -1 5222
+E
+rings chains table jewellery~
+   You could pick up a fortune.  It's all bent, though, and there's a small
+shoe print on every piece.  One ring's box is here.  The ring isn't.  'Will
+you' it says inside the lid.  You hope that he'd asked.
+~
 S
 #5226
-A Ruined Clay Dwelling~
-   This was once a very plain house with nothing more than a few chairs
-and a bed.  A cold fireplace suggests that the city has been abandoned
-for quite a while.  Almost nothing remains of this humble abode.
+The House With Six Plates~
+   This was a very plain house, with one room, a bed and a stove.  The table
+has been set.  The street is to the east.
 ~
 52 8 0 0 0 1
 D1
-Outside is a small side street.
+You see Lemon Street.
 ~
 ~
 0 -1 5210
+E
+table plates bed stove~
+   There are six plates.  There's a tomato on each, cut in half, and the
+salt's out.  You count them again.  In New Thalos a woman puts six plates in
+a row, every night, and takes four of them away.
+~
+E
+wall drawing~
+   Somebody has drawn four stick people on the wall, holding hands with two
+bigger ones.  They've all got tomatoes.
+~
 S
 #5227
-A Collapsed Stone Dwelling~
-   This small house has completely collapsed upon itself leaving piles
-of debris here and there.  A few rafters still stand with thatched straw
-hanging down and a hot wind gusts through the hollow dwelling.
+The Baker's House~
+   The roof of this little stone house has come down, and the straw hangs
+from the beams like hair.  The wind goes in at one side and out at the other.
+The street is to the east.
 ~
 52 0 0 0 0 1
 D1
-A small side street runs past the house.
+You see the Street of Bells.
 ~
 ~
 0 -1 5211
+E
+beams straw roof~
+   There's a bird's nest up there, with a bird on it.  She's been sitting on
+four eggs since the week before the light.  She looks at you.  She isn't
+going anywhere.
+~
+E
+oven peel stones~
+   There's a big baker's oven under the stones.  The door's open.  The loaves
+are black.  One batch, once, and he'd run.  You know a man who would give his
+rolling pin for one of these.
+~
 S
 #5228
-A Back Alley~
-   A narrow alley leads west to one of the city watchtowers and east to
-a small side street.
+The Alley Of Books~
+   Somebody had thrown everything out of a window here, so as to be able to
+choose.  There's a watchtower to the west, and the street is to the east.
 ~
 52 0 0 0 0 1
 D1
+You see a street, with something piled across it.
 ~
 ~
 0 -1 5209
 D3
+You see a tall watchtower.
 ~
 ~
 0 -1 5224
+E
+window things~
+   It's mostly books.  There's an empty spot in the middle of them, where
+somebody had stood, and turned around, and held them up one after the other.
+'Idris!'  somebody had called.  'IDRIS! Come ON!' You don't know how you know
+that.
+~
 S
 #5229
-An Abandoned Shop~
-   From the outside this place looks like an ordinary pile of rubble,
-but inside these cramped quarters you discover what used to be a shop
-filled with armor, weapons, and various other goods.  A small sign
-flutters in the wind.
+The Mender's Shop~
+   It looks like a heap of rubble from outside, and it's very nearly one from
+inside.  It was a mender's shop.  Shelves go up to the roof with cups and
+clocks and swords on them, and every one of them has a ticket.  The street is
+to the west.
 ~
 52 8 0 0 0 1
 D3
-A small side street runs past the shop.
+You see the street.
 ~
 ~
 0 -1 5214
+E
+shelves tickets ticket cups clocks~
+   'READY SATURDAY', they say.  It's all been mended.  You turn a cup around,
+and you can't find the crack, only a line of gold as thin as a hair.  He'd
+made it nicer than it was before it broke.
+~
+E
+sign~
+   A small sign flutters in the wind.  'NOTHING IS TOO BROKEN.'
+~
 S
 #5230
 The Tavern Of The Sun~
-   A glorious place in its prime, this tavern now lies in ruin; tables
-and chairs are broken scattered, bottles and glasses shattered, and
-a small performance stage crushed.  Musical instruments and personal
-belongings lie under the rubble, but the people they once belonged to are
-not with them.  Looking up you see that the entire second floor and roof
-has fallen in, leaving a gaping hole above.
+   The Tavern of the Sun has lost its roof, and the upper floor is down here
+with the lower one.  There's a stage, with nobody on it.  A big, long hole in
+the floor shows where the bar had been.  It's gone.  Somebody has taken it
+with him.  The street is to the west.
 ~
 52 0 0 0 0 1
 D3
-A small side street runs past the tavern.
+You see the street.
 ~
 ~
 0 -1 5213
+E
+stage music instruments~
+   Four music stands are here.  The song on them is quite good, and you've
+never heard it.  It'd have been their second hit.  'LOKETTES. Play this ONE
+TIME ONLY', it says at the top.  'Then something new!'
+~
+E
+hole floor bar tunnel~
+   You look down it.  There's a cellar, and a tunnel that goes east, with a
+smell of brandy.  It's fallen in, further on.  Two thousand people went
+through there, on hands and knees.  'NO CREDIT', it says over the entrance.
+That has been crossed out.
+~
 S
 #5231
 The South Wing Of The City Hall~
-   You stand in a large room attached to this end of the hallway which
-leads back north to the reception area.  Pedestals and columns have fallen
-and most of the valuable items have been taken, leaving worthless debris.
-A few chairs have survived, as well as a large curved desk.  To the east
-is a vine-covered archway leading out into a private courtyard.
+   This was where you waited, in the city hall.  Some chairs are still in a
+row, and there's a big curved desk with a stack of numbers on it.  The hall
+goes back to the north, and an arch leads east into a courtyard.
 ~
 52 8 0 0 0 1
 D0
-The long hallway leads back to the main reception area of the city hall.
+You see the entrance hall.
 ~
 ~
 0 -1 5232
 D1
+You see a courtyard behind an arch.
 ~
 ~
 0 -1 5234
+E
+numbers chairs stack~
+   You take one.  It's 4,001.
+~
+E
+letter desk papers~
+   There's a letter on the desk.  The stamp is an eye, wide open.  'To the
+Mayor of Thalos.  Something of ours has got out.  It has a great many eyes,
+and it is curious.  If you should see it, do not look at it.  We will send
+somebody.  We only want it back.  The HIGH TOWER OF MAGIC.' It's dated a week
+too late.  You've seen that stamp before, on the lamps.  There, the eye was
+shut.
+~
 S
 #5232
 The City Hall~
-   This is the main reception area of Thalos' city hall.  The walls have
-been charred and scored massively and debris is spread from wall to wall.
-A large gaping hole in the west wall allows you to see out to one of
-the city's side streets.  Obviously no one will be seeing you through today.
-Hallways lead south and east.
+   This is the entrance hall of the city hall.  The walls are black, and
+there's a big round hole to the west that wasn't on the plans.  You won't be
+seen by anybody today.  The halls lead east and south, and Main Street is to
+the north.
 ~
 52 8 0 0 0 1
 D0
-Main street runs past the city hall.
+You see Main Street.
 ~
 ~
 0 -1 5202
 D1
-A hallway leads to the east wing of the city hall.
+You see an office.
 ~
 ~
 0 -1 5233
 D2
-A hallway leads to the south wing of the city hall.
+You see the waiting room.
 ~
 ~
 0 -1 5231
 D3
+You see a street, through the hole.
 ~
 ~
 0 -1 5212
+E
+walls wall shapes~
+   You can see shapes on the wall, where people had stood in front of it when
+the light hit.  They're pale, and they're running.  They'd got away.  You can
+tell by the last one: only a heel.
+~
 S
 #5233
-The East Wing Of The City Hall~
-   Here lies the remnants of a fancy office, possibly the mayor's.  A few
-withered plants and broken pieces of furniture make this place anything
-but fancy, though.  The only thing remaining intact here is a large
-glass cabinet.  A long hallway leads west back to the reception area and
-an ivy-covered archway leads south into a private courtyard.
+The Office Of The Missing~
+   This was a fine office, and it had a carpet, and plants.  Only a big glass
+cabinet has come through without a scratch.  The entrance hall is to the
+west, and an arch leads south into a courtyard.
 ~
 52 8 0 0 0 1
 D2
+You see a courtyard behind an arch.
 ~
 ~
 0 -1 5234
 D3
+You see the entrance hall.
 ~
 ~
 0 -1 5232
+E
+plants plant carpet~
+   The plants are dead.  You hadn't thought that you'd ever be glad to see a
+dead plant.
+~
+E
+list hook book wall papers~
+   A long list hangs on a hook.  'OLD THALOS, MISSING PERSONS.' In New Thalos
+there's only the hook.  Nura had written it, and there are more names than
+you can read.  A few of them have been ticked, by a very young hand, and
+beside each tick it says 'I found her' or 'I found him' and 'I told them'.
+The last one on the list is 'Samira'. There isn't a tick.
+~
 S
 #5234
-The Private Gardens And Courtyard Of Thalos~
-   What a shame that this mass destruction also touched this once
-beautiful place.  The temple's garden path has nothing on this garden.
-Flowers and trees have been smashed into the ground and lawn benches
-thrown through walls.  A large marble fountain in the center of the
-courtyard still stands, though, defying any attempts to destroy its
-beauty.  Above stands the remnants of one of the watchtowers.  Archways
-north and west lead back into the city hall.
+The Courtyard Of The City Hall~
+   This courtyard must have been very beautiful.  The benches have been
+thrown through the windows, and the flowers have been stamped flat, but the
+marble fountain in the middle still stands.  The arches lead north and west
+into the city hall.
 ~
 52 0 0 0 0 1
 D0
+You see an office.
 ~
 ~
 0 -1 5233
 D3
+You see the waiting room.
 ~
 ~
 0 -1 5231
+E
+flowers flower~
+   One of them has stood up again.  It's a small, plain, yellow one.  It's
+got four leaves, and there's a fifth one coming.
+~
+E
+benches windows~
+   'PLEASE STAY OFF THE GRASS', says a bench.  It's sticking out of the
+second floor.
+~
 S
 #5235
-A Small Guard House~
-   This was once the barracks for Thalos' Cityguards.  Now just an empty
-shell, this small shack still stands guarding the entrance both to the
-city and to the city hall.
+The Guard House By The Lion Gate~
+   The guards of the city lived in this small house beside the gate.  The
+beds have been made, and the racks are empty.  Main Street is to the north.
 ~
 52 8 0 0 0 1
 D0
-Main street runs by this building.
+You see Main Street.
 ~
 ~
 0 -1 5201
+E
+beds racks roster paper~
+   There's a roster on the wall.  'LION GATE, NIGHT: Karim.  Yusuf.  Hassan.'
+Hassan's name has been struck out, and somebody has written over it, in a
+quick, round hand: 'Too good to waste.  Sent him off with the children.  He's
+furious.  I'll take his turn.  S.' You know who Hassan is.  He's got a bigger
+hat now.
+~
+E
+floor boots~
+   There are two pairs of boots under the beds.  The third pair has gone.
+~
 S
 #5236
-A Collapsed Home~
-   All that's left of this house is a few scattered piles of rubble
-and a very large blast crater.  Obviously someone or something important
-was once housed here.  A shrieking howl chills your blood.
+The House Without A Door~
+   There was a house here, and now there's a crater.  The front step is left,
+and it's been swept.  There's a frame standing on it, and no door in the
+frame.  The door has gone.  Somebody has come back for it.  Main Street is to
+the south.
 ~
 52 0 0 0 0 1
 D2
-Main street runs past this ruined home.
+You see Main Street.
 ~
 ~
 0 -1 5202
+E
+frame step door~
+   The hinges have been unscrewed, one at a time, by somebody who'd got all
+the time in the world, or who was crying.  You've seen the door.  It stands
+in the middle of a treasure room, and leads nowhere.
+~
+E
+crater rubble~
+   There's a kitchen chair down there, with four good legs.  There's a cup.
+'BEST FATHER IN MAIN STREET', it says.  He'd been a carpenter.  They only
+made him Sultan because he was the one who had stopped to count the children.
+~
 S
 #5237
-A Tall Dwelling~
-   This seems to be the tallest structure remaining in the city.  At
-one time this could have been an inn of some sort, but now it is just
-a mess.  The back wall as been completely knocked down revealing an
-entrance into another building through yet another collapsed wall.
-Between the two buildings are a few blast craters and boulders.  An old
-set of wooden steps leads up to a creaking second floor.
+The Old School~
+   This is the tallest house that's left in the city.  It was a school, and
+there's an alphabet around the wall, as far as M. The back wall is down, and
+you can go through it into another house to the east.  Wooden steps lead up
+to a second floor that you wouldn't like to stand on.  The street is to the
+west.
 ~
 52 8 0 0 0 1
 D1
+You see the inside of a small shop, through a hole.
 ~
 ~
 0 -1 5238
 D3
-A small side street winds past the dwelling.
+You see the Street of Bells.
 ~
 ~
 0 -1 5211
 D4
-The stairs and even the entire second floor itself looks very unsafe
-for travel.  Gusts of wind make them creak and shudder.
+The steps creak, and so does the floor above them.  There's a sign on the
+rail.
 ~
 ~
 0 -1 5245
+E
+sign rail warning~
+   'DANGER! The floor upstairs WILL BREAK. This means YOU. Being light has
+NOT helped anybody.  If you've got to, then be in good health.'  Someone has
+added, 'There are only desks.'
+~
+E
+alphabet wall~
+   'A is for ALMOND. B is for BELL.' L is for LION. There's a hole where N
+ought to be.
+~
+E
+steps stairs~
+   A line of coats hangs beside them, on small hooks.  All of the hooks have
+a name, and all of the coats are gone.  They'd had time for that.  It was a
+very good teacher.
+~
 S
 #5238
-A Small Shack~
-   This cramped dwelling could not have housed more than one person.  Now
-with the back wall missing, it could hold many more.  Looking around you
-find broken shelves and workbenches with various vials and pouches spilling
-contents all across the floor.  This was possibly the magic shop of the
-city.  The doorway to the east is blocked, making the only exit back west.
+The Old Magic Shop~
+   This was a magic shop, and there was just room for one person and a cat.
+The shelves have come down, and everything has run together on the floor, and
+it bubbles now and then.  The door is blocked, and you can only get out to
+the west, through the wall.
 ~
 52 8 0 0 0 1
 D3
+You see the inside of a tall house, through a hole.
 ~
 ~
 0 -1 5237
+E
+floor vials pouches shelves~
+   You wouldn't step in the green bit.  The green bit agrees.
+~
+E
+cat paws prints~
+   Small paw prints go through all of it, and out by the hole.  They start
+off black.  Then they're blue.  By the end there's only every second one.
+~
 S
 #5239
-A Back Alley~
-   A narrow back alley goes south to main street and north towards
-a watchtower.  A mass of howls catches you of guard.
+The Alley Of Nine Squares~
+   This alley runs between the backs of two houses, and somebody has chalked
+a game on the ground here.  Main Street is to the south, and there's a
+watchtower further to the north.
 ~
 52 0 0 0 0 1
 D0
+The alley goes on this way.
 ~
 ~
 0 -1 5240
 D2
-Main street runs past here.
+You see Main Street.
 ~
 ~
 0 -1 5201
+E
+game chalk ground~
+   It's nine squares, for hopping.  There's a stone on the seventh.  It's
+somebody's turn.
+~
 S
 #5240
-A Back Alley~
-   A narrow back alley leads north to one of the city watchtowers
-and south towards main street.  To the west is a doorway to a small
-house blocked by debris.
+The Prophet's Corner~
+   A box stands on the corner here, for somebody to stand on.  The alley
+leads south to Main Street, and north to one of the watchtowers.  A house to
+the west has been filled up with its own roof.
 ~
 52 0 0 0 0 1
 D0
-A tall watchtower stands a silent vigil over the city.
+You see a tall watchtower.
 ~
 ~
 0 -1 5241
 D2
+The alley goes on this way.
 ~
 ~
 0 -1 5239
+E
+box~
+   'THE END IS NEAR', it says on the front.  He'd stood here every day for
+thirty years.  On the last evening he'd got tired of it, and gone home early.
+~
+E
+house roof~
+   You can't get in from this side.
+~
 S
 #5241
-Under A Watchtower~
-   You stand under a tall watchtower.  Narrow back alleys lead west and
-south and a very weak looking ladder leads up into the tower.  Above you,
-you hear the screams of tens of starving lamias!  Beware!
+Under The North-East Watchtower~
+   One of the watchtowers stands here.  A ladder goes up into it, and it's in
+a bad way.  Something is screaming up there, or down here, or both.  Alleys
+lead west and south.
 ~
 52 0 0 0 0 1
 D2
+You see an alley with a box in it.
 ~
 ~
 0 -1 5240
 D3
+You see an alley full of steam.
 ~
 ~
 0 -1 5243
 D4
-Winds howl high above your head in the tower above.  You hear the screams
-of tens of howling lamias above you!
+You see a ladder.  It's all right going up.
 ~
 ~
 0 -1 5248
+E
+ladder sign rungs~
+   'THE LADDER IS ROTTEN', somebody has carved into the wall.  'It will take
+you UP. It won't take you DOWN.'
+~
 S
 #5242
-A Bath House~
-   This was once the bath house for the commoners of the city.  Hot
-steamy water still wells up from a hole in the floor.  Obviously there
-is a hot spring located under the city (making the decision to put
-a city here seem much more reasonable).  Closer inspection of the water
-yields a dead body floating around in it, skin melted away from months
-of floating in there.  The west wall has collapsed revealing another
-collapsed house.
+The Bath House~
+   This was the bath house, and the water still comes up hot out of the
+ground, and fills the room with steam.  The alley is to the north.  The west
+wall has come down, and there's a house behind it.
 ~
 52 8 0 0 0 1
 D0
+You see an alley.
 ~
 ~
 0 -1 5243
 D3
-The wall has collapsed on the adjoining house, creating a new opening
-in it.
+You see a house, through the steam.
 ~
 ~
 0 -1 5244
+E
+steam water bath pool~
+   It's lovely and warm.  You wouldn't get in, though.  The lamias wash their
+dinner in it.
+~
+E
+hook robe clothes towel~
+   A mage's robe hangs on a hook, very neatly, with a hat over it, and a pair
+of slippers below.  He must have run out without them.  There's a book in the
+pocket, and it falls open by itself: 'For Putting Out ALL Fires, of Any
+Size.'  It'd have worked.  It'd have taken a minute.  He'd had soap in his
+ears.
+~
 S
 #5243
-A Back Alley~
-   A narrow back alley leads west to a small side street and east to one
-of the city watchtowers.  Great amounts of steam issue forth from the
-building to the south.
+The Alley Of Steam~
+   Steam rolls out of the building to the south, and you can't see your own
+boots.  The street is to the west, and a watchtower is to the east.
 ~
 52 0 0 0 0 1
 D1
-A watchtower stands a silent vigil over the city.
+You see a tall watchtower.
 ~
 ~
 0 -1 5241
 D2
+You see steam, and a door in it.
 ~
 ~
 0 -1 5242
 D3
-A side street runs by here.
+You see a street, with something piled across it.
 ~
 ~
 0 -1 5209
+E
+steam boots~
+   Shapes go by in it.  They're only steam.  One of them holds the hand of
+another one.  They go east.
+~
 S
 #5244
-An Upright House~
-   This home is practically the only one around that is still standing.
-Except for the massive hole in the east wall, everything else looks
-intact, including the windows.  Great amounts of steam issue forth from
-the hole in the east wall.
+The House That Stood~
+   This house is still standing.  The windows are whole, the kettle's on, and
+the cushions have been shaken.  If there weren't a hole in the wall to the
+east you'd think that they were out for a walk.  The street is to the west.
 ~
 52 8 0 0 0 1
 D1
+You see steam, through a hole in the wall.
 ~
 ~
 0 -1 5242
 D3
-A small side street runs past the house.
+You see Lemon Street.
 ~
 ~
 0 -1 5210
+E
+kettle cushions windows note~
+   There's a note against the kettle, in a firm hand.  'Dear Whoever.  We've
+had to go.  The key's under the pot.  The tea's in the tin, and please feed
+the lizard.  Make yourself at home.  Somebody ought to.'
+~
+E
+tin tea~
+   It's empty.  There's another note in it.  'Thank you.  That was very
+kind.'
+~
 S
 #5245
 On The Second Floor~
-   The minute you step off onto this floor you realize it was a mistake.
-The old rotted floorboards suddenly give way and you fall down, impaling
-yourself on jagged boards below.
+   You put one foot on the second floor, and you hear it think about it.
+Then all of it goes, the boards, and the desks, and you.  You go down through
+the ceiling of the room below.
 ~
 52 131084 0 0 0 1
 S
 T 5200
 #5246
 The North-West Watchtower~
-   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you can see all the way to the western mountains.  No wonder
-this place stood for so long.
+   You're at the top of a watchtower, and you can see as far as the mountains
+in the west, with snow on them.  The city lies below you, black and quite
+still, and the smoke stands over it like a tree.  The stair goes down.
 ~
 52 0 0 0 0 1
 D5
@@ -964,13 +1363,23 @@ The city lies below.
 ~
 ~
 0 -1 5224
+E
+city smoke~
+   You look for the place where the smoke begins, and there isn't one.  It's
+just standing there.  One street, in the north, has a small light in a
+window, a yellow one.  It's a candle.  It'll have burned for six years, for
+somebody to see.
+~
+E
+mountains~
+   That's where help would have come from.
+~
 S
 #5247
 The South-West Watchtower~
-   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you can see all the way to the western mountains.  To the
-south the desert stretches to the horizon.  No wonder this place stood
-for so long.
+   You're at the top of a watchtower.  The mountains are far off in the west,
+and the desert goes on forever to the south.  A telescope stands here, and it
+points at the horizon, just as it ought to.  The stair goes down.
 ~
 52 0 0 0 0 1
 D5
@@ -978,61 +1387,99 @@ The city lies below.
 ~
 ~
 0 -1 5215
+E
+telescope horizon~
+   You look through it, along the edge of the world.  There isn't anything
+there.  There never was.  Then you tip it up, just for a moment, and you see
+a patch of sky with no stars in it, and you take your eye away, quickly.
+~
+E
+tracks~
+   One line of tracks leaves the ruins on this side, and goes off by itself
+to the north and east, to the point of something that's sticking up out of
+the sand.  They're a man's.  He was carrying a roll of paper as long as he
+was.  He had come to see how it was done, a city with only one way out.
+~
 S
 #5248
 The North-East Watchtower~
-   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you the desert sand stretches to the horizon.  No wonder
-this place stood for so long.  The ladder leading down seems rotted in
-some places!
+   You're at the top of a watchtower, and there's nothing but sand to the
+east, and a broad line of footprints in it.  You can see what the people here
+had seen last.  A rotten ladder goes down.
 ~
 52 4 0 0 0 1
 D5
-The city lies below... far, far below.
+The city lies below... far, far below.  The rungs look awful.
 ~
 ~
 0 -1 5249
+E
+ladder sign rungs~
+   'I TOLD you,' says the wall.  It's the same writing as at the bottom.
+'It's the only way down, too.  Be in good health.  Aim for the straw.'
+~
+E
+footprints sand~
+   It isn't only one line.  There's a very thin one that comes back.  It
+comes to the gate, and it goes away again, deep, with something heavy, about
+as big as a door.
+~
 S
 #5249
-Under A Watchtower~
-   As you descend the ladder, the rotted rungs break, sending you quickly to
-your demise far below.  Splat.
+On The Rotten Ladder~
+   The first rung holds.  The second one holds, too, and you start to think
+that somebody had been making a fuss.  There isn't a third one.  You fall.
 ~
 52 131084 0 0 0 1
 S
 T 5200
 #5250
 The Temple Of Thalos~
-   You stand within one of the most holy places in the realm.  This
-stunning domed temple once housed the city's worshipers en masse.
-Unfortunately, it succumbed to the destruction brought on this city.
-Long benches lie toppled and the altar desecrated.  Large chunks of stone
-have fallen from the walls and roof, sending sunlight streaming in on
-you.  A few books lie about, conveying to you a holy message in a
-strange tongue.
-     Wind gusts through the four archways and howls and screams can be
-heard from all parts of the city.
+   This is the temple of Thalos, and you can see the sky through it.  There
+used to be fifteen colored stones around the top of the dome, one for each
+quarter of the city, and light came through them.  Now there's a hole there,
+and what came in by the hole is still here.  Doors lead north, east, south
+and west.
 ~
 52 140 0 0 0 1
 D0
-A side street leads to the northern half of the city.
+You see the garden around the temple.
 ~
 ~
 0 -1 5204
 D1
-Main street leads out to the main gate of the city.
+You see the garden around the temple.
 ~
 ~
 0 -1 5203
 D2
-A side street leads to the southern part of the city.
+You see the garden around the temple.
 ~
 ~
 0 -1 5206
 D3
-The market place lies this way.
+You see the garden around the temple.
 ~
 ~
 0 -1 5205
+E
+dome stones hole~
+   The stones have been thrown all over the city.  Each of the holes that
+they've left is the shape of an eyelid.
+~
+E
+floor altar statue~
+   There's a big stone statue of a calm man here, twelve feet tall, and one
+of its feet is missing.  He's looking at the thing in the middle of the room,
+and he doesn't seem as pleased as he does in the picture.
+~
+E
+lamp stand stamp light~
+   A silver lamp stand is lying here, quite new, with no lamp in it.  It was
+brought in after everything was over.  The stamp on the foot is an eye.
+Somebody has taken a file, and drawn the lid down over it, so that it's shut.
+So they had come, in the end, and they'd found it.  They hadn't taken it
+back.  They'd found a use for it.
+~
 S
 $~
