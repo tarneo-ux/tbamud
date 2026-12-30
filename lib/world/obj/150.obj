@@ -28,6 +28,11 @@ A lot of gold is here.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 1 1000 0 0
+E
+gold coins~
+   It's a good deal of gold, for one person, and it isn't much for a kingdom.
+There's a list on top.  'Roofs.  Boots.  Pies.'
+~
 #15002
 sceptre royal golden~
 a golden sceptre~
@@ -36,6 +41,11 @@ A golden Royal sceptre lies on the ground.~
 12 gk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 20 150 30 0
+E
+sceptre royal golden~
+   It's gold, and there's a stag on the end.  It's got a toffee stuck to it.
+He's sixty-one, and he still can't get through a whole audience.
+~
 A
 18 2
 #15003
@@ -46,6 +56,12 @@ A magnificently jewelled golden crown has been left here.~
 9 gk 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
 40 120 10 0
+E
+crown golden~
+   It's gold, with jewels all around it, and it's heavier than it looks.
+There's a bit of felt sewn in at the front.  'So that it doesn't rub',
+somebody'd said, and there's a small blue 'A' in the stitching.
+~
 A
 12 30
 A
@@ -58,6 +74,13 @@ There is a golden apple here.~
 1 gk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
 5 800 40 0
+E
+apple golden~
+   It's a golden apple, and it's a REAL one.  If you ate it, you'd never be
+ill, and you'd never get old.  A goddess had held it out to him when he was
+twenty, and he'd put his hands behind his back.  She'd left it on his chair.
+He uses it as a paperweight.
+~
 #15005
 telescope scope~
 a large telescope~
@@ -72,6 +95,8 @@ telescope scope~
 
 Made in Siberia.
 
+   There's a big smudge on the glass, in the shape of an eye.  It's his own.
+
 ~
 #15006
 sword training~
@@ -81,6 +106,11 @@ A training sword with blunt edges is leaned against a wall.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
 7 300 5 0
+E
+sword training~
+   The edges are blunt.  'IT STILL HURTS', somebody's cut into the handle,
+for the next one.
+~
 A
 18 -2
 #15007
@@ -91,6 +121,11 @@ There is a huge, heavy-looking key on the floor here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0
+E
+key huge~
+   It's huge, and it's heavy, and it's for a door that's huge, and heavy.
+It's got a bit of ribbon on it, for Friday.
+~
 #15008
 Verminator sword~
 Verminator~
@@ -100,9 +135,11 @@ A strange looking sword is lying upon the ground here.~
 1 2 6 11
 2 1 40 0
 E
-verminator sword~
-   This strange sword seems to be made of black metal, an eerie green glow
-surrounds the blade.
+Verminator sword~
+   It's a strange, black sword, with a cold green light around the edge.
+There's an old leather grip, though, and it's only the kind that a village
+watchman would have, and there's an 'E' on it.  It'd been an ordinary sword.
+It'd been for foxes.
 ~
 #15009
 key butlers butler~
@@ -112,6 +149,11 @@ The Butler's key is here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 3 1 0 0
+E
+key butlers butler~
+   It's the Butler's, and it's so clean that it squeaks.  He's got a cloth
+for it.
+~
 #15010
 key small~
 a small key~
@@ -120,6 +162,10 @@ A small key lies here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 100 0
+E
+key small~
+   It's a small key, for a big chest.  There's jam on it.
+~
 #15011
 chest wooden~
 a large wooden chest~
@@ -129,9 +175,9 @@ A large wooden chest stands here in a corner.~
 800 13 15010 0
 50 400 100 0
 E
-chest~
-   It is equipped with a small lock, that any self-respecting thief should be
-able to pick.
+chest wooden~
+   It's got everybody's things in it, and nobody's ever taken any.  There's a
+small lock, and any thief who's got a bit of pride could open it.
 ~
 #15012
 vial large potion brown~
@@ -142,8 +188,9 @@ A large vial has been left here.~
 15 15 -1 -1
 14 800 80 0
 E
-vial large brown potion~
-   It is filled with a disgusting brown liquid.
+vial large potion brown~
+   It's full of something brown, and disgusting.  'I SAW THIS COMING', says
+the label.
 ~
 #15013
 banner royal~
@@ -159,8 +206,8 @@ flag~
 ~
 E
 banner royal standard~
-   It is large and very heavy.  On top of it flutters King Welmar's flag
-proudly.
+   It's large, and it's very heavy.  King Welmar's flag is flying on the top
+of it, and it's been mended with a bit of blue.
 ~
 #15014
 key~
@@ -172,16 +219,23 @@ A key lies on the floor.~
 13 1 0 0
 E
 key~
-   It has a finely carved letter 'W' inscribed on it.
+   There's a letter 'W' cut into it, and it's nicely done.  It's on a blue
+ribbon.
 ~
 #15015
 hauberk mail chain~
 a guard's chain mail hauberk~
-A chain mail hauberk lies on the floor~
+A chain mail hauberk lies on the floor.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
 50 200 50 0
+E
+hauberk mail chain~
+   It's what the Guard wears.  There's a name inside the collar, and under it
+there are other names, crossed out.  It's had six of them.  They'd all been
+given a very good party.
+~
 #15016
 broadsword sword large~
 a large broadsword~
@@ -190,6 +244,11 @@ There is a large broadsword lying here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
 14 130 30 0
+E
+broadsword sword large~
+   It's as long as you are, nearly.  There's a list on the blade, of what
+it's for: 'Dragons.  Barons.  The CAKE.'
+~
 #15017
 key cell~
 the cell key~
@@ -200,16 +259,23 @@ A key lies on the floor.~
 3 1 0 0
 E
 key cell~
-   This appears to be the key for the cells of the castle.
+   It fits all the cells.  The King had given the prisoner one, too.  He'd
+never used it, and he'd asked them to take it back.
 ~
 #15018
 carcass~
 a carcass~
-There is a carcass lying in the middle of the floor of the building here.~
+A roast lies here in the middle of the floor, where the dog had dropped it.~
 ~
 13 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0
+E
+carcass~
+   It was going to be Sunday's roast.  The dog had got it off the table, and
+then there'd been a noise.  It's been here for ten years, and it hasn't gone
+off, and there isn't any dog.
+~
 #15019
 lobster~
 a delicious-looking lobster~
@@ -218,6 +284,11 @@ A delicious-looking lobster is lying here, tempting your appetite.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 7 0 0 0
 5 100 10 0
+E
+lobster~
+   It's come all the way from the sea, and it's bright red, and it smells of
+butter.  It's one for the King's table.
+~
 #15020
 caviar~
 some Russian caviar~
@@ -226,23 +297,28 @@ There is some delicious-looking Russian caviar here, making your mouth water.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 2 0 0 0
 1 250 20 0
+E
+caviar~
+   It's Russian, and it's black, and it pops.  You start to count the bits.
+You've got to stop doing that.
+~
 #15021
 glow~
 the glow from the west~
-There is a strange glow coming from the west.~
+There's a cold, green glow coming from the west.~
 ~
 13 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0
 E
 glow~
-   The glow from the west appears to be quite strong, but it does not give
-enough light to see by here, nor can you see the source of the glow.
+   It's quite strong, and it doesn't light up anything.  You look at your
+hand, and it's only got darker.
 ~
 #15022
 wail sound~
 the wailing sound from the east~
-There is an eerie wailing sound coming from the house to the east.~
+Somebody's calling, in the house to the east, and nobody's answering.~
 ~
 13 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
