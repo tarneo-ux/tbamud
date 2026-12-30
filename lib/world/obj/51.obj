@@ -6,6 +6,12 @@ A commoner's longsword made of adamantite has been left here.~
 5 m 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
 12 1000 500 0 0
+E
+longsword commoner~
+   It's an ordinary sword, for here.  It'd be the best sword in any other
+city.  The name on the grip has been changed four times, and it's stayed in
+the family.
+~
 A
 18 1
 A
@@ -18,6 +24,11 @@ A drow noble's longsword, made of adamantite, lies here.~
 5 m 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
 12 150 80 0 0
+E
+longsword noble~
+   It's got a silver spider on the guard, and a line along the blade: 'IN
+CASE OF MOTHER.'
+~
 A
 18 2
 A
@@ -25,11 +36,16 @@ A
 #5102
 whip snake twoheaded~
 a two-headed snake whip~
-A whip with two snakes heads lies here.~
+A whip with two snake heads lies here.~
 ~
 5 ab 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 12 175 15 0 0
+E
+whip snake twoheaded~
+   The snakes are awake.  They're called Left and Right, and they're not
+speaking to each other.
+~
 A
 18 2
 A
@@ -42,6 +58,11 @@ A whip with three snake heads has been left here.~
 5 ab 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 12 500 23 0 0
+E
+whip snake threeheaded~
+   The snakes are awake.  They all look at you, and the one in the middle
+puts out its tongue.  It's a snake.  It can't help it.
+~
 A
 18 2
 A
@@ -54,6 +75,11 @@ A whip with four snake heads has been carelessly left here.~
 5 ab 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 3
 12 102 40 0 0
+E
+whip snake fourheaded~
+   The snakes are awake.  Three of them hiss at you.  The fourth one's
+asleep, and it hisses too, a bit later.
+~
 A
 18 2
 A
@@ -66,6 +92,11 @@ A black longsword has been carelessly left here.~
 5 agm 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 3
 12 102 40 0 0
+E
+longsword black~
+   It's as black as the end of a street.  There's a small 'A' cut in it, by
+the grip, from a teacher: 'A for effort.  AGAIN.'
+~
 A
 18 2
 A
@@ -73,11 +104,16 @@ A
 #5106
 whip snake fiveheaded~
 a five-headed snake whip~
-A whip with 5 snake heads has been carelessly dropped here.~
+A whip with five snake heads has been carelessly dropped here.~
 ~
 5 agj 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 3
 12 120 45 0 0
+E
+whip snake fiveheaded~
+   The snakes are awake.  There are five of them, and they've voted, and it
+was three to two for biting you.
+~
 A
 1 -2
 A
@@ -90,6 +126,12 @@ A whip with six snake heads has been dropped here very carelessly.~
 5 agj 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 3
 12 150 80 0 0
+E
+whip snake sixheaded~
+   The snakes are awake.  All six look up at you, very politely.  They've
+belonged to every Matron Mother of the First House.  They've been waiting for
+a new one, and they look you over, and you can feel them talk about it.
+~
 A
 1 -3
 A
@@ -102,6 +144,11 @@ A pair of iron bracers has been dropped here.~
 9 ag 0 0 0 ai 0 0 0 0 0 0 0
 8 0 0 0
 3 200 10 0 0
+E
+bracers iron~
+   They're iron, and they've been worn thin on the inside.  Somebody has had
+a great many arguments with the door.
+~
 A
 18 -1
 #5109
@@ -112,6 +159,11 @@ A pair of gauntlets is lying on the ground.~
 11 a 0 0 0 ah 0 0 0 0 0 0 0
 0 0 0 0
 2 1000 30 0 0
+E
+gauntlets~
+   They're soft black leather, with a small sun on the back of each one.
+It's got eight legs.
+~
 A
 1 2
 #5110
@@ -122,14 +174,24 @@ A silvery blue wand has been dropped in the dirt.~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
 10 3 3 30
 1 400 30 0 0
+E
+wand blue silver~
+   It's cold to the touch, and it smells of snow.  'For the potions', it says
+on a tag.  'Didn't work.  It only makes them ANGRY.'
+~
 #5111
 helmet small~
 a small helmet~
-A small helmet lies up against a rock.~
+A small helmet lies up against a wall.~
 ~
 9 g 0 0 0 ae 0 0 0 0 0 0 0
 1 0 0 0
 5 600 30 0 0
+E
+helmet small~
+   It's for a small head.  'My first helmet', it says inside, and a name, and
+'She hit me and it HELD!!! Mother is so proud.'
+~
 A
 3 3
 #5112
@@ -140,6 +202,11 @@ A small ruby ring lies in the dirt.~
 11 g 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 1 200 80 0 0
+E
+ring ruby~
+   It's a ruby, and it's got a warm light in it.  It says on the inside,
+'It's yours now.'  The rest has been left blank, for the next one.
+~
 A
 13 25
 #5113
@@ -150,6 +217,11 @@ A dagger with spider leg shaped blades lies on the ground.~
 5 gjmnp 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
 8 120 15 0 0
+E
+dagger sacrificial spider~
+   It has eight blades, folded like legs.  It was made for cutting web on the
+last night of the year.  The edge hasn't got a mark on it.
+~
 A
 18 3
 A
@@ -162,6 +234,11 @@ A small bright green hat lies in the dirt.~
 9 h 0 0 0 ae 0 0 0 0 0 0 0
 10 0 0 0
 1 200 60 0 0
+E
+hat green~
+   It's bright green, and it's got a feather.  Nobody knows who gave it to
+her.  She's never worn it, and she's never let anybody say a word against it.
+~
 A
 9 -10
 A
@@ -174,6 +251,11 @@ A key made of a strange metal is lying here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key adamantite~
+   It's cold and heavy, and it's got a shut eye scratched on it, and a line
+through the eye.
+~
 #5116
 gold treasure coins~
 a pile of golden coins~
@@ -182,6 +264,11 @@ A large pile of golden coins is lying here.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 10 1 0 0 0
+E
+gold treasure coins~
+   There are a thousand of them, and they've all got a spider on one side.
+On the other side they've got a broom.
+~
 #5121
 unfinished object~
 an unfinished object~
@@ -190,4 +277,8 @@ An unfinished object is lying here.~
 0 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0 0
+E
+unfinished object~
+   It isn't finished.  In this city that's nothing odd.
+~
 $~
