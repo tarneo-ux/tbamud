@@ -1,11 +1,17 @@
 #6500
 key treasury~
 a treasury key~
-There is a key for the treasury lying here.~
+A key to a treasury is lying here.~
 ~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 1 0 0
+E
+key treasury~
+   It's small and pretty, with a crown on it.  'The Queen's.  If you've FOUND
+it, then give it BACK', says a tag.  On the other side, in red, it says,
+'NO.'
+~
 #6501
 gold treasure coins~
 the Queen's treasure~
@@ -14,6 +20,11 @@ A large pile of treasure has been left here, it must be the Queen's.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 650 0 0 0
 20 650 0 0 0
+E
+gold treasure coins~
+   It's in coins, and all of them have the same little nick from the same
+dent in the same mint.  It smells of coal.
+~
 #6502
 key mine~
 a mine key~
@@ -22,6 +33,11 @@ There is a key to the mines lying here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key mine~
+   It's black iron.  It has got a wooden tag as big as a plate, so that
+nobody can take it home by accident: 'THE MINE. (WHAT mine?)'
+~
 #6503
 key bright gold~
 a bright golden key~
@@ -30,6 +46,11 @@ There is a bright golden key lying here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key bright gold~
+   It's bright gold, and as cold as a cellar.  It's been used as a white
+queen, by the look of it, since they'd lost one.
+~
 #6504
 hammer dwarven~
 a dwarven hammer~
@@ -38,6 +59,10 @@ There is a dwarven hammer lying here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 13 550 100 0 0
+E
+hammer dwarven~
+   It's short, and heavy, and there's a face on the end.  It looks surprised.
+~
 #6505
 plate dwarven mail~
 the dwarven plate mail~
@@ -46,6 +71,11 @@ There is dwarven plate mail lying here.~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 50 450 30 0 0
+E
+plate dwarven mail~
+   It's thick, and wide, and it ends at your ribs.  There's a pocket on the
+inside, for a sandwich.
+~
 #6506
 stick black long~
 a long, black stick~
@@ -54,6 +84,11 @@ There is a long, black stick lying here.~
 4 q 0 0 0 ao 0 0 0 0 0 0 0
 4 2 2 28
 1 100 60 0 0
+E
+stick black long~
+   It's black, and long, and it gives a small, cross light.  'GUARDS ONLY',
+it says.  'NOT for scratching your back.'
+~
 #6507
 stick black long~
 a long, black stick~
@@ -62,6 +97,11 @@ There is a long, black stick here.~
 1 q 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 100 6000 0 0
+E
+stick black long~
+   It's black, and long, and leans about in doorways.  The dwarves put them
+out so that nobody trips.  People trip over them.
+~
 #6508
 club dwarven~
 a dwarven club~
@@ -70,6 +110,11 @@ There is a dwarven club lying here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 3
 12 300 30 0 0
+E
+club dwarven~
+   It's a piece of tree with a dwarf's idea of a handle.  It's got 'PLEASE'
+cut into one side, and 'THANK YOU' into the other.
+~
 #6509
 axe two-handed dwarven~
 a two-handed dwarven axe~
@@ -78,6 +123,12 @@ A two-handed dwarven axe is here.~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 3 2 6 3
 14 500 30 0 0
+E
+axe two-handed dwarven~
+   It takes two hands, and it's worth it.  There's a line of small axes along
+the blade, and on each of those there's a line of smaller ones.  He'd got
+carried away.
+~
 A
 18 2
 A
@@ -90,6 +141,11 @@ A dwarven helmet is here.~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 4 0 0 0
 4 250 50 0 0
+E
+helmet dwarven~
+   It's solid, and round, with a small dent in front and a candle holder on
+top.  It's got a tag inside.  'If found, please return the dwarf.'
+~
 #6511
 ring gold dwarven~
 a golden dwarven ring~
@@ -98,6 +154,12 @@ A golden dwarven ring is lying here.~
 11 g 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 1 1000 100 0 0
+E
+ring gold dwarven~
+   It's gold, and thick, and there's a hammer on it.  It says 'HOME' on the
+inside.  It's what they'd put on your finger when you'd gone back to the
+stone.  He's wearing his early.
+~
 A
 18 1
 A
@@ -105,11 +167,16 @@ A
 #6512
 gloves dwarven~
 a pair of dwarven gloves~
-A pair of thick dwarven gloves lay here.~
+A pair of thick dwarven gloves lies here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 1 0 0 0
 2 400 20 0 0
+E
+gloves dwarven~
+   They're thick, and they're lined with something that was once a sheep.
+You could pick up a hot coal in them, and you find that you'd like to.
+~
 A
 5 1
 A
@@ -122,6 +189,11 @@ There is a chunk of coal here.~
 13 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 50 1 1 0 0
+E
+coal chunk~
+   It's black, and shiny, and there's a nick in it, just like a smile.
+You're nearly sure that you've seen this one before.
+~
 #6514
 pick mining~
 a mining pick~
@@ -132,7 +204,8 @@ There is a mining pick here.~
 9 300 10 0 0
 E
 pick mining~
-   It looks almost blessed!
+   It looks almost blessed!  There's a name on the handle, 'Durn', and the wood
+is worn in the shape of his hands.
 ~
 #6515
 key deep green~
@@ -142,6 +215,11 @@ There is a deep green key lying here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 10 1 0 0 0
+E
+key deep green~
+   It's deep green, and heavy, and as long as your hand.  'VILLAGE', it says.
+'Wipe your feet.  Take off your hat.  Mind the grandparents.'
+~
 #6516
 key old~
 an old key~
@@ -150,6 +228,11 @@ Someone seems to have dropped an old key.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0 0
+E
+key old~
+   It's old, and rusty, and somebody has tied a skull to it, a small one,
+made of dough.  It's got its tongue out.
+~
 #6517
 sword long~
 a long sword~
@@ -158,30 +241,51 @@ A long sword has been left here.~
 5 n 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
 8 600 10 0 0
+E
+sword long~
+   It's a very long sword, for a shop like this one.  'Made for somebody
+ELSE', says the ticket.  It's never been sold to a dwarf.  One of them had
+tried it on, and fallen over.
+~
 #6518
 barrel beer~
-a barrel~
+a barrel of beer~
 A beer barrel has been left here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 50 50 1 0
 50 300 100 0 0
+E
+barrel beer~
+   It's good, dark beer, and there's a lot of it.  'For the Last Drum', it
+says on the lid.  They'd made it in good time.
+~
 #6519
 bottle firebreather~
-a bottle~
+a bottle of firebreather~
 A bottle of firebreather has been left here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 8 8 7 0
 10 50 17 0 0
+E
+bottle firebreather~
+   There's a dragon on the label, and he's holding his throat.  'NOT for
+lamps.  NOT for children.  NOT, if you're honest, for you.'
+~
 #6520
 bread loaf~
-a bread~
+a loaf of bread~
 A loaf of bread has been left here.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 12 0 0 0
 1 10 10 0 0
+E
+bread loaf~
+   It's round, and warm, with a thick crust, and he's pressed a small hammer
+into the top.  You could live on this.  People do.
+~
 #6521
 danish pastry~
 a danish pastry~
@@ -190,6 +294,11 @@ A nice looking delicious danish pastry has been placed here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 5 0 0 0
 1 5 5 0 0
+E
+danish pastry~
+   It's so good that you look around to see if anybody's going to take it
+away from you.
+~
 #6522
 lantern brass~
 a lantern~
@@ -198,12 +307,23 @@ A brass lantern is here.~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 96 0
 1 50 10 0 0
+E
+lantern brass~
+   It's brass, and it's been polished by somebody with a lot of time.  It
+burns down, and it goes out.  The dwarves won't have any other kind in the
+house.
+~
 #6523
 barrel water~
-a barrel~
+a barrel of water~
 A water barrel has been left here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 40 40 15 0
 45 60 20 0 0
+E
+barrel water~
+   It's water from under the mountain, and it's so cold that it hurts your
+teeth.  It's the only thing here that nobody's tried to sell to the Tower.
+~
 $~

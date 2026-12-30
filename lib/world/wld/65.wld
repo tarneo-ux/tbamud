@@ -1,848 +1,1349 @@
 #6500
-The Path To The Dwarven Village~
-   You are walking down a path that leads to the dwarven village.  Above
-you, you can see the Turning Point, and to the north the path continues
-toward the mountains.
+The Coal Road~
+   This path has been worn down by carts until it's more of a ditch.  You
+look at the ruts, and the deep ones all go one way, down from the mountain.
+It leads north to the dwarves, and up to a crossing on the road to Midgaard.
 ~
 65 4 0 0 0 2
 D0
-The path continues.
+The path goes on, and so do the ruts.
 ~
 ~
 0 -1 6501
 D4
-You can see the city of Midgaard.
+You see the crossing, and the walls of Midgaard behind it.
 ~
 ~
 0 -1 3502
+E
+ruts rut carts coal~
+   A bit of coal has fallen off, and then another one, all along the path.
+Nobody's picked them up.  In a cold winter, not so very long ago, there'd
+have been a fight about that.
+~
 S
 #6501
-The Path At The Base Of The Mountain~
-   Now you are at the bottom of a rugged mountain.  The forest around you
-is very dense, and it seems very dark to the north.
+The Foot Of The Mountain~
+   You're at the foot of a mountain, and it goes up like a bad mood.  The
+forest is thick on both sides, and the trees are gray with coal dust.  The
+road leads north, up the mountain, and south towards Midgaard.
 ~
 65 0 0 0 0 4
 D0
-The path coninues up the mountain.
+The road goes up the mountain.
 ~
 ~
 0 -1 6502
 D2
-The path heads toward the main city of Midgaard.
+The road goes on towards Midgaard.
 ~
 ~
 0 -1 6500
+E
+sign trees tree~
+   'DWARVEN KINGDOM', says a sign on a tree.  'BEST COAL. NO QUESTIONS.'
+There's a fresh board nailed on below.  'NO, REALLY.'
+~
 S
 #6502
-The Path At The Middle Of The Mountain~
-   Standing on the middle of the mountain, you can easily see the city to
-the south, and the top of the mountain is very near to the north.
+Halfway Up The Mountain~
+   You're halfway up, and you need to sit down.  Somebody has thought of
+that, and there's a stone bench, and it's been made for shorter legs than
+yours.  The road leads north to the top, and south to the bottom.
 ~
 65 0 0 0 0 5
 D0
-The top of the mountain is easily seen from here.
+You see the top of the mountain.  It's near.  It's been near for a while.
 ~
 ~
 0 -1 6503
 D2
-The base of the mountain is near.
+The road goes back down.
 ~
 ~
 0 -1 6501
+E
+bench names name~
+   There are names cut into it, all in the same style, with a hammer under
+each.  'GONE HOME TO THE STONE', it says at the top.  It's what the dwarves
+say when somebody dies.  The last name's an old one.  There's a lot of
+smooth, empty bench left.
+~
 S
 #6503
 The Top Of The Mountain~
-   You are now on the top of the mountain.  To the south you see a path
-leading down the mountain.  To the east and west you see entrances to
-what seems like mines.
+   You're on top of the mountain.  Carts stand about here, full to the brim,
+and wait for somebody to want them.  There's a big door in the rock to the
+west, and that's the village.  A dark path leads into the mountain to the
+east.  The road leads south, down the mountain.
 ~
 65 0 0 0 0 4
 D1
-An entrance to the mountain which seems to lead underground.
+You see a dark path that goes into the mountain.  It's got guards on it.
 ~
 ~
 0 -1 6540
 D2
-The path leads down the mountain to the main city of Midgaard.
+The road goes down the mountain.
 ~
 ~
 0 -1 6502
 D3
-There is an entrance to the mountain.
+You see a big door, and you hear a lot of people behind it.
 ~
 ~
 0 -1 6505
+E
+carts cart barrels label labels~
+   Every barrel has the same label.  'ONE A DAY, to the back door of the HIGH
+TOWER OF MAGIC. Leave it on the heap.'  You wonder what they want with it.
+There's never any smoke from that tower.
+~
+E
+view~
+   You can see Midgaard, and the river, and a great deal of forest.  You can
+see a storm that isn't moving, a very long way off.
+~
 S
 #6504
 The Narrow Path~
-   This is a narrow path leading to the Dwarven Kingdom.  It looks less
-travelled than the others, and it is very creepy.  The path opens up to
-the south, and continues to the north.
+   Trees grow out of cracks in the rock here, and bend over the path as if
+they'd like to read over your shoulder.  Hardly anybody uses this way.  The
+path leads north and south.
 ~
 65 8 0 0 0 0
 D0
+The path turns a corner.
 ~
 ~
 0 -1 6506
 D2
+You see a wider path, and a light.
 ~
 ~
 0 -1 6540
+E
+trees tree cracks~
+   They're growing on bare stone.  They've got no business to.  You get the
+feeling that they've been told so, and have stayed.
+~
 S
 #6505
-The Entrance To The Mountain~
-   Here is an entrance to the mountain.  The door looks very well built,
-and you can hear noise coming from within.
+The Village Door~
+   You're in front of a big door in the mountain, and it's the best door that
+you've ever seen.  It's shut, and it hums a little with all the voices behind
+it.  The village is to the west, behind the door, and the top of the mountain
+is to the east.
 ~
 65 0 0 0 0 2
 D1
+You see the top of the mountain, and some carts.
 ~
 ~
 0 -1 6503
 D3
+You see a very good door.
 ~
 door~
 2 6515 6513
+E
+door sign~
+   'FULL', says a sign on it.  A smaller sign says, 'Yes, we know that you're
+family.'
+~
+E
+hinges~
+   They don't make a sound.  A dwarf would die of shame if they did, or he
+would have, before.
+~
 S
 #6506
 A Bend In The Narrow Path~
-   This is a narrow path that bends to the east here.  The trees hang over the
-path, and it is very overgrown.  The narrow path continues to the south and to
-the east.
+   The path bends here, around a tree that wouldn't move.  The branches hang
+low, and something has been combing its hair on them.  It leads east and
+south.
 ~
 65 8 0 0 0 0
 D1
+The path goes on.
 ~
 ~
 0 -1 6507
 D2
+The path goes on.
 ~
 ~
 0 -1 6504
 E
-tree trees~
-   They hang over the road in the most ominous of ways.
+tree trees branches hair~
+   They hang over the path in the most ominous of ways, and do nothing.  The
+hair's as long as your arm, and red, and belongs to somebody eighteen feet
+tall.  He's kept it very nice.
 ~
 S
 #6507
-The Narrow Path~
-   This path is very narrow, and it continues to the north and west.
+The Royal Road, First Part~
+   It's so narrow here that you have to go sideways.  Somebody has cut steps
+into the rock, and the same somebody has got bored after three of them.  The
+path leads north and west.
 ~
 65 8 0 0 0 0
 D0
+The path goes on.
 ~
 ~
 0 -1 6508
 D3
+The path bends around a tree.
 ~
 ~
 0 -1 6506
+E
+steps step rock~
+   'THE ROYAL ROAD', it says on the first one.  'To be finished in spring.'
+All three steps are perfect.
+~
 S
 #6508
-The Narrow North-South Path~
-   This path leads to the north and south.  To the north you can see a
-door, and to the south the path continues.
+The Path Of The Suitors~
+   You can see a door to the north from here, with a lantern on each side.
+Somebody has thrown rose petals along the path, and somebody else has swept
+them up again.  It leads north and south.
 ~
 65 8 0 0 0 0
 D0
+You see a door, and two lanterns.
 ~
 ~
 0 -1 6509
 D2
+The path goes on, sideways.
 ~
 ~
 0 -1 6507
+E
+petals roses rose~
+   They're for the suitors.  There's one every morning, and he goes up with a
+bunch of flowers, and he comes down without them.
+~
 S
 #6509
-The Door To The Kingdom~
-   Here the path turns to the west.  You can see a door in front of you,
-and the path continues to the west and south.
+The Golden Door~
+   You're in front of the door to the castle grounds.  It's to the north, and
+it's painted gold.  There's a small guard house to the west, and a path leads
+south.
 ~
 65 8 0 0 0 0
 D0
+You see a golden door.
 ~
 door~
 2 6503 6510
 D2
+You see a path with rose petals on it.
 ~
 ~
 0 -1 6508
 D3
+You see a small guard house.
 ~
 ~
 0 -1 6522
+E
+door gold lock~
+   It needs a golden key.  'THE KEY'S IN THE CELLAR', somebody has scratched
+next to the lock.  'HE'S got it.  He says that you can have it if you WIN.'
+~
 S
 #6510
-On The Path To The Castle~
-   You are on a path that will eventually lead to the castle.  It
-continues north to the castle, and there is a door in the southern
-wall.
+The White Path~
+   The path to the castle is paved with white stones, and somebody washes
+them.  It leads north to the castle, and there's a golden door to the south.
 ~
 65 8 0 0 0 0
 D0
+The white path goes on.
 ~
 ~
 0 -1 6511
 D2
+You see a golden door.
 ~
 door~
 2 6503 6509
+E
+stones stone bucket~
+   There's a brush in a bucket here.  'SUITORS WHO WISH TO SHOW THEMSELVES
+USEFUL', says a card.  It's a big bucket.
+~
 S
 #6511
-Still On The Path To The Castle~
-   You are still on the path to the castle, or back to the Dwarven
-village, whichever way you wish to go.  The path continues to the
-north and south.
+The Path Of The Kneeling Dwarves~
+   There's a row of statues along this path, and all of them are of dwarves
+on one knee.  The path leads north and south.
 ~
 65 8 0 0 0 0
 D0
+You see the castle.  You wouldn't have guessed that it was one.
 ~
 ~
 0 -1 6512
 D2
+The white path goes on.
 ~
 ~
 0 -1 6510
+E
+statues statue knee~
+   They aren't statues.  One of them blinks.  'Is it my turn?'  he whispers.
+He's got a small box in his hand, and there's a bird on his hat, and it's
+been there long enough to have ideas about it.
+~
 S
 #6512
-The Door To The Castle~
-   Here there is a door to the castle to the east.  The castle is
-elegantly designed, and looks much like a roll of toilet paper
-standing  on its end.  There is a sign which says:
+The Door Of Castle Truelove~
+   You're at the door of the castle, and the door's to the east.  The castle
+is elegantly designed, and looks much like a roll of toilet paper standing on
+its end.  The white path leads back to the south.  There's a sign:
               ******************************************
-              *  WELCOME TO THE CASTLE OF STRANGELOVE  *
-              *      Here, celibacy is uninvited       *
+              *      WELCOME TO CASTLE TRUELOVE        *
+              *   The Queen will choose a husband on   *
+              *               THURSDAY                 *
               ******************************************
 ~
 65 8 0 0 0 0
 D1
+You see the door of the castle.  It's painted gold, like the other one.
 ~
 door~
 2 6503 6525
 D2
+The white path goes on.
 ~
 ~
 0 -1 6511
+E
+castle~
+   The builder had never seen a castle.  He'd been told that they were tall
+and round, and had a hole in the middle, and he'd done his best with what he
+had in the room.
+~
+E
+door lock~
+   It takes the golden key, from both sides.  It used to be opened with a
+mining pick from the inside.  She'd had a very long talk with the locksmith.
+~
 S
 #6513
-Inside The Entrance~
-   Everything here is covered in soot and very grimy.  The path continues
-to the east and north, and there is a door to the west.
+Inside The Village Door~
+   You're inside the mountain, and everything's black with soot, and so are
+you.  It's full of dwarves.  There are dwarves on the stairs, and dwarves on
+the shelves.  The village street leads north, a big door is to the east, and
+an old store room is to the west.
 ~
 65 8 0 0 0 0
 D0
-The little underground path continues to the north.
+The village street goes on.
 ~
 ~
 0 -1 6514
 D1
-The path leads outside the entrance.
+You see a very good door.
 ~
 door~
 2 6515 6505
 D3
-This looks like an entrance to some type of store room.
+You see a store room.  It's the only place around here with nobody in it.
 ~
 ~
 0 -1 6526
+E
+board soot number numbers wall~
+   There's a board by the door.  'THIS VILLAGE: 200 DWARVES.' It's been
+crossed out, and so has 400, and 900. The last line says, 'Please stop having
+your grandparents to stay.'  Below that it says, 'We LIVE here.  - The
+grandparents.'
+~
+E
+dwarves dwarf shelves shelf~
+   They nod at you.  One of them moves over on his shelf, to be polite.
+~
 S
 #6514
-The Path~
-   You are on a path in the dwarven village which leads north to the shops
-and south to the corner of the area.
+The Village Street~
+   This is the village street.  There are front doors on both sides, and
+front doors above those, with ladders.  Everyone's out here, since it's
+somebody else's turn to be in there.  The street leads north to the shops and
+south to the big door.
 ~
 65 8 0 0 0 0
 D0
+The street turns a corner.
 ~
 ~
 0 -1 6515
 D2
+You see a crowd, and a big door behind it.
 ~
 ~
 0 -1 6513
+E
+doors door ladders~
+   Each door's got three names on it, and three times.  'BROM: nights.  Old
+BROM: mornings.  Very Old BROM: afternoons, and don't touch the pillow.'
+~
 S
 #6515
-A Turn In The Road~
-   You are on a path that leads to the Hide & Tooth shop to the west, and
-the path continues to the south.
+The Bench Of The Nine~
+   The street turns a corner here.  There's a bench, and nine very old
+dwarves are sitting on it, and all of them are telling the same story.  The
+Hide & Tooth shop is to the west, and the street leads south.
 ~
 65 8 0 0 0 0
 D2
+The street goes on, and so does the crowd.
 ~
 ~
 0 -1 6514
 D3
-The Hide & Tooth shop can be seen to the west.
+You see the Hide & Tooth shop.
 ~
 ~
 0 -1 6516
+E
+bench dwarves dwarf story~
+   It's about how they'd left the old mine, far away under the hills, on the
+night before the digging went bad.  Somebody had heard the mountain breathe.
+'And we said to the others, COME ON', says one.  All nine of them look at
+their boots at that part.  Then somebody starts again from the beginning.
+~
 S
 #6516
 The Hide & Tooth Shop~
-   You are in the Hide & Tooth shop.  Here you may buy the finest in Dwarven
-weapons and armors.  The path continues to the north and east.
+   You're in the Hide & Tooth shop.  You can buy the finest dwarven weapons
+and armor here, and try them on in front of a mirror that stops at your
+knees.  The street leads north and east.
 ~
 65 40 0 0 0 0
 D0
+The street goes on.
 ~
 ~
 0 -1 6517
 D1
+The street turns a corner.
 ~
 ~
 0 -1 6515
+E
+mirror sign wall~
+   'GUARANTEED TO LAST FOREVER', says the sign.  It's what he's always said.
+It used to be the reason why people bought from him, and now it's the reason
+why they don't need to come back.
+~
 S
 #6517
-The Path To The North Of The Shop~
-   You are on a path to the north of the Hide & Tooth shop.  The path
-continues to the north, and there is Granite Head's bakery to the west.
+The Street Outside The Bakery~
+   It smells of warm bread here, and nobody in this part of the street is in
+a hurry.  Granite Head's bakery is to the west.  The street leads north, and
+the Hide & Tooth shop is to the south.
 ~
 65 8 0 0 0 0
 D0
+The street goes on.
 ~
 ~
 0 -1 6518
 D2
+You see the Hide & Tooth shop.
 ~
 ~
 0 -1 6516
 D3
+You see a bakery.
 ~
 ~
 0 -1 6535
+E
+queue line wall~
+   There's a line on the floor, for people to stand behind.  It's been
+painted on again further back, and then further back than that.
+~
 S
 #6518
-North Of The Shops~
-   Here the path bends to the east towards the barracks. To the south
-you can see the shops.
+The Last Drum~
+   The street bends here.  A big drum hangs on the wall, and it's got a
+cobweb on it.  The shops are to the south, and the street leads east to the
+hospital and the barracks.
 ~
 65 8 0 0 0 0
 D1
+The street goes on.
 ~
 ~
 0 -1 6519
 D2
+You smell bread.
 ~
 ~
 0 -1 6517
+E
+drum cobweb~
+   It's the Last Drum.  They'd beat it when a dwarf went home to the stone,
+and everyone would put down their hammer, and be quiet for as long as it
+takes to drink one beer, and then drink one beer.  Someone has put a
+flowerpot on top of it.
+~
 S
 #6519
-A Path By The Hospital~
-   Here the path passes by the Hospital to the north.  It continues
-to the east to the barracks, and to the west.
+The Street Outside The Hospital~
+   A white cross has been painted over the door to the north, and that's the
+hospital.  People keep on going in, and coming out again looking just the
+same.  The street leads east and west.
 ~
 65 8 0 0 0 0
 D0
+You see the hospital.
 ~
 ~
 0 -1 6534
 D1
+The street goes on.
 ~
 ~
 0 -1 6520
 D3
+You see a big drum on the wall.
 ~
 ~
 0 -1 6518
+E
+cross sign door~
+   'PLEASE DON'T COME IN ONLY TO ASK', says a note on the door.  'He doesn't
+know, EITHER.'
+~
 S
 #6520
-A Path Next To The Barracks~
-   Here the path continues west, and east to the barracks.
+The Marching Street~
+   The street gets wider here, for marching.  There's a white line down the
+middle, and one side's for the guards, and the other side's for the guards
+who are asleep.  It leads east to the barracks and west.
 ~
 65 8 0 0 0 0
 D1
+You see the entrance to the barracks.
 ~
 ~
 0 -1 6521
 D3
+The street goes on, past the hospital.
 ~
 ~
 0 -1 6519
+E
+line street scratches~
+   There are scratches here, from something with claws and a tail.  'GERALD',
+says a chalk note, 'is NOT to be fed by hand.'  You have a look around for
+Gerald.
+~
 S
 #6521
 The Entrance To The Barracks~
-   Here there is an entrance to the barracks to the south, and the path
-continues to the west.
+   The street ends here, at the entrance to the barracks.  The door is to the
+south.  There's a rack for axes, and a rack for beards, for some reason.  The
+street leads west.
 ~
 65 8 0 0 0 0
 D2
+You see a door.  Somebody's snoring behind it, in three voices.
 ~
 door~
 1 -1 6523
 D3
+The street goes on.
 ~
 ~
 0 -1 6520
+E
+rack racks beards beard~
+   They're false ones.  They're for the young guards, on parade.  You promise
+never to tell.
+~
+E
+orders order paper~
+   'STANDING ORDERS', it says on the wall.  '1. Nobody goes into the mine.
+2. If they ask why, it's DANGEROUS. 3. It is NOT because of the coal.  4.
+Don't read out number 3.'
+~
 S
 #6522
-A Guard House~
-   You are in the guard house to the west of the entrance to the castle.
-There are nudie posters covering the walls.
+The Guard House~
+   This is the guard house by the golden door.  There's a stove, a chair, and
+pictures all over the walls.  The path is to the east.
 ~
 65 8 0 0 0 0
 D1
+You see a golden door, and a path.
 ~
 ~
 0 -1 6509
 E
-poster~
-   There is a wall poster of a nude Minne Pearl.
+poster posters pictures picture walls~
+   They're all of doors.  There's a tall one, and a round one, and one with
+brass knobs.  There's one that folds out.  The guard goes red.  'That's my
+BROTHER'S', he'd say, if you were to ask.
 ~
 S
 #6523
-The First Barrack Room~
-   Here is the first of two main rooms of barracks.  The barracks
-continue to the south, and you can leave the room to the north.
+The Barracks, Front Room~
+   Rows of beds stand in the barracks, three high, and there's a dwarf in
+every one, and a dwarf beside every one, looking at the clock.  The barracks
+go on to the south, and the door is to the north.
 ~
 65 8 0 0 0 0
 D0
+You see a door to the street.
 ~
 door~
 1 -1 6521
 D2
+You see more beds.
 ~
 ~
 0 -1 6524
+E
+clock beds bed~
+   'NIGHT SHIFT, OUT. MORNING SHIFT, IN. NO KICKING.' The beds haven't gone
+cold since the light came.
+~
 S
 #6524
-The Back Of The Barracks~
-   Here is the back of the dwarven barracks.  There are rows of beds
-here, and there is a stench that is unbearable.
+The Barracks, Back Room~
+   It's darker back here, and it smells of four hundred boots.  There are
+more beds, and somebody has hung a hammock between two beards.  The front
+room is to the north.
 ~
 65 8 0 0 0 0
 D0
+You see the front room.
 ~
 ~
 0 -1 6523
+E
+boots boot smell~
+   They've lined them all up by size.  You could take it to be one long boot.
+~
+E
+beds bed hammock~
+   One bed is empty, and nobody's looking at it.  There's a hammer on the
+pillow, and a candle.  'Durn.  Didn't get up again.  The night BEFORE.' He
+was the last one.  They take turns to polish the hammer.
+~
 S
 #6525
-Inside Of Castle Strangelove~
-   You are just inside the castle.  It is very tubular in shape,
-and it is very featureless.  There is a set of stairs that lead
-up, and the door leads out of the castle to the west.
+Inside Castle Truelove~
+   You're inside the castle, and it's round, and quite empty, like the inside
+of a chimney.  A stair begins here, and leads up, around the wall.  The
+castle door is to the west.
 ~
 65 8 0 0 0 0
 D3
+You see the door of the castle.
 ~
 door~
-2 6514 6512
+2 6503 6512
 D4
+The stair goes around, and around.
 ~
 ~
 0 -1 6528
+E
+walls wall stair arrow~
+   'TO THE QUEEN: UP', says an arrow.  'TO THE WAY OUT, IF SHE HAS SAID NO:
+ALSO UP. There's a ladder.'
+~
 S
 #6526
-A Store Room~
-   There is a layer of dust on the floor at least 3 inches thick!  It is
-probable that not many people have been in here for many months.
+The Store Room That Nobody Uses~
+   There's a layer of dust on the floor, at least three inches deep.  In a
+village where they sleep in shifts, nobody's been in this room for years.
+That ought to tell you something.  The village street is to the east.
 ~
 65 9 0 0 0 0
 D1
-A lighted area that looks like a well worn path.
+You see the village street, and a lot of people who are pretending not to
+look at you.
 ~
 ~
 0 -1 6513
 D5
-After blowing all the dust off the floor, you notice a trapdoor!
+You blow all the dust off the floor, and there's a trapdoor!
 ~
 trapdoor~
 1 -1 6527
 E
-floor dust~
-   After blowing all the dust off the floor, you notice a trapdoor!
+floor dust trapdoor~
+   You blow away the dust, and there's a trapdoor!  There's a word on it, in
+chalk.  'CHECK.' You don't think that it means what a joiner would mean.
 ~
 S
 #6527
 The Wine Cellar~
-   This room smells like wine, and you can only assume it used to be
-a wine cellar at one time.
+   It smells of old wine down here, and it's cold.  There's a barrel with a
+chessboard on it, and a candle, and two chairs.  One of the chairs is for
+you.  The trapdoor is up above.
 ~
 65 9 0 0 0 0
 D4
+You see the trapdoor.
 ~
 trapdoor~
 1 -1 6526
+E
+chessboard board chess pieces barrel~
+   It's set up for a new game.  White moves first, and you're white.  The
+pieces have been dusted, and they're the only things in here that have been.
+~
+E
+chair chairs note candle~
+   There's a note on the back of your chair, from the last one who sat in it.
+'Dear Friend, I'm sorry to stop in the middle.  I've been asked to play on a
+REAL board, of black and white squares as big as rooms, and I think that I
+may be a bishop.  I'll be back to lose to you soon.'  The wraith has read it
+so often that it's coming apart at the folds.
+~
 S
 #6528
-On The Stairs In Castle Strangelove~
-   The stairs continue to circle up and down here.
+On The Stair~
+   You go around, and around.  The stair leads up and down.
 ~
 65 8 0 0 0 0
 D4
+The stair goes around, and around.
 ~
 ~
 0 -1 6529
 D5
+The stair goes around, and around.
 ~
 ~
 0 -1 6525
+E
+wall stair~
+   'YOU'RE DOING VERY WELL', somebody has written on the wall.  There's a
+heart over it.
+~
 S
 #6529
-On The Stairs~
-   You are still circling around on the stairs.  You are starting to
-get dizzy from going around and around and around and around and
-around.  The stairs continue up and down.
+Further Around The Stair~
+   You go around and around and around and around and around, and you have to
+hold on to the wall, and the wall goes around, too.  The stair leads up and
+down.
 ~
 65 8 0 0 0 0
 D4
+The stair goes around, and around.
 ~
 ~
 0 -1 6530
 D5
+The stair goes around, and around.
 ~
 ~
 0 -1 6528
+E
+wall bucket flowers~
+   There's a bucket here, for suitors who can't take the stair.  There's a
+bunch of flowers in it.  You hope that it was only the flowers.
+~
 S
 #6530
-At The Top Of The Stairs~
-   You are at the top of the stairs in the castle.  There is an exit
-to the east, and the stairs lead down.
+The Top Of The Stair~
+   You're at the top of the stair, or it's at the bottom of you.  There's a
+carpet, and it's got a hollow in it from knees.  The Queen's waiting room is
+to the east, and the stair leads down.
 ~
 65 8 0 0 0 0
 D1
+You see a waiting room.
 ~
 ~
 0 -1 6531
 D5
+The stair goes around, and around.
 ~
 ~
 0 -1 6529
+E
+carpet knees hollow~
+   You try it.  It's quite comfortable.  'She'll be out in a MINUTE', says a
+voice in your head, and you get up again, quickly.
+~
 S
 #6531
 The Queen's Waiting Room~
-   This is the Queen's waiting room.  Here the men literally
-'wait' for the queen.  You've heard that the queen really
-likes to get to 'know' her people, in the biblical sense.
-   The Queen's bedroom is to the north, and you can see stairs
-to the west.
+   This is the Queen's waiting room, and it does what it says.  There are
+forty chairs, and a table with things to read, and all of them are about her.
+Her own room is behind the door to the north, and the stair is to the west.
 ~
 65 8 0 0 0 0
 D0
+You see a door.  Somebody's humming behind it.
 ~
 door~
 1 -1 6532
 D3
+You see the top of the stair.
 ~
 ~
 0 -1 6530
+E
+table book books read chairs~
+   'HOW TO COMPLIMENT A QUEEN, Volume 9: The Beard.'  It's been read to bits.
+~
+E
+list wall numbers~
+   There's a list on the wall.  'Number 311: Lovely eyes.  Think about it.
+Number 312: Lovely HANDS. Think about it.  Number 313: Said that he'd die for
+me.  Told him to stop showing off.'  Each of them has a small tick, and a
+question mark, and nobody's ever been crossed out.  She's got time.
+~
 S
 #6532
-The Queen's Bedroom~
-   This is the Queen's bedroom.  The bed is all ruffled, and there
-is a stack of dirty sheets piled in the corner.  There is a ladder
-that leads down, out of the castle, and you can leave the room
-to the south.  There is also a small wooden door to the west.
-There is a sign that says:
+The Queen's Room~
+   This is the Queen's own room, and the Queen isn't in it.  There are
+flowers in every jug, and in the boots, and in the bath.  The waiting room is
+to the south, a small wooden door is to the west, and a ladder leads down,
+right out of the castle.  There's a sign:
       -------------------------
       |  I'm busy right now,  |
       |  and don't know when  |
-      |  Ill be back, but if  |
-      |  there is a key here  |
-      |  take it and PLEASE,  |
-      |  try to get my birth  |
-      |  control pills back!  |
-      |  I've heard they can  |
-      |  be found somewhere,  |
-      |  deep in the mines..  |
+      |  I'll be back, but if |
+      |  there is a key here, |
+      |  take it and PLEASE   |
+      |  try to get my OTHER  |
+      |  key back!  I've been |
+      |  told that it's deep  |
+      |  in the mines, with a |
+      |  very RUDE dwarf.     |
       -------------------------
 ~
 65 8 0 0 0 0
 D2
+You see a door to the waiting room.
 ~
 door~
 1 -1 6531
 D3
+You see a small wooden door.  It's got a very large lock.
 ~
 door wooden~
 2 6500 6554
 D5
+You see a ladder, and daylight.  It's for ending a visit quickly.
 ~
 ~
 0 -1 6533
+E
+flowers cards card jug boots bath~
+   Each bunch has a card, and she's answered all of them in the same green
+ink.  'You're a DEAR. Ask me again on Thursday.'
+~
+E
+bed pictures picture~
+   There's a small picture by the bed.  It's a dwarf with big ears and a
+nice, silly smile.  'Durn', it says on the back.  'He'd asked me on the
+Wednesday.'  She hasn't written anything else.
+~
 S
 #6533
-The North Side Of Castle Strangelove~
-   You are standing on the north side of Castle Strangelove.  You
-notice that you are no longer inside the mountain anymore either.
-Along the southern horizon you see towering mountains.
-   The only exit, however, is back up the ladder into the Queen's
-Bedroom.
+Behind Castle Truelove~
+   You've come down on the north side of the castle, outside the mountain, in
+the fresh air.  There's nothing here but grass, and a row of mountains to the
+south.  You could only go back up the ladder.
 ~
 65 0 0 0 0 0
 D4
+You see the ladder, and the Queen's window.
 ~
 ~
 0 -1 6532
+E
+grass flowers~
+   There are three hundred and twelve bunches of flowers here, in a heap,
+where they've been thrown from the ladder.  They haven't faded.  It'd be
+easier for everyone if they had.
+~
+E
+mountains mountain~
+   You can count nine of them.  The dwarves say that there used to be ten,
+and that the tenth one was just a very big giant who'd gone home to the
+stone.
+~
 S
 #6534
-The Hospital~
-   You are inside the Dwarven Hospital.  It smells like rubbing
-alcohol, and there is blood all over the walls.
+The Dwarven Hospital~
+   The hospital's very clean, and it's full to the doors.  Nobody in here can
+be lost, and nobody can be cured of having been ill for a very long time.
+The doctor keeps on washing his hands.  The street is to the south.
 ~
 65 8 0 0 0 0
 D2
+You see the street.
 ~
 ~
 0 -1 6519
+E
+beds bed patients patient~
+   An old dwarf takes hold of your sleeve.  'I'm not ILL', he says.  'I'm
+FINISHED. I've done all of it.  I've built a wall, and I've seen the sea.  I
+just can't find the door.'  He pats your hand.  The doctor looks away.
+~
+E
+chart charts wall~
+   'LOST THIS YEAR: 0.' He was proud of that, the first year.  He'd drawn a
+star by it.
+~
 S
 #6535
 Granite Head's Bakery~
-   The aroma coming from this room is astonishing.  You can almost taste
-the pastries dissolving in your mouth.
+   It's warm in here, and it smells so good that you've started to chew.
+Loaves lie on all the shelves, and a tray of danish pastries stands on the
+counter, and shines.  The street is to the east.
 ~
 65 136 0 0 0 0
 D1
+You see the street.
 ~
 ~
 0 -1 6517
+E
+shelves loaves tray danish pastry~
+   They're all today's.  He checks each morning, and he throws nothing away,
+and it's still all today's.  He's making more, anyway.  He likes making it.
+~
+E
+oven coal~
+   He doesn't burn the coal from the new tunnel.  'It doesn't get any
+SMALLER', he'll tell you, if he likes you.  'I put in one lump, four years
+ago.  You can't trust a fire that doesn't want anything.'
+~
 S
 #6540
-The Dark Path~
-   This path is very well worn, and there is an entrance to the mines to the
-east, while the path continues to the north and west.
+The Guarded Path~
+   It's dark here, and the guards like it that way.  The mine is behind a
+door to the east.  A narrow path leads north, and the top of the mountain is
+to the west.
 ~
 65 8 0 0 0 0
 D0
+You see a narrow path under some trees.
 ~
 ~
 0 -1 6504
 D1
+You see an iron door, with a lot of signs on it.
 ~
 door~
 1 6502 6541
 D3
+You see the top of the mountain.
 ~
 ~
 0 -1 6503
+E
+signs sign door~
+   'DANGER.' 'DANGER OF ROCKS.' 'DANGER OF NO ROCKS.' 'NOTHING TO SEE.'
+'ESPECIALLY NO COAL.'
+~
 S
 #6541
 The Mine Entrance~
-   The little path here leads down toward the mines, while the worn path
-continues to the west.
+   You're inside the mine entrance.  Helmets hang here in a row, with candles
+on them, and a time clock stands on the wall.  A ladder leads down into the
+shaft, and the iron door is to the west.
 ~
 65 8 0 0 0 0
 D3
+You see an iron door.
 ~
 door~
 1 6502 6540
 D5
+You see a deep, black shaft.
 ~
 ~
 0 -1 6542
+E
+clock cards card helmets helmet~
+   Everybody's card says the same: 'IN: six.  OUT: six.  BROUGHT UP: ten
+barrels.'  It's always ten barrels.  You go through a whole year of them.  In
+a real mine there'd be a bad day.
+~
 S
 #6542
-At The Bottom Of The Mineshaft~
-   You are at the bottom of the mineshaft.  The air here is very sooty, and
-it is very hard to breath.  The mineshaft leads up and east.
+The Bottom Of The Mineshaft~
+   You're at the bottom of the shaft, and you can taste the air.  A row of
+barrels stands here, and every one is full.  The mine leads east, and the
+ladder leads up.
 ~
 65 9 0 0 0 0
 D1
+You see a tunnel, and some lights.
 ~
 ~
 0 -1 6543
 D4
+You see the ladder, and a small bit of light.
 ~
 ~
 0 -1 6541
+E
+barrels barrel coal~
+   You pick up a lump.  It's got a nick in it, just like a smile.  You pick
+one out of the next barrel, and it's got a nick in it, just like a smile.
+You put them both back.
+~
 S
 #6543
-On The Path Inside The Mine~
-   You are deep inside the mine, and you feel very uncomfortable.  The
-path continues to the east, and leads to the mineshaft to the west.
+The Ten Feet Of Tunnel~
+   This is the tunnel, all ten feet of it.  Miners swing their picks here, in
+time, like one big clock, and the coal comes down where it always does.  The
+tunnel leads east to a crossing, and the shaft is to the west.
 ~
 65 9 0 0 0 0
 D1
+You see a crossing.
 ~
 ~
 0 -1 6544
 D3
+You see the bottom of the shaft.
 ~
 ~
 0 -1 6542
+E
+wall coal tunnel~
+   It's coal, black and shiny.  There are chalk marks on it, with a date by
+each, to show how far they've got.  All of the marks are in the same place.
+The wall comes back at night.  They've sat up to watch it.  It only does it
+if you look away.
+~
+E
+dates date marks chalk~
+   Beside the oldest one it says, 'ODD.' Beside the next, 'VERY ODD.' Beside
+the third it says, 'Tell NOBODY', and there's a little drawing of a purse.
+~
 S
 #6544
 The Mine Crossroad~
-   You are at a crossroad in the mine.  There is a door to the north,
-and the path continues to the south, east, and west.
+   Four ways meet here under a lamp.  There's a locked door to the north,
+with a skull on it, and the skull's got its tongue out.  A store room is to
+the east, a tool room is to the south, and the tunnel is to the west.
 ~
 65 9 0 0 0 0
 D0
+You see a locked door with a skull on it.  The lock takes an old key.
 ~
 door~
 2 6516 6546
 D1
+You see a room full of coal.
 ~
 ~
 0 -1 6545
 D2
+You see a small room with tools in it.
 ~
 ~
 0 -1 6551
 D3
+You see the tunnel, and the miners.
 ~
 ~
 0 -1 6543
+E
+skull door~
+   'NOT A MINE', somebody has written under it.  'A MAZE. I built it MYSELF.
+GO AWAY. If the Queen has sent you, GO AWAY TWICE.'
+~
 S
 #6545
 The Coal Room~
-   You are inside the storage area for the raw materials that are
-found down here.  The room is very unsturdy as the supports are
-very rickety.
+   The coal goes up to the roof in here.  The posts that hold up the roof
+bend out like bandy legs, and creak when you breathe in.  The crossing is to
+the west.
 ~
 65 9 0 0 0 0
 D3
+You see a crossing.
 ~
 ~
 0 -1 6544
+E
+posts post roof~
+   They've been about to break for years.  Someone has given the worst one a
+small medal.
+~
+E
+ledger book coal~
+   The ledger's on a nail.  'DUG THIS YEAR: 3,650 barrels.  SOLD: 365. LEFT
+IN THE WALL: all of it.'  The next page is only sums.  They get smaller, and
+the ink gets darker, and at the bottom he has written, 'It's a GIFT. Don't
+look at it too hard.'
+~
 S
 #6546
 The Mine Maze~
-   You have entered the maze of the mines.  To the east you can see
-some inscriptions, and you can exit to the south.
+   You're inside the maze, just behind the door.  The walls have been
+smoothed, and somebody's put up a rail, and a small brass sign that says
+'THIS WAY TO GET LOST'. The maze goes on to the east, and the locked door is
+to the south.
 ~
 65 9 0 0 0 0
 D1
+You see some writing on a wall.
 ~
 ~
 0 -1 6547
 D2
+You see a locked door.
 ~
 door~
 2 6516 6544
+E
+rail sign walls wall~
+   It's good work, and it's been done by one dwarf, by himself, with a small
+hammer.  He must have wanted very badly to have something between him and
+everybody.
+~
 S
 #6547
-At The Maze Inscription~
-   You are inside the maze, but not far enough in that you could
-get lost.  There is an enscription on the wall which says:
+The Writing In The Maze~
+   You aren't far enough into the maze yet to get lost in it, but you can see
+it from here.  It begins to the north.  The door is to the west.  The passage
+to the east is a short cut out, and there's no way back in by it.
+Something's been carved into the wall:
           1    3    2    4
           N    W    N    S
 This isn't too tough, so don't take it so rough.
 ~
 65 9 0 0 0 0
 D0
+You see the maze.  It looks back.
 ~
 ~
 0 -1 6548
 D1
+You see the crossroad.  It's a drop.  You could get out there, and you
+couldn't get back in.
 ~
 ~
 0 -1 6544
 D3
+You see the way back to the door.
 ~
 ~
 0 -1 6546
+E
+writing inscription wall carving numbers~
+   You read it from left to right, and then you read the numbers, and then
+you feel clever.
+~
 S
 #6548
-The Maze~
-   You are in a maze.
+In The Maze, With A Boot~
+   You're in a maze.  A boot stands in the middle of the floor.  The ways
+lead north, south and west, and they all look right.
 ~
 65 9 0 0 0 0
 D0
+The maze goes on.
 ~
 ~
 0 -1 6549
 D2
+The maze goes on.  You think that there's some writing there.
 ~
 ~
 0 -1 6547
 D3
+The maze goes on.  It looks a lot like this part.
 ~
 ~
 0 -1 6548
+E
+boot~
+   It's a dwarf's left boot, and there's a note in it.  'If you find the
+other one, then you've gone wrong.'
+~
 S
 #6549
-The Maze~
-   You are in a maze.
+In The Maze, With A Snake Skin~
+   You're in a maze.  A dry snake skin as long as a street goes along the
+wall.  The ways lead north, south and west.
 ~
 65 9 0 0 0 0
 D0
+The maze goes on.
 ~
 ~
 0 -1 6548
 D2
+The maze goes on.
 ~
 ~
 0 -1 6548
 D3
+The maze goes on.
 ~
 ~
 0 -1 6550
+E
+skin snake~
+   You walk along it for a while.  It's thirty paces, and that's the small
+one.
+~
 S
 #6550
-The Maze~
-   You are in a maze.
+In The Maze, With A Window~
+   You're in a maze.  Somebody has hung up a picture of a window here, with a
+view of some hills.  The ways lead north, east, south and west.
 ~
 65 9 0 0 0 0
 D0
+The maze goes on.
 ~
 ~
 0 -1 6549
 D1
+The maze goes on.
 ~
 ~
 0 -1 6549
 D2
+The maze goes on.  It smells of soup.
 ~
 ~
 0 -1 6552
 D3
+The maze goes on.
 ~
 ~
 0 -1 6548
+E
+picture window hills~
+   There's a small dwarf in it, on the hill, and he's waving goodbye.  If you
+look at it for long enough you'd say that he's got further away.
+~
 S
 #6551
-The Mining Equipment Room~
-   This is the storage room for equipment used by the Dwarven miners.
-It is very small, and you can tell that not many miners actually use
-equipment.
+The Tool Room~
+   The miners keep their tools in here, and there's dust on most of them.
+You don't need a lot of tools for a wall that wants to come down.  The
+crossing is to the north.  There's a stone door in the back wall, or a
+picture of one.
 ~
 65 9 0 0 0 0
 D0
+You see a crossing.
 ~
 ~
 0 -1 6544
+E
+door picture back wall bolt~
+   It's been cut into the bare rock, with hinges, and a frame, and a big bolt
+on this side.  'FOR THE OTHERS, WHEN THEY COME', it says over it.  The nine
+old ones made it, when they'd got here from the old mine.  You put your ear
+to the stone.  Very far away, and very far down, somebody's still digging.
+They aren't getting any nearer.  The bolt's been kept oiled.
+~
+E
+tools tool dust pick picks~
+   There's a pick for every name on the wall.  The newest one looks almost
+blessed.
+~
 S
 #6552
 The End Of The Maze~
-   You have solved the maze.  You can tell by the last few moves
-that there is no way that a dumb worker could have figured that
-out.  It seems pretty desolate here.  To the south is a bleak
-room.  To the north, you see the maze.  There is a sign above
-the south exit:
+   You've come to the end of the maze, and you did it by thinking, or by
+luck, and nobody saw which.  The mazekeeper's room is to the south, and the
+maze is to the north.  There's a sign:
 THOSE WHO ENTER, PLAN ON A TIMELY DEATH.
 (ESPECIALLY IF YOU'RE LOYAL TO THE QUEEN)
 ~
 65 9 0 0 0 0
 D0
+You see the maze.
 ~
 ~
 0 -1 6550
 D2
+You see a light.  It's pale, and very steady.
 ~
 ~
 0 -1 6553
+E
+sign~
+   'TIMELY' has been underlined three times, as if it were the best thing
+that anybody could wish you.
+~
 S
 #6553
 The Mazekeeper's Room~
-   You have entered the Mazekeeper's room.  There are pictures of
-the Queen with darts thrown at it.  Spraypainted on the wall are
-things like 'the queen shall suffer' and 'Catholics Rule'.
+   This is the mazekeeper's room.  There's a pot of soup, a narrow bed, and a
+picture of the Queen with darts in it.  A sheet hangs over something tall in
+the corner, and light comes out from under it.  The maze is to the north.
 ~
 65 9 0 0 0 0
 D0
+You see the end of the maze.
 ~
 ~
 0 -1 6552
+E
+picture queen darts dart~
+   None of the darts has hit her.  They go all around the edge, very close,
+as neat as a frame.
+~
+E
+sheet corner lamp light tall~
+   You lift the sheet.  It's a lamp, on a silver foot, and it burns pale and
+steady.  'To the Queen under the Mountain', says the label, 'so that your
+mountain need never be empty.  With the compliments of the HIGH TOWER OF
+MAGIC.' You put the sheet back.  It comes through it, and through the rock,
+and all the way up the seam.
+~
+E
+wall writing paint~
+   'THE QUEEN SHALL SUFFER', it says in big red letters, and then, smaller,
+'if somebody doesn't tell her soon.'  It goes on around the wall.  'I TOLD
+her what it does.  I told ALL of them.  A mine has got to run out!  That's
+how you know you've BEEN there!  They said, Have a day off.'
+~
 S
 #6554
 The Treasury~
-   This room appears to be the Queen's Treasury.  There is one
-exit, back to the east.
+   This is the Queen's treasury, and most of it is rings.  There are three
+hundred and twelve, each in its own small box, and all of the boxes are open.
+The door is to the east.
 ~
 65 520 0 0 0 1
 D1
+You see a small wooden door.
 ~
 door~
 2 6500 6532
+E
+rings ring boxes box~
+   They're gold, all of them, and each has got a name in it.  There's one
+empty box, at the front, and it's the oldest, and the cheapest.  'From D.'
+~
+E
+bill bills paper~
+   There's a heap of bills.  'Sold to the High Tower: coal, 365 barrels.
+Paid.'  There's a letter with it.  'Dear Madam, no, we don't need it for
+anything.  We merely like to know that it's still coming.'
+~
 S
 $~
