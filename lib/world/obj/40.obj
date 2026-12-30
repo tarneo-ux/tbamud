@@ -3,7 +3,7 @@ ring yellow green~
 a yellow and green ring~
 A ring is here, with yellow and green ornamentation.  It looks very old.~
 ~
-9 dhq 0 0 0 ab 0 0 0 0 0 0 0
+9 dq 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 1 50 20 7 0
 E
@@ -12,7 +12,7 @@ ring yellow green~
 SERVICE' is written inside it.
 ~
 A
-1 -2
+5 1
 #4001
 carcass goblin~
 a goblin's carcass~

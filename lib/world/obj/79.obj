@@ -109,6 +109,8 @@ found it.  It'd been put on by somebody who'd wanted a worse monster.
 ~
 A
 17 -4
+A
+19 1
 #7908
 waybread bread~
 some waybread~
@@ -180,9 +182,7 @@ helmet chaos~
 keep your head on.  It's angry about something, and it can't remember what.
 ~
 A
-19 2
-A
-24 -2
+19 1
 #7913
 sword two-handed~
 a two-handed sword~
@@ -223,12 +223,14 @@ some silvery leg plates~
 On the floor you see some leg plates.~
 ~
 9 gkl 0 0 0 af 0 0 0 0 0 0 0
-7 0 0 0
+10 0 0 0
 40 125 50 26 0
 E
 plates leg silvery~
    They're silver, or platinum, with a rose on each knee.
 ~
+A
+5 1
 #7916
 gloves silvery silver~
 a pair of silvery gloves~
@@ -274,32 +276,38 @@ E
 inscription~
    The inscription reads: Pax Est Sanctuum
 ~
+A
+13 10
 #7919
 boots heavy plated~
 a pair of heavy plated boots~
 A pair of heavy plated boots stand on the floor.~
 ~
 9 gkl 0 0 0 ag 0 0 0 0 0 0 0
-5 0 0 0
+8 0 0 0
 40 350 35 26 0
 E
 boots heavy plated~
    They're made of some silvery metal, and they squeak.  He's sorry about
 that.
 ~
+A
+13 10
 #7920
 plates arm silvery silver~
 some silvery arm plates~
 On the floor you see some arm plates.~
 ~
 9 gkl 0 0 0 ai 0 0 0 0 0 0 0
-7 0 0 0
+8 0 0 0
 40 800 50 26 0
 E
 plates arm silvery silver~
    They're silver, or platinum.  There's a rose on each elbow, and he's got
 to be careful at the table.
 ~
+A
+1 1
 #7921
 barrel water~
 a barrel of water~

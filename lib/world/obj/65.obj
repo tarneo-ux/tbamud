@@ -139,7 +139,7 @@ a dwarven helmet~
 A dwarven helmet is here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
-4 0 0 0
+8 0 0 0
 4 250 50 21 0
 E
 helmet dwarven~
@@ -200,13 +200,15 @@ a mining pick~
 There is a mining pick here.~
 ~
 5 i 0 0 0 an 0 0 0 0 0 0 0
-4 1 6 11
+4 2 6 11
 9 300 10 19 0
 E
 pick mining~
    It looks almost blessed!  There's a name on the handle, 'Durn', and the wood
 is worn in the shape of his hands.
 ~
+A
+18 1
 #6515
 key deep green~
 a deep green key~

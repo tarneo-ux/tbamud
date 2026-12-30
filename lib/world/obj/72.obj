@@ -61,7 +61,7 @@ purple color.  If you listen, it mumbles: names, mostly, and what they had
 for tea.
 ~
 A
-24 2
+24 -2
 A
 17 -10
 #7204
@@ -95,8 +95,8 @@ skull white~
 a strange white skull~
 A strange white skull lies on the floor looking at you.~
 ~
-9 abh 0 0 0 ae 0 0 0 0 0 0 0
-1 0 0 0
+9 ab 0 0 0 ae 0 0 0 0 0 0 0
+4 0 0 0
 30 1 250 6 0
 E
 white skull~
@@ -107,8 +107,6 @@ E
 writing text~
    You read the number '666'.
 ~
-A
-2 -4
 #7207
 gauntlets muddy~
 a pair of muddy gauntlets~

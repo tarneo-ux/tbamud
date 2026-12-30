@@ -4,7 +4,7 @@ some Black Pawn Armor~
 A pile of black armor is here.~
 ~
 9 j 0 0 0 ad 0 0 0 0 0 0 0
-1 0 0 0
+3 0 0 0
 13 300 1 6 0
 E
 armor black pawn~
@@ -17,7 +17,7 @@ some White Pawn Armor~
 A pile of white armor is here.~
 ~
 9 k 0 0 0 ad 0 0 0 0 0 0 0
-1 0 0 0
+3 0 0 0
 13 300 1 6 0
 E
 armor white pawn~
@@ -56,15 +56,13 @@ some Black Rook Armor~
 Some armor made from the remains of a black rook lies heaped on the floor.~
 ~
 9 aj 0 0 0 ad 0 0 0 0 0 0 0
-2 0 0 0
+8 0 0 0
 50 170 5 27 0
 E
 armor black rook~
    It's black stone, cut up to fit a person, and it still wants to go in
 straight lines.
 ~
-A
-17 2
 A
 5 1
 #3605
@@ -73,15 +71,13 @@ some White Rook Armor~
 Some armor made from the remains of a white rook lies heaped on the floor.~
 ~
 9 agk 0 0 0 ad 0 0 0 0 0 0 0
-2 0 0 0
+8 0 0 0
 50 170 5 27 0
 E
 armor white rook~
    It's white stone, cut up to fit a person.  There's a bit of geranium in
 the elbow.
 ~
-A
-17 2
 A
 5 1
 #3606
