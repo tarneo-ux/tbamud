@@ -1171,42 +1171,58 @@ polished silver blade that tapers at the end into what must be the finest point
 you have ever seen.
 ~
 #5493
-key~
+key jail~
 the jail key~
 The key to the jail lies here.~
 ~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 5493 0 0 0
 1 100 200 0 0
+E
+key jail~
+   It's big, and greasy from being slept on.  It opens the jail and all of
+the cells below the palace.  It's one size fits all.
+~
 #5494
-key~
+key dungeon~
 the dungeon key~
 The dungeon key lies here.~
 ~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 5494 0 0 0
 1 100 200 0 0
+E
+key dungeon~
+   It's rusty.  It's the only rust in New Thalos, and somebody has kept it
+very carefully.
+~
 #5495
 claw wolverine~
 the wolverine claw~
-A claw from some animal lies here.~
+A glove with long thin claws lies here.~
 ~
 5 bl 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 8
 2 400 50 0 0
+E
+claw wolverine~
+   It's a glove with four long blades on it.  It's no good for picking your
+nose.  There's a name tape inside: 'NOT FREDDY'S.'
+~
 A
 13 -20
 #5496
-wrath allah mace~
-the wrath of Allah~
+silence mace~
+the Silence~
 A large ornate mace floats above the ground here.~
 ~
 5 agmop 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 6
 16 250 125 0 0
 E
-wrath allah mace~
-   This enormous weapon looks like it could pound the stuffing out of anything
-or anyone around.
+silence mace~
+   This enormous weapon looks like it could pound the stuffing out of
+anything, or anyone.  It doesn't make a sound when you swing it, and none
+when it lands.  What you hear is what comes after.
 ~
 $~
