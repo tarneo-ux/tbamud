@@ -1,858 +1,1486 @@
 #6300
-Arachnos Zone Description Room~
-You are in an unfinished room.
+A Corner That Was Never Spun~
+   Nobody has spun this room yet.  There is one thread, and a good deal of
+nothing for it to be tied to.
 ~
 63 0 0 0 0 0
 S
 #6301
-The Webbed Entrance~
-   Sticky, sticky, sticky!  The ground is cluttered with leaves,
-decayed remains of webbed crickets, beetle, rats, dogs, and even
-humans.  You begin to wonder about what lies ahead.  The air is
-damp here, and even the little light that shines through the
-canopy seems to be absorbed into the webbing.
+The Gate Of The Web~
+   This is the gate of a town, and the town is made of web.  It is stretched
+between the tops of the trees, street above street, as far as you can see.
+The threads by the gate are as thick as your leg and gray with age.  A
+doormat has been spun into the floor.  The way in is to the north, and to the
+south a sticky trunk leads down to the forest.
 ~
 63 4 0 0 0 1
 D0
+A passage of old webbing leads into the town.
 ~
 ~
 0 -1 6302
 D2
+A sticky trunk, and a gap in the web that lets you out again.
 ~
 ~
 0 -1 6132
+E
+web webbing threads thread~
+   Most spiders eat their web every night and spin a new one in the morning.
+You can see where this one was bitten through, once, to take it down.  It has
+healed.  There are ten years of webs here, one on top of the other.
+~
+E
+doormat mat~
+   It says 'WELCOME', and it is very sticky.
+~
+E
+gate~
+   A list hangs beside it, in small round letters.  'The LOWER WEB is for
+beginners, but don't bother the wasp.  The WINDING HOUSE is LEVEL 11. THE
+HIGH WEB is LEVEL 13, and some people up there are 24 and MORE. Climb down
+from the high web at the QUIET TREE TOP.'
+~
 S
 #6302
-The Webby Passage~
-   You find that footing here is very good, almost too good.  The
-limbs are coated with cobwebs and seem unusually strong for tree
-branches.  Paths lead in four directions.  The eastward path goes
-down a bit.
+Where Four Streets Meet~
+   Four streets of web meet here, and it is easy to walk on them if you don't
+stop.  A signpost of twigs has been spun into the middle.  You can go north,
+east or west, and the gate is to the south.
 ~
 63 0 0 0 0 2
 D0
+A street of web, with tiny threads in the air above it.
 ~
 ~
 0 -1 6304
 D1
+The street slopes down a bit.
 ~
 ~
 0 -1 6305
 D2
+The gate, and the way out.
 ~
 ~
 0 -1 6301
 D3
+A round, papery hole in a wall.  Something hums behind it.
 ~
 ~
 0 -1 6303
+E
+signpost sign post twigs~
+   'NORTH, nursery.  EAST, porters, keep to the left.  SOUTH, out.  WEST,
+WASP. She is LEVEL FOURTEEN and has not been out for years and is VERY cross
+about it.'
+~
+E
+streets street web~
+   The top layer is white.  The one under it is gray, and the one under that
+is nearly black.  A dog's lead goes down into it, all the way to the bottom,
+and now and then it gives a friendly tug.
+~
 S
 #6303
 The Wasp Hive~
-   Drones scuttle about in this room.  The cells on the walls are
-honeycomb in shape and many of the maggots and wasps you see have
-fang-marks on their bodies.  You sense some order in their markings.
+   Six-sided cells of gray paper cover the walls of this hive from the floor
+to the ceiling, and drones scuttle about between them.  The spiders took the
+hive with everybody in it.  There are fang marks on some of the wasps, and it
+hasn't stopped any of them from working.  The only way out is to the east.
 ~
 63 0 0 0 0 2
 D1
+A round hole leads out to the street.
 ~
 ~
 0 -1 6302
+E
+cells cell walls wall~
+   There is a grub in every cell, fat and white and fast asleep.  They should
+have had wings by last summer.  The drones feed them, and tuck them in, and
+they don't get any bigger.
+~
+E
+marks wasps drones drone~
+   The marks are in rows, like tallies.  The spiders have been counting their
+stores.  It has always come to the same number, and that has made them
+suspicious.
+~
 S
 #6304
-The Webby Passage~
-   Another webby passage, all sticky and wet.  Tiny ballooning
-spiders fill the air.  It seems that these young ones are newborns.
+The Nursery Street~
+   The air of this street is full of tiny spiders on threads of their own,
+each one hoping for a breeze.  They are supposed to blow away, and see the
+world.  The streets lead east and south.
 ~
 63 0 0 0 0 2
 D1
+The street slopes down, under a much bigger one.
 ~
 ~
 0 -1 6305
 D2
+The street leads back to a crossing.
 ~
 ~
 0 -1 6302
+E
+spiders spider threads thread air~
+   One of them drifts up to your nose.  It has packed a very small lunch.  It
+asks if you happen to be the wind.  You puff at it, as nicely as you can, and
+it goes three feet, and shouts 'Whee!', and comes back.
+~
 S
 #6305
-Beneath The Busy Path~
-   You here the sounds of crawling arachnids above.  The rhythms of
-the footsteps suggest a primitive order in there movement.  The light
-seems brighter upwards.
+Beneath The Busy Street~
+   You are underneath a very busy street.  Hundreds of feet are going by over
+your head, eight at a time, and all of them are in step.  A web ladder leads
+up to where the light is, and a quieter street goes off to the west.
 ~
 63 0 0 0 0 2
 D3
+A quiet street, with a lot of little threads over it.
 ~
 ~
 0 -1 6304
 D4
+A ladder of web leads up to the busy street.
 ~
 ~
 0 -1 6306
+E
+feet street~
+   Left, left, left, left, right, right, right, right.  After a while your
+own feet are doing it.
+~
+E
+ladder web~
+   Every rung has been worn smooth and mended, and worn smooth and mended.
+~
 S
 #6306
-On The Busy Path~
-   Spiders, spiders, everywhere!  It is almost ant-like in efficiency
-with one big difference.  The spiders here are carrying ant-corpses,
-as well as rats, wolves, and humans.
+On The Busy Street~
+   Porters hurry past on both sides of you, each with a neat white parcel on
+its back.  Nobody bumps into you.  Nobody even looks at you, and it isn't
+very flattering.  The street goes south, and a ladder leads down.
 ~
 63 0 0 0 0 2
 D2
+The street goes on, full of porters.
 ~
 ~
 0 -1 6307
 D5
+A ladder of web leads down, under the street.
 ~
 ~
 0 -1 6305
+E
+porters porter spiders spider~
+   They are carrying the parcels to the larder.  When you look a bit longer,
+you see some others, who are carrying parcels away from the larder.  They are
+the same parcels.
+~
+E
+parcels parcel~
+   One of them sneezes as it goes by.  'Bless you,' says the porter.
+~
 S
 #6307
-On The Busy Path~
-   Spiders, spiders, everywhere!  It is almost ant-like in efficiency
-with one big difference.  The spiders here are carrying ant-corpses,
-as well as cats, wolves, and humans.
+The Larder~
+   The larder of the web hangs beside the street here, and it goes up and up
+like the shelves of a library.  Every parcel has a label.  The porters come
+and go with ladders.  The street leads north and east.
 ~
 63 0 0 0 0 2
 D0
+The street goes on, to a ladder that leads down.
 ~
 ~
 0 -1 6306
 D1
+The street goes on to a big crossing.
 ~
 ~
 0 -1 6308
+E
+larder shelves shelf parcels parcel labels label~
+   'CAT, tabby.  Best before: ANY TIME.' 'WOLF, gray.  Best before: ANY
+TIME.' 'TAX COLLECTOR. Best before: ANY TIME.' They have crossed out the
+dates that used to be there.  Nothing has ever gone off, and so nobody has
+ever been hungry, and so nobody has ever eaten any of it.
+~
+E
+porters porter ladders ladder~
+   They have got a system.  You can tell from the way that they don't explain
+it.
+~
 S
 #6308
-On The Busy Path~
-   Spiders, spiders, everywhere!  It is almost ant-like in efficiency
-with one big difference.  The spiders here are carrying ant-corpses,
-as well as cats, dogs, and humans.
+The Porters' Crossing~
+   Four lines of porters cross here, straight through one another, and none
+of them slows down.  A big old spider in a white sash stands in the middle
+and waves all her front legs at once.  Ways lead north, east, south and west.
 ~
 63 0 0 0 0 2
 D0
+The street goes past the larder.
 ~
 ~
 0 -1 6307
 D1
+A line of porters goes back to the start of the street.
 ~
 ~
 0 -1 6306
 D2
+A slope leads down, under the street.  You can't come back up it.
 ~
 ~
 0 -1 6305
 D3
+The street goes on to a fork.  It is quieter there.
 ~
 ~
 0 -1 6309
+E
+lines line porters porter~
+   You try to follow one of the porters with your eyes.  It goes east, and
+comes back from the north, and goes south, and comes back from the west.  It
+has been on its way for years.  It is nearly there.
+~
+E
+sash spider old~
+   'KEEP MOVING, DEAR,' says the sash.
+~
 S
 #6309
-A Split In The Path~
-   As always, there is a split in the road.  One road is strewn with
-cricket feelers.  The other is well-kept and suitable for smooth
-travelling.  The webbing that was prevalent in earlier rooms is almost
-non-existant now.
+The Fork In The Street~
+   The street forks here.  The branch to the north is covered in cricket
+feelers.  The one to the south has been swept, and it has a hand rail, and
+you can't see one single thread of web on it.  The busy street is to the
+east.
 ~
 63 0 0 0 0 2
 D0
+A branch with a lot of feelers on it.  Something soft grows there.
 ~
 ~
 0 -1 6310
 D1
+The busy street, with its porters.
 ~
 ~
 0 -1 6308
 D2
+A clean, bare path.  It is very quiet.
 ~
 ~
 0 -1 6320
+E
+feelers feeler crickets cricket~
+   They have been dropped, all in the one direction, by crickets in a hurry.
+You can hear them still, chirping, somewhere inside a wolf spider.
+~
+E
+rail path~
+   A notice hangs on the hand rail.  'To the WINDING HOUSE. LEVEL 11. New
+hands are always wanted.  You don't have to bring your own.'
+~
 S
 #6310
-A Fuzzy Tree Limb~
-   You are on a 'fuzzy' tree limb.  Interesting, since the branches
-seem to have 'hairs' sprouting from its bark.  As you look closer
-you see millions of aphids covering each limb.
+The Green Branch~
+   This branch is covered in soft green fur, and the fur is walking about.
+It is millions of greenflies, and the spiders keep them, like cows.  The
+branch leads south and west.
 ~
 63 0 0 0 0 2
 D2
+The branch leads back to a fork.
 ~
 ~
 0 -1 6309
 D3
+The branch joins the trunk of the tree.
 ~
 ~
 0 -1 6311
+E
+fur greenflies greenfly flies aphids aphid cows~
+   A tiny bell hangs around the neck of the one in front.  A tiny gate has
+been left open, and nobody has run away.  They have eaten this same branch
+bare every day for years, and every night it grows back, and it is so tired
+of it.
+~
 S
 #6311
-The Tree Trunk~
-   You feel that you can rest here safely.  There is evidence of
-webbing here, but it is of a finer quality.
+The Hammock By The Trunk~
+   The branch meets the trunk here, and there is a flat place, dry and out of
+the wind.  Somebody has spun a hammock across it, with a pillow, and has done
+it very well.  You could rest here in peace.  The branch goes east, and a
+ledge leads south around the trunk.
 ~
 63 4 0 0 0 2
 D1
+A branch with green fur on it.
 ~
 ~
 0 -1 6310
 D2
+A ledge leads around the trunk.  There are some shells of beetles on it.
 ~
 ~
 0 -1 6312
+E
+hammock pillow~
+   'For travelers,' says a tag on it.  'I do not web people.  I think it is
+common.  I run them down, like a lady.  Get a good night's sleep first, dear,
+it is more fun.  YOUR NEIGHBOR (LEVEL SIX).'
+~
+E
+trunk ledge~
+   You feel the tree breathe out.  It would like to lie down, too.
+~
 S
 #6312
-The Tree Lair Entrance~
-   It seems the inhabitant of this place does not web her victims,
-as evidenced by the remains before you.  The area is cluttered with
-desiccated corpses, apparently bitten but unwebbed, and drained of
-their life juices.
+The Wolf Spider's Step~
+   Dry husks have been stacked beside the ledge here, as tidy as firewood.
+There are beetles, and rats, and something with boots on.  None of them has
+got any web on it.  The ledge leads north, and to the west there is a dark
+hole in the trunk.
 ~
 63 0 0 0 0 2
 D0
+The ledge leads around to a flat place.
 ~
 ~
 0 -1 6311
 D3
+A dark hole.  It has a very clean step.
 ~
 ~
 0 -1 6313
+E
+husks husk boots beetles rats~
+   She has drunk every one of them dry, and they are quite light now, and
+rather embarrassed.  One of the rats is reading.  'It isn't so bad,' says the
+one with the boots.  'I used to be fat.'
+~
 S
 #6313
-The Wolf Spider Lair~
-   Very dark, as all lairs of spiders are.  Not much of furnishings
-save an exit.  The wolf spider keeps no corpses here, but rather
-throws them out at her leisure.
+The Wolf Spider's Lair~
+   It is dark in this lair, and it smells of floor polish.  The wolf spider
+keeps no web and no furniture, and she throws the dinner things out of the
+door when she is done.  The only way out is to the east.
 ~
 63 0 0 0 0 2
 D1
+The way out, over a clean step.
 ~
 ~
 0 -1 6312
+E
+lair floor~
+   Her running shoes stand by the wall, in pairs.  There are four pairs.
+Above them somebody has scratched a line for every chase, and written beside
+each one of them: 'Won.'  'Won.'  'Won.'  The last one says: 'Won.  Why isn't
+it fun any more?'
+~
 S
 #6320
-The Webless Path~
-   Strange.  No webbing here.  In fact, no sounds whatsoever.
-The path continues northward, where you find that you may have
-to tightrope your way across a ravine.
+The Bare Path~
+   There is no web here at all, and there is no sound, either.  The path is a
+bare branch with a hand rail, and it leads to the edge of a ravine.  The path
+goes north, and a single line of silk leads out to the west.
 ~
 63 0 0 0 0 2
 D0
+The path leads back to the fork.
 ~
 ~
 0 -1 6309
 D3
+One line of silk, across a ravine.  It looks strong enough.
 ~
 ~
 0 -1 6321
+E
+rail path branch~
+   Somebody has cut their name into the rail, and somebody else has, and
+somebody else.  All of them are on the side for people who are going west.
+~
+E
+ravine line silk~
+   It is a long way down.  Something down there is throwing colors on the
+rocks.
+~
 S
 #6321
 Above The Ravine~
-   Stranger still.  Your feet get a real firm grip on the spiderline.
-You are above a deep ravine.  This line connects you between two trees.
-Below you can see a prismatic web with lots of animal bones caught in it:
-some bear and small deer bones in fact.  No human skeletons are visible
-(yet).
+   You are standing on one line of silk above a deep ravine.  It holds on to
+your feet, and you find that you don't mind.  Under you a web of all colors
+is stretched from wall to wall.  The line leads east and south, and you could
+let yourself down into the web.
 ~
 63 0 0 0 0 2
 D1
+The line leads back to a bare path.
 ~
 ~
 0 -1 6320
 D2
+The line leads on, into some white trees.
 ~
 ~
 0 -1 6323
 D5
+A web of all colors hangs down there.
 ~
 ~
 0 -1 6322
+E
+web colors bones ravine~
+   You can see some deer in it, and a bear, and a very surprised goat.  They
+have all been there so long that they have stopped being surprised, except
+for the goat.
+~
+E
+line silk~
+   You pluck it.  It hums a low note.  Three seconds later, someone up ahead
+hums it back.
+~
 S
 #6322
 The Rainbow Web~
-   This is the rainbow web -- each strand, each link, a hue of violently
-sharp colors and contrasts.  The resident here seems to have a command
-of light as well.
+   Every thread of this web is a different color, and every color is a bit
+too bright.  It hurts to look at, and it hurts to stop.  The one who made it
+isn't at home.  The only way is up.
 ~
 63 0 0 0 0 2
 D4
+A line of silk crosses the ravine up there.
 ~
 ~
 0 -1 6321
+E
+thread threads web colors color~
+   A rainbow got caught here, one afternoon after the rain.  It was only
+passing.  It ought to have been gone in five minutes, and that was the best
+thing about it.  By now even the goat is sick of it.
+~
 S
 #6323
-The Web Forest~
-   The trees here take on a different appearance -- they are not trees
-anymore, but disjointed make-shift silken made shafts, sticky to the
-touch, and webby in texture.  This is another world it would appear.
+The White Columns~
+   There were trees here, and somebody has spun around them until there
+weren't.  Now there are only white columns, sticky and silent, and not quite
+straight.  A line of silk leads north over a ravine.  A steep path goes down
+between the columns, and you can hear a creaking noise there, and somebody
+who is counting.
 ~
 63 0 0 0 0 2
 D0
+A line of silk, over a ravine.
 ~
 ~
 0 -1 6321
 D5
+A steep path leads down to the winding house.  LEVEL 11.
 ~
 ~
 0 -1 6324
+E
+trees tree columns column~
+   You lay your hand on one of them.  Very far down, something with leaves is
+holding its breath.
+~
 S
 #6324
-The Slave Pit~
-   You have entered the slave pit.  A voice blares in the distance,
-'Get back to work, maggots!'  Rails upon rails of mined gold and silver
-clutter the trail beneath you.
+The Winding House~
+   This is the winding house.  Wheels as high as a man stand here in rows,
+and the people who were caught in the web go around with them and wind up the
+thread.  A voice calls out from somewhere, 'Mind the end!  Has anybody seen
+the end?'  A path leads north, and another one goes up.
 ~
 63 0 0 0 0 2
 D0
+A thin path of web, with yellow lamps along it.
 ~
 ~
 0 -1 6325
 D4
+A steep path leads up between some white columns.
 ~
 ~
 0 -1 6323
+E
+wheels wheel thread~
+   The thread comes out of a hole in the wall, goes around all of the wheels,
+and leaves by another hole in the wall.  You take a look behind the wall.  It
+is the same thread.
+~
+E
+people winders~
+   They were told that they could go home when they got to the end.  That was
+seven years ago.  They haven't got a day older, and they have worn out eleven
+wheels.
+~
+E
+voice~
+   It belongs to a spider who is up in the rafters, behind a desk.  It is
+having a bad year, too.
+~
 S
 #6325
-The Tether Path~
-   Another tether path just like the rest of them.  Surprisingly
-well-lit by the golden orbs that hang from the sides, you can see
-the paths become finer and finer in quality.
+The Firefly Path~
+   Golden globes hang on both sides of this path, and shed a warm yellow
+light on you.  The webbing is finer here than it was below.  Someone has
+begun to take trouble.  The path leads east and west.
 ~
 63 0 0 0 0 2
 D1
+The path goes on to a crossing.  It gets thinner.
 ~
 ~
 0 -1 6326
 D3
+The path leads back to the winding house.
 ~
 ~
 0 -1 6324
+E
+globes globe light lamps lamp~
+   There is a firefly in each of them.  They only shine in June, in the
+evening, for about two weeks, and they do it to meet somebody.  It has been
+the same evening for a long while.  They have met everybody.
+~
 S
 #6326
-A Road Crossing~
-   Another shifty little strand of webs, almost ethereal in nature.
+The Knot In The Air~
+   The path is so thin here that you can see the clouds through it, and they
+are underneath you.  It ends in the air.  A thick strand comes down from
+above and is knotted to the end of it, and there is a sign on the knot.  The
+path leads back to the west, and you could climb up.
 ~
 63 0 0 0 0 2
 D3
+The path leads back, between two rows of lamps.
 ~
 ~
 0 -1 6325
 D4
+A thick strand leads up.  The air around it isn't quite the right color.
 ~
 ~
 0 -1 6327
+E
+sign knot~
+   'THE HIGH WEB. LEVEL 13 AND UP. THIS WAY YOU CAN ONLY GO FORWARD, once you
+are past the leader strand.  The way home is the QUIET TREE TOP.' Underneath,
+in pencil: 'From the middle: EAST, SOUTH, EAST, WEST, WEST, WEST, DOWN. I
+found out for you.  - H.'
+~
+E
+clouds cloud~
+   One of them has a corner missing.  It has been used to stuff a pillow.
+~
 S
 #6327
-A Leader Strand~
-   This strand is weightier, more sturdy.  It shimmers as you step on
-it.  You are definitely not in the Midgaardian realms anymore.  Just
-where you are you can't tell.  It feels like you're moving through
-ether.  You can still get back down to more surer lands.
+The Leader Strand~
+   This strand is as thick as a mast, and it shimmers when you step on it.
+You aren't above Haon-Dor any more.  You can't tell what you are above.  You
+can still climb down from here to safer places, and the strand goes on to the
+north.
 ~
 63 0 0 0 0 2
 D0
+The strand goes on to a gate that isn't always there.  There is no coming
+back that way.
 ~
 ~
 0 -1 6328
 D5
+You can still climb down there, to the end of a path.
 ~
 ~
 0 -1 6326
+E
+strand mast~
+   A web has to be tied to something.  When she ran out of trees she tied it
+to the clouds, and when she ran out of clouds she threw a line out into the
+dark, as hard as she could, and it caught.  She has never found out on what.
+~
 S
 #6328
-The Entrance Of The Ethereal Web~
-   You are at the entrance to ethereal web.  Flickering in and out,
-in and out, each strand reveals a different hue from black to green
-to blue.
+The Flickering Gate~
+   A gate of silk flickers in front of you, in and out, black and green and
+blue.  Each time it goes out, you are standing in the air for a moment, and
+each time you get away with it.  The strand behind you has gone out as well,
+and is taking its time.  The only way is to the south.
 ~
 63 0 0 0 0 2
 D2
+A great knot, where many strands meet.
 ~
 ~
 0 -1 6331
+E
+gate strand silk~
+   You work it out.  The gate was meant to be here just once, on one night,
+for one guest.  It keeps on trying to be over.
+~
 S
 #6330
-The Young Wyrmkin's Crib~
-   A playpen of sorts, with maggots of wasps and other baby
-vermin lying about.  You feel that humans have been played with
-here too, and eaten later.  You sense that the maker of this
-place has an appetite for dragon meat, and uses this room as a
-breeding area.
+The Young Wyrmkin's Nursery~
+   This is a nursery, with a fence of silk around it and a quilt on the
+floor.  Toys lie everywhere.  They have been chewed, and some of them are
+still crawling.  The wall has marks on it, to show how much somebody has
+grown.  The way out is up.
 ~
 63 0 0 0 0 2
 D4
+The middle of the web is up there.
 ~
 ~
 0 -1 6331
+E
+marks mark wall~
+   They are all at the same height.  There are more than three hundred of
+them, one on top of the other, and beside the last one is a very small
+picture of a dragon who is crying.
+~
+E
+toys toy quilt fence~
+   There is a rattle, made from a knight's helmet.  There is some knight in
+it.
+~
 S
 #6331
-The Base Of The Web~
-   Large strands connect at this point.  The node shimmers and
-flickers within the ether.  You see many flying creatures --
-insects, pegasi, and dragon wyrmkins -- navigate the dangerous
-passages of the web.  Exits go in many directions.
+The Great Knot~
+   All the strands of the high web come together here in one knot, as big as
+a house, and it shimmers.  Things with wings go by, slowly, looking for the
+way out.  A slate hangs from the knot.  Strands lead north, east, south and
+west, and you will soon find out that most of the others lead back here.
 ~
 63 0 0 0 0 2
 D0
+A small room with a fence around it.  You can hear a baby growling.
 ~
 ~
 0 -1 6330
 D1
+A strand leads into the branches of some trees.
 ~
 ~
 0 -1 6332
 D2
+A strand leads out over the clouds.
 ~
 ~
 0 -1 6333
 D3
+A strand leads up to a fat, white cloud.
 ~
 ~
 0 -1 6334
+E
+slate~
+   It is a map, more or less.  Someone has drawn it in chalk, with a good
+many arrows, and has written in the corner: 'EAST, SOUTH, EAST, WEST, WEST.
+After that, WEST and DOWN takes you HOME. SOUTH there is the Ki-Rin, and she
+is KIND. WEST, WEST, SOUTH leads to the dragon and the EMPRESS, and they are
+24 and 26.'
+~
+E
+knot strands strand~
+   You can see right into it.  There is a tree in there, and a ship's anchor,
+and somebody's wedding.  She tied it so well that not one of them can come
+undone.
+~
+E
+things wings~
+   You see a winged horse, and some geese.  They have been flying south since
+the year before last.
+~
 S
 #6332
-Through The Trees~
-   This part of the web intersects through the branches of some
-trees.  Various leaves and other debris that the many drones have
-not picked up yet lie here.
+The Trees That Were Taken Along~
+   The web has gone straight through the tops of some trees here, and has
+taken them along.  They haven't touched the ground for years.  Leaves lie
+about on the strands, and nobody has swept them up.  Strands lead east, south
+and west.
 ~
 63 0 0 0 0 2
 D1
+The strand leads back to the great knot.
 ~
 ~
 0 -1 6331
 D2
+The strand goes on to a knot with a bell in it.
 ~
 ~
 0 -1 6335
 D3
+The strand leads out over the clouds.
 ~
 ~
 0 -1 6333
+E
+trees tree leaves leaf tops~
+   They are the trees of the hill behind Hearthdown.  You can tell from the
+bird house.  A few of the roots still have a bit of garden on them, and a
+very small cabbage.
+~
 S
 #6333
 Above The Clouds~
-   You can see all of Midgaard in this ethereal web.  Many
-of the larger dragons that do wish to fly seem to fly away
-from the sticky strands of the web.
+   You can see all of Midgaard from up here, as small as a cake.  There are
+the walls, and the river, and the temple with its lamp.  It is hard to look
+at anything else.  Strands lead east, south and west.
 ~
 63 0 0 0 0 2
 D1
+The strand leads back to the great knot.
 ~
 ~
 0 -1 6331
 D2
+The strand leads to a fat, white cloud.
 ~
 ~
 0 -1 6334
 D3
+The strand goes on to a knot with a bell in it.
 ~
 ~
 0 -1 6335
+E
+midgaard city walls river temple~
+   One thread goes all the way down, as fine as a hair, and it is tied to the
+bell tower.  You wonder if anyone down there knows.  A pigeon is sitting on
+it.  It isn't stuck.  It just likes the view.
+~
+E
+strands strand~
+   They hum in the wind.  The big dragons hear it, and fly around the long
+way.
+~
 S
 #6334
-On A Cloud~
-   This cloud is rather thick in consistency.  You suddenly realize
-this is not a typical cloud, but it might be the nest of an aerial
-creature.
+The Cloud That Was Tied Down~
+   This cloud is thick enough to stand on, up to your ankles.  Somebody has
+pulled it together into the shape of a nest, and tied it down with silk at
+the corners.  It would like very much to rain.  The only way is down.
 ~
 63 0 0 0 0 2
 D5
+The great knot is down there.
 ~
 ~
 0 -1 6331
+E
+cloud nest corners corner silk~
+   You put your ear to it.  It rumbles, and holds it in.  It was on its way
+to a farm, somewhere in the south, that had been waiting for it.
+~
 S
 #6335
-A Link In The Ethereal Web~
-   This is another link in the ethereal web.  Various creatures seem
-to get caught (or hypnotized) by its sticky strands.
+The Knot With The Bell~
+   A ship's bell has been tied into this knot, and most of a ship is still
+hanging from it.  She was sailing home in a fog.  The strand leads west, and
+a thinner one goes up to the east.
 ~
 63 0 0 0 0 2
 D1
+A thin strand goes up into the wind.
 ~
 ~
 0 -1 6336
 D3
+The strand leads back to the great knot.
 ~
 ~
 0 -1 6331
+E
+bell ship~
+   You ring it.  'NEARLY HOME!' shouts somebody from below decks, and there
+is a cheer.  You stand there for a bit.  You can't think of anything to say
+to them.
+~
 S
 #6336
-The Tenuous Strand~
-   Very windy here since it goes up into the sky somewhat.  Still, it
-is safe enough to move around.
+The Windy Strand~
+   The wind blows hard here, and the strand swings under you like a rope
+bridge.  It is safe enough, if you don't look at it.  You can go south or
+west, and you could always let go.  The great knot is right below.
 ~
 63 0 0 0 0 2
 D2
+A room full of books hangs there.  Something in it is turning the pages.
 ~
 ~
 0 -1 6340
 D3
+The strand leads across the branch of a tree.
 ~
 ~
 0 -1 6341
 D5
+It is a soft landing.  The great knot is down there.
 ~
 ~
 0 -1 6331
+E
+wind strand~
+   The wind has been caught by one sleeve.  It goes around and around.  It
+was going to be a storm, and blow down some very old trees.
+~
 S
 #6340
 The Elder Wyrmkin's Room~
-   A more mature wyrmkin it seems resides here.  Various tomes
-of arcane lore clutter the area, along with shards of armor and
-weaponry.
+   Books lie in heaps around this room, between bits of armor and a lot of
+broken swords.  A bed has been made in the middle, and it is too short.  The
+only way out is down.
 ~
 63 0 0 0 0 2
 D5
+The great knot is down there.
 ~
 ~
 0 -1 6331
+E
+books book heaps~
+   'So You Are Going To Be A Dragon.'  'Your First Village.'  'Changes: What
+Every Young Wyrm Should Know.'  The last one has been read until it fell to
+pieces.  He has been about to breathe fire for five years now.
+~
+E
+bed~
+   He has been fourteen for a very long time.  So has the bed.
+~
+E
+armor swords sword~
+   They have price tags on them.  He bought them, so that visitors would
+think that he had fought someone.
+~
 S
 #6341
-Another Tree Limb~
-   Once again the web crosses another tree limb.  To the side you
-see the possible entrance to another creature's lair.
+The Cracking Branch~
+   The web crosses the branch of a tree here, and something has been cracking
+nuts on it.  They weren't nuts.  A hole in the bark leads east.  You can also
+go south or west along the strands.
 ~
 63 0 0 0 0 2
 D1
+A hole in the bark, with feathers around it.  LEVEL 14. It bites.
 ~
 ~
 0 -1 6342
 D2
+A strand leads to a fat, white cloud.
 ~
 ~
 0 -1 6334
 D3
+A strand goes on, to a knot with a boat in it.
 ~
 ~
 0 -1 6345
+E
+nuts hole bark~
+   They are helmets.  A small feather has been stuck into the top of each,
+very neatly, by someone who takes a pride in it.
+~
 S
 #6342
 The Bird Spider's Lair~
-   This is a big game hunter among most spiders.  Crushed
-jewels and weapons suggest the inhabitant must have powerful
-jaws.  Beware!
+   Crushed armor covers the floor of this lair, and there are jewels in
+between, bitten in half.  The bird spider hunts big things.  A cage hangs in
+the corner with its door open.  The only way out is down, and quickly.
 ~
 63 0 0 0 0 2
 D5
+The great knot is down there.
 ~
 ~
 0 -1 6331
+E
+cage door~
+   There is a canary in it.  It sings, and the bird spider weeps, and then it
+goes out and bites a griffin.  It has had the canary since the spring, and it
+still hasn't been able to bring itself.
+~
+E
+jewels jewel armor floor~
+   It thought that they were eggs.
+~
 S
 #6345
-A Link In The Ethereal Web~
-   This is another link in the ethereal web.  Various creatures
-seem to get caught (or hypnotized) by its sticky strands.
+The Knot With The Boat~
+   A rowing boat is tied into this knot, still wet.  A blue thread runs away
+from it, down through the clouds, to a dark river and an island.  One strand
+goes up, and one goes south, and one goes west to a quiet tree top.
 ~
 63 0 0 0 0 2
 D2
+A strand leads to a clear, soft light.  It feels kind.
 ~
 ~
 0 -1 6350
 D3
+The strand leads to a quiet tree top.  That is the way home.
 ~
 ~
 0 -1 6346
 D4
+The strand goes up, and over, and comes down where it started.
 ~
 ~
 0 -1 6345
+E
+boat~
+   There are two oars, and a ball of string.  A bit of paper is pinned to the
+seat.  'Tie the string to the door on your way in.  DO NOT let go of it.
+It's a very good house and nobody has ever left.'
+~
+E
+thread river island~
+   The thread goes in at the door of a stone house on the island.  It goes
+around a corner, and another corner.  It has been pulled tight, and then, a
+little later, cut.
+~
 S
 #6346
 The Quiet Tree Top~
-   This is a quiet tree top.  Downwards you can see a familiar path
-that may lead back to Midgaard.
+   It is quiet in the top of this tree.  A real bird is asleep on a real
+branch, and the leaves smell of leaves.  Far below you can see the forest,
+and a trunk that you have climbed before.  You can go down there.  The web
+goes on to the east and west.
 ~
 63 0 0 0 0 2
 D1
+The strand leads to a knot with a boat in it.
 ~
 ~
 0 -1 6345
 D3
+The strand goes on.  Something roars at the end of it.  LEVEL 24.
 ~
 ~
 0 -1 6347
 D5
+The way home.  A long, sticky trunk leads down into Haon-Dor.
 ~
 ~
 0 -1 6132
+E
+bird branch leaves tree~
+   This is the Great Tree's cousin.  It grew right through the web, on
+purpose, so that there would be one way down.  It is very proud of that.
+~
+E
+trunk forest~
+   Somebody has cut steps into it.  The last one says 'H. was here, and COULD
+have gone home'.
+~
 S
 #6347
-On The Web~
-   RRRRRRRRRRROOOOOOOOOOOOOAAAAAAAAAAAAAARR!  You hear the roar
-of a powerful beast.  Dragon, you think.  You shiver in your boots
-as you tiptoe along this section of the web.
+In The Presence~
+   A roar shakes the strand under you, and goes on for a good deal longer
+than it needs to.  Then there is a pause, as if somebody were waiting for you
+to clap.  The web leads east and south, and you could drop down to the great
+knot.
 ~
 63 0 0 0 0 2
 D1
+The strand leads back to a quiet tree top.
 ~
 ~
 0 -1 6346
 D2
+The strand leads on, towards the roar.
 ~
 ~
 0 -1 6355
 D5
+The great knot is down there.
 ~
 ~
 0 -1 6331
+E
+strand web~
+   Someone has hung up a banner here.  It has been burned along one edge, for
+effect.  'YOU ARE NOW IN THE PRESENCE. (LEVEL 24.)'
+~
 S
 #6350
-The Ki-Rin Chamber~
-   A wise ki-rin was entrapped here many years ago.  It is from her
-that the ruler of this realm draws magical strength.
+The Ki-Rin's Chamber~
+   A clear light fills this chamber, and it doesn't come from the web.  It
+comes from the one who sits here.  It is warm, and it moves a little, like
+the light under a tree, and you see how long it is since you have seen any
+like it.  Thick strands lead from here to every part of the web.  The way out
+is to the north.
 ~
 63 0 0 0 0 2
 D0
+The strand leads back up to the web.
 ~
 ~
 0 -1 6347
+E
+strands strand~
+   They aren't tied to her.  She is holding them.  If she let go, the whole
+web would come down, with every last one of them in it, and she won't do that
+until there is somebody below to catch them.
+~
+E
+light~
+   It flickers.  A real light does.
+~
+E
+chamber wall list names~
+   She has written down everyone in the web, on the wall, in a tiny, clear
+hand.  There are nine thousand, four hundred and six.  She has added you, in
+pencil.
+~
 S
 #6355
-A Link In The Ethereal Web~
-   This is another link in the ethereal web.  Various creatures
-seem to get caught (or hypnotized) by its sticky strands.  To
-the north you sense the heavy breathing of a fiery animal.
+The Knot With The Crown~
+   A crown has been tied into this knot, and a good part of a throne.  A
+golden rope has been hung on both sides of the strand, so that people can
+queue.  Nobody is queueing.  Strands lead north and south.
 ~
 63 0 0 0 0 2
 D0
+The lair of the dragon who was king.  You can feel his breath from here.
+LEVEL 24.
 ~
 ~
 0 -1 6360
 D2
+The strand goes on, to a knot that nobody has decorated.
 ~
 ~
 0 -1 6365
+E
+crown throne rope~
+   'THE NINE DAYS OF ASHMANTLE THE GREAT', says a card.  'Day One: I conquer
+Midgaard.  Day Two: Lunch.  Day Three: Complaints about the drains.'  It goes
+on like that.
+~
 S
 #6360
-Yevaud's Lair~
-   Yevaud, the Usurper of Midgaard, resides here.  A voice cries
-out, 'BEWARE, the Usurper of Midgaard lives here!  FLEE while you can!'
-But even Yevaud has his master... or so you deduce.
+The Lair Of The Usurper~
+   Ashmantle the dragon ruled Midgaard for nine days, a very long time ago,
+and he has never got over it.  His lair is hung with flags.  A herald shouts,
+'BEWARE THE USURPER!' It is a parrot.  There is one empty chair, and it is
+bigger than the throne.  The only way out is to the south.
 ~
 63 0 0 0 0 2
 D2
+The strand leads back to a knot with a crown in it.
 ~
 ~
 0 -1 6355
+E
+flags flag~
+   They are all the same flag.  He designed it on Day Four.
+~
+E
+chair~
+   It is for the Empress, if she should ever come.  She said that she would
+look in.
+~
+E
+parrot herald~
+   'Beware the Usurper,' it says, and then, a bit lower, 'Ask him about the
+cloak.  Go on.  He hears VOICES.'
+~
 S
 #6365
-A Link In The Ethereal Web~
-   This is another link in the ethereal web.  Various creatures
-seem to get caught (or hypnotized) by its sticky strands.  A
-single spider line lies to the north, while ghastly seemings are
-due southward.  The grim entrance of Arachnos' Lair is downward.
+The Plain Knot~
+   Nobody has tied anything into this knot.  It has been left plain, and
+there is a small sign that points in four directions.  You can go north, east
+or south, or climb down into the dark.
 ~
 63 0 0 0 0 2
 D0
+One single line of silk, with nothing on either side.
 ~
 ~
 0 -1 6371
 D1
+The strand leads back to the great knot.
 ~
 ~
 0 -1 6331
 D2
+A gray strand leads to a gray door.  LEVEL 25.
 ~
 ~
 0 -1 6366
 D5
+The lair of the EMPRESS. LEVEL 26.
 ~
 ~
 0 -1 6390
+E
+sign~
+   'NORTH: the hermit.  Also a THIEF. EAST: the middle.  SOUTH: the waiting
+room, and LEVEL 25. DOWN: HER, and LEVEL 26. If you are here by mistake, go
+EAST.'
+~
+E
+knot~
+   It is a plain, good knot, like the ones that you tie in your shoes.  She
+must have made it when she was young.
+~
 S
 #6366
-The Entrance To The Donjonkeep~
-   A dark path at the end of the web strand, you see ahead
-a torch lit chamber where the souls of unavenged adventurers
-come and gnash their teeth.  The howls and screams of many
-echo through the hall ways.  You see one definite path ahead.
+The Gray Door~
+   A gray door stands at the end of the strand, and behind it are the voices
+of a great many people who are trying not to complain.  It has shut behind
+you.  There is a bell, and a card.  The way leads north.
 ~
 63 0 0 0 0 2
 D0
+A small room with a chair in it.
 ~
 ~
 0 -1 6367
+E
+bell card door~
+   'THE DONJONKEEP. For the use of persons who have DIED and have NOT BEEN
+ABLE TO GO. Please ring, take a number, and wait.'  You take a number.  It is
+88,214.
+~
 S
 #6367
 The Guardian's Room~
-   A chair sits here for a tireless guardian who ensures that no
-soul escapes.  Other than that, the room is undecorated.
+   A guardian is supposed to sit here, day and night, and see to it that no
+soul gets out.  The room has a chair in it, and a hook for his keys, and a
+heap of numbers on the floor.  The way leads north.
 ~
 63 0 0 0 0 2
 D0
+A long, gray room, with benches.
 ~
 ~
 0 -1 6368
 E
 chair~
-   An ordinary chair, well used, glued to the ground by spiderweb.
+   An ordinary chair, well used, glued to the ground by spiderweb.  So is he.
+~
+E
+numbers number heap~
+   They are all still waiting for number four.
+~
+E
+hook keys~
+   The keys aren't there.  A slip of paper hangs there instead: 'IOU, some
+keys.  M.'
 ~
 S
 #6368
-The Realm Of The Hopeless~
-   Here you see many misguided souls who think they still live.
-They search for those who killed them without warrant, and seek
-the free souls of living beings to inhabit and perhaps adventure
-once more.
+The Waiting Room~
+   Rows of benches go off into the gray, and people sit on them who think
+that they are still alive.  Some have hats on, or an arrow in them.  They
+look up when you come in, in case you are somebody.  The way leads north.
 ~
 63 0 0 0 0 2
 D0
+The room goes on.  There is a door somewhere at the other end.
 ~
 ~
 0 -1 6369
+E
+benches bench people hats~
+   A soldier moves over for you.  'I'll only be a minute,' he says.  'I've
+just had a bit of a knock.'  He has been here for years.  He asks if you know
+how it came out.  You ask what.  'Any of it,' he says.
+~
 S
 #6369
-The Realm Of The Hopeless~
-   Here you see many misguided souls who think they still live.
-They search for those who killed them without warrant, and seek
-the free souls of living beings to inhabit and perhaps adventure
-once more.
+The Far End Of The Waiting Room~
+   The benches go on, and here they are fuller.  Those who sit at this end
+have worked it out.  They don't say anything about it to the others.  One has
+started a game of cards.  The ways lead north and south.
 ~
 63 0 0 0 0 2
 D0
+The room goes on, and comes around to where it began.
 ~
 ~
 0 -1 6368
 D2
+A door, with a gray light behind it.  LEVEL 25.
 ~
 ~
 0 -1 6370
+E
+benches bench cards game people~
+   They are playing for who gets to go first.  An old woman has won eleven
+thousand times.  'After you, dear,' she says to the next one, every time.
+She'd like to see her husband.  He'll have the kettle on.
+~
 S
 #6370
-The Donjonkeep~
-   No souls have ever lived in this place.  The wails of slaves and
-the howls of wolves are the only way you can describe the sounds you
-hear.  The walls are thin and wispy.  The only light you receive is
-the shimmering from the strand of the ethereal web you used to get
-here.
+The Office Of The Donjonkeeper~
+   This is the office of the Donjonkeeper.  The walls are as thin as breath,
+and there is a ledger on the desk, and a door behind it that is meant for the
+dead.  It has been spun shut from top to bottom.  The living may leave to the
+east.
 ~
 63 0 0 0 0 2
 D1
+One single line of silk leads away from here.
 ~
 ~
 0 -1 6371
+E
+door~
+   It is an ordinary garden door, painted green.  There's some light under
+it, and it smells of cut grass.  The web on it is as thick as a mattress.  He
+has worn out three knives.
+~
+E
+ledger desk~
+   Every page has the same heading: 'Sent on today'. Every page has the same
+number: 0. He has written 'SORRY' beside each one.
+~
 S
 #6371
-The Single Spider Line~
-   A single spider line supports you once more.  As you look across
-the ether you seen a single shack up ahead with a light in the window.
-You sense a great evil coming from the north and feel inclined to go
-back on the ethereal web and take your chances there.
+The Single Line~
+   You are on one single line of silk, and there is nothing on either side of
+you, and it goes on being nothing for a long way.  A shack stands at the
+other end, with a light in the window.  The line leads north to the great
+knot, and south to the shack.
 ~
 63 0 0 0 0 2
 D0
+The line leads back to the great knot.
 ~
 ~
 0 -1 6331
 D2
+The line goes on, towards the shack.
 ~
 ~
 0 -1 6372
+E
+shack light window line~
+   It is a candle, and it is burning down.  Someone has to light a new one
+now and then.  You wouldn't have thought that you could be so pleased about a
+candle.
+~
 S
 #6372
-The Single Spider Line~
-   A single spider line supports you once more.  The shack comes
-closer into view and you are even more inclined to go back now.
+The Single Line~
+   The shack is nearer now.  It has been built out of driftwood and old
+signs, and all of the signs say 'GO BACK'. The line leads north and south.
 ~
 63 0 0 0 0 2
 D0
+The line goes on, away from the shack.
 ~
 ~
 0 -1 6371
 D2
+A shack, with a light in the window.
 ~
 ~
 0 -1 6373
+E
+shack signs sign driftwood~
+   'GO BACK.' 'GO BACK.' 'FRESH EGGS.' 'GO BACK.' 'GO BACK, PLEASE.'
+~
 S
 #6373
 The Hermit's Corner~
-   Here you see evidence of a vagrant's abode.  The shack is to the
-north, if you dare enter it.  You get the sneaking feeling you should
-go back now.  The skies above you darken and roar with the laughter
-of thunder.
+   An old hermit lives here at the very edge of the web, in a shack with one
+chair and a great many balls of string.  A line of silk leads back to the
+north.  To the south is a black curtain, and the hermit has nailed a sign
+beside it.
 ~
 63 0 0 0 0 2
 D0
+The line leads back, over nothing at all.
 ~
 ~
 0 -1 6372
 D2
+A black curtain.  THE THIEF IS BEHIND IT. Read the sign!
 ~
 ~
 0 -1 6380
+E
+sign curtain~
+   'DON'T. There's a THIEF behind this curtain.  He will take ALL THE GOLD
+you carry, and MOST OF YOUR HEALTH. He'll leave you your gear, because I had
+a word with him.  If you must go in, put your gold in the bank first.  You
+can get out again to the WEST.'
+~
+E
+string balls ball~
+   Each one has a tag.  'Not this end.'  'Not this end.'  'Not this end.'
+There is one ball left without a tag.  Every web has a loose end, somewhere.
+You have only to find it, and pull.
+~
+E
+chair shack~
+   There's a sword under the chair, in a good, plain sheath.  It hasn't been
+drawn for a long time, but it has been oiled.
+~
 S
 #6380
 Mahatma's Inescapable Trap~
-   The room is dark and filled with shadows.  A trap has been carefully crafted
-to catch unwary travellers.  There seems to be no way out.  A few looted corpses
-are piled in one corner.
+   It is pitch dark behind the curtain, and very well organized.  There are
+shelves of other people's purses here, sorted by weight.  Somebody has done
+all this with a lot of love.  To the east the room only goes around to itself
+again, but there is a gap in the wall to the west.
 ~
 63 12 0 0 0 0
 D1
+You would only come back in on the other side.  It is a clever room.
 ~
 ~
 0 0 6380
 D3
+A gap in the wall.  You can see a candle through it, and the hermit, who is
+shaking their head.
 ~
 ~
-0 0 6380
+0 0 6373
+E
+shelves shelf purses purse~
+   One is labeled 'KING'. One is labeled 'OTHER THIEF'. A very little one is
+labeled 'OWN MOTHER (gave it back)'.
+~
 S
 #6390
-The Entrance To The Arachnos' Lair~
-   All strands inevitably lead here, the center of the web, the
-entrance to Arachnos' Lair.
+The Center Of The Web~
+   You are at the center of the web, under all of the knots, and nothing
+moves here.  It has been made with such care that you have to stop and look,
+whether you want to or not.  A walk of white silk leads to the east.  There
+isn't any way back up from here.
 ~
 63 0 0 0 0 2
 D1
+A walk of white silk.  You can still get out from there.
 ~
 ~
 0 -1 6391
+E
+web silk center walk~
+   You find one stitch that has gone wrong, down in a corner, where nobody
+would see.  She has gone back to it again and again.  She can't unpick it.
+Nothing here can be unpicked.
+~
+E
+knots knot~
+   From below you can see what it is all supposed to be.  It's a picture.  It
+is a picture of a small house with a tree beside it, and it isn't finished.
+~
 S
 #6391
-The Sticky Chamber~
-   You can still bail out since your knees are shaking from the
-anticipation (or is it fear?).  The sky is clear on this strand of
-web, surprisingly unsticky.  The strand does not vibrate like the
-others.  A few ballooning spiders pass by, cackling 'You're gonna
-die, you're gonna fry.  Good bye!'
+The Last Chance~
+   This room isn't sticky, and that is somehow worse.  Your knees are
+shaking, and the web doesn't pass it on.  Tiny spiders float by and sing at
+you.  You can go east, to a great door, or you can let go and drop, and
+nobody would ever hear about it.
 ~
 63 0 0 0 0 2
 D1
+A great door, made of web.
 ~
 ~
 0 -1 6392
 D5
+The great knot is down there, and it is a soft landing.
 ~
 ~
 0 -1 6331
+E
+spiders spider~
+   'You're gonna die, you're gonna fry!  Good-bye!'  They stop, and talk it
+over.  'What's die?'  says the smallest one.  None of them knows.  They think
+that it may be a sort of a pudding.
+~
 S
 #6392
 The Great Door~
-   Before you you see a large, web-like door.  Various designs
-of ancient runes and names of Midgaard heroes are etched into
-the webwork.  Perhaps lists of victims?  You can't tell.
+   A great door of web closes off the way to the north, and names have been
+woven into it from top to bottom.  There is a black lock in the middle of it.
+The way back is to the west.
 ~
 63 8 0 0 0 2
 D0
+The Great Door.  Behind it is the EMPRESS, and she is LEVEL 26.
 ~
 door~
 2 6300 6399
 D3
+The room where you can still change your mind.
 ~
 ~
 0 -1 6391
+E
+names name~
+   They are the heroes of Midgaard who have come here.  It isn't a list of
+the dead.  It is a guest book.  After each name there is a date when they
+came, and a space for when they left.
+~
+E
+lock~
+   It takes a black key.  She gave it to a messenger, an orc, and told him to
+be quick, and he took a short cut through the trees above the clouds.
+~
+E
+door web~
+   It is the finest work that you have seen here.  The handle is a spider,
+and it is holding out one leg, for you to shake.
+~
 S
 #6399
-The Lair Of Arachnos~
-   This is the lair of the Empress Spider, Arachnos.  You can
-see a lavishly adorned rainbow web, her lair allows her to move
-to any universe she wishes by using her magical strands to the
-Prime Material Plane.  Coffers upon coffers of gold, magical
-jewels and gems await.  Unfortunately Arachnos is a baggy spider
-too, and webs all her treasures to her beautiful silken body.
+The Loom Of Arachnos~
+   The Empress Arachnos lives and works in this hall.  A loom stands in the
+middle, as tall as a church, and every thread of the web runs through it in
+the end.  The walls are hung with everything that she has ever loved.  A map
+and a tall gift stand beside the loom.  The great door is to the south.
 ~
 63 64 0 0 0 2
 D2
+The great door.  It is even more beautiful from this side.
 ~
 door~
 2 6300 6392
+E
+loom thread threads~
+   There is a pair of silver scissors on it, on a velvet cushion.  A weaver
+needs those at the end, to cut the work free.  There is dust on them.  When
+she sees you looking, she covers them with a cloth.
+~
+E
+walls wall names~
+   There are gold and jewels, and a sunset, and a letter, and a small boy's
+laugh.  She has written a name beside each of them.  The spiders sing the
+names to her when she can't sleep.  She can never sleep.  A shelf has been
+cleared, and it is labeled 'FROM MY FRIENDS WHO REMEMBER'. One hanger on it
+is empty: 'CLOAK, purple.  Lent to that dragon.  He cried so.'
+~
+E
+map~
+   It shows a city under the ground, 'THE WEBBED CITY', and somebody has
+marked all the doors that used to be locked.  You may have seen one just like
+it, beside a tea cup.  The Empress has added a drawing of her own: one long
+thread, from here to there.
+~
+E
+gift tall lamp~
+   It is a lamp, on a silver foot, and it shines pale and steady.  The label
+is still on it.  'To the greatest artist of the age, so that you need never
+put down your work.  With the compliments of the HIGH TOWER OF MAGIC.'
+~
 S
 $~

@@ -1,10 +1,11 @@
 #6301
 spider young~
 the young spider~
-The young spider is ballooning by you.
+A young spider is floating by, on a thread of its own.
 ~
-   He looks freshly hatched and sprightly.  His young fangs are just growing in
-as of late.
+   It looks freshly hatched, and it has looked like that for years.  Its
+fangs are just coming in.  It is waiting for the wind, and it has a very
+small suitcase.
 ~
 76 0 0 0 16 0 0 0 0 E
 3 19 8 0d0+30 1d2+0
@@ -12,11 +13,15 @@ as of late.
 8 8 1
 E
 #6302
-yevaud dragon usurper~
-Yevaud~
-Yevaud, the Usurper of Midgaard is here, grinning evilly at you.
+ashmantle dragon usurper~
+Ashmantle~
+Ashmantle, the Usurper of Midgaard, is here, showing you his best side.
 ~
-   Old, scaly, but still with a lot of bite in him left.
+   He is old, and scaly, and there is still a lot of bite left in him.  A
+purple cloak hangs around his shoulders, and it mumbles.  It has got the
+names of everyone in it who was in the square on the day that he was crowned.
+He listens to them in the evenings.  It is the nicest thing that anyone has
+ever lent him.
 ~
 3598 0 0 0 16 0 0 0 -1000 E
 24 12 -4 4d4+312 4d4+4
@@ -24,13 +29,15 @@ Yevaud, the Usurper of Midgaard is here, grinning evilly at you.
 8 8 1
 WeaponReduction: 20
 E
+T 6302
 T 6301
 #6303
 spider wolf~
 the wolf spider~
-The wolf spider is here, licking its bloody fangs.
+The wolf spider is here, stretching her legs, all eight of them.
 ~
-   The wolf spider is hairy, very hairy.
+   She is hairy, very hairy, and she is built like a runner.  She gives you a
+friendly nod, and a head start.
 ~
 42 0 0 0 0 0 0 0 -300 E
 6 18 6 1d1+60 1d2+1
@@ -40,22 +47,27 @@ E
 #6304
 orc~
 the orc~
-The orc is stuck in the web and he can't get out.
+An orc is stuck in the web here, and he can't get out.
 ~
-   You notice an evil look in his eyes, but he seems quite drained of life, and
-all he can do is glare at you while he's stuck in this web.
+   There is an evil look in his eyes, but it is an old one, and he doesn't
+mean it any more.  He was told to be quick.  He has a black key on a string
+around his neck, and every day he practices what he is going to say about
+being late.
 ~
 10 0 0 0 0 0 0 0 -400 E
 2 20 8 0d0+20 1d2+0
 20 400
 6 6 1
 E
+T 6303
 #6305
 wasp queen~
 the queen wasp~
 The queen wasp is here, thinking how tasty you look.
 ~
-   You notice a glazed look in her eyes.
+   There is a glazed look in her eyes.  A queen lives for one summer, and she
+is meant to be asleep under a leaf by now, or dead.  She has had the same
+summer for years.  She has never been in such a temper.
 ~
 42 0 0 0 0 0 0 0 -800 E
 14 16 1 2d2+168 2d2+2
@@ -64,11 +76,12 @@ The queen wasp is here, thinking how tasty you look.
 WeaponReduction: 15
 E
 #6306
-spider drone~
+spider drone porter~
 the drone spider~
-A drone spider walks around doing its master's bidding.
+A drone spider hurries past, doing what it was told.
 ~
-   An ordinary drone spider.
+   It is an ordinary drone spider, with a parcel.  It was told to go on until
+it was told to stop.  It wonders about that, on Sundays.
 ~
 76 0 0 0 0 0 0 0 -200 E
 6 18 6 1d1+60 1d2+1
@@ -78,10 +91,12 @@ E
 #6307
 spider ethereal~
 the ethereal spider~
-An ethereal spider strides here, traveling to different worlds.
+An ethereal spider strides past, on its way from one world to another.
 ~
-   She winks in and out of reality.  It looks like it'd be difficult to hit her
-without a magical weapon.
+   She winks in and out, and you can see the stars through her.  It looks as
+if she would be hard to hit without a magical weapon.  She lays the lines
+that go out into the dark.  You ask her what is at the other end.  'It pulls
+back,' she says.
 ~
 76 0 0 0 524492 0 0 0 300 E
 13 16 2 2d2+156 2d2+2
@@ -90,13 +105,14 @@ without a magical weapon.
 WeaponReduction: 15
 E
 #6308
-slave human~
-the slave~
-A human slave of Arachnos works here relentlessly.
+winder human~
+the winder~
+A winder is here, going around and around with a big wheel.
 ~
-   The slave does not mind you, but will fight like a warrior if attacked.  He
-serves the spider Empress, Arachnos, though whether it is by choice or because
-he was beguiled, you are not fully certain.
+   This is one of the people who got caught in the web, and were put to work.
+They don't mind you, but they will fight like anybody who has turned a wheel
+for seven years.  You can see that the thread has worn a groove in both
+hands.  They are listening for somebody to shout that the end has been found.
 ~
 2124 0 0 0 0 0 0 0 -50 E
 11 17 3 2d2+132 1d2+1
@@ -104,13 +120,15 @@ he was beguiled, you are not fully certain.
 8 8 1
 WeaponReduction: 15
 E
+T 6304
 #6309
-quasit~
-the quasit~
-A quasit blinks in and out, grinning at you.
+imp~
+the imp~
+An imp blinks in and out here, grinning at you.
 ~
-   Demoniac in nature, but more mischievous.  He twiddles his thumbs and creates
-a magical treasure!
+   He has horns, and a tail, and a good deal of time.  He isn't really evil,
+he is only bored.  He twiddles his thumbs, and there is a gold coin, and he
+bites it, and it is chocolate.
 ~
 204 0 0 0 524372 0 0 0 -300 E
 10 17 4 2d2+120 1d2+1
@@ -118,13 +136,16 @@ a magical treasure!
 8 8 1
 WeaponReduction: 15
 E
+T 6305
 T 6301
 #6310
 spider bird~
 the bird spider~
-The bird spider snaps its powerful jaws.
+The bird spider is here, snapping its powerful jaws.
 ~
-   The Bird Spider has very powerful jaws.
+   It is as big as a pony, and it could bite through an anvil.  There is a
+yellow feather stuck to its chin.  It would like to make it clear that it was
+a gift.
 ~
 42 0 0 0 16 0 0 0 -800 E
 14 16 1 2d2+168 2d2+2
@@ -135,23 +156,28 @@ E
 #6311
 hermit~
 the hermit~
-The hermit sits here and warns, 'Go back before it is too late!'
+An old hermit sits here, picking at a ball of string.
 ~
-   A dishevelled veteran warrior in disguise is what he is, but he means well.
-
+   The hermit is thin and ragged, and sits very straight, like someone who
+used to be a soldier.  There is candle wax on the coat.  'Go back,' says the
+hermit, 'before it is too late.  And if you won't, sit down for a minute, and
+hold this end.'
 ~
 2062 0 0 0 16 0 0 0 750 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 6306
 #6312
 donjonkeeper keeper~
 the Donjonkeeper~
-The Donjonkeeper eyes you and wonders how pure your soul is.
+The Donjonkeeper is here, wondering how pure your soul is.
 ~
-   He delves deeper into you as you stare at him.  Only those free of taint will
-be allowed to remain here safely.
+   He is tall and gray and very tired, and his eyes go straight through you
+and read the label at the back.  He isn't a jailer.  He was the doorman.  It
+was his job to hold the door open, and to say, 'Mind the step.'  Now he keeps
+them safe, and he keeps the order, and anyone who upsets them will be sorry.
 ~
 2318 0 0 0 16 0 0 0 1000 E
 25 12 -5 5d5+325 4d4+4
@@ -159,13 +185,17 @@ be allowed to remain here safely.
 8 8 1
 WeaponReduction: 25
 E
+T 6307
 T 6301
 #6313
 guardian~
 the guardian~
-The guardian is obviously not doing his job.
+The guardian is asleep in his chair.
 ~
-   He looks like a lazy bum who sleeps half the time.
+   He looks like someone who sleeps for half of the time, and is working his
+way up.  There is web on his beard.  Now and then he says 'NEXT!' without
+waking up, and somewhere behind him a lot of people stand up, and sit down
+again.
 ~
 104 0 0 0 524304 0 0 0 250 E
 17 17 0 3d3+195 2d2+2
@@ -175,11 +205,14 @@ E
 #6314
 arachnos spider empress~
 Arachnos~
-Arachnos the Empress of Spiders welcomes you with an evil smile.
+Arachnos, the Empress of Spiders, is here at her loom, smiling.
 ~
-   She is a very attractive spider with an ornate gown.  She tempts you into
-being one of her many slaves.  She does not possess the venomous fangs of normal
-spiders, but then, as you realize, she does not need them.
+   She is very large, and very graceful, and she wears a gown that she has
+never stopped working on.  There are thimbles on all eight of her feet.  She
+doesn't have the poison of other spiders, and she doesn't need it.  She only
+has to say, 'Do stay,' and you catch yourself looking for a chair.  Behind
+all that, you see somebody who has been at her work for too long, and is
+afraid to be asked if it is finished.
 ~
 92686 0 0 0 65616 0 0 0 -1000 E
 26 12 -5 5d5+338 4d4+4
@@ -187,17 +220,18 @@ spiders, but then, as you realize, she does not need them.
 8 8 2
 WeaponReduction: 25
 E
+T 6308
 T 6301
 #6315
 ki-rin~
 the Ki-Rin~
-The Ki-Rin smiles good-naturedly to you.
+The Ki-Rin is here, and she smiles at you as if you were good news.
 ~
-   She is the last bastion of good in this realm.  Her mission is to someday
-free the slaves of the Empress.  She has been trapped here for time eternal, and
-now the evil power of Arachnos feeds upon her intense magical energies.  She
-will never give up here fight against evil, though, and will continue her work
-in whatever manner presents itself.
+   She has the body of a deer and the scales of a fish, and one horn, and a
+mane like a candle flame.  She has been holding up this web for longer than
+she likes to say.  The Empress thinks that she caught her.  She lets her
+think so.  Her lips are moving.  She is counting, and when she gets to the
+end she starts again, in case someone is lonely.
 ~
 26894 0 0 0 16 0 0 0 1000 E
 26 12 -5 5d5+338 4d4+4
@@ -205,13 +239,16 @@ in whatever manner presents itself.
 8 8 2
 WeaponReduction: 25
 E
+T 6309
 T 6301
 #6316
 dragon wyrmkin young~
 the young wyrmkin~
-A wyrmkin with no teeth plays here.
+A very young wyrmkin with no teeth is playing here.
 ~
-   It is a rather small dragon, and you almost feel sad about killing it.
+   It is a rather small dragon with a bib on.  It has been about to say its
+first word for years.  It opens its mouth, and thinks better of it.  You
+would feel dreadful about killing it.
 ~
 10 0 0 0 16 0 0 0 50 E
 9 17 4 1d1+90 1d2+1
@@ -221,10 +258,11 @@ E
 #6317
 dragon wyrmkin elder~
 the elder wyrmkin~
-A wyrmkin that has grown a bit stares at you inquisitively.
+A lanky wyrmkin is here, staring at you over the top of a book.
 ~
-   A medium-sized dragon -- seems it hasn't killed anything yet by itself,
-though there is a first time for everything...
+   He is a middle-sized dragon, and none of his parts are quite the right
+size for the others.  He hasn't ever killed anyone by himself.  He'd like you
+to know that he COULD. His voice squeaks when he says it.
 ~
 10 0 0 0 16 0 0 0 -300 E
 16 17 0 3d3+184 2d2+2
@@ -236,7 +274,10 @@ mahatma thief~
 Mahatma, the thief~
 Mahatma, that silly thief, is here, stealing everything.
 ~
-   This professional thief has constructed a trap to catch unwary travellers.
+   This is a professional, in soft shoes, with a ring of someone else's keys.
+He has built the best trap in all the worlds, and it took years, and there
+was nobody he could show it to.  He is quite glad that you came.  It won't
+make any difference.
 ~
 16394 0 0 0 0 0 0 0 0 E
 26 12 -5 5d5+338 4d4+4

@@ -6,6 +6,11 @@ A somewhat plain black key has been left here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 1 1 1 0
+E
+key black~
+   It is small and black and a bit sticky.  A label hangs from it: 'GREAT
+DOOR. By hand.  QUICKLY.'
+~
 #6301
 knife thief~
 a very sharp knife~
@@ -16,7 +21,8 @@ A very sharp knife lies here.~
 9 1000 2500 0
 E
 knife thief~
-   A keen knife, very sharp -- you could cut the air in two!
+   It is a keen knife, and very sharp.  You could cut the air in two with it,
+and you would have two airs.  It won't cut the web.  People have tried.
 ~
 A
 2 2
@@ -32,23 +38,27 @@ A blue wizard's hat lies here.~
 5 200 10 0
 E
 hat wizard~
-   A hat made of blue cloth.  It looks very comfortable.
+   It is a tall hat made of blue cloth, and it looks very comfortable.  There
+is a name inside, and a smell of toffee, and a small spider, who is just
+leaving.
 ~
 A
 3 2
 A
 12 17
 #6303
-headress pontiff ornament cone head~
-a pontiff's headress~
+headdress headress pontiff ornament cone head~
+a pontiff's headdress~
 A white cone-shaped head ornament with religious symbols lies here.~
 ~
 9 fgmop 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
 5 200 10 0
 E
-headress pontiff ornament cone head~
-   A starchy headress worn by powerful secular types.
+headdress headress pontiff ornament cone head~
+   It is a starched white headdress, shaped like a cone and covered with holy
+signs.  Whoever wears it tends to be listened to, mostly by people at the
+back who can't see.
 ~
 A
 4 3
@@ -64,7 +74,8 @@ A black visor sits here.~
 5 200 10 0
 E
 visor black knight~
-   A visor that protects the head, good for warriors.
+   It is a black visor that protects the head, and it is good for warriors.
+It squeaks when it is shut.  It is a very lonely squeak.
 ~
 A
 1 1
@@ -80,7 +91,7 @@ A thick white potion has been left here.~
 9 210 10 0
 E
 potion thick white~
-   It is disgusting thick white gunk which looks like liquid web and smells like
-medicine.
+   It is disgusting thick white gunk that looks like liquid web and smells
+like medicine.  'SHAKE WELL', says the label, and it shakes you back.
 ~
 $~

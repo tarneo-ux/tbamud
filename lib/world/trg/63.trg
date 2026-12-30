@@ -1,56 +1,34 @@
 #6300
-Near Death Trap Mahatma - 6318~
+Mahatma takes your gold - 6318~
 0 g 100
 ~
 * By Rumble of The Builder Academy    tbamud.com 9091
-* Near Death Trap - Mahatma stuns actor and then takes all of their equipment.
-wait 3 sec
-say Here, have a quick trip to the Temple of Midgaard.
+* Mahatma takes the gold that players carry and nine tenths of their health.
+* He leaves their items alone. The way out is west.
 wait 2 sec
-%send% %actor% Mahatma plunges a black dagger into your back and takes all your equipment.
-%echoaround% %actor% Mahatma plunges a black dagger into %actor.name%'s back and takes all of %actor.hisher% equipment.
-* Damage the actor to 0 hitpoints so they lay there stunned, unable to move.
-* They will recover.
-set stunned %actor.hitp%
-%damage% %actor% %stunned%
-* steal all their inventory.
-set i %actor.inventory%
-while %i%
-  set pge 1
-  if %i.type% == container
-    if %i.contents%
-      set i %container.contents%
-      * Don't purge containers inside containers or mudmail.
-      if %i.type% == container || %i.vnum% <= 1
-        set pge 0
-      end
+say Welcome, welcome! Mind the step. There isn't one.
+wait 2 sec
+set room %self.room%
+set target %room.people%
+while %target%
+  set next %target.next_in_room%
+  if %target.is_pc% && %target.level% < 31
+    set coins %target.gold%
+    set hurt %target.hitp%
+    eval hurt %hurt% * 9 / 10
+    if %coins% > 0
+      %send% %target% Mahatma bows, trips you, and bows again. Your purse is empty.
+      eval taken %target.gold(-%coins%)%
+      eval kept %self.gold(%coins%)%
+    else
+      %send% %target% Mahatma looks into your purse, and trips you, out of pity.
     end
+    if %hurt% > 0
+      %damage% %target% %hurt%
+    end
+    %send% %target% There is a gap in the wall to the WEST. You could crawl out through it.
   end
-  eval stolen %i.vnum%
-  set next %i.next_in_list%
-  if %pge%
-    %purge% %i%
-  end
-  * Don't steal mail.
-  if %stolen% > 1
-    %load% obj %stolen%
-  end
-  if !%next%
-    set i %actor.inventory%
-  else
-    set i %next%
-  end
-done
-set i 0
-* steal all their equipped items.
-while %i% < 18
-  eval item %actor.eq(%i%)%
-  if %item%
-    eval stolen %item.vnum%
-    %purge% %item%
-    %load% obj %stolen%
-  end
-  eval i %i%+1
+  set target %next%
 done
 ~
 #6301
@@ -111,6 +89,131 @@ switch %actor.level%
   break
   default
     dg_cast 'fireball' %actor%
+  break
+done
+~
+#6302
+Ashmantle's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Nine days! Nobody has ever been king like that for nine days.
+  break
+  case 2
+    emote pulls the purple cloak closer, and listens to it, and sniffs.
+  break
+  case 3
+    say On Day Six I gave them a parade. They were ever so quiet.
+  break
+done
+~
+#6303
+Orc's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Is she cross? Did she say if she was cross?
+  break
+  case 2
+    emote pulls at the web with one arm. It gives a bit, and takes it back.
+  break
+  case 3
+    say I got a KEY to deliver. It's URGENT. What year is it?
+  break
+done
+~
+#6304
+Winder's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Was that the end? No. No, it was a knot.
+  break
+  case 2
+    emote wipes a hand on the thread, and the thread on a hand.
+  break
+  case 3
+    say Tell my sister that I'll be home as soon as I've finished this one.
+  break
+done
+~
+#6305
+Imp's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Pick a hand! Ha! Wrong. They're both wrong.
+  break
+  case 2
+    emote vanishes, and comes back with your hat, and it isn't your hat.
+  break
+done
+~
+#6306
+Hermit's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Go back! No? Well, wipe your feet.
+  break
+  case 2
+    say Every web has a loose end. She knows it, too. Watch her eyes when you say SCISSORS.
+  break
+  case 3
+    emote lights a new candle from the old one, and watches the old one go out.
+  break
+done
+~
+#6307
+Donjonkeeper's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Number four? Is number four here? No, sit down, sir, I am only asking.
+  break
+  case 2
+    emote tries the green door with his shoulder. It doesn't move.
+  break
+  case 3
+    say It is a very nice garden. I looked through the keyhole, once.
+  break
+done
+~
+#6308
+Arachnos's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say It isn't finished. I could finish it whenever I liked. Do sit down.
+  break
+  case 2
+    emote pulls a thread straight, and somewhere far off a ship's bell rings.
+  break
+  case 3
+    say My friends sent me a lamp, so that I need never stop. Wasn't that kind?
+  break
+done
+~
+#6309
+Ki-Rin's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Nine thousand, four hundred and five... and you. Hello.
+  break
+  case 2
+    say If I let go they would fall. So I don't let go. It is quite simple.
+  break
+  case 3
+    emote shifts her weight, very carefully, and the whole web sighs.
   break
 done
 ~
