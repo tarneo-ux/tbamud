@@ -1374,6 +1374,15 @@ int find_eq_pos(struct char_data *ch, struct obj_data *obj, char *arg)
   return (where);
 }
 
+/* Tell ch what level obj needs, when ch has not reached it. */
+static void show_level_needed(struct char_data *ch, struct obj_data *obj)
+{
+  char buf[MAX_STRING_LENGTH];
+
+  snprintf(buf, sizeof(buf), "You must be level %d to use $p.", GET_OBJ_MIN_LEVEL(obj));
+  act(buf, FALSE, ch, obj, 0, TO_CHAR);
+}
+
 ACMD(do_wear)
 {
   char arg1[MAX_INPUT_LENGTH];
@@ -1397,8 +1406,8 @@ ACMD(do_wear)
     for (obj = ch->carrying; obj; obj = next_obj) {
       next_obj = obj->next_content;
       if (CAN_SEE_OBJ(ch, obj) && (where = find_eq_pos(ch, obj, 0)) >= 0) {
-        if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
-          send_to_char(ch, "You are not experienced enough to use that.\r\n");
+        if (GET_LEVEL(ch) < GET_OBJ_MIN_LEVEL(obj))
+          show_level_needed(ch, obj);
         else {
           items_worn++;
 	  perform_wear(ch, obj, where);
@@ -1414,12 +1423,12 @@ ACMD(do_wear)
     }
     if (!(obj = get_obj_in_list_vis(ch, arg1, NULL, ch->carrying)))
       send_to_char(ch, "You don't seem to have any %ss.\r\n", arg1);
-    else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
-      send_to_char(ch, "You are not experienced enough to use that.\r\n");
     else
       while (obj) {
 	next_obj = get_obj_in_list_vis(ch, arg1, NULL, obj->next_content);
-	if ((where = find_eq_pos(ch, obj, 0)) >= 0)
+	if (GET_LEVEL(ch) < GET_OBJ_MIN_LEVEL(obj))
+	  show_level_needed(ch, obj);
+	else if ((where = find_eq_pos(ch, obj, 0)) >= 0)
 	  perform_wear(ch, obj, where);
 	else
 	  act("You can't wear $p.", FALSE, ch, obj, 0, TO_CHAR);
@@ -1428,8 +1437,8 @@ ACMD(do_wear)
   } else {
     if (!(obj = get_obj_in_list_vis(ch, arg1, NULL, ch->carrying)))
       send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg1), arg1);
-    else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
-      send_to_char(ch, "You are not experienced enough to use that.\r\n");
+    else if (GET_LEVEL(ch) < GET_OBJ_MIN_LEVEL(obj))
+      show_level_needed(ch, obj);
     else {
       if ((where = find_eq_pos(ch, obj, arg2)) >= 0)
 	perform_wear(ch, obj, where);
@@ -1455,8 +1464,8 @@ ACMD(do_wield)
       send_to_char(ch, "You can't wield that.\r\n");
     else if (GET_OBJ_WEIGHT(obj) > str_app[GET_STR(ch)].wield_w)
       send_to_char(ch, "It's too heavy for you to use.\r\n");
-    else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
-      send_to_char(ch, "You are not experienced enough to use that.\r\n");
+    else if (GET_LEVEL(ch) < GET_OBJ_MIN_LEVEL(obj))
+      show_level_needed(ch, obj);
     else
       perform_wear(ch, obj, WEAR_WIELD);
   }
@@ -1492,8 +1501,8 @@ ACMD(do_grab)
     send_to_char(ch, "Hold what?\r\n");
   else if (!(obj = get_obj_in_list_vis(ch, arg, NULL, ch->carrying)))
     send_to_char(ch, "You don't seem to have %s %s.\r\n", AN(arg), arg);
-  else if (GET_LEVEL(ch) < GET_OBJ_LEVEL(obj))
-    send_to_char(ch, "You are not experienced enough to use that.\r\n");
+  else if (GET_LEVEL(ch) < GET_OBJ_MIN_LEVEL(obj))
+    show_level_needed(ch, obj);
   else if (!can_hold_obj(obj) && !(GET_SKILL(ch, SKILL_TWO_WEAPON) && is_light_weapon(obj)))
     send_to_char(ch, "You can't hold that.\r\n");
   else

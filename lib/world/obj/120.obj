@@ -5,7 +5,7 @@ There is a pewter ring lying here.~
 ~
 11 fg 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-5 150 25 0
+5 150 25 12 0
 E
 ring pewter~
    It's pewter, and it's plain.  'To my good friend Caesar', it says on the
@@ -22,7 +22,7 @@ There is a bronze belt on the ground here.~
 ~
 9 f 0 0 0 al 0 0 0 0 0 0 0
 4 0 0 0
-5 1000 50 0
+5 1000 50 12 0
 E
 belt bronze~
    It's bronze, and it's for holding in a nobleman.  There's a small pocket
@@ -39,7 +39,7 @@ A Roman combat helmet has been left here.~
 ~
 9 a 0 0 0 ae 0 0 0 0 0 0 0
 8 0 0 0
-25 120 80 0
+25 120 80 14 0
 E
 helmet roman combat~
    It's got a brush on the top, and it's got a dent on the side for each time
@@ -69,7 +69,7 @@ An odd object is lying on the ground here.~
 ~
 11 i 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-1 150 20 0
+1 150 20 14 0
 E
 stethoscope object~
    You put one end in your ears, and the other end on a person, and there's
@@ -86,7 +86,7 @@ A woman's hairpin is lying here.~
 ~
 11 i 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-1 300 50 0
+1 300 50 10 0
 E
 hairpin~
    It's her best one.  There's a bit of rosemary caught in it.
@@ -128,7 +128,7 @@ A pair of leather sandals has been dropped here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-2 250 41 0
+2 250 41 6 0
 E
 sandals leather~
    They're good, plain leather.  They've walked from one end of Nero Drive to
@@ -155,7 +155,7 @@ A bracelet, made from silver and gold, has been carelessly left here.~
 ~
 11 bh 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-14 1000 800 0
+14 1000 800 11 0
 E
 bracelet silver gold~
    It's silver, and it's gold, and they've been plaited.  It was going to be
@@ -172,7 +172,7 @@ A sapphire ring has been left here.~
 ~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-20 350 55 0
+20 350 55 21 0
 E
 ring sapphire~
    It's a good, dark blue.  He turns it when he's thinking.  It's turned very
@@ -189,7 +189,7 @@ A beautiful jade pendant has been left here.~
 ~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-30 165 60 0
+30 165 60 17 0
 E
 pendant jade~
    It's green, and it's cool, and it's a present from China, for the Emperor.
@@ -206,7 +206,7 @@ Froboz' robe has been dropped here.~
 ~
 11 0 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
-5 150 25 0
+5 150 25 23 0
 E
 robe froboz~
    It's covered in stars, and in small burns.  'HAND WASH ONLY', says the
@@ -223,7 +223,7 @@ A nasty looking tempered sword is lying here.~
 ~
 5 bmn 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-16 150 50 0
+16 150 50 17 0
 E
 sword tempered~
    It's been put in the fire, and hit, and put in the fire again, and it's
@@ -238,7 +238,7 @@ A very bloody, but quenched, sword has been left here.~
 ~
 5 fmn 0 0 0 ano 0 0 0 0 0 0 0
 1 3 6 3
-14 100 40 0
+14 100 40 24 0
 E
 sword quenched~
    It's still got a bit of a hiss in it, from the bucket.
@@ -250,7 +250,7 @@ A pair of Moorish bracers has been dropped here.~
 ~
 9 a 0 0 0 ai 0 0 0 0 0 0 0
 8 0 0 0
-15 250 100 0
+15 250 100 27 0
 E
 bracers moorish~
    They came from the south, from a man with a harp.  There's a line of
@@ -268,7 +268,7 @@ A piece of military combat plate has been left here.~
 ~
 9 a 0 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
-50 500 95 0
+50 500 95 17 0
 E
 plate breast roman combat~
    It's a breast plate, and it's got somebody else's muscles on it.  It's
@@ -285,7 +285,7 @@ A pair of combat boots has been left here.~
 ~
 9 a 0 0 0 ag 0 0 0 0 0 0 0
 8 0 0 0
-45 875 90 0
+45 875 90 17 0
 E
 boots combat~
    They've marched to Gaul, and to Egypt, and to the ends of the earth, and
@@ -302,7 +302,7 @@ Jupiter's Thunderbolt has been left here.~
 ~
 5 bgkmn 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 6
-22 1000 250 0
+22 1000 250 34 0
 E
 thunderbolt jupiter~
    It's all white, and it hums, and it makes your hair stand up.  You've got
@@ -320,7 +320,7 @@ Mars' red loincloth is resting here.~
 ~
 9 bk 0 0 0 al 0 0 0 0 0 0 0
 10 0 0 0
-30 1000 200 0
+30 1000 200 27 0
 E
 loincloth red mars~
    It's red, and it's VERY small, and it's all that he ever goes to war in.
@@ -337,7 +337,7 @@ Someone has left the crystal necklace of knowledge here.~
 ~
 11 b 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-35 500 120 0
+35 500 120 28 0
 E
 necklace crystal venus~
    It's crystal, and it's as clear as an answer.  When you put it on, you
@@ -354,7 +354,7 @@ Mercury's winged sandals have been left here.~
 ~
 9 al 0 0 0 ag 0 0 0 0 0 0 0
 8 0 0 0
-14 750 130 0
+14 750 130 26 0
 E
 sandals winged mercury~
    There are small, white wings on the heels, and they flap when you say,
@@ -435,7 +435,7 @@ There is a prototype of a new magical wand lying here.~
 ~
 3 fhj 0 0 0 ao 0 0 0 0 0 0 0
 30 4 3 26
-26 200 130 0
+26 200 130 23 0
 E
 wand prototype~
    It's the first one that he's made.  'PROTOTYPE', it says.  'Point the
@@ -465,7 +465,7 @@ An executioner's mace is lying here.~
 ~
 5 hmo 0 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
-13 300 18 0
+13 300 18 20 0
 E
 mace executioner~
    It's a heavy, ugly thing, and it's got flour on it.  He's been using it on

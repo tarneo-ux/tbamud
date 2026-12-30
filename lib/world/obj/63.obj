@@ -18,7 +18,7 @@ A very sharp knife lies here.~
 ~
 5 glmnp 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
-9 1000 2500 0
+9 1000 2500 25 0
 E
 knife thief~
    It is a keen knife, and very sharp.  You could cut the air in two with it,
@@ -35,7 +35,7 @@ A blue wizard's hat lies here.~
 ~
 9 fgnop 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
-5 200 10 0
+5 200 10 7 0
 E
 hat wizard~
    It is a tall hat made of blue cloth, and it looks very comfortable.  There
@@ -53,7 +53,7 @@ A white cone-shaped head ornament with religious symbols lies here.~
 ~
 9 fgmop 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
-5 200 10 0
+5 200 10 26 0
 E
 headdress headress pontiff ornament cone head~
    It is a starched white headdress, shaped like a cone and covered with holy
@@ -71,7 +71,7 @@ A black visor sits here.~
 ~
 9 fgmno 0 0 0 ae 0 0 0 0 0 0 0
 8 0 0 0
-5 200 10 0
+5 200 10 24 0
 E
 visor black knight~
    It is a black visor that protects the head, and it is good for warriors.

@@ -1659,6 +1659,8 @@ bool shopping_identify(char *arg, struct char_data *ch, struct char_data *keeper
 		
   sprintbitarray(GET_OBJ_WEAR(obj), wear_bits, TW_ARRAY_MAX, buf);
   send_to_char(ch, "Can be worn on: %s\r\n", buf);
+  if (GET_OBJ_MIN_LEVEL(obj) > 1)
+    send_to_char(ch, "Level needed: %d\r\n", GET_OBJ_MIN_LEVEL(obj));
 
       switch (GET_OBJ_TYPE(obj)) {
         case ITEM_LIGHT:

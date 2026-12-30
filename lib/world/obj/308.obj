@@ -5,7 +5,7 @@ An old and brittle key lies on the ground.~
 ~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 1 0
+1 10 0 9 0
 #30801
 flail baron~
 the Baron's Flail~
@@ -107,7 +107,7 @@ A glowing book lies upon the ground.~
 ~
 2 0 0 0 0 ao 0 0 0 0 0 0 0
 30 3 1 24
-4 10 0 35 0
+4 10 0 43 0
 #30809
 paper wadded piece~
 a wadded piece of paper~
@@ -115,7 +115,7 @@ A wadded piece of paper lies crumpled on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 1 0
+1 10 0 9 0
 #30810
 ring diamond sparkling~
 a sparkling diamond~
@@ -185,7 +185,7 @@ A white beaded waist tie has been left here.~
 ~
 11 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 21 0
+3 10 0 29 0
 A
 17 -1
 A
@@ -199,7 +199,7 @@ A potion lies upon the ground, untouched.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
 10 1 16 0
-2 103 0 1 0
+2 103 0 9 0
 #30817
 potion curing~
 a potion of curing~
@@ -207,7 +207,7 @@ A potion lies upon the ground, untouched.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
 10 14 43 16
-2 184 0 1 0
+2 184 0 9 0
 #30818
 pork roast platter potatoes~
 a pork roast platter with potatoes~
@@ -215,7 +215,7 @@ A pork roast platter with potatoes has been thrown to the ground.~
 ~
 19 0 0 0 0 ao 0 0 0 0 0 0 0
 8 0 0 0
-3 9 0 1 0
+3 9 0 9 0
 #30819
 sandwich supreme deluxe salaylia~
 a Deluxe Salaylia Sandwich Supreme~
@@ -223,7 +223,7 @@ The biggest damn sandwich you've ever seen has been dropped here.~
 ~
 19 0 0 0 0 ao 0 0 0 0 0 0 0
 15 0 0 0
-3 12 0 1 0
+3 12 0 9 0
 #30820
 water barrel small water~
 a small barrel~
@@ -231,7 +231,7 @@ A small barrel of water has been left here.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 40 40 15 0
-45 200 0 1 0
+45 200 0 9 0
 #30821
 water barrel large water~
 a large barrel~
@@ -239,7 +239,7 @@ A large barrel of water has been left here.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 80 80 15 0
-85 300 0 1 0
+85 300 0 9 0
 #30822
 dagger silver thin~
 a thin silver dagger~

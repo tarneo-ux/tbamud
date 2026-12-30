@@ -141,7 +141,7 @@ A dagger with a long thin blade is here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
-1 10 10 0 0
+1 10 10 6 0
 #3021
 sword small~
 a small sword~
@@ -149,7 +149,7 @@ A small sword lies here.~
 ~
 5 e 0 0 0 an 0 0 0 0 0 0 0
 1 1 6 11
-3 60 10 0 0
+3 60 10 5 0
 E
 inscription~
    It says: 'May this sword be a good companion.  '
@@ -165,7 +165,7 @@ A long sword has been left here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
-8 600 10 0 0
+8 600 10 8 0
 #3023
 club wooden~
 a wooden club~
@@ -173,7 +173,7 @@ A simple looking wooden club is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
-3 12 10 0 0
+3 12 10 3 0
 #3024
 warhammer hammer~
 a warhammer~
@@ -181,7 +181,7 @@ A medium sized warhammer is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 7
-6 50 10 0 0
+6 50 10 11 0
 #3025
 flail large~
 a flail~
@@ -197,7 +197,7 @@ A thick spellbook lies here, turning its own pages.~
 ~
 9 gnop 0 0 0 ao 0 0 0 e 0 0 0
 6 0 0 0
-4 1000 0 50 0
+4 1000 0 58 0
 E
 spellbook book mages guildmaster~
    Every margin is filled with notes in a small, neat hand.  Reading them, you
@@ -217,7 +217,7 @@ A worn silver holy symbol shines here.~
 ~
 11 agmop 0 0 0 ao 0 0 0 r 0 0 0
 0 0 0 0
-3 1000 0 50 0
+3 1000 0 58 0
 E
 symbol holy priests guildmaster~
    The silver is worn smooth by a lifetime of prayer.  It weighs nothing at all,
@@ -236,7 +236,7 @@ A long, thin needle lies here, easy to miss.~
 ~
 5 gmnp 0 0 0 an 0 0 0 t 0 0 0
 0 5 8 11
-2 1000 0 50 0
+2 1000 0 58 0
 E
 needle beggar thieves guildmaster~
    It looks like something for mending rags, until you see the point.  The one
@@ -255,7 +255,7 @@ A great axe lies here, sharpened to a perfect edge.~
 ~
 5 gmno 0 0 0 an 0 0 0 e 0 0 0
 0 6 8 3
-12 1000 0 50 0
+12 1000 0 58 0
 E
 axe great fighters guildmaster~
    Its owner has sharpened it every day for years.  In the polished blade you can
@@ -408,7 +408,7 @@ A small wooden shield is lying on the ground.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 2 0 0 0
-3 100 10 0 0
+3 100 10 7 0
 #3043
 jacket soft leather~
 a leather jacket~
@@ -416,7 +416,7 @@ A soft leather jacket is lying on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
-10 200 10 0 0
+10 200 10 10 0
 #3044
 jacket studded leather~
 a studded leather jacket~
@@ -424,7 +424,7 @@ A studded leather jacket is lying on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 3 0 0 0
-20 500 10 0 0
+20 500 10 10 0
 #3045
 jacket scale mail~
 a scale mail jacket~
@@ -440,7 +440,7 @@ A bronze breast plate is lying on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
-50 700 10 0 0
+50 700 10 18 0
 #3050
 scroll identify~
 a scroll of identify~

@@ -5,7 +5,7 @@ A small mining pick made of what appears to be silver lies on the ground.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
 4 1 8 11
-3 600 500 0
+3 600 500 5 0
 E
 pick mining~
    It's small and light, and made of silver.  The dark dwarves have so much
@@ -19,7 +19,7 @@ A glowing suit of banded mail lies on the ground.~
 ~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
 7 0 0 0
-10 750 20 0
+10 750 20 24 0
 E
 suit mail banded~
    It glows, and it's warm.  There's a card pinned to it.  'Thank you for a
@@ -36,7 +36,7 @@ A mighty halberd lies against the wall.~
 ~
 5 gi 0 0 0 an 0 0 0 0 0 0 0
 3 2 8 3
-16 120 100 0
+16 120 100 24 0
 E
 halberd~
    This is a mighty weapon, and it hits harder than it ought to.  It came
@@ -54,7 +54,7 @@ A mushroom-shaped amulet lies on the ground.~
 ~
 9 gp 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-2 150 40 0
+2 150 40 14 0
 E
 amulet mushroom~
    It's a little mushroom on a string, carved from a real one.  If you hold
@@ -70,7 +70,7 @@ A large leg bone rests on the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
-5 300 60 0
+5 300 60 7 0
 E
 bone leg~
    It's as long as you are.  It belonged to somebody large, and there's a
@@ -159,7 +159,7 @@ A small bundle of stakes lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
-6 250 30 0
+6 250 30 7 0
 E
 stakes bundle bunch~
    They're tent stakes, tied together with string.  They're long, and sharp,
@@ -189,7 +189,7 @@ A thick padded turban lies here.~
 ~
 9 gh 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
-15 430 100 0
+15 430 100 7 0
 E
 turban padded~
    It's as thick as a pillow, and it's saved a good many heads from the sun,
@@ -217,7 +217,7 @@ A long, curved sabre stands upright in the ground.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 8 3
-7 105 20 0
+7 105 20 14 0
 E
 sabre curved long~
    It's as long as your arm, and curved like a smile.  The edge has been
@@ -232,7 +232,7 @@ A curved scimitar lies at your feet.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 6 3
-6 600 150 0
+6 600 150 12 0
 E
 scimitar curved~
    It's got a good curve on it, and a plain wooden grip.  The commander's
@@ -247,7 +247,7 @@ A long, pointed cutlass lies here.~
 ~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 6 3
-5 550 10 0
+5 550 10 10 0
 E
 cutlass pointed long~
    It's a sailor's sword, in the middle of a desert.  The warrior who carries
@@ -286,7 +286,7 @@ A powerful golden bow lies here.~
 ~
 5 abfgio 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 12
-20 150 20 0
+20 150 20 21 0
 E
 bow golden~
    It's made of gold, and it shouldn't bend, and it does.  When you pull the
@@ -339,7 +339,7 @@ A tarnished copper bracelet lies at your feet.~
 ~
 9 gh 0 0 0 am 0 0 0 0 0 0 0
 -5 0 0 0
-10 230 25 0
+10 230 25 7 0
 E
 bracelet copper~
    It's green with age.  Somebody wore it for years and years, and the inside
@@ -422,7 +422,7 @@ The red-eyed jewel glares at you greedily.~
 ~
 8 h 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-30 350 50 0
+30 350 50 7 0
 E
 jewel red-eyed~
    It has got a red eye in the middle, and it's following you.  It's been

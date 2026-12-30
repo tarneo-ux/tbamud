@@ -544,6 +544,21 @@ void test_bitarray_last_flag_of_each_field(void)
     }
 }
 
+/* An object can be used from eight levels below its own level. */
+void test_obj_min_level(void)
+{
+  struct obj_data obj;
+
+  memset(&obj, 0, sizeof(obj));
+  TEST_ASSERT_EQUAL_INT(0, GET_OBJ_MIN_LEVEL(&obj));
+  GET_OBJ_LEVEL(&obj) = 5;
+  TEST_ASSERT_EQUAL_INT(0, GET_OBJ_MIN_LEVEL(&obj));
+  GET_OBJ_LEVEL(&obj) = 9;
+  TEST_ASSERT_EQUAL_INT(1, GET_OBJ_MIN_LEVEL(&obj));
+  GET_OBJ_LEVEL(&obj) = 20;
+  TEST_ASSERT_EQUAL_INT(12, GET_OBJ_MIN_LEVEL(&obj));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -632,6 +647,7 @@ int main(void)
     /* Bitarrays */
     RUN_TEST(test_q_bit_last_flag_is_positive);
     RUN_TEST(test_bitarray_last_flag_of_each_field);
+    RUN_TEST(test_obj_min_level);
 
     return UNITY_END();
 }

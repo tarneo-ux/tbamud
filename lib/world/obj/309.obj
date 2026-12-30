@@ -41,7 +41,7 @@ A barrel of beer lies on the ground.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 75 75 1 0
-80 20 0 1 0
+80 20 0 9 0
 #30904
 wheel barrow~
 a wheel barrow~
@@ -49,7 +49,7 @@ A wheel barrow lies at the side of the road.~
 ~
 15 0 0 0 0 ao 0 0 0 0 0 0 0
 400 0 -1 0
-18 10 0 1 0
+18 10 0 9 0
 #30905
 shovel~
 a shovel~
@@ -57,7 +57,7 @@ A shovel has been left on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-4 250 0 1 0
+4 250 0 9 0
 #30906
 beads string~
 a string of beads~
@@ -65,7 +65,7 @@ A string of beads have been dropped here.~
 ~
 12 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-4 100 0 20 0
+4 100 0 26 0
 A
 3 1
 A
@@ -77,7 +77,7 @@ A pint of container has been left on the ground.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 4 4 3 0
-9 8 0 1 0
+9 8 0 9 0
 #30908
 water jar water~
 a jar of water~
@@ -85,7 +85,7 @@ A clear jar has been left here.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 4 4 0 0
-9 3 0 1 0
+9 3 0 9 0
 #30909
 steak platter~
 a steak platter~
@@ -93,7 +93,7 @@ A steak platter lies on the ground.~
 ~
 19 0 0 0 0 ao 0 0 0 0 0 0 0
 6 0 0 0
-3 11 0 1 0
+3 11 0 9 0
 #30910
 paper wadded piece~
 a wadded up piece of paper~
@@ -101,7 +101,7 @@ A wadded up piece of paper lies on the ground.~
 ~
 12 b 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 25 0
+1 10 0 27 0
 E
 paper~
    To you my love, my dear Landestine -
@@ -184,7 +184,7 @@ A fishing pole lies tossed aside.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-3 10 0 1 0
+3 10 0 9 0
 #30916
 shiney lure~
 a shiny lure~
@@ -192,7 +192,7 @@ A small shiny lure lies glinting on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 1 0
+1 10 0 9 0
 #30917
 basket wicker~
 a wicker basket~
@@ -200,7 +200,7 @@ A wicker basket has been left here.~
 ~
 15 0 0 0 0 ao 0 0 0 0 0 0 0
 300 5 -1 0
-5 10 0 1 0
+5 10 0 9 0
 #30918
 belt might~
 the Belt of Supreme Might~
@@ -208,7 +208,7 @@ A glowing belt lies thrown to the ground.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 7 0 0 0
-6 100 0 34 0
+6 100 0 33 0
 A
 1 3
 #30919
@@ -218,7 +218,7 @@ A small, glowing purple shield lies on the ground.~
 ~
 9 nop 0 0 0 aj 0 0 0 0 0 0 0
 10 0 0 0
-6 1000 0 34 0
+6 1000 0 33 0
 A
 12 30
 A
@@ -230,7 +230,7 @@ A keg of beer of beer lies on its side.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 100 100 1 0
-105 56 0 1 0
+105 56 0 9 0
 #30921
 eyepiece glass~
 a glass eyepiece~
@@ -326,7 +326,7 @@ A clipboard has been left here.~
 ~
 16 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-4 10 0 1 0
+4 10 0 9 0
 #30929
 hammer forgeman's~
 a forgeman's hammer~
@@ -412,7 +412,7 @@ A large wooden spoon has been left on the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-3 1 0 1 0
+3 1 0 9 0
 #30937
 straw piece~
 a piece of straw~
@@ -420,7 +420,7 @@ A piece of straw lies thrown to the ground.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 1 0 1 0
+1 1 0 9 0
 #30938
 boots thick leather~
 a pair of thick leather boots~

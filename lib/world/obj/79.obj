@@ -84,7 +84,7 @@ A long black, but very plain, dagger rests here.~
 ~
 5 dfhn 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 11
-3 650 150 0
+3 650 150 16 0
 E
 dagger plain black~
    It's long, and it's black, and it's very plain, and it doesn't want to
@@ -101,7 +101,7 @@ A large spiked bracelet has been left here.~
 ~
 11 g 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-1 120 20 0
+1 120 20 20 0
 E
 bracelet spiked~
    It's iron, with spikes on the outside.  It was on the Cleaver when he'd
@@ -130,7 +130,7 @@ A shiny gold ring has been abandoned here.~
 ~
 11 dfmpq 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-20 350 20 0
+20 350 20 16 0
 E
 ring gold goldring~
    It's a plain gold ring, and it's worn very thin.  There are two names in
@@ -145,7 +145,7 @@ There is a huge bastard sword here.~
 ~
 5 gklmn 0 0 0 an 0 0 0 0 0 0 0
 1 2 8 3
-18 170 80 0
+18 170 80 26 0
 E
 sword bastard~
    It's a heavy one, with a pure white hilt.  You could knock down a house
@@ -160,7 +160,7 @@ There is a large helmet on the floor.~
 ~
 9 g 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
-5 450 150 0
+5 450 150 20 0
 E
 helmet large~
    It's the size of a bucket, and it's got a dent in it from each side.  It
@@ -173,7 +173,7 @@ On the floor is a grand evil-looking chaos helmet.~
 ~
 9 fgj 0 0 0 ae 0 0 0 0 0 0 0
 8 0 0 0
-8 230 100 0
+8 230 100 16 0
 E
 helmet chaos~
    It's got some mean looking spikes on the front, and it looks as if it'd
@@ -190,7 +190,7 @@ On the floor rests an enormous two-handed sword.~
 ~
 5 gjkm 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 3
-22 350 350 0
+22 350 350 16 0
 E
 sword two-handed~
    It's enormous.  There's a pattern of flames all along the edge, and there
@@ -211,7 +211,7 @@ There is a silvery breast plate on the floor.~
 ~
 9 gkl 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-50 200 50 0
+50 200 50 26 0
 E
 plate breast silvery silver~
    There's a large rose on the front of it.  It's silver, or it's platinum,
@@ -224,7 +224,7 @@ On the floor you see some leg plates.~
 ~
 9 gkl 0 0 0 af 0 0 0 0 0 0 0
 7 0 0 0
-40 125 50 0
+40 125 50 26 0
 E
 plates leg silvery~
    They're silver, or platinum, with a rose on each knee.
@@ -236,7 +236,7 @@ You can see a pair of gloves on the floor.~
 ~
 9 gkl 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
-14 250 20 0
+14 250 20 26 0
 E
 gloves silvery silver~
    They've been knitted out of silver thread, and they're as soft as a
@@ -251,7 +251,7 @@ The silvery helmet lies here.~
 ~
 9 gkl 0 0 0 ae 0 0 0 0 0 0 0
 8 0 0 0
-35 900 50 0
+35 900 50 26 0
 E
 helmet silvery silver~
    It's silver, or platinum, and it's got a brush of white fur along the top.
@@ -264,7 +264,7 @@ The shield of the rose rests on the floor.~
 ~
 9 gkl 0 0 0 aj 0 0 0 0 0 0 0
 10 0 0 0
-50 800 75 0
+50 800 75 26 0
 E
 shield rose~
    There's a dark red rose on it, on a white field, and it's so well painted
@@ -281,7 +281,7 @@ A pair of heavy plated boots stand on the floor.~
 ~
 9 gkl 0 0 0 ag 0 0 0 0 0 0 0
 5 0 0 0
-40 350 35 0
+40 350 35 26 0
 E
 boots heavy plated~
    They're made of some silvery metal, and they squeak.  He's sorry about
@@ -294,7 +294,7 @@ On the floor you see some arm plates.~
 ~
 9 gkl 0 0 0 ai 0 0 0 0 0 0 0
 7 0 0 0
-40 800 50 0
+40 800 50 26 0
 E
 plates arm silvery silver~
    They're silver, or platinum.  There's a rose on each elbow, and he's got

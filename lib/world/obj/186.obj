@@ -5,7 +5,7 @@ A plain training sword is lying here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
-4 1 0 0
+4 1 0 3 0
 A
 19 1
 #18602
@@ -15,7 +15,7 @@ A padded green training vest is lying here, leaking a little straw.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
-4 1 0 0
+4 1 0 2 0
 #18603
 helm helmet training~
 a training helm~
@@ -23,7 +23,7 @@ A bright training helm is lying here.~
 ~
 9 ag 0 0 0 ae 0 0 0 0 0 0 0
 3 0 0 0
-4 1 0 0
+4 1 0 3 0
 A
 5 1
 #18604
@@ -33,7 +33,7 @@ A dark cloak with many patches is lying here in a heap.~
 ~
 9 ag 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
-2 100 0 0
+2 100 0 5 0
 A
 17 -3
 A
@@ -45,7 +45,7 @@ A signet ring is lying in the dust here.~
 ~
 9 fg 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-1 500 0 0
+1 500 0 3 0
 A
 17 -2
 #18606
@@ -55,7 +55,7 @@ A bright training dagger is lying here.~
 ~
 5 ag 0 0 0 ano 0 0 0 0 0 0 0
 1 1 4 11
-1 1 0 0
+1 1 0 2 0
 A
 19 1
 #18607
@@ -65,7 +65,7 @@ A small leather collar is lying here, singed at the edges.~
 ~
 9 g 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-1 1 0 0
+1 1 0 4 0
 A
 18 1
 A
@@ -85,7 +85,7 @@ A jar of brightly glowing liquid is sitting here.~
 ~
 1 ag 0 0 0 a 0 0 0 0 0 0 0
 0 0 -1 0
-2 1 0 0
+2 1 0 3 0
 A
 24 -1
 #18610
@@ -95,7 +95,7 @@ The horns of the Minotaur are lying here.~
 ~
 9 n 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
-8 100 0 0
+8 100 0 7 0
 A
 1 1
 #18611
@@ -105,7 +105,7 @@ The hide of the Minotaur is lying here, and you can tell.~
 ~
 11 n 0 0 0 adk 0 0 0 0 0 0 0
 0 0 0 0
-6 100 0 0
+6 100 0 7 0
 A
 17 -6
 A
@@ -117,7 +117,7 @@ A pair of padded leggings is lying here.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 4 0 0 0
-4 200 0 0
+4 200 0 5 0
 #18613
 sleeves training~
 a pair of training sleeves~
@@ -125,7 +125,7 @@ A pair of padded sleeves is lying here.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 4 0 0 0
-3 400 0 0
+3 400 0 5 0
 A
 3 1
 #18614
@@ -135,7 +135,7 @@ A finely made training mace is lying here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
-8 300 0 0
+8 300 0 5 0
 A
 17 -2
 $~

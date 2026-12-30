@@ -5,7 +5,7 @@ A candelabra is sitting here, emitting a soft glow.~
 ~
 1 a 0 0 0 ao 0 0 0 0 0 0 0
 0 0 5 0
-50 1 0 0
+50 1 0 46 0
 A
 2 -1
 #28401
@@ -15,7 +15,7 @@ A pillow adorned with mirrors sits here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 0 1 1 6
-1 1 0 0
+1 1 0 46 0
 #28402
 bardiche~
 a bardiche~
@@ -378,7 +378,7 @@ A book made from human skin sits here.~
 ~
 3 abgop 0 0 0 ao 0 0 0 0 0 0 0
 29 5 5 26
-3 1000 0 30
+3 1000 0 38 0
 #28433
 Whip leather cat~
 a cat 'o nine tails~
@@ -398,7 +398,7 @@ A scrap of black leather is vibrating here.~
 ~
 9 bgh 0 0 0 ado 0 0 0 0 0 0 0
 4 0 0 0
-2 500 0 0
+2 500 0 47 0
 #28435
 Ghenna spiked heels~
 Spiked heels~
@@ -406,7 +406,7 @@ A pair of do-me pumps is sitting here.~
 ~
 9 bh 0 0 0 ag 0 0 0 0 0 0 0
 -1 0 0 0
-2 125 0 0
+2 125 0 47 0
 #28436
 scepter black suzerain~
 the scepter of Lord Suzerain~
@@ -538,7 +538,7 @@ A thin strip of black leather is wedged into a crack in the dirt.~
 ~
 9 bgh 0 0 0 al 0 0 0 0 0 0 0
 2 0 0 0
-1 100 0 0
+1 100 0 47 0
 #28464
 Ghenna hatpin~
 a hatpin~
@@ -546,7 +546,7 @@ A hatpin has been left here.~
 ~
 5 abg 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
-1 1 0 0
+1 1 0 47 0
 #28465
 Shoe key~
 a shoe~

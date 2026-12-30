@@ -607,7 +607,7 @@ A battleaxe from the land of Ieul is sits here humming.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
 3 8 6 3
-20 150 15 0
+20 150 15 50 0
 E
 ieulish battleaxe~
    The axehead is two-headed, made from a strange gray material.  The head is
@@ -633,7 +633,7 @@ A large headed war mallet from the land of Iuel is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 7
-15 112 11 0
+15 112 11 33 0
 E
 war mallet iuel~
    The mallet is made from a strange gray material.  It's head large and blunt.
@@ -646,7 +646,7 @@ The tooth of a grand sabertooth now lays here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 4
-3 30 3 0
+3 30 3 33 0
 E
 tiger sabertooth tooth~
    The long tooth is over a hands length.  It's point very sharp, making it an

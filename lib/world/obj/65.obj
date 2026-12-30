@@ -58,7 +58,7 @@ There is a dwarven hammer lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
-13 550 100 0 0
+13 550 100 6 0
 E
 hammer dwarven~
    It's short, and heavy, and there's a face on the end.  It looks surprised.
@@ -70,7 +70,7 @@ There is dwarven plate mail lying here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
-50 450 30 0 0
+50 450 30 19 0
 E
 plate dwarven mail~
    It's thick, and wide, and it ends at your ribs.  There's a pocket on the
@@ -109,7 +109,7 @@ There is a dwarven club lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 3
-12 300 30 0 0
+12 300 30 4 0
 E
 club dwarven~
    It's a piece of tree with a dwarf's idea of a handle.  It's got 'PLEASE'
@@ -122,7 +122,7 @@ A two-handed dwarven axe is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 3 2 6 3
-14 500 30 0 0
+14 500 30 14 0
 E
 axe two-handed dwarven~
    It takes two hands, and it's worth it.  There's a line of small axes along
@@ -140,7 +140,7 @@ A dwarven helmet is here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 4 0 0 0
-4 250 50 0 0
+4 250 50 21 0
 E
 helmet dwarven~
    It's solid, and round, with a small dent in front and a candle holder on
@@ -153,7 +153,7 @@ A golden dwarven ring is lying here.~
 ~
 11 g 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-1 1000 100 0 0
+1 1000 100 21 0
 E
 ring gold dwarven~
    It's gold, and thick, and there's a hammer on it.  It says 'HOME' on the
@@ -171,7 +171,7 @@ A pair of thick dwarven gloves lies here.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 1 0 0 0
-2 400 20 0 0
+2 400 20 19 0
 E
 gloves dwarven~
    They're thick, and they're lined with something that was once a sheep.
@@ -201,7 +201,7 @@ There is a mining pick here.~
 ~
 5 i 0 0 0 an 0 0 0 0 0 0 0
 4 1 6 11
-9 300 10 0 0
+9 300 10 19 0
 E
 pick mining~
    It looks almost blessed!  There's a name on the handle, 'Durn', and the wood

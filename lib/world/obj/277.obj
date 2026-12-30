@@ -5,7 +5,7 @@ The rainbow staff lies here.~
 ~
 1 g 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
-8 500 0 0 0
+8 500 0 18 0
 A
 4 1
 E
@@ -20,7 +20,7 @@ A small elven blade called Thistle lies here.~
 ~
 5 abk 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 10
-1 1000 0 0 0
+1 1000 0 19 0
 A
 2 2
 E
@@ -63,7 +63,7 @@ A silvery cloak lies here.~
 ~
 9 gk 0 0 0 ak 0 0 0 0 0 0 0
 7 0 0 0
-3 100 0 0 0
+3 100 0 18 0
 A
 24 -2
 E
@@ -78,7 +78,7 @@ A plain, bright ring lies here.~
 ~
 9 g 0 0 0 abo 0 0 0 0 0 0 0
 0 0 0 0
-3 250 0 0 0
+3 250 0 19 0
 A
 17 10
 A
@@ -96,7 +96,7 @@ An elven bow lies here.~
 ~
 5 bgk 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 4
-10 200 0 0 0
+10 200 0 17 0
 A
 18 2
 E
@@ -111,7 +111,7 @@ A mithril axe lies here.~
 ~
 5 acmno 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 5
-12 400 0 0 0
+12 400 0 17 0
 A
 19 2
 E
@@ -127,7 +127,7 @@ A very long belt lies here.~
 ~
 9 n 0 0 0 al 0 0 0 0 0 0 0
 5 0 0 0
-4 1000 0 0 0
+4 1000 0 14 0
 A
 4 2
 E
@@ -142,7 +142,7 @@ A tiny dagger lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 6 11
-3 40 0 0 0
+3 40 0 8 0
 #27710
 egg~
 an egg~
@@ -179,7 +179,7 @@ A long weapon with a sharp end is on the floor.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 8 3
-10 1000 0 0 0
+10 1000 0 5 0
 A
 18 4
 #27714
@@ -659,7 +659,7 @@ A hunter's knife lies forgotten here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
-1 150 0 0 0
+1 150 0 7 0
 E
 hunter's knife~
    This little serrated blade has been designed for sawing through tough hides
@@ -673,7 +673,7 @@ flowing purple skirt~
 ~
 11 0 0 0 0 af 0 0 0 0 0 0 0
 0 0 0 0
-2 150 0 0 0
+2 150 0 6 0
 E
 flowing purple skirt~
    This long skirt is made from masses of purple fabric, making it very full and
@@ -689,7 +689,7 @@ purple bodice~
 ~
 11 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-1 100 0 0 0
+1 100 0 6 0
 E
 purple bodice~
    This delicate bodice has been designed to tightly cinch the waist of the
@@ -703,7 +703,7 @@ white cotton blouse~
 ~
 11 0 0 0 0 ad 0 0 0 0 0 0 0
 0 0 0 0
-1 90 0 0 0
+1 90 0 5 0
 E
 white cotton blouse~
    This simple gauzy blouse is loose and airy, gathered sleeves ending at the
@@ -720,7 +720,7 @@ daisy chain~
 ~
 11 0 0 0 0 aeo 0 0 0 0 0 0 0
 0 0 0 0
-1 10 0 0 0
+1 10 0 6 0
 E
 daisy chain~
    This pretty little chain is made up of flowers as white as pure snow, their
@@ -795,7 +795,7 @@ flowing blue skirt~
 ~
 11 0 0 0 0 af 0 0 0 0 0 0 0
 0 0 0 0
-2 120 0 0 0
+2 120 0 5 0
 E
 flowing blue skirt~
    Made from light silky material, this delicate blue skirt is soft and smooth
@@ -810,7 +810,7 @@ blue bodice~
 ~
 11 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
-1 90 0 0 0
+1 90 0 5 0
 E
 blue bodice~
    Lightly embroidered with silver thread, this blue bodice is made of a very
@@ -840,7 +840,7 @@ string black pearls~
 ~
 11 0 0 0 0 ac 0 0 0 o 0 0 0
 0 0 0 0
-1 500 2 0 0
+1 500 2 5 0
 E
 string black pearls~
    Darkly beautiful, these smooth black pearls are linked with a fine silver
@@ -898,7 +898,7 @@ A bejewelled shield sparkles here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 5 0 0 0
-3 1000 5 0 0
+3 1000 5 5 0
 E
 captain bramble's bejewelled shield paladin's~
    The name of old Captain Bramble is written around the edge of this shield,

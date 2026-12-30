@@ -66,7 +66,7 @@ A night black scimitar.~
 ~
 5 bgn 0 0 0 an 0 0 0 0 0 0 0
 2 6 6 3
-10 250 0 20
+10 250 0 28 0
 E
 black horseman scimitar~
    This just black sword is made of an unnatural metal.  It hums with the
@@ -110,7 +110,7 @@ The breastplate of a Doomguard lies here, gathering dust.~
 ~
 9 p 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-30 1000 0 20
+30 1000 0 28 0
 A
 6 2
 A
@@ -122,7 +122,7 @@ A glowing aura of energy hovers near the floor.~
 ~
 5 a 0 0 0 an 0 0 0 0 0 0 0
 0 6 6 12
-10 830 0 20
+10 830 0 28 0
 #29111
 Sign~
 a sign~
@@ -199,7 +199,7 @@ $n recites the ancient words "Subthermae Aeterna!"
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
 30 1 2 36
-15 100 0 30
+15 100 0 38 0
 #29122
 tome book yellow~
 the Tome of Maximum Zappage~
@@ -208,7 +208,7 @@ $n recites the ancient words "Volteaic Electrum Teslagrate!"
 ~
 2 0 0 0 0 a 0 0 0 0 0 0 0
 30 23 28 39
-15 200 0 15
+15 200 0 23 0
 #29130
 Key D~
 the Key of D~
@@ -224,7 +224,7 @@ The Key of A sharp is lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 6 6 3
-20 100 0 0
+20 100 0 45 0
 #29132
 key B~
 the Key of B~
@@ -316,7 +316,7 @@ Scarlet Fever's Sword, The Fever Pitch is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 6 6 14
-10 543 0 20
+10 543 0 28 0
 #29151
 Tome Book manule golem~
 the Manule of the Golems~

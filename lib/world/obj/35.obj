@@ -5,7 +5,7 @@ A small sword lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 6 11
-3 60 10 0
+3 60 10 7 0
 E
 sword small~
    It is short, chipped and very well balanced.  'LEFTENANT' has been
@@ -32,7 +32,7 @@ A simple looking wooden club is here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
-3 12 10 0
+3 12 10 4 0
 E
 club wooden~
    It is a lump of wood with a smaller lump of wood for a handle.  One end is
@@ -45,7 +45,7 @@ A studded leather jacket is lying on the ground.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-20 500 10 0
+20 500 10 8 0
 E
 jacket studded leather~
    The studs have been polished by somebody with a great many empty hours in
@@ -58,7 +58,7 @@ A small spear lies here.~
 ~
 5 m 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 11
-15 500 120 0
+15 500 120 9 0
 E
 spear small~
    It is only small if you aren't a goblin.  The shaft is wrapped with black
@@ -97,7 +97,7 @@ A beautiful looking dagger is stuck in the ground.~
 ~
 5 dfghkmnpq 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
-4 1000 500 0
+4 1000 500 4 0
 E
 dagger ornate~
    The hilt is made of two silver snakes, wound together, with a small red
@@ -115,7 +115,7 @@ A small toy is spinning about on the ground here.~
 ~
 9 b 0 0 0 abo 0 0 0 0 0 0 0
 5 0 0 0
-1 25 600 0
+1 25 600 4 0
 E
 gyroscope toy~
    It is a small brass wheel in a ring.  It spins around and around and holds

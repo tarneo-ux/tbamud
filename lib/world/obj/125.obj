@@ -13,7 +13,7 @@ A black temple guard's sword is here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-18 135 13 0
+18 135 13 38 0
 A
 18 3
 #12502
@@ -96,7 +96,7 @@ A soldiers lance is propped up here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 12
-10 500 50 0
+10 500 50 33 0
 #12520
 moki bird feather~
 a golden moki bird feather~

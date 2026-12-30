@@ -40,7 +40,7 @@ A golden Royal sceptre lies on the ground.~
 ~
 12 gk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-20 150 30 0
+20 150 30 33 0
 E
 sceptre royal golden~
    It's gold, and there's a stag on the end.  It's got a toffee stuck to it.
@@ -55,7 +55,7 @@ A magnificently jewelled golden crown has been left here.~
 ~
 9 gk 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
-40 120 10 0
+40 120 10 33 0
 E
 crown golden~
    It's gold, with jewels all around it, and it's heavier than it looks.
@@ -105,7 +105,7 @@ A training sword with blunt edges is leaned against a wall.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 3
-7 300 5 0
+7 300 5 11 0
 E
 sword training~
    The edges are blunt.  'IT STILL HURTS', somebody's cut into the handle,
@@ -133,7 +133,7 @@ A strange looking sword is lying upon the ground here.~
 ~
 5 adjmnoq 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
-2 1 40 0
+2 1 40 33 0
 E
 Verminator sword~
    It's a strange, black sword, with a cold green light around the edge.
@@ -229,7 +229,7 @@ A chain mail hauberk lies on the floor.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-50 200 50 0
+50 200 50 11 0
 E
 hauberk mail chain~
    It's what the Guard wears.  There's a name inside the collar, and under it
@@ -243,7 +243,7 @@ There is a large broadsword lying here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
-14 130 30 0
+14 130 30 19 0
 E
 broadsword sword large~
    It's as long as you are, nearly.  There's a list on the blade, of what

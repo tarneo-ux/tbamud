@@ -5,7 +5,7 @@ A hieroglyph-engraved mace has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
-10 800 50 0
+10 800 50 8 0
 E
 mace egyptian~
    It's solid brass, and covered in glyphs.  The Watchers say that it's a
@@ -18,7 +18,7 @@ Sand-colored robes lie here.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 4 0 0 0
-5 500 40 0
+5 500 40 8 0
 E
 robes sand~
    They're the color of sand, mostly because of the sand.  You shake them
@@ -32,7 +32,7 @@ A flat dirk made of chipped obsidian lies here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
-8 1000 100 0
+8 1000 100 10 0
 E
 dirk obsidian~
    The blade is black glass, and so sharp that you only notice it later.
@@ -50,7 +50,7 @@ A dirty cloth turban has been forgotten here.~
 ~
 9 g 0 0 0 ae 0 0 0 0 0 0 0
 5 0 0 0
-10 150 25 0
+10 150 25 18 0
 E
 turban cloth~
    It was white once.  There's a fig inside it, and a key that doesn't fit
@@ -67,7 +67,7 @@ Long cloth wrappings lie on the ground in a pile.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-15 125 17 0
+15 125 17 12 0
 E
 wrappings cloth~
    They're long, and wrinkled, and they smell of spice.  Somebody has written
@@ -106,7 +106,7 @@ A little ball of fire hovers in the air before your eyes.~
 ~
 1 agp 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
-10 350 50 0
+10 350 50 20 0
 E
 ball fire~
    It's hot, and very, very bright, and it follows you around the room a
@@ -123,7 +123,7 @@ A curved scimitar made of stone rests on the ground.~
 ~
 5 bgmno 0 0 0 an 0 0 0 0 0 0 0
 2 2 6 3
-18 1000 75 0
+18 1000 75 24 0
 E
 scimitar stone~
    It's one piece of stone, with an edge like a cold wind.  There are only a
@@ -194,7 +194,7 @@ A small, tarnished, battered lamp has been dropped here.~
 ~
 4 abgk 0 0 0 ao 0 0 0 0 0 0 0
 25 5 5 51
-10 250 60 0
+10 250 60 28 0
 E
 lamp~
    It's old, and dented, and you rub at it with your sleeve.  'I'm IN HERE',
@@ -211,7 +211,7 @@ A small brass ankh has been left here.~
 ~
 9 ik 0 0 0 ao 0 0 0 0 0 0 0
 7 0 0 0
-9 1000 30 0
+9 1000 30 19 0
 E
 ankh~
    It's a small brass cross with a loop at the top.  It stands for life, and
@@ -242,7 +242,7 @@ The mighty paw of a lion-like creature has been dropped here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 5
-20 180 60 0
+20 180 60 27 0
 E
 paw lion~
    It's as big as your head, with bronze straps on it, so that you can wear
@@ -300,7 +300,7 @@ Some fortunate soul has escaped the mummy's curse, for now.~
 ~
 13 cdfgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-1 500 50 0
+1 500 50 30 0
 E
 curse mummy~
    It says that whoever disturbs the mummy will be cursed forever, and their
@@ -331,7 +331,7 @@ A beautiful, intricately detailed mask has been forgotten here.~
 ~
 9 g 0 0 0 ae 0 0 0 0 0 0 0
 10 0 0 0
-10 150 75 0
+10 150 75 30 0
 E
 mask golden~
    It's solid gold, with blue stones on it, and it fits you.  You frown, and
@@ -363,7 +363,7 @@ A small length of brass pipe shines here with its own light.~
 ~
 3 agp 0 0 0 ao 0 0 0 0 0 0 0
 25 5 5 27
-10 250 10 0
+10 250 10 12 0
 E
 wand sun brass pipe~
    It's a short length of brass, and it blazes like noon.  It was made to put
@@ -381,7 +381,7 @@ A small sandy-colored ring has been carelessly dropped here.~
 ~
 9 bg 0 0 0 ab 0 0 0 0 0 0 0
 8 0 0 0
-5 200 75 0
+5 200 75 12 0
 E
 ring sandy~
    It's small, and smooth, and it's got nothing on it.  It hums, very low,
@@ -399,7 +399,7 @@ A small golden sphinx glints in the light.~
 ~
 8 g 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-5 500 75 0
+5 500 75 12 0
 E
 sphinx golden~
    It fits in the palm of your hand.  You can see its face, and it's wise,
@@ -414,7 +414,7 @@ Massive leggings formed from the body of a sphinx stand here.~
 ~
 9 gk 0 0 0 af 0 0 0 0 0 0 0
 10 0 0 0
-20 200 50 0
+20 200 50 12 0
 E
 leggings sphinxian~
    They're enormous, and they're furry, and somebody's knitted the feet.  You

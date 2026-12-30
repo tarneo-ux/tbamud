@@ -29,7 +29,7 @@ Someone left a suit of clothing here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-6 10 0 1 0
+6 10 0 9 0
 #32204
 suitcase case~
 a large suitcase~
@@ -45,7 +45,7 @@ Someone dropped some jewelry here.~
 ~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-4 100 0 15 0
+4 100 0 23 0
 #32206
 crate~
 a large wooden crate~
@@ -77,7 +77,7 @@ A small fishing boat has been left here.~
 ~
 22 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-22 500 0 1 0
+22 500 0 9 0
 #32210
 flotsam~
 a lump of flotsam~
@@ -85,7 +85,7 @@ A lump of flotsam bobs on the surface of the water.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-7 1 0 1 0
+7 1 0 9 0
 #32211
 jetsam~
 a floating clump of jetsam~
@@ -93,7 +93,7 @@ A clump of formless jetsam floats by.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-8 1 0 1 0
+8 1 0 9 0
 #32212
 pole fishing~
 a fishing pole~
@@ -101,7 +101,7 @@ A fishing pole has been carelessly left here.~
 ~
 12 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-6 10 0 1 0
+6 10 0 9 0
 #32213
 tattoo~
 a tough-looking tattoo~
@@ -109,7 +109,7 @@ There is a tough-looking tattoo is lying on the ground here.~
 ~
 11 0 0 0 0 acfi 0 0 0 0 0 0 0
 0 0 0 0
-1 100 0 20 0
+1 100 0 28 0
 A
 1 2
 A
@@ -121,7 +121,7 @@ A wide straw hat has been left here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 6 0 0 0
-4 10 0 1 0
+4 10 0 9 0
 #32215
 boots thick sailor~
 a pair of thick sailor's boots~
@@ -129,7 +129,7 @@ A pair of thick sailor's boots lie in a grungy heap.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 6 0 0 0
-8 10 0 1 0
+8 10 0 9 0
 #32216
 shirt tight sleeveless~
 a tight, sleeveless workman's shirt~
@@ -137,7 +137,7 @@ A small black shirt without sleeves has been left here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
-3 10 0 1 0
+3 10 0 9 0
 #32217
 shirt blue~
 a blue shirt~
@@ -145,7 +145,7 @@ A blue shirt has been left here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
-3 10 0 1 0
+3 10 0 9 0
 #32218
 slacks pair white~
 a pair of white slacks~
@@ -153,7 +153,7 @@ A pair of white slacks have been left here.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 4 0 0 0
-5 10 0 1 0
+5 10 0 9 0
 #32219
 undergarments garments~
 a pair of clean undergarments~
@@ -161,7 +161,7 @@ A pair of clean undergarments have been left here.~
 ~
 9 0 0 0 0 afo 0 0 0 0 0 0 0
 2 0 0 0
-2 10 0 1 0
+2 10 0 9 0
 #32220
 socks pair~
 a pair of green socks~
@@ -169,7 +169,7 @@ A pair of cool green socks have been left here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-1 10 0 1 0
+1 10 0 9 0
 #32221
 whisky whiskey pint whisky~
 a pint of whiskey~

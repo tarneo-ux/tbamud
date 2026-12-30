@@ -771,6 +771,10 @@ do                                                              \
 
 /** Level of obj. */
 #define GET_OBJ_LEVEL(obj)      ((obj)->obj_flags.level)
+/** How many levels below an object's own level a player can start to use it. */
+#define OBJ_LEVEL_LEEWAY        8
+/** The level a player needs to wear, wield or hold obj. */
+#define GET_OBJ_MIN_LEVEL(obj)  MAX(0, GET_OBJ_LEVEL(obj) - OBJ_LEVEL_LEEWAY)
 /** Type of obj. */
 #define GET_OBJ_TYPE(obj)	((obj)->obj_flags.type_flag)
 /** Cost of obj. */

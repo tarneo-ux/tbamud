@@ -5,7 +5,7 @@ A pile of black armor is here.~
 ~
 9 j 0 0 0 ad 0 0 0 0 0 0 0
 1 0 0 0
-13 300 1 0 0
+13 300 1 6 0
 E
 armor black pawn~
    It's black, and it's been polished until it squeaks.  There's a number on
@@ -18,7 +18,7 @@ A pile of white armor is here.~
 ~
 9 k 0 0 0 ad 0 0 0 0 0 0 0
 1 0 0 0
-13 300 1 0 0
+13 300 1 6 0
 E
 armor white pawn~
    It's white, and it's spotless.  It's got a pocket on the inside, for a
@@ -31,7 +31,7 @@ The sword of a Black Pawn lies here.~
 ~
 5 j 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
-10 100 1 0 0
+10 100 1 6 0
 E
 sword black pawn~
    It's short, and it's black.  'FOR THE CROWN', it says on it.  'If found,
@@ -44,7 +44,7 @@ The sword of a White Pawn lies here.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
-10 100 1 0 0
+10 100 1 6 0
 E
 sword white pawn~
    It's short, and it's white, and there isn't a scratch on it.  He was only
@@ -57,7 +57,7 @@ Some armor made from the remains of a black rook lies heaped on the floor.~
 ~
 9 aj 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
-50 170 5 0 0
+50 170 5 27 0
 E
 armor black rook~
    It's black stone, cut up to fit a person, and it still wants to go in
@@ -74,7 +74,7 @@ Some armor made from the remains of a white rook lies heaped on the floor.~
 ~
 9 agk 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
-50 170 5 0 0
+50 170 5 27 0
 E
 armor white rook~
    It's white stone, cut up to fit a person.  There's a bit of geranium in
@@ -91,7 +91,7 @@ The Lance of the Black Knight lies here, waiting to rust.~
 ~
 5 bgj 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 6
-18 100 3 0 0
+18 100 3 18 0
 E
 lance black knight~
    It's long, and it's black, and there's a line on it for each of his
@@ -108,7 +108,7 @@ The Lance of the White Knight lies here, waiting to rust.~
 ~
 5 bgk 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 6
-18 100 3 0 0
+18 100 3 18 0
 E
 lance white knight~
    It's long, and it's white, and it's got two small black pawns painted on
@@ -151,7 +151,7 @@ The Crown of the Black Queen lies here, looking neglected.~
 ~
 9 bgj 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
-4 300 5 0 0
+4 300 5 29 0
 E
 crown black queen~
    It's black, with points like a bad temper.  It's light.  She'd told them
@@ -168,7 +168,7 @@ The Crown of the White Queen lies here, looking neglected.~
 ~
 9 bgk 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
-4 300 5 0 0
+4 300 5 29 0
 E
 crown white queen~
    It's white, and it shines like a morning.  It's never slipped, and it's
@@ -185,7 +185,7 @@ The Sceptre of the Black King lies here, collecting dust.~
 ~
 8 bfgj 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-50 850 1 0 0
+50 850 1 30 0
 E
 sceptre black king~
    It's black, and it's heavy, and it's for pointing at people.  'You,
@@ -202,7 +202,7 @@ The Sceptre of the White King lies here, collecting dust.~
 ~
 8 bfgk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-50 850 10 0 0
+50 850 10 30 0
 E
 sceptre white king~
    It's white, and there's a chip out of the end, from when he'd dropped it.

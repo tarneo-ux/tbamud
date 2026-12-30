@@ -96,7 +96,7 @@ A lesser Kraken's spike bobs in a rock pool here.~
 ~
 5 g 0 0 0 ano 0 0 0 0 0 0 0
 1 6 6 11
-5 50 5 0 0
+5 50 5 45 0
 E
 spike~
    The lesser Kraken's spike is long and sharp.
@@ -136,7 +136,7 @@ A white blade rests here, shining brightly. It has the word 'Tranquil' etched al
 ~
 5 gkl 0 0 0 an 0 0 0 0 0 0 0
 1 8 6 3
-10 950 120 0 0
+10 950 120 50 0
 #17512
 black blade Ristoril~
 Ristoril~
@@ -144,7 +144,7 @@ A blade of pure blackness lies here, absorbing the light. It has the word 'Risto
 ~
 5 gjl 0 0 0 an 0 0 0 0 0 0 0
 1 8 6 11
-10 300 30 0 0
+10 300 30 50 0
 #17513
 sigil darkness~
 a sigil of darkness~
@@ -172,7 +172,7 @@ A black staff is waiting for someone to pick it up.~
 ~
 5 gp 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 5
-8 40 4 0 0
+8 40 4 33 0
 E
 staff night carcophan~
    The staff is made from a strange black material that must have been

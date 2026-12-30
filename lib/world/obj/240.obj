@@ -30,7 +30,7 @@ A large battle axe is stuck into the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 6
-16 800 120 0 0
+16 800 120 33 0
 E
 axe~
    A single-bladed axe designed primarily for combat.
@@ -42,7 +42,7 @@ A massive double headed axe is half buried in the ground.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 3
-18 850 135 0 0
+18 850 135 33 0
 E
 axe~
    A war axe with two opposing blades.
@@ -54,7 +54,7 @@ An expertly crafted lochaber is hidden in the dirt.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 8 3
-12 600 0 0 0
+12 600 0 40 0
 E
 axe~
    As much a polearm as an axe, it is a single edged axe head attached to a 6
@@ -79,7 +79,7 @@ A bardiche was negligently left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 8 10
-7 525 52 0 0
+7 525 52 40 0
 E
 bardiche~
    A type of pole-axe, typically a long, convex blade attached to the pole at
@@ -92,7 +92,7 @@ A halberd is rusting in the damp air.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 3 4 8 6
-8 600 60 0 0
+8 600 60 40 0
 E
 halberd~
    A large, angled axe blade atop a pole, set with a back spike.

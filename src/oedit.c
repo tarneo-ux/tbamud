@@ -691,7 +691,7 @@ static void oedit_disp_menu(struct descriptor_data *d)
 	  "%sC%s) Values      : %s%d %d %d %d\r\n"
 	  "%sD%s) Applies menu\r\n"
 	  "%sE%s) Extra descriptions menu: %s%s%s\r\n"
-          "%sM%s) Min Level   : %s%d\r\n"
+          "%sM%s) Item Level  : %s%d (a player needs level %d)\r\n"
           "%sP%s) Perm Affects: %s%s\r\n"
 	  "%sS%s) Script      : %s%s\r\n"
           "%sW%s) Copy object\r\n"
@@ -709,7 +709,7 @@ static void oedit_disp_menu(struct descriptor_data *d)
 	  GET_OBJ_VAL(obj, 2),
 	  GET_OBJ_VAL(obj, 3),
 	  grn, nrm, grn, nrm, cyn, obj->ex_description ? "Set." : "Not Set.", grn,
-          grn, nrm, cyn, GET_OBJ_LEVEL(obj),
+          grn, nrm, cyn, GET_OBJ_LEVEL(obj), GET_OBJ_MIN_LEVEL(obj),
           grn, nrm, cyn, buf2,
           grn, nrm, cyn, OLC_SCRIPT(d) ? "Set." : "Not Set.",
 	  grn, nrm,
@@ -975,7 +975,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
       break;
     case 'm':
     case 'M':
-      write_to_output(d, "Enter new minimum level: ");
+      write_to_output(d, "Enter new item level (a player can use it from %d levels below): ", OBJ_LEVEL_LEEWAY);
       OLC_MODE(d) = OEDIT_LEVEL;
       break;
     case 'p':
@@ -1093,7 +1093,7 @@ void oedit_parse(struct descriptor_data *d, char *arg)
     break;
 
   case OEDIT_LEVEL:
-    GET_OBJ_LEVEL(OLC_OBJ(d)) = LIMIT(atoi(arg), 0, LVL_IMPL);
+    GET_OBJ_LEVEL(OLC_OBJ(d)) = LIMIT(atoi(arg), 0, LVL_IMPL + OBJ_LEVEL_LEEWAY);
     break;
 
   case OEDIT_PERM:

@@ -5,7 +5,7 @@ A glowing dagger glows here.~
 ~
 5 ag 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
-1 1000 300 0 0
+1 1000 300 16 0
 A
 18 3
 E
@@ -20,7 +20,7 @@ Some glowing platemail lies in a heap here.~
 ~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
 10 0 0 0
-50 300 10 0 0
+50 300 10 16 0
 E
 platemail glowing plate mail~
    It was made for a king, and it has a crown on the chest.  He must have
@@ -82,7 +82,7 @@ An odd looking amulet has been discarded here.~
 ~
 9 ag 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-3 200 30 0 0
+3 200 30 16 0
 A
 2 3
 E
@@ -162,7 +162,7 @@ A smoky lens about a foot around has been scuffled in the dirt here.~
 ~
 1 aghjk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-20 200 50 0 0
+20 200 50 16 0
 A
 12 20
 A
@@ -203,7 +203,7 @@ There is a metal-shod staff here.~
 ~
 9 agnop 0 0 0 ao 0 0 0 0 0 0 0
 8 0 0 0
-7 1000 250 0 0
+7 1000 250 16 0
 A
 12 5
 A
