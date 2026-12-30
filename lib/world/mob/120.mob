@@ -1,10 +1,13 @@
 #12000
 judge adjudicator~
 the adjudicator~
-An adjudicator is watching the games intently.
+An adjudicator is watching the games, with his chin on his hand.
 ~
-   The adjudicator is a retired gladiator and scars cover all exposed parts of
-his body.  Although he is getting on in years, he remains healthy and fit.
+   He'd been a gladiator himself, and there isn't a bit of him that hasn't
+got a scar on it.  He's fit, for his age.  He used to give the thumb.  Up, or
+down.  It was a great responsibility, and he'd hated it.  He's found out that
+he hates this more.  He holds out his thumb, and looks at it, and puts it
+away.
 ~
 2058 0 0 0 0 0 0 0 100 E
 12 16 2 2d2+144 2d2+2
@@ -12,39 +15,45 @@ his body.  Although he is getting on in years, he remains healthy and fit.
 8 8 1
 WeaponReduction: 15
 E
+T 12016
 #12001
 scorekeeper~
 the scorekeeper~
 A scorekeeper has one eye on his stopwatch and the other on a clipboard.
 ~
-   The scorekeeper is a young man of about 25 years of age and is very intently
-studying his clipboard.
+   He's about twenty-five, and he's very careful.  The stopwatch says 0:00.
+He's shaken it.  'It's all right', he says.  'I know how long it takes.  It
+takes as long as it did.'
 ~
 2058 0 0 0 0 0 0 0 100 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 12016
 #12003
 spectator fan~
 the spectator~
-A spectator is here watching the games.
+A spectator is sitting here, and he knows what's coming.
 ~
-   The spectator is filthy, half drunk and screaming his head off.
+   He's filthy, and he's half drunk, and he's shouting.  He's a bit early.
+'OOOH!' he shouts, and then the big one falls on his bottom.  He'd like to be
+the other half drunk, but that's tomorrow.
 ~
 10 0 0 0 0 0 0 0 -100 E
 5 19 7 1d1+50 1d2+0
 50 2500
 6 6 0
 E
+T 12017
 #12004
 noble nobleman~
 the nobleman~
-A nobleman stands here looking aloof.
+A nobleman stands here, and he's looking at you down all of his nose.
 ~
-   The nobleman is dressed in fine clothes and jewelry and has a very snobbish
-attitude.  While he is getting old and his hair and beard are streaked with
-gray, he is by no means an easy target.
+   He's in very good clothes, with a good deal of jewelry, and there's gray
+in his beard, and he can still use a sword.  He's friends with Caesar.  He's
+friends with the other side, as well.  He's got a speech in each sleeve.
 ~
 2186 0 0 0 16 0 0 0 500 E
 12 16 2 2d2+144 2d2+2
@@ -52,26 +61,34 @@ gray, he is by no means an easy target.
 8 8 1
 WeaponReduction: 15
 E
+T 12018
 #12005
 slave~
 the slave~
-A slave stands here, wishing that she was free.
+A slave stands here, with a broom, and she's counting the guards.
 ~
-   A very pretty young woman who was captured instead of being killed when the
-Roman legions subjugated her land.
+   She'd been taken when the legions burned her town.  She's got a name, and
+it's one of these: Dido, Iris, Livia, Mara or Beth.  She'll tell you which
+when she knows you better.  Nobody in Rome's ever asked.  She's got a map in
+her shoe, and four friends, and a date.  They're the only people in the city
+who can't WAIT for tomorrow.  She looks at your feet.  'Do you know the
+aqueduct?'  she says, very quietly.
 ~
 10 0 0 0 0 0 0 0 0 E
 3 19 8 0d0+30 1d2+0
 30 900
 8 8 2
 E
+T 12019
 #12006
 gladiator~
 the gladiator~
-There is a gladiator standing here.
+There's a gladiator here, and he's looking for his other sandal.
 ~
-   A well muscled man who is very heavily armored and armed to the teeth.  He
-lives for combat.
+   He's all muscle, and he's got iron on over it, and he's got a sword, and a
+net, and a spare.  He used to live for it.  He'd been going to win his
+freedom, with one more fight.  He's had seven hundred and thirty of them.
+It's always the same one.
 ~
 10 0 0 0 0 0 0 0 -250 E
 14 16 1 2d2+168 2d2+2
@@ -79,13 +96,15 @@ lives for combat.
 8 8 1
 WeaponReduction: 15
 E
+T 12020
 #12007
 driver~
 the chariot driver~
-There is a chariot driver here.
+There's a chariot driver here, and he smells of horse.
 ~
-   You see a very slight and small individual whose whole life is centered
-around nothing but horses and speed.
+   He's small, and he's thin, and there's nothing in his head but horses, and
+they've got all the room that they need.  'I'm going to take the bend WIDER',
+he tells you.  'Tomorrow.  You'll see.'
 ~
 10 0 0 0 0 0 0 0 100 E
 10 17 4 2d2+120 1d2+1
@@ -93,13 +112,16 @@ around nothing but horses and speed.
 8 8 1
 WeaponReduction: 15
 E
+T 12021
 #12008
 coach trainer~
 the coach~
-There is a coach standing here, going over last minute strategy.
+There's a coach standing here, and he's going over the plan again.
 ~
-   As you try to look over his shoulder and listen in on his mumbling, he looks
-up at you and gives you a glare that chills you to the bone.
+   You try to look over his shoulder, and he gives you such a look that your
+ears go cold.  You've seen the plan, though.  There's a big arrow, and it
+says, 'HIT HIM.' He's rubbed it out, and drawn it again, so many times that
+he's gone through the paper.
 ~
 2058 0 0 0 0 0 0 0 0 E
 11 17 3 2d2+132 1d2+1
@@ -107,13 +129,16 @@ up at you and gives you a glare that chills you to the bone.
 8 8 1
 WeaponReduction: 15
 E
+T 12022
 #12009
 healer~
 the healer~
-A healer is standing here.
+A healer is standing here, with a stethoscope and nobody to use it on.
 ~
-   You see a young man, still learning about magical healing, wearing a white
-coat and using a stethoscope.
+   He's young, and he's in a white coat, and he's only just passed.  He's
+still got the scroll.  He'd dreamed of saving lives, and now they all save
+themselves.  He listens to your chest.  'It's going!'  he says.  'Oh, it's
+going up and DOWN!' He asks if he can listen again.
 ~
 2074 0 0 0 16 0 0 0 900 E
 14 16 1 2d2+168 2d2+2
@@ -121,15 +146,17 @@ coat and using a stethoscope.
 8 8 1
 WeaponReduction: 15
 E
+T 12023
 T 12001
 #12010
 herbalist young lady beautiful~
 the herbalist~
-There is a beautiful young lady here, carrying herbs to help the healer with.
+The herbalist is here, with a basket on her arm and mud on her knees.
 ~
-   The herbalist is a very beautiful young lady who is about 22 years old.  She
-has deep brown eyes and shoulder-length chestnut hair.  Her body is perfectly
-proportioned and she stands about 5' 5" tall.
+   She's got brown hair, tied up with string, and she knows what every weed
+in Italy's for.  She goes out to the mountain for them.  'They've got to be
+picked when they're dying', she says.  'That's when they're any use.  You
+can't get a thing out of the ones in town.'
 ~
 2186 0 0 0 16 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -137,14 +164,16 @@ proportioned and she stands about 5' 5" tall.
 8 8 2
 WeaponReduction: 15
 E
+T 12024
 #12011
 shopkeeper~
 Titus' shopkeeper~
 Titus' shopkeeper is here, minding the store.
 ~
-   The shopkeeper is an older man in his middle to late fifties and looks like
-he enjoys the quiet life.  There is a long scar running from the edge of his
-mouth to his right ear, making it look like he is always smiling.
+   He's about fifty-five, and he likes a quiet life.  There's a long scar
+from the edge of his mouth to his right ear, and it makes him look as if he's
+always smiling.  He's wrapped up forty small knives this week, with ribbon.
+He hasn't said a word about it.  He's had to go and sit down.
 ~
 2058 0 0 0 16 0 0 0 750 E
 23 13 -3 4d4+299 3d3+3
@@ -152,37 +181,45 @@ mouth to his right ear, making it look like he is always smiling.
 8 8 1
 WeaponReduction: 20
 E
+T 12025
 #12012
 peddler~
 the peddler~
-A poor peddler is standing here, trying to support his meager existence.
+A poor peddler is standing here, with a tray of apples and oranges.
 ~
-   You see a small, dirty man who doesn't look very healthy.
+   He's small, and he's dirty, and he doesn't look at all well.  He sells the
+last orange, and he turns around, and there it is on the tray.  You'd think
+that it'd have made him rich.  'I get the same coin back, too', he says.
 ~
 8394 0 0 0 0 0 0 0 250 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 1
 E
+T 12026
 #12013
 page~
 the page~
-A page stands here, waiting to run an errand.
+A page stands here, waiting to run somewhere.
 ~
-   You see a young boy who looks very strong and very fast.  He has the look of
-a scholar about him.
+   He's strong, and he's quick, and he reads while he's running.  He's got a
+message, and it's for Caesar, and it's URGENT. He's had it for two years.
+They keep on telling him to come back in the morning.
 ~
 10 0 0 0 0 0 0 0 0 E
 6 18 6 1d1+60 1d2+1
 60 3600
 8 8 1
 E
+T 12027
 #12014
 plaintiff~
 the plaintiff~
-The plaintiff stands here, pleading his case.
+The plaintiff stands here, and he's pleading his case.
 ~
-   He looks pitiful.  Absolutely pitiful.
+   He's pitiful.  He's absolutely pitiful.  He's a rich man, and he wants his
+toilet paper back.  He'd known that he was wrong by about the third day.  You
+can't stop, though, once you've begun.  It wouldn't LOOK right.
 ~
 10 0 0 0 0 0 0 0 0 E
 11 17 3 2d2+132 1d2+1
@@ -190,50 +227,59 @@ The plaintiff stands here, pleading his case.
 8 8 1
 WeaponReduction: 15
 E
+T 12028
 #12015
 master~
 the ticket master~
-A ticket master is here, looking at you expectantly.
+A ticket master is here, looking at you as if you were a coin.
 ~
-   He seems to be waiting for you to either buy a ticket or to get out of his
-way so that he can sell tickets to people that actually want them.
+   He'd like you to buy a ticket.  If you aren't going to buy a ticket, he'd
+like you to stand somewhere else.  'It's a good one today', he says.  He's
+got a face like a shut door.  'You won't BELIEVE what happens.'
 ~
 2058 0 0 0 0 0 0 0 100 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 12029
 #12016
 vendor~
 the stadium vendor~
-A stadium vendor is walking here, selling overpriced hotdogs and beer.
+A stadium vendor's here, selling overpriced hotdogs and beer.
 ~
-   The vendor is a scruffy looking man who isn't afraid of a fight and looks
-like he has had just about enough of smart-mouthed spectators.
+   He's a scruffy man, and he's had enough, and he isn't afraid of a fight.
+'What d'you mean, is it FRESH?' he says.  'It's TODAY'S!' He's got you there.
 ~
 254024 0 0 0 0 0 0 0 -150 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 12029
 #12017
 citizen~
 the citizen~
-A citizen of Rome is standing here.
+A citizen of Rome is standing here, and says hello.
 ~
-   It appears to be your ordinary citizen going about his business.
+   It's an ordinary Roman, on the way to somewhere.  'Hello!'  they say.
+'Lovely day!'  They wait, with their eyebrows up.  They'd give anything for
+you to say something that they hadn't heard.
 ~
 2120 0 0 0 0 0 0 0 900 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 12030
 #12018
 gateguard guard~
 the gateguard~
-A gateguard stands here, tending the gate.
+A gateguard stands here, and he's looking after the gate.
 ~
-   You see a strong, loyal public defender.
+   He's strong, and he's loyal, and he'd been told to keep it shut for one
+night, and not to let anybody in who'd got a knife.  Nobody'd said what to do
+about the ones who were in already.
 ~
 2078 0 0 0 0 0 0 0 1000 E
 11 17 3 2d2+132 1d2+1
@@ -245,24 +291,29 @@ T 12002
 #12019
 soldier~
 the soldier~
-A soldier on leave is walking around looking for entertainment.
+A soldier on leave is walking around, and he's looking for a good time.
 ~
-   You see a member of one of the Emperor's elite legions.  He looks VERY
-strong.  You have this vague feeling that his entertainment isn't going to be a
-very wholesome activity.
+   He's from one of Caesar's own legions, and he's VERY strong.  He's got one
+day's leave.  He'd thought that it'd be wonderful.  He's been to everything.
+He's been to the museum.  'I'd like to go back to the war, please', he says.
 ~
 2120 0 0 0 0 0 0 0 300 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 12031
 #12020
 emperor julius caesar~
 Julius Caesar~
-Julius Caesar, the Emperor of Rome, is sitting here.
+Julius Caesar, the Emperor of Rome, is sitting here with his back to the wall.
 ~
-   You see a man who is dressed in the finest of clothes, has eaten the best of
-foods and lived in the most opulent palace that Rome has ever known.
+   He's got the best clothes in Rome, and the best food, and the best view,
+and he's got a wreath on, to hide the thin bit.  He's never lost.  He's
+worked it all out, and he's quite safe, as long as it's today.  'There are
+forty of them', he says.  'I know all their NAMES. I'd made half of them
+senators.'  He listens at the door.  'He was like a son to me', he says.
+'He's got such a small knife.  I expect he'd thought that it'd hurt less.'
 ~
 2058 0 0 0 65552 0 0 0 990 E
 27 11 -6 5d5+351 4d4+4
@@ -270,16 +321,17 @@ foods and lived in the most opulent palace that Rome has ever known.
 8 8 1
 WeaponReduction: 25
 E
+T 12032
 T 12001
 #12021
 guard royal bodyguard~
 the royal bodyguard~
-There is a royal bodyguard here, ready to die for the Emperor, if necessary.
+There's a royal bodyguard here, and he'd die for the Emperor, if he could.
 ~
-   The bodyguard is dressed in the finest of armor and wields only the deadliest
-of weapons.  He is very strong and would put up one hell of a fight.  He has
-been trained to be suspicious of all but the most innocent visitors, and likely
-to take offense of anyone with less than pure intentions.
+   He's got the finest armor, and he's got the sharpest sword, and he's been
+trained to think the worst of you.  He checks everybody for knives.  He'd
+checked the senators.  'It's for the CHEESE', they'd said.  He's been
+thinking about that.
 ~
 3338 0 0 0 16 0 0 0 990 E
 18 16 0 3d3+207 3d3+3
@@ -292,10 +344,12 @@ T 12002
 #12022
 judge justice~
 the judge~
-A judge is standing here, reading a case.
+A judge is sitting here, and he's reading a case.
 ~
-   He seems to be quite interested in the case, perhaps you shouldn't disturb
-him now, later would probably be a better time.
+   You'd better not bother him now.  It'd be a better time tomorrow.  He's
+got an honest face, and he's got a verdict in his sleeve, and it'll change
+the law for every slave in Rome.  He says it under his breath, to get it
+right.  He's got it right.  He's ready.
 ~
 2058 0 0 0 0 0 0 0 990 E
 21 13 -2 4d4+273 3d3+3
@@ -303,25 +357,29 @@ him now, later would probably be a better time.
 6 6 1
 WeaponReduction: 20
 E
+T 12033
 #12023
 master scheduler~
 the master scheduler~
-The master scheduler is here, writing in an appointment book.
+The master scheduler is here, and he's writing in an appointment book.
 ~
-   As you look at him, he looks up at you and asks, 'Do you have an appointment?
-' He waits for a few seconds and then asks, 'Would you like one?  '
+   He looks up.  'Do you have an appointment?'  he asks.  He waits.  'Would
+you like one?'  He licks his pencil, and he turns over the page, and then he
+turns it back.  He does it every time.  You can see that it hurts.
 ~
 2058 0 0 0 0 0 0 0 900 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 12034
 #12024
 slimeball slime ball green~
 the slimeball~
-A green ball of slime is hanging over you, oozing downward.
+A green ball of slime is hanging over you, and it's coming down.
 ~
-   There is a green 'ball' of slime oozing from the coating on the walls.
+   It's come off the walls, and it's got into a ball, and it's got ideas.  It
+isn't bad.  It's only never been told that you aren't soup.
 ~
 196654 0 0 0 80 0 0 0 -500 E
 12 16 2 2d2+144 2d2+2
@@ -331,13 +389,16 @@ BareHandAttack: 9
 WeaponReduction: 15
 Int: 3
 E
+T 12035
 #12025
 froboz wizard~
 Froboz~
-Froboz the wizard is standing here, working on a new spell.
+Froboz the wizard is standing here, and he's a bit on fire.
 ~
-   You see a middle-aged man whose knowledge of magic, both offensive and
-defensive, is legendary.  He literally glows with a pink aura.
+   He's middle-aged, and he's a genius, and he glows, and it's pink.  He
+builds platforms, too, and wands, and he'd like to do a fun park.  'It's the
+same bang every time', he says.  'I'd changed the wand!  I'd changed the
+PALADIN! It's no fun if you know that it's going to work.'
 ~
 26650 0 0 0 16 0 0 0 300 E
 23 13 -3 4d4+299 3d3+3
@@ -345,14 +406,16 @@ defensive, is legendary.  He literally glows with a pink aura.
 8 8 1
 WeaponReduction: 20
 E
+T 12036
 T 12001
 #12026
 titus andronicus~
 Titus Andronicus~
 Titus Andronicus is standing here, polishing a few swords.
 ~
-   As you look at him, he suddenly swings a newly sharpened sword at you!
-Watch out!
+   You look at him, and he swings one at your head, to see if it's sharp.  It
+is!  'You ducked', he says.  'They don't, any more.'  He's sold a sword to
+everyone in Rome, and he's never once asked what it's for.  He's begun to.
 ~
 26682 0 0 0 16 0 0 0 500 E
 24 12 -4 4d4+312 4d4+4
@@ -361,12 +424,17 @@ Watch out!
 BareHandAttack: 3
 WeaponReduction: 20
 E
+T 12037
 #12027
 senator~
 the senator~
-A senator is here, waiting for debate to begin.
+A senator is here, waiting, and he's got one hand inside his toga.
 ~
-   He seems to be quite bored and is playing with the edge of his toga.
+   He looks bored, and he isn't.  He keeps on touching something under his
+arm, to see if it's still there.  'It's for Rome', he says.  You hadn't
+asked.  'He was at my WEDDING', he says.  He's been about to do the worst
+thing that he'll ever do, for two years, and he's had all that time to think
+about it, and he'd still have to.
 ~
 2058 0 0 0 0 0 0 0 350 E
 10 17 4 2d2+120 1d2+1
@@ -374,25 +442,30 @@ A senator is here, waiting for debate to begin.
 8 8 1
 WeaponReduction: 15
 E
+T 12038
 #12028
 bailiff~
 the bailiff~
-The bailiff stands here, keeping order in the courtroom.
+The bailiff stands here, and he'd like it quiet.
 ~
-   He is a very stern man and insists on absolute quiet in his courtroom unless
-the judge has given someone permission to speak.
+   He's very stern.  Nobody's to talk in here unless the judge says so.  He's
+glared at a fly, and the fly had said that it was sorry.
 ~
 2058 0 0 0 16 0 0 0 900 E
 16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
+T 12039
 #12029
 defendant~
 the defendant~
-The defendant stands here, pleading her case.
+The defendant stands here, and she isn't sorry.
 ~
-   She looks to be well organized and full of confidence.
+   She's got all of her papers in order.  She'd used the last of the toilet
+paper, and he'd taken her to court for it, and she'd said, 'Good.'  She'd
+been waiting for years for one of them to be that silly.  She's going to win.
+She can see it in the judge's face.  She'd only like it to be WRITTEN DOWN.
 ~
 2058 0 0 0 0 0 0 0 200 E
 11 17 3 2d2+132 1d2+1
@@ -400,14 +473,17 @@ The defendant stands here, pleading her case.
 8 8 2
 WeaponReduction: 15
 E
+T 12039
 #12030
 jupiter king god~
 Jupiter~
-Jupiter, King of the Gods, is watching over his realm here.
+Jupiter, King of the Gods, is here, and he's looking down at his city.
 ~
-   He is the strongest of the Gods, and certainly no easy mark!  His powers
-transcend the plane of the physical, and could easily kill an unprepared mortal.
-
+   He's the strongest of them all, and you're not to poke him.  He could
+finish you with one eyebrow.  'It isn't one of ours', he says.  He doesn't
+turn around.  'The light.  We've all been asked, and it isn't.  I'd always
+thought that I'd know what to do.'  He looks, for a moment, like somebody's
+grandfather, at a window.  'They haven't prayed since.  Why would they?'
 ~
 256282 0 0 0 65552 0 0 0 1000 E
 34 9 -10 6d6+430 5d5+5
@@ -419,15 +495,17 @@ Dex: 25
 Int: 25
 Wis: 25
 E
+T 12040
 T 12001
 #12031
 venus goddess~
 Venus~
 Venus, the Goddess of Beauty and Knowledge, is resting here.
 ~
-   Venus is probably one of the most beautiful women you have ever seen if not
-THE most beautiful.  She is very powerful and tough under that outer image of
-beauty.
+   She's the most beautiful person that you've ever seen, and she knows a
+good deal more than you do, and she'd rather that you noticed the second one.
+'It isn't lovely if it can't be spoiled', she says.  'I ought to know.  It's
+my JOB.' She's as strong as an ox, by the way.
 ~
 256026 0 0 0 65552 0 0 0 1000 E
 28 11 -6 5d5+364 4d4+4
@@ -440,14 +518,17 @@ Dex: 20
 Int: 20
 Wis: 20
 E
+T 12041
 T 12001
 #12032
 mars god~
 Mars~
-Mars, the God of War and State, is sitting down here.
+Mars, the God of War and State, is sitting here, and he's in a mood.
 ~
-   Mars is a tall God with burning, hateful eyes and a large scowl on his face.
-
+   He's tall, and his eyes burn, and he's got a scowl that you could hang a
+coat on.  He's got a war starting on the eighteenth.  He's had the posters
+done.  He looks at you, up and down, and he brightens up a little.  'YOU'D
+fight me', he says.  'Wouldn't you?'
 ~
 256026 0 0 0 65552 0 0 0 1000 E
 27 11 -6 5d5+270 4d4+4
@@ -459,13 +540,17 @@ Dex: 20
 Int: 20
 Wis: 20
 E
+T 12042
 T 12001
 #12033
 mercury messenger god~
 Mercury~
-Mercury, the messenger of the Gods, is standing here.
+Mercury, the messenger of the Gods, is here, with a letter in his hand.
 ~
-   Mercury is a handsome, youthful God and wears a large grin on his face.
+   He's young, and he's good-looking, and he's always grinning, and it's
+slipped a bit.  There's one letter that he can't deliver.  He turns it over.
+'There's got to be SOMEBODY', he says.  'You can't have a light on, and
+nobody in.'
 ~
 256026 0 0 0 65552 0 0 0 1000 E
 26 12 -5 5d5+260 4d4+4
@@ -477,14 +562,16 @@ Dex: 25
 Int: 20
 Wis: 20
 E
+T 12043
 #12034
 shopkeeper~
 Froboz' shopkeeper~
 Froboz' shopkeeper is here, minding the store.
 ~
-   The shopkeeper is an older man in his middle to late fifties and looks like
-he enjoys the quiet life.  There is a long scar running from the edge of his
-mouth to his right ear, making it look like he is always smiling.
+   He's about fifty-five, and he'd liked a quiet life.  There's a long scar
+from the edge of his mouth to his right ear.  He's got a twin at the sword
+shop, with one on the same side.  'We'd shared a melon', he says.  KABOOM,
+goes the back room.  He doesn't blink.  He's used them all up.
 ~
 26634 0 0 0 16 0 0 0 650 E
 23 13 -3 4d4+299 3d3+3
@@ -492,13 +579,16 @@ mouth to his right ear, making it look like he is always smiling.
 8 8 1
 WeaponReduction: 20
 E
+T 12025
 #12035
 executioner~
 the executioner~
-The executioner stands here, waiting to torture some sorry soul.
+The executioner stands here, making toast.
 ~
-   You see a burly man who is wearing a black hood that obscures his face.  He
-has a very sadistic attitude and clearly loves his work.
+   He's a big man, in a black hood, and he used to love his work.  He's got
+three for six o'clock tomorrow.  He'd gone in to measure them, and they'd
+offered him some wine.  He goes in every evening, now.  He's been thinking
+that he might be ill, tomorrow.
 ~
 24622 0 0 0 16 0 0 0 -1000 E
 20 14 -2 4d4+260 3d3+3
@@ -506,13 +596,15 @@ has a very sadistic attitude and clearly loves his work.
 8 8 1
 WeaponReduction: 20
 E
+T 12044
 #12036
 baker~
 the baker~
-The baker looks at you calmly, wiping flour from his face with one hand.
+The baker looks at you calmly, and wipes the flour off his nose.
 ~
-   A fat, nice looking baker.  But you can see that he has many scars on his
-body.
+   He's fat, and he's got a kind face, and there are a lot of scars under the
+flour.  He'd been a gladiator.  He'd won, and he'd got OUT. He doesn't talk
+about it.  He gives the ones from the Coliseum their bread for nothing.
 ~
 2058 0 0 0 16 0 0 0 900 E
 53 3 -21 10d10+795 8d5+8
@@ -521,17 +613,20 @@ body.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 12045
 #12037
 grocer~
 the grocer~
-A grocer stands at the counter, with a slightly impatient look on his face.
+A grocer stands at the counter, and he's tapping it with one finger.
 ~
-   A tall grocer, who moves two 200 pounds bag of flour around on his shoulders.
-
+   He's tall, and he's got two sacks of flour on his shoulders, and he's
+forgotten that they're there.  'YES?' he says.  He'd ordered some more
+shelves.  They're coming in the morning.
 ~
 2058 0 0 0 16 0 0 0 900 E
 33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
 E
+T 12045
 $
