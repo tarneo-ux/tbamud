@@ -1,23 +1,26 @@
 #3300
 farmer~
 the farmer~
-A farmer walks around, looking for something to do.
+A farmer walks by, looking for something to do.
 ~
-   This farmer is a resident of Stanneg by the Mountains, and as such, is one of
-the most boring people on earth.
+   This farmer comes from Stanneg by the Mountains.  He says that there is
+nothing like a quiet life, and that he ought to know.  He was going to the
+fields, and then he was going to come back.  He has got a straw in his mouth,
+and he has been about to say something about the weather for years.
 ~
 204 0 0 0 0 0 0 0 500 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 3301
 #3301
 storekeeper~
 the storekeeper~
-A bored storekeeper waits for you to do something.
+A bored storekeeper is here, waiting for you to do something.
 ~
-   The bored storekeeper keeps a lazy eye on you as he waits for you to buy
-something.  Whee.
+   He keeps one lazy eye on you, and the other one on the ledger.  If you
+bought a bag it would be the high point of his day.  It always is.
 ~
 10 0 0 0 0 0 0 0 750 E
 20 14 -2 4d4+260 3d3+3
@@ -28,10 +31,11 @@ E
 #3302
 cowgirl~
 the cowgirl~
-A cowgirl stand here ready to defend her horses...
+A cowgirl is here, ready to defend her horses.
 ~
-   This woman seems ready for anything you might do...  She is truly a woman to
-be reckoned with...
+   She is ready for anything that you might try, and she'd quite like you to
+try it.  She has been told that there was a murder this morning.  It's the
+horses that she worries about.  They have started to finish her sentences.
 ~
 6154 0 0 0 1572880 0 0 0 750 E
 20 14 -2 4d4+260 3d3+3
@@ -42,10 +46,11 @@ E
 #3303
 horse~
 the horse~
-A horse does horsely things here.
+A horse is here, doing what horses do.
 ~
-   This horse looks like a nice horse.  It looks at you with soft brown eyes and
-you want to give it a carrot.
+   It is a nice horse, with soft brown eyes, and it looks at you until you
+feel that you ought to have brought a carrot.  It has seen everything that
+went by on this road.  No one has asked.
 ~
 10 0 0 0 0 0 0 0 250 E
 5 19 7 1d1+50 1d2+0
@@ -56,10 +61,12 @@ E
 #3304
 farmer's wife~
 the farmer's wife~
-A farmer's wife offers you some vegetables.
+A farmer's wife is here, and she offers you some vegetables.
 ~
-   This woman has many different types of fruits and vegetables for you to buy.
-She looks bored, though.
+   She has all kinds of fruit and vegetables for you, and they are as fresh
+as this morning.  She'll tell you about the smith, if you like.  'He came
+down on Saturdays, for beans,' she says.  'Well.  He'll come tomorrow.'  She
+stops for a moment, with a cabbage in her hand.
 ~
 10 0 0 0 0 0 0 0 500 E
 20 14 -2 4d4+260 3d3+3
@@ -70,10 +77,12 @@ E
 #3305
 aglandiir dragon~
 Aglandiir~
-The Dragon Prince, Aglandiir, sits here looking at you curiously.
+Aglandiir, the Prince of the Peak, is here, admiring himself.
 ~
-   Aglandiir is a prince of his kind, and he didn't get where he is today by
-letting people steal from his horde!
+   He is a prince of his kind, all red and gold, and he is the most beautiful
+thing that you have ever seen, and he watches you find that out.  His eyes go
+up and down, like a cat's.  He is charming.  He is really very sorry about
+everything, and it wasn't his fault.  He'd do it again.
 ~
 256058 0 0 0 16 0 0 0 750 E
 30 10 -8 6d6+300 5d5+5
@@ -85,13 +94,15 @@ Dex: 25
 Int: 25
 Wis: 25
 E
+T 3302
 #3306
 cyclops~
 the Cyclops~
-A Cyclops is here, trying to judge range with no depth perception.
+A cyclops is here, trying to work out how far away you are.
 ~
-   This Cyclops throws rocks real good.  With one eye though, hitting the target
-is another matter.  He looks at you and growls as he misses again!
+   This cyclops throws rocks really well.  It is only that, with one eye,
+hitting the target is another matter.  He closes it, to aim.  Then he opens
+it again, and growls, and looks for the rock.
 ~
 75822 0 0 0 0 0 0 0 -500 E
 16 17 0 3d3+184 2d2+2
@@ -99,29 +110,34 @@ is another matter.  He looks at you and growls as he misses again!
 8 8 1
 BareHandAttack: 13
 E
+T 3308
 #3307
 salle woman~
 Salle~
-A woman ignores you completely, so intent is she upon her sword.
+A woman sits here, and has eyes for nothing but her sword.
 ~
-   She is a stunning woman, all hair and eyes, it seems.  Her clothing is of the
-same tawny brown of her skin and hair.  Her blue eyes look at you appraisingly,
-seemingly to show great intelligence.  Her mouth twitches into a sneer...
+   She is lean and brown, with tired blue eyes, and she looks you over once
+and knows what you had for breakfast.  She was paid to stand by the door and
+see that nobody ran.  Nobody did.  She took the long sword for her pay.  It
+knows how to win, and she has been wondering what.  She was going to leave in
+the morning, and then she was going to forget about it.
 ~
 4106 0 0 0 0 0 0 0 -600 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
+T 3303
 #3308
 duwick man~
 Duwick~
-A truly immense man laughs at you, and draws his knife!
+A truly immense man is here. He laughs at you, and draws his knife!
 ~
-   This has to be one of the biggest men you've ever seen.  He is a full seven
-feet toe to head, and weighs a good three hundred pounds -- mostly on his biceps
-and pectorals it appears.  An ornate scabbard slaps by his side, with the pommel
-of a silvered dagger sticking out...  A tiny weapon for such a large man!
+   He is one of the biggest men that you have ever seen, seven feet from his
+toes to his hat, and most of it is shoulder.  The knife looks like a
+toothpick in his hand.  It's the best thing that he owns, and he has cut
+himself on it every day.  He laughs a lot.  He started on the way down from
+the smith's, and he hasn't been able to stop.
 ~
 4106 0 0 0 0 0 0 0 -900 E
 22 13 -3 4d4+286 3d3+3
@@ -129,13 +145,15 @@ of a silvered dagger sticking out...  A tiny weapon for such a large man!
 8 8 1
 WeaponReduction: 20
 E
+T 3304
 #3309
 receptionist~
 the Receptionist~
-A receptionist offers you a room.
+A receptionist is here, and he offers you a room.
 ~
-   He looks like a retired farmer now making an honest living in an inn.  More
-power to him!
+   He looks like a farmer who has retired, and now makes an honest living at
+an inn.  More power to him!  He'll wake you at whatever time you like, as
+long as it is this one.
 ~
 10 0 0 0 0 0 0 0 400 E
 12 16 2 2d2+144 2d2+2
@@ -146,12 +164,12 @@ E
 #3310
 innkeeper~
 the innkeeper~
-An aged innkeeper greets you as you enter.
+An old innkeeper is here, and he greets you as you come in.
 ~
-   He is old and graying, but seems to have been able to keep his mental
-faculties through the years.  A large woolen sweater is wrapped about him for
-warmth.  His blue eyes dance with amusement as he notices your weapons, but he
-doesn't seem too terribly startled.
+   He is old and gray, and he has got a big woolen sweater on, and there
+isn't much that he misses.  He sees your weapons, and his blue eyes twinkle.
+'We've had a bit of trouble this morning,' he says.  He counts on his fingers
+for a while.  'It HAS been a long morning,' he says, very quietly.
 ~
 10 0 0 0 0 0 0 0 750 E
 10 17 4 2d2+120 1d2+1
@@ -159,14 +177,17 @@ doesn't seem too terribly startled.
 8 8 1
 WeaponReduction: 15
 E
+T 3305
 #3311
 hunter~
 the hunter~
-A hunter walks through the town streets on his own time.
+A hunter walks through the village, a bit too fast.
 ~
-   He looks mean, as if the very personality of the mountains had infected him
-with hardness.  His stride is purposeful, his face weathered, his eyes cold and
-dark.  Others are standing out of his way as he walks on by.
+   He looks mean, as if the mountains had got into him.  He walks as though
+he were going somewhere, and people get out of his way.  He saw a red light
+over the shepherd's cottage.  He knows that he ought to have gone.  He was
+going to tell somebody about it, this morning, as soon as he had walked it
+off.
 ~
 4172 0 0 0 0 0 0 0 500 E
 11 17 3 2d2+132 1d2+1
@@ -177,11 +198,11 @@ E
 #3312
 waiter~
 a waiter~
-A waiter rushes by, intent on his business.
+A waiter rushes by with a tray.
 ~
-   He looks harried from the way he hastily takes orders and rushes in the back
-to get food, and to the bar for drinks.  He doesn't even spare you a glance as
-he passes by.
+   He takes orders, and runs to the back, and runs to the bar, and he doesn't
+even look at you.  It's all for the one table.  They ordered eggs, and they
+can't remember if they've had them.
 ~
 10 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -191,11 +212,11 @@ E
 #3313
 waitress~
 a waitress~
-A waitress rushes by, intent on her business.
+A waitress rushes by with a tray.
 ~
-   She looks harried from the way she hastily takes orders and rushes in the
-back to get food, and to the bar for drinks.  She doesn't even spare you a
-glance as she passes by.
+   She takes orders, and runs to the back, and runs to the bar, and she
+doesn't even look at you.  She's going to give in her notice today.  She has
+got it in her pocket, and it is nearly worn through.
 ~
 10 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -205,11 +226,10 @@ E
 #3314
 bartender~
 a bartender~
-A bartender washes a glass idly here.
+A bartender is here, polishing a glass.
 ~
-   He nods, smiles, and asks you what you would like to drink.  As you decide,
-he slowly polishes a glass with an old bar rag.  The glass is completely clean,
-but he polishes it anyway.  Go figure.
+   He nods, and smiles, and asks you what you would like.  The glass was
+clean an hour ago.  By now it is so thin that it rings when somebody sneezes.
 ~
 10 0 0 0 0 0 0 0 200 E
 15 17 1 3d3+172 2d2+2
@@ -219,25 +239,26 @@ E
 #3315
 bandit~
 the bandit~
-A bandit springs into action upon seeing you.
+A bandit is here, and he springs into action when he sees you.
 ~
-   Whew!  Has this guy ever seen a bath?  His face, hands, arms...  Nearly every
-bit of him is covered with grime, dust, dirt and decay.  His sword is polished
-and cleaned though...
+   Phew!  His face, his hands and his arms are covered in grime.  His sword
+is polished, though.  He is going to be rich today, as soon as it has been
+shared out, and he isn't going to let you spoil it.  He's going to buy a cow.
 ~
 1740 0 0 0 0 0 0 0 -500 E
 16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
+T 3306
 #3316
 bandit guard~
 the bandit guard~
 A bandit guard stands at attention here.
 ~
-   He may be a bandit, but he's no slacker.  You wonder who would be able to
-keep these bandits in line enough to pull a good guard duty...  (boy is this guy
-DIRTY!!!  )
+   He may be a bandit, but he isn't a slacker.  He was told to stand here
+until the chief had counted the money.  You wonder who it is that keeps this
+lot in line.  (He is DIRTY, too.)
 ~
 1546 0 0 0 0 0 0 0 -500 E
 18 16 0 3d3+207 3d3+3
@@ -245,40 +266,47 @@ DIRTY!!!  )
 8 8 1
 E
 #3317
-miner worker slave~
-the slave~
-A slave here is mining out a new passageway.
+miner worker captive~
+the captive miner~
+A miner in chains is digging out a tunnel here.
 ~
-   The slave looks up at you with pleading eyes.  He wants his freedom.  The
-chains around his ankles are tight, and you wonder if you should set him free,
-and if you even can.
+   He looks up at you, and he hasn't got the time to stop.  He's from
+Stanneg, down the hill.  The chain around his ankle is tight.  He asks if you
+have seen a little girl with crayons.  'Tell her we're only a bit late,' he
+says.  You haven't got the key, and nobody down there knows that he is gone.
 ~
 138 0 0 0 0 0 0 0 1000 E
 6 18 6 1d1+60 1d2+1
 60 3600
 8 8 1
 E
+T 3307
 #3318
 farmer~
 the farmer~
-A farmer walks around, looking for something to do.
+A farmer sits here, talking about the weather.
 ~
-   This farmer is a resident of Stanneg by the Mountains, and as such, is one of
-the most boring people on earth.
+   This farmer comes from Stanneg by the Mountains.  He says that there is
+nothing like a quiet life, and that he ought to know.  He was going to the
+fields, and then he was going to come back.  He has got a straw in his mouth,
+and he has been about to say something about the weather for years.
 ~
 206 0 0 0 0 0 0 0 500 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 3301
 #3319
 hunter~
 the hunter~
-A hunter walks through the town streets on his own time.
+A hunter is here, with his back to the fire.
 ~
-   He looks mean, as if the very personality of the mountains had infected him
-with hardness.  His stride is purposeful, his face weathered, his eyes cold and
-dark.  Others are standing out of his way as he walks on by.
+   He looks mean, as if the mountains had got into him.  He walks as though
+he were going somewhere, and people get out of his way.  He saw a red light
+over the shepherd's cottage.  He knows that he ought to have gone.  He was
+going to tell somebody about it, this morning, as soon as he had walked it
+off.
 ~
 4174 0 0 0 0 0 0 0 500 E
 11 17 3 2d2+132 1d2+1

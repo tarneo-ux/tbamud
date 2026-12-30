@@ -8,7 +8,8 @@ An orange lies on the ground here.~
 1 8 8 0 0
 E
 orange~
-   You wonder how it got here, seeing how oranges are non-migratory.
+   You wonder how it got here, seeing how oranges don't migrate.  It is as
+fresh as on the day that it was picked, and it doesn't know why, either.
 ~
 #3301
 bale wheat~
@@ -20,7 +21,7 @@ There is a bale of wheat here.~
 50 100 10 0 0
 E
 bale wheat~
-   It doesn't look appetizing to you, but a horse might enjoy this...
+   It doesn't look very tasty to you, but a horse might enjoy this.
 ~
 #3302
 zither~
@@ -32,8 +33,8 @@ A HUGE zither made of gold rests in the corner~
 40 1000 100 0 0
 E
 zither~
-   Someone truly huge with big fingers might be able to play this.  You can't.
-
+   Someone truly huge with big fingers might be able to play this.  You
+can't.  There is one tune scratched into the frame, and it is called 'Me'.
 ~
 #3303
 barrel perfume~
@@ -45,8 +46,8 @@ You can smell a barrel on the other side of the room from here.~
 20 1000 100 0 0
 E
 barrel perfume~
-   Smells good...  The label reads: "Somewhere between GPA and MUD there lies...
-OBSESSION"
+   It smells of roses, and it doesn't know when to stop.  The label reads:
+'PRINCE. By the Prince, for the Prince.  Apply with a mop.'
 ~
 #3304
 statue~
@@ -58,7 +59,7 @@ There is a statue of Aglandiir here, made of solid gold.~
 30 900 90 0 0
 E
 statue~
-   He's a pretty striking chap, for a dragon.
+   He's a pretty striking chap, for a dragon.  It says so on the bottom.
 ~
 #3305
 halberd~
@@ -70,8 +71,8 @@ A runed halberd lies on the ground here.~
 16 1000 300 0 0
 E
 halberd~
-   The runes glow with a bright light, making you think that this might be a
-pretty decent weapon.
+   The runes glow with a bright light, and you think that this might be a
+pretty decent weapon.  They spell out 'THIS END UP'.
 ~
 A
 18 5
@@ -85,7 +86,8 @@ A vial of a dun fluid is here.~
 1 1000 200 0 0
 E
 potion protection dun vial~
-   Looks thick, and brownish-gray (dun).  Ick!
+   It is thick, and it's a brownish gray.  Ick!  'For the complexion', says
+the label.
 ~
 #3307
 crown~
@@ -97,8 +99,9 @@ Aglandiir's crown sits here, radiating a shield.~
 0 0 0 0 0
 E
 crown~
-   The shield repulses you, making you wonder how you're going to get your hands
-on this huge, valuble chunk of gold...
+   It glows, and it pushes you away when you reach for it, very gently, like
+a cat.  This is a huge, valuable chunk of gold, and it knows it.  You have no
+idea how you would ever get your hands on it.
 ~
 #3308
 apple~
@@ -110,7 +113,7 @@ A scrawny red apple sits here.~
 1 5 2 0 0
 E
 apple~
-   It is not wormy...  Yet.
+   There's no worm in it.  There is a worm next to it, waiting.
 ~
 #3309
 bread loaf~
@@ -122,7 +125,7 @@ A fresh loaf of bread lies here.~
 1 10 5 0 0
 E
 bread loaf~
-   Mmmm...  Rye!
+   Mmmm.  It's rye, and still warm.
 ~
 #3310
 melon~
@@ -146,9 +149,10 @@ An exquisitely crafted knife rests here.~
 8 1000 200 0 0
 E
 knife~
-   The craftsmanship...  It takes your breath away!  This knife...  It had to
-have been forged by the legendary smith Gabadiel.  It must be worth a fortune!
-
+   The work takes your breath away.  There is a small G on the blade, with a
+hammer.  This was Gabadiel's first try.  It only knows how to cut, and it
+cuts everything, and it isn't fussy about whose thumb it is.  It must be
+worth a fortune.
 ~
 A
 18 3
@@ -164,9 +168,10 @@ A superb long sword sticks in the earth.~
 15 750 150 0 0
 E
 sword long~
-   This sword is light, but the heft is perfectly balanced.  Such an incredible
-weapon can only have be crafted by the legendary smith Gabadiel, and as such be
-worth a fortune!
+   This sword is light, and the balance is perfect.  There is a small G on
+the blade, with a hammer.  This was Gabadiel's second try, and it knows how
+to win.  It has never found out what comes after that.  It must be worth a
+fortune.
 ~
 A
 18 2
@@ -182,15 +187,17 @@ A short sword lies here... a work of art!~
 10 100 30 0 0
 E
 sword short~
-   It brings tears to your eyes.  This must have been Gabadiel the smith's
-masterpiece; his final work.  Simply invaluble.
+   It brings tears to your eyes.  There is a small G on the blade, with a
+hammer.  This was the smith Gabadiel's masterpiece, and his last work.  It's
+a plain little sword, and it feels like shaking hands with somebody.  There
+are words along the edge, so fine that you have to tilt it: 'ENOUGH NOW'.
 ~
 A
 18 4
 A
 2 3
 #3314
-cadaver~
+cadaver smith gabadiel corpse~
 a dismembered and burnt cadaver~
 A dismembered and burnt cadaver lies on the ground here.~
 ~
@@ -198,8 +205,11 @@ A dismembered and burnt cadaver lies on the ground here.~
 0 0 0 0
 0 0 0 0 0
 E
-cadaver~
-   It is still smouldering a little; the culprits can't be far off!
+cadaver smith gabadiel corpse~
+   It is the smith.  He's still smoking a little, and whoever did it can't be
+far off.  That's what everybody says.  His apron has beans in the pocket.  On
+his face he has the look of a man who has just said no, and is quite pleased
+with it.
 ~
 #3315
 scimitar~
@@ -211,7 +221,8 @@ A scimitar as long as your arm lies here.~
 10 500 50 0 0
 E
 scimitar~
-   This weapon really isn't of too high a quality.
+   This isn't a very good weapon, but it has been polished with love.  A cow
+has been scratched into the hilt.
 ~
 #3316
 crate~
@@ -223,7 +234,7 @@ A crate is stacked here.~
 50 100 20 0 0
 E
 crate~
-   It's a standard wooden crate.
+   It's a standard wooden crate.  'NOT LOOT' has been painted on the side.
 ~
 #3317
 bow hunting~
@@ -235,8 +246,9 @@ A hunting bow lies here, unwanted~
 6 400 40 0 0
 E
 bow hunting~
-   This is the type of weapon you would use to bag some deer or rabbits, but not
-the type you'd take into battle...
+   This is the kind of bow that you would use for a deer, or for a rabbit,
+but you wouldn't take it into battle.  You certainly wouldn't point it at the
+sky.
 ~
 A
 19 1
@@ -250,7 +262,8 @@ A nice leather vest lies here.~
 6 500 50 0 0
 E
 vest leather~
-   The seams are delicately sewn with a enruned thread...
+   The seams have been sewn very finely, with a thread that has runes on it.
+They ward off blades, arrows and small talk.
 ~
 #3319
 glass beer~
@@ -262,8 +275,8 @@ A glass of beer sits forgotten here.~
 2 5 1 0 0
 E
 glass~
-   This is a nice glass filled with homebrew.  There doesn't seem to be too much
-stuff floating in it.
+   This is a nice glass, filled with homebrew.  There doesn't seem to be too
+much stuff floating in it.
 ~
 #3320
 glass mead ale~
@@ -275,7 +288,7 @@ A big glass of mead sits here, cool and frosty.~
 2 8 3 0 0
 E
 glass mead~
-   Looks good.  Looks warm.  Doesn't matter; it still looks good.
+   It looks good.  It looks warm.  It doesn't matter.  It still looks good.
 ~
 #3321
 shot whisky~
@@ -287,6 +300,7 @@ A shot of whisky is sitting here.~
 1 10 5 0 0
 E
 shot~
-   Whew!  Looks like potent stuff!
+   Whew!  It looks like potent stuff!  'For after the bad news', says the
+glass.
 ~
 $~
