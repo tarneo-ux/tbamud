@@ -3,8 +3,9 @@ warg vicious~
 the vicious warg~
 A vicious warg is here, snarling angrily at you.
 ~
-   It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
-quickly from its long, white fangs.  It looks quite dangerous and very angry.
+   It is an exceptionally large wolf with thick, black fur and long, white
+fangs.  It hasn't been warm for a very long time.  You look as if you might
+be warm.
 ~
 104 0 0 0 0 0 0 0 -350 E
 5 19 7 1d1+50 1d2+0
@@ -16,8 +17,9 @@ warg ferocious~
 the ferocious warg~
 A ferocious warg is here, snarling angrily at you.
 ~
-   It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
-quickly from its long, white fangs.  It looks quite dangerous and very angry.
+   It is an exceptionally large wolf with thick, black fur, and one of its
+ears is in the other one's mouth, somewhere.  It is lying on the only good
+spot in the forest.  It isn't going to move.
 ~
 104 0 0 0 0 0 0 0 -350 E
 5 19 7 1d1+50 1d2+0
@@ -29,7 +31,9 @@ wolf gray~
 the large, gray wolf~
 A large, gray wolf is here, glaring hungrily at you.
 ~
-   The large, gray wolf eyes you with interest while licking its lips.
+   It eyes you with interest while it licks its lips.  There is gray all over
+its muzzle.  It was the leader once, and it would have handed over to a
+younger one by now, if there were any.
 ~
 104 0 0 0 0 0 0 0 -150 E
 3 19 8 0d0+30 1d2+0
@@ -41,7 +45,9 @@ wolf black~
 the large, black wolf~
 A large, black wolf is here, glaring hungrily at you.
 ~
-   The large, black wolf eyes you with interest while licking its lips.
+   It eyes you with interest while it licks its lips.  It has howled at the
+moon every night for years.  It can't see the moon from here.  It just
+assumes.
 ~
 104 0 0 0 0 0 0 0 -150 E
 3 19 8 0d0+30 1d2+0
@@ -53,9 +59,10 @@ tree ancient~
 the ancient tree~
 A huge, ancient tree towers above you.
 ~
-   Its roots are extremely big and large parts of them are above ground.
-Something about it makes you think that this is not a normal oak tree.  The
-enormous gray trunk shivers slightly, as if sighing deeply.
+   It has roots like the backs of whales, and most of them are above the
+ground.  This isn't a normal oak.  The enormous gray trunk shivers slightly,
+and there is a sigh from so deep down that it takes a while to arrive.  It
+has been awake for much too long.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
 30 10 -8 6d6+390 5d5+5
@@ -63,14 +70,16 @@ enormous gray trunk shivers slightly, as if sighing deeply.
 8 8 0
 WeaponReduction: 25
 E
+T 6103
 #6111
 tree ancient~
 the ancient tree~
 A huge, ancient tree towers above you.
 ~
-   Its roots are extremely big and large parts of them are above ground.
-Something about it makes you think that this is not a normal oak tree.  The
-enormous gray trunk emits a deep, moaning sound.
+   It has roots like the backs of whales, and most of them are above the
+ground.  This isn't a normal oak.  The enormous gray trunk gives a deep moan,
+and a single acorn drops at your feet.  It seems to be asking you to look
+after it.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
 30 10 -8 6d6+390 5d5+5
@@ -78,15 +87,16 @@ enormous gray trunk emits a deep, moaning sound.
 8 8 0
 WeaponReduction: 25
 E
+T 6104
 #6112
 dragon green~
 the green dragon~
 A huge green dragon is here, its narrow yellow eyes glowing with rage.
 ~
-   This enormous winged serpent has dark green scales covering most of its
-colossal body.  Numerous holes in its heavy wings tell of many fights as does
-the nicks in the horns on its head.  It smells as disgusting as only dragons do.
-
+   This enormous winged serpent has dark green scales, a good many holes in
+her wings and nicks in her horns.  She smells as disgusting as only dragons
+do.  There is bark under her claws.  She has had cold feet for years, all
+four of them, and she is looking for somebody to blame.
 ~
 90216 0 0 0 16 0 0 0 -1000 E
 20 14 -2 4d4+260 3d3+3
@@ -94,15 +104,16 @@ the nicks in the horns on its head.  It smells as disgusting as only dragons do.
 8 8 0
 WeaponReduction: 20
 E
+T 6105
 T 6101
 #6113
 spider poisonous~
 the huge, poisonous spider~
 A huge, poisonous spider is here.
 ~
-   This disgusting creature is at the size of a human crawling on all four.  It
-has eight hairy legs that gives it a tremendous speed on almost any surface and
-sharp poisonous fangs to paralyze or kill its prey.
+   It is the size of a human who is crawling on all fours, and then it has
+four more.  Its fangs are sharp and poisonous.  It has a roll of labels on a
+string around its middle, and it has licked one.
 ~
 74 0 0 0 16 0 0 0 -350 E
 8 18 5 1d1+80 1d2+1
@@ -115,9 +126,10 @@ queen spider~
 the Queen spider~
 The huge, bulky Queen spider is here.
 ~
-   This disgusting creature is at the size of a small elephant.  It has eight
-huge, hairy legs that would give it a tremendous speed on almost any surface if
-it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
+   She is the size of a small elephant.  Her eight huge, hairy legs would be
+terribly fast if she weren't so immensely fat.  Her large, round eyes look
+back at you, all of them, and you see yourself in there eight times, very
+small, and with a garnish.
 ~
 2634 0 0 0 65616 0 0 0 -1000 E
 15 17 1 3d3+172 2d2+2
@@ -126,13 +138,15 @@ it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
 E
 T 6101
 #6115
-shargugh brownie~
-Shargugh~
-Shargugh the Forest Brownie is here, grinning broadly at you.
+burr old brownie~
+Old Burr~
+Old Burr the forest brownie is here, grinning broadly at you.
 ~
-   This little fellow is only three foot tall with wild matted brown hair and
-long tangled brown beard.  He wears ragged brown and green clothing and looks as
-if he is having great fun.
+   This little fellow is only three feet tall, with wild, matted brown hair
+and a beard with a wren in it.  He wears ragged brown and green clothes, and
+he looks as if he is having great fun.  He knows every tree by its first
+name.  When he thinks that you aren't looking, he stops grinning, and pats
+one.
 ~
 2252 0 0 0 1638612 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -140,36 +154,41 @@ if he is having great fun.
 8 8 1
 WeaponReduction: 15
 E
+T 6106
 T 6101
 #6116
 elder druid~
 the Elder druid~
-The Elder druid is here.  He looks very upset about your presence in his home.
+The Elder druid is here. He looks very upset about your presence in his home.
 ~
-   The druid looks quite old.  You would think of him as venerable but yet you
-know he would be a tough foe.
+   He has a long white beard with leaves in it, and very kind eyes.  He cried
+for a week when the last old tree came down, and he swore that he would never
+let it happen again.  He was so happy when he found a way.  He looks tough,
+and he would do anything at all for them, except listen.
 ~
 778 0 0 0 80 0 0 0 0 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
+T 6107
 T 6101
 #6117
 isha elf~
 Isha the Dark Elf~
 Isha the Dark Elf is here, observing you silently.
 ~
-   She is no less than beautiful, skin as dark as the night and hair shining
-like silver in the moonlight.  Her slender body is adorned with a sleeveless
-shirt and a short skirt made from black scales joined with silver threads.  Her
-back is covered by a large, hooded cloak as black as her skin and in her broad
-silver belt hangs a long, slender sword in a silver scabbard.
+   Her skin is as dark as the night, and her hair shines like silver.  She
+wears a coat of black dragon scales, joined with silver thread, over a pair
+of good, muddy boots, and a big hooded cloak against the damp.  A long,
+slender sword hangs from her broad silver belt.  She has come a long way to
+ask the queen a question, and she doesn't care for being interrupted.
 ~
 6154 0 0 0 524304 0 0 0 -1000 E
 20 14 -2 4d4+200 3d3+3
 200 40000
 8 8 2
 E
+T 6108
 T 6101
 $

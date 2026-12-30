@@ -27,9 +27,9 @@ A colossal tree blocks the way westward.~
 0 0 0 0 0
 E
 tree~
-   This enormous tree must be a thousand years old.  Its rough bark looks gray
-and pale and is decorated with scratches and clawmarks.  On its west side is a
-small opening just above ground level.
+   This enormous tree must be a thousand years old.  Its rough bark is gray
+and pale, and it is decorated with scratches and claw marks.  On its west
+side is a small opening just above ground level.
 ~
 E
 opening~
@@ -46,8 +46,9 @@ A long, gray branch rests heavily on the ground.~
 20 1 3 0 0
 E
 branch gray long~
-   It is quite heavy and looks as if it has been dropped from great height.  It
-is long dead and very dry.  Could probably be lighted quite easily.
+   It is quite heavy, and it was dropped from a great height.  It is long
+dead and very dry.  It could probably be lit quite easily, and it would
+probably like that.
 ~
 #6104
 branch gray long~
@@ -59,10 +60,10 @@ A long, gray branch rests heavily on the ground.~
 18 60 20 0 0
 E
 branch gray long~
-   It is very heavy and looks as if it has been dropped from great height.  It
-is long and straight and the wood is very hard, still being full of sap.
-Although it does not fit very well in your hand, it could be used as a clumsy
-but very heavy weapon.
+   It is very heavy, and it was dropped from a great height.  It is long and
+straight, and the wood is very hard and still full of sap.  It does not fit
+very well in your hand, but it could be used as a clumsy and very heavy
+weapon.
 ~
 A
 18 -2
@@ -76,8 +77,9 @@ A long, gray branch rests heavily on the ground.~
 40 1 0 0 0
 E
 branch gray long~
-   It is very heavy and looks as if it has been dropped from great height.  It
-is somewhat twisted and the hard wood is still full of sap.
+   It is very heavy, and it was dropped from a great height.  It is a bit
+twisted, and the hard wood is still full of sap.  You could swear that it was
+aimed at something.
 ~
 #6106
 toadstool~
@@ -89,9 +91,9 @@ A large toadstool grows nearby.~
 5 20 20 0 0
 E
 toadstool~
-   It is a large, brown boletus that must weigh nearly five pounds.  The top
-surface is covered in a thin layer of transparent slime that emits a weak, musty
-smell.  Not the most delicious thing you have seen.
+   It is a large, brown mushroom that must weigh nearly five pounds.  The top
+is covered in a thin layer of clear slime with a weak, musty smell.  It isn't
+the most delicious thing that you have seen.
 ~
 #6107
 toadstool~
@@ -103,10 +105,9 @@ A large toadstool grows nearby.~
 5 20 20 0 0
 E
 toadstool~
-   It is a large, brown boletus that must weigh nearly five pounds.  It has
-small white spots and the top surface is covered in a thin layer of transparent
-slime that emits a weak, musty smell.  Not the most delicious thing you have
-seen.
+   It is a large, brown mushroom that must weigh nearly five pounds.  It has
+small white spots, and the top is covered in a thin layer of clear slime with
+a weak, musty smell.  It isn't the most delicious thing that you have seen.
 ~
 #6108
 coins gold~
@@ -116,6 +117,11 @@ A big pile of gold coins is lying here.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 15 1000 0 0 0
+E
+coins gold~
+   The coins are cold, and most of them are bent.  Somebody has tried to use
+them for a mattress.
+~
 #6109
 potion blue~
 a blue potion~
@@ -126,7 +132,7 @@ A blue potion has been left here.~
 2 680 50 0 0
 E
 potion blue~
-   It has a nice deep blue color and a smell like peppermint.
+   It has a nice deep blue color, and a smell like peppermint.
 ~
 #6110
 potion yellow musky~
@@ -138,7 +144,8 @@ A yellow potion has been left here.~
 2 1000 200 0 0
 E
 potion yellow musky~
-   It has a deep yellow color and and a strong spicy smell.
+   It has a deep yellow color, like a summer afternoon, and a strong spicy
+smell.
 ~
 #6111
 shield round large~
@@ -150,7 +157,8 @@ A large round shield has been left here.~
 15 300 800 0 0
 E
 shield round large~
-   It is made from hard wood that has been reinforced with heavy iron bands.
+   It is made from hard wood, with heavy iron bands.  There is a tree on the
+front, and the tree is falling over, and it is smiling.
 ~
 #6112
 crown iron~
@@ -162,7 +170,8 @@ An iron crown rests on the ground.~
 20 700 50 0 0
 E
 crown iron~
-   It is a heavy human-sized crown made from solid iron.
+   It is a heavy human-sized crown made from solid iron.  It leaves a red
+ring on your forehead, and an opinion of yourself.
 ~
 #6113
 sceptre iron~
@@ -174,7 +183,7 @@ An iron sceptre lies on the ground.~
 10 500 70 0 0
 E
 sceptre iron~
-   It is a heavy sceptre made from solid iron.
+   It is a heavy sceptre made from solid iron.  It has been used to stir tea.
 ~
 #6114
 ring iron~
@@ -186,8 +195,9 @@ An iron ring has been left here.~
 10 500 50 0 0
 E
 ring iron~
-   It is a quite heavy human-sized ring made from solid iron.  It lacks
-decorations of any kind.
+   It is quite a heavy human-sized ring made from solid iron.  It lacks
+decorations of any kind.  Old Burr says that he won it from a king, in a game
+of hide and seek.
 ~
 A
 17 -4
@@ -203,35 +213,38 @@ The morning star is here collecting dust while it lies on the ground.~
 10 150 20 0 0
 A
 18 2
+E
+star morning-star~
+   It is a spiked iron ball on a short chain.  The druids have tied a bunch
+of violets to the handle.
+~
 #6116
-shirt scale~
-a black dragon scale shirt~
-A black dragon scale shirt has been left here.~
+coat shirt scale~
+a black dragon scale coat~
+A black dragon scale coat has been left here.~
 ~
 9 g 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 10 1000 10 0 0
 E
 shirt scale~
-   It is a sleeveless shirt made from big, black dragon scales joined with
-silver threads.  Its inside has been made from the soft skin on the dragon's
-belly, making it very comfortable to wear.  The word 'Isha' has been engraved on
-one of the scales.
+   It is a coat made from big, black dragon scales joined with silver
+threads.  The inside is soft and warm, and very comfortable to wear.  The
+word 'Isha' has been engraved on one of the scales.
 ~
 #6117
 skirt scale~
-a black dragon scale skirt~
-A black dragon scale skirt has been left here.~
+a black dragon scale riding skirt~
+A black dragon scale riding skirt has been left here.~
 ~
 9 g 0 0 0 af 0 0 0 0 0 0 0
 6 0 0 0
 8 500 10 0 0
 E
 skirt scale~
-   It is a short skirt made from big, black dragon scales joined with silver
-threads.  Its inside has been made from the soft skin on the dragon's belly,
-making it very comfortable to wear.  The word 'Isha' has been engraved on one of
-the scales.
+   It is a long skirt made from big, black dragon scales joined with silver
+threads, and split for riding.  The inside is soft and warm.  The word 'Isha'
+has been engraved on one of the scales.
 ~
 #6118
 cloak black~
@@ -283,8 +296,8 @@ A
 sign~
 wooden sign~
 A wooden sign nailed to a tree is here, You'd better read it...~
-   Warning Spider Trap to the West.  Be Warned, Be Wary.  Tholius, The
-Travelling Monk.
+   Warning: Spider Trap to the West.  Be Warned, Be Wary.  It takes nearly
+ALL your health.  I counted.  Tholius, The Travelling Monk.
 ~
 16 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
