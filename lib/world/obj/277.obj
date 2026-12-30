@@ -178,10 +178,10 @@ a bardiche~
 A long weapon with a sharp end is on the floor.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-3 2 8 3
+3 1 10 3
 10 1000 0 5 0
 A
-18 4
+18 1
 #27714
 flail~
 a flail~
@@ -696,6 +696,8 @@ purple bodice~
 wearer, giving them a more hourglass figure.  Pretty celtic buttons have been
 fastened to the front as decoration, long laces closing it at the back.
 ~
+A
+6 3
 #27750
 white cotton blouse~
 @wa white cotton blouse@n~
@@ -726,6 +728,8 @@ daisy chain~
    This pretty little chain is made up of flowers as white as pure snow, their
 beautifully fragranced centers the color of golden streaming sunshine.
 ~
+A
+6 3
 #27752
 sweeping green skirt~
 @Ga sweeping green skirt@n~

@@ -46,13 +46,15 @@ a pair of troll gauntlets~
 A pair of gauntlets made from troll skin lie on the ground.~
 ~
 9 g 0 0 0 ah 0 0 0 0 0 0 0
-5 0 0 0
+8 0 0 0
 8 200 135 25 0
 E
 gauntlets troll~
    They are made from the skin of a troll, and it is still growing.  You have
 to trim them on Sundays.
 ~
+A
+1 1
 #904
 ring platinum~
 a platinum ring~
@@ -143,5 +145,5 @@ puddle of water.  'TAKE ONE', says a card.  'I know what it is like to be
 stuck here.  - M.'
 ~
 A
-14 -20
+14 10
 $~

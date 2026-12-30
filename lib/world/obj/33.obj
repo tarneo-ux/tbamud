@@ -155,9 +155,9 @@ cuts everything, and it isn't fussy about whose thumb it is.  It must be
 worth a fortune.
 ~
 A
-18 3
+18 1
 A
-2 2
+2 1
 #3312
 sword long~
 a long sword~
@@ -174,7 +174,7 @@ to win.  It has never found out what comes after that.  It must be worth a
 fortune.
 ~
 A
-18 2
+18 1
 A
 1 1
 #3313
@@ -193,9 +193,9 @@ a plain little sword, and it feels like shaking hands with somebody.  There
 are words along the edge, so fine that you have to tilt it: 'ENOUGH NOW'.
 ~
 A
-18 4
+18 2
 A
-2 3
+2 1
 #3314
 cadaver smith gabadiel corpse~
 a dismembered and burnt cadaver~
@@ -217,7 +217,7 @@ a scimitar~
 A scimitar as long as your arm lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
-2 1 6 3
+2 1 8 3
 10 500 50 16 0
 E
 scimitar~

@@ -1069,7 +1069,7 @@ a fountain pen~
 A fountain pen lies here.~
 ~
 5 b 0 0 0 an 0 0 0 0 0 0 0
-1 1 4 11
+1 1 8 11
 1 100 5 15 0
 E
 pen fountain~
@@ -1136,7 +1136,7 @@ a chessboard~
 A heavy marble chessboard lies here.~
 ~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
-0 4 6 6
+0 1 10 6
 10 100 20 4 0
 E
 chessboard~
@@ -1217,7 +1217,7 @@ the Silence~
 A large ornate mace floats above the ground here.~
 ~
 5 agmop 0 0 0 an 0 0 0 0 0 0 0
-0 3 6 6
+0 2 8 6
 16 250 125 11 0
 E
 silence mace~

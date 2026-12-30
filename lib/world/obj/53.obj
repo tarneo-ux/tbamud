@@ -25,6 +25,8 @@ robes sand~
 out, and there's as much in them as before.  You've got a feeling that you
 could go on doing that.
 ~
+A
+14 10
 #5302
 dirk obsidian~
 an obsidian dirk~
@@ -115,7 +117,7 @@ little.  He'd made it himself, for company.
 A
 13 10
 A
-14 50
+14 30
 #5308
 scimitar stone~
 a stone scimitar~
@@ -210,7 +212,7 @@ an ankh~
 A small brass ankh has been left here.~
 ~
 9 ik 0 0 0 ao 0 0 0 0 0 0 0
-7 0 0 0
+5 0 0 0
 9 1000 30 19 0
 E
 ankh~
@@ -220,7 +222,7 @@ it shines a little, and it's warm.  She'd used it as a bookmark.
 A
 3 1
 A
-4 2
+4 1
 #5315
 book riddles~
 a book of riddles~
@@ -380,7 +382,7 @@ a sandy-colored ring~
 A small sandy-colored ring has been carelessly dropped here.~
 ~
 9 bg 0 0 0 ab 0 0 0 0 0 0 0
-8 0 0 0
+5 0 0 0
 5 200 75 12 0
 E
 ring sandy~
@@ -391,7 +393,7 @@ it.
 A
 3 1
 A
-12 35
+12 5
 #5326
 sphinx golden~
 a small golden sphinx~
@@ -413,7 +415,7 @@ a pair of sphinxian leggings~
 Massive leggings formed from the body of a sphinx stand here.~
 ~
 9 gk 0 0 0 af 0 0 0 0 0 0 0
-10 0 0 0
+8 0 0 0
 20 200 50 12 0
 E
 leggings sphinxian~
@@ -422,7 +424,5 @@ put them on, and you feel strong, and old, and as if you could lie in the sun
 until the end of the world.
 ~
 A
-1 3
-A
-14 50
+1 1
 $~
