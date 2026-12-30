@@ -1,11 +1,13 @@
 #7900
 paladin grand knight~
 the Grand Knight of Paladins~
-The Grand Knight is standing here, waiting for someone to help.
+The Grand Knight is standing here, and hopes that somebody needs help.
 ~
-   The Knight is standing here, smiling at you.  He is dressed all in white,
-blue and silver.  He looks VERY strong, as he stands here, ready to help the
-innocent.
+   He's all in white, and blue, and silver, and there's a rose on everything.
+He's VERY strong, and he's very kind, and it's a quiet job.  He used to stand
+at the gate to keep people out.  Now he mostly helps the man in the gray coat
+back onto the chain, and hands him his parcel.  'He's most polite', says the
+Knight.  'He cried, last time.'
 ~
 26894 0 0 0 16 0 0 0 1000 E
 26 12 -5 5d5+338 4d4+4
@@ -13,15 +15,16 @@ innocent.
 8 8 1
 WeaponReduction: 25
 E
+T 7902
 T 7901
 #7901
 rat large~
 the large rat~
-There is a large rat here, poking through the foodstuffs lying around.
+There is a large rat here, up to its waist in a cheese.
 ~
-   The large rat is about two feet long from head to tail and has claws the size
-of your fingers, looking very nasty.  It seems to be quite occupied with all the
-chewed open foodstuffs lying about the room.
+   It's two feet long, and its claws are as big as your fingers.  It's got a
+gray nose, and it isn't as quick as it was.  It's a GRANDMOTHER. She'd fight
+you for the cheese, though, and she'd win.
 ~
 42 0 0 0 0 0 0 0 -800 E
 12 16 2 2d2+144 2d2+2
@@ -29,13 +32,16 @@ chewed open foodstuffs lying about the room.
 8 8 0
 WeaponReduction: 15
 E
+T 7903
 #7902
 cleaver~
 the Cleaver~
-The Cleaver is here eyeing you hungrily in anticipation of its next meal.
+The Cleaver is here, and looks at you as you'd look at a pie.
 ~
-   The Cleaver is a huge spidery chitinous creature with four large spindly
-arms ending in cleaver-like talons that will surely cut you to ribbons.
+   It's huge, and it's something like a spider, with four long arms, and each
+of them's got a cleaver on the end.  It'll cut you to ribbons.  It's got a
+blanket in the corner, and he's knitted it himself, and it's had to be
+knitted again quite often.
 ~
 256120 0 0 0 65552 0 0 0 0 E
 20 14 -2 4d4+260 3d3+3
@@ -43,4 +49,5 @@ arms ending in cleaver-like talons that will surely cut you to ribbons.
 8 8 0
 WeaponReduction: 20
 E
+T 7904
 $

@@ -7,8 +7,9 @@ A large steel key has been left here.~
 0 0 0 0
 2 1 0 0
 E
-steel key~
-   This huge key is made from solid steel.
+key steel~
+   It's solid steel, and it's as long as your arm, and it smells of cheese.
+There are small, proud tooth marks all around the ring.
 ~
 #7901
 key copper~
@@ -19,8 +20,9 @@ A copper key has been left on the floor.~
 0 0 0 0
 2 1 0 0
 E
-copper key~
-   This little key is made from copper.
+key copper~
+   It's a little copper key, for a very big door.  'It's always been OPEN',
+the Knight will tell you, 'if you'd only pushed.'  It hasn't.
 ~
 #7902
 key brass~
@@ -32,7 +34,8 @@ A small brass key lies here.~
 1 10 4 0
 E
 key brass~
-   It is a small, simple brass key with no inscriptions or marks of any kind.
+   It's small, and it's brass, and there's nothing on it at all.  It's got a
+bit of blanket stuck to it.
 ~
 #7903
 treasure coins~
@@ -43,8 +46,9 @@ There is a huge treasure here, looking moderately valuable.~
 799 0 0 0
 5 1 0 0
 E
-treasure~
-   This looks like a whole lot of coins, though not as many as you expected.
+treasure coins~
+   It's a whole lot of coins, and it's not as many as you'd thought.  There's
+a note in it.  'I'd meant to give this away, too.  Would YOU?'
 ~
 #7904
 chest wooden~
@@ -56,8 +60,9 @@ A wooden chest stands in the corner.~
 0 0 0 0
 E
 chest wooden~
-   It is a robust chest made from short, heavy planks that have been fastened
-together with tenons.  It is equipped with a simple brass lock.
+   It's made of short, heavy planks, and somebody's fitted them together
+without a single nail.  It's got a plain brass lock.  'RAINY DAY', it says on
+the lid.
 ~
 #7905
 chest~
@@ -67,6 +72,11 @@ A heavy iron chest sits in one corner of the room.~
 15 f 0 0 0 0 0 0 0 0 0 0 0
 15 15 7902 0
 0 0 0 0
+E
+chest~
+   It's iron, and it's heavy, and it's full of what other people had left
+behind when they'd met the Cleaver.
+~
 #7906
 dagger plain black~
 a plain dagger~
@@ -75,6 +85,11 @@ A long black, but very plain, dagger rests here.~
 5 dfhn 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 11
 3 650 150 0
+E
+dagger plain black~
+   It's long, and it's black, and it's very plain, and it doesn't want to
+talk about it.
+~
 A
 18 -3
 A
@@ -87,11 +102,16 @@ A large spiked bracelet has been left here.~
 11 g 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
 1 120 20 0
+E
+bracelet spiked~
+   It's iron, with spikes on the outside.  It was on the Cleaver when he'd
+found it.  It'd been put on by somebody who'd wanted a worse monster.
+~
 A
 17 -4
 #7908
 waybread bread~
-a waybread~
+some waybread~
 Some waybread has been put here.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
@@ -99,17 +119,23 @@ Some waybread has been put here.~
 1 50 50 0
 E
 waybread bread~
-   The waybread is the traditional feed of elves when travelling, they call it
-lembas.  It is said to refresh the weary traveler greatly.
+   It's what people take with them on a long walk.  It's flat, and it's
+sweet, and one bite will keep you going till the evening.  'Best before
+THURSDAY', says the leaf that it's wrapped in.
 ~
 #7909
 ring gold goldring~
 a golden ring~
-A shiny goldring has been abandoned here.~
+A shiny gold ring has been abandoned here.~
 ~
 11 dfmpq 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 20 350 20 0
+E
+ring gold goldring~
+   It's a plain gold ring, and it's worn very thin.  There are two names in
+it, and you can only read the one that's his.
+~
 A
 3 2
 #7910
@@ -121,8 +147,9 @@ There is a huge bastard sword here.~
 1 2 8 3
 18 170 80 0
 E
-bastard sword~
-   Quite a heavy weapon, with a pure white hilt.
+sword bastard~
+   It's a heavy one, with a pure white hilt.  You could knock down a house
+with it.  He's only ever used it to cut a cake.
 ~
 A
 19 3
@@ -135,8 +162,9 @@ There is a large helmet on the floor.~
 7 0 0 0
 5 450 150 0
 E
-large helmet~
-   This looks like some heavy protection, for the head of course.
+helmet large~
+   It's the size of a bucket, and it's got a dent in it from each side.  It
+was a hat for the Cleaver.  It'd been cold.
 ~
 #7912
 helmet chaos~
@@ -147,9 +175,9 @@ On the floor is a grand evil-looking chaos helmet.~
 8 0 0 0
 8 230 100 0
 E
-chaos helmet~
-   This helmet has mounted some mean looking spikes on the front, moreover it
-looks like good protection.
+helmet chaos~
+   It's got some mean looking spikes on the front, and it looks as if it'd
+keep your head on.  It's angry about something, and it can't remember what.
 ~
 A
 19 2
@@ -158,15 +186,15 @@ A
 #7913
 sword two-handed~
 a two-handed sword~
-On the floor rests a enormous two-handed sword.~
+On the floor rests an enormous two-handed sword.~
 ~
 5 gjkm 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 3
 22 350 350 0
 E
-two-handed sword~
-   You notice that there has been inscribed some runes and a sort of pattern,
-which resembles flames running along the edge.
+sword two-handed~
+   It's enormous.  There's a pattern of flames all along the edge, and there
+are some runes on the blade.
 ~
 E
 runes~
@@ -186,8 +214,8 @@ There is a silvery breast plate on the floor.~
 50 200 50 0
 E
 plate breast silvery silver~
-   On the breast plate you notice a relief of large rose.  The metal seems to be
-some kind of silver or platinum.
+   There's a large rose on the front of it.  It's silver, or it's platinum,
+and you can see your face in it, and you look braver.
 ~
 #7915
 plates leg silvery~
@@ -198,9 +226,8 @@ On the floor you see some leg plates.~
 7 0 0 0
 40 125 50 0
 E
-leg plates silvery silver~
-   They seem to be made from silver or platinum.  You see the outline of a rose.
-
+plates leg silvery~
+   They're silver, or platinum, with a rose on each knee.
 ~
 #7916
 gloves silvery silver~
@@ -212,7 +239,8 @@ You can see a pair of gloves on the floor.~
 14 250 20 0
 E
 gloves silvery silver~
-   The gloves are made of silver threads.
+   They've been knitted out of silver thread, and they're as soft as a
+kitten, and there's a darn on one thumb.
 ~
 A
 18 1
@@ -226,8 +254,8 @@ The silvery helmet lies here.~
 35 900 50 0
 E
 helmet silvery silver~
-   The helmet is made from platinum or silver and has a white fur brush attached
-on the top.
+   It's silver, or platinum, and it's got a brush of white fur along the top.
+He combs it.
 ~
 #7918
 shield rose~
@@ -239,8 +267,8 @@ The shield of the rose rests on the floor.~
 50 800 75 0
 E
 shield rose~
-   On the shield you see a clear and perfect painting of a dark red rose on a
-white background.  You also notice an inscription.
+   There's a dark red rose on it, on a white field, and it's so well painted
+that there's a real bee on it.  There's an inscription, too.
 ~
 E
 inscription~
@@ -256,7 +284,8 @@ A pair of heavy plated boots stand on the floor.~
 40 350 35 0
 E
 boots heavy plated~
-   The boots are made from a silvery metal.
+   They're made of some silvery metal, and they squeak.  He's sorry about
+that.
 ~
 #7920
 plates arm silvery silver~
@@ -268,15 +297,20 @@ On the floor you see some arm plates.~
 40 800 50 0
 E
 plates arm silvery silver~
-   They seem to be made from silver or platinum.  You see the outline of a rose.
-
+   They're silver, or platinum.  There's a rose on each elbow, and he's got
+to be careful at the table.
 ~
 #7921
 barrel water~
-a barrel~
+a barrel of water~
 A water barrel has been left here.~
 ~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 40 40 15 0
 45 60 20 0
+E
+barrel water~
+   It's good, cold rain, straight off the cloud.  'TUESDAY'S', it says on the
+lid.
+~
 $~
