@@ -1,18 +1,18 @@
 #3300
-A Scraggly Trail~
-   This trail slopes up and away from the main road to
-the west.  At points the trail seems to fade into
-obscurity against the gray stone and near-gray mountain
-grass prevalent here.  The trail leads generally eastward
-and up higher into the rocky ground.  There is a sign
-here, seemingly out-of-place in this rough country.
+The Trail To The Smithy~
+   A trail climbs away from the road here, between gray stones and gray
+grass.  A sign stands beside it, very neat and new, as if somebody had put it
+up this morning.  You can see smoke in the mountains to the east.  The road
+to Miden'Nir is to the west.
 ~
 33 68 0 0 0 5
 D1
+The trail goes up into the rocks.
 ~
 ~
 0 -1 3301
 D3
+The road, and the way back to Miden'Nir.
 ~
 ~
 0 -1 3500
@@ -32,84 +32,106 @@ sign~
                      |  |
 ~
 E
+smoke~
+   There are four lines of it: one from a village, one from a cave, and two
+from places that shouldn't be smoking.  None of them moves in the wind.
+~
+E
 credits info~
-   DT: 3372
+   Pit: 3372 (it is no longer a death trap)
 ~
 S
 #3301
-A Scraggly Trail~
-   What could barely be called a trail leads west back
-down the mountainside, and down into a very small valley
-where a small house sits in the middle of a well-groomed
-yard.  The door to the house is open and inviting,
-welcoming you for a visit.
+Above The Little Valley~
+   The trail comes over a rise here.  Below you lies a very small valley with
+a very small house in it, and a garden wall, and a path with a border.  The
+door is standing open.  It looks like a picture on a tin of biscuits.  The
+trail goes west, and a steep path leads down.
 ~
 33 0 0 0 0 5
 D3
+The trail leads down to the road.
 ~
 ~
 0 -1 3300
 D5
+A steep path leads down into the valley.
 ~
 ~
 0 -1 3302
+E
+house door valley~
+   You wave.  You couldn't say why.  It is the kind of house where somebody
+ought to wave back.
+~
 S
 #3302
-A Groomed Path~
-   You are standing in the western end of a very, very
-small valley, just about room enough for the one house
-standing to your east.  You can see from here that the
-door to the cozy cottage is open and inviting, but the
-interior seems very dark.  A path bordered by shrubberies
-leads up to the structure, and ends where you are
-standing; right by the easiest path back up into the
-mountains.
+The Path To The House~
+   This valley is just big enough for one house.  A path leads to it from
+here, between two rows of clipped bushes.  It is a fine, still morning.  It
+is so still that you catch yourself tiptoeing.  The house is to the east, and
+you can climb out of the valley by the steep path up.
 ~
 33 0 0 0 0 5
 D1
+The path leads to the front door.
 ~
 ~
 0 -1 3303
 D4
+The steep path leads back up to the trail.
 ~
 ~
 0 -1 3301
+E
+bushes bush shrubberies path~
+   They have been clipped into the shapes of swords.  The last one is only
+half done, and the shears are hanging in it.  They are still cold with dew.
+~
 S
 #3303
-Outside A House~
-   The path you are on leads from the front door of the
-cottage to your east, to the edge of the small valley
-to the west.  The building seems quiet...almost too
-quiet.  A small voice in the back of your head, the
-same voice that has saved your life on countless
-occasions, seems to be telling you that something is
-very, very wrong here.
+Outside The Smith's House~
+   You are in front of the house.  There are flowers in the window, and a
+pair of boots on the step, and the door is open a crack.  A voice at the back
+of your head has saved your life a good many times.  It is telling you now
+that something is very, very wrong here.  The path leads back to the west.
 ~
 33 0 0 0 0 2
 D1
-It is a normal front door to a house.
+It is a normal front door, and it has been kicked in.
 ~
 door front~
 1 -1 3304
 D3
+The path leads back between the bushes.
 ~
 ~
 0 -1 3302
+E
+boots boot step~
+   They have been polished, and put out to dry.  The other pair of feet that
+came this way didn't stop to wipe themselves.
+~
+E
+voice~
+   'Go on, then,' it says.  'But touch nothing.  And count the chairs.'
+~
+E
+flowers window~
+   They have been cut, and put in water, and they haven't dropped a petal.
+~
 S
 #3304
-The Smithery~
-   Devastation greets your eyes.
-   The forge has been blasted apart, along with most of
-the back door.  Hammers, tongs, and anvils lie about in
-one gigantic mess, and the smith's bed smoulders yet.
-This place has been utterly wrecked and blasted apart, by
-more than one man you would think from all the tracks in
-the dust...
+The Smithy~
+   Something dreadful happened here, and it looks as if it had happened just
+now.  The forge has been blown apart, and most of the back wall with it.
+Hammers and tongs lie everywhere, and the bed is still smoking, and a kettle
+is just about to boil.  Three chairs stand around the table.  The garden is
+to the east, through a hole in the wall, and the front door is to the west.
 ~
 33 8 0 0 0 0
 D1
-It is a normal hole torn in the wall leading outside into
-a garden.
+It is a hole in the wall, with the garden behind it.  The edges still glow.
 ~
 ~
 0 -1 3305
@@ -119,518 +141,686 @@ It is a normal front door.
 door front~
 1 -1 3303
 E
-bed~
-   Ha!  Lucky, you were always lucky!  Under the pillow is a half-written
-letter, unaddressed.  The bits of text that aren't smudged, burnt, and smeared
-tell tale of the smith/mage Gabadiel's masterwork: a sword of unequalled power,
-and two swords that came before, discarded as 'Not quite what I was working
-towards'.  Looking around, you notice a distinct lack of any swords.  You think
-you may have a motive now...
+bed letter pillow~
+   Under the pillow is half a letter.  'Dear King Minos, here are the three
+swords for your winner.  The knife was my first try, and it only knows how to
+cut.  The long sword was my second, and it knows how to win.  It isn't what I
+was working towards.  The short one is right at last.  It is the only sword
+that I know of that can tell when it is time to st' It ends there.  You read
+it a few times.  You are nearly sure that you know how it goes on.
 ~
 E
-tracks dust~
-   Three sets of prints lead out where the back door used to stand.
+chairs chair table cups~
+   There were three guests, and he had made them tea.  The first cup has
+lipstick on it.  The second has been squeezed flat, like paper.  The third
+hasn't been touched, but the tea in it has boiled away, and the chair has got
+two holes burned into the back, just where the shoulder blades would be.
+~
+E
+kettle~
+   It is going to boil at any moment.  You wait for a bit.  You find that you
+don't really want to hear it.
+~
+E
+tracks dust prints track~
+   Three sets of prints lead out of the hole in the wall.  The first are
+light and quick.  The second are huge.  The third are a gentleman's shoes,
+and the dust in them has turned to glass.
+~
+E
+hammers tongs forge anvils anvil~
+   The forge was blown open from the front.  You find a scorch mark in the
+shape of a cone.  Somebody stood by the table, and lost his temper, and
+opened his mouth.
 ~
 S
 #3305
-A Small Garden~
-   This garden was probably once kept orderly and weedless.
-Unfortunately, it seems someone has been careless with a
-fireball.  There is nothing here now but blast-marks and
-ashes, and the remains of a trail leading to the east edge
-of this tiny valley.
+The Burned Garden~
+   This was a neat little garden until somebody sent a ball of fire across
+it.  Now it is ash, and the ash is still falling.  It has been on its way
+down for six years.  A trail of footprints leads out of the valley to the
+east, and the hole in the wall is to the west.
 ~
 33 0 0 0 0 2
 D1
+The footprints lead up onto a ridge.
 ~
 ~
 0 -1 3306
 D3
+A hole in the wall of the smithy.
 ~
 ~
 0 -1 3304
 E
-tracks track~
-   They lead east.
+track tracks print prints~
+   There are three sets, and they lead east.  No wind has touched them.  You
+could take a plaster cast.  You are the first one who ever came to look.
+~
+E
+ash garden~
+   One row of beans is still standing.  Behind it is a small sign that he
+made himself.  'BEANS. BE PATIENT.'
 ~
 S
 #3306
-Mountain Ridge~
-   You are standing on a ridge in the mountains, just east
-of a very small valley.  You spot a tiny cottage sitting
-in the center of the valley, and the ridge continues
-south.  Looking at the sheer drops to the north and west,
-you consider not taking those directions.
+The Mountain Ridge~
+   You are on a ridge above the little valley.  The house looks quite
+peaceful from here, if you hold up your thumb in front of the hole.  The
+ground falls away steeply to the north and the west.  The ridge leads south,
+and a path goes down to the garden.
 ~
 33 0 0 0 0 5
 D2
+The ridge goes on to the south.
 ~
 ~
 0 -1 3307
 D3
+The path leads down to the garden.
 ~
 ~
 0 -1 3305
 E
-tracks track~
-   The tracks lead south.
+track tracks print prints~
+   The three sets lead south.  They stopped here.  The light one stood apart
+from the other two, and looked back.  She stood there for quite a while.
+~
+E
+house valley~
+   Nobody has taken the washing in.
 ~
 S
 #3307
 The Mountain Ridge~
-    The mountain range continues north from here, and
-widens out into a small plateau just to your south.  Going
-east and west from here would be a bad idea, considering
-the steepness of the drop.  From this height, you have a
-fairly good panoramic view to the south, including what
-appears to be a small mountain village to your south and
-west, and a tall, ominous peak westwards from here.
+   The ridge is no wider than a cart here, and it is a long way down on both
+sides.  To the southeast you can see the roofs of a village.  To the
+southwest there is a tall black peak, with something on top of it that
+glitters.  The ridge leads north and south.
 ~
 33 0 0 0 0 5
 D0
+The ridge leads back to a small valley.
 ~
 ~
 0 -1 3306
 D2
+The ridge gets wider there.  The tracks go on.
 ~
 ~
 0 -1 3308
 E
-tracks track~
-   They lead south.
+track tracks print prints~
+   They lead south.  The huge ones got deeper here.  He had started to carry
+something for somebody.
+~
+E
+village roofs peak~
+   The village looks bored, even from here.  The peak looks as if it would
+like you to look at it a bit longer.
 ~
 S
 #3308
-The Diverging Paths~
-   You are standing on a small plateau in the mountains,
-just south of a ridge that leads northwards through the
-rocky area.  To the east, south, and west are gentle
-slopes leading down into different areas of the mountains.
-   A giant, dark peak looks down over you to the west,
-looking quite spooky indeed!
+Where The Tracks Split Up~
+   Three ways lead down from this small plateau, and the three sets of tracks
+split up here.  Somebody has put up a post with three boards on it, one for
+each of them.  A dark peak leans over you from the west.  The ridge leads
+north, and slopes go down to the east, the south and the west.
 ~
 33 0 0 0 0 5
 D0
+The ridge leads back to the smith's house.
 ~
 ~
 0 -1 3307
 D1
+The light tracks go this way, down to a village.
 ~
 ~
 0 -1 3341
 D2
+The huge tracks go this way, down into a deep hollow.
 ~
 ~
 0 -1 3309
 D3
+The gentleman's tracks go this way, towards the peak.
 ~
 ~
 0 -1 3359
 E
-tracks track~
-   The three sets of tracks split up here, one west, one east, one south.
+track tracks print prints~
+   The light ones go east, and the huge ones south, and the gentleman's shoes
+go west.  They stood here first and shared something out.  There is the mark
+of a cloth, and on it three long shapes, and then there aren't any.  A coin
+has been dropped.  It is so new that it squeaks.  It is from New Thalos.
+~
+E
+post boards board sign~
+   'EAST: Stanneg by the Mountains.  It's safe there.  It's VERY safe there.
+SOUTH: bandits, LEVEL 16 to 18, and their chief is 22. WEST: the peak.  The
+cyclops there are LEVEL 16, and HE is LEVEL 30.'
 ~
 S
 #3309
 A Steep Slope~
-   This slopes leads down and to the west from here.  Up
-above, you see a plateau at the southern end of a long
-mountain ridge.  Surpisingly, there seems to be signs of
-traffic in this area, leading into the large depression
-here.  The going looks somewhat dangerous, and you decide
-to exercise a little caution.
+   This slope goes down in a hurry, and loose stones go with you.  There has
+been a good deal of coming and going here, all of it by people who don't wipe
+their boots.  The plateau is up to the north, and there is flatter ground to
+the west.
 ~
 33 0 0 0 0 4
 D0
+The slope leads up to the plateau.
 ~
 ~
 0 -1 3308
 D3
+The ground gets flatter there.
 ~
 ~
 0 -1 3310
 D4
+The slope leads up to the plateau.
 ~
 ~
 0 -1 3308
 E
-signs tracks~
-   A few boot prints lead way in the dust here.  There is definitely traffic
-here, but this area is not what you would call well-travelled.
+signs track tracks print prints~
+   The huge ones go down here.  A lot of others go up and down on top of
+them, in cheap boots with a nail missing.  They come out in the morning, and
+look at the weather, and go in again.
 ~
 S
 #3310
-A Small Plateau~
-   You are standing upon another mini-plateau, bordered by
-a sheer wall of rock to the north.  You can climb up the
-slope to the east, or continue along the flat area to the
-west.  Another slope leads downwards to the south, looking
-unsafe but climbable.
+Halfway Down~
+   This is a flat place halfway down, with a wall of rock on the north side.
+Somebody has been throwing dice here.  A slope goes up to the east, and
+another one goes down to the south.  It looks unsafe, and it is, but you can
+climb it.  The flat ground goes on to the west.
 ~
 33 0 0 0 0 4
 D1
+A slope leads up.
 ~
 ~
 0 -1 3309
 D2
+A bad slope leads down into the hollow.  The huge tracks go that way.
 ~
 ~
 0 -1 3314
 D3
+The flat ground goes on.
 ~
 ~
 0 -1 3311
+E
+dice~
+   Two sixes.  They have scratched it into the rock, with the date.  The same
+two sixes and the same date are scratched below it, a great many times.
+~
 S
 #3311
-A Small Plateau~
-   This plateau ends here, with a steep drop-off to the
-south, and a solid wall of rock to the north.  Eastwards
-the plateau continues, and you think you can climb up the
-steep rocky slope just west of here.  You are afforded a
-good view of the lower regions of this depression, and you
-think you spot what might be a cave south and down from
-here...
+The Spying Place~
+   The flat ground ends here at a steep drop, and it is a very good place to
+lie on your belly and spy on people.  A lot of buttons have come off here.
+Far below in the hollow you can see the mouth of a cave.  You can go east, or
+climb the slope to the west.
 ~
 33 0 0 0 0 4
 D1
+The flat ground goes back that way.
 ~
 ~
 0 -1 3310
 D3
+A slope of loose stones leads up.
 ~
 ~
 0 -1 3312
+E
+cave hollow mouth~
+   There is a guard in front of it.  He yawns, and he scratches himself, and
+he looks to the left.  You watch him for ten minutes.  He yawns, and he
+scratches himself, and he looks to the left.
+~
+E
+buttons button~
+   There are eleven.  You aren't the first one to have had this idea.  You
+are just the first who hasn't gone home for supper.
+~
 S
 #3312
-A Rocky Slope~
-   This slope is fairly treacherous, but looks to be
-somewhat safer to the north.  East the slope leads down
-to a small plateau that also looks considerably safer
-than your other choices.  The shale under your feet
-slips badly, and you are almost thrown off balance;
-this is no place to be without mountaineering equipment.
+The Sliding Stones~
+   The stones slide away under your feet here, and you go up two steps and
+down one.  It would be a good place for a mountain goat, and there is one,
+and it is watching you with interest.  It is safer to the north.  The slope
+leads back down to the east.
 ~
 33 0 0 0 0 5
 D0
+There is firmer ground there, and a view.
 ~
 ~
 0 -1 3313
 D1
+The slope leads down to a flat place.
 ~
 ~
 0 -1 3311
+E
+goat stones stone~
+   It is chewing.  It swallows, and thinks about it, and there it is again.
+It is the best mouthful of grass that it has ever had, and it is beginning to
+have had enough of it.
+~
 S
 #3313
 The Overlook~
-   You are standing on a point outcropping with a
-beautiful view of the mountains to the north.  Far
-below, you see what appears to be a foot-path climb
-up to the central mountain, a peak that looks dark
-and disturbing.  You get very bad vibes from that
-mountain for some reason, and it doesn't seem like
-a very good idea to try to find a way to get there.
-   The only safe way to leave this overlook is to
-the south.
+   A point of rock sticks out into the air here, and all of the mountains lie
+in front of you.  There is a tall black one in the middle, with a path up one
+side of it like a crease in a sleeve.  You get a bad feeling when you look at
+it.  The only safe way back is to the south.
 ~
 33 0 0 0 0 4
 D2
+The sliding stones, and a goat.
 ~
 ~
 0 -1 3312
+E
+mountain mountains peak path~
+   Something red and gold sits down in front of the cave up there, and turns
+its head to the left, and then to the right.  Then it flashes.  It is a
+mirror.
+~
 S
 #3314
-A Rocky Slope~
-    You slip and slide your way across the steep ground,
-trying desperately to keep your balance.  You can climb
-up to a small plateau to the north from here, or carefully
-head down to the floor of the depression to the west.
-You're not sure which is safer...
+A Slippery Slope~
+   You slip and slide across the slope here, and you try to do it with some
+dignity.  There is a safer place up to the north.  The bottom of the hollow
+is just to the west.
 ~
 33 0 0 0 0 5
 D0
+A flat place, halfway up.
 ~
 ~
 0 -1 3310
 D3
+The bottom of the hollow.
 ~
 ~
 0 -1 3315
+E
+slope~
+   Somebody huge sat down here by accident.  The print is very clear.  It has
+a purse in the back pocket.
+~
 S
 #3315
-The Depression Floor~
-   A small path leads south here, away from the rocky
-slope leading up to the east.  A small spring burbles
-here, evidently the cause of much of the traffic.
-Looking up, you see sheer rock walls surrounding much
-of the depression, making an effective fortress of
-this place.
+The Bottom Of The Hollow~
+   Walls of rock stand around this hollow on every side, so that it is as
+good as a fort.  A small spring bubbles out of the ground, and a tin cup
+hangs beside it on a chain.  A path goes south, and a slope leads up to the
+east.
 ~
 33 0 0 0 0 4
 D1
+A slope leads up out of the hollow.
 ~
 ~
 0 -1 3314
 D2
+The path goes on.  You can smell cooking there.
 ~
 ~
 0 -1 3316
+E
+spring cup water chain~
+   The cup has 'STOLEN FROM THE STANNEG INN' stamped into the bottom.  The
+inn must have been through this before.
+~
 S
 #3316
-The Depression Floor~
-   The small path you are standing on leads north, and
-east into what appears to be a large cave hollowed out
-of the mountainside.  The whole place seems quiet, too
-quiet in fact.  Your little adventurer's intuition is
-busily warning you of traps.
+The Path To The Cave~
+   The path turns a corner here towards a big cave in the side of the
+mountain.  A line has been stretched across it at ankle height, and tied to a
+bell.  Everybody has been stepping over it for so long that there is a second
+path, over the line.  You can go north, or east to the cave.
 ~
 33 0 0 0 0 4
 D0
+The path leads to a spring.
 ~
 ~
 0 -1 3315
 D1
+The mouth of a cave.  LEVEL 18 is standing in front of it.
 ~
 ~
 0 -1 3317
+E
+line bell~
+   You ring it.  Someone inside the cave shouts, 'NOT TODAY, THANK YOU!'
+~
 S
 #3317
-A Cave Entrance~
-   A cave leads into the heart of the mountainside, well-
-lit by sconces upon the walls.  A large rock sits by
-the side here, near a small firepit.  Debris litters the
-area; rabbit bones, half of a broken whetstone, and random
-litter.  The ground is devoid of grass, and well trodden
-by many pairs of boots.  Strange that someone should live
-so deep in the mountains...
+The Mouth Of The Cave~
+   This cave goes straight into the mountain, and there are torches on the
+walls.  Beside the entrance are a fire, and a rock to sit on, and a stew that
+nearly is one.  Bones of rabbits lie about, and half a whetstone.  The cave
+leads east, and the open air is to the west.
 ~
 33 4 0 0 0 0
 D1
+A passage leads into the mountain.
 ~
 ~
 0 -1 3318
 D3
+The path, and fresh air.
 ~
 ~
 0 -1 3316
+E
+stew fire~
+   It needs ten more minutes.  It has needed ten more minutes since the job.
+They don't talk about it any more, but you can see that they are thin.
+~
+E
+whetstone rock~
+   It broke on the morning of the big job.  'Seven years' bad luck,' says a
+scratch on the rock.  'That's mirrors,' says another one.
+~
 S
 #3318
-A Cave Passageway~
-   You are near the entrance of the cave.  The outside
-light streams in from the west, accompanied by a slight
-breeze, making the flames in the sconces flutter a bit
-and throw stange shadows upon the walls.  This passageway
-heads north and south from here, each way seeming dark and
-stuffy compared to outdoors.  From the tracks in the
-floor, you guess that the north is the more used.
+The Painted Hands~
+   The passage splits up just inside of the cave.  A line has been painted on
+the wall, with a pointing hand on both ends.  The way to the north has been
+walked on a good deal.  The way to the south hasn't, and there is a thumping
+noise from down there.  The cave mouth is to the west.
 ~
 33 8 0 0 0 0
 D0
+A passage, with a lot of boot prints.
 ~
 ~
 0 -1 3319
 D2
+A darker passage.  Something is thumping, a long way off.
 ~
 ~
 0 -1 3331
 D3
+The mouth of the cave, and daylight.
 ~
 ~
 0 -1 3317
+E
+line hand hands wall~
+   'CHIEF AND LOOT', says the hand that points north.  'DIGGING', says the
+one that points south.  Somebody has drawn a face on that one, and it isn't
+happy.
+~
 S
 #3319
-A Cave Passageway~
-   The passage turns here, one end leading south, towards
-the cave's entrance, and east -- that much deeper into the
-mountain.  The light sconces keep the area bright enough
-to see, but not nearly bright enough for you to be quite
-comfortable in this strange place.  From far off you hear
-the echoes of what sound to be voices.
+The Coat Pegs~
+   The bandits have hung their coats on a row of pegs here, and there is a
+name above every peg.  The passage turns, and leads east and south.  You can
+hear voices, not very near.
 ~
 33 8 0 0 0 0
 D1
+The passage goes on.  The voices are that way.
 ~
 ~
 0 -1 3320
 D2
+The passage leads to the way out.
 ~
 ~
 0 -1 3318
+E
+coats coat pegs peg names~
+   'Dirk.  Dirk the Other.  Filthy Sam.  Clean Sam (JOKE). Mother.'  All of
+the pockets have been picked.  It is a point of pride.
+~
 S
 #3320
-A Cave Passageway~
-   This twisty passage leads east and west from here.
-Eastwards you hear the unmistakable sounds of low
-voices.  The echoes seem to be playing funny effects
-on you, however, and you are not sure  from how far
-off these voices might be coming.
+The Passage Of Plans~
+   The voices come from everywhere at once in this passage, and they are
+saying the same thing again and again.  The walls have been decorated with
+charcoal.  It leads east and west.
 ~
 33 8 0 0 0 0
 D1
+The passage goes on to a dark corner.
 ~
 ~
 0 -1 3321
 D3
+The passage leads to some coat pegs.
 ~
 ~
 0 -1 3319
+E
+voices voice~
+   You stand still and listen.  'Right, lads!  We share it out TODAY.' There
+is a cheer.  After a while: 'Right, lads!  We share it out TODAY.' It doesn't
+get any quieter, the cheer.
+~
+E
+charcoal walls wall drawings~
+   They are plans of what everybody is going to buy.  There is a cottage, a
+boat, a bigger hat, and a very careful drawing of a cow.
+~
 S
 #3321
-A Cave Passageway~
-   The passage you are standing in turns west and south
-from here.  One of the sconces here is out, making this
-area extremely dark and hard to see in.  You do see lights
-from the south, however, seemingly brighter than the
-sconces you've seen along the walls so far.
+The Ambush Corner~
+   One of the torches is out here, and it is as dark as a sack in this
+corner.  It would be a good place for somebody to jump out at you.  You wait
+for it.  The passage leads south, where it is brighter, and west.
 ~
 33 8 0 0 0 0
 D2
+It is brighter there.  The passage splits up.
 ~
 ~
 0 -1 3322
 D3
+The voices are louder there.
 ~
 ~
 0 -1 3320
+E
+torch torches corner~
+   It isn't broken.  A small card hangs on it.  'AMBUSH CORNER. Please book
+ahead.'  There are four names on the list, and they are all for this morning.
+~
 S
 #3322
-A Cave Passageway~
-   This is a T-intersection in the cave passageway, the
-north leading back towards the cave's entrance (you
-think!), the west leading towards a well-lighted area.
-Eastwards the passageway continues into the shadowy
-recesses of the mountain uninvitingly.  The echoes of
-voices are confusing you a bit, and you are not sure
-whether you should try to remain quiet or not.
+The Table With The Wine Stain~
+   Three passages meet here, and a table with a wine stain stands in the
+middle.  The light is good to the west, and somebody has swept there.  It is
+dark to the east, and nobody has.  A third way leads north.
 ~
 33 8 0 0 0 0
 D0
+A dark corner, on the way to the cave mouth.
 ~
 ~
 0 -1 3321
 D1
+A passage with a lot of stones on the floor.
 ~
 ~
 0 -1 3324
 D3
+A bright, tidy cave with weapons in it.
 ~
 ~
 0 -1 3323
+E
+table stain wine~
+   They celebrated here on the night after the job.  You can still smell it.
+A mug has fallen off the edge, and it hasn't got as far as the floor yet.
+You take it, and put it back.
+~
 S
 #3323
-A Cave~
-   Many sconces line the walls here, casting light on
-some weapon racks and chests of armor.  Everything
-is neat, orderly, and actually well-dusted.  Someone
-cares for these items...frequently it seems.
+The Tidy Armory~
+   Racks of weapons and chests of armor fill this cave, and it is spotless.
+Everything has been cleaned and sorted by size.  Somebody really loves this
+room.  The only way out is to the east.
 ~
 33 8 0 0 0 0
 D1
+The way out.  Wipe your feet.
 ~
 ~
 0 -1 3322
+E
+racks rack weapons chests chest armor~
+   There is a gap on the best rack, with a cushion under it and a label:
+'RESERVED for my share of the swords.  Clean Sam.'  He never got to hold one.
+The chief said that he could look, on Sunday.
+~
+E
+floor dust~
+   It's a funny thing.  He dusts it every day, and there isn't ever any dust.
+~
 S
 #3324
-A Cave Passageway~
-   The passageway you are in leads south and west from
-here.  Many large stones and rocks are on the floor of the
-cave, making walking difficult in the dim light from the
-sconces on the walls.  You hear the continued echo of
-voices, seemingly fainter now.  Must be the strange
-acoustics of this place...
+Under The Hanging Stone~
+   Big stones have come down from the roof here, and you have to climb over
+them in a bad light.  Someone has put cushions on some of them.  The passage
+leads south and west, and the voices are behind you now.
 ~
 33 8 0 0 0 0
 D2
+The passage twists on.
 ~
 ~
 0 -1 3325
 D3
+The passage leads to a table.
 ~
 ~
 0 -1 3322
+E
+stones stone cushions roof~
+   One stone hangs from the roof by nothing much at all.  It let go six years
+ago, and it hasn't been told what to do next.  The bandits duck when they
+walk under it.  You duck as well.
+~
 S
 #3325
-A Cave Passageway~
-   The cave twists around like a coiled snake, leading
-east and north from here.  You begin to wonder if your
-orientations are still correct.  That worries you for
-some reason.
+The Knitted Passage~
+   The passage is as twisted as a snake here, and you aren't sure any more
+where the outside is.  A bandit has had the same trouble.  He has tied his
+knitting to a rock at one end.  The passage leads north and east.
 ~
 33 8 0 0 0 0
 D0
+The passage leads to some big stones.
 ~
 ~
 0 -1 3324
 D1
+The passage goes on.  There is a whisper of a breeze.
 ~
 ~
 0 -1 3326
+E
+knitting wool rock~
+   It is meant to be a sock.  It is eleven feet long.  He is waiting until
+someone tells him where the heel goes.
+~
 S
 #3326
-A Cave Passageway~
-   You can head north and west through the cave passageways
-here, both ways dimly lit by the ever-present sconces on
-the walls.  The echoes you heard earlier seem to be getting
-louder, and seem to be coming from the northern passage.
-You feeled a bit chilled from the cooled cave air and
-shiver a bit in the faint whisper of a breeze.  This place
-is a little too eerie and dark to be comfortable in.
+The Bath That Nobody Took~
+   A cold little breeze comes down this passage, and it smells of soap.  You
+wouldn't have expected that.  A tub stands here behind a blanket, with a rota
+pinned to it.  The passage leads north and west.
 ~
 33 8 0 0 0 0
 D0
+The passage goes on.  The breeze comes from there.
 ~
 ~
 0 -1 3327
 D3
+The passage twists back to the west.
 ~
 ~
 0 -1 3325
+E
+tub soap rota blanket~
+   'MONDAY: Dirk.  TUESDAY: Dirk the Other.'  It goes on to the end of the
+week, and nobody has ever got past Monday.  The water is still warm, and the
+soap is still in its paper.
+~
 S
 #3327
-A Cave Passageway~
-   The echoes are growing louder, and seem to be coming
-from the northern end of this corridor.  Southwards you
-see the tunnel continue right before yet another bend in
-the passagway.  You spot a small piece of red cloth torn
-against a sharp rock jutting out from the passage's side.
-It looks like silk, very nice in fact.
+The Scrap Of Red Silk~
+   The passage gets narrow here, and there are sharp rocks on both sides.
+Something red has been caught on one of them.  There is a guard post to the
+north, and the passage goes on to the south.
 ~
 33 8 0 0 0 0
 D0
+There is a guard post there.  LEVEL 18.
 ~
 ~
 0 -1 3328
 D2
+The passage leads to a tub.
 ~
 ~
 0 -1 3326
+E
+red cloth silk rock rocks~
+   It is a scrap of silk, and it was very expensive.  You couldn't buy it
+anywhere in these mountains.  A gentleman came by here, in a red cloak, to
+pay for a job.  The edges of it aren't frayed.  They are singed.
+~
 S
 #3328
-A Cave Passageway~
-   The main passageway leads south from here, and a smaller
-cave tunnel leads away to the west.  Two large boulders
-sit against the wall, wiped clean of dirt and grime.  A
-paper food wrapper has been trodden under several pairs of
-feet here; at best guess, you'd say this would probably be
-a guard post.
+The Guard Post~
+   Two round boulders stand by the wall here, rubbed shiny by the seats of a
+great many trousers.  This is the guard post.  Papers from somebody's lunch
+lie on the floor.  The main passage goes south, and a smaller one leads west.
 ~
 33 8 0 0 0 0
 D2
+The main passage.  There is something red in it.
 ~
 ~
 0 -1 3327
 D3
+A small passage, to a very good door.
 ~
 ~
 0 -1 3329
+E
+papers paper lunch~
+   They are all from the same sandwich.  It's from the Stanneg Inn, and it is
+cheese.
+~
+E
+boulders boulder~
+   'This one is MINE', says a scratch on the left one.  'So is this one',
+says a scratch on the right one, in the same writing.
+~
 S
 #3329
-The End Of The Passageway~
-   The cave passageway ends abruptly here to the north in a
-large wooden door set into the stone walls.  The craftsmanship
-is superb!  You can also head back to the main passage to the
-west, where there seems to be more light than here.  An echo
-from down the passage makes you wonder for a moment if you are
-being followed, but you see nothing there...
+The Stolen Door~
+   The passage ends here at a big wooden door, and it is far too good for
+this place.  It has been carved all over with vines and little birds.
+Whoever stole it must have needed a cart.  The door is to the north, and the
+passage leads back to the east.
 ~
 33 8 0 0 0 0
 D0
@@ -639,19 +829,29 @@ It is a sturdy wooden door.
 door wooden~
 1 -1 3330
 D1
+The passage leads to the guard post.
 ~
 ~
 0 -1 3328
+E
+birds vines carving~
+   If you look closely you find a small G in the corner, with a hammer under
+it.  The smith made the hinges, for a wedding.  They took it off the church
+in Stanneg.  Nobody there has noticed yet that it is drafty.
+~
+E
+echo~
+   You hear steps behind you.  They stop when you do.  They are your own,
+from the last time that you stopped.
+~
 S
 #3330
-A Cavern~
-   This natural cavern has been turned into a combination
-office/storeroom.  A small brook rushes through the south
-wall, and flows back into the west wall through a tiny
-hole.  Boxes and crates are stacked against the walls, and
-a beat up oaken desk stands near the door stacked with
-papers written upon by an unsteady hand.  Some large
-lanterns keep the place very well lighted.
+The Chief's Cavern~
+   The chief of the bandits lives and works in this cavern.  A little brook
+runs through it along one wall.  Crates are piled up to the roof, and there
+is a battered desk with papers on it, and some good big lamps.  LOOT has been
+painted on a sheet over the bed, with stars around it.  The only way out is
+the door to the south.
 ~
 33 8 0 0 0 0
 D2
@@ -659,180 +859,242 @@ It is a sturdy wooden door.
 ~
 door wooden~
 1 -1 3329
+E
+desk papers paper~
+   The writing goes up and down like a boat.  'For the job at the smith's:
+500 gold, NEW, from the gentleman in red.  And one knife.  Shared out: '
+There is a blot after that, and a good many sums.  27 bandits into 500 won't
+go.  He has tried it every day.  He is afraid that they'll find out that he
+can't do division.
+~
+E
+coins gold loot sheet~
+   The coins are from New Thalos, and they are so new that they are sticky.
+They have the head of the Sultan on them.  All five hundred of them are dated
+this year.  So were the ones that you saw last year.
+~
+E
+brook crates lamps~
+   It comes in through the one wall, and goes out through the other, and it
+doesn't ask any questions.
+~
 S
 #3331
-A Cave Passageway~
-   You are standing south of the main entrance to this
-cave.  The passage you are in continues south, very badly
-lit along its length by the sconces lining the walls
-every fifteen feet or so.  From somewhere deep in the
-recesses of the cave, you hear a faint, rhythmic thumping
-sound distorted by the passage's strange acoustics.
+The Way To The Digging~
+   The torches hang fifteen feet apart here, and that isn't close enough.
+You can hear a slow, steady thumping from somewhere deep in the mountain.
+The passage leads north and south.
 ~
 33 8 0 0 0 0
 D0
+The way out of here, and some painted hands.
 ~
 ~
 0 -1 3318
 D2
+The passage goes on, towards the thumping.
 ~
 ~
 0 -1 3332
+E
+thumping torches torch~
+   It's like a heart.  You put your hand on your own, to compare.  It has
+started to keep time.
+~
 S
 #3332
-A Cave Passageway~
-   You are standing at the southern bend of this passage,
-able to head east and north from here.  The rock around you
-echoes the sound of far-off pounding to you, making the
-place seem somehow alive, with a heartbeat.  This place
-is fairly eerie, now that you come to think of it.
+The Hopping Stones~
+   The passage bends here, and the rock hums under your hand.  Small stones
+on the floor hop a little with every thump, all together, like peas on a
+drum.  The passage leads north and east.
 ~
 33 8 0 0 0 0
 D0
+The passage leads back to the torches.
 ~
 ~
 0 -1 3331
 D1
+The passage goes on.  The air is damp there.
 ~
 ~
 0 -1 3333
+E
+stones stone rock~
+   They have been hopping for years, and they have worn a dance floor.
+~
 S
 #3333
-A Cave Passageway~
-   The passageway makes a U-turn here, heading north and
-westwards to the other side of the 'U'.  The air seems
-humid and hard to breathe.  Some algae grows near the
-floor in the slick spots, giving a definite subtle smell
-of rot to the air.
+The Slimy Turn~
+   The air is wet and heavy here, and green slime grows on the walls near the
+floor.  The passage makes a sharp turn, like a U, and leads north and west.
 ~
 33 8 0 0 0 0
 D0
+The passage goes on.  The torches end there.
 ~
 ~
 0 -1 3334
 D3
+The passage goes back the way you came.
 ~
 ~
 0 -1 3332
+E
+slime algae walls~
+   A bandit has scratched 'DIRK WAS HERE' into it.  It has grown over the
+'WAS'.
+~
 S
 #3334
-A Cave Passageway~
-   The tunnel twists to the south and east from here,
-its dark length seemingly dismal and lifeless.  A faint
-thumping sound reverberates from the walls, making you
-perk your ears for the direction of the noise.
+The Worn-Out Picks~
+   Picks and shovels lie in a heap here, and all of the handles have been
+worn down to the thickness of a finger.  The thumping seems to come out of
+the walls.  The passage leads east and south.
 ~
 33 8 0 0 0 0
 D1
+The passage goes on, and gets dark.
 ~
 ~
 0 -1 3335
 D2
+The passage leads to a slimy turn.
 ~
 ~
 0 -1 3333
+E
+picks pick shovels shovel handles~
+   There are names burned into the handles.  'Tom Aske.  Will Aske.  The
+Stanneg Mine.'  They took their own tools along.  They thought that it was a
+job.
+~
 S
 #3335
-A Cave Passageway~
-   This area darker than the rest of the passageway, due
-to the fact that the sconces along the walls stop abruptly
-here.  The way to the south is completely dark, in direct
-contrast to the tunnels to the west.  You peer hard to the
-south, but can make out nothing in the impenetrable
-darkness.  And still that distant thumping impinges on
-your consciousness...
+The Last Torch~
+   This is where the bandits ran out of torches.  A bucket of spare ones
+stands here, and it is empty, and there is a note on it.  It is completely
+dark to the south, and that's where the thumping is.  The way to the west has
+some light.
 ~
 33 8 0 0 0 0
 D2
+It's quite dark there.  BRING A LIGHT.
 ~
 ~
 0 -1 3336
 D3
+The passage leads back into the light.
 ~
 ~
 0 -1 3334
+E
+note bucket~
+   'Gone to get more torches.  Back in five minutes.  Dirk the Other.'
+~
 S
 #3336
-A Cave Passageway~
-   You are standing in a north-south tunnel carved
-naturally through the stone of the mountain.  To the
-north the tunnel is lighted by sconces along the wall,
-banishing the deep, deep darkness you now stand in.  To
-the south you can see nothing.  A deep thumping noise
-seems to be getting louder and louder as you stand here,
-coming from somewhere deep inside.
+The Rope In The Dark~
+   It's pitch dark in this tunnel, and the thumping is so loud that you feel
+it in your teeth.  There's a rope along the wall, for people to hold on to.
+The tunnel leads north and south.
 ~
 33 9 0 0 0 0
 D0
+There is a bit of light there.
 ~
 ~
 0 -1 3335
 D2
+It is dark there, and loud.
 ~
 ~
 0 -1 3337
+E
+rope wall~
+   It has knots in it, one for each day.  The first ones are neat.  You let
+it run through your hand for a long time before you come to the place where
+he stopped, because it was always the same day.
+~
 S
 #3337
-A Cave Passageway~
-   The passageway switches directions again in the dark
-gloom of the mountain, heading to the north and east from
-here.  As you round the corner, a trick of the acoustics
-make the deep thrumming and pounding you've been hearing
-sound as if its coming from two feet away!  Very unsettling.
+The Whispering Corner~
+   The tunnel turns in the dark here, and it plays a trick on your ears.  The
+thumping is two feet away, and then it is behind you, and then somebody says
+'Is it dinner time?'  right into your ear.  There is nobody here.  The tunnel
+leads north and east.
 ~
 33 9 0 0 0 0
 D0
+The tunnel leads back, along a rope.
 ~
 ~
 0 -1 3336
 D1
+The tunnel goes on.  That is where the voice comes from.
 ~
 ~
 0 -1 3338
+E
+voice ear~
+   'No,' says a second voice, and it sounds as if it had said so before.  'It
+is just after breakfast, Tom.'
+~
 S
 #3338
-A Cave Passageway~
-   The tunnel weaves around, twisting to the north and
-west here.  The darkness around you is near total.  Ahead,
-you hear the sounds of something metal banging against
-stone.  Could someone be mining out the tunnel, perhaps?
+The Sound Of Digging~
+   You can hear it clearly now: iron on stone, two of them, one after the
+other.  Somebody is digging out this tunnel.  The dark is nearly complete,
+but there's a glimmer to the north.  The tunnel leads north and west.
 ~
 33 9 0 0 0 0
 D0
+There is a glimmer of light there, and a lot of rubble.
 ~
 ~
 0 -1 3339
 D3
+The tunnel leads back into the dark.
 ~
 ~
 0 -1 3337
+E
+iron stone digging~
+   They are singing, too, under their breath, to keep in step.  It is a song
+about going home on Friday.
+~
 S
 #3339
-A Cave Passageway~
-   A glimmer of light to the east alerts you to the fact
-that something is going on in the tunnel nearby.  The south
-exit of the tunnel leads off into complete darkness.  All
-around on the ground are piles of earth and stone, making
-you have to wend through the tunnel carefully.  Hmm.
+The Heaps Of Earth~
+   Heaps of earth and broken stone lie everywhere here, and you have to find
+your way around them.  A light is burning to the east.  The other way, to the
+south, is dark.  A bandit is supposed to cart all this away, but he has only
+the one wheelbarrow, and it has only got the one handle.
 ~
 33 9 0 0 0 0
 D1
+Two men are working there by the light of a lamp.  LEVEL 18 is watching them.
 ~
 ~
 0 -1 3340
 D2
+The dark tunnel, and the way out.
 ~
 ~
 0 -1 3338
+E
+earth heaps stone stones wheelbarrow~
+   You see a good deal of silver in it.  No one has picked it up.  They had
+been told to dig, and nobody had told them what for.
+~
 S
 #3340
-The End Of The Passage~
-   The tunnel stops abruptly here at a fissure in the stone.
-All around on the ground are rocks and gravel, mined from
-the fissure in an attempt to widen it enough for passage.
-A few pieces of paper litter and wrappers tells you that
-the work here is relatively recent.  To the north something has torn the
-fissure wide open from the other side.  A warning is scratched beside it.
+The End Of The Digging~
+   The tunnel stops here at a crack in the rock.  Two men in chains are
+trying to make it wider, by the light of one lamp.  Somebody has pinned a
+child's drawing to the wall.  To the north something has torn the crack wide
+open from the other side, and there is a warning scratched beside it.  The
+way out is to the west.
 ~
 33 8 0 0 0 0
 D0
@@ -841,81 +1103,106 @@ Hot air that smells of blood blows out of the fissure.
 ~
 0 -1 28200
 D3
+The tunnel leads back, around some heaps of earth.
 ~
 ~
 0 -1 3339
 E
-warning scratched fissure~
-   "We dug too far.  The pit of Kerjim lies to the north, and his balrogs with
+warning scratched fissure crack~
+   'We dug too far.  The pit of Kerjim lies to the north, and his demons with
 it.  Only heroes of level 43 to 46 should go on.  Once you have climbed down
-there is no way back up, unless you find the roots beyond the statue."
+there is no way back up, unless you find the roots beyond the statue.'
+~
+E
+drawing child wall~
+   It shows a house, and two men with lunch boxes, and a very big sun.  'COME
+HOME SOON DAD AND UNCLE WILL'. The one who drew it must still be exactly as
+tall as that.
+~
+E
+chains chain lamp~
+   The lock is a good one.  There is a small G on it, with a hammer.  He
+would have hated that.
 ~
 S
 #3341
-A Rocky Slope~
-   This treacherous slope leads ever-downward quite a ways,
-down to a valley where there seems to be a small village!
-What a village is doing this far from civilization, and how
-they survive you've no idea.  From the smoke wafting from
-some of the chimneys, it looks like this place is still
-inhabited as well.
-   Now if you can only get down this slope without breaking
-an ankle...
+The Slope Above The Village~
+   This slope leads down and down towards a village.  You can see chimneys
+with smoke, and one street, and a horse.  A light set of tracks goes ahead of
+you, and you put your feet into them, because whoever it was knew what she
+was doing.  The slope leads down to the east, and the plateau is up to the
+west.
 ~
 33 0 0 0 0 5
 D1
+The slope goes on, down to the village.
 ~
 ~
 0 -1 3342
 D3
+The slope leads up to the plateau.
 ~
 ~
 0 -1 3308
+E
+track tracks print prints~
+   She never slipped once.  Halfway down she stopped to clean her boots.
+~
 S
 #3342
-A Rocky Slope~
-   You're slipping and sliding across this slope, trying to
-get to your destination without breaking your leg or falling
-and shattering your head.  Below, you spot some movement in
-the village, giving proof the place is not a ghost-town.
-   The main road of the village starts at the bottom of
-the slope just to the east, and the slope continues west
-and up far, far up the mountain.
+Where The Rooster Crows~
+   The slope ends at the first house of the village, and you get there on
+your feet, or nearly.  A rooster crows.  A shutter opens, and a woman shakes
+out a cloth, and says 'Lovely morning!'  The village is to the east, and the
+slope goes up to the west.
 ~
 33 4 0 0 0 5
 D1
+The main road of a village.
 ~
 ~
 0 -1 3343
 D3
+The slope leads up into the mountains.
 ~
 ~
 0 -1 3341
+E
+rooster woman shutter cloth~
+   You wait.  The rooster crows.  The shutter opens, and she shakes out the
+cloth.  'Lovely morning!'  she says.
+~
+E
+track tracks print prints~
+   They lead into the village, and get lost among all the others.  She must
+have been thirsty.
+~
 S
 #3343
-Main Road~
-   This place leaves you very unimpressed.  And bored.
-You are definitely bored by this place.  The people are
-listless, going about their daily chores with a slowness
-that pains your eyes.  A slope to the west climbs up the
-mountainside, and two open shops made of wood and stone
-are to your north and south.  East-wards this road continues.
-   There is a small sign here.
+The Main Road Of Stanneg~
+   This is Stanneg by the Mountains, and nothing is going on.  People go
+about their work as if they had done it before.  There's a sign here, and a
+tavern to the north, and a store to the south.  The road leads east, and a
+slope goes up into the mountains to the west.
 ~
 33 0 0 0 0 1
 D0
+The Mountain Tavern.  It is open, in a way.
 ~
 ~
 0 -1 3344
 D1
+The road goes on to the middle of the village.
 ~
 ~
 0 -1 3346
 D2
+The General Store.
 ~
 ~
 0 -1 3345
 D3
+A slope leads up into the mountains.
 ~
 ~
 0 -1 3342
@@ -934,157 +1221,226 @@ sign~
                 |  |
                 |  |
 ~
+E
+people farmer~
+   You tell the first one you meet that there has been a murder.  'I know,'
+he says, and shakes his head.  'This morning!  Poor old Gabadiel.  Somebody
+ought to go up and have a look.'  He goes on with his sweeping.  'I'll go
+after lunch,' he says.
+~
 S
 #3344
 The Mountain Tavern~
-   Hmm.  Looks like there's no one here, not even an bartender.
-Evidently you've come during off hours, since no bar could be
-THIS dull.  The walls are decorated with mounted animal heads
-and arrows and longbows and other hunting equipment/trophies.
-All of it looks rather plain.
+   There's nobody in this tavern, not even a bartender.  The chairs are on
+the tables.  Heads of animals look down from the walls, between some bows and
+a very large fish.  A card on the bar says 'OPENS AT NOON'. The road is to
+the south.
 ~
 33 8 0 0 0 0
 D2
+The main road.
 ~
 ~
 0 -1 3343
+E
+card bar noon~
+   It is ten past nine.  It has been for quite some time.  A man's hat lies
+on the step outside, so as to be first in the line.
+~
+E
+heads head animals fish~
+   They have all got the same look on their faces.  The stag has read the
+card, too.
+~
 S
 #3345
 The General Store~
-   A bored shopkeeper waves an idle hand towards his stock
-of stuff.  Browse, type list, buy, sell, whatever...
+   You can get anything here, as long as it is a bag, a candle, a nail or a
+pot.  The storekeeper waves an idle hand at the shelves.  You can LIST what
+there is, and BUY it, and it'll be back on the shelf in the morning.  The
+road is to the north.
 ~
 33 8 0 0 0 0
 D0
+The main road.
 ~
 ~
 0 -1 3343
+E
+shelves shelf hand~
+   A ledger lies on the counter.  'Sold today: one bag.'  He has sold that
+bag for six years.  He used to be a nervous man, and he worried about what
+would happen to the store.  It has done wonders for him.
+~
 S
 #3346
-Main Road~
-   Nothing is going on in this section of village either.  To the
-east is an actual road intersection, and to the west you see one
-of the ends of this road.  A large grassy area to the south is
-fenced off for a horse corral.
+The Main Road Of Stanneg~
+   A dog is asleep in the middle of the road here, and everybody walks around
+it.  There's a crossing to the east, and a big meadow with a fence to the
+south.  The road leads back to the west.
 ~
 33 0 0 0 0 1
 D1
+The crossing in the middle of the village.
 ~
 ~
 0 -1 3348
 D2
+A corral, with horses in it.
 ~
 ~
 0 -1 3347
 D3
+The road leads to the store and the tavern.
 ~
 ~
 0 -1 3343
+E
+dog~
+   It is dreaming.  Its feet are running.  It has been after the same rabbit
+for a very long time now, and it has begun to respect it.
+~
 S
 #3347
 The Corral~
-   Many horses look up at you when you enter this corral.
-The horses are kept in by a big wooden fence, which they
-seem quite happy to been kept in by.  You don't see anyone
-around taking care of these horses, but someone is probably
-close by.
+   The horses in this corral look up when you come in, all at once.  They
+have got a good fence and a full trough.  A line of small holes has been worn
+into the grass by somebody with high heels on her boots, who walks along the
+fence.  The road is to the north.
 ~
 33 8 0 0 0 0
 D0
+The road, and a dog.
 ~
 ~
 0 -1 3346
+E
+horses horse trough~
+   One of them has a blanket on, and a strange saddle.  It belongs to the
+lady who is staying at the inn.  She said that she would leave in the
+morning.
+~
+E
+fence holes~
+   There is a gap in it that a child could walk through.  The horses know
+about it.  Out there it's just more of this morning.
+~
 S
 #3348
-The Intersection~
-   You are standing in an intersection deep in the heart
-of Stanneg by the Mountains.  In fact, this is the ONLY
-intersection anywhere in Stanneg by the Mountain it
-appears.
-   There are some buildings to the north, and south, and
-east, and west.  None particularly stand out from the
-others.
+The Only Crossing~
+   This is the only crossing in Stanneg, and people are proud of it.  A
+policeman's hat hangs on a post in the middle.  Roads lead north, east, south
+and west.
 ~
 33 0 0 0 0 1
 D0
+A small road, with a market on it.
 ~
 ~
 0 -1 3349
 D1
+The road ends there, at the inn.
 ~
 ~
 0 -1 3355
 D2
+A small road, to a stone house.
 ~
 ~
 0 -1 3353
 D3
+The main road.  Mind the dog.
 ~
 ~
 0 -1 3346
+E
+hat post~
+   'CONSTABLE', it says inside.  There is a list pinned to the post.  'TO DO
+TODAY: 1. Look into the business at the smith's.  2. Buy eggs.'  He has
+ticked off the eggs.
+~
+E
+crossing~
+   There was nearly an accident here once.  They still tell people about it.
+It is the one with the cart.
+~
 S
 #3349
-A Small Road~
-   This road runs north through Stanneg by the Mountains,
-if through would be the operative word for such a motley
-collection of buildings.  Westwards is a small, open-roofed
-building that appears to be a farmer's market.  The road
-you are on continues north, and comes to an intersection
-just south of here.
+The Small Road~
+   This road goes through the northern half of Stanneg, and that doesn't take
+it very long.  A market with a roof and no walls is to the west.  The road
+leads north to a house, and south to the crossing.
 ~
 33 0 0 0 0 1
 D0
+The road ends there, in front of a house.
 ~
 ~
 0 -1 3351
 D2
+The crossing.
 ~
 ~
 0 -1 3348
 D3
+The farmer's market.
 ~
 ~
 0 -1 3350
+E
+road~
+   Two boys are playing marbles beside it.  'My go,' says one.  'It's ALWAYS
+your go,' says the other.  He has a point.
+~
 S
 #3350
 The Farmer's Market~
-   One farmer's wife stands here, waiting for someone to
-buy the food her family has grown.  She looks bored, but
-not unhappy... no competition!
+   One farmer's wife has a stall here, with all that her family has grown.
+She looks bored, but she isn't unhappy.  There is no competition.  You can
+LIST what there is, and BUY it.  The road is to the east.
 ~
 33 0 0 0 0 1
 D1
+The small road.
 ~
 ~
 0 -1 3349
+E
+stall vegetables fruit food~
+   The cabbages still have dew on them.  'Picked this morning,' she says, and
+it's quite true.  'I always say that it is a mercy that things stay fresh.
+You wouldn't believe what we used to throw away.'
+~
 S
 #3351
-A Small Road~
-   The small, north-south road running through Stanneg
-by the Mountains ends here, curving to become the front
-walk of a private home to the east.  The road runs south
-from this house, towards the center of the village.
+The End Of The Small Road~
+   The road stops here, and turns into somebody's garden path.  Two lunch
+boxes stand on the wall, side by side.  A house is to the east, and the road
+goes back to the south.
 ~
 33 0 0 0 0 1
 D1
-A normal, wooden front door to a normal looking home.  It is
-nothing to write home about.
+A normal, wooden front door to a normal looking home.  It is nothing to write
+home about.
 ~
 door front~
 1 -1 3352
 D2
+The road leads back to the market and the crossing.
 ~
 ~
 0 -1 3349
+E
+boxes box lunch wall~
+   'TOM' and 'WILL'. They went to work early this morning, and they forgot
+them.  She has been meaning to run after them with it.
+~
 S
 #3352
-A Private Home~
-   The interior of this home is simple and rustic.  A
-ladder leads up to the loft, where the sleeping pallets
-are tucked away.  A wood-burning stove keeps the place
-well heated and cozy.  A homemade rocking chair stands
-crooked in the corner, draped with a old looking afghan.
-This home is a nice place, very comfortable.
+The Aske House~
+   This is a simple, warm little house.  Porridge is on the stove, and a
+rocking chair with a blanket on it is still moving.  The table has been laid
+for four.  A ladder leads up to where the beds are.  The door is to the west.
 ~
 33 8 0 0 0 0
 D3
@@ -1092,32 +1448,50 @@ There is a normal appearing door set in the western wall.
 ~
 door front~
 1 -1 3351
+E
+table porridge stove~
+   Two of the bowls have been turned over, so that nothing gets into them.
+'They'll be back for supper,' says a slate on the wall.  'Friday is payday.'
+~
+E
+ladder beds bed crayons~
+   A child's box of crayons lies on the bottom step.  The yellow one is
+nearly gone.  Somebody has been drawing a lot of suns.
+~
+E
+chair blanket~
+   Whoever sat in it has just gone out to look down the road.
+~
 S
 #3353
-A Small Road~
-   The road ends here, leading up to a stone house
-to the south.  Smoke rises from the chimney in a dark
-stream, and the windows are frosted over with humidity.
-North, you see the main intersection of Stanneg.
+The Small Road South~
+   This road ends at a stone house to the south.  Black smoke goes straight
+up from the chimney, and all the windows are steamed up.  The crossing is to
+the north.
 ~
 33 0 0 0 0 1
 D0
+The crossing.
 ~
 ~
 0 -1 3348
 D2
-A normal looking front door made of wood serves as the entrance.
+A normal looking front door made of wood serves as the entrance.  It's warm.
 ~
 door front~
 1 -1 3354
+E
+windows window smoke~
+   Someone has written on the inside of the glass, with a finger.  You read
+it backwards.  'I SAW THE FIRE'.
+~
 S
 #3354
-A Private Home~
-   This home strikes you as unbearable warm and uncomfortable.
-The fireplace is going at a full-bonfire, a mammoth stack of
-firewood beside it against the wall.  The decorations seem
-somewhat spartan and plain; a landscape, an old hunting
-bow... nothing much of interest.
+The Hunter's House~
+   It is as hot as an oven in this house.  A huge fire is roaring, and there
+is enough wood beside it to build a barn.  An old hunting bow hangs on the
+wall, and a landscape.  A chair has been moved so that it faces the door.
+The way out is to the north.
 ~
 33 8 0 0 0 0
 D0
@@ -1125,16 +1499,28 @@ You see a normal looking wooden door.
 ~
 door front~
 1 -1 3353
+E
+fire wood fireplace~
+   The hunter who lives here saw something, on the night when it happened.
+He can't get warm any more, and he can't say why.
+~
+E
+landscape picture painting~
+   It shows the mountains, and it is quite good.  Something red has been
+painted in the sky, very small, and then painted over.  It has come through
+again.  It has wings.
+~
+E
+bow chair~
+   The string has been cut into three pieces.  'NO USE', he has carved into
+the wood.
+~
 S
 #3355
-Main Road~
-   The main road through Stanneg ends here at a large well
-that leads deep, deep into the earth.  To the north of the
-well is a large building, with a large WELCOME mat outside
-its front door.  Westwards you see the a road intersection
-in the center of the tiny village.  Around you is a rocky
-terrain in the middle of this mountain range...not very
-many places else to go.
+The Well In Front Of The Inn~
+   The main road ends here at a deep well.  A big building with a WELCOME mat
+is to the north, and there's a tall black horse block in front of it.  The
+crossing is to the west.
 ~
 33 0 0 0 0 1
 D0
@@ -1143,18 +1529,26 @@ There is a large set of double doors, made of wood blocking the way.
 door doors double~
 1 -1 3356
 D3
+The crossing.
 ~
 ~
 0 -1 3348
+E
+well~
+   You drop a stone into it, and you count.  You are still counting when an
+old man comes by.  'Don't wait up,' he says.
+~
+E
+mat welcome~
+   It says 'WELCOME', and under that, in smaller letters, 'BACK'.
+~
 S
 #3356
-Stanneg Inn~
-   This is a plainly decorated room, the main room of the
-Stanneg Inn.  A large arch to the west leads to a common
-room where food and drink can be ordered, and a set of
-rickety wooden stairs lead up to the rooms are.  A thread-
-bare rug lies in the middle of the floor, evidently well-
-loved by a cat or two from the quantity of hair on it.
+The Stanneg Inn~
+   This is the front room of the Stanneg Inn.  It is plain and clean, and a
+rug lies on the floor, and so does a good deal of cat.  An arch leads west to
+the common room, and some rickety stairs go up to the bedrooms.  The front
+doors are to the south.
 ~
 33 8 0 0 0 0
 D2
@@ -1163,363 +1557,543 @@ There is a large set of double doors, made of wood set into the wall.
 door doors double~
 1 -1 3355
 D3
+The common room, with food, drink and a very quiet lady.
 ~
 ~
 0 -1 3357
 D4
+The stairs lead up to the reception.
 ~
 ~
 0 -1 3358
+E
+rug cat~
+   The cat was going to have kittens any day.  She is quite resigned about
+it.
+~
+E
+guest book stairs~
+   The guest book lies open on a shelf.  'Miss Salle.  One night.  Will leave
+in the morning.'  There are no other guests.  Whoever wrote it has pressed so
+hard that the pen went through.
+~
 S
 #3357
 The Common Room~
-   A large fireplace warms this room in great waves of
-heat, to combat the chill drafts eminating from the windows
-on the west and north sides of this room.  A few benches
-and tables are clustered in the center of the room, for
-the use of the locals.  Fairly plain, for a frequented
-gathering place.
+   A big fire warms this room, and the people of the village sit around it
+and say what they always say.  A bench by the window has been left free, all
+but one end of it.  You can LIST what the bar has, and BUY it.  The front
+room is to the east.
 ~
 33 8 0 0 0 0
 D1
+The front room of the inn.
 ~
 ~
 0 -1 3356
+E
+bench window end~
+   A lady sits there with a sword over her knees, and cleans it.  She has
+cleaned it so often that you can see right through to the other side of the
+room in it.  Nobody has asked her about the sword.  They have noticed it,
+though.  They think that it would be rude.
+~
+E
+people locals fire~
+   'Terrible thing, about Gabadiel.'  'Terrible.'  'Who'd do a thing like
+that?'  'In broad daylight.'  'More tea?'  There's a pause.  'Terrible thing,
+about Gabadiel.'
+~
 S
 #3358
 The Reception~
-   A hall leads away to the west lined with small brown
-doors.  A small table has a ledger on it, seemingly
-almost unused.  The hall is plain and without any
-decoration, except for a nice painting of (what else)
-a mountain hanging above the stairs that lead back
-down to the inn proper.
+   A hallway with small brown doors leads off to the west from here, and all
+of the doors are shut.  A table stands at the top of the stairs, with a book
+on it for the guests.  You can rent a room here.  The stairs lead down.
 ~
 33 8 0 0 0 0
 D5
+The stairs lead down to the front room.
 ~
 ~
 0 -1 3356
+E
+painting picture mountain~
+   It is a painting of (what else?) a mountain.  The gentleman in red offered
+to buy it, on the day before.  He said that he owned the mountain, and that
+it didn't do him justice.
+~
+E
+doors door hallway~
+   Somebody is snoring behind number three.  He asked to be woken at ten.
+~
 S
 #3359
-A Rocky Slope~
-   This slope is fairly shallow and easy to walk on,
-despite the loose shale and gravel.  To the east is a high
-ridge you could stand on, and to the west is a flat area
-near two trails leading up and down into the mountains.
-High above you, to your west, is that ominous, dark peak,
-which seems to radiating a sense of hopelessness...
+An Easy Slope~
+   This is an easy slope, and the third set of tracks goes along it as if he
+had been out for a stroll.  The black peak is straight ahead of you, and it
+makes you feel small and badly dressed.  The plateau is to the east, and a
+flat place is to the west.
 ~
 33 0 0 0 0 5
 D1
+The slope leads up to the plateau.
 ~
 ~
 0 -1 3308
 D3
+There is a flat ledge there.
 ~
 ~
 0 -1 3360
+E
+track tracks print prints~
+   They are a gentleman's shoes.  The grass in them is burned, and the stones
+have run a bit, like butter.  He was humming.  You can tell from the length
+of the steps.
+~
 S
 #3360
-A Ledge~
-   This ledge overlooks a small path that leads up and
-down from here.  Below, you see the path head down to a
-large flat area where a small cottage lies nestled in the
-mountains, smoke rising from it in a curling line.  Above,
-the path seems to head towards that dark peak piercing the
-sky.  You notice a few boot-tracks in the earth, seemingly
-to lead down towards the cottage.
+The Ledge Above The Cottage~
+   You can look down from this ledge onto a flat meadow with a small cottage
+in it.  It's the last house before the peak.  Thick smoke is rising from it,
+and it curls once, and stops there.  One path leads down to the cottage and
+the other one leads up the mountain.  The slope is to the east.
 ~
 33 0 0 0 0 4
 D1
+The slope leads back to the plateau.
 ~
 ~
 0 -1 3359
 D4
+The mountain trail.  LEVEL 16 and UP, a long way up.
 ~
 ~
 0 -1 3363
 D5
+The path leads down to the cottage.
 ~
 ~
 0 -1 3361
+E
+track tracks print prints~
+   They stopped here.  He looked down, and he saw that someone was standing
+at the window.  After that there are no more shoes.  There's one print of a
+claw, as long as you are, and then only air.
+~
 S
 #3361
-Outside Of A Cottage~
-   Now that you approach closer to the cottage, you notice
-that the smoke is not coming from the chimney, but rather
-the gutted ruins of the building.  Something torched this
-place, badly.  You see no signs of life among the wreckage.
-You can enter one of the particularly large holes in the
-wall to the west, with caution.
+Outside The Burnt Cottage~
+   The smoke doesn't come from the chimney.  It comes from the whole house.
+Something set fire to it from above, all at once, and the beams are still
+red.  There are sheep on the meadow, and they won't come any closer.  You can
+get in through a hole in the wall to the west.  A path leads up to the ledge.
 ~
 33 0 0 0 0 4
 D3
+A hole in the wall.  It is warm to the touch.
 ~
 ~
 0 -1 3362
 D4
+The path leads up to a ledge.
 ~
 ~
 0 -1 3360
+E
+sheep~
+   They are all looking up.  You look up as well, before you can stop
+yourself.
+~
+E
+beams beam house wall~
+   It would have been over in an hour, any other week.  It would have been
+ash, and the rain would have come, and there would be grass on it by now.
+~
 S
 #3362
-The Torched Cottage~
-   This whole place is smouldering still from whatever
-decided to try to burn it to the ground.  On the floor
-near the center of the ruined structure is the burnt and
-dessicated corpse of a man, outstretched and blackened.
-There's not much to see here; whatever decided to destroy
-this place did it very well.
+The Burnt Cottage~
+   An old shepherd lived here, and he is lying in the middle of the floor.
+Everything around him is black and still smoking.  He had crawled under the
+table, and he had pushed something under a loose stone with his last bit of
+strength.  The way out is to the east.
 ~
 33 0 0 0 0 1
 D1
+The hole in the wall.
 ~
 ~
 0 -1 3361
+E
+shepherd man corpse body~
+   There is nothing that you can do for him.  He's holding a pencil.  You
+close his eyes.  They are open again when you look back, and so you put his
+hat over them instead, and that stays.
+~
+E
+stone loose table paper note~
+   You lift the stone.  It's a page from a sheep book.  'There was three of
+them came down from Gabadiels.  A lady.  A very big man.  And a gentelman in
+a red cloke.  The gentelman had the short sword and he was kissing it.  He
+looked up and he seen me.  He has not got the right eyes.  They go up and
+down.  He's him from the PEAK. He's smiling.  He's taking off his'
+~
+E
+floor smoke~
+   You could read all of this in five minutes.  You did.  It has been lying
+here for six years, and it is a mile from the constable's front door.
+~
 S
 #3363
-A Mountain Trail~
-   This mountain trail leads straight up into the evil
-looking mountains.  High above you, one mountain peak
-seems to radiate danger and fear, and the trail seems
-to be leading straight up to it.  You wonder if it is
-wise to continue this way...
-   The trail goes even higher up to the west, and back
-down to the west.
+The Trail To The Peak~
+   A trail leads straight up into the black mountains here.  There aren't any
+birds.  A cold wind blows down it, and now and then a warm one, and that's
+worse.  The trail leads up to the west, and a path goes down to the ledge.
 ~
 33 0 0 0 0 5
 D3
+The trail goes up.
 ~
 ~
 0 -1 3364
 D5
+The path leads down to the ledge.
 ~
 ~
 0 -1 3360
+E
+trail wind~
+   Somebody has laid out white stones along it, and raked the gravel.  He
+likes to have a nice approach.
+~
 S
 #3364
-A Mountain Trail~
-   The trail leads up even higher into the mountains to the
-west here.  You shiver as the cold mountain air washes over
-you, and your back prickles as you wonder if anything lives
-up here, or anything _dangerous_ for that matter.  Maybe
-heading back down to the east would be a good idea...
+The Bench With The Brass Plate~
+   The trail gets steeper here, and the air gets thinner.  A bench has been
+set up at the best spot, with a brass plate on it.  The trail leads up to the
+west, and down to the east.
 ~
 33 0 0 0 0 5
 D1
+The trail leads down.
 ~
 ~
 0 -1 3363
 D3
+The trail leads up.
 ~
 ~
 0 -1 3365
+E
+bench plate brass~
+   'REST HERE, and think about what you are going to say to HIM. Compliments
+should be SPECIFIC.'
+~
 S
 #3365
-A Mountain Trail~
-   The trail leads up the side of the tallest mountain in
-the range -- the one that sticks up into the dark sky like
-a monument to death and futility.  The trail leads back to
-safety to the east, and goes even higher to the west.
+The Trail Of Thrown Rocks~
+   You're on the side of the tallest mountain of them all now.  It sticks up
+into the dark sky like a finger that wants to say something.  Broken rocks
+lie all over the trail, each one as big as a cow.  The trail leads up to the
+west, and it is safer to the east.
 ~
 33 0 0 0 0 5
 D1
+The trail leads down.
 ~
 ~
 0 -1 3364
 D3
+The trail goes up, nearly to the top.
 ~
 ~
 0 -1 3366
+E
+rocks rock~
+   They have been thrown, from above, at people.  There is a chalk mark
+around every spot where one of them landed, and a number.  None of the
+numbers is very high.  'FAR LEFT', says one of them.
+~
 S
 #3366
 Near The Peak~
-   This is as close to the peak as you're going to get,
-unless you use that tiny, tiny path leading up to your
-north.  Up the side of the mountain you see a great cave
-hollowed out, the inside pitch black.  The path leads down
-the mountains to your east, which seems to be the best
-place to go.
+   This is nearly the top.  The rest is a wall of rock, with a tiny path on
+it.  High up in the wall there is a cave, big enough for a church.  You can
+hear heavy steps above your head, and somebody who is arguing with himself
+about how far it is.  The path goes up to the north, and the trail leads down
+to the east.
 ~
 33 576 0 0 0 5
 D0
+A tiny path.  THREE CYCLOPS are at the top of it.  LEVEL 16.
 ~
 ~
 0 -1 3367
 D1
+The trail leads down the mountain.
 ~
 ~
 0 -1 3365
+E
+steps cave wall~
+   'Is he close?'  'He might be close.'  'He might just be big.'  There are
+three of them, and they have got three eyes.
+~
 S
 #3367
 A Small, Dangerous Path~
-   This path leads up, up, up the side of the mountain, to
-the evil-seeming cave.  It also heads down to the south--a
-lot safer place to be.  In fact, you hear footsteps above
-your head...
+   The path is as wide as your boot here, and it goes up the wall of the
+mountain like a line of stitches.  The steps are right above you now.  You
+can go up, and it is a good deal safer to the south.
 ~
 33 576 0 0 0 5
 D2
+There is room for both of your feet there.
 ~
 ~
 0 -1 3366
 D4
+The path leads up to a ledge.  They know that you are here.
 ~
 ~
 0 -1 3368
+E
+path wall~
+   A rope has been fixed to it, of red silk.  It would be a great help if it
+weren't tied in a bow at every yard.
+~
 S
 #3368
-A Small, Dangerous Path~
-   Unfortunately, you realize too late that this bigger
-ledge that leads north to the darkened cave is an ideal
-spot for an ambush.  This ledge gives you a beautiful
-panoramic view of the entire mountain range, however.
-Breathtaking!
+The Ideal Spot For An Ambush~
+   You see too late that this ledge is the ideal spot for an ambush.  The
+cyclops saw it at once.  They live here, and they throw things at visitors,
+and they have never yet hit one.  The view is quite wonderful.  The dark cave
+is to the north, and the path leads down.
 ~
 33 576 0 0 0 5
 D0
+The entrance of a simply huge cave.
 ~
 ~
 0 -1 3369
 D5
+The small, dangerous path.
 ~
 ~
 0 -1 3367
+E
+view~
+   You can see everything from here: the little house in its valley, and the
+village, and the cottage.  You can follow the tracks with one finger.  They
+come out here.  It is as plain as a map, and he has it in front of him every
+morning with his tea.
+~
+E
+cyclops~
+   The Prince hired them for their looks.  He says that they frame the door.
+~
 S
 #3369
-The Cave Entrance~
-   You are standing in the entrance of a simply huge cave!
-The size is stunning!  All around the entrance are burnt
-bones and various types of wooden and metal debris.  Giant
-claw marks are all along the ground, leading back deeper
-into the cave.
-   Two tunnels lead off from here, one up, one down.  There
-are claw marks leading in either direction.
+The Entrance Of The Cave~
+   You're in the entrance of a truly gigantic cave.  Burnt bones lie in it,
+and bits of armor, all of them arranged.  Mirrors hang on both sides, each as
+high as a house.  Two tunnels lead into the mountain, one of them up and one
+of them down, and claw marks lead both ways.  The ledge is to the south.
 ~
 33 585 0 0 0 4
 D2
+The ledge, and some very bad shots.
 ~
 ~
 0 -1 3368
 D4
+A steep tunnel.  It is drafty, and there is fresh earth in it.
 ~
 ~
 0 -1 3370
 D5
+A tunnel goes deep down.  It is warm there, and it smells of roses.
 ~
 ~
 0 -1 3373
+E
+mirrors mirror~
+   You see yourself in them, from the side, as you have never seen yourself.
+You suck your stomach in.  So have all the others.  There are drops of wax
+and a lot of nose prints on the glass, very large, and up high.
+~
+E
+bones bone armor~
+   They've been laid out in the shape of a word.  'PATIENCE'.
+~
+E
+claw claws marks tracks~
+   The ones that go up are all from the front feet.  That's odd.  You would
+think that he didn't go all the way in.
+~
 S
 #3370
-A Sloping Tunnel~
-   The tunnels slopes up to the north deeper into the
-mountain.  A rather gusty breeze riffles your clothing
-from ahead somewhere.  The claw marks in the stone floor
-continue up the passage, through the darkness.
+The Drafty Tunnel~
+   This tunnel goes up, deeper into the mountain.  A strong wind blows down
+it and plays with your clothes.  The claw marks on the floor go on, but they
+are too neat.  It looks as if somebody had made them with one claw, sitting
+down.  The tunnel leads on to the north, and back down.
 ~
 33 585 0 0 0 0
 D0
+The tunnel goes on.  There are heaps of earth there.
 ~
 ~
 0 -1 3371
 D5
+The tunnel leads down to the entrance.
 ~
 ~
 0 -1 3369
+E
+claw claws marks tracks floor~
+   He hasn't come this way in years.  He only wants you to think that he did.
+~
 S
 #3371
-A Sloping Tunnel~
-   The tunnel continues its slope upwards, and the wind
-blows at you even stronger yet.  The claw tracks in the
-stone stop abruptly here, where there seems to be a lot
-of unearthed dirt and stone around, heaped upon the floor.
-You feel uneasy about this place.
+The Floor That Isn't There~
+   The claw marks stop here, all at once.  Earth and stones have been piled
+up along the walls.  The floor ahead of you to the north is very smooth, and
+very clean, and the wind comes up THROUGH it.  You don't like this place at
+all.  The tunnel leads back to the south.
 ~
 33 585 0 0 0 4
 D0
+The floor looks strange there.  You can feel a wind from below.  DON'T.
 ~
 ~
 0 -1 3372
 D2
+The tunnel leads back down.  That is a very good idea.
 ~
 ~
 0 -1 3370
 E
-dirt stone~
-   It has been dug from somewhere, but where?
+dirt stone earth stones~
+   It has been dug from somewhere.  It must have been a big hole.  You look
+around for it.  You don't see one, and that is what worries you.
 ~
 E
 claw claws track tracks mark marks~
-   They stop very abruptly here, right where the piles of earth begin, it seems.
+   They stop very abruptly here, right where the piles of earth begin.
+Beyond them the floor hasn't got a scratch on it.
 ~
 E
-floor~
-   The floor up ahead looks...  Strange.  You don't think going ahead would be a
-good idea.
+floor wind~
+   You throw a pebble at it.  The pebble goes in without a sound, like a
+spoon into soup.  A good while later something says 'ow'.
 ~
 S
 #3372
 The Pit~
-   You fall through the illusionary floor.
-
-   You hit the poisoned spikes below.
+   The floor wasn't there.  You fall, and then you hit the spikes, and that
+is every bit as bad as it sounds.  Other visitors have been here before you,
+and they have cut steps into the wall, all the way up.  It's the only way
+out.
 ~
 33 131148 0 0 0 0
+D4
+Steps have been cut into the wall.  Climb!
+~
+~
+0 -1 3371
+E
+spikes spike steps wall~
+   The spikes used to be poisoned.  Somebody has wiped them, one after the
+other, and tied a note to the last one.  'He ran out of poison.  I ran out of
+friends.  Climb slowly.  - A Hero.'
+~
 S
 T 3300
 #3373
-A Sloping Tunnel~
-   This tunnel slopes deep, down into the mountain's heart.
-The air feels still and uncomfortably warm, despite the
-closeness of the cave's entrance above you.  There's a
-deep, musky odor in the air, and the giant claw marks
-continue downwards.
+The Carpeted Tunnel~
+   This tunnel goes deep down into the heart of the mountain.  It is much too
+warm here for a place so near to the entrance.  Somebody has put a carpet on
+the floor, and the smell of roses is getting thicker.  The tunnel leads up
+and down.
 ~
 33 585 0 0 0 4
 D4
+The tunnel leads up to the entrance.
 ~
 ~
 0 -1 3369
 D5
+The tunnel goes on down.  It gets warmer.
 ~
 ~
 0 -1 3374
+E
+carpet roses smell floor~
+   It's red.  There are burn marks along both edges, where he brushes against
+it with his elbows.
+~
 S
 #3374
-A Sloping Tunnel~
-   A bright light greets your eyes from the north, in
-direct contrast to the darkness of the tunnel overhead.
-You break  out in a sweat due to the overwhelming warmth
-of the air.  The musky odor has grown quite intense,
-drowning out everything else in the air and making it hard
-to breathe.  Something in your gut begins squirming
-uncomfortably as you wonder what's ahead...
+The Prince's Waiting Room~
+   Bright light falls into the tunnel from the north, and you break out in a
+sweat.  It smells of roses, and of something under the roses, and you can
+hardly breathe.  A small table with a brush and some visiting cards stands by
+the wall.  The tunnel goes back up.
 ~
 33 585 0 0 0 4
 D0
+The lair.  The PRINCE is at home.  LEVEL 30.
 ~
 ~
 0 -1 3375
 D4
+The tunnel leads up.  It is cooler there.
 ~
 ~
 0 -1 3373
+E
+cards card table brush~
+   'AGLANDIIR, Prince of the Peak.  At home: ALWAYS.' You are to brush
+yourself off, and wipe your feet, and leave your card.  One of the cards says
+'G., smith'. It has a line on the back.  'I am sorry, Highness.  The short
+one isn't for sale.  It is promised.'
+~
 S
 #3375
-The Lair~
-   This place is huge!!!  It should be considering the
-dragon's great bulk.  However, instead of seeing the
-customary carnage and mound of gold that one is accustomed
-to seeing in a dragon lair, this one is decorated subtly
-with tapestries and drapes, and other comforts of human
-life.  There is even a huge-dragon sized bed -- undoubtedly
-conjured to life by its elder dragon owner.
+The Lair Of The Prince~
+   This hall is enormous, and it isn't at all what you would expect of a
+dragon.  There are no bones and no heaps of gold.  There are curtains, and
+lamps, and good chairs, and a bed as big as a barn.  A stand of black velvet
+has been set up in front of the biggest mirror.  The only way out is to the
+south.
 ~
 33 584 0 0 0 4
 D2
+The tunnel leads back up.
 ~
 ~
 0 -1 3374
+E
+mirror velvet stand~
+   This is where he puts the sword when he looks at it.  He looks at it all
+day.  It shines, and he can see himself in it, and he thinks that this is
+what it's for.  He has tried to fight with it.  It wouldn't.  It lay there in
+his hand like a spoon, and it was sorry for him.
+~
+E
+bed chairs chair curtains lamps~
+   On one of the chairs lies a red silk cloak, and there's a corner missing.
+There's a pair of gentleman's shoes under it, side by side.  The soles are
+burned through.
+~
+E
+diary book~
+   It lies on the pillow, and it isn't locked.  'Dear Diary.  I only wanted
+to BUY it.  He said NO to me.  Nobody has ever said no to me.  I got a bit
+hot.  I have sent for him again, to say that I am sorry, but he hasn't come
+yet.  It is only this morning, after all.'
+~
 S
 $~
