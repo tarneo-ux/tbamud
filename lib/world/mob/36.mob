@@ -1,38 +1,42 @@
 #3600
 black pawn~
 the Pawn of the Black Court~
-You see a pawn standing here waiting for orders.
+A black pawn is standing here, and waits to be told.
 ~
-   The Black Pawn looks quite like a small knight without his powerful steed.
-His armor is shiny and black.  He stands ready to give his life for the Crown.
-
+   He looks like a small knight who's lost his horse.  His armor's black, and
+it's shiny, and there's nothing else to do.  He's ready to give his life for
+the Crown.  He's rather hoping that somebody will take him up on it.
 ~
 78 0 0 0 16 0 0 0 -400 E
 6 18 6 1d1+60 1d2+1
 60 3600
 8 8 1
 E
+T 3600
 #3601
 white pawn~
 the Pawn of the White Court~
-You see a pawn standing here waiting for orders.
+A white pawn is standing here, and waits to be told.
 ~
-   The White Pawn looks quite like a small knight without his powerful steed.
-His armor is spotless and white.  He stands ready to give his life for the
-Crown.
+   He looks like a small knight who's lost his horse.  His armor's white, and
+spotless, and he's sewn a patch on the inside, where it doesn't show.  He can
+only go forward.  It's the first thing that they teach you.  Nobody had said
+what you do if there isn't any forward.
 ~
 78 0 0 0 16 0 0 0 400 E
 6 18 6 1d1+60 1d2+1
 60 3600
 8 8 1
 E
+T 3601
 #3602
 black rook castle~
 the Black Rook~
-In the corner you see a large, black, stone castle on wheels.
+A large castle of black stone stands here, on wheels.
 ~
-   The Black Rook is a very large man-made tomb on wheels.  Just from the looks
-of it, it will probably be YOUR tomb.
+   It's a tower, and it's got wheels, and slits, and somebody inside who
+shouts 'CHARGE' whenever there's a noise.  It would roll right over you, and
+it'd be ever so pleased.  It's waited for so long.
 ~
 229386 0 0 0 16 0 0 0 -600 E
 27 11 -6 5d5+351 4d4+4
@@ -40,13 +44,15 @@ of it, it will probably be YOUR tomb.
 8 8 0
 WeaponReduction: 25
 E
+T 3602
 #3603
 white rook castle~
 the White Rook~
-In the corner you see a large, white, stone castle on wheels.
+A large castle of white stone stands here, on wheels.
 ~
-   The White Rook is a very large man-made tomb on wheels.  Just from the looks
-of it, it will probably be YOUR tomb.
+   It's a tower, and it's got wheels, and a flag, and a window box with
+geraniums.  It'll go over you like a cart over an egg.  Then somebody will
+lean out, and ask if you're all right.
 ~
 229386 0 0 0 16 0 0 0 600 E
 27 11 -6 5d5+351 4d4+4
@@ -54,39 +60,45 @@ of it, it will probably be YOUR tomb.
 8 8 0
 WeaponReduction: 25
 E
+T 3603
 #3604
 black knight~
 the Black Knight~
-Here stands a magnificent knight of the dark realm.
+A knight all in black sits here on a black horse, and looks at you.
 ~
-   The Black Knight is here, riding his ebony black war horse.  His eyes flash
-behind his visor in vengeance.
+   His horse is as black as ebony, and his eyes flash behind the visor.  He
+never comes straight at you.  He goes two steps ahead, and one to the side,
+and you're still looking at where he was.
 ~
 42 0 0 0 16 0 0 0 -400 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
+T 3604
 #3605
 white knight~
 the White Knight~
-Here stands a magnificent knight of the light realm.
+A knight all in white sits here on a white horse, and smiles at you.
 ~
-   The White Knight is here, riding his ivory white war horse.  His eyes gleam
-behind his visor in joy.
+   His horse is as white as ivory, and there's a gleam behind the visor.
+He'll jump over anybody.  He's jumped over his own side.  He does it when
+he's happy, and he hasn't done it for a while.
 ~
 42 0 0 0 16 0 0 0 400 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
+T 3605
 #3606
 black bishop priest~
 the Black Bishop~
-A dark priest stands here.
+A priest in black stands here, at a slant.
 ~
-   The Black Bishop seems willing to help you straight into your grave so he can
-bless you properly.
+   He'd be glad to help you into your grave, so that he could bless you
+properly.  He's done four funerals in two years, and all four of them had
+come to it, and one had asked if there was cake.  It's shaken him.
 ~
 10 0 0 0 16 0 0 0 -500 E
 24 12 -4 4d4+312 4d4+4
@@ -94,13 +106,16 @@ bless you properly.
 8 8 0
 WeaponReduction: 20
 E
+T 3606
 #3607
 white bishop priest~
 the White Bishop~
-A light priest stands here.
+A priest in white stands here, at a slant.
 ~
-   The White Bishop seems willing to help you in any possible so that he can
-attain a higher spirituality.
+   He'd like to help you, in any way that he can, so long as it's on the
+slant.  He's got a kind, worried face.  He's never set foot on a square of
+the other color in his life, and he looks across at them, now and then, as
+you'd look at the sea.
 ~
 10 0 0 0 16 0 0 0 500 E
 24 12 -4 4d4+312 4d4+4
@@ -108,14 +123,16 @@ attain a higher spirituality.
 8 8 0
 WeaponReduction: 20
 E
+T 3607
 #3608
 black queen~
 the Black Queen~
-The Black Queen stands here.
+The Black Queen stands here, and she can go anywhere that she likes.
 ~
-   The Black Queen is a strikingly beautiful woman with pale skin and a mass of
-dark hair that crowns her head like a black cloud.  If looks could kill, you
-would already be dead.
+   She's tall, and pale, and her hair's like a black cloud.  If looks could
+kill, you'd be dead by now, and she'd have to look at you all day, since you
+wouldn't leave.  She'd won it for them, with a horse.  She's only got the one
+shoe on.
 ~
 2094 0 0 0 16 0 0 0 -750 E
 29 11 -7 5d5+377 4d4+4
@@ -123,14 +140,16 @@ would already be dead.
 8 8 0
 WeaponReduction: 25
 E
+T 3608
 #3609
 white queen~
 the White Queen~
-The White Queen stands here.
+The White Queen stands here, and she's never been asked to move.
 ~
-   The White Queen is a stunningly beautiful woman with dark skin and a mass of
-light hair that frames her head like the sun.  This is surely love at first
-sight for you.
+   She's tall, and dark, and her hair's like the sun coming up.  She's the
+strongest piece on her side, and she'd stood there for the whole game, with
+her hair done, and said, 'Shall I?' and nobody had listened.  She'd have had
+it won in twenty.
 ~
 2094 0 0 0 16 0 0 0 750 E
 29 11 -7 5d5+377 4d4+4
@@ -138,13 +157,16 @@ sight for you.
 8 8 0
 WeaponReduction: 25
 E
+T 3609
 #3610
 black king~
 the Black King~
-The Black King stands here.
+The Black King stands here, and looks as if he's won something.
 ~
-   The Black King is a menacing figure.  You can easily understand why he is the
-king and you are not.
+   He's large, and he's grim, and you can see at once why he's the king and
+you're not.  He's won!  He tells everyone.  He says it a bit more quietly
+each time, and then he looks over at E1. 'He won't lie DOWN', he says.  'It
+isn't my fault if he won't lie down.'
 ~
 2110 0 0 0 16 0 0 0 -999 E
 30 10 -8 6d6+390 5d5+5
@@ -152,13 +174,17 @@ king and you are not.
 8 8 0
 WeaponReduction: 25
 E
+T 3610
 #3611
 white king~
 the White King~
-The White King stands here.
+The White King stands here, inside his own outline.
 ~
-   The White King is a stately figure.  You can easily understand why he is the
-king and you are not.
+   He's tall, and grave, and you can see at once why he's the king and you're
+not.  There's a crease down one side of his crown, from the fall.  He'd lost,
+and he'd lost WELL, and it had been his to do, and it was taken off him.
+He's still got the hand on his heart.  He keeps on forgetting to take it
+down.
 ~
 2110 0 0 0 16 0 0 0 999 E
 30 10 -8 6d6+390 5d5+5
@@ -166,4 +192,5 @@ king and you are not.
 8 8 0
 WeaponReduction: 25
 E
+T 3611
 $

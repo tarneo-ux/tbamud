@@ -87,9 +87,9 @@ E 1 3613 1 17 	(the White King's Sceptre)
 G 1 3615 1 -1 	(the Key to the White Treasury)
 O 0 3616 1 3665 	(the Black Royal Treasure)
 O 0 3617 1 3666 	(the White Royal Treasure)
-D 0 3604 5 2 	(A Black Square)
+D 0 3604 5 2 	(A Black Square, D8)
 D 0 3665 4 2 	(The Black Treasury)
-D 0 3660 5 2 	(A White Square)
+D 0 3660 5 2 	(A White Square, D1)
 D 0 3666 4 2 	(The White Treasury)
 S
 $

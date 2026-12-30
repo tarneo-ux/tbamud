@@ -6,6 +6,11 @@ A pile of black armor is here.~
 9 j 0 0 0 ad 0 0 0 0 0 0 0
 1 0 0 0
 13 300 1 0 0
+E
+armor black pawn~
+   It's black, and it's been polished until it squeaks.  There's a number on
+the back, and it's his bed.
+~
 #3601
 armor white pawn~
 some White Pawn Armor~
@@ -14,6 +19,11 @@ A pile of white armor is here.~
 9 k 0 0 0 ad 0 0 0 0 0 0 0
 1 0 0 0
 13 300 1 0 0
+E
+armor white pawn~
+   It's white, and it's spotless.  It's got a pocket on the inside, for a
+sandwich.
+~
 #3602
 sword black pawn~
 a Black Pawn's Sword~
@@ -22,6 +32,11 @@ The sword of a Black Pawn lies here.~
 5 j 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
 10 100 1 0 0
+E
+sword black pawn~
+   It's short, and it's black.  'FOR THE CROWN', it says on it.  'If found,
+please TAKE.'
+~
 #3603
 sword white pawn~
 a White Pawn's Sword~
@@ -30,6 +45,11 @@ The sword of a White Pawn lies here.~
 5 k 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 3
 10 100 1 0 0
+E
+sword white pawn~
+   It's short, and it's white, and there isn't a scratch on it.  He was only
+ever told to stand there with it.
+~
 #3604
 armor black rook~
 some Black Rook Armor~
@@ -38,6 +58,11 @@ Some armor made from the remains of a black rook lies heaped on the floor.~
 9 aj 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
 50 170 5 0 0
+E
+armor black rook~
+   It's black stone, cut up to fit a person, and it still wants to go in
+straight lines.
+~
 A
 17 2
 A
@@ -50,6 +75,11 @@ Some armor made from the remains of a white rook lies heaped on the floor.~
 9 agk 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
 50 170 5 0 0
+E
+armor white rook~
+   It's white stone, cut up to fit a person.  There's a bit of geranium in
+the elbow.
+~
 A
 17 2
 A
@@ -62,6 +92,11 @@ The Lance of the Black Knight lies here, waiting to rust.~
 5 bgj 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 6
 18 100 3 0 0
+E
+lance black knight~
+   It's long, and it's black, and there's a line on it for each of his
+enemies.  There's one line.  It's a very big one.
+~
 A
 19 2
 A
@@ -74,6 +109,11 @@ The Lance of the White Knight lies here, waiting to rust.~
 5 bgk 0 0 0 an 0 0 0 0 0 0 0
 3 3 6 6
 18 100 3 0 0
+E
+lance white knight~
+   It's long, and it's white, and it's got two small black pawns painted on
+it.  He'd had them done the same evening, before the end.
+~
 A
 19 2
 A
@@ -86,6 +126,11 @@ The Black Bishop's Staff is lying here.~
 4 agj 0 0 0 ao 0 0 0 0 0 0 0
 20 5 5 36
 3 200 6 0 0
+E
+staff black bishop~
+   It's black, and it's got a bend at the top.  It leans over to the side,
+and so do you, when you hold it.
+~
 #3609
 staff white bishop~
 the Staff of the White Bishop~
@@ -94,6 +139,11 @@ The White Bishop's Staff is lying here.~
 4 agk 0 0 0 ao 0 0 0 0 0 0 0
 20 5 5 36
 3 200 6 0 0
+E
+staff white bishop~
+   It's white, and it leans.  There's a bit of candle wax on it, and it's
+from a wine cellar.
+~
 #3610
 crown black queen~
 the Crown of the Black Queen~
@@ -102,6 +152,11 @@ The Crown of the Black Queen lies here, looking neglected.~
 9 bgj 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
 4 300 5 0 0
+E
+crown black queen~
+   It's black, with points like a bad temper.  It's light.  She'd told them
+that she'd got to be able to RUN in it.
+~
 A
 3 1
 A
@@ -114,6 +169,11 @@ The Crown of the White Queen lies here, looking neglected.~
 9 bgk 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
 4 300 5 0 0
+E
+crown white queen~
+   It's white, and it shines like a morning.  It's never slipped, and it's
+never been anywhere.
+~
 A
 3 1
 A
@@ -126,6 +186,11 @@ The Sceptre of the Black King lies here, collecting dust.~
 8 bfgj 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 50 850 1 0 0
+E
+sceptre black king~
+   It's black, and it's heavy, and it's for pointing at people.  'You,
+there', says a small brass plate.
+~
 A
 1 1
 A
@@ -138,6 +203,11 @@ The Sceptre of the White King lies here, collecting dust.~
 8 bfgk 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 50 850 10 0 0
+E
+sceptre white king~
+   It's white, and there's a chip out of the end, from when he'd dropped it.
+It'd rolled two squares.  Everybody had heard it.
+~
 A
 1 1
 A
@@ -150,6 +220,11 @@ There is a sinister black key lying here.~
 18 cdfq 0 0 0 ao 0 0 0 0 0 0 0
 3614 0 0 0
 1 1000 300 0 0
+E
+key black treasury~
+   It's black, and it's got a small, cross face on the handle.  It's cold,
+and it's a bit ashamed of itself.
+~
 #3615
 key white treasury~
 the Key to the White Treasury~
@@ -158,6 +233,11 @@ There is a bright white key lying here.~
 18 cdfq 0 0 0 ao 0 0 0 0 0 0 0
 3615 0 0 0
 1 1000 300 0 0
+E
+key white treasury~
+   It's white, and it's bright, and it hums, very quietly, like something
+with a light behind it.
+~
 #3616
 coins gold black royal treasure~
 the Black Royal Treasure~
@@ -166,6 +246,11 @@ There are a LOT of coins here.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 10 1000 0 0 0
+E
+coins gold black royal treasure~
+   It's a LOT of coins, and they're in little heaps, with a name on each.
+'A7.' 'B7.' 'C7 (and C2).'
+~
 #3617
 coins gold white royal treasure~
 the White Royal Treasure~
@@ -174,4 +259,8 @@ There are a LOT of coins here.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 10 1000 0 0 0
+E
+coins gold white royal treasure~
+   It's a LOT of coins.  There's a speech on the top, to keep them down.
+~
 $~
