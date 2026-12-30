@@ -1047,6 +1047,8 @@ struct player_special_data_saved
   int      stat_points_used;    /**< Points from levels already put into ability scores */
   time_t   last_vanish;         /**< When a thief last vanished from a fight */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
+  zone_vnum *visited_zones;     /**< Every zone the player has been in */
+  int      num_visited_zones;   /**< Number of zones in visited_zones */
 };
 
 /** Specials needed only by PCs, not NPCs.  Space for this structure is

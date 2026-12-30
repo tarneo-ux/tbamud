@@ -19,6 +19,7 @@
 #include "spells.h"
 #include "house.h"
 #include "screen.h"
+#include "teleport.h"
 #include "constants.h"
 #include "oasis.h"
 #include "dg_scripts.h"
@@ -37,6 +38,7 @@
 #include "ban.h"
 #include "protocol.h" /* for ReportBugFlush */
 #include "screen.h"
+#include "teleport.h"
 
 /* local utility functions with file scope */
 static int perform_set(struct char_data *ch, struct char_data *vict, int mode, char *val_arg);
@@ -348,6 +350,9 @@ ACMD(do_teleport)
   char buf[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH];
   struct char_data *victim;
   room_rnum target;
+
+  if (use_teleporter(ch, argument))
+    return;
 
   two_arguments(argument, buf, buf2);
 

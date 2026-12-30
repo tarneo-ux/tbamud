@@ -665,8 +665,9 @@ areas 5-12  list areas in the level range 5 to 12
 
 Any areas that 'overlap' the specified range are shown in red.
 A zone that has been renamed shows its old name after its levels.
+A zone that you have been to is marked with a *.
 
-See Also: ZONES
+See Also: TELEPORTERS, ZONES
 #0
 ARMOR-SPELL
 
@@ -8337,7 +8338,7 @@ Level       : Mage level 21.
 You are transferred to a random place in the world.  It may not be a safe one!
 You cannot cast it on anyone else, or while fighting.
 
-See also: WORD-OF-RECALL
+See also: TELEPORTERS, WORD-OF-RECALL
 #0
 RECENT
 
@@ -11186,17 +11187,25 @@ Perhaps you meant @RHELP TRIGEDIT@n
 #51
 TELEPORTERS
 
-Usage: teleport <zone>
+Usage: teleport
+       teleport <place>
 
-The teleporter is used to transfer players between zones.  Accessible zones
-are listed under HELP ZONES by being CAPITALIZED.  For example to teleport to:
- 169 Gibberling CAVES                   -- Tanto                       3-10
-type: teleport caves
-   The teleporter may also be used to recall back to Midgaard at any time.
+The teleporter takes you to any zone you have already been to. The first time
+you walk into a zone, the teleporter remembers it for you, and it keeps
+remembering after you log out.
 
-Uncapitalized zones are linked through a capitalized zone.
+teleport         list the places you can go to, with their levels
+teleport rome    go to Rome
 
-See also: ZONES
+Some zones have no road leading to them. The teleporter takes anybody to those,
+even on a first visit, and lists them separately.
+
+You have to be holding, wearing or carrying the teleporter, and it doesn't work
+while you are fighting. There is one in the Reading Room, west of the temple in
+Midgaard. The teleporter can also take you back to Midgaard with 'recall', and
+from there to where you were with 'return'.
+
+See also: AREAS, ZONES
 #0
 TELNET CLIENTS ZMUD GMUD TINTIN MUSH PARSING TERMINALS CMUD MUDLET
  
@@ -14856,9 +14865,7 @@ rumble@*tbamud.com
  555 ULTIMA                             -- Casret                      1-30
  556 Ultima II                          -- Casret                      1-30
  
-Zone names CAPITALIZED are accessed by teleporter. i.e. "teleport sanctus"
-Uncapitalized zones are linked through a capitalized zone.
-Teleporter Trigger: 99
+Type "teleport" with a teleporter to see which zones it can take you to.
 
 The above world includes: (as of 2010):
    7181 mobiles           3674 prototypes
@@ -14871,7 +14878,7 @@ by TBA or see the help files on OBJ-LIMITS, MOB-LIMITS.
 
 Thanks to everyone who has donated their time and effort.
 
-See also: AREAS, STOCK, TELEPORTER
+See also: AREAS, STOCK, TELEPORTERS
 #0
 ZDELETE ZDELETES ZONE-DELETE DELETE-ZONE
 

@@ -324,7 +324,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "take"     , "ta"      , POS_RESTING , do_get      , 0, 0 },
   { "taste"    , "tas"     , POS_RESTING , do_eat      , 0, SCMD_TASTE },
   { "taunt"    , "tau"     , POS_RESTING , do_taunt    , 0, 0 },
-  { "teleport" , "tele"    , POS_DEAD    , do_teleport , LVL_BUILDER, 0 },
+  { "teleport" , "tele"    , POS_DEAD    , do_teleport , 0, 0 },
   { "tedit"    , "tedit"   , POS_DEAD    , do_tedit    , LVL_GOD, 0 },  /* XXX: Oasisify */
   { "thaw"     , "thaw"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_THAW },
   { "title"    , "title"   , POS_DEAD    , do_title    , 0, 0 },

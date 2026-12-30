@@ -1110,17 +1110,13 @@ A strange device labeled "teleporter" was left here.~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 10 0 0 0
-T 99
 T 176
 E
 teleporter~
-   This teleporter is used to transfer players between zones.  Accessible zones
-are listed under HELP ZONES by being CAPITALIZED.  For example to teleport to:
- 169 Gibberling CAVES                   -- Tanto                       3-10
-type: teleport caves
-   The teleporter may also be used to recall back to Midgaard at any time.
-
-Uncapitalized zones are linked through a capitalized zone.
+   It takes you to any zone you have already been to.  Type 'teleport' by itself
+to see the places it remembers, and 'teleport rome', for example, to go to one.
+It also reaches the zones that no road goes to, even if you have never been.
+   Type 'recall' to go back to Midgaard, and 'return' to come back again.
 ~
 #83
 slip paper tapcode code~

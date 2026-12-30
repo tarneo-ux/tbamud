@@ -3564,6 +3564,8 @@ void free_char(struct char_data *ch)
       free(ch->player_specials->poofout);
     if (ch->player_specials->saved.completed_quests)
       free(ch->player_specials->saved.completed_quests);
+    if (ch->player_specials->saved.visited_zones)
+      free(ch->player_specials->saved.visited_zones);
     if (GET_HOST(ch))
       free(GET_HOST(ch));
     if (IS_NPC(ch))
@@ -3848,6 +3850,8 @@ void init_char(struct char_data *ch)
 
   GET_NUM_QUESTS(ch) = 0;
   ch->player_specials->saved.completed_quests = NULL;
+  ch->player_specials->saved.num_visited_zones = 0;
+  ch->player_specials->saved.visited_zones = NULL;
   GET_QUEST(ch) = NOTHING;
 
   ch->player.time.birth = time(0);

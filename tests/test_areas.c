@@ -15,10 +15,19 @@
 #include "db.h"
 #include "screen.h"
 #include "act.h"
+#include "teleport.h"
 
 /* db.c is not linked. */
 struct zone_data *zone_table = NULL;
 zone_rnum top_of_zone_table = -1;
+
+/* teleport.c is not linked. */
+static zone_vnum visited_zone = NOWHERE;
+bool has_visited_zone(const struct char_data *ch, zone_vnum zone)
+{
+  (void)ch;
+  return visited_zone != NOWHERE && zone == visited_zone;
+}
 
 /* interpreter.c is not linked (avoiding cmd_info[] pulling unrelated do_*
  * handlers in under ASan). */
@@ -457,6 +466,24 @@ static void test_renamed_zone_shows_former_name(void)
   TEST_ASSERT_NULL(strstr(strstr(shown, "Dollhouse"), "(was"));
 }
 
+static void test_visited_zone_is_marked(void)
+{
+  add_zone("Hearthdown", 5, 19, TRUE);
+  add_zone("Dollhouse", 5, 10, TRUE);
+  zones[0].number = 277;
+  zones[1].number = 278;
+
+  run_areas("");
+  TEST_ASSERT_NULL(strchr(shown, '*'));
+
+  visited_zone = 278;
+  run_areas("");
+  visited_zone = NOWHERE;
+  TEST_ASSERT_NOT_NULL(strstr(shown, "(  1) "));
+  TEST_ASSERT_NOT_NULL(strstr(shown, "(  2)*"));
+  TEST_ASSERT_NOT_NULL(strstr(shown, "marked with a *"));
+}
+
 static void test_large_overlapping_area_list_includes_overlap_legend(void)
 {
   const char *after_footer;
@@ -521,6 +548,7 @@ int main(void)
   RUN_TEST(test_single_level_query);
   RUN_TEST(test_large_area_list_exceeds_max_string_length_without_truncation);
   RUN_TEST(test_renamed_zone_shows_former_name);
+  RUN_TEST(test_visited_zone_is_marked);
   RUN_TEST(test_large_overlapping_area_list_includes_overlap_legend);
   RUN_TEST(test_long_zone_name_exceeds_max_string_length_without_truncation);
   return UNITY_END();

@@ -26,6 +26,7 @@
 #include "dg_event.h"
 #include "fight.h"
 #include "protocol.h"
+#include "teleport.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -783,3 +784,14 @@ __attribute__((weak)) long char_script_id(struct char_data *ch) { (void)ch; retu
 __attribute__((weak)) int race_breath(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int breath_dice(int level) { (void)level; return 0; }
 __attribute__((weak)) int breath_wait(const struct char_data *ch) { (void)ch; return 0; }
+
+/* teleport.c */
+__attribute__((weak)) void visit_zone(struct char_data *ch) { (void)ch; }
+__attribute__((weak)) bool has_visited_zone(const struct char_data *ch, zone_vnum zone)
+{ (void)ch; (void)zone; return FALSE; }
+__attribute__((weak)) void save_visited_zones(FILE *fl, const struct char_data *ch)
+{ (void)fl; (void)ch; }
+__attribute__((weak)) void load_visited_zones(FILE *fl, struct char_data *ch)
+{ (void)fl; (void)ch; }
+__attribute__((weak)) bool use_teleporter(struct char_data *ch, char *argument)
+{ (void)ch; (void)argument; return FALSE; }
