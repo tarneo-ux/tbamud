@@ -1,1491 +1,2250 @@
 #2600
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-   A silver door can be seen to the north.
+The Hallway By The Silver Door~
+   This floor's colder.  The masters up here don't make parts.  They make
+sure that the parts do as they're told.  There's a silver door to the north,
+and the hallway leads east and west.
 ~
 26 72 0 0 0 0
 D0
+You see a silver door.
 ~
 door silver~
 1 -1 2601
 D1
+You see the top of the stairs.
 ~
 ~
 0 -1 2599
 D3
+The hallway goes on.
 ~
 ~
 0 -1 2604
+E
+door knocker~
+   The knocker's a hand.  It knocks before you do, and then it points at your
+feet, and you wipe them.
+~
 S
 #2601
-A Store Room~
-   You are in a large store room.  Raw materials are neatly bundled and
-piled here and here.  Many freshly cut staves rods and wands of different
-sizes are here.
-   You can see a silver door to the west.
+The Room Of Sticks~
+   It's a store room, and it's full of sticks.  There are staves, and rods,
+and wands, all cut, and none of them awake yet.  They lie in bundles, by
+size.  There's a silver door to the south, and another one to the west.
 ~
 26 72 0 0 0 0
 D2
+You see a silver door.
 ~
 door silver~
 1 -1 2600
 D3
+You see a silver door.
 ~
 door silver~
 1 -1 2602
+E
+bundles bundle wands rods staves sticks~
+   'OAK: does as it's told.  ASH: asks why.  WILLOW: cries.'  The willow ones
+have been given a blanket.
+~
 S
 #2602
-The Master Spellbinder's Chamber~
-   You are in the chambers of the Master Spellbinder.  Unlike other work
-shops of similar nature, this one is without furnishings or tools.  The
-spell binder obviously needs none for the working of his art.
-   A silver door can be seen to the west.
+The Master Spellbinder's Room~
+   There's nothing in here, no table, no tools and no chair.  The Master
+Spellbinder doesn't need any.  He ties the light to the lamps, with a knot
+that isn't made out of anything.  There's a silver door to the east, and one
+to the west.
 ~
 26 72 0 0 0 0
 D1
+You see a silver door.
 ~
 door silver~
 1 -1 2601
 D3
+You see a silver door, and it's got a lock.
 ~
 door silver~
 2 2524 2603
+E
+knot floor nothing~
+   You nearly trip over it.  There's half a knot in the middle of the room,
+and you can only see it if you're looking at something else.  'It doesn't try
+to get AWAY', somebody has scratched into the floor beside it.  'I'd feel
+better if it did.'
+~
 S
 #2603
-The Spellbinder's Cache~
-   You have discovered the cache of the Master Spellbinder.  There are
-three very large silver chased cabinets here, other than that, the room
-is bare.
-   A silver door can be seen to the south.
+The Spellbinder's Hiding Place~
+   This is the Spellbinder's hiding place, and he thinks that nobody knows
+about it.  There are some big silver cabinets here, and nothing else.
+There's a silver door to the east, and one to the south.
 ~
 26 72 0 0 0 0
 D1
+You see a silver door.
 ~
 door silver~
 2 2524 2602
 D2
+You see a silver door.
 ~
 door silver~
 2 2524 2605
+E
+list dust note wall~
+   'THINGS THAT I'VE TIED DOWN', it says on the wall.  'A storm.  Two storms.
+The Duke of somewhere.  The light: 213 times.'  Next to the last one, he's
+written, 'It HOLDS STILL for it.  Like a horse that wants to go to town.'
+~
 S
 #2604
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2600
-D3
-~
-~
-0 -1 2605
-S
-#2605
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-   A silver door can be seen to the north.
-~
-26 72 0 0 0 0
-D0
-~
-door silver~
-2 2524 2603
-D1
-~
-~
-0 -1 2604
-D3
-~
-~
-0 -1 2606
-S
-#2606
-A Bend In The Hallway~
-   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.
-   The hallway continues east and south.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2605
-D2
-~
-~
-0 -1 2607
-S
-#2607
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2606
-D2
-~
-~
-0 -1 2608
-S
-#2608
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-   A rusty old door can be seen to the west.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2607
-D2
-~
-~
-0 -1 2613
-D3
-~
-door rusty~
-1 -1 2609
-S
-#2609
-The Golem Master's Workshop~
-   You are in the golem master's workshop.  A few unfinished looking humanoid
-forms of different make are here, some moving, some not.  The animated forms
-lunge to attack you.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2610
-D1
-~
-door rusty~
-1 -1 2608
-D2
-~
-~
-0 -1 2611
-D5
-~
-trapdoor~
-1 -1 2612
-S
-#2610
-A Store Room~
-   You are in a small store room.  Large chunks of clay, stone, wood and
-many other raw materials are here.
-~
-26 72 0 0 0 0
-D2
-~
-~
-0 -1 2609
-S
-#2611
-The Golem Chamber~
-   You are in the golem chamber.  Golems made of every imaginable material
-are here, ranging in size from a hand-span to nearly the ceiling.  They all
-seem to be sleeping.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2609
-S
-#2612
-It Is Very Dark Here...~
-   It is very dark here...
-~
-26 73 0 0 0 0
-D4
-~
-trapdoor~
-1 -1 2609
-D5
-~
-vent~
-1 -1 2581
-S
-#2613
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2608
-D2
-~
-~
-0 -1 2614
-S
-#2614
-A Bend In The Hallway~
-   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.
-   The hallway continues north and east from here.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2613
-D1
-~
-~
-0 -1 2615
-S
-#2615
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2616
-D3
-~
-~
-0 -1 2614
-S
-#2616
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-   An emerald door can be seen to the south.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2619
-D2
-~
-door emerald~
-1 -1 2617
-D3
-~
-~
-0 -1 2615
-S
-#2617
-The Illusion Master's Chamber~
-   You are in the chamber of the Master of Illusions.  The walls here
-are ever changing in color and texture, as if they were reforming before
-your very eyes.  Many splendorous treasures lie all around in heaps and
-piles, or at least they seem to be treasures...
-~
-26 72 0 0 0 0
-D0
-~
-door emerald~
-1 -1 2616
-D3
-~
-~
-0 -1 2618
-S
-#2618
-A Bedroom~
-   You are in the bedroom of the Master of Illusions.  Strange looking
-items and artifacts float here and there in the air.  The ripples of
-strong magic can be felt everywhere.
-   The room seems much larger than it looks...
-~
-26 72 0 0 0 0
-D0
-The room stretches off to the north.
-~
-~
-0 -1 2618
-D1
-~
-~
-0 -1 2617
-D2
-The room stretches off to the south.
-~
-~
-0 -1 2618
-D3
-The room stretches off to the west.
-~
-~
-0 -1 2618
-S
-#2619
-A Hallway~
-   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.
-   A glass door can be seen to the south.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2621
-D2
-~
-door glass~
-1 -1 2620
-D3
-~
-~
-0 -1 2616
-S
-#2620
-The Meditation Chamber~
-   You are in a meditation chamber.  It is very silent here, in fact
-you can not even hear your own footsteps.
-   You feel very peaceful.
-~
-26 92 0 0 0 0
-D0
-~
-door glass~
-1 -1 2619
-S
-#2621
-A Bend In The Hallway~
-   You are at a bend in the long hallway.  The walls emit a faint
-magical glow which provides enough light to see by.
-   The hallway continues north and west from here.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2622
-D3
-~
-~
-0 -1 2619
-S
-#2622
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-   A blackened door can be seen to the east.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2626
-D1
-~
-door black~
-1 -1 2623
-D2
-~
-~
-0 -1 2621
-S
-#2623
-A Dark Room~
-   You are in a large dark room.  The air here seems quite stale, and a
-sense of extreme dread comes over you.  The stench of rotten flesh seems
-to be wafting in from the open doorway to the north.
-~
-26 73 0 0 0 0
-D0
-~
-~
-0 -1 2624
-D3
-~
-door black~
-1 -1 2622
-S
-#2624
-A Dark Room~
-   You are in a large dark room.  The stench here makes you gag and retch.
-There are body parts and half rotted corpses strewn about with complete
-abandon.  Several operating tables with still forms that resemble nothing
-you have ever seen alive are here.
-   Tortured screams can be heard from the north.
-~
-26 73 0 0 0 0
-D0
-Gazing northwards, you are filled with deep dread.
-~
-~
-0 -1 2625
-D2
-~
-~
-0 -1 2623
-S
-#2625
-The Necromancer's Lair~
-   You are in the lair of the evil Necromancer.  Undead minions of all
-types, human and otherwise stand here waiting to do their master's bidding.
-Some glowing arcane sigils have been etched into walls and floor, no doubt
-to protect the evil master from his own ungodly creations.
-~
-26 73 0 0 0 0
-D2
-~
-~
-0 -1 2624
-S
-#2626
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2627
-D2
-~
-~
-0 -1 2622
-S
-#2627
-A Hallway~
-   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2628
-D2
-~
-~
-0 -1 2626
-S
-#2628
-The End Of The Hallway~
-   You are at the end of a long hallway.  The walls here glow with a faint
-magical energy which provides plenty of light.
-   Stairs lead up to the next level here and the hallway continues south.
-~
-26 72 0 0 0 0
-D2
-~
-~
-0 -1 2627
-D4
-~
-~
-0 -1 2629
-S
-#2629
-A Corridor~
-   You are at the east end of a long corridor.  Obsidian walls
-engraved with ancient runes of power stretch out before you.
-Magical energies seem to crackle with power all around and
-whisper in tongues long forgotten, almost as if the corridor
-itself were alive.
-~
-26 72 0 0 0 0
-D3
-~
-~
-0 -1 2630
-D5
-~
-~
-0 -1 2628
-S
-#2630
-A Corridor~
-   You are in a long corridor.  Obsidian walls engraved with ancient runes
-of power stretch out before you.  Magical energies seem to crackle with
-power all around and whisper in tongues long forgotten, almost as if the
-corridor itself were alive.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2629
-D3
-~
-~
-0 -1 2631
-S
-#2631
-A Bend In The Corridor~
-   You are at a bend in the long corridor.  Obsidian walls engraved with
-ancient runes of power stretch out before you.  Magical energies seem to
-crackle with power all around and whisper in tongues long forgotten, almost
-as if the corridor itself were alive.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2630
-D2
-~
-~
-0 -1 2632
-S
-#2632
-A Corridor~
-   You are in a long corridor leading north and south.  Obsidian walls
-engraved with ancient runes of power stretch out before you.  Magical
-energies seem to crackle with power all around and whisper in tongues
-long forgotten, almost as if the corridor itself were alive.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2631
-D2
-~
-~
-0 -1 2633
-S
-#2633
-An Intersection~
-   You are at an intersection in the corridor.  The obsidian walled halls
-lead off in every direction from here, pulsing with the power of their
-ancient runes.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2632
-D1
-~
-~
-0 -1 2634
-D2
-~
-~
-0 -1 2646
-D3
-~
-~
-0 -1 2636
-S
-#2634
-A Corridor~
-   You are at the end of a long corridor.  Obsidian walls engraved with
-ancient runes of power stretch out before you.  A darkened door is to the
-east.  Tendrils of mist cling to the floor here, they seem to be seeping
-from under the door.
-~
-26 72 0 0 0 0
-D1
-~
-door black~
-1 -1 2635
-D3
-~
-~
-0 -1 2633
-S
-#2635
-The Scrying Chamber~
-   You are in the scrying chamber of the high tower of sorcerery.  It is
-here that arcane rituals are performed to enable those of the art to look
-in upon denizens throughout the world and spy out their darkest secrets.
-A huge black cauldron is in the center of the room, bubbling and gurgling,
-it pours forth a constant stream of smokey fog into the air about you.  Here
-and there on stands of different sizes are crystal balls and oddly shaped
-mirrors.
-~
-26 73 0 0 0 0
-D3
-~
-door black~
-1 -1 2634
-S
-#2636
-A Corridor~
-   You have reached an end in the long corridor.  Obsidian walls engraved
-with ancient runes of power stretch out before you.  The sound of snoring
-can barely be heard through the door to the west.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2633
-D3
-~
-door wooden~
-1 -1 2637
-S
-#2637
-The Entrance To The Library~
-   You are in the entrance to the great library of magic.  A giant desk is
-here, covered with books parchments and scrolls.  Long shelves loaded with
-row upon row of books stretch out in every direction as far as the eye can
-see.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2639
-D1
-~
-door wooden~
-1 -1 2636
-D2
-All you can see are books.
-~
-~
-0 -1 2640
-D3
-All you can see are books.
-~
-~
-0 -1 2638
-S
-#2638
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2641
-D1
-All you can see are books.
-~
-~
-0 -1 2637
-D2
-All you can see are books.
-~
-~
-0 -1 2642
-D3
-All you can see are books.
-~
-~
-0 -1 2643
-S
-#2639
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2640
-D1
-All you can see are books.
-~
-~
-0 -1 2642
-D2
-All you can see are books.
-~
-~
-0 -1 2637
-D3
-All you can see are books.
-~
-~
-0 -1 2641
-S
-#2640
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2637
-D1
-All you can see are books.
-~
-~
-0 -1 2641
-D2
-All you can see are books.
-~
-~
-0 -1 2639
-D3
-All you can see are books.
-~
-~
-0 -1 2642
-S
-#2641
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2642
-D1
-All you can see are books.
-~
-~
-0 -1 2639
-D2
-All you can see are books.
-~
-~
-0 -1 2638
-D3
-All you can see are books.
-~
-~
-0 -1 2640
-S
-#2642
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D0
-All you can see are books.
-~
-~
-0 -1 2638
-D1
-All you can see are books.
-~
-~
-0 -1 2640
-D2
-All you can see are books.
-~
-~
-0 -1 2641
-D3
-All you can see are books.
-~
-~
-0 -1 2639
-S
-#2643
-In The Library~
-   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here.
-~
-26 72 0 0 0 0
-D1
-All you can see are books.
-~
-~
-0 -1 2638
-D3
-You see a small gap between some shelves.
-~
-~
-0 -1 2644
-S
-#2644
-Between The Shelves~
-   You are in the great library of magic.  The shelves seem uncomfortably
-close here, you can barely maneuver between them.  The musty smell is still
-strong, and the elusive books still hover just out of reach.
-   A faint flicker of light can barely be made out to the north.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2645
-D1
-~
-~
-0 -1 2643
-S
-#2645
-The Reading Room~
-   You are in a small room completely devoid of furnishings.  The only thing
-here is an enormous tome, lying face open on the floor.  The great book looks
-both heavy and ancient.  Its jewel encrusted bindings are well worn as the
-bark of a tree.  Spidery writings seem to crawls across the pages, totally
-incomprehensible to your mortal eye.  Something seems to be wedged between
-the pages.
-~
-26 72 0 0 0 0
-D2
-~
-~
-0 -1 2644
-S
-#2646
-A Corridor~
-   You are in a long corridor leading north and south.  Obsidian walls
-engraved with ancient runes of power stretch out before you.  Magical
-energies seem to crackle with power all around and whisper in tongues
-long forgotten, almost as if the corridor itself were alive.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2633
-D2
-~
-~
-0 -1 2647
-S
-#2647
-The End Of The Corridor~
-   You are at the end of a long corridor.  The obsidian walls come to an
-abrupt halt at the edge of a golden archway here.  The hum of power is so
-strong it nearly numbs your body.
-   The archway lies before you, glowing and pulsing with energy.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2646
-D2
-~
-~
-0 -1 2648
-S
-#2648
-The Arched Entrance~
-   You feel a slight tingle as you pass through the archway, as if the living
-magical energies here had infused your body, found it wanting and left.  The
-intense glow from the arch above you is almost blinding.  Through the light
-you can barely make out a stairway leading up.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2647
-D4
-~
-~
-0 -1 2649
-S
-#2649
-The Landing~
-   You are on a small landing in the middle of a long stairway leading up.
-Your senses seem dulled here, no sound or smell can be detected at all, and
-the only thing you can see in any direction is endless stairway.
-~
-26 72 0 0 0 0
-D4
-~
-~
-0 -1 2650
-D5
-~
-~
-0 -1 2648
-S
-#2650
-An Intersection~
-   You are at an intersection of several hallways.  You feel as if strange
-mystical forces are pushing and pulling at each other from all around you.
-The sensation of being trapped, in the middle is almost tangible in the air
-here.
-   A gray tiled hallway leads south, black tiled east, white tiled west,
-and a multi-colored hallway swirling with patterns that remain just barely
-unrecognizable is to the north.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2673
-D1
-~
-~
-0 -1 2658
-D2
-~
-~
-0 -1 2651
-D3
-~
-~
-0 -1 2665
-D5
-~
-~
-0 -1 2649
-S
-#2651
-A Gray Tiled Hallway~
-   You are in a gray tiled hallway leading north and south.  Dim balls
-of energy float here and there shedding a warm light, and showing the
-way.  A feeling of peace and balance comes over you.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2650
-D2
-~
-~
-0 -1 2652
-S
-#2652
-A Gray Tiled Hallway~
-   You are in a gray tiled hallway leading north and south.  Dim balls
-of energy float here and there shedding a warm light, and showing the
-way.  A feeling of peace and balance comes over you.
-   Large, gray metal double doors can be seen to the south.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2651
-D2
-~
-door gray~
-1 -1 2653
-S
-#2653
-The Antechamber~
-   You are in the antechamber of the Master Magician of the Gray Light.
-A feeling of strong magic floats in the air about you, almost as if you
-could taste the power held within these walls.
-   Once your eyes adjust to the semi-light, you can make out a larger
-room to the south.
-~
-26 72 0 0 0 0
-D0
-~
-door gray~
-1 -1 2652
-D2
-~
-~
-0 -1 2654
-S
-#2654
-The Main Chamber~
-   A feeling of tranquility comes over you as you enter the main chamber
-of Neutrality.  Some artifacts are hung on the walls here, or set on stands.
-The room in general looks both comfortable and official.  Probably where the
-Master of Neutrality holds audience.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2653
-D1
-~
-~
-0 -1 2656
-D2
-~
-~
-0 -1 2657
-D3
-~
-~
-0 -1 2655
-S
-#2655
-The Study~
-   You are in a large study.  Shelves filled with many books or arcane
-knowledge are on every wall.  A large oaken desk is in the center, with
-many parchments and scrolls on it.  The most notable thing in the room is
-a small set of scales, which floats about eye level.  In perfect balance,
-the scales are no doubt a sign of the Master's neutrality.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2654
-S
-#2656
-A Closet~
-   You are in a small closet.  It is filled with many cloaks, and some
-other apparel.
-~
-26 73 0 0 0 0
-D3
-~
-~
-0 -1 2654
-S
-#2657
-A Bedroom~
-   You are in the bedroom of the Master Magician of Neutrality.
-Curtained windows can be seen on the south wall.  A large
-comfortable looking bed takes up most of the room.
-~
-26 72 0 0 0 0
-D0
-~
-~
-0 -1 2654
-S
-#2658
-A Dark Hallway~
-   You are in a long dark hallway leading east and west.  Not much can
-be seen in the unnatural darkness here, but you get a deep sense of dread
-the further you go.
-~
-26 73 0 0 0 0
-D1
-~
-~
-0 -1 2659
-D3
-~
-~
-0 -1 2650
-S
-#2659
-A Dark Hallway~
-   You are in a long dark hallway leading east and west.  Not much can
-be seen in the unnatural darkness here, but you get a deep sense of dread
-the further you go.
-~
-26 73 0 0 0 0
-D1
-~
-~
-0 -1 2660
-D3
-~
-~
-0 -1 2658
-S
-#2660
-The End Of The Hallway~
-   You are at the end of a long dark hallway.  The darkness here is almost
-tangible in its thickness.  A deep sense of fear and loathing comes over
-you.
-   A pair of obsidian doors can be seen to the east.
-~
-26 73 0 0 0 0
-D1
-~
-door obsidian~
-1 -1 2661
-D3
-~
-~
-0 -1 2659
-S
-#2661
-The Chamber Of Darkness~
-   You are in a vast chamber.  The walls fade into darkness, leaving you
-with a very vague idea of the actual size of the room.  Swirling here and
-there in the dark, are patches of pure black which seem to suck in your
-light and leave it that much darker here.
-~
-26 73 0 0 0 0
-D0
-~
-~
-0 -1 2662
-D1
-~
-~
-0 -1 2664
-D2
-~
-~
-0 -1 2663
-D3
-~
-door obsidian~
-1 -1 2660
-S
-#2662
-It Is Very Dark Here...~
-   It is very dark here...
-~
-26 73 0 0 0 0
-D2
-~
-~
-0 -1 2661
-S
-#2663
-A Torture Chamber~
-   You are in an ill lit chamber.  Instruments of torture hang from a rack
-on the wall, they seem to quiver with anticipation of a victim as if they
-had a mind of their own.  An operating table is here, though it is bare.
-   An extreme feeling of evil permeates the entire area.
-~
-26 73 0 0 0 0
-D0
-~
-~
-0 -1 2661
-S
-#2664
-The Inner Chamber~
-   You are in a small dark chamber.  Upon the walls are glowing sigils of
-dark power, scrawled and traced in an evil language no longer known to most
-of this plane of existence.  There is an obsidian altar here which seems to
-glow, but does not shed any light, in fact it seems to be taking light in.
-~
-26 73 0 0 0 0
-D3
-~
-~
-0 -1 2661
-S
-#2665
-A Bright Hallway~
-   You are in a long well lit hallway leading east and west.  The walls
-here are a milky white color, and glow with a warm luminescence, as does
-the floor.  A feeling of goodness permeates the area, and you feel unworthy
-to tread upon these sacred floors.
-~
-26 72 0 0 0 0
-D1
-~
-~
-0 -1 2650
-D3
-~
-~
-0 -1 2666
-S
-#2666
-A Bright Hallway~
-   You are in a long well lit hallway leading east and west.  The walls
-here are a milky white color, and glow with a warm luminescence, as does
-the floor.  A feeling of goodness permeates the area, and you feel unworthy
-to tread upon these sacred floors.
-   A huge set of double doors in finely worked ivory can be seen to the
+The Hallway With The Bench~
+   There's a bench along the wall here, for people who've come to see a
+master.  One of them has been waiting for a while, and he's a skeleton, and
+he looks up.  He looks down again.  It isn't you.  The hallway leads east and
 west.
 ~
 26 72 0 0 0 0
 D1
+The hallway goes on.
+~
+~
+0 -1 2600
+D3
+The hallway goes on.
+~
+~
+0 -1 2605
+E
+bench skeleton ticket~
+   He's got a ticket.  'Number 9. The NECROMANCER will see you shortly.'  He
+only wants to be told that he can go home.
+~
+S
+#2605
+The Hallway By The Hiding Place~
+   There's a silver door to the north, and there's a lot of tape across it.
+'NOT A HIDING PLACE', says the tape.  The hallway leads east and west.
+~
+26 72 0 0 0 0
+D0
+You see a silver door, and some tape.
+~
+door silver~
+2 2524 2603
+D1
+The hallway goes on.
+~
+~
+0 -1 2604
+D3
+The hallway turns a corner.
+~
+~
+0 -1 2606
+E
+tape door~
+   He'd done that himself.  He's a great man with knots, and that's as far as
+it goes.
+~
+S
+#2606
+The Corner With The Mirror~
+   The hallway turns a corner here.  There's a mirror on the wall, at the
+height of your face, and you give your hair a push.  Your reflection gives it
+a better one.  The hallway leads east and south.
+~
+26 72 0 0 0 0
+D1
+The hallway goes on.
+~
+~
+0 -1 2605
+D2
+The hallway goes on.
+~
+~
+0 -1 2607
+E
+mirror reflection face~
+   Somebody's stood behind you, in there, and she's got no face, and she's
+writing something down.  You turn around.  There's only the wall.
+~
+S
+#2607
+The Hallway With The Heavy Footprints~
+   There are footprints in the floor here, and not on it.  They're square,
+and a foot long, and an inch deep.  Something heavy has gone for a walk.  The
+hallway leads north and south.
+~
+26 72 0 0 0 0
+D0
+The hallway turns a corner.
+~
+~
+0 -1 2606
+D2
+The hallway goes on.
+~
+~
+0 -1 2608
+E
+footprints prints floor~
+   They go up to a small vase, and around it, on tiptoe, and on.  You feel a
+bit better about it, whatever it is.
+~
+S
+#2608
+The Hallway By The Rusty Door~
+   There's a rusty old door to the west, and somebody's chiseling behind it,
+and saying 'Stand STILL'. The hallway leads north and south.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.
+~
+~
+0 -1 2607
+D2
+The hallway goes on.
+~
+~
+0 -1 2613
+D3
+You see a rusty old door.
+~
+door rusty~
+1 -1 2609
+E
+door rust sign~
+   'GOLEMS', says the sign.  'If one has followed you home, please return it.
+DON'T name it.'
+~
+S
+#2609
+The Golem Maker's Workshop~
+   This is the Golem Maker's workshop.  Bodies stand about, in clay, and
+stone, and patchwork, and some of them have still got to be given a head.
+Some of them haven't, and you've just been seen.  There's a store room to the
+north, the door is to the east, the golem chamber is to the south, and
+there's a trapdoor going down.
+~
+26 72 0 0 0 0
+D0
+You see a store room.
+~
+~
+0 -1 2610
+D1
+You see a rusty old door.
+~
+door rusty~
+1 -1 2608
+D2
+You see a lot of golems.  They're asleep.  You think.
+~
+~
+0 -1 2611
+D5
+You see a trapdoor.  There's warm air coming up around the edges.
+~
+trapdoor~
+1 -1 2612
+E
+bodies body heads head golems~
+   There's a shelf of heads, and they've all been given a kind look.  He
+takes trouble with that.  'They've got to carry things to people', says a
+note.  'They can't HELP what's in the box.'
+~
+E
+drawing plan wall~
+   It's a drawing of a golem with a box in his arms.  'Walks to anywhere.
+Doesn't get tired.  Doesn't ask.'  The last word's been crossed out, and then
+it's been written in again, and then it's been crossed out.  'Number 7
+ASKED', it says underneath.
+~
+S
+#2610
+What Golems Are Made Of~
+   It's a store room, with what golems are made of: clay, and stone, and
+wood, and a big bag of rags.  The workshop is to the south.
+~
+26 72 0 0 0 0
+D2
+You see a workshop.
+~
+~
+0 -1 2609
+E
+clay stone wood rags bag~
+   Somebody has made a very small golem out of the bits that were left over,
+and he's as long as your thumb.  He's trying to lift the bag.  He's got it up
+by one corner, and he's very proud.
+~
+S
+#2611
+Where The Golems Sleep~
+   Golems stand here in rows, big and small, and made out of everything that
+there is.  They're all asleep on their feet, and one of them's got a flower
+behind his ear.  The workshop is to the north.
+~
+26 72 0 0 0 0
+D0
+You see a workshop.
+~
+~
+0 -1 2609
+E
+golems golem rows flower~
+   There's a gap in the row, with a number on the floor.  It's '7'. The
+others have left the space open for him.  He'd gone out with a box, one day,
+and he'd turned around at the gate, and brought it back.  They've made a
+pillar out of him, somewhere downstairs.
+~
+S
+#2612
+In The Chimney~
+   It's very dark in here, and it's hot, and you're standing in a chimney.
+There's a trapdoor up above, and a vent down below.  You've had better ideas.
+~
+26 73 0 0 0 0
+D4
+You see the edges of a trapdoor.
+~
+trapdoor~
+1 -1 2609
+D5
+You see a red glow, and the bars of a vent.
+~
+vent~
+1 -1 2581
+E
+wall walls soot~
+   You can feel some letters in the soot, with your fingers.  'I THOUGHT SO,
+TOO.'
+~
+S
+#2613
+The Hallway With The Musical Buckets~
+   There's a line of buckets along the wall here, and a drip into each of
+them, and they're all playing the same song.  It's a big tower, and there's a
+cloud on it.  The hallway leads north and south.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.
+~
+~
+0 -1 2608
+D2
+The hallway turns a corner.
+~
+~
+0 -1 2614
+E
+buckets bucket drip song~
+   You know this one.  It goes on for a bit too long at the end.  You wait
+for the last note, and it doesn't come, and it's going to bother you all day.
+~
+S
+#2614
+The Corner With The Daisies~
+   The hallway turns a corner here.  A small table stands in it, with a vase,
+and the flowers in it are fresh, and there's a card beside them that says
+'PICKED IN THE SPRING, two years ago'. The hallway leads north and east.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.
+~
+~
+0 -1 2613
+D1
+The hallway goes on.
+~
+~
+0 -1 2615
+E
+flowers flower vase card~
+   They're daisies.  You try to pull off a petal, for luck, and it won't
+come.  You'll never know if she loves you.
+~
+S
+#2615
+The Hallway With No Doors~
+   You see a door, and it isn't there.  You see another one, and it's a
+painting of a door.  The third one is a wall that would like to be a door.
+The hallway leads east and west.
+~
+26 72 0 0 0 0
+D1
+The hallway goes on.  Probably.
+~
+~
+0 -1 2616
+D3
+The hallway turns a corner.
+~
+~
+0 -1 2614
+E
+door doors painting wall~
+   'GOOD, aren't they?'  says a small sign.  You touch it.  There's no sign.
+~
+S
+#2616
+The Hallway By The Green Door~
+   There's a green door to the south, and it's made out of an emerald, or
+else it says that it is.  The hallway leads east and west.
+~
+26 72 0 0 0 0
+D1
+The hallway goes on.
+~
+~
+0 -1 2619
+D2
+You see an emerald door.  You see that it's wood, if you look at it sideways.
+~
+door emerald~
+1 -1 2617
+D3
+The hallway goes on.  It's got no doors in it, and it's proud of that.
+~
+~
+0 -1 2615
+E
+door emerald~
+   'THE MASTER OF ILLUSIONS. Please don't believe the dragon.  He gets so
+EXCITED.'
+~
+S
+#2617
+The Master Of Illusions' Room~
+   The walls change color as you look at them, and there are heaps of gold on
+the floor, and jewels, and crowns.  You put your foot down on a crown, and
+there's a sock under it.  The green door is to the north, and a bedroom is to
+the west.
+~
+26 72 0 0 0 0
+D0
+You see an emerald door.
+~
+door emerald~
+1 -1 2616
+D3
+You see a bedroom.  It looks small.
+~
+~
+0 -1 2618
+E
+treasure treasures gold jewels crown heaps sock~
+   It's all socks.  He'd rather that you didn't tell anybody.
+~
+E
+walls wall colors~
+   Behind the colors, there's a plain wall, with a plain piece of paper on
+it.  'They asked me to do the SHADOWS', it says.  'The people will notice
+that the lamp doesn't cast any.  I said, don't you think that they SHOULD?'
+He hasn't sent it.
+~
+S
+#2618
+A Bedroom That Goes On~
+   It's a small bedroom, and it goes on for ever.  There's a bed, and a small
+table, and next to that there's the same bed.  It goes on like that to the
+north, and to the south, and to the west.  The only way out is to the east.
+~
+26 72 0 0 0 0
+D0
+The room goes on, off to the north.
+~
+~
+0 -1 2618
+D1
+You see a room full of gold.  You see a room full of socks.
+~
+~
+0 -1 2617
+D2
+The room goes on, off to the south.
+~
+~
+0 -1 2618
+D3
+The room goes on, off to the west.
+~
+~
+0 -1 2618
+E
+bed beds table~
+   You look under the bed, and you see somebody a long way off, who's looking
+under a bed.  You wave with your foot.
+~
+E
+picture frame~
+   There's a small picture on the table.  It's his wife.  It's the only thing
+in here that's real, and he's put it where he can't walk through it.
+~
+S
+#2619
+The Hallway By The Silent Room~
+   There's a glass door to the south, and you can't hear a thing behind it.
+You can't hear this side of it either, if you stand too close.  The hallway
+leads east and west.
+~
+26 72 0 0 0 0
+D1
+The hallway turns a corner.
+~
+~
+0 -1 2621
+D2
+You see a glass door, and some cushions.
+~
+door glass~
+1 -1 2620
+D3
+The hallway goes on.
+~
+~
+0 -1 2616
+E
+door glass sign~
+   'PLEASE BE QUIET', it says.  'You WILL be.'
+~
+S
+#2620
+The Silent Room~
+   You can't hear anything in here, not your boots, and not your heart.  You
+put your hand on your chest, to be sure.  It's there, and it's taking its
+time.  You feel very peaceful.  The glass door is to the north.
+~
+26 92 0 0 0 0
+D0
+You see a glass door.
+~
+door glass~
+1 -1 2619
+E
+cushions cushion floor~
+   One of the cushions has got a hollow in it, with white hairs on it.  The
+next one has got a hollow with gray hairs, and the third one's got a hollow
+with black hairs.  They sit here together, on Sundays, all three of them, and
+none of them can hear what the others are saying.  It's what's kept the
+peace.
+~
+S
+#2621
+The Corner With The Lavender~
+   The hallway turns a corner here.  Somebody has put down a line of small
+lavender bags along the floor, and you wonder what for.  Then the wind turns.
+The hallway leads north and west.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.  You'd breathe through your mouth, if you were you.
+~
+~
+0 -1 2622
+D3
+The hallway goes on.
+~
+~
+0 -1 2619
+E
+bags bag lavender~
+   'WITH LOVE FROM THE REST OF US', says a label, 'to the Necromancer.
+PLEASE.'
+~
+S
+#2622
+The Hallway By The Black Door~
+   There's a black door to the east, and there's a doormat in front of it.
+It's somebody.  The hallway leads north and south.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.
+~
+~
+0 -1 2626
+D1
+You see a blackened door, and you smell it.
+~
+door black~
+1 -1 2623
+D2
+The hallway turns a corner.
+~
+~
+0 -1 2621
+E
+doormat mat door~
+   'Don't mind me', it says.  'It's only till I find something.'
+~
+S
+#2623
+The Cloakroom Of The Dead~
+   It's dark in here, and there are hats, dozens of them, on pegs.  It takes
+you a moment to see that this is a cloakroom, and that nobody's come back for
+their coats.  It smells much worse to the north.  The black door is to the
+west.
+~
+26 73 0 0 0 0
+D0
+You see a dark room.  There are tables in it.
+~
+~
+0 -1 2624
+D3
+You see a blackened door.
+~
+door black~
+1 -1 2622
+E
+hats hat pegs coats coat~
+   There's a name in each of them.  They're working clothes, mostly, of
+people who'd died in the ordinary way, and had been asked to come in for a
+day or two.
+~
+E
+clock book sign~
+   'WORKING HOURS FOR THE DEAD', it says by the door.  'Nine to six.  Then
+you may LIE DOWN.' The second line's been crossed out, about two years ago.
+'They CAN'T', somebody has written.  'They've tried.  They keep on coming in
+to ask me WHY.'
+~
+S
+#2624
+The Room With The Sheets~
+   There are tables here, with sheets on them, and what's under the sheets is
+in more than one piece, and it isn't always the same person.  One of the
+hands is playing cards with another one.  You can hear moaning to the north.
+The cloakroom is to the south.
+~
+26 73 0 0 0 0
+D0
+You see a red light, and shapes in front of it.  You'd really rather not.
+~
+~
+0 -1 2625
+D2
+You see hats.
+~
+~
+0 -1 2623
+E
+tables table sheets sheet hands~
+   You lift a sheet.  'Do you MIND', says a head.  You put it back.
+~
+E
+jar tray hook tools~
+   He used to be tidy.  There's a tray for each of them, with a ribbon, and a
+name, and 'TO GO BACK TO: his wife, Number 4, Elm Lane'. They were loans.  He
+always gave them back.
+~
+S
+#2625
+The Necromancer's Lair~
+   This is the Necromancer's lair, and it's just as bad as you'd thought,
+with skeletons, and red candles, and a giant who's been dead for ever so
+long.  They're all standing in a queue.  It goes around the room twice.  The
+way out is to the south.
+~
+26 73 0 0 0 0
+D2
+You see tables, and sheets, and you hold your breath.
+~
+~
+0 -1 2624
+E
+queue skeletons skeleton giant~
+   They don't want to hurt you.  They want to lie down, and he's told them
+that they can't, and somebody's got to be hit for it.
+~
+E
+sigils circle floor walls~
+   There's a big circle cut into the floor.  'TO LET THEM GO', it says around
+the edge, in his best writing.  It's got more footprints in it than any other
+place in the room.  It hasn't worked for two years.  He tries it every night.
+~
+E
+petition letter paper papers~
+   It's to the Grand Mistress.  'I raise the dead, Madam, and I've never been
+a NICE man, but I've always put them BACK.' It's got his name under it, and
+three hundred crosses.
+~
+S
+#2626
+The Hallway Of The Mouse~
+   There's a line of doors painted on the wall here, all very small, and a
+mouse comes out of one of them, and it isn't painted.  It looks at you, and
+wipes its feet, and goes into the next one.  The hallway leads north and
+south.
+~
+26 72 0 0 0 0
+D0
+The hallway goes on.
+~
+~
+0 -1 2627
+D2
+The hallway goes on.  You smell lavender.
+~
+~
+0 -1 2622
+E
+doors door mouse~
+   There's a tiny brass plate on each.  'CHEESE.' 'READING.' 'BELLA.' 'IN
+CASE OF CAT.'
+~
+S
+#2627
+The Hallway That Has Been Counted~
+   Somebody has counted the steps along this hallway, and has written them on
+the floor.  It starts with 1, and you follow it, and it gets to 88, and it's
+a long hallway for that, and then it starts with 87. The hallway leads north
+and south.
+~
+26 72 0 0 0 0
+D0
+You see the end of the hallway.
+~
+~
+0 -1 2628
+D2
+The hallway goes on.
+~
+~
+0 -1 2626
+E
+numbers steps floor writing~
+   It's a small, gray, careful hand, and you've seen it down in the coal.
+'It used to be 90', it says at the end.
+~
+S
+#2628
+The End Of The Counted Hallway~
+   The hallway ends here, and the paint ends, and there's a black stone stair
+that goes up, and it's much older than the rest of the tower.  The hallway
+leads south.
+~
+26 72 0 0 0 0
+D2
+The hallway goes on.
+~
+~
+0 -1 2627
+D4
+You see black stone, and something's whispering.
+~
+~
+0 -1 2629
+E
+stair stairs stone sign~
+   'YOU MAY TURN BACK HERE', says the sign.  'Most people are GLAD that they
+did.'  There's a place under it where you can sign, and there are a lot of
+names.
+~
+S
+#2629
+The Whispering Corridor~
+   The walls are black glass up here, and there are runes cut into them, and
+they whisper.  You can't make out the words.  It's like people talking about
+you at a party.  The corridor leads west, and a stair goes down.
+~
+26 72 0 0 0 0
+D3
+The corridor goes on, and whispers.
+~
+~
+0 -1 2630
+D5
+You see the stair.
+~
+~
+0 -1 2628
+E
+walls wall runes whisper whispers~
+   You put your ear to it.  'He's put his EAR on it', it whispers.
+~
+S
+#2630
+The Corridor With The Joke~
+   It's the oldest part of the tower.  It was here before the mages, and
+they'd only built the rest around it.  The runes on the walls have got a joke
+in them, and they've been laughing at it for a thousand years.  The corridor
+leads east and west.
+~
+26 72 0 0 0 0
+D1
+The corridor goes on.
+~
+~
+0 -1 2629
+D3
+The corridor turns a corner.
+~
+~
+0 -1 2631
+E
+walls wall runes joke~
+   You can read this one, just about.  'Three wizards go up a tower.'  That's
+all.  They think that it's wonderful.
+~
+S
+#2631
+The Corner That Gossips~
+   The corridor turns a corner here, and the whispering turns, too, and gets
+there first.  It tells the next bit of wall what you look like.  The corridor
+leads east and south.
+~
+26 72 0 0 0 0
+D1
+The corridor goes on.
+~
+~
+0 -1 2630
+D2
+The corridor goes on.  It says 'hello'.
+~
+~
+0 -1 2632
+E
+walls wall runes~
+   'BIG boots', it whispers.  'Kind face.'  You find that you're standing up
+a bit straighter.
+~
+S
+#2632
+The Quiet Corridor~
+   The runes are quiet in this part.  They're not asleep.  It's the way that
+people stop talking when somebody's come in who's had bad news.  The corridor
+leads north and south.
+~
+26 72 0 0 0 0
+D0
+The corridor turns a corner.
+~
+~
+0 -1 2631
+D2
+You see a crossing.
+~
+~
+0 -1 2633
+E
+walls wall runes~
+   There's a new line cut in, below the old ones, and the edges are still
+sharp.  'WE WERE TO STAND UNTIL THE LAST OF US HAD GONE HOME', it says.
+'WHEN IS THAT NOW?'
+~
+S
+#2633
+The Crossing Of Black Glass~
+   It's a crossing, with black glass on all sides.  The witches are to the
+east, says a sign, and the library is to the west, and the masters are to the
+south.  The way back is to the north.  The runes say that they'd go north.
+~
+26 72 0 0 0 0
+D0
+The corridor goes on.
+~
+~
+0 -1 2632
+D1
+You see some mist on the floor.
+~
+~
+0 -1 2634
+D2
+The corridor goes on, and it hums.
+~
+~
+0 -1 2646
+D3
+The corridor goes on.  Somebody's snoring down there.
+~
+~
+0 -1 2636
+E
+sign arrows~
+   'EAST: They know that you're coming.  WEST: He doesn't know that you're
+here.  SOUTH: On your own head be it.'
+~
+S
+#2634
+The Corridor With The Mist~
+   The corridor ends at a dark door here, and mist comes out from under it,
+and feels about for your ankles.  It's rather like a cat.  The door is to the
+east, and the corridor leads west.
+~
+26 72 0 0 0 0
+D1
+You see a dark door, and a good deal of mist.
+~
+door black~
+1 -1 2635
+D3
+You see a crossing.
+~
+~
+0 -1 2633
+E
+door mist sign~
+   'COME IN, WILLIAM', it says on the door, in chalk.  You're not William.
+You look again.  'COME IN, WHOEVER', it says now, and it looks a bit cross
+about it.
+~
+S
+#2635
+The Scrying Room~
+   This is where they look at people.  A big black cauldron boils in the
+middle, and there are mirrors on stands all around it, and glass balls, and
+there's somebody in every one of them.  They're washing up, or crying, or
+asleep.  They don't know.  The door is to the west.
+~
+26 73 0 0 0 0
+D3
+You see a dark door.
+~
+door black~
+1 -1 2634
+E
+mirrors mirror balls ball glass people~
+   There's an old man who's painting.  There's a dwarf in a crown, with a
+small picture in her hand.  There's a pyramid, and a man who's sitting up in
+the dark.  They've each got a card stuck to the frame.  'Can't stop WORKING.'
+'Can't bear to be ALONE.' 'Can't bear it to have been for NOTHING.' They'd
+found the one thing, each time.  That's what goes into the gap on the label.
+~
+E
+cards card blank~
+   One mirror has got a cloud in it, and a man in a dressing gown on the
+cloud, with a cup of tea.  He looks straight out at you, and pulls down a
+blind.  'Can't find ANYTHING', says his card.  'He says that he's had a nice
+time, and it's been long enough.'
+~
+E
+chair knitting~
+   There's a scarf on the chair, and it's fourteen yards long.  She can't see
+where to stop.
+~
+S
+#2636
+The Corridor By The Library~
+   The corridor ends here, at a wooden door, and there's a snore behind it
+with some dust in it.  The door is to the west, and the corridor leads east.
+~
+26 72 0 0 0 0
+D1
+You see a crossing.
+~
+~
+0 -1 2633
+D3
+You see a wooden door.
+~
+door wooden~
+1 -1 2637
+E
+door sign hours~
+   'LIBRARY. Open: Yes.  Overdue books: We know where you LIVE. If you don't
+live: We know that, TOO.'
+~
+S
+#2637
+The Library, By The Desk~
+   This is the great library of magic, and you can't see the end of it, or
+the top.  There's a big desk by the door, and books behind it, and books
+behind those.  The door is to the east, and shelves go off to the north,
+south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2639
+D1
+You see a wooden door.
+~
+door wooden~
+1 -1 2636
+D2
+You see books.
+~
+~
+0 -1 2640
+D3
+You see books.
+~
+~
+0 -1 2638
+E
+desk ledger list book drawer~
+   There's a long list on the desk, with a tick after each name.  'The druids
+in the deep forest: SENT. The Empress of Arachnos: SENT. The Sultan of New
+Thalos, 100 more: SENT. The Pharaohs, all of them: SENT. The First Weaver:
+SENT. The Queen under the Mountain: SENT. The Emperor, Rome, a LARGE one:
+packed.'  Then there are some lines with no name on them, and only a price.
+The last line says, 'King Welmar the First.  So that... (ask the witches)'.
+~
+E
+loans cards card slip~
+   'OUT ON LOAN: nine books, to E., on condition that nobody is harmed.'
+There's a red stamp on it.  There's a second red stamp on the red stamp.
+~
+E
+sign~
+   'The shelves go around.  It's not YOU. For the Great Book, be as lost as
+you can, and then go WEST.'
+~
+S
+#2638
+The Library, How~
+   The books here are about how to do things.  They hang on their shelves,
+just out of reach, and when you jump, they go up a bit.  There are shelves to
+the north, east, south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2641
+D1
+You see books.
+~
+~
+0 -1 2637
+D2
+You see books.
+~
+~
+0 -1 2642
+D3
+You see books.
+~
+~
+0 -1 2643
+E
+books book shelves shelf~
+   'Fire: How.'  'Bigger Fire: How.'  'Sorry: How.'  The last one's never
+been taken out.
+~
+S
+#2639
+The Library, When~
+   The books here are about when.  They're the ones with clocks in, and they
+all tick, and none of them agree.  There are shelves to the north, east,
+south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2640
+D1
+You see books.
+~
+~
+0 -1 2642
+D2
+You see books.
+~
+~
+0 -1 2637
+D3
+You see books.
+~
+~
+0 -1 2641
+E
+books book shelves shelf clocks~
+   'When to Begin', in twelve volumes.  'When to Stop' is next to it, and
+it's thin, and it's falling to bits.  Everybody in the tower has read it in
+the last two years.  They've all been careful to put it back in the wrong
+place.
+~
+S
+#2640
+The Library, Who~
+   The books here are about who.  They're lives, mostly, one to each book,
+and the thin ones are the ones that you'd like to hold for a moment.  There
+are shelves to the north, east, south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2637
+D1
+You see books.
+~
+~
+0 -1 2641
+D2
+You see books.
+~
+~
+0 -1 2639
+D3
+You see books.
+~
+~
+0 -1 2642
+E
+books book shelves shelf lives~
+   They write themselves, and there used to be a small click when one of them
+was done.  It'd shut, and that was that.  None of them have shut for two
+years.  They're getting fat, and they've stopped having chapters.
+~
+S
+#2641
+The Library, Where~
+   The books here are about where.  There are maps, and more maps, and
+there's sand on the floor from one of them, and snow from another.  There are
+shelves to the north, east, south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2642
+D1
+You see books.
+~
+~
+0 -1 2639
+D2
+You see books.
+~
+~
+0 -1 2638
+D3
+You see books.
+~
+~
+0 -1 2640
+E
+books book shelves shelf maps map snow~
+   There's a gap on the shelf, between 'The Far North' and 'Farther Than
+That'. A slip of paper stands in it.  'TAKEN UPSTAIRS. Don't ask.  - S.'
+~
+S
+#2642
+The Library, What~
+   The books here are about what.  They're big, and they've got labels, and
+nothing in them has ever surprised anybody.  There are shelves to the north,
+east, south and west.
+~
+26 72 0 0 0 0
+D0
+You see books.
+~
+~
+0 -1 2638
+D1
+You see books.
+~
+~
+0 -1 2640
+D2
+You see books.
+~
+~
+0 -1 2641
+D3
+You see books.
+~
+~
+0 -1 2639
+E
+books book shelves shelf labels~
+   There's one that's quite new.  'The Light: What It Is.'  You get it down,
+with a broom.  It's three hundred pages long, and beautifully bound, and all
+of them are blank.
+~
+S
+#2643
+The Library, Why~
+   You're well and truly lost.  The books here are about why, and there's a
+lot of dust on them.  Nobody's told you that you can't come in, and that's
+odd.  There are shelves to the east, and there's a gap between two of them to
+the west.
+~
+26 72 0 0 0 0
+D1
+You see books.
+~
+~
+0 -1 2638
+D3
+You see a small gap between the shelves.
+~
+~
+0 -1 2644
+E
+books book shelves shelf dust~
+   'Why Not?'  is the only one that's been read.  'Because', says the next
+one, and that's all that it says, all the way through.
+~
+S
+#2644
+Between The Shelves~
+   You're between the shelves, and you've got to breathe in to get through.
+The books lean over to see who it is.  There's a flicker of light to the
+north, and the library is to the east.
+~
+26 72 0 0 0 0
+D0
+You see a small room, with a very big book in it.
+~
+~
+0 -1 2645
+D1
+You see shelves.
+~
+~
+0 -1 2643
+E
+books book shelves shelf~
+   There's a small one down here that's been hidden behind the others, a
+diary, with a lock.  'S., age 9', it says.  'KEEP OUT. When I grow up I'm
+going to find out EVERYTHING, and then I'm going to have a rest, and a cat.'
+~
+S
+#2645
+The Great Book~
+   There's nothing in this room but a book, and it lies open on the floor,
+and it's as big as a bed.  Its binding's worn like the bark of a tree, and
+the writing crawls about on the pages.  Something's stuck between them.  The
+way out is to the south.
+~
+26 72 0 0 0 0
+D2
+You see a gap between the shelves.
+~
+~
+0 -1 2644
+E
+page pages writing cut~
+   A page has been put in here that doesn't belong.  It's got one very
+straight edge.  'My Method, by A. Wick, page 41', it says at the top.  'I
+find that it can be PUT into a thing, as one puts jam into a jar.  I do NOT
+know what it is.  I have NOT gone on with this, and nor should anybody ELSE.'
+The first sentence has been underlined.  The rest of it hasn't.
+~
+E
+binding jewels bark~
+   There are jewels on it.  Someone's tried to get one off, and there's a
+small burnt outline of him on the wall.
+~
+S
+#2646
+The Humming Corridor~
+   The whispering stops here, and there's a hum in its place.  You can feel
+it in your teeth.  The corridor leads north and south.
+~
+26 72 0 0 0 0
+D0
+You see a crossing.
+~
+~
+0 -1 2633
+D2
+You see a golden arch, and it's very bright.
+~
+~
+0 -1 2647
+E
+walls wall runes hum~
+   The runes here only say one thing.  'We didn't let it in', they say.  'It
+was CARRIED.'
+~
+S
+#2647
+The Golden Arch~
+   The black walls end here, at an arch made of gold, and it hums so hard
+that you've gone numb.  It's got you in mind.  The arch is to the south, and
+the corridor leads north.
+~
+26 72 0 0 0 0
+D0
+The corridor goes on.
+~
+~
+0 -1 2646
+D2
+You see a golden arch.  It's glowing.
+~
+~
+0 -1 2648
+E
+arch gold carving~
+   There are four names cut into it, very deep, and a gap where a fifth one's
+been filled in.  'WHO WENT NORTH, AND CAME BACK WITH A LIGHT.' Somebody has
+put a small pot of flowers below the gap.  They're wilted.  He'd be so
+pleased.
+~
+S
+#2648
+Under The Arch~
+   You walk through the arch, and it tingles, and something goes through your
+pockets, and through your head, and isn't impressed, and leaves.  There's a
+stair on the other side, and it goes up.  The corridor is to the north.
+~
+26 72 0 0 0 0
+D0
+You see a golden arch, from the back.  There's a price on it.
+~
+~
+0 -1 2647
+D4
+You see a stair, and you don't see the end of it.
+~
+~
+0 -1 2649
+E
+arch glow light~
+   It's done now.  It's found out all about you, and it's told somebody
+upstairs.  It's rather put out that you'd once been so nice to a goose.
+~
+S
+#2649
+The Landing~
+   You're on a landing, on a very long stair.  You can't hear anything here,
+or smell anything, and you can't see anything but steps.  It goes up, and it
+goes down, and you've got to look at your feet to remember which one you were
+doing.
+~
+26 72 0 0 0 0
+D4
+You see steps.
+~
+~
+0 -1 2650
+D5
+You see steps.
+~
+~
+0 -1 2648
+E
+steps step stair landing~
+   There's a chair on the landing, and a blanket, and a thermos.  An old
+man's been carried up here, to say something to somebody, and he's been
+carried down again.  It's been worn into the stone, how often.
+~
+S
+#2650
+Where The Four Hallways Meet~
+   Four hallways meet here, and each of them wants you.  There's a white one
+to the west, and you'd be good in it.  There's a black one to the east, and
+you'd be strong.  There's a gray one to the south, and you'd be left in
+peace.  The fourth is to the north, and it's got all the colors in it.  The
+stair goes down.
+~
+26 72 0 0 0 0
+D0
+You see a hallway, and the floor's moving.
+~
+~
+0 -1 2673
+D1
+You see a black hallway.
+~
+~
+0 -1 2658
+D2
+You see a gray hallway.
+~
+~
+0 -1 2651
+D3
+You see a white hallway.
+~
+~
+0 -1 2665
+D5
+You see a great many steps.
+~
+~
+0 -1 2649
+E
+floor line chalk middle~
+   There's a small chalk cross in the middle, right where you're standing.
+'You ARE allowed to stay here', it says.  'It's just hard on the neck.'
+~
+E
+sign board~
+   'THE LAMPS', says a board.  'WHITE: Give them to EVERYONE. BLACK: Give
+them to US. GRAY: How many have we got left?'  There's a line for the Grand
+Mistress.  It's empty, and it's got a paw print on it.
+~
+S
+#2651
+The Gray Hallway~
+   The tiles are gray, and the light's gray, and it's rather restful, like a
+Sunday when it rains.  Small balls of light float by, and nod.  The hallway
+leads north and south.
+~
+26 72 0 0 0 0
+D0
+You see a crossing.
+~
+~
+0 -1 2650
+D2
+The gray hallway goes on.
+~
+~
+0 -1 2652
+E
+tiles tile balls ball lights~
+   There are as many tiles on the left as on the right.  You're sure of it.
+There's a small gray note, stuck to the wall, that says so.
+~
+S
+#2652
+The Gray Doors~
+   There's a pair of gray doors here, and neither of them is the main one.
+That took some doing.  The doors are to the south, and the hallway leads
+north.
+~
+26 72 0 0 0 0
+D0
+The gray hallway goes on.
+~
+~
+0 -1 2651
+D2
+You see gray metal double doors.
+~
+door gray~
+1 -1 2653
+E
+doors door sign~
+   'PLEASE KNOCK', says the left one.  'Or don't', says the right one.  'It
+evens out.'
+~
+S
+#2653
+The Gray Master's Front Room~
+   This is the Gray Master's front room.  There's a chair for people who've
+come to ask for something, and a chair for people who've come to give
+something back.  The first one's worn right through.  The doors are to the
+north, and a bigger room is to the south.
+~
+26 72 0 0 0 0
+D0
+You see gray double doors.
+~
+door gray~
+1 -1 2652
+D2
+You see a big, quiet room.
+~
+~
+0 -1 2654
+E
+chair chairs~
+   The second chair's as good as new.  It's got a ribbon on it.  He dusts it
+himself, every morning, in case it's today.
+~
+S
+#2654
+The Gray Master's Room~
+   The Master of the Gray Light sits here, and thinks, and it's catching.
+You feel calm.  Then you see the wall, and you don't.  There's a study to the
+west, a closet to the east, a bedroom to the south, and the front room is to
+the north.
+~
+26 72 0 0 0 0
+D0
+You see a front room, with two chairs.
+~
+~
+0 -1 2653
+D1
+You see a closet.
+~
+~
+0 -1 2656
+D2
+You see a bedroom.
+~
+~
+0 -1 2657
+D3
+You see a study.
+~
+~
+0 -1 2655
+E
+wall count marks chalk writing~
+   He's written on all of it, in small, careful, gray numbers.  'I put 100
+pebbles in a jar.  I count them each day.  100. 100. 100. I light a lamp
+beside it.  100. 100. 101.' Then it stops for a bit, and the hand isn't quite
+so steady.  'I haven't PUT one in.  I've asked everybody.  So I'm not the
+only one who's counting.'
+~
+E
+jar pebbles pebble~
+   It's a plain glass jar, and it's got pebbles in it.  You count them, since
+you can't not.  114. One of them's still wet, as if it had just come out of
+the sea.
+~
+S
+#2655
+The Gray Master's Study~
+   It's a big study, with books up all the walls, and a wide oak desk.  A
+small pair of scales floats in the middle of the room, level with your eyes.
+The main room is to the east.
+~
+26 72 0 0 0 0
+D1
+You see a big, quiet room.
+~
+~
+0 -1 2654
+E
+scales scale~
+   They're in perfect balance, as they've always been, and that's what he'd
+liked about them.  You bend down, and look closer.  There's nothing in the
+one pan.  There's a lamp in the other, a very small one.  It ought to have
+gone down.  There's a hair under the empty pan, and it's holding something.
+~
+E
+desk papers paper letter~
+   There's a letter, and it's not finished.  'Dear S., we've given out 213.
+Each one was a loan, though we didn't say so.  I don't think that it's US who
+are lending.  I think that we should ask for them back, before'
+~
+S
+#2656
+A Closet Full Of Gray~
+   It's a closet, with a lot of gray cloaks.  He's got one for good, and one
+for every day, and you can't tell which is which, and he can.  The main room
+is to the west.
+~
+26 73 0 0 0 0
+D3
+You see a big, quiet room.
+~
+~
+0 -1 2654
+E
+cloaks cloak~
+   There's a yellow one, right at the back, in a bag.  He'd worn it once.
+He'd had a lovely time.  He's never been sure.
+~
+S
+#2657
+The Gray Master's Bedroom~
+   The Gray Master sleeps here, in the exact middle of a big bed.  There are
+curtains on the south wall, and they're half open.  The main room is to the
+north.
+~
+26 72 0 0 0 0
+D0
+You see a big, quiet room.
+~
+~
+0 -1 2654
+E
+curtains curtain window windows~
+   You can see a very long way from up here.  It's getting dark, and lights
+are coming on, and then you see the other ones, the pale ones that were on
+already.  He's put a dot on the glass for each of them.  It makes a line,
+more or less.  It goes north.
+~
+E
+bed~
+   There's a cat's hollow on one side, and he hasn't moved over to use it.
+~
+S
+#2658
+The Dark Hallway~
+   The tiles are black here, and it's dark, and it's dark on purpose.
+There's a smell of matches.  The hallway leads east and west.
+~
+26 73 0 0 0 0
+D1
+The dark hallway goes on.
+~
+~
+0 -1 2659
+D3
+You see a crossing.
+~
+~
+0 -1 2650
+E
+tiles dark darkness lamp~
+   There isn't one lamp on this side, and you'd have thought that they'd have
+the most.  You feel along the wall.  There's a hook, and an empty chain.  'He
+makes the dark look SMALL', somebody has scratched next to it.  You don't
+know who 'he' is.
+~
+S
+#2659
+Further Down The Dark Hallway~
+   You can't see your hand here.  You can see somebody else's, and then it's
+gone.  The hallway leads east and west.
+~
+26 73 0 0 0 0
+D1
+The dark hallway goes on.
+~
+~
+0 -1 2660
+D3
+The dark hallway goes on.  It gets better that way.
+~
+~
+0 -1 2658
+E
+dark darkness wall hand~
+   There are pictures on the wall.  You go over one with your fingers.  It's
+a big man on a big horse, in front of a big fire, and there's a brass plate
+below it.  'Conquered the world', it says.  'Died of a COLD.' They've all got
+a plate like that.  You begin to see what the trouble is.
+~
+S
+#2660
+The Black Doors~
+   The dark's so thick here that you could lean on it.  You've got a bad
+feeling, and it's a good one, as bad ones go, and somebody's worked on it.  A
+pair of black doors is to the east, and the hallway leads west.
+~
+26 73 0 0 0 0
+D1
+You see a pair of obsidian doors.
+~
+door obsidian~
+1 -1 2661
+D3
+The dark hallway goes on.
+~
+~
+0 -1 2659
+E
+doors door obsidian sign~
+   'ABANDON HOPE', it says, in letters of fire.  'Umbrellas on the LEFT.'
+~
+S
+#2661
+The Chamber Of The Dark~
+   You're in a very big room, and you only know it from your footsteps, which
+have gone off, and haven't come back yet.  Pieces of a deeper dark drift by,
+and put your light out as they go.  There's more of it to the north, east and
+south, and the black doors are to the west.
+~
+26 73 0 0 0 0
+D0
+It's dark.
+~
+~
+0 -1 2662
+D1
+It's dark, and somebody's in it.
+~
+~
+0 -1 2664
+D2
+It's dark, and something in it has gone 'clink'.
+~
+~
+0 -1 2663
+D3
+You see a pair of obsidian doors.
+~
+door obsidian~
+1 -1 2660
+E
+map floor dark darkness~
+   There's a map of the world on the floor, as big as the room, in very small
+stones.  Little black flags stand all over it.  It'd take a hundred years to
+do all that.  He's never had more than sixty, and that's what he can't
+forgive.
+~
+S
+#2662
+It's Very Dark In Here~
+   It's very dark in here.  You put out your hands, and something puts its
+nose into one of them, and it's cold, and wet.  It's a dog.  It's only a dog.
+The way back is to the south.
+~
+26 73 0 0 0 0
+D2
+It's a bit less dark.
+~
+~
+0 -1 2661
+E
+dog nose basket~
+   He's old, and he's blind, and he's called Fluffy, and it says so on the
+basket.  The Master of the Dark comes in here in the evening, when nobody's
+watching.  He's never lit a lamp in here.  He's looked at the dog, and he's
+looked at the lamp, and he hasn't.
+~
+S
+#2663
+The Torture Room~
+   There's a rack on the wall, with things on it that pinch, and things that
+stretch.  They're all very shiny.  There's a table with straps, and it's got
+a tablecloth on it.  The big room is to the north.
+~
+26 73 0 0 0 0
+D0
+It's dark.
+~
+~
+0 -1 2661
+E
+rack tools things tablecloth table straps~
+   They've never been used.  He bought all of it, with the house, as it were.
+You look under the tablecloth, and there's half a jigsaw puzzle.  It's
+kittens.
+~
+S
+#2664
+The Dark Altar~
+   It's a small, dark room, with an altar made out of black glass, and it
+glows, and it doesn't shine on anything.  The light goes in, and not out.
+The Master of the Dark works here.  The big room is to the west.
+~
+26 73 0 0 0 0
+D3
+It's dark.
+~
+~
+0 -1 2661
+E
+altar glass glow~
+   It eats light.  It's eaten a hundred candles, and a bonfire, and
+somebody's birthday cake.  There's a tall, pale mark in the middle of it,
+just in the shape of a lamp, where it had tried, and had broken a tooth.
+~
+E
+sigils plans plan wall papers~
+   'AN ARMY THAT CAN'T FALL DOWN', it says on the wall, and there's a list.
+'1. Lamps.  2. Soldiers.  3. ???' There's a note beside the third line, in a
+hand that's pressed much harder.  'They wouldn't fall down, and they wouldn't
+go HOME. What would I DO with them all?  What do I tell them that it's FOR?'
+~
+S
+#2665
+The White Hallway~
+   It's very white here, and there's no dust, and there are no shadows.  You
+look back, and you've left footprints, and they're all of the mud from six
+countries.  You'd like to say sorry to somebody.  The hallway leads east and
+west.
+~
+26 72 0 0 0 0
+D1
+You see a crossing.
+~
+~
+0 -1 2650
+D3
+The white hallway goes on.
+~
+~
+0 -1 2666
+E
+footprints mud floor shadows~
+   A small white cloth comes along, all by itself, and wipes them up behind
+you, and sighs.
+~
+S
+#2666
+The Hallway Of The Thank You Letters~
+   There are letters all along the walls here, hundreds of them, in white
+frames.  They're all from people who've said thank you.  A pair of ivory
+doors is to the west, and the hallway leads east.
+~
+26 72 0 0 0 0
+D1
+The white hallway goes on.
 ~
 ~
 0 -1 2665
 D3
+You see a pair of ivory doors.
 ~
 door ivory~
 1 -1 2667
+E
+letters letter frames frame~
+   'He was so ill, and now he isn't getting any worse.  Bless you.'  'She's
+still with us!'  'We'll never be able to repay you.'  You look for the dates.
+They're all from the first month.  There's a row of empty frames, at the end,
+for the next ones.  The jailor's got those.
+~
 S
 #2667
-An Antechamber~
-   You are in a small antechamber.  It is well lit here, though the source
-of light cannot be seen.  It is almost as if the room itself exudes a warm
-glow of goodness.  A larger chamber can be seen to the west, but you do not
-feel worthy to pass into it.
+The White Master's Front Room~
+   It's a small, bright front room, and there's a mat that asks you if you're
+worthy.  You can't see where the light comes from.  You're not supposed to
+ask that, either.  The ivory doors are to the east, and a bigger room is to
+the west.
 ~
 26 72 0 0 0 0
 D1
+You see a pair of ivory doors.
 ~
 door ivory~
 1 -1 2666
 D3
+You see a great deal of white.
 ~
 ~
 0 -1 2669
+E
+mat sign~
+   You stand on it.  'NOT REALLY', it says.  You wipe your feet.  'A BIT', it
+says.
+~
 S
 #2669
 The Chamber Of The White Light~
-   You are in a vast chamber, its walls floor and ceiling are of an
-unknown metallic material, the brightest white, almost blindingly stark.
-A flickering flame is in the center of the room, seeming to feed off of
-darkness and cleansing the room of any evil.  You feel a slight tug at
-your being as the flame flickers towards you.
+   Everything's white in here, the walls, and the floor, and the ceiling, so
+that it's like standing in an egg.  A white flame burns in the middle.  The
+Master of the White Light gives the lamps away, and he can't see why you'd be
+sad about it.  There are doors to the north, south and west, and the front
+room is to the east.
 ~
 26 72 0 0 0 0
 D0
+You see some cushions.
 ~
 ~
 0 -1 2670
 D1
+You see a front room, and a mat that's shaking its head.
 ~
 ~
 0 -1 2667
 D2
+You see a very tidy study.
 ~
 ~
 0 -1 2671
 D3
+You see a closet.
 ~
 ~
 0 -1 2672
+E
+flame fire~
+   It leans over to you.  You feel a tug, somewhere behind your ribs, as if
+it had got hold of a loose thread there.  It isn't unkind.  It'd like you to
+stay.
+~
+E
+cradle corner toy~
+   There's a small thing in the corner that isn't white.  It's a wooden
+horse, and the paint's come off its nose.  You've got the feeling that you
+ought to have knocked.
+~
 S
 #2670
-The Meditation Chamber~
-   You are in a small meditation chamber.  White silk cushions are
-everywhere, looking very comfortable.  You get an easy peaceful
-feeling of relaxation here, almost making you want to lie down and
-fall asleep.
+The Room Of White Cushions~
+   There are white silk cushions all over the floor here, and you'd only have
+to lie down.  You'd have such a nice sleep.  You've got a feeling that it'd
+be a very long one.  The white room is to the south.
 ~
 26 72 0 0 0 0
 D2
+You see a great deal of white.
 ~
 ~
 0 -1 2669
+E
+cushions cushion silk~
+   There's an apprentice asleep, under the cushions, and he's smiling, and
+he's got a bit of cobweb on his nose.  You give him a push.  'Five more
+minutes', he says.  You look at the cobweb.
+~
 S
 #2671
-A Study~
-   You are in a spacious study.  It is extremely tidy here, to an almost
-antiseptic nature.  One would wonder how anyone could study without a
-mess all around them, the master of this chamber obviously can.
+The White Master's Study~
+   This study's so tidy that it hurts.  The pens lie in a row, by size, and
+there isn't a crumb.  You move one of them a bit to the left, and feel
+better.  The white room is to the north.
 ~
 26 72 0 0 0 0
 D0
+You see a great deal of white.
 ~
 ~
 0 -1 2669
+E
+pens pen desk drawer picture~
+   There's one drawer that sticks.  There's a picture in it, face down, of a
+girl of about six on a wooden horse.  'Ellen', it says on the back.  There
+are two dates.  They're from long before anybody went north.  'If I'd only
+had it THEN', somebody has written, and the ink's run.
+~
+E
+list orders paper~
+   'STILL TO DO: everybody.'
+~
 S
 #2672
-A Closet~
-   You are in a small closet.  Cloaks and vests hang from hooks in
-the wall, and a few old boots are all that can be seen here.  Rather
-featureless all in all.
+The White Master's Closet~
+   It's a small closet, with white cloaks and white vests on the hooks, and a
+few old boots.  It's the one place on this side where there's any dust.  The
+white room is to the east.
 ~
 26 73 0 0 0 0
 D1
+You see a great deal of white.
 ~
 ~
 0 -1 2669
+E
+boots boot hooks cloaks~
+   They're heavy ones, with fur in them, for snow.  There's a hole in the
+left one.  He's never thrown them out, and he's never had them mended, and
+he's walked a very long way in them for somebody, and he'd come too late.
+~
 S
 #2673
-A Wide Hallway~
-   You are in a large hallway, wide enough to accommodate several people
-standing abreast.  The floor here is a swirl of multicolored patterns, in
-constant motion.
-   A huge, gray metal door blocks the way north, it looks quite sturdy.
+The First Of The Three Doors~
+   The floor's got all the colors here, and they swirl about, and go around
+your feet like fish.  A huge gray door is to the north, and you'd need the
+key, and somebody's not going to give it to you for asking.  The crossing is
+to the south.
 ~
 26 72 0 0 0 0
 D0
+You see a huge, gray metal door.
 ~
 door metal gray~
 2 2593 2674
 D2
+You see a crossing.
 ~
 ~
 0 -1 2650
+E
+door metal gray sign~
+   'THREE DOORS', says a brass plate, 'and three keys, and three people who'd
+have to AGREE. Nobody will ever get in.'  It's signed by a builder, with a
+drawing of a small river island.  'PS: May I go home now?'
+~
+E
+floor colors fish~
+   Some of it isn't sure if it's green.  You wait for it.  It isn't in any
+hurry.
+~
 S
 #2674
-A Wide Hallway~
-   You are in a large hallway, wide enough to accommodate several people
-standing abreast.  The floor here is a swirl of multicolored patterns, in
-constant motion.
-   A huge, black obsidian door blocks the way north, it looks quite sturdy.
+The Second Of The Three Doors~
+   You're between two doors, and the floor swirls, and looks worried.
+There's a huge black door to the north, and the gray one is to the south.
 ~
 26 72 0 0 0 0
 D0
+You see a huge, black obsidian door.
 ~
 door obsidian black~
 2 2594 2675
 D2
+You see a huge, gray metal door.
 ~
 door metal gray~
 2 2593 2673
+E
+door obsidian black scratches~
+   There are scratches on it, low down, and a small flap, for a cat.  It goes
+both ways.  She's the only one in the tower who's on speaking terms with
+everybody.
+~
 S
 #2675
-A Wide Hallway~
-   You are in a large hallway, wide enough to accommodate several people
-standing abreast.  The floor here is a swirl of multicolored patterns, in
-constant motion.
-   A huge, white ivory door blocks the way north, it looks quite sturdy.
+The Last Of The Three Doors~
+   It's the last one.  There's a huge white door to the north, and the black
+one is to the south.  The colors on the floor have gone very quiet, and stay
+close to the wall.
 ~
 26 72 0 0 0 0
 D0
+You see a huge, white ivory door.
 ~
 door ivory white~
 2 2595 2676
 D2
+You see a huge, black obsidian door.
 ~
 door obsidian black~
 2 2594 2674
+E
+door ivory white light crack~
+   There's a line of light under it, pale, and quite steady.  It isn't like
+the white one over there, and it isn't like the lamps.  You've got the odd
+idea that it's seen your feet.
+~
 S
 #2676
-The Entranceway~
-   You are at the entrance to the audience chamber of the Grand Master of
-Magic.  Beautiful tapestries displaying the ancient masters of lore are on
-the walls, and the floor is covered with a plush multicolored carpet, which
-seems to rustle and move at the touch of your boots.
+The Hall Of The Grand Masters~
+   You're there.  There are tapestries on the walls, of all the old masters,
+and a carpet with all the colors in it.  It moves under your boots, like a
+cat that's not decided.  The throne room is to the north, and the white door
+is to the south.
 ~
 26 72 0 0 0 0
 D0
+You see a throne, and somebody on it.
 ~
 ~
 0 -1 2677
 D2
+You see a huge, white ivory door.
 ~
 door white ivory~
 2 2595 2675
+E
+tapestries tapestry masters~
+   There's one for each Grand Master.  There's always a beard, and a year at
+the beginning, and a year at the end.  The last one's a young woman with a
+cat.  It's got a year at the beginning.
+~
+E
+carpet~
+   It purrs.
+~
 S
 #2677
-The Audience Chamber~
-   You are in a large chamber.  Small bolts of energy leap from wall to
-wall, crackling with power.  The floor is a swirl of indeterminable colors
-and patterns ever changing.  Bright bursts of color seem to explode into
-the air and fade again at random times.  All this splendor plays about and
-draws attention to a large throne in the center of the room, it seems to be
-cut from a single enormous emerald.
+The Throne Room~
+   Sparks jump from wall to wall here, and colors go off in the air like
+fireworks, and it's all to make you look at the throne.  It's been cut out of
+one emerald.  There's a small chapel to the north, a dressing room to the
+east, a library to the west, and the hall is to the south.
 ~
 26 72 0 0 0 0
 D0
+You see a pale light.  It's steady.
 ~
 ~
 0 -1 2680
 D1
+You see a lot of clothes.
 ~
 ~
 0 -1 2678
 D2
+You see a hall, with tapestries.
 ~
 ~
 0 -1 2676
 D3
+You see a small library, and a common oil lamp.
 ~
 ~
 0 -1 2679
 E
-throne~
-   The giant emerald is flawless, and must be incredibly valuable.
+throne emerald~
+   The giant emerald is flawless, and must be incredibly valuable.  It's cold
+to sit on.  She's put a cushion on it, and the cat's on the cushion, and so
+she's on the edge.
+~
+E
+sparks colors fireworks~
+   They stop, if you don't look.  She's told them that they needn't, for her.
+She's seen it.
 ~
 S
 #2678
-A Dressing Room~
-   You are in a plush dressing room.  Fine garments of many styles and some
-outlandish colors hang from a rack suspended in mid air at eye level.  The
-only other interesting feature in the room is a large silver mirror on a
-finely crafted gold stand.
+The Dressing Room~
+   It's a dressing room, and there's a rail with her clothes on it, and it
+hangs in the air, and goes back for a long way.  The mirror's silver, and it
+stands on gold.  The throne room is to the west.
 ~
 26 72 0 0 0 0
 D3
+You see an emerald throne.
 ~
 ~
 0 -1 2677
+E
+clothes rail dresses dress garments~
+   They get older, the further back you go.  There's lace, and then there are
+ruffs, and then there's a thing with a train.  They're all in the same size.
+There's not one that's been let out, and not one that's been worn at the
+elbow.
+~
+E
+mirror~
+   You look a bit tired in it.  There's a line that wasn't there last year.
+She'd give you the throne for that.
+~
 S
 #2679
-The Library~
-   You are in a small cosy looking library.  A few well made books sit atop
-shelves which span every wall.  A large oaken writing table is in the center
-of the room with odd papers and parchments on it.  The illumination here,
-to your surprise is a quite un-magical oil lamp.
+The Grand Mistress's Library~
+   This is a small, warm library, with a few good books, and a big oak table,
+and an oil lamp that smokes.  You'd like to live here.  The throne room is to
+the east.
 ~
 26 72 0 0 0 0
 D1
+You see an emerald throne.
 ~
 ~
 0 -1 2677
+E
+letters letter papers parchments table neighbor~
+   She writes to a neighbor, in the clouds over Midgaard.  'Dear R., why
+WON'T you have one?'  There's an answer, in brown ink, with a ring on it from
+a cup.  'Dear S., because I like to know what day it is.  Come to TEA. Leave
+it at home.'  She's folded it, and unfolded it, until it's nearly in two.
+~
+E
+lamp oil~
+   It's the same sort as the one in the study, downstairs.  He sends her a
+can of oil on her birthday, each year, and she sends him one on his.  They
+don't talk about it.
+~
+E
+drawing plan roll~
+   It's a drawing of a room, high up in a tower, with three doors and a lamp
+in it, by the builder from the island.  'A room that you can't get OUT of',
+he's written, 'as you asked.  I'd taken it to be for a MONSTER.' Someone has
+written 'Yes' next to it, in pencil.
+~
 S
 #2680
-The Altar~
-   You are in a small chapel designed around a beautifully crafted golden
-altar.  Many icons to lesser deities line the room, but it is obvious by
-one glance at the symbols on the altar, that this room was designed for
-the worship of Mystra, the goddess of magic.
+The First Lamp~
+   It's a small chapel, with a golden altar and a window, and a lamp stands
+in the window.  It's got no silver foot, and no eye, and no label.  It's the
+first one, and the Tower didn't make it.  The throne room is to the south.
+The walls to the east and west are quite plain, and you don't believe them.
 ~
 26 72 0 0 0 0
 D1
+You tap on the wall.  It's hollow!
 ~
 door secret~
 1 -1 2681
 D2
+You see the back of a throne.
 ~
 ~
 0 -1 2677
 D3
+You tap on the wall.  It's hollow!
 ~
 door secret~
 1 -1 2682
+E
+lamp light window first~
+   It's only a bit of old stone with a hollow in it, such as anybody might
+make, with a wet thumb, if they had to go down somewhere dark.  There's no
+oil in it.  It burns, pale and steady, and it's smaller than you'd thought.
+There's a ring of marks around it on the sill, in chalk, one inside the
+other, and each has got a date.  It was as big as a fist, once.  You look at
+the last ring, and at the lamp, and you can get a finger in between.
+~
+E
+altar icons symbols~
+   It was for the goddess of magic, and there's a line around the edge.
+'WHAT IS CALLED UP MUST BE LET GO.' They've put a vase on it.
+~
+E
+hollow thumb stone print~
+   You put your thumb where the thumb had been.  It fits.  It'd fit anyone.
+Whoever it was, they'd had small hands, and they'd meant to come back for it.
+~
 S
 #2681
 The Treasury~
-   You are in a small chamber, the stale air here is testament to the fact
-that it has gone undisturbed for many years.
+   The air's stale here, and nobody's been in for years.  It's the treasury,
+and there isn't as much treasure as you'd think.  There's a shelf with one
+gray folder on it, and it's got more locks than the chest.  The chapel is to
+the west.
 ~
 26 72 0 0 0 0
 D3
+You see a small door.
 ~
 door secret~
 1 -1 2680
+E
+folder file shelf locks~
+   It opens.  It must've been waiting for somebody.  'WHERE WE FOUND IT', it
+says.  'On a flat stone, in the snow, where there's nothing for a hundred
+miles.  It hadn't been lost.  It had been PUT there, the way that you'd leave
+a light on the stairs for somebody who's late.  There were footprints, going
+away.  They weren't in the snow.  They were in the STONE.' You turn over to
+the last page.
+~
+E
+page last map~
+   It's a map, and the footprints go over the edge of it.  Someone's glued on
+another sheet, and another one.  They go south, and under the world, and down
+through a place with a black gate, and a river of fire.  'GHENNA', it says
+there.  They go in at the front, and out at the back.  'And after that?'
+somebody has written, and it's the Grand Mistress's hand.  There isn't an
+after that.  She's left a lot of room on the paper.
+~
 S
 #2682
-A Passage~
-   You are in a small dark passage, which would be unremarkable if not for
-the fact that it ends in a blinding blue light to the west.  On hooks set
-into the wall here there hang several travel worthy cloaks, and a small
-leather backpack.  It looks as if someone has prepared this room to be used
-in the event speedy of a evacuation.
+The Way Out~
+   It's a narrow, dark passage, and there are some travel cloaks on hooks,
+and a packed bag, and a pair of good boots.  It's for leaving in a hurry.
+There's a bright blue light to the west, and a small door is to the east.
 ~
 26 73 0 0 0 0
 D1
+You see a small door.
 ~
 door~
 1 -1 2680
 D3
+You see a blinding blue light.
 ~
 ~
 0 -1 2683
+E
+cloaks cloak hooks bag dust boots~
+   They've got dust on them, years of it.  She's packed, and she's stood
+here, more than once.  You can see where.  The dust's thinner there.  She's
+never gone.  If she went, then who'd stay with it?
+~
+E
+note paper door~
+   There's a list, pinned up by the light.  'Cat.  Boots.  Ring.  Say sorry
+to: the clerk.  Number 7. Everybody (212).' The last number's been changed,
+today, to 213.
+~
 S
 #2683
-In The Light~
-   You seem to be floating in a magical energy field, though you cannot
-see the source of the energy, you can feel its power pushing at you from
-all sides, completely negating the effects of gravity.
-   An imperfection in the uniform blue can be seen overhead, it might be
-an exit.
+In The Blue Light~
+   You float.  It's blue on all sides, and there's no floor, and you weigh as
+much as a good idea.  It isn't the pale light.  It's only magic, and you've
+missed it.  There's a thin place in the blue overhead, and you can hear a
+choir, a bit flat, and somebody counting.  There might be a way up, and out.
 ~
 26 72 0 0 0 0
 D4
+You see marble pillars, through a thin place in the blue.  That's the temple
+of Midgaard.
 ~
 ~
 0 -1 3001
+E
+blue light place~
+   You can go up.  You can't go back.  She'd built it that way, so that she
+wouldn't be able to change her mind.
+~
 S
 $~

@@ -623,9 +623,12 @@ E
 #2540
 master spellbinder~
 the Master Spellbinder~
-The Master Spellbinder is here re-charging a blackened wand.
+The Master Spellbinder is here, and holds a burnt wand by one end.
 ~
-   The Master Spellbinder snarls at you and attacks.
+   He snarls at you, and it isn't you.  He's tied down storms, and he's tied
+down a duke, and he knows what it feels like when a thing pulls.  He's tied
+down the light 213 times.  It's never pulled once.  He's begun to wonder
+which end of the knot he's on.
 ~
 234 0 0 0 16 0 0 0 -500 E
 23 13 -3 4d4+299 3d3+3
@@ -633,14 +636,17 @@ The Master Spellbinder is here re-charging a blackened wand.
 8 8 1
 WeaponReduction: 20
 E
+T 2525
 T 2501
 #2541
 master maker~
 the Golem Maker~
-The Golem Maker is here chiseling some stone.
+The Golem Maker is here, and gives a stone face a kind look.
 ~
-   The Golem Master appears to be very meticulous about his work, to the point
-of fussing over it.
+   He's very careful, and he fusses.  He goes over each of them with a soft
+brush, and tells it to mind the stairs.  He's had one of them say 'no' to
+him, once.  He was told to break it up.  He couldn't sleep after that, and
+he's proud of it, and he can't tell anybody.
 ~
 170 0 0 0 16 0 0 0 300 E
 21 13 -2 4d4+273 3d3+3
@@ -648,13 +654,16 @@ of fussing over it.
 8 8 1
 WeaponReduction: 20
 E
+T 2526
 T 2501
 #2542
 golem granite~
 the granite golem~
-A granite golem stands here waiting to do its master's bidding.
+A golem made of granite stands here, and waits to be told.
 ~
-   It looks like a statue, until you see it shamble towards you.
+   You'd taken him for a statue.  Now he's coming towards you, and you'd
+still like to.  He's got a kind face.  It's got nothing to do with what his
+hands are doing.
 ~
 258154 0 0 0 16 0 0 0 300 E
 20 14 -2 4d4+260 3d3+3
@@ -665,9 +674,10 @@ E
 #2543
 golem bronze~
 the bronze golem~
-A bronze golem stands here shining in the light.
+A golem made of bronze stands here, and shines.
 ~
-   He looks rather dim witted.
+   He isn't clever.  He's been polished, and he likes that, and he keeps his
+arms out so that you can do the other side.
 ~
 258154 0 0 0 16 0 0 0 350 E
 18 16 0 3d3+207 3d3+3
@@ -677,10 +687,10 @@ E
 #2544
 golem flesh~
 the flesh golem~
-A flesh golem stands guard here
+A golem made of this and that stands guard here.
 ~
-   It looks to be made of a potpourri of different body parts; some don't even
-resemble anything human.
+   He's been put together out of a good many people, and none of them had
+been asked.  One of the hands bites its nails.  The other one's shocked.
 ~
 258154 0 0 0 16 0 0 0 200 E
 12 16 2 2d2+144 2d2+2
@@ -691,22 +701,26 @@ E
 #2545
 golem cloth~
 the cloth golem~
-A cloth golem wanders around here.
+A golem made of cloth wanders about here.
 ~
-   It looks like a bunch of old rags, quite surprising it can actually walk.
+   It's a heap of old rags, and it's got a button for an eye, and it's a
+surprise to everybody that it can walk.  It's got a pocket.  There's a mouse
+in there, and she gets out at the end of the hallway.
 ~
 258154 0 0 0 16 0 0 0 350 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 0
 E
+T 2527
 #2546
 golem adamantite~
 the adamantite golem~
-An adamantite golem stands here looking very dangerous.
+A golem made of black metal stands here, and looks dangerous.
 ~
-   It seems to be forged of dark metal.  It looks strong and durable, but
-somewhat un-intelligent.
+   He's the best one that the Golem Maker ever made, and he's as strong as a
+landslide, and he's about as good at conversation.  He's holding a daisy.
+He's got no idea what you do with it.
 ~
 258154 0 0 0 16 0 0 0 350 E
 25 12 -5 5d5+325 4d4+4
@@ -717,9 +731,11 @@ E
 #2547
 golem clay~
 the clay golem~
-A clay golem stands guard here.
+A golem made of clay stands guard here.
 ~
-   This large golem almost looks like it is made of dirt.
+   He's big, and he's brown, and he looks as if he'd been made out of mud,
+because he was.  There's a thumb print on his chest, where somebody had
+patted him.
 ~
 258154 0 0 0 16 0 0 0 200 E
 15 17 1 3d3+172 2d2+2
@@ -729,10 +745,11 @@ E
 #2548
 master illusionist mage dragon~
 the Master of Illusions~
-An enormous multi-colored three-headed dragon growls at you.
+A three-headed dragon in all the colors of the world growls at you.
 ~
-   The image of an ugly dragon flickers slightly, and where the dragon was now
-stands a small harmless looking old man.
+   The dragon flickers, and you can see through it, and there's a small old
+man behind it, in a nightshirt, who's working the heads with both hands and a
+foot.  'Grr', he says.  'Did you like the middle one?  He's NEW.'
 ~
 206 0 0 0 16 0 0 0 150 E
 21 13 -2 4d4+273 3d3+3
@@ -740,16 +757,18 @@ stands a small harmless looking old man.
 8 8 1
 WeaponReduction: 20
 E
+T 2528
 T 2501
 #2549
 necromancer master~
 the Necromancer~
-The Necromancer is here raising undead servants.
+The Necromancer is here, and shouts at people to lie down.
 ~
-   Attired all in black, the Necromancer is tall and gangly, but still quite an
-imposing figure.  A dark cowl shrouds most of his face, but two blazing embers
-which serve as eyes can be seen through the shadow.  The Necromancer shrieks
-some obscenities and orders his minions to attack.
+   He's tall, and thin, and all in black, with two hot coals where you'd like
+to see eyes.  He's wicked.  He'd tell you so himself.  He used to raise the
+dead, and work them till six, and lay them down again with a ribbon on.  It
+was the ribbon that he was proud of.  He hasn't sent anybody home for two
+years, and they all look at him, and he's going to take it out on you.
 ~
 234 0 0 0 16 0 0 0 -950 E
 25 12 -5 5d5+325 4d4+4
@@ -757,13 +776,15 @@ some obscenities and orders his minions to attack.
 8 8 1
 WeaponReduction: 25
 E
+T 2529
 T 2501
 #2550
 skeleton undead~
 the animated skeleton~
-An animated skeleton screams silently and attacks.
+A skeleton is here, and it screams, and there's no sound.
 ~
-   It feels no pain, and hacks at you ruthlessly.
+   It doesn't feel any pain, and that's the trouble with it.  It hacks at
+you, and looks hopeful.  It wants you to hack back harder.
 ~
 712874 0 0 0 16 0 0 0 -500 E
 15 17 1 3d3+172 2d2+2
@@ -773,24 +794,28 @@ E
 #2551
 undead giant~
 the undead giant~
-An undead giant lumbers towards you.
+A dead giant shuffles towards you, and he's so very tired.
 ~
-   This thing seems to be the reanimated corpse of a giant, creating an enormous
-zombie.
+   He was a giant, and he'd fallen off a mountain, and he'd thought that that
+was that.  You could sleep in one of his boots.  He'd let you.  He'd only
+like you to show him how it's done.
 ~
 712812 0 0 0 16 0 0 0 -500 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 0
 E
+T 2530
 #2552
 witch hag~
 the ugly witch~
-An ugly witch is here scrying out secrets.
+A witch with no face is here, and looks at somebody else's.
 ~
-   She has no face at all, just blank skin, rather disturbing.  From about where
-her mouth should be, comes a disgusting giggling sound that makes your skin
-crawl with revulsion.
+   She's got no face at all, only skin, quite smooth, like an egg.  There's a
+giggle coming out from about where the mouth should be.  She sees everybody,
+all day long, and she knows what each of them can't bear.  Nobody's ever
+looked back at her.  She'd got a wave from a guest once, in the mirror, and
+she's knitting something for them.
 ~
 108 0 0 0 16 0 0 0 -450 E
 20 14 -2 4d4+260 3d3+3
@@ -798,13 +823,17 @@ crawl with revulsion.
 8 8 2
 WeaponReduction: 20
 E
+T 2531
 T 2501
 #2553
 librarian mage~
 the Librarian~
-The Librarian has fallen asleep at his desk here.
+The Librarian has gone to sleep at the desk here.
 ~
-   He looks like a rather peaceful old man.
+   He's a peaceful old man, with his cheek on the list.  He gave somebody a
+knife two years ago, and a loan slip, and he'd thought that it was for the
+bread.  He's got a stamp in his hand.  If a book's late he'll wake up.  He'll
+wake up for you, too, and you'll wish that you were a book.
 ~
 234 0 0 0 16 0 0 0 450 E
 23 13 -3 4d4+299 3d3+3
@@ -812,15 +841,17 @@ The Librarian has fallen asleep at his desk here.
 4 8 1
 WeaponReduction: 20
 E
+T 2532
 T 2501
 #2554
-apprentice~
-the Master's apprentice~
-The Master's apprentice leaps to halt your passage.
+apprentice gray~
+the Gray Master's apprentice~
+The Gray Master's apprentice jumps up, and stands in your way.
 ~
-   A powerful wizard in his own right, the apprentice of the master of balance
-has given up his station in the mage guild hierarchy in order to serve the Great
-Master in hopes of gleaning secrets one could never hope to uncover alone.
+   She's a great wizard already, and she'd have a tower of her own by now, if
+she'd wanted one.  She stayed on, to see how it comes out.  She counts the
+pebbles at night, while he's asleep.  She gets the same number as he does.
+She'd so hoped that he was only getting old.
 ~
 110 0 0 0 16 0 0 0 0 E
 24 12 -4 4d4+312 4d4+4
@@ -832,11 +863,12 @@ T 2501
 #2555
 cat gray familiar~
 the gray cat~
-A gray cat is lounging lazily here.
+A gray cat lies here, half in the light and half out of it.
 ~
-   The gray cat cocks an ear towards you, sensing your scrutiny, then purrs
-contentedly.  It looks rather harmless, until you notice its very large claws.
-
+   The gray cat turns one ear to you, and purrs.  She looks quite harmless,
+and then she stretches, and you see how far the claws go.  She's fifteen, and
+she'd been getting stiff, and she isn't any more.  He's written that on the
+wall, too, down by the floor, where he'd hoped that you wouldn't see it.
 ~
 74 0 0 0 524304 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
@@ -844,11 +876,15 @@ contentedly.  It looks rather harmless, until you notice its very large claws.
 8 8 2
 E
 #2556
-master guildmaster gray~
-the Master of Neutrality~
-The Master of Neutrality is here contemplating the balance of the Universe.
+master guildmaster gray neutrality~
+the Master of the Gray Light~
+The Master of the Gray Light is here, and counts something.
 ~
-   He looks quite peaceful.
+   He looks peaceful, and he used to be.  He's a gray man, with gray eyes,
+and ink on one finger.  He doesn't think that it's wicked, and he doesn't
+think that it's kind.  He thinks that it's a loan.  He's worked out how much,
+and to the day, and there's only one thing that he hasn't got, and it's a
+name to put at the top of the bill.
 ~
 2894 0 0 0 16 0 0 0 0 E
 30 10 -8 6d6+390 5d5+5
@@ -856,15 +892,16 @@ The Master of Neutrality is here contemplating the balance of the Universe.
 8 8 1
 WeaponReduction: 25
 E
+T 2533
 T 2501
 #2557
-apprentice black~
-the black robed apprentice~
-A black robed apprentice jumps from the shadows and attacks.
+apprentice black dark~
+the Dark Master's apprentice~
+The Dark Master's apprentice jumps out of the shadows at you.
 ~
-   She bears a wicked looking scar down the side of her face, though once she
-must have been beautiful, now the scar combined with what seems to be a
-permanent scowl make her looks quite fearsome.
+   She's got a scar down one side of her face, and a scowl over all of it.
+She'd come here to be feared, and nobody fears you if you walk the dog twice
+a day.  She'll have to start with you.
 ~
 110 0 0 0 16 0 0 0 -750 E
 20 14 -2 4d4+260 3d3+3
@@ -878,8 +915,9 @@ cat black familiar~
 the black cat~
 A black cat with its fur up hisses at you.
 ~
-   It looks both mean and dangerous.  Petting seems to be completely out of the
-question.
+   It's mean, and it's dangerous, and it's got a bell on, and it'll kill you
+if you mention that.  Petting is out of the question.  There's dog hair on
+its side, from where it sleeps.
 ~
 74 0 0 0 524304 0 0 0 -800 E
 16 17 0 3d3+184 2d2+2
@@ -887,11 +925,15 @@ question.
 8 8 0
 E
 #2559
-master guildmaster black~
-the Master of the Black Robes~
-The Master of the Black Robes is here plotting vile deeds.
+master guildmaster black dark~
+the Master of the Dark~
+The Master of the Dark is here, and plans to rule the world.
 ~
-   The Master glares at you.
+   He glares at you.  He's got the eyebrows for it.  An army that can't fall
+down, and a king who can't die: he's worked it all out, and he could have
+started two years ago.  He says that it's the paperwork.  You look at him,
+and you see somebody who's wanted a thing for the whole of his life, and it's
+been put into his hand, and he's seen the size of it.
 ~
 3662 0 0 0 16 0 0 0 -1000 E
 30 10 -8 6d6+390 5d5+5
@@ -899,14 +941,17 @@ The Master of the Black Robes is here plotting vile deeds.
 8 8 1
 WeaponReduction: 25
 E
+T 2534
 T 2501
 #2560
 apprentice white~
-the white robed apprentice~
-A white robed apprentice screams at your desecration of goodness.
+the White Master's apprentice~
+The White Master's apprentice screams that you aren't worthy.
 ~
-   He looks like a fanatic.  The white robed apprentice screams 'Thou art
-unworthy of this honor!  '
+   'THOU ART UNWORTHY!' he screams.  He's very young, and very clean, and
+he's read all the letters on the wall.  He's asked where the new ones are.
+He was told that people are busy.  He's screaming a bit louder than he needs
+to.
 ~
 174 0 0 0 16 0 0 0 750 E
 20 14 -2 4d4+260 3d3+3
@@ -918,9 +963,11 @@ T 2501
 #2561
 cat white familiar~
 the white cat~
-A white cat is here preening its fur.
+A white cat is here, and washes a white paw.
 ~
-   It seems to be nothing more than a large ball of fluff with claws.
+   It's a big ball of fluff, and there are claws in it, somewhere.  It's been
+washing that paw for quite some time.  There's nothing on it.  There's never
+anything on anything, in here.
 ~
 74 0 0 0 524304 0 0 0 800 E
 15 17 1 3d3+172 2d2+2
@@ -928,11 +975,14 @@ A white cat is here preening its fur.
 8 8 0
 E
 #2562
-master guildmaster white~
-the Master of Goodness~
-The Master of Goodness is here frowning at your intrusion.
+master guildmaster white goodness~
+the Master of the White Light~
+The Master of the White Light is here, and is sorry that you've come.
 ~
-   He looks like a self-righteous bastard.
+   He's got white hair, and a soft voice, and he's as sure as a wall.  Nobody
+ought to have to lose anybody.  He'll tell you that, and he'll mean it, with
+tears in his eyes.  If you say 'but', then he can't hear you.  He isn't a bad
+man.  It'd be so much easier to stop him if he were.
 ~
 3406 0 0 0 16 0 0 0 1000 E
 30 10 -8 6d6+390 5d5+5
@@ -940,14 +990,17 @@ The Master of Goodness is here frowning at your intrusion.
 8 8 1
 WeaponReduction: 25
 E
+T 2535
 T 2501
 #2563
 cat calico familiar~
 the calico cat~
-A large calico cat is lounging about here.
+A large calico cat lies here, and it's having the best of the cushion.
 ~
-   It looks incredibly large for a cat, no doubt a giant of its species.  A
-beautiful jewel encrusted collar about its neck is its only adornment.
+   It's the biggest cat that you've ever seen, and it's got jewels on its
+collar, and they're real.  It's the only one here who isn't afraid of
+anybody.  It was a stray.  It had come in with the coal.  It looks at the
+pale window, now and then, and its fur goes up, all along its back.
 ~
 74 0 0 0 524304 0 0 0 0 E
 25 12 -5 5d5+325 4d4+4
@@ -955,15 +1008,18 @@ beautiful jewel encrusted collar about its neck is its only adornment.
 8 8 0
 WeaponReduction: 25
 E
+T 2536
 #2564
 guildmaster grand mistress~
 the Grand Mistress~
-The Grand Mistress of Magic is sitting here.
+The Grand Mistress of Magic is sitting here, on the edge of her throne.
 ~
-   She looks quite comfortable on her emerald throne.  Amazingly young and
-pretty for one of such stature in the guild, no doubt she has kept her youthful
-appearance through the use of strong magicks.  The Grand Mistress pets her
-familiar and smiles at you in confidence.
+   She looks about twenty, and very pretty, and then she looks at you, and
+it's like looking down a well.  She'd carried it home in her lap, all the way
+from the north, to keep the wind off it.  She's got four friends who grew
+old, and she's got a cat.  She strokes it, and smiles at you, as if you'd
+come about the end of something, and she'd been hoping for somebody, and
+she'd still have to say no.
 ~
 2062 0 0 0 16 0 0 0 0 E
 30 10 -8 6d6+390 5d5+5
@@ -971,5 +1027,6 @@ familiar and smiles at you in confidence.
 8 8 2
 WeaponReduction: 25
 E
+T 2537
 T 2501
 $
