@@ -1,51 +1,73 @@
 #5500
-Underground~
-   The small passage continues west and east.
+Underground, By The Handprints~
+   Handprints cover the walls of this passage from end to end, one for each
+person who helped to dig.  A good many of them are small.  The passage leads
+east and west.
 ~
 55 9 0 0 0 0
 D1
+You see Underground, By The Dip.
 ~
 ~
 0 -1 5501
 D3
+You see Underground, By The Fig Roots.
 ~
 ~
 0 -1 5493
+E
+handprints prints walls~
+   You put your hand on one.  It fits.  You hope that they got a house.
+~
 S
 #5501
-Underground~
-   The small passage continues west and east.
+Underground, By The Dip~
+   The passage goes down a bit here, and then up again, because somebody had
+dug it in the dark.  It leads east and west.
 ~
 55 9 0 0 0 0
 D1
+You see Underground, By The Stool.
 ~
 ~
 0 -1 5502
 D3
+You see Underground, By The Handprints.
 ~
 ~
 0 -1 5500
+E
+passage wall~
+   'SORRY, that was me', says a scratch at the lowest point.  'Yusra.'
+~
 S
 #5502
-Underground~
-   The small passage continues west and east.
+Underground, By The Stool~
+   There's a stool here, for people who can't go on, and a jug of water
+beside it.  The passage leads east and west.
 ~
 55 9 0 0 0 0
 D1
+You see a Dark Passage.
 ~
 ~
 0 -1 5488
 D3
+You see Underground, By The Dip.
 ~
 ~
 0 -1 5501
+E
+stool jug water~
+   The jug is full.  Somebody comes all this way to see to that, every day,
+although there hasn't been anyone since the week after the opening.
+~
 S
 #5503
 Clerics' Sanctum~
-   You walk down the staircase into the silent inner sanctum.  Here sits
-your guildmaster ready to assist you when the time is right.  The room
-is completely silent.  The only obvious exit is back up the staircase
-into the the Nectar.
+   It's quite still in this round room below the bar of the clerics.  Your
+guildmaster sits here, with his eyes shut, and he will teach you when the
+time is right.  The only way out that you can see is back up the stairs.
 ~
 55 152 0 0 0 0
 D1
@@ -55,237 +77,354 @@ scratches in it.
 secret door~
 1 -1 5479
 D4
+The stairs lead up to the Nectar Of The Gods.
 ~
 ~
 0 -1 5519
+E
+room walls~
+   There's an ear trumpet beside the eastern wall.  He hears them down there,
+at night, with their soup.  He leaves out bread.
+~
 S
 #5504
 The Chamber Of The High Priest~
-   You have entered the chamber of the most holy man in New Thalos.  The
-High Priest advises the Sultan on all matters in the world of the sacred.
-From what you have heard however, this holy man has a bit of a temper,
-and he doesn't look very happy that you've disturbed his prayers.
-   The only obvious exit is south.
+   This is the room of the High Priest, the holiest man in New Thalos.  He
+advises the Sultan on all sacred things.  He was praying, and he had his feet
+up, and he isn't at all happy to see you.  The only way out is to the south.
 ~
 55 8 0 0 0 0
 D2
+You see inside The Temple.
 ~
 ~
 0 -1 5508
+E
+desk prayers paper~
+   There's a sheet of paper on the desk.  'Things to pray for: 1.' He has got
+as far as that.  Everybody is well, and everybody is rich, and no one has
+asked him for anything in six years.
+~
 S
 #5505
 By The Altar~
-   You are by the temple altar in the northern end of Temple of New
-Thalos.  A huge altar made of highly polished black onyx is standing
-in front of you.  Behind this altar sits a twelve foot tall statue of
-Akbal, the highest god in all the lands.
+   A huge altar of black onyx stands here at the northern end of the temple,
+and behind it sits a statue of Akbal, twelve feet tall.  He's the highest god
+in all the lands, or at least in all of this one.  The temple goes on to the
+south.
 ~
 55 88 0 0 0 0
 D2
+You see inside The Temple.
 ~
 ~
 0 -1 5509
 E
-statue~
-   Looking up the huge statue you see Akbal calmly gazing out across his lands,
-he seems pleased.
+statue akbal~
+   Looking up the huge statue you see Akbal calmly gazing out across his
+lands, he seems pleased.  If you stand on the far left he seems a bit less
+pleased.  One foot of him is of a different stone, dark and cracked.  They
+got the foot out of the old temple, and they built the rest onto it.
+~
+E
+altar onyx~
+   It has been polished so much that you can see the whole temple in it,
+upside down.
 ~
 S
 #5506
 The Weavers' Guild~
-   Rows and rows of uncut cloth lie about waiting to be hemed up
-into tailored clothes.  Cotten is brought in from the country side
-and spun up into cloth and dyed different colors.  A young boy walks
-in, grabs a pile of clothing and leaves.
+   Cloth hangs from the ceiling in here like the sails of a fleet, in every
+color that you can name, and one that you can't.  The weavers are all at it.
+A boy takes a pile of clothes, and runs.  The street is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see Guildsman's Row.
 ~
 ~
 0 -1 5461
+E
+cloth color sails~
+   It's a sort of blue.  It was the color of the doors in the old city.  The
+master weaver mixed it one night, and hung it at the back.  People come in,
+and stop in front of it, and forget what they wanted.
+~
 S
 #5507
 The Craftsmans' Guild~
-   You have entered a busy workshop filled with people running amok
-with various tools and materials.  The air is tense with the rush to
-complete various projects and creations.
+   Everyone in this workshop is in a great hurry, and has a pencil behind
+both ears.  They're making chairs, clocks, birdcages, and a thing with a
+crank that nobody will admit to.  The street is to the west.
 ~
 55 8 0 0 0 0
 D3
+You see Guildsman's Row.
 ~
 ~
 0 -1 5461
+E
+chairs clocks crank thing~
+   They've got a big order for tables.  Nobody has ever broken one, so they
+give them away for weddings.  You ask what they do with the ones that get
+old.  They look at you, politely.
+~
 S
 #5508
 Inside The Temple~
-   The temple continues here, but not on such a grand scale.  The place
-still looks immaculate.  To the north you see the chamber of the High
-Priest and a sign on the door in BIG letters thats reads 'DO NOT DISTURB'
-To the south is the entrance to the Clerics' Guild.
+   This is a side hall of the temple, and it's a bit smaller and a good deal
+homier.  There's a door to the north with a sign on it, in BIG letters.  The
+guild of the clerics is to the south, and the big hall is to the east.
 ~
 55 72 0 0 0 0
 D0
+The sign on the door says 'DO NOT DISTURB'.
 ~
 ~
 0 -1 5504
 D1
+You see inside The Temple.
 ~
 ~
 0 -1 5509
 D2
+You see the Entrance To The Guild of Clerics.
 ~
 ~
 0 -1 5512
+E
+sign letters door~
+   'DO NOT DISTURB'. And below it: 'THIS MEANS YOU'.
+~
 S
 #5509
 Inside The Temple~
-   Huge marble pillars rise on either side of you and grab hold of
-the ceiling.  Between each of these, fine softstone frescoes have
-been carved depicting scenes from the religous history of New Thalos.
-Rows of pews face forward giving their full attention to the pulpit
-rising high above the ground.  The deep red carpeting underfoot shows
-not a speck of wear or dirt.  It is obvious that New Thalonians take
-religion seriously.
+   Huge marble pillars hold up the roof of this temple, with paintings on the
+walls in between.  Benches stand in rows, all facing the pulpit, and there's
+a red carpet without one footprint in it.  The altar is to the north, and the
+gates are to the south.  A small room is to the east, and a side hall is to
+the west.
 ~
 55 200 0 0 0 0
 D0
+You see by The Altar.
 ~
 ~
 0 -1 5505
 D1
+You see the Donation Room.
 ~
 ~
 0 -1 5510
 D2
+You see the Temple Gates.
 ~
 ~
 0 -1 5513
 D3
+You see inside The Temple.
 ~
 ~
 0 -1 5508
+E
+paintings painting frescoes pillars~
+   They tell the story of the city, from left to right.  Here they dig the
+first well.  Here they put up the gate.  Here's the Sultan, cutting the
+ribbon.  Before the first picture there's a curtain.  You look behind it, and
+it's red and black, and there are a lot of very small people running.  Then
+somebody coughs, and you let it drop.
+~
+E
+benches carpet pulpit~
+   The front row has a brass plate on it.  'RESERVED FOR THE ONES WHO ARE
+STILL COMING.'
+~
 S
 #5510
 The Donation Room~
-   This room is new to the temple, it was created during the hard times
-that had struck the city in recent decades.  Luckily for them the Sultan
-had been hoarding some of the basic neccesities for just such an occasion.
-These days the donation room depends on the generosity of wealthy
-adventurers, and a curse on any that walk in to take everything.
+   People leave things here for those who need them, and take things if they
+need to.  It was a great help in the hard times.  There aren't supposed to be
+any hard times now, and so nobody likes to be seen going in.  The temple is
+to the west.
 ~
 55 12 0 0 0 0
 D3
+You see inside The Temple.
 ~
 ~
 0 -1 5509
+E
+curse sign wall~
+   'Take what you need.  If you take ALL of it, may your left shoe squeak for
+ever.'  It's signed by the High Priest.  He means it.
+~
+E
+shelves shelf~
+   There's a coat here with a note in the pocket.  'For whoever sleeps by the
+warm wall.'
+~
 S
 #5511
-The Museum Of The Greater Gods~
-   Four large stone statues reside in the museum.  They were constructed
-by the people of New Thalos to pay homage to the saints they believe to
-have saved all their lives.
-   The museum continues to the south.
+The Museum Of The Founders~
+   Four of the eight founders of New Thalos stand here, twice as big as life,
+and in very good marble.  They look as if they could step down at any moment.
+Please don't annoy them.  The museum goes on to the south, and the street is
+to the west.
 ~
 55 12 0 0 0 0
 D2
+You see the Museum Of The Founders.
 ~
 ~
 0 -1 5516
 D3
+You see Guildsman's Row.
 ~
 ~
 0 -1 5462
+E
+plate plates sign~
+   'THE FOUNDERS. They led four thousand people across the desert, in nine
+days, on foot.  PLEASE DO NOT TOUCH. They're level 15, and they've been
+through enough.'
+~
 S
 #5512
 The Entrance To The Guild of Clerics~
-   This hall pales in comparison to that of the main hall, but is
-beautiful in its own right.  Shaven heads and brown robes can be
-seen milling about quitely talking to each other.  North is back
-inside the temple proper, and south is the entrance to the clerics'
-bar.
+   Men and women with shaved heads and brown robes stand about here, and talk
+in whispers.  The guild of the clerics is to the south, and only clerics are
+let through.  The temple is to the north.
 ~
 55 152 0 0 0 0
 D0
+You see inside The Temple.
 ~
 ~
 0 -1 5508
 D2
+The bar of the clerics.  The guard would like to see your holy symbol first.
 ~
 ~
 0 -1 5519
+E
+whispers men women robes~
+   'Did you hear?'  'What?'  'NOTHING.' 'Still?'  They shake their heads.
+They'd trained for plagues.
+~
 S
 #5513
 The Temple Gates~
-   You stand before the entrance way to the Temple of New Thalos.  Two
-large wrought iron gates lie open before you.  Although they might not
-ever be used the priests in the temple are ready to defend themselves,
-should their city ever come under seige again.
+   You stand in front of the temple of New Thalos, between two big gates of
+iron.  They're open.  The priests can shut them in a count of nine, and hold
+them for a month.  They practice it on Tuesdays.  The temple is to the north,
+and steps lead down to the square in the south.
 ~
 55 0 0 0 0 1
 D0
+You see inside The Temple.
 ~
 ~
 0 -1 5509
 D2
+Marble steps lead down to Temple Square.
 ~
 ~
 0 -1 5520
 D5
+Marble steps lead down to Temple Square.
 ~
 ~
 0 -1 5520
+E
+gates gate iron priests~
+   There are a hundred small beds behind the left one, folded up, and water
+for a month.  'Just in case,' says a young priest.  He's never been told in
+case of what.
+~
 S
 #5514
 Ahkeem's Stuff~
-   You step into a shop swirling with smoke.  Ahkeem seems to have a
-liking for things not of this world... very strange stuff indeed.
+   You step into a swirl of sweet smoke, and somewhere in it there's a
+mirror, and somewhere in that there's Ahkeem.  He has seen your shoes.  He'll
+be brave about it.  You can LIST what he has, and BUY it.  The market is to
+the south.
 ~
 55 8 0 0 0 0
 D2
+You see Northwestern Market Square.
 ~
 ~
 0 -1 5414
+E
+mirror smoke~
+   You look better in it than you do.  It's that kind of a mirror.  He
+charges extra for it.
+~
+E
+dummy dummies coat~
+   A coat hangs in the corner, with burned sleeves, and a sheet over it.  'My
+master's,' says Ahkeem.  'It isn't for sale.  It isn't even a good coat.'
+~
 S
 #5515
 Vera's Veggies~
-   This is a busy place.  Customers shuffle around, bartering for lower
-prices on the wide selection of vegetables.  You can still hear your
-mother telling you 'Eat your Veggies'.  That is probably why you are
-spending time in the city of New Thalos and not with her.  But wait...
-Vera looks just like your mother!
+   Vera's shop is full of people who are pinching the tomatoes.  It's all as
+fresh as this morning.  You can still hear your mother telling you to eat
+your veggies.  That's probably why you're here, and not at home with her.
+But wait... Vera looks just like your mother!  You can LIST what she has, and
+BUY it.  The market is to the south.
 ~
 55 8 0 0 0 0
 D2
+You see Northeastern Market Square.
 ~
 ~
 0 -1 5416
+E
+tomatoes vegetables veggies~
+   'Sit up straight,' says Vera, without turning around.  You were already
+standing.
+~
 S
 #5516
-The Museum Of The Greater Gods~
-   Four large stone statues reside in the museum.  They were constructed
-by the people of New Thalos to pay homage to the saints they believe to
-have saved all their lives.
-   The museum continues to the north.
+The Museum Of The Founders~
+   Four more of the city's founders stand here in marble, and look over your
+head at something far away.  There's a small box in front of them, for
+flowers.  The museum goes on to the north, and the street is to the west.
 ~
 55 12 0 0 0 0
 D0
+You see the Museum Of The Founders.
 ~
 ~
 0 -1 5511
 D3
+You see Guildsman's Row.
 ~
 ~
 0 -1 5463
+E
+box flowers~
+   Somebody has put eight figs in it, wrapped in a bit of blue cloth.
+~
+E
+space wall floor~
+   There's an empty place at the end of the row, with a ninth stone for
+somebody to stand on.  It hasn't got a name on it.  You ask the keeper.  'She
+stayed behind to hold the gate,' he says, and then he's got to go and dust
+something.
+~
 S
 #5517
 The Base Of The Tower~
-   You walk into a cold room whose only feature is an old wooden
-staircase spirling up along the wall to a higher level.  Up these
-stairs you are told awaits the old mage who may be able to help
-you advance in your studies.
+   This cold, round room has nothing in it but a wooden staircase that winds
+up along the wall.  The leader of the mages lives at the top, and he may help
+you with your studies, if he can find his glasses.  The courtyard is to the
+east.
 ~
 55 24 0 0 0 0
 D1
+You see the Mages' Courtyard.
 ~
 ~
 0 -1 5518
@@ -295,232 +434,326 @@ You see some small scratches on the floor near the base of the wall.
 door secret~
 1 -1 5524
 D4
+The stairs wind up to a room full of bubbling noises.
 ~
 ~
 0 -1 5548
+E
+staircase stairs wall~
+   Every step says something else when you stand on it.  The fourth one says,
+'Oh, it's you.'
+~
 S
 #5518
 The Mages' Courtyard~
-   You enter a small tiled courtyard with a small fountain in the middle.
-Around the sides are four wrought iron benches with cushions where the
-mages of the land sit and exchange ideas.  To the west stands a two-story
-tower where the leader of the mages' guild performs his experiments.
+   A small fountain splashes in the middle of this courtyard, and mages sit
+on the benches around it and disagree with each other.  A cloud follows one
+of them about.  The tower is to the west, and the way out is to the south.
 ~
 55 16 0 0 0 1
 D2
+You see the Entrance To The Mages' Tower.
 ~
 ~
 0 -1 5525
 D3
+You see the Base Of The Tower.
 ~
 ~
 0 -1 5517
+E
+mages mage cloud fountain benches~
+   'It can't be a spell,' says one.  'Spells wear off.'  'Everything wears
+off,' says another.  They look at the fountain.  The same drop has been going
+around in it since the opening.  They've given it a name.
+~
 S
 #5519
 Nectar Of The Gods~
-   You are startled by the lavishness of this place.  From what you
-know of clerics they are supposed to be humble people, giving all their
-material goods to their cause.  Perhaps because only clerics are
-allowed to enter this bar they have condoned making it as comfortable
-as possible.  In the corner stands a staircase leading down to the
-meditaion chambers.
+   You'd heard that clerics are humble people, who give away all that they
+have.  This must be where they give it to.  The chairs are deep, and the cups
+are gold, and there's a plate of small cakes going around.  Stairs in the
+corner lead down to a room for quiet thought.  The way out is to the north.
 ~
 55 152 0 0 0 0
 D0
+You see the Entrance To The Guild of Clerics.
 ~
 ~
 0 -1 5512
 D5
+The stairs lead down to a very quiet room.
 ~
 ~
 0 -1 5503
+E
+cakes cups chairs~
+   You take a cake.  A very old cleric nods at you.  'Penance,' she says, and
+takes two.
+~
 S
 #5520
 Temple Square~
-   You are standing on the meeting grounds of those with holy
-intentions.  Monks, bards, paladins and clerics mill around
-either preaching or listening to their fellows preach.  Huge
-marble steps lead up to the gates of the temple and Main Street
-lies to the south.
+   Everybody with something holy to say comes to this square and says it, all
+at the same time.  Monks, bards and paladins stand on boxes in a big circle.
+Marble steps lead up to the temple in the north, and Main Street is to the
+south.
 ~
 55 68 0 0 0 1
 D0
+Marble steps lead up to the gates of the temple.
 ~
 ~
 0 -1 5513
 D2
+You see West Main Street.
 ~
 ~
 0 -1 5424
 D4
+Marble steps lead up to the gates of the temple.
 ~
 ~
 0 -1 5513
+E
+boxes box monks bards paladins~
+   'THE END IS NEAR!' shouts one of them.  He's lost most of his crowd.  'Go
+on, then!'  somebody calls back.  'We're waiting!'
+~
 S
 #5521
 The Bank~
-   You stand in a large building decorated with black marble and red
-satin.  Huge pillars support an arched ceiling far above your head.
-You wonder at the skill the dwarves have for detail as you examine
-the trim.  Fine silver separates the polished blocks that make up the
-floor.
+   This is the First Royal Bank of New Thalos, all black marble and red
+satin.  The dwarves who made it left out nothing, and there's silver between
+the stones of the floor.  A line of people is waiting to put money in.  No
+one is waiting to take any out.  The market is to the east.
 ~
 55 24 0 0 0 0
 D1
+You see Northwestern Market Square.
 ~
 ~
 0 -1 5414
+E
+floor silver stones marble~
+   You can use your account here: BALANCE, DEPOSIT and WITHDRAW, and there's
+a boy with a cloth who'll polish the coin afterwards.
+~
+E
+line people~
+   'It's for a rainy day,' says the woman in front of you.  It hasn't rained
+since the opening.  She seems to be looking forward to it.
+~
 S
 #5522
 The Butchery~
-   This shop has the aroma of freshly slaughterd beasts.  You feel right
-at home.  You see a fairly simple set up.  The corpses... er... selections
-hang on hooks, still bleeding into catch pans that drain into a single
-underground vat.  You wonder where that leads...
+   This shop smells of blood and sawdust, and you feel right at home.  The
+corpses... er... selections hang on hooks, and drip into pans, and the pans
+drain into a single vat below the floor.  You wonder where that leads... You
+can LIST what there is, and BUY it.  The market is to the west.
 ~
 55 8 0 0 0 0
 D3
+You see Northeastern Market Square.
 ~
 ~
 0 -1 5416
 E
 vat~
-   You think you hear noises from the vat...  Naaah.
+   You think you hear noises from the vat... Naaah.
+~
+E
+hooks selections~
+   One of the chickens winks at you.  It's a trick of the light.  It's a
+trick that it does rather often.
 ~
 S
 #5523
 The Witch's Brew~
-   The first thing you notice as you walk into this spacious shop is
-the hundreds of candles that line the shelves.  The swirling mist that
-surrounds your feet makes it seem that you have stepped into a gateway
-to another plane.  A cluttered table stands near the far wall, opposite
-the doorway.
+   Hundreds of candles burn on the shelves of this shop, and a warm mist
+swirls around your knees.  The candles don't get any shorter.  The witch has
+stopped charging for them.  You can LIST the potions, and BUY them.  The
+street is to the south.
 ~
 55 8 0 0 0 0
 D2
+You see East Main Street.
 ~
 ~
 0 -1 5429
+E
+candles candle mist~
+   She misses the stubs.  She used to make little boats out of them, for the
+children.
+~
+E
+table~
+   It's covered in jars.  'TOE OF NEWT (gift).' 'EYE OF NEWT (gift).' 'NEWT
+(angry).'
+~
 S
 #5524
 Braheem's Magic Shop~
-   You enter a shop crowded with bookshelves and clutterd with scrolls.
-The owner seems to be hard at work on his latest magical creation.
-You see a small sign on the wall.
+   Bookshelves stand in this shop, and lean, and hang, and one of them is
+asleep.  Scrolls lie on everything.  The owner is working on something at the
+back, and he's told it twice to sit still.  There's a small sign on the wall.
+The street is to the south.
 ~
 55 8 0 0 0 0
 D2
+You see East Main Street.
 ~
 ~
 0 -1 5430
 E
 sign~
-   The sign reads:
+The sign reads:
 
-Welcome to Braheem's...
-
-LIST   - Shows you all of my wonderful creations.
-VALUE  - Shows what an item might be worth to me.
-SELL   - Allows you to rid yourself of excessive magic items.
-BUY    - Allows you to rid youself of excessive cash.
+   Welcome to Braheem's...
+     LIST  - Shows you all of my wonderful creations.
+     VALUE - Shows what an item might be worth to me.
+     SELL  - Allows you to rid yourself of excessive magic items.
+     BUY   - Allows you to rid yourself of excessive cash.
+~
+E
+bookshelves shelves scrolls~
+   You see some scratches on the floor.  Somebody moves one of the shelves
+now and then, or it moves by itself.
 ~
 S
 #5525
 The Entrance To The Mages' Tower~
-   The entrance hall is a small poor lighted room.  It would seem its
-only purpose is to house the powerful sorcerer standing here guarding
-the entrance.
+   This entrance hall is small and badly lit, and that's on purpose.  A
+powerful sorcerer guards the way to the north, and only mages are let
+through.  The street is to the south.
 ~
 55 152 0 0 0 0
 D0
+A courtyard with a fountain.  The guard would like to see a spell first.
 ~
 ~
 0 -1 5518
 D2
+You see inside the Eastern Gate of New Thalos.
 ~
 ~
 0 -1 5431
+E
+hall light~
+   There's a mat.  'WIPE YOUR FEET, OR ELSE', it says.  The word 'ELSE' is
+glowing.
+~
 S
 #5526
 The Entrance To The Guild of Warriors~
-   This small hall is merely a check point to keep the unwanted out.
+   This small hall keeps out everybody who isn't wanted.  There's a guard in
+it, and a dent in the wall at the height of a head, for each time that he had
+to say it twice.  Only warriors are let through to the south.  The city gate
+is to the north.
 ~
 55 152 0 0 0 0
 D0
+You see inside The West Gate Of New Thalos.
 ~
 ~
 0 -1 5423
 D2
+Very loud singing.  The guard would like to see your muscles first.
 ~
 ~
 0 -1 5533
+E
+dent dents wall~
+   They've been numbered.
+~
 S
 #5527
 The Repair Shop~
-   One of the most popular shops in New Thalos, this shop is always a
-hive of activity.  It is almost inhuman the way one man can fix all
-types of armor singlehandedly.  If you have an item in need of repair
-simply give it to the man behind the counter.
-There is a small sign on the counter.
+   You can hear hammering behind a curtain in this shop, but there's nobody
+at the counter.  The shelves are full of things that people have brought in,
+and there's dust on them, real dust.  It's the only shop in New Thalos that
+isn't doing well.  There's a small sign on the counter.  The street is to the
+north.
 ~
 55 12 0 0 0 0
 D0
+You see West Main Street.
 ~
 ~
 0 -1 5424
 E
 sign~
-   The sign reads:
-@
-Closed for renovations
+The sign reads:
+
+   Closed for renovations
+~
+E
+curtain hammering shelves things~
+   You look behind the curtain.  An old man sits there and hits an anvil with
+a small hammer, to keep his hand in.  Nobody's broken anything in six years.
+He was the best mender in the old city.  'You couldn't chip me a cup, could
+you?'  he says.
 ~
 S
 #5528
 The General Store~
-   The new found wealth of this beautiful city is apparent in the exotic
-items for sale here.  You wonder what would happen if you typed...LIST...
+   This shop sells everything that you'd need for a journey, and the man who
+runs it can't think why anyone would go on one.  You wonder what would happen
+if you typed...LIST... You can BUY things, too.  The market is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see Southwestern Market Square.
 ~
 ~
 0 -1 5408
+E
+shelves goods~
+   There's a whole shelf of glue.  'I was let down there,' says the
+shopkeeper.
+~
 S
 #5529
 Abdul's Armor~
-   The sound of hammering metal grows louder as you enter the armory.
-Young boys run to and fro carrying buckets of water and coal.  A few
-dwarves work on sections of armor in the back of the shop, their
-hammers working too fast to follow.  The walls are adorned in all of
-Abdul's prize creations.  Here you can purchase suits of armor meant
-to keep monsters from hacking you into little pieces.
-A note on the wall beckons your attention.
+   Boys run in and out of this armory with coal and water, and a few dwarves
+work at the back, with hammers that are too fast to see.  Abdul's best pieces
+hang on the walls.  Here you can buy a suit of armor meant to keep monsters
+from hacking you into little pieces.  There's a note on the wall.  The market
+is to the west.
 ~
 55 8 0 0 0 0
 D3
+You see Southeastern Market Square.
 ~
 ~
 0 -1 5407
 E
 note~
-   The note reads:
-@
-LIST  : gives you a list of items for sale.
-VALUE : tells you how much an item is worth to Abdul
-SELL  : sells an item to Abdul for a generous sum
-BUY   : Abdul's FAVORITE command lets you have an item for his low,
-                low price.
+The note reads:
+
+   LIST  : gives you a list of items for sale.
+   VALUE : tells you how much an item is worth to Abdul.
+   SELL  : sells an item to Abdul for a generous sum.
+   BUY   : Abdul's FAVORITE command lets you have an item for his low,
+           low price.
+~
+E
+walls armor pieces~
+   One breastplate hangs apart from the others, and it isn't for sale.  It
+has a hole right through it.  'I made that,' says Abdul.  'I make them
+thicker now.'
 ~
 S
 #5530
 The Mercenaries' Guild~
-   This guild is frowned upon by most of the population of New Thalos,
-but the laws of supply and demand are irresistable.  People come here
-when they feel unable or are unwilling to fight their own battles.  For
-a small fee you may hire a henchman.
+   People come here who can't fight their own battles, or who don't care to.
+The furniture is all screwed to the floor.  There's a bell on the counter,
+and a list of prices, and a man who looks at your neck while you read it.
+The street is to the north.
 ~
 55 8 0 0 0 0
 D0
+You see East Main Street.
 ~
 ~
 0 -1 5429
@@ -529,22 +762,33 @@ You notice some small scratches in the floor next to the eastern wall.
 ~
 door secret~
 1 -1 5532
+E
+prices list bell~
+   'SCOWLING: 5 gold.  SCOWLING, with a friend: 8 gold.  WE DON'T DO
+BIRTHDAYS (we do, but it's extra).'
+~
+E
+furniture floor~
+   There are some small scratches on the floor next to the eastern wall.
+~
 S
 #5531
 The Mercenaries Guild~
-   This is the storage room for the mercenaries to be hired.
+   This is the storage room for the mercenaries to be hired.  They sit on a
+shelf, with a tag on the toe.
 ~
 55 520 0 0 0 0
 S
 #5532
 Entrance To The Thieves' Guild~
-   This small, dark room has a single torch mounted in the wall for
-light. There is a small wooden bench and a book lying on it.  The
-assassin guarding the entrance from 'outsiders' stands as you walk
-in.
+   A single torch burns in this small, dark room.  There's a bench with a
+book on it, and a man who had been sitting there, and now he's behind you.
+Only thieves are let through to the south.
 ~
 55 153 0 0 0 0
 D2
+You see nothing there.  That's how good it is.  The guard would like to see
+your hands first.
 ~
 ~
 0 -1 5539
@@ -552,31 +796,42 @@ D3
 ~
 door secret~
 1 -1 5530
+E
+book bench~
+   'GUEST BOOK. Please sign.'  You feel for your pen.  The man gives it back
+to you.
+~
 S
 #5533
 The Whet Stone~
-   Very large men with very large swords drink beer from very large mugs.
-Everything in this room is BIG.  The large round tables are scuffed and
-nicked from the numerous bar brawls that have sprung up.  It might be a
-good idea to hold your tounge for a while as you soak up the atmosphere.
-   There is an exit to the east where the master swordsman awaits pupils
-to train with.
+   Very large men and women drink beer from very large mugs in here.
+Everything is BIG. The tables have been thrown so often that they've got
+handles on.  It might be a good idea to hold your tongue for a while.  The
+practice yard is to the east, and the way out is to the north.
 ~
 55 152 0 0 0 0
 D0
+You see the Entrance To The Guild of Warriors.
 ~
 ~
 0 -1 5526
 D1
+You see the Tournament And Practice Yard.
 ~
 ~
 0 -1 5534
+E
+tables table mugs beer~
+   They sing the old marching song.  It's got nine verses.  They always stop
+after the eighth, and look into their beer, and somebody buys a round.
+~
 S
 #5534
 The Tournament And Practice Yard~
-   This is a wide expanse of grass filled with dummies, punching bags
-and swordpupils.  To the north you see a man dressed in black robes,
-unlike his iron clad comrades, who you assume to be your master.
+   Dummies, sandbags and beginners stand in rows on the grass of this yard,
+and all of them get hit a good deal.  A small man in black robes walks
+between them, and says 'Again.'  He's your guildmaster.  The way out is to
+the west.
 ~
 55 152 0 0 0 0
 D1
@@ -585,186 +840,267 @@ You see the grass near the base of the wall here is slightly torn.
 secret door~
 1 -1 5473
 D3
+A very loud room.
 ~
 ~
 0 -1 5533
+E
+dummies dummy sandbags beginners grass~
+   They heal overnight, the dummies.  One of the beginners has hit the same
+one ten thousand times.  He says that they've grown quite close.
+~
 S
 #5535
 The Bread Stand~
-   A small stand has been set up here, showing the shopkeep's humble
-selection.  You notice he has added a few things to his list.
+   The smell of this small stand has pulled you halfway across the market by
+the nose.  The bread was baked this morning.  It's always been baked this
+morning.  You can LIST what the baker has, and BUY it.  The market is to the
+north.
 ~
 55 8 0 0 0 0
 D0
+You see Southwestern Market Square.
 ~
 ~
 0 -1 5408
+E
+bread oven stand~
+   'I haven't had to get up at three since the opening,' says the baker.  He
+plays another card.  He's got rings under his eyes.  'I still wake up,' he
+says.
+~
 S
 #5536
 Igor's Implements Of Destruction~
-   You can't help but shiver as you look at the selection of vicious
-weapons.  Huge swords and wicked looking axes hang on pegs around the
-room.  A dwarf sits at a bench in the back hammering away on his latest
-creation.  It is here you can buy rare and exotic items not found in
-other parts of the world.
-A note catches your eye.
+   Huge swords and wicked axes hang around this room, and hooks, and things
+with hooks on them.  A dwarf is hammering at the back, and humming.  You can
+buy rare weapons here that you won't find anywhere else.  A note catches your
+eye.  The market is to the north.
 ~
 55 8 0 0 0 0
 D0
+You see Southeastern Market Square.
 ~
 ~
 0 -1 5407
 E
 note~
-   The note simply reads:
-@
-READ THE NOTE IN THE ARMORY
-@
-                          Igor.
+The note simply reads:
+
+   READ THE NOTE IN THE ARMORY
+
+                         Igor.
+~
+E
+hooks axes swords~
+   'NEVER NEEDS SHARPENING', says a card on every one of them.  The smallest
+axe looks a bit ashamed of itself.
 ~
 S
 #5537
 Ye Old Leather Shoppe~
-   You are standing on a thick oriental rug surrounded on all sides by
-racks of numerous leather goods.  A few women sit on leather cushions
-sewing in some detail work on custom ordered jackets.
+   You're standing on a thick rug, with racks of leather all around you.
+Some women sit on cushions and sew fringes onto a jacket.  The jacket is
+winning.  You can LIST what there is, and BUY it.  The alley is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see the Alley, Where People Stop Talking.
 ~
 ~
 0 -1 5466
+E
+racks jacket fringes women~
+   'It gets better with age, leather,' says one of the women.  She stops,
+with the needle in the air.  'It used to,' she says.
+~
 S
 #5538
 Smuggler's Inn~
-   You are inside a filthy inn, that seemingly has been cleaned in
-decades.  Poker tables line the walls and everyone stares at you as
-you walk in, you don't feel very welcome.  The bar has numerous
-knife holes in it and the bartender leans over waiting for your
-order.
+   This inn hasn't been cleaned in decades.  That's odd, because the city is
+six years old.  Everybody stops playing cards when you come in, and looks at
+you, and then they all sit on their cards.  The bar has knife holes in it.
+You can LIST the drinks, and BUY them.  The alley is to the west.
 ~
 55 8 0 0 0 0
 D3
+You see the Alley, By The Door With The Light.
 ~
 ~
 0 -1 5467
+E
+dirt holes bar tables~
+   They brought it with them, all of it, from the old city: the bar, and the
+tables, and the dirt.  They carried it across the desert on their backs.
+It's the oldest thing in New Thalos.  'You'd be surprised who comes here,'
+says somebody, 'of an evening, with his collar up.'
+~
 S
 #5539
 The Filthy Unicorn~
-   A draft chills your bones as you enter, though you see no open
-window or door.  Hooded figures lurk around in the shadows and speak
-in low voices.  A flash of steel lets you know that weapons are in
-great abundance in this crowd.  As you quickly check your beltpouch
-you notice a small staircase leading down.
+   It's drafty in here, although there isn't a window.  People with hoods sit
+in the corners and speak in low voices, and everyone has one hand under the
+table.  You feel for your purse.  It's there.  It's lighter.  A small stair
+leads down, and the way out is to the north.
 ~
 55 152 0 0 0 0
 D0
+You see Entrance To The Thieves' Guild.
 ~
 ~
 0 -1 5532
 D5
+A small stair leads down to a yard.  You can hear a bell not ringing.
 ~
 ~
 0 -1 5546
+E
+hoods people corners~
+   'Nothing to steal any more,' says a hood.  'I took a man's watch, and he'd
+got it back in the morning.'  There's some sad muttering.  'It takes the art
+out of it.'
+~
 S
 #5540
 The Warehouse~
-   You are standing in a large room used to store merchandise made in the
-city before it is shipped off.  All the items here are made in New Thalos
-and shipped to other parts of the land.
+   This is the big warehouse, and it's full to the roof with goods that are
+waiting to be shipped.  There are chairs, lamps, pots and shoes, and every
+single one of them is guaranteed.  The other half is to the east, and the
+street is to the south.
 ~
 55 8 0 0 0 0
 D1
+You see the Warehouse.
 ~
 ~
 0 -1 5541
 D2
+You see West Ishtar Drive.
 ~
 ~
 0 -1 5433
+E
+goods chairs lamps pots shoes guaranteed crates~
+   'GUARANTEED FOR EVER.' They've had one complaint so far.  A man in
+Midgaard wrote that his new chair had made his old one look sad.
+~
 S
 #5541
 The Warehouse~
-   Men walk to and fro counting crates and writing down their findings.
-This area of the warehouse is used for storing the raw materials brought
-in from areas outside the city.  These goods are then delivered to the
-various guilds.  The export area of the warehouses is to the south.
+   Men with lists walk between the heaps here, and count wood, and wool, and
+iron.  It's what the guilds use to make things with.  It hardly goes down.
+The other half of the warehouse is to the west, and the street is to the
+south.
 ~
 55 8 0 0 0 0
 D2
+You see West Ishtar Drive.
 ~
 ~
 0 -1 5434
 D3
+You see the Warehouse.
 ~
 ~
 0 -1 5540
+E
+heaps wood wool iron lists~
+   One heap has a cloth over it.  It's bricks.  They're black on one side.
+'Used,' says the list.  'Do not mention.'
+~
 S
 #5542
 The Shipwright~
-   The wood under you feet creaks from years of being soaked in saltwater.
-An old man with a curly, gray beard stand behind a small counter waiting
-to take your order.  Behind him are mounted various model sailboats and
-large fish.
+   The floor creaks under your feet like a ship, and he has built it that way
+on purpose.  Model boats and very large fish hang on the walls.  An old man
+with a gray beard stands behind the counter.  You can LIST the boats, and BUY
+one.  A small workroom is to the east, and the street is to the south.
 ~
 55 8 0 0 0 0
 D1
+You see the Drafting Room.
 ~
 ~
 0 -1 5543
 D2
+You see West Ishtar Drive.
 ~
 ~
 0 -1 5435
+E
+models model boats fish~
+   He'll tell you about every one of the fish.  The biggest is the one that
+isn't there.
+~
 S
 #5543
 The Drafting Room~
-   The walls are covered with paper sketchings of hull designs.  This room
-is used by the shipwright to build his creations on paper before making a
-single cut in wood.
+   Drawings of ships cover the walls of this room, one on top of the other.
+He puts it all down on paper, before he cuts any wood.  The shop is to the
+west.
 ~
 55 8 0 0 0 0
 D3
+You see the Shipwright.
 ~
 ~
 0 -1 5542
+E
+drawings drawing ships paper walls~
+   They get bigger towards the window.  The last one is as big as the table.
+It has room for four thousand, and it's called 'JUST IN CASE'.
+~
 S
 #5544
 The Forge~
-   Very much like the weaponsmith this man deals in the molding of metal.
-It seems that most of his creations deal with horses.  On the walls you
-see several horseshoes made of iron.  The room is hot, hotter than the
-desert just south of here, and one wonders how the smithy can stand it.
+   It's hotter in this forge than in the desert, and the smith doesn't seem
+to notice.  Horseshoes hang all over the walls, in every size, and one pair
+with heels.  You can LIST what there is, and BUY it.  The street is to the
+south.
 ~
 55 8 0 0 0 0
 D2
+You see East Ishtar Drive.
 ~
 ~
 0 -1 5437
+E
+horseshoes horseshoe walls pair~
+   The small ones are for luck.  He's sold one to every house in the city.
+'They've had all of it by now, I'd say,' says the smith.
+~
 S
 #5545
 The Royal Stables~
-   Nothing you wouldn't expect is here.  Several stalls hold the
-Sultan's choice Arabian Stallions, and each has their own trough
-for drinking.  A small boy wanders in sometimes with a shovel to
-remove the offensive by-product of such beasts.
+   The Sultan's own horses live here, and they live better than most people.
+Each has a trough, a blanket and a window with curtains.  A boy with a shovel
+comes by now and then, and sighs.  The hay loft is to the east, and the
+street is to the south.
 ~
 55 8 0 0 0 1
 D1
+You see the Hay Loft.
 ~
 ~
 0 -1 5549
 D2
+You see East Ishtar Drive.
 ~
 ~
 0 -1 5439
+E
+horses troughs shovel curtains~
+   One horse stands by itself, and it isn't an Arabian stallion.  It's gray,
+and it's got a scar on its flank.  It pulled the last cart out.  The Sultan
+comes down himself, at night, to feed it.  He doesn't smile when he does it.
+~
 S
 #5546
 The Secret Yard~
-   This is a hidden yard known to only a few people in New Thalos.  Here
-you may train in the arts of stealing, picking locks, and becoming almost
-invisible.
-   A small staircase leads back up to the Unicorn.
+   Hardly anyone knows about this yard, and you're one of them now.  You can
+learn to steal here, and to pick a lock, and to stand so still that people
+hang their coats on you.  A dummy covered in small bells hangs in the middle.
+The stair leads up.
 ~
 55 152 0 0 0 0
 D2
@@ -773,48 +1109,73 @@ You see some small scratches in the wall to the south.
 secret door~
 1 -1 5489
 D4
+A small stair leads up to the Unicorn.
 ~
 ~
 0 -1 5539
+E
+dummy bells bell~
+   You have to take the purse without ringing a bell.  You look at it, from
+over here, and it rings.
+~
 S
 #5547
 The Dump~
-   This is the place where the people of the city dump their trash.  Due
-to the constant winds blowing down the moutains the smell is usually blown
-outside the walls and over the desert.
+   The people of the city throw their rubbish away here, and there isn't much
+of it.  There's a very small heap in the middle of a very big yard.  The wind
+from the mountains blows the smell out over the desert, when it's in the
+mood.  The street is to the south.
 ~
 55 0 0 0 0 1
 D2
+You see East Ishtar Drive.
 ~
 ~
 0 -1 5442
+E
+heap rubbish trash~
+   It's mostly one thing.  People come here at night, and throw it in when
+nobody's looking: a burned shoe, a key, half a picture.  In the morning they
+come back, and look for it.
+~
 S
 T 5500
 #5548
 The Mage's Laboratory~
-   You stand in the top of an old stone tower.  Along the walls hundreds
-of potions, scroll, and wands lie in disaray.  The man you see before you
-sits hunched over a small wooden table with two beakers of bubbling liquid
-in front of him.  He looks up as you enter and smiles broadly.
+   You're at the top of an old stone tower, or at least of a new one that was
+built to look old.  Potions, scrolls and wands lie all over the place.  The
+man at the small table looks up from two bubbling beakers and beams at you.
+He's your guildmaster.  The stairs lead down.
 ~
 55 152 0 0 0 0
 D5
+The stairs wind down to a cold room.
 ~
 ~
 0 -1 5517
+E
+beakers table potions wands~
+   The one on the left turns blue in ten seconds.  That's how it's supposed
+to go.  He's been counting to nine for years.  'It's very exciting,' he says.
+~
 S
 #5549
 The Hay Loft~
-   Not as big as the ones you see on farms in the country, this hay loft
-serves as a storage area for the horses in the stables.  The young boy
-you saw with the shovel seems to have takes up residence on the second
-story.
+   Hay is piled up to the roof here, and there's a nest in it, with an apple,
+a blanket and a boy's things.  It isn't as big as the ones on a farm.  The
+stables are to the west.
 ~
 55 8 0 0 0 0
 D3
+You see the Royal Stables.
 ~
 ~
 0 -1 5545
+E
+nest hay blanket things boy~
+   There's a carved lion, about as long as your thumb.  It has been held so
+much that it hasn't got a face any more.
+~
 S
 #5550
 The Grand Entrance~
@@ -845,37 +1206,66 @@ D3
 S
 #5551
 The Library~
-   This building holds the vast collection of books and documents
-that have been brought here by the commitee apointed to recover the
-lost knowledge of Thalos.  Rows of shelves filled with book in every
-condition line the walls.  The air has the aroma of old parchment
-and glue.
+   The clever people of New Thalos have spent years bringing old books
+together here, to win back what Thalos once knew.  The shelves are full, and
+there's a smell of old paper and glue.  At the very back is one shelf with a
+cloth over it.  The street is to the east.
 ~
 55 40 0 0 0 0
 D1
+You see Kali Row.
 ~
 ~
 0 -1 5455
+E
+shelf cloth back~
+   You lift the cloth.  It's a shelf of burned books.  Some of them are only
+backs.  'The Streets of Old Thalos.'  'Songs of the Lion Gate.'  'Who We
+Were, volume 2.' A visitor's list hangs beside it, and it goes back six
+years.  There's one name on it, again and again: 'Lugh.  Lugh.  Lugh.  Lugh.'
+Below that is a bit of a map.  The old city lies in the middle of the desert,
+and somebody has written 'They are still there' across it.
+~
+E
+shelves books book~
+   You pull one out.  'A Short History of New Thalos.'  It's very short.  It
+starts on a Monday.
+~
 S
 #5552
 The Dance Hall~
-   You seem to have missed a huge party.  The janitors are here cleaning
-up the confetti and pieces of food.  Hundreds of empty beer mugs on the
-tables surrounding the dance floor suggest that the citizens love their
-drink.  There is still a banner on the wall.
+   The biggest party in the history of the city was held in this hall, and
+it's just about to end.  It's been about to end for six years.  Paper snow
+still hangs in the air, and hundreds of mugs stand on the tables.  The
+cleaners are leaning on their brooms by the wall.  There's a banner.  The
+street is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see Kali Row.
 ~
 ~
 0 -1 5456
 E
 banner~
-   =====================================================================
-   @
-             H A P P Y   B I R T H D A Y   T O   U S
-@
-   =====================================================================
+=====================================================================
+
+        H A P P Y    B I R T H D A Y    T O    U S
+
+=====================================================================
+~
+E
+cleaners brooms broom~
+   'As soon as they've gone home,' says one of them.  'You can't sweep under
+people.'  'There's nobody here,' you say.  'No,' she says.  'You try and tell
+THEM that.'  You listen.  There's laughing, somewhere, just at the edge of
+what you can hear.  It doesn't sound very happy.  It sounds as if it didn't
+dare to stop.
+~
+E
+snow paper mugs tables~
+   You blow at a piece of it.  It goes up, and comes down, and stops just
+above the floor.
 ~
 S
 #5553
@@ -891,45 +1281,63 @@ gate~
 S
 #5554
 City Hall~
-   You stand inside the administrative head of the city.  Here the
-decisions regarding city policy are made.  Although the Sultan's
-word is law, he usually spends his time on affairs outside the city
-wall.
+   All the decisions of the city are made in this hall, or that's what it
+says on the door.  There are eleven desks, and at each of them somebody will
+send you to the next one.  The Sultan's word is law, but he isn't often here.
+The street is to the north.
 ~
 55 8 0 0 0 0
 D0
+You see West Casbah.
 ~
 ~
 0 -1 5445
+E
+desks desk form forms~
+   Desk eleven sends you to desk one.  'You'll want the form about Old' says
+desk one, and stops.  'There isn't a form for that,' it says.  'There's never
+been a form for that.'  There is an empty hook on the wall behind it, with a
+label: 'OLD THALOS, Missing Persons'.
+~
 S
 #5555
 The Boyer/Fletchers' Guild~
-   The walls in this room are covered with pegs that hold various types
-of bows.  There are few people working here, lending to the fact that
-the skills are rare to come by in the general populas.  A few boys are
-busy in the corner preparing feathers for the fine shafts used in making
-arrows.  Some Elven craftsmen are carefuly inspecting each bow as it is
-finnished.
+   Bows of every kind hang on pegs around this room.  Some elves look at each
+of them for a long time, and nod, or don't.  Boys sit in the corner and trim
+feathers for the arrows.  The street is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see Guildsman's Row.
 ~
 ~
 0 -1 5460
+E
+bows bow elves feathers~
+   'A bow is never as good as in its third year,' says one of the elves.  He
+puts one back on its peg.  'These have been in their first year for some
+time.'
+~
 S
 #5556
 The Masons' Guild~
-   There is no doubt that the Dwarves here know what they're doing.  They
-have been invaluable in the building of this beautiful city.  Here they
-are hard at work doing what they do best.  The hammers fly in a blur as
-these talented craftsmen work the stone into ornate bricks, pillars, trim,
-and many other forms.
+   The dwarves in this hall know what they're doing.  They built this city
+from nothing, and now they make bricks, pillars and trim, so fast that you
+can't see the hammers.  They haven't got anywhere to put them.  The street is
+to the west.
 ~
 55 8 0 0 0 0
 D3
+You see Guildsman's Row.
 ~
 ~
 0 -1 5460
+E
+bricks pillars trim dwarves hammers~
+   A plan is pinned to the wall.  'EAST THALOS', it says.  'For the ones who
+came late.'  The Sultan has stamped it.  'NOT NEEDED. Everybody is happy.'
+They've gone on making the bricks for it anyway.
+~
 S
 #5557
 The Guard House~
@@ -963,17 +1371,29 @@ gate~
 S
 #5559
 The Northwest Tower~
-   You stand on one of the four towers guarding the city.  The view from
-here is great!  To the west you see the tall mountains that make up the
-divide between here and Midgaard.  The River Ishtar slowly flows from that
-direction.  South you can see the entire city of New Thalos and the Great
-Eastern Desert to the south.
+   You're on top of one of the four towers of the city, and the wind is
+trying on your hat.  There are mountains to the west, with the road to
+Midgaard in them.  The river comes down from there like a dropped ribbon.
+The whole city lies to the south of you, shining, and behind it there's
+nothing but sand.  The stairs lead down.
 ~
 55 8 0 0 0 0
 D5
+The winding stair leads down to the street.
 ~
 ~
 0 -1 5444
+E
+city sand desert view~
+   You can see how it was done, from up here.  They've left a white strip all
+around the inside of the wall.  You could move ten thousand people back from
+it in no time at all.
+~
+E
+mountains river road~
+   There's a thin line of dust on the road.  It's someone who has heard about
+the city.  They come every day.
+~
 S
 #5560
 The Guard House~
@@ -1010,15 +1430,24 @@ D3
 S
 #5562
 The Northeast Tower~
-   You stand on one of the four towers guarding the city.  To the north
-you see the wide plains and then the forset.  South of here you see the
-city and the Great Eastern Desert beyond.
+   You're on top of one of the four towers of the city.  There are wide
+plains to the north, and after that a forest.  To the south you can look down
+on the roofs, and past them into the desert.  There's a chair here that
+points that way.  The stairs lead down.
 ~
 55 8 0 0 0 0
 D5
+The winding stair leads down to the street.
 ~
 ~
 0 -1 5454
+E
+chair desert smoke~
+   You sit down in it, and look along the armrest.  Far out in the sand,
+right on the edge of the sky, there's a thin black line that goes straight
+up.  It's smoke.  It doesn't move.  The guard gives a cough.  'That's
+weather,' he says.
+~
 S
 #5563
 A Hall~
@@ -1037,22 +1466,21 @@ D3
 S
 #5564
 The Tanners' Guild~
-   You first notice the pungent smell of freshly tanned leather goods as
-you enter this strange place.  The next thing that grabs your attention
-is the many colors that these people have transformed the beautiful
-skins into.  The people are streaching the leather and cutting it into
-the shapes they need.
-You notice a small message on a wall.
+   The smell in here comes up to you, and shakes your hand.  The tanners
+stretch the skins, and dye them, and cut them up, and they sing to keep from
+breathing in.  There's a small message on the wall.  The street is to the
+east.
 ~
 55 8 0 0 0 0
 D1
+You see Guildsman's Row.
 ~
 ~
 0 -1 5462
 E
 message~
-   The message appears to read:
-                      I hate being a Tanner
+   The message appears to read: I hate being a Tanner.  Under it, in the same
+hand: 'Still.'
 ~
 S
 #5565
@@ -1091,64 +1519,109 @@ door~
 S
 #5567
 Outside The Northern Gate Of New Thalos~
-   You stand outside the gate of New Thalos.  The city lies to the south,
-and wilderness to the north.
+   You're outside the northern gate of New Thalos, and somebody has put a mat
+there.  Wide plains lie to the north, and the gate is to the south.
 ~
 55 4 0 0 0 1
 D0
+The plains go on for a long way.
 ~
 ~
 0 -1 5681
 D2
+The big iron gate of New Thalos.
 ~
 gate~
 1 5401 5422
+E
+mat~
+   'WELCOME! WIPE OFF THE PAST.'
+~
+E
+plains sign board~
+   A board points north.  'PLAINS AND FOREST. Level 5 and up.  The lions are
+spotted, and by the time that you've spotted them, it's late.'
+~
 S
 #5568
 Outside The Eastern Gate Of New Thalos~
-   You stand outside the protective walls of the city.  The massive iron
-gate sits to the west and the unknown awaits you eastward.
+   You're outside the eastern gate of the city.  A road goes off to the east,
+and it's very clean, because nobody uses it.  There's some trodden grass
+along the wall to the south.  The gate is to the west.
 ~
 55 0 0 0 0 1
 D1
+A road leads east, to the sea.
 ~
 ~
 0 -1 5690
 D2
+You see outside The Wall.
 ~
 ~
 0 -1 5570
 D3
+The big iron gate of New Thalos.
 ~
 gate~
 1 5401 5431
+E
+grass wall~
+   It's been trodden down by people who had looked over their shoulder first.
+~
+E
+road board sign~
+   A board points east.  'THE DRAGON SEA. The dock is a nice walk.  Level 10
+for swimming, because of the ray.'
+~
 S
 #5569
 Outside The West Gate Of New Thalos~
-   You stand outside the city walls, the iron gate to the east.  The city
-lies in that direction and the road to Midgaard lies west.
+   You're outside the western gate of New Thalos.  A line of carts is waiting
+to get in, with beds and chickens on them.  The road to Midgaard leads west,
+and the gate is to the east.
 ~
 55 0 0 0 0 1
 D1
+The big iron gate of New Thalos.
 ~
 gate~
 1 5401 5423
 D3
+The road to the mountains, and to Midgaard.
 ~
 ~
 0 -1 5618
+E
+carts cart line people chickens~
+   'Is it true?'  a woman asks you.  'That nothing breaks in there?'  She's
+got a chipped jug on her lap, wrapped up in a shawl.  You say that it's true.
+She looks at the jug for a while.
+~
+E
+board sign road~
+   A board points west.  'THE MOUNTAINS, and MIDGAARD. Level 8 and up.  The
+bridge is older than it looks.'
+~
 S
 #5570
 Outside The Wall~
-   You are in a small clearing outside the east wall of the city.  The
-ground seems well trodden but you can see no apparent exit save that
-to the north.
+   You're in a small clearing by the outside of the city wall.  The ground
+has been trodden flat by a great many people, and you can't see why.  The
+only way out that you can see is to the north.
 ~
 55 0 0 0 0 2
 D0
+You see outside The Eastern Gate Of New Thalos.
 ~
 ~
 0 -1 5568
+E
+ground grass clearing~
+   There's a ring of white stones, and a stump to sit on.  This is where they
+came up, one after the other, with earth in their hair, and saw the new wall
+from the outside.  They must have sat here for a bit.
+~
 S
 #5571
 The Grand Dining Hall~

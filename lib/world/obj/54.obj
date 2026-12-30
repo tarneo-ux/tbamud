@@ -6,22 +6,38 @@ A large key bearing the crest of New Thalos lies here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 5 1 0 0 0
+E
+palace key~
+   It's gold, and as long as your hand.  A phoenix sits on the end of it.
+There's a tag: 'PALACE. Do not lend.'
+~
 #5401
 city key~
 the Key to the City of New Thalos~
-The heavy city key lies here in the dust~
+The heavy city key lies here in the dust.~
 ~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 5 1 0 0 0
+E
+city key~
+   It weighs as much as a small dog.  It's the thought that counts.  'With
+thanks from a grateful city', it says.  It has tooth marks on it, from a
+rabbit.
+~
 #5402
 fountain water~
 the large central fountain~
-The large central fountain domintating the central square rests here.~
+A large fountain splashes here, in the middle of the square.~
 ~
 23 ce 0 0 0 0 0 0 0 0 0 0 0
 9999 9999 0 0
 9999 0 0 0 0
+E
+fountain water~
+   The water is clear and cold, and you can drink it, and fill your things
+here.  The bottom is covered in coins.  They are all from this year.
+~
 #5403
 morningstar morning star~
 a morningstar~
@@ -30,6 +46,11 @@ A small spiked metal ball connected to a rod by links of chain lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 6
 5 800 50 0 0
+E
+morningstar morning star~
+   It's a small spiked ball on a chain, and it's named after a star.  The one
+who thought of that can't have been hit by it.
+~
 #5404
 awl-pike~
 an awl-pike~
@@ -38,6 +59,11 @@ An awl pike lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 6 5
 3 210 10 0 0
+E
+awl-pike~
+   It's a long pole with a long spike.  It says all that it has to say with
+that.
+~
 #5405
 bardiche~
 a bardiche~
@@ -46,6 +72,11 @@ A bardiche lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 10 3
 4 190 11 0 0
+E
+bardiche~
+   There's a big, curved blade on this pole, and it's as sharp as on the day
+that it was made.  That was today.  It's always today.
+~
 #5406
 corbin bec~
 a bec de corbin~
@@ -54,6 +85,11 @@ A bec de corbin lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 4 3
 3 540 50 0 0
+E
+corbin bec~
+   This one has a hammer, a spike and a beak.  The name means 'crow's beak'.
+The crows would like that to be known.
+~
 #5407
 guisarme bill~
 a bill-guisarme~
@@ -62,6 +98,11 @@ A bill-guisarme lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 4 3
 3 130 50 0 0
+E
+guisarme bill~
+   It's a pole with a hook, a blade and a spike on it.  They couldn't decide,
+and then they didn't have to.
+~
 #5408
 fauchard~
 a fauchard~
@@ -70,6 +111,11 @@ A fauchard lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 4 1
 3 125 20 0 0
+E
+fauchard~
+   A curved blade sits at the end of this pole.  It's a bit like a scythe
+that has joined the army.
+~
 #5409
 glaive~
 a glaive~
@@ -78,6 +124,11 @@ A glaive lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 10 5
 3 187 20 0 0
+E
+glaive~
+   It's a knife on a long stick.  Every soldier has the idea once.  This is
+what happens if you give him a budget.
+~
 #5410
 guisarme~
 a guisarme~
@@ -86,6 +137,11 @@ A guisarme lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 2 4 4
 4 195 20 0 0
+E
+guisarme~
+   This was made for cutting branches off trees.  Then somebody rode by on a
+horse.
+~
 #5411
 sickle~
 a sickle~
@@ -94,6 +150,11 @@ A sickle lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 8 3
 1 500 10 0 0
+E
+sickle~
+   It's a farmer's sickle.  It's never been near a field, and it looks a bit
+wistful.
+~
 #5412
 sword bastard two-handed~
 a two-handed bastard sword~
@@ -102,6 +163,11 @@ A two handed bastard sword lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 2 8 3
 18 625 10 0 0
+E
+sword bastard two-handed~
+   You need both hands for it, and it would be good to have a third one for
+the scabbard.
+~
 #5413
 scimitar~
 a scimitar~
@@ -110,6 +176,11 @@ A scimitar lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 2 1 8 3
 10 120 15 0 0
+E
+scimitar~
+   The blade curves like a new moon.  The Sultan's guards all wear one.  It
+whistles when you swing it, and they've got some of them to do tunes.
+~
 A
 19 1
 #5414
@@ -120,6 +191,10 @@ A rapier lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 2 1 8 3
 10 310 10 0 0
+E
+rapier~
+   It's thin, light and quick, and a bit rude.
+~
 A
 18 1
 #5415
@@ -130,6 +205,11 @@ A suit of banded mail lies here.~
 9 agmno 0 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 25 340 80 0 0
+E
+suit mail banded~
+   Bands of steel run around it like the hoops on a barrel.  It'll keep
+things out, and lunch in.
+~
 #5416
 suit brigandine~
 a suit of brigandine~
@@ -138,6 +218,11 @@ A suit of brigandine lies here.~
 9 agmo 0 0 0 ad 0 0 0 0 0 0 0
 7 0 0 0
 20 200 42 0 0
+E
+suit brigandine~
+   Small steel plates are sewn in between two layers of cloth.  From the
+outside it's just a stuffy sort of coat.
+~
 #5417
 suit plate field~
 a suit of field plate~
@@ -146,6 +231,11 @@ A suit of field plate lies here.~
 9 agmno 0 0 0 ad 0 0 0 0 0 0 0
 9 0 0 0
 28 400 100 0 0
+E
+suit plate field~
+   It covers you from the chin to the knees, and it has been polished so that
+the enemy can see his own face.  It's put quite a few of them off.
+~
 #5418
 suit ringmail ring mail~
 a suit of ringmail~
@@ -154,22 +244,37 @@ A suit of ringmail lies here.~
 9 n 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
 6 138 10 0 0
+E
+suit ringmail ring mail~
+   Hundreds of iron rings are sewn onto leather.  You sound like a purse when
+you walk in it.
+~
 #5419
 suit splintmail splint mail~
 a suit of splintmail~
-A suit of splintmail aromr lies here.~
+A suit of splintmail armor lies here.~
 ~
 9 m 0 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 5 250 10 0 0
+E
+suit splintmail splint mail~
+   Long strips of steel run up and down it.  You can bow in this, if you give
+it some notice.
+~
 #5420
 shield wooden~
 a wooden shield~
-A wooden shield lies here~
+A wooden shield lies here.~
 ~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 1 0 0 0
 1 10 1 0 0
+E
+shield wooden~
+   It's plain wood, with a handle.  Somebody has painted a door knob on the
+front.
+~
 #5421
 shield splinted~
 a splinted shield~
@@ -178,6 +283,11 @@ A splinted shield lies here.~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 7 0 0 0
 8 175 17 0 0
+E
+shield splinted~
+   Strips of metal hold this shield together.  The phoenix of the city is
+painted on it, looking up.
+~
 #5422
 buckler shield~
 a buckler~
@@ -186,6 +296,11 @@ A buckler lies here.~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 1 0 0 0
 6 30 7 0 0
+E
+buckler shield~
+   This shield is about as big as a plate.  It's for people who know exactly
+where it's going to hurt.
+~
 #5423
 jacket leather~
 a leather jacket~
@@ -194,6 +309,11 @@ A leather jacket lies here.~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 3 0 0 0
 6 600 200 0 0
+E
+jacket leather~
+   It's black, and it creaks, and you feel at once that people ought to get
+out of your way.
+~
 #5424
 sleeves leather~
 a pair of leather sleeves~
@@ -202,14 +322,23 @@ A pair of leather sleeves lies here.~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 2 0 0 0
 2 350 200 0 0
+E
+sleeves leather~
+   They're only the sleeves.  You'd wonder who has got the rest.
+~
 #5425
 cap leather~
 a leather cap~
-A leather cap lies here~
+A leather cap lies here.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 1 0 0 0
 2 65 200 0 0
+E
+cap leather~
+   It's a snug cap, and it smells of the shop.  There's a small tag: 'Stitch
+says HI.'
+~
 #5426
 pants leather~
 a pair of leather pants~
@@ -218,6 +347,10 @@ A pair of leather pants lies here.~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 2 0 0 0
 2 850 200 0 0
+E
+pants leather~
+   They fit like a second skin.  The cow thought so too.
+~
 #5427
 gloves leather~
 a pair of leather gloves~
@@ -226,6 +359,11 @@ A pair of leather gloves lies here.~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 2 0 0 0
 2 150 200 0 0
+E
+gloves leather~
+   They're soft, and good for climbing, for riding, and for not leaving any
+marks on things.
+~
 #5428
 boots padded leather~
 a pair of padded leather boots~
@@ -234,6 +372,11 @@ A pair of padded leather boots lies here.~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
 2 410 200 0 0
+E
+boots padded leather~
+   Somebody has put wool in the toes.  You could walk across a desert in
+these.  Somebody has.
+~
 #5429
 jacket studded leather~
 a studded leather jacket~
@@ -242,6 +385,11 @@ A studded leather jacket lies here.~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 3 0 0 0
 10 650 200 0 0
+E
+jacket studded leather~
+   There are a hundred studs on it, and every one has been polished.  It took
+somebody an evening.  It looks as if it had been worth it.
+~
 #5430
 sleeves studded leather~
 a pair of studded leather sleeves~
@@ -250,6 +398,11 @@ A pair of studded leather sleeves lie here.~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 3 0 0 0
 3 500 200 0 0
+E
+sleeves studded leather~
+   They've got studs from the wrist to the shoulder.  Mind how you scratch
+your nose.
+~
 #5431
 pants studded leather~
 a pair of studded leather pants~
@@ -258,6 +411,11 @@ A pair of studded leather pants lie here.~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 3 0 0 0
 3 500 200 0 0
+E
+pants studded leather~
+   These are covered with studs, even at the back.  You won't be sitting down
+much.
+~
 #5432
 gloves studded leather~
 a pair of studded leather gloves~
@@ -266,6 +424,10 @@ A pair of studded leather gloves lie here.~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 3 0 0 0
 3 500 200 0 0
+E
+gloves studded leather~
+   There's a stud on every knuckle.  It's a handshake that people remember.
+~
 #5433
 shield leather~
 a leather shield~
@@ -274,30 +436,49 @@ A leather shield lies here.~
 9 0 0 0 0 aj 0 0 0 0 0 0 0
 5 0 0 0
 3 50 200 0 0
+E
+shield leather~
+   Three layers of boiled leather have been stretched over a frame.  It's
+light, and it's good against rain.
+~
 #5434
 sack~
 a sack~
-A sack lies here~
+A sack lies here.~
 ~
 15 0 0 0 0 ao 0 0 0 0 0 0 0
 50 0 0 0
 1 20 200 0 0
+E
+sack~
+   It's a sack.  It holds things.  It's never pretended to be anything else.
+~
 #5435
 lamp oil oillamp~
 an oil lamp~
-An oil lamp lies here~
+An oil lamp lies here.~
 ~
 1 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 48 0
 1 100 200 0 0
+E
+lamp oil oillamp~
+   It's a brass lamp with a wick.  You rub it, just to make sure.  Nothing.
+Oh well.
+~
 #5436
 backpack back pack~
 a backpack~
-A backpack lies here~
+A backpack lies here.~
 ~
 15 0 0 0 0 ak 0 0 0 0 0 0 0
 75 1 0 0
 8 100 100 0 0
+E
+backpack back pack~
+   It has two straps, and nine pockets, and you'll put the key into the tenth
+one.
+~
 #5437
 basket~
 a basket~
@@ -306,22 +487,37 @@ A basket lies here.~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 50 0 0 0
 4 250 50 0 0
+E
+basket~
+   It's woven of reeds from the River Ishtar.  They grow back while you're
+cutting them.
+~
 #5438
 pouch belt~
 a belt pouch~
-A belt pouch lies here~
+A belt pouch lies here.~
 ~
 15 0 0 0 0 al 0 0 0 0 0 0 0
 25 0 0 0
 3 100 20 0 0
+E
+pouch belt~
+   It's a small pouch for your belt.  It has a bell inside the flap, on
+account of the kids.
+~
 #5439
 candle~
 a candle~
-A candle lies here~
+A candle lies here.~
 ~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 50 0
 1 35 10 0 0
+E
+candle~
+   It's an honest candle, and it came from outside the city.  This one will
+burn down, and then it'll be gone.  People here buy them to watch.
+~
 #5440
 cheese~
 a hunk of cheese~
@@ -330,6 +526,11 @@ A hunk of cheese lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 5 0 0 0
 1 5 10 0 0
+E
+cheese~
+   It's got a rind on it, and a strong opinion.  It says 'aged' on the label.
+That's been crossed out.
+~
 #5441
 bread~
 some bread~
@@ -338,6 +539,11 @@ Some bread lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 3 0 0 0
 1 3 10 0 0
+E
+bread~
+   It's still warm.  You break it open, and the steam comes out, and you
+close your eyes for a moment.
+~
 #5442
 rations dry~
 some dry rations~
@@ -346,6 +552,11 @@ Some dry rations lie here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 20 0 0 0
 2 20 30 0 0
+E
+rations dry~
+   It's dried meat, dried fruit and a dried thing.  You'll be glad of it in
+two days, and not before.
+~
 #5443
 rations iron~
 some iron rations~
@@ -354,14 +565,22 @@ A tin of iron rations lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 25 0 0 0
 3 25 50 0 0
+E
+rations iron~
+   It comes in a tin.  The tin is the tasty bit.
+~
 #5445
 nuts~
 some nuts~
-Some nuts lie scatterd on the ground.~
+Some nuts lie scattered on the ground.~
 ~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 1 0 0 0
 1 1 10 0 0
+E
+nuts~
+   They're mixed nuts, with too many of the ones that nobody likes.
+~
 #5446
 belt~
 a belt~
@@ -370,6 +589,11 @@ A nicely made belt lies here.~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
 2 2 10 0 0
+E
+belt~
+   It's a good belt, with a new buckle and too many holes.  Somebody had
+thought ahead to dinner.
+~
 #5447
 boots hiking~
 a pair of hiking boots~
@@ -378,6 +602,11 @@ A nicely made pair of boots lies here.~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
 3 390 10 0 0
+E
+boots hiking~
+   These have thick soles and long laces.  There's a little map on the inside
+of the tongue, and all of it is sand.
+~
 #5448
 cloak fur~
 a fur cloak~
@@ -386,6 +615,11 @@ A nicely made fur cloak lies here.~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
 2 455 50 0 0
+E
+cloak fur~
+   It's a very fine cloak, and very warm.  It's for sale in the middle of a
+desert.  Ahkeem can sell anything.
+~
 #5449
 girdle~
 a girdle~
@@ -394,6 +628,10 @@ A nicely made girdle lies here.~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
 1 375 10 0 0
+E
+girdle~
+   It's wide, and it has laces, and it doesn't take no for an answer.
+~
 #5450
 hose~
 a pair of hose~
@@ -402,6 +640,11 @@ A nicely made pair of hose lies here.~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 0 0 0 0
 1 120 10 0 0
+E
+hose~
+   They're knitted, and they've got one red leg and one blue leg.  It's what
+they were wearing on opening day.
+~
 #5451
 robe common~
 a common robe~
@@ -410,6 +653,11 @@ A nicely made robe of common cloth lies here.~
 9 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 2 90 20 0 0
+E
+robe common~
+   It's plain brown cloth.  Half the priests in the city wear it, and the
+other half are wondering if they should.
+~
 #5452
 robe embroidered~
 an embroidered robe~
@@ -418,6 +666,11 @@ A nicely made robe of embroidered cloth lies here.~
 9 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 2 250 5 0 0
+E
+robe embroidered~
+   Birds and figs have been sewn all along the hem in gold thread.  One of
+the birds has flown up onto the sleeve.
+~
 #5453
 sandals~
 a pair of sandals~
@@ -426,6 +679,11 @@ A nicely made pair of sandals lies here.~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
 1 15 10 0 0
+E
+sandals~
+   They're two soles and some string.  It's all that you need here, and you
+still get sand in them.
+~
 #5454
 sash~
 a sash~
@@ -434,6 +692,11 @@ A nicely made sash lies here.~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 0 0 0 0
 1 20 10 0 0
+E
+sash~
+   It's a long strip of red silk.  You tie it, and you feel like a pirate, or
+like a present.
+~
 #5455
 jacket silk~
 a silk jacket~
@@ -442,6 +705,11 @@ A nicely made silk jacket lies here.~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
 1 380 100 0 0
+E
+jacket silk~
+   It's so light that you forget you've got it on.  There's a silk label:
+'AHKEEM. You're welcome.'
+~
 #5456
 egg~
 an egg~
@@ -450,6 +718,10 @@ An egg lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 2 0 0 0
 1 3 10 0 0
+E
+egg~
+   It's a fresh egg.  It's been about to hatch for quite some time.
+~
 #5457
 carrot~
 a carrot~
@@ -458,6 +730,10 @@ A carrot lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 3 0 0 0
 1 4 10 0 0
+E
+carrot~
+   It's orange, and it crunches.  The mayor gets his for free.
+~
 #5458
 tomato~
 a tomato~
@@ -466,6 +742,11 @@ A tomato lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 2 0 0 0
 1 8 10 0 0
+E
+tomato~
+   It's red, ripe and warm from the sun.  'Eat it over the sink,' says a
+voice in your head.  It's your mother's.
+~
 #5459
 fig~
 a fig~
@@ -474,6 +755,11 @@ A fig lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 1 0 0 0
 1 2 10 0 0
+E
+fig~
+   It's exactly ripe.  In the old city they grew on every corner, people say,
+and then they talk about the weather.
+~
 #5460
 dates~
 some dates~
@@ -482,6 +768,11 @@ A bunch of dates lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 2 0 0 0
 1 4 10 0 0
+E
+dates~
+   They're brown, sweet and sticky.  You eat one, and then there's just the
+string.
+~
 #5461
 lamb leg~
 a leg of lamb~
@@ -490,6 +781,10 @@ A leg of lamb lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 10 0 0 0
 2 10 20 0 0
+E
+lamb leg~
+   It's a big, pink leg of lamb.  It has been trimmed with a lot of feeling.
+~
 #5462
 beef side~
 a side of beef~
@@ -498,6 +793,10 @@ A side of beef lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 15 0 0 0
 5 20 50 0 0
+E
+beef side~
+   It's half of a cow.  You'd need friends for this, or a cave.
+~
 #5463
 chicken whole~
 a whole chicken~
@@ -506,6 +805,10 @@ A whole skinned chicken lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 12 0 0 0
 3 12 30 0 0
+E
+chicken whole~
+   It's been plucked and cleaned.  It's quite dead.  You check again.
+~
 #5464
 herring salted~
 a salted herring~
@@ -514,6 +817,11 @@ A salted herring lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 8 0 0 0
 1 8 10 0 0
+E
+herring salted~
+   It's as stiff as a board, and saltier than a sailor.  Cassandra swears by
+them, and at them.
+~
 #5465
 mussel~
 a mussel~
@@ -522,6 +830,10 @@ A mussel lies here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 4 0 0 0
 1 4 10 0 0
+E
+mussel~
+   It's shut tight.  It'll open up when it feels that it can trust you.
+~
 #5467
 glass liquor blue oasis whisky~
 a glass~
@@ -530,6 +842,10 @@ A glass of blue alcohol rests here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 5 5 5 0
 10 180 10 0 0
+E
+glass liquor blue oasis whisky~
+   It's Blue Oasis whisky.  You take a sip, and you can see palm trees.
+~
 #5468
 glass wine~
 a glass~
@@ -538,6 +854,11 @@ A glass rests here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 1 1 2 0
 1 380 10 0 0
+E
+glass wine~
+   It's a red wine from the hills.  It'd be wonderful if you could keep it
+for ten years.  Here you can't.
+~
 #5469
 bottle grog ale~
 a bottle of grog~
@@ -546,6 +867,11 @@ A bottle lies here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 2 2 3 0
 7 800 10 0 0
+E
+bottle grog ale~
+   It's brown, and it moves by itself.  'SHAKE BEFORE DRINKING', it says.
+'SHAKES AFTER.'
+~
 #5470
 vial glowing blue~
 a glowing blue vial~
@@ -618,6 +944,11 @@ A bottle of strong beer lies here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 5 5 1 0
 10 500 10 0 0
+E
+bottle scorpion flaming beer~
+   It's on fire.  The scorpion on the label looks worried.  You blow it out
+first, or you don't, and then people buy you another.
+~
 #5476
 barrel beer~
 a barrel~
@@ -626,6 +957,10 @@ A barrel of beer lies here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 10 10 1 0
 15 900 50 0 0
+E
+barrel beer~
+   It's a whole barrel of beer.  Warriors call it 'a small one'.
+~
 #5477
 shot whisky~
 a shot~
@@ -634,6 +969,11 @@ A shot of strong liquor lies here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 1 1 5 0
 1 350 10 0 0
+E
+shot whisky~
+   It's a small glass, and it's strong enough to clean a sword with.  People
+have.
+~
 #5478
 scroll recall~
 a scroll of recall~
@@ -642,6 +982,11 @@ A scroll of recall lies here.~
 2 g 0 0 0 ao 0 0 0 0 0 0 0
 12 42 -1 -1
 4 200 25 0 0
+E
+scroll recall~
+   The letters glow a little, and they all lean the same way, like people who
+want to go home.  RECITE it, and you will.
+~
 #5479
 wand gray silver~
 a gray-silver wand~
@@ -674,14 +1019,24 @@ A wand of oak lies here.~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
 5 1 1 32
 1 500 15 0 0
+E
+wand oak~
+   It's a plain stick of oak, and it's a bit warm.  There's a leaf on it.  It
+wasn't there this morning.
+~
 #5482
 wand pink~
 a pink wand~
-A pink wand lies here~
+A pink wand lies here.~
 ~
 3 g 0 0 0 ao 0 0 0 0 0 0 0
 3 1 1 38
 1 500 15 0 0
+E
+wand pink~
+   It's pink.  It's VERY pink.  Mages have paid extra to have it put in a
+bag.
+~
 #5483
 shears sewing~
 a pair of sewing shears~
@@ -690,14 +1045,24 @@ A pair of sewing shears lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 1
 2 100 50 0 0
+E
+shears sewing~
+   They're long and sharp, and they're only for cloth.  Ahkeem will hurt you
+if you cut paper with them.
+~
 #5484
 cleaver meat~
 a meat cleaver~
-A meat cleaver lies here~
+A meat cleaver lies here.~
 ~
 5 cd 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 0
 5 100 10 0 0
+E
+cleaver meat~
+   It's heavy, and it's been thrown and caught ten thousand times.  There's a
+small nick for each finger.
+~
 #5485
 pen fountain~
 a fountain pen~
@@ -706,6 +1071,11 @@ A fountain pen lies here.~
 5 b 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
 1 100 5 0 0
+E
+pen fountain~
+   It writes in blue, and it's got a sharp end.  The foreman has written
+'FLAT!!' with it so often that it can do it by itself.
+~
 #5486
 hammer sledge~
 a sledge hammer~
@@ -714,6 +1084,11 @@ A sledge hammer lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 6
 24 200 40 0 0
+E
+hammer sledge~
+   It's a big lump of iron on a long stick.  'POTHOLE' is scratched into the
+handle, and under it is a face with its tongue out.
+~
 #5487
 shoe horse~
 a horse shoe~
@@ -722,6 +1097,11 @@ A horse shoe lies here.~
 9 bg 0 0 0 aco 0 0 0 0 0 0 0
 1 0 0 0
 2 1000 200 0 0
+E
+shoe horse~
+   It's supposed to bring luck.  You turn it the right way up, just in case.
+You could wear it, or hold it, if you don't mind being stared at.
+~
 A
 18 1
 #5488
@@ -732,6 +1112,11 @@ A saddle lies here.~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 4 100 50 0 0
+E
+saddle~
+   It's polished leather, with silver on it.  You've got the saddle now.  All
+that you need is something to go under it.
+~
 #5489
 crop riding~
 a riding crop~
@@ -740,6 +1125,11 @@ A riding crop lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 2
 1 50 10 0 0
+E
+crop riding~
+   It's a thin stick with a loop at the end.  The horse has asked you to put
+it away.
+~
 #5490
 chessboard~
 a chessboard~
@@ -748,6 +1138,11 @@ A heavy marble chessboard lies here.~
 5 0 0 0 0 ano 0 0 0 0 0 0 0
 0 4 6 6
 10 100 20 0 0
+E
+chessboard~
+   It's a heavy marble board, and the pieces are stuck to it.  White has a
+mate in one.  Neither of them has said anything.
+~
 #5491
 seed sesame~
 a sesame seed~
@@ -756,6 +1151,11 @@ A sesame seed lies here.~
 19 0 0 0 0 ao 0 0 0 0 0 0 0
 6 0 0 0
 1 10 0 0 0
+E
+seed sesame~
+   It's a sesame seed.  You hold it up to a door, and say 'Open'. It was
+worth a try.
+~
 #5492
 spear gae bolg~
 Gae Bolg~
