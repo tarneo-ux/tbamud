@@ -1,1597 +1,2149 @@
 #3600
 The Great Chessboard Of Midgaard~
-   You stand in the archway of the Chessboard of Midgaard.  The giant
-wooden gate is rusted open.
-   A narrow dirt path leads eastwards into the thick grass and the
-chessboard opens up to the west.
+   You're under an arch, in front of the Great Chessboard of Midgaard.  The
+big wooden gate has rusted open.  The board's to the west, black and white,
+as far as you can see, and a narrow path leads east, into the tall grass.
+There's a sign.
 ~
 36 4 0 0 0 1
 D1
-A dirt path leads away through the great field north of Midgaard.
+You see the tall grass.
 ~
 ~
 0 -1 3066
 D3
-The huge chessboard opens up to the west.
+You see a white square, as big as a room, and a lot of others behind it.
 ~
 ~
 0 -1 3632
+E
+sign rules board levels~
+   'VISITORS. PAWNS: a fair fight, for somebody who's on the way up.
+KNIGHTS: not unless you're good.  BISHOPS: not unless you're very good.
+ROOKS, QUEENS and KINGS: NO. A pawn may stand right NEXT to a rook.  Look
+first.  Then step.'
+~
+E
+score arch chalk~
+   There's a score, in chalk.  'WHITE against BLACK. Moves: 7. Result: BLACK
+W', and there it stops, and there's a chalk line that goes down the arch, as
+if somebody had looked up.  Below that there's a row of ticks, one for each
+day.  There are 731.
+~
+E
+bench seat grass scorch~
+   There's a good seat by the gate, for people who've come to watch.  The
+grass around it is burnt, in the shape of two very large feet, and there's a
+red scale under the bench.  He comes about once a week.  He brings his own
+cushion.  He never says who he's for.
+~
+E
+gate rust~
+   It hasn't been shut for years.  There's nothing to stop them.  They come
+up to it, and look at it, and go back to their squares.
+~
 S
 #3601
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the Black Queen's Rook.
+A White Square, A8~
+   You're standing on a white marble square.  This is usually the home of the
+Black Queen's Rook.  There are wheel marks on the marble, and they go forward
+a yard, and back a yard, and forward a yard.  You can go east and south.
 ~
 36 0 0 0 0 1
 D1
-A black square lies to the east.
+You see a black square, B8.
 ~
 ~
 0 -1 3602
 D2
-A black square lies to the south.
+You see a black square, A7.
 ~
 ~
 0 -1 3609
+E
+marks wheel wheels marble~
+   He's never been moved.  It was all over in seven moves, and nobody got
+around to him.  He'd oiled his wheels for it.
+~
 S
 #3602
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the Black Queen's Knight.
+A Black Square, B8~
+   You're standing on a black marble square.  This is usually the home of the
+Black Queen's Knight.  There's a stable here, a small one, and a bucket with
+an apple in it, and a medal on a nail.  You can go east, south and west.
 ~
 36 0 0 0 0 1
 D1
-A white square lies to the east.
+You see a white square, C8.
 ~
 ~
 0 -1 3603
 D2
-A white square lies to the south.
+You see a white square, B7.
 ~
 ~
 0 -1 3610
 D3
-A white square lies to the west.
+You see a white square, A8.
 ~
 ~
 0 -1 3601
+E
+medal nail~
+   'FOR WINNING', it says.  He'd had to order it himself.
+~
+E
+apple bucket~
+   The horse isn't hungry.  It's been told that it can have the apple when
+the game's over.
+~
 S
 #3603
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the Black Queen's Bishop.
+A White Square, C8~
+   You're standing on a white marble square.  This is usually the home of the
+Black Queen's Bishop.  There's a small stool here, for people to kneel on,
+and a book with a black cover.  You can go east, south and west.
 ~
 36 0 0 0 0 1
 D1
-A black square lies to the east.
+You see a black square, D8.
 ~
 ~
 0 -1 3604
 D2
-A black square lies to the south.
+You see a black square, C7.
 ~
 ~
 0 -1 3611
 D3
-A black square lies to the west.
+You see a black square, B8.
 ~
 ~
 0 -1 3602
+E
+book stool~
+   'THE BURIAL OF A PAWN, and Other Short Services.'  There's a ribbon in it.
+It hasn't moved for two years.
+~
 S
 #3604
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the Black Queen.
+A Black Square, D8~
+   You're standing on a black marble square.  This is usually the home of the
+Black Queen.  There's a black rug here, and a small table, and a letter
+that's been sat on in a hurry.  The marble under the rug has got a keyhole in
+it.  It goes down.  You can go east, south and west.
 ~
 36 0 0 0 0 1
 D1
-A white square lies to the east.
+You see a white square, E8.
 ~
 ~
 0 -1 3605
 D2
-A white square lies to the south.
+You see a white square, D7.
 ~
 ~
 0 -1 3612
 D3
-A white square lies to the west.
+You see a white square, C8.
 ~
 ~
 0 -1 3603
 D5
+You see a square of marble, with a keyhole in it.
 ~
 marble square~
 2 3614 3665
+E
+letter table~
+   'My dear Blanche', it says, 'I'm so sorry about your pawns.  Is he still
+sulking?  Mine has asked again if he's won, and I said that you'd let him
+know.  Your D8.' It isn't signed with a crown.  It's signed with a kiss.
+~
+E
+rug keyhole marble~
+   It takes a black key.  The King's got it.  He doesn't like to say why.
+~
 S
 #3605
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the Black King.
+A White Square, E8~
+   You're standing on a white marble square.  This is usually the home of the
+Black King.  There's a throne here, and an empty hook beside it, with a card
+that says 'THE WHITE KING'S CROWN. (Any day now.)' You can go east, south and
+west.
 ~
 36 0 0 0 0 1
 D1
-A black square lies to the east.
+You see a black square, F8.
 ~
 ~
 0 -1 3606
 D2
-A black square lies to the south.
+You see a black square, E7.
 ~
 ~
 0 -1 3613
 D3
-A black square lies to the west.
+You see a black square, D8.
 ~
 ~
 0 -1 3604
+E
+hook card throne~
+   There's dust on it.  He's had that dusted, and it's come back.
+~
 S
 #3606
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the Black King's Bishop.
+A Black Square, F8~
+   You're standing on a black marble square.  This is usually the home of the
+Black King's Bishop.  There's a chair here with a white line around it.  He's
+drawn it himself, so that nobody can say that he'd moved.  You can go east,
+south and west.
 ~
 36 0 0 0 0 1
 D1
-A white square lies to the east.
+You see a white square, G8.
 ~
 ~
 0 -1 3607
 D2
-A white square lies to the south.
+You see a white square, F7.
 ~
 ~
 0 -1 3614
 D3
-A white square lies to the west.
+You see a white square, E8.
 ~
 ~
 0 -1 3605
+E
+line chair~
+   He's got a very stiff leg.  He won't discuss it.  It isn't his TURN.
+~
 S
 #3607
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the Black King's Knight.
+A White Square, G8~
+   You're standing on a white marble square.  This is usually the home of the
+Black King's Knight.  There's a stable here, and a mirror for the horse, and
+a mirror for the knight, and the knight's is the bigger one.  You can go
+east, south and west.
 ~
 36 0 0 0 0 1
 D1
-A black square lies to the east.
+You see a black square, H8.
 ~
 ~
 0 -1 3608
 D2
-A black square lies to the south.
+You see a black square, G7.
 ~
 ~
 0 -1 3615
 D3
-A black square lies to the west.
+You see a black square, F8.
 ~
 ~
 0 -1 3606
+E
+mirror mirrors stable~
+   There's a list stuck to it.  'Things that HE'S got and I haven't: 1. A
+medal.'  It's a list of one, and it's been underlined till the paper tore.
+~
 S
 #3608
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the Black King's Rook.
+A Black Square, H8~
+   You're standing on a black marble square.  This is usually the home of the
+Black King's Rook.  It's the corner of the board, and the tall grass leans in
+over the edge, and somebody's been feeding it.  You can go south and west.
 ~
 36 0 0 0 0 1
 D2
-A white square lies to the south.
+You see a white square, H7.
 ~
 ~
 0 -1 3616
 D3
-A white square lies to the west.
+You see a white square, G8.
 ~
 ~
 0 -1 3607
+E
+grass edge corner~
+   There's a robin's nest in it.  The Rook goes backwards very carefully, and
+he's told the robin that it's a siege.
+~
 S
 #3609
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the Black Queen's Pawns.
+A Black Square, A7~
+   You're standing on a black marble square.  This is usually the home of one
+of the Black Queen's Pawns.  There's a bed here, as narrow as a plank, and
+it's a plank.  You can go north, east and south.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, A8.
 ~
 ~
 0 -1 3601
 D1
-A white square lies to the east.
+You see a white square, B7.
 ~
 ~
 0 -1 3610
 D2
-A white square lies to the south.
+You see a white square, A6.
 ~
 ~
 0 -1 3617
+E
+bed plank~
+   'IF I GET TO THE OTHER SIDE', he's cut into it, 'I'M GOING TO BE A QUEEN.'
+He's drawn the dress.
+~
 S
 #3610
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the Black Queen's Pawns.
+A White Square, B7~
+   You're standing on a white marble square.  This is usually the home of one
+of the Black Queen's Pawns.  There's a bed here, and a small black flag, for
+waving when they've won.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, B8.
 ~
 ~
 0 -1 3602
 D1
-A black square lies to the east.
+You see a black square, C7.
 ~
 ~
 0 -1 3611
 D2
-A black square lies to the south.
+You see a black square, B6.
 ~
 ~
 0 -1 3618
 D3
-A black square lies to the west.
+You see a black square, A7.
 ~
 ~
 0 -1 3609
+E
+flag bed~
+   He's waved it.  He'd waved it for a whole night, and then people had begun
+to look at him.
+~
 S
 #3611
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the Black Queen's Pawns.
+A Black Square, C7~
+   You're standing on a black marble square.  This is usually the home of one
+of the Black Queen's Pawns.  There's a bed here, and a row of boots, and
+they've all been polished, and they're all for the left foot.  You can go
+north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, C8.
 ~
 ~
 0 -1 3603
 D1
-A white square lies to the east.
+You see a white square, D7.
 ~
 ~
 0 -1 3612
 D2
-A white square lies to the south.
+You see a white square, C6.
 ~
 ~
 0 -1 3619
 D3
-A white square lies to the west.
+You see a white square, B7.
 ~
 ~
 0 -1 3610
+E
+boots boot~
+   He's lent the others to C2. They've got the same size.  Nobody's supposed
+to know.
+~
 S
 #3612
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the Black Queen's Pawns.
+A White Square, D7~
+   You're standing on a white marble square.  This is usually the home of one
+of the Black Queen's Pawns.  There's a bed here, right in front of the Queen,
+and he doesn't snore, and it's cost him a lot.  You can go north, east, south
+and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, D8.
 ~
 ~
 0 -1 3604
 D1
-A black square lies to the east.
+You see a black square, E7.
 ~
 ~
 0 -1 3613
 D2
-A black square lies to the south.
+You see a black square, D6.
 ~
 ~
 0 -1 3620
 D3
-A black square lies to the west.
+You see a black square, C7.
 ~
 ~
 0 -1 3611
+E
+bed peg~
+   There's a clothes peg on a string by the pillow.  It's for his nose.
+~
 S
 #3613
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the Black King's Pawns.
+A Black Square, E7~
+   You're standing on a black marble square.  This is usually the home of one
+of the Black King's Pawns.  There's a bed here, and there's a wreath on the
+pillow, and somebody's sitting next to it, and it's him.  You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, E8.
 ~
 ~
 0 -1 3605
 D1
-A white square lies to the east.
+You see a white square, F7.
 ~
 ~
 0 -1 3614
 D2
-A white square lies to the south.
+You see a white square, E6.
 ~
 ~
 0 -1 3621
 D3
-A white square lies to the west.
+You see a white square, D7.
 ~
 ~
 0 -1 3612
+E
+wreath pillow bed~
+   'E7', says the ribbon.  'TAKEN, IN MOVE FOUR. He was so BRAVE.' They'd had
+a very nice service.  He'd come in at the end, and had to stand at the back.
+~
 S
 #3614
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the Black King's Pawns.
+A White Square, F7~
+   You're standing on a white marble square.  This is usually the home of one
+of the Black King's Pawns.  There's a dent in the marble, and it's from a
+white horse's hoof, and the bed's in two halves.  You can go north, east,
+south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, F8.
 ~
 ~
 0 -1 3606
 D1
-A black square lies to the east.
+You see a black square, G7.
 ~
 ~
 0 -1 3615
 D2
-A black square lies to the south.
+You see a black square, F6.
 ~
 ~
 0 -1 3622
 D3
-A black square lies to the west.
+You see a black square, E7.
 ~
 ~
 0 -1 3613
+E
+dent hoof bed marble~
+   The White King's Knight had come down right here, in move five.  He's been
+over since, twice, to say sorry, and to see about the bed.
+~
 S
 #3615
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the Black King's Pawns.
+A Black Square, G7~
+   You're standing on a black marble square.  This is usually the home of one
+of the Black King's Pawns.  There's a bed here, and a cushion, and he's
+embroidered 'ONE STEP AT A TIME' on it.  You can go north, east, south and
+west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, G8.
 ~
 ~
 0 -1 3607
 D1
-A white square lies to the east.
+You see a white square, H7.
 ~
 ~
 0 -1 3616
 D2
-A white square lies to the south.
+You see a white square, G6.
 ~
 ~
 0 -1 3623
 D3
-A white square lies to the west.
+You see a white square, F7.
 ~
 ~
 0 -1 3614
+E
+cushion bed~
+   There's a second one that he hasn't finished.  'OR TWO, IF IT'S YOUR FIR'.
+It's a very long rule, for a cushion.
+~
 S
 #3616
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the Black King's Pawns.
+A White Square, H7~
+   You're standing on a white marble square.  This is usually the home of one
+of the Black King's Pawns.  There's a bed here, at the edge of the board, and
+he sleeps with one hand over the side, in the grass.  You can go north, south
+and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, H8.
 ~
 ~
 0 -1 3608
 D2
-A black square lies to the south.
+You see a black square, H6.
 ~
 ~
 0 -1 3624
 D3
-A black square lies to the west.
+You see a black square, G7.
 ~
 ~
 0 -1 3615
+E
+grass edge side~
+   It's as far as he can go.  He's got a daisy, and he keeps it under his
+helmet.
+~
 S
 #3617
-A White Square~
-   You are standing on a white marble square.
+A White Square, A6~
+   You're standing on a white marble square.  There's nothing here, and there
+never was.  The marble's as good as new.  You can go north, east and south.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, A7.
 ~
 ~
 0 -1 3609
 D1
-A black square lies to the east.
+You see a black square, B6.
 ~
 ~
 0 -1 3618
 D2
-A black square lies to the south.
+You see a black square, A5.
 ~
 ~
 0 -1 3625
+E
+marble~
+   You can see your face in it, and a cloud, and the cloud's going somewhere.
+~
 S
 #3618
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, B6~
+   You're standing on a black marble square.  Somebody has left a deckchair
+here, right in the middle, and there's a hat on it.  You can go north, east,
+south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, B7.
 ~
 ~
 0 -1 3610
 D1
-A white square lies to the east.
+You see a white square, C6.
 ~
 ~
 0 -1 3619
 D2
-A white square lies to the south.
+You see a white square, B5.
 ~
 ~
 0 -1 3626
 D3
-A white square lies to the west.
+You see a white square, A6.
 ~
 ~
 0 -1 3617
+E
+deckchair chair hat~
+   It's a bishop's hat.  It's a nice, sunny square.  He'd have to say that he
+was on his way to somewhere.
+~
 S
 #3619
-A White Square~
-   You are standing on a white marble square.
+A White Square, C6~
+   You're standing on a white marble square.  There are hoofprints here, from
+a black horse, coming in from the north, and going out to the south.  There's
+a small brass plate: 'MOVE TWO'. You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, C7.
 ~
 ~
 0 -1 3611
 D1
-A black square lies to the east.
+You see a black square, D6.
 ~
 ~
 0 -1 3620
 D2
-A black square lies to the south.
+You see a black square, C5.
 ~
 ~
 0 -1 3627
 D3
-A black square lies to the west.
+You see a black square, B6.
 ~
 ~
 0 -1 3618
+E
+hoofprints prints plate~
+   He'd stood here, and he'd thought, 'I could go home again.'  That's what
+he tells people.  He's got a very good thinking face.
+~
 S
 #3620
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, D6~
+   You're standing on a black marble square.  A line of ants is crossing
+here, on the slant.  They've never been told that they aren't bishops.  You
+can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, D7.
 ~
 ~
 0 -1 3612
 D1
-A white square lies to the east.
+You see a white square, E6.
 ~
 ~
 0 -1 3621
 D2
-A white square lies to the south.
+You see a white square, D5.
 ~
 ~
 0 -1 3628
 D3
-A white square lies to the west.
+You see a white square, C6.
 ~
 ~
 0 -1 3619
+E
+ants line~
+   One of them stops at the edge of the square, and has a look at the next
+one, and changes its mind.
+~
 S
 #3621
-A White Square~
-   You are standing on a white marble square.
+A White Square, E6~
+   You're standing on a white marble square.  There's a puddle here, from
+last night's rain, and it's drying up nicely.  It's the only thing on the
+board that's getting anywhere.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, E7.
 ~
 ~
 0 -1 3613
 D1
-A black square lies to the east.
+You see a black square, F6.
 ~
 ~
 0 -1 3622
 D2
-A black square lies to the south.
+You see a black square, E5.
 ~
 ~
 0 -1 3629
 D3
-A black square lies to the west.
+You see a black square, D6.
 ~
 ~
 0 -1 3620
+E
+puddle water~
+   There's a sky in it, with a bird.  You wait for a bit, to let the bird get
+to the end.
+~
 S
 #3622
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, F6~
+   You're standing on a black marble square.  Somebody has set up a kettle
+and four cups here, two white ones and two black ones.  There are fresh
+crumbs.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, F7.
 ~
 ~
 0 -1 3614
 D1
-A white square lies to the east.
+You see a white square, G6.
 ~
 ~
 0 -1 3623
 D2
-A white square lies to the south.
+You see a white square, F5.
 ~
 ~
 0 -1 3630
 D3
-A white square lies to the west.
+You see a white square, E6.
 ~
 ~
 0 -1 3621
+E
+cups cup kettle crumbs~
+   It's for the pawns, on Sundays.  The rules don't say that you can't TALK.
+~
 S
 #3623
-A White Square~
-   You are standing on a white marble square.
+A White Square, G6~
+   You're standing on a white marble square.  There's a chalk drawing here,
+of a horse with six legs.  It's been signed by a pawn.  You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, G7.
 ~
 ~
 0 -1 3615
 D1
-A black square lies to the east.
+You see a black square, H6.
 ~
 ~
 0 -1 3624
 D2
-A black square lies to the south.
+You see a black square, G5.
 ~
 ~
 0 -1 3631
 D3
-A black square lies to the west.
+You see a black square, F6.
 ~
 ~
 0 -1 3622
+E
+drawing horse chalk~
+   'That's how he LOOKS when he does the jump', it says.  It's rather good.
+~
 S
 #3624
-A Black Square~
-   You are standing on a black marble square.  You can see a rusty gate
-to the south.
+A Black Square, H6~
+   You're standing on a black marble square.  You can see a rusty gate, just
+off to the southeast.  The wind comes in here, and there are dead leaves in
+the corner.  They're real ones.  You can go north, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, H7.
 ~
 ~
 0 -1 3616
 D2
-A white square lies to the south.
+You see a white square, H5.
 ~
 ~
 0 -1 3632
 D3
-A white square lies to the west.
+You see a white square, G6.
 ~
 ~
 0 -1 3623
+E
+leaves gate~
+   You pick one up, and it falls to bits.  Several pawns have turned around
+to look.  'Do it AGAIN', says one.
+~
 S
 #3625
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, A5~
+   You're standing on a black marble square.  There's a milk bottle on this
+square, with a note in it: 'NONE TODAY, THANK YOU. STILL THE SAME DAY, AS FAR
+AS WE CAN TELL.' You can go north, east and south.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, A6.
 ~
 ~
 0 -1 3617
 D1
-A white square lies to the east.
+You see a white square, B5.
 ~
 ~
 0 -1 3626
 D2
-A white square lies to the south.
+You see a white square, A4.
 ~
 ~
 0 -1 3633
+E
+bottle note milk~
+   The milkman's drawn a small, sad face on it.
+~
 S
 #3626
-A White Square~
-   You are standing on a white marble square.
+A White Square, B5~
+   You're standing on a white marble square.  Somebody's dug a hole in the
+marble here, with a spoon.  It's as deep as your thumb, and there's a
+rook-shaped shadow in it, for size.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, B6.
 ~
 ~
 0 -1 3618
 D1
-A black square lies to the east.
+You see a black square, C5.
 ~
 ~
 0 -1 3627
 D2
-A black square lies to the south.
+You see a black square, B4.
 ~
 ~
 0 -1 3634
 D3
-A black square lies to the west.
+You see a black square, A5.
 ~
 ~
 0 -1 3625
+E
+hole spoon~
+   It's an escape tunnel.  They'd given up when somebody asked where to.
+~
 S
 #3627
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, C5~
+   You're standing on a black marble square.  There's a clock on this square,
+on a post, with two faces.  It's White's turn.  It's been White's turn for
+two years.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, C6.
 ~
 ~
 0 -1 3619
 D1
-A white square lies to the east.
+You see a white square, D5.
 ~
 ~
 0 -1 3628
 D2
-A white square lies to the south.
+You see a white square, C4.
 ~
 ~
 0 -1 3635
 D3
-A white square lies to the west.
+You see a white square, B5.
 ~
 ~
 0 -1 3626
+E
+clock post faces~
+   The hand's still moving.  '731 days', says a small window in it.  There's
+a rule about being late, and there's nobody who'd dare to read it out.
+~
 S
 #3628
-A White Square~
-   You are standing on a white marble square.
+A White Square, D5~
+   You're standing on a white marble square.  You're in the very middle of
+the board, more or less, and you've got the feeling that you're being thought
+about, from above, by somebody with a hand over the page.  You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, D6.
 ~
 ~
 0 -1 3620
 D1
-A black square lies to the east.
+You see a black square, E5.
 ~
 ~
 0 -1 3629
 D2
-A black square lies to the south.
+You see a black square, D4.
 ~
 ~
 0 -1 3636
 D3
-A black square lies to the west.
+You see a black square, C5.
 ~
 ~
 0 -1 3627
+E
+middle above sky~
+   There's nobody up there.  You move your foot a bit to the left, and you
+could swear that you've heard somebody say, 'Hmm.'
+~
 S
 #3629
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, E5~
+   You're standing on a black marble square.  There's a pawn's helmet here,
+and there are hoofprints, a white horse's, that come in from the south and go
+off to the northeast.  The brass plate says, 'MOVES ONE AND FOUR'. You can go
+north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, E6.
 ~
 ~
 0 -1 3621
 D1
-A white square lies to the east.
+You see a white square, F5.
 ~
 ~
 0 -1 3630
 D2
-A white square lies to the south.
+You see a white square, E4.
 ~
 ~
 0 -1 3637
 D3
-A white square lies to the west.
+You see a white square, D5.
 ~
 ~
 0 -1 3628
+E
+helmet~
+   It's black, and it's got a daisy in it.  This is where the first one was
+taken.  'It didn't HURT', he'll tell you.  'You just stop.  I'd stopped, and
+it was lovely, and then I'd got to get up.'
+~
+E
+hoofprints prints plate~
+   'The Knight takes the pawn', somebody's written next to it.  'It was a
+TRAP, you silly horse.'
+~
 S
 #3630
-A White Square~
-   You are standing on a white marble square.
+A White Square, F5~
+   You're standing on a white marble square.  There are two umbrellas here, a
+black one and a white one, and they've been left leaning on each other.  You
+can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, F6.
 ~
 ~
 0 -1 3622
 D1
-A black square lies to the east.
+You see a black square, G5.
 ~
 ~
 0 -1 3631
 D2
-A black square lies to the south.
+You see a black square, F4.
 ~
 ~
 0 -1 3638
 D3
-A black square lies to the west.
+You see a black square, E5.
 ~
 ~
 0 -1 3629
+E
+umbrellas umbrella~
+   They've got crowns on the handles.  It's where the queens have tea, when
+it's raining, and nobody's looking.
+~
 S
 #3631
-A Black Square~
-   You are standing on a black marble square.  There is a rusty gate
-a short distance to the east.
+A Black Square, G5~
+   You're standing on a black marble square.  There's a long scratch in the
+marble here, from the train of a black dress.  It comes in on the slant from
+the northwest, and goes straight down to the south.  The brass plate says,
+'MOVE FOUR'. You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, G6.
 ~
 ~
 0 -1 3623
 D1
-A white square lies to the east.
+You see a white square, H5.
 ~
 ~
 0 -1 3632
 D2
-A white square lies to the south.
+You see a white square, G4.
 ~
 ~
 0 -1 3639
 D3
-A white square lies to the west.
+You see a white square, F5.
 ~
 ~
 0 -1 3630
+E
+scratch dress plate marble~
+   'I'd come out for some AIR', the Queen always says.  She'd come out for
+the pawn at G2.
+~
 S
 #3632
-A White Square~
-   You are standing on a white marble square.  There is a large rusty
-gate to the east.
+A White Square, H5~
+   You're standing on a white marble square.  The way out is just to the
+east, through a large, rusty gate.  There's a line on the ground there, and a
+lot of small, neat toe marks, right up to it, and none of them on the other
+side.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, H6.
 ~
 ~
 0 -1 3624
 D1
-The gate to the chessboard is just to the east.
+You see a large, rusty gate, and then some grass.
 ~
 ~
 0 -1 3600
 D2
-A black square lies to the south.
+You see a black square, H4.
 ~
 ~
 0 -1 3640
 D3
-A black square lies to the west.
+You see a black square, G5.
 ~
 ~
 0 -1 3631
+E
+line toe marks gate~
+   'OFF THE BOARD', it says.  You step across it, and back again.  There's a
+sort of sigh behind you, from thirty-two directions.
+~
 S
 #3633
-A White Square~
-   You are standing on a white marble square.
+A White Square, A4~
+   You're standing on a white marble square.  There's a game of noughts and
+crosses scratched into the marble here.  It's a draw.  There are ninety more
+of them, all around it.  You can go north, east and south.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, A5.
 ~
 ~
 0 -1 3625
 D1
-A black square lies to the east.
+You see a black square, B4.
 ~
 ~
 0 -1 3634
 D2
-A black square lies to the south.
+You see a black square, A3.
 ~
 ~
 0 -1 3641
+E
+game noughts crosses scratches~
+   They're all draws.  They'd thought that it would make a nice change.
+~
 S
 #3634
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, B4~
+   You're standing on a black marble square.  There's a big heap of paper
+boats here, black and white.  They're made out of the rules.  You can go
+north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, B5.
 ~
 ~
 0 -1 3626
 D1
-A white square lies to the east.
+You see a white square, C4.
 ~
 ~
 0 -1 3635
 D2
-A white square lies to the south.
+You see a white square, B3.
 ~
 ~
 0 -1 3642
 D3
-A white square lies to the west.
+You see a white square, A4.
 ~
 ~
 0 -1 3633
+E
+boats boat paper rules~
+   You unfold one.  'Rule 9: When a King is mated, the game is OVER, and
+everybody shakes hands.'  You fold it up again.  It was a good boat.
+~
 S
 #3635
-A White Square~
-   You are standing on a white marble square.
+A White Square, C4~
+   You're standing on a white marble square.  There's a bishop's footprint
+here, a white one, with a very worried heel.  The brass plate says, 'MOVE
+THREE'. You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, C5.
 ~
 ~
 0 -1 3627
 D1
-A black square lies to the east.
+You see a black square, D4.
 ~
 ~
 0 -1 3636
 D2
-A black square lies to the south.
+You see a black square, C3.
 ~
 ~
 0 -1 3643
 D3
-A black square lies to the west.
+You see a black square, B4.
 ~
 ~
 0 -1 3634
+E
+footprint print heel plate~
+   He'd come out to look at the pawn at F7. He'd looked, and he'd been so
+busy looking that he hadn't seen the other horse go by.
+~
 S
 #3636
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, D4~
+   You're standing on a black marble square.  There are hoofprints here, from
+a black horse.  It had stood sideways on, and stamped, and looked as if it
+had made a mistake.  The brass plate says, 'MOVE THREE'. You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, D5.
 ~
 ~
 0 -1 3628
 D1
-A white square lies to the east.
+You see a white square, E4.
 ~
 ~
 0 -1 3637
 D2
-A white square lies to the south.
+You see a white square, D3.
 ~
 ~
 0 -1 3644
 D3
-A white square lies to the west.
+You see a white square, C4.
 ~
 ~
 0 -1 3635
+E
+hoofprints prints plate~
+   'It LOOKED like a mistake', somebody has written.  'It was MEANT to.'
+There's a big, black tick next to it, and a small, black one, and a medal,
+drawn in chalk.
+~
 S
 #3637
-A White Square~
-   You are standing on a white marble square.
+A White Square, E4~
+   You're standing on a white marble square.  There's a white pawn's helmet
+here, and the hem of a black dress has been across it.  You can see all the
+way down to the White King from here, or you could have, if everybody hadn't
+got in the way.  The brass plate says, 'MOVES ONE AND SIX'. You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, E5.
 ~
 ~
 0 -1 3629
 D1
-A black square lies to the east.
+You see a black square, F4.
 ~
 ~
 0 -1 3638
 D2
-A black square lies to the south.
+You see a black square, E3.
 ~
 ~
 0 -1 3645
 D3
-A black square lies to the west.
+You see a black square, D4.
 ~
 ~
 0 -1 3636
+E
+helmet~
+   It's white, and there's half a sandwich in it.  He'd been the first one
+out, on the first move.  He'd gone two whole squares.  It's still the best
+thing that he ever did.
+~
+E
+plate hem dress~
+   'CHECK', it says.  The pawn says that she'd said it ever so nicely.
+~
 S
 #3638
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, F4~
+   You're standing on a black marble square.  Somebody's planted a lettuce
+here.  It's got a string around it, and a sign: 'NOT A PAWN. DO NOT TAKE.'
+You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, F5.
 ~
 ~
 0 -1 3630
 D1
-A white square lies to the east.
+You see a white square, G4.
 ~
 ~
 0 -1 3639
 D2
-A white square lies to the south.
+You see a white square, F3.
 ~
 ~
 0 -1 3646
 D3
-A white square lies to the west.
+You see a white square, E4.
 ~
 ~
 0 -1 3637
+E
+lettuce sign string~
+   It's been taken.  It's grown back.  Nobody's sure if that's the light, or
+if it's only lettuce.
+~
 S
 #3639
-A White Square~
-   You are standing on a white marble square.
+A White Square, G4~
+   You're standing on a white marble square.  There's a shoe here, a black
+one, with a heel.  She'd been in a hurry.  You can go north, east, south and
+west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, G5.
 ~
 ~
 0 -1 3631
 D1
-A black square lies to the east.
+You see a black square, H4.
 ~
 ~
 0 -1 3640
 D2
-A black square lies to the south.
+You see a black square, G3.
 ~
 ~
 0 -1 3647
 D3
-A black square lies to the west.
+You see a black square, F4.
 ~
 ~
 0 -1 3638
+E
+shoe heel~
+   It's between G5 and G2, and nobody's brought it back, since it'd mean
+saying where she'd been going.
+~
 S
 #3640
-A Black Square~
-   You are standing on a black marble square.  There is a rusty gate
-to the north.
+A Black Square, H4~
+   You're standing on a black marble square.  There's a rusty gate to the
+northeast, and there's a bench here that looks at it.  The bench has got a
+sign: 'FOR TAKEN PIECES.' You can go north, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, H5.
 ~
 ~
 0 -1 3632
 D2
-A white square lies to the south.
+You see a white square, H3.
 ~
 ~
 0 -1 3648
 D3
-A white square lies to the west.
+You see a white square, G4.
 ~
 ~
 0 -1 3639
+E
+bench sign~
+   It holds four, and it's worn smooth.  They sit here, two black and two
+white, and swing their legs.  They'd be allowed out, in a proper game.
+They'd be in the BOX.
+~
 S
 #3641
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, A3~
+   You're standing on a black marble square.  There's a washing line here,
+with eight white shirts on it, and eight black ones.  You can go north, east
+and south.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, A4.
 ~
 ~
 0 -1 3633
 D1
-A white square lies to the east.
+You see a white square, B3.
 ~
 ~
 0 -1 3642
 D2
-A white square lies to the south.
+You see a white square, A2.
 ~
 ~
 0 -1 3649
+E
+line shirts shirt washing~
+   They'd been washed together, once.  There was a very gray week, and
+everybody's agreed not to talk about it.
+~
 S
 #3642
-A White Square~
-   You are standing on a white marble square.
+A White Square, B3~
+   You're standing on a white marble square.  Somebody has written a poem on
+this square.  It's called 'My Turn', and it's got a title.  You can go north,
+east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, B4.
 ~
 ~
 0 -1 3634
 D1
-A black square lies to the east.
+You see a black square, C3.
 ~
 ~
 0 -1 3643
 D2
-A black square lies to the south.
+You see a black square, B2.
 ~
 ~
 0 -1 3650
 D3
-A black square lies to the west.
+You see a black square, A3.
 ~
 ~
 0 -1 3641
+E
+poem~
+   That's all of it, so far.
+~
 S
 #3643
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, C3~
+   You're standing on a black marble square.  There's a small stage here,
+made of boxes, and a poster: 'THE DEATH OF THE KING. TONIGHT. AND AGAIN
+TOMORROW, WE'RE AFRAID.' You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, C4.
 ~
 ~
 0 -1 3635
 D1
-A white square lies to the east.
+You see a white square, D3.
 ~
 ~
 0 -1 3644
 D2
-A white square lies to the south.
+You see a white square, C2.
 ~
 ~
 0 -1 3651
 D3
-A white square lies to the west.
+You see a white square, B3.
 ~
 ~
 0 -1 3642
+E
+stage poster boxes~
+   It's the pawns.  They do all seven moves.  They used to get flowers at the
+end, when he fell over.  Now they cut that bit.
+~
 S
 #3644
-A White Square~
-   You are standing on a white marble square.
+A White Square, D3~
+   You're standing on a white marble square.  There's a sundial here, and it
+works.  Somebody's put a flowerpot on it, so that it'd stop pointing that
+out.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, D4.
 ~
 ~
 0 -1 3636
 D1
-A black square lies to the east.
+You see a black square, E3.
 ~
 ~
 0 -1 3645
 D2
-A black square lies to the south.
+You see a black square, D2.
 ~
 ~
 0 -1 3652
 D3
-A black square lies to the west.
+You see a black square, C3.
 ~
 ~
 0 -1 3643
+E
+sundial flowerpot pot~
+   You lift the pot.  It's later than you'd thought.
+~
 S
 #3645
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, E3~
+   You're standing on a black marble square.  Nobody's walked on this one.
+There's a rope around it, on four posts.  'IF HE COULD HAVE GOT TO HERE',
+says the sign.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, E4.
 ~
 ~
 0 -1 3637
 D1
-A white square lies to the east.
+You see a white square, F3.
 ~
 ~
 0 -1 3646
 D2
-A white square lies to the south.
+You see a white square, E2.
 ~
 ~
 0 -1 3653
 D3
-A white square lies to the west.
+You see a white square, D3.
 ~
 ~
 0 -1 3644
+E
+rope sign posts~
+   He couldn't have.  There was a bishop in the way, and a pawn, and a queen
+looking at it.  They come and stand here anyway, and shake their heads.
+~
 S
 #3646
-A White Square~
-   You are standing on a white marble square.
+A White Square, F3~
+   You're standing on a white marble square.  This is where it ended.  There
+are four deep hoofprints from a black horse, and nobody's allowed to step on
+them.  The King's just two squares off, down and to the left, and he'd got
+all of his own people standing around him.  The brass plate says, 'MOVE
+SEVEN. MATE.' You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, F4.
 ~
 ~
 0 -1 3638
 D1
-A black square lies to the east.
+You see a black square, G3.
 ~
 ~
 0 -1 3647
 D2
-A black square lies to the south.
+You see a black square, F2.
 ~
 ~
 0 -1 3654
 D3
-A black square lies to the west.
+You see a black square, E3.
 ~
 ~
 0 -1 3645
+E
+hoofprints prints plate~
+   It's a very small thing to look at.  A horse came down here, and said
+something, and it was over.  Somebody's left a white rose on it, and it isn't
+from White.
+~
+E
+rose card~
+   'It was such a good ENDING', says the card.  'Thank you.  I'm sorry about
+the rest.'  It's in a knight's handwriting.
+~
 S
 #3647
-A Black Square~
-   You are standing on a black marble square.
+A Black Square, G3~
+   You're standing on a black marble square.  There's a row of small white
+stones here, and each has got a day on it.  They'd stopped at two hundred.
+They'd run out of small white stones.  You can go north, east, south and
+west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, G4.
 ~
 ~
 0 -1 3639
 D1
-A white square lies to the east.
+You see a white square, H3.
 ~
 ~
 0 -1 3648
 D2
-A white square lies to the south.
+You see a white square, G2.
 ~
 ~
 0 -1 3655
 D3
-A white square lies to the west.
+You see a white square, F3.
 ~
 ~
 0 -1 3646
+E
+stones stone row~
+   They'd borrowed some black ones, to go on with, and somebody'd said that
+it wasn't in the spirit of the thing.
+~
 S
 #3648
-A White Square~
-   You are standing on a white marble square.
+A White Square, H3~
+   You're standing on a white marble square.  There's a telescope here, on a
+stand, and it's looking at a white square that's just the same as this one.
+You can go north, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, H4.
 ~
 ~
 0 -1 3640
 D2
-A black square lies to the south.
+You see a black square, H2.
 ~
 ~
 0 -1 3656
 D3
-A black square lies to the west.
+You see a black square, G3.
 ~
 ~
 0 -1 3647
+E
+telescope stand~
+   You look through it.  You see a pawn.  He's looking at you through a
+telescope.  He waves.
+~
 S
 #3649
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the White Queen's Pawns.
+A White Square, A2~
+   You're standing on a white marble square.  This is usually the home of one
+of the White Queen's Pawns.  There's a bed here, and a map of the board, with
+six squares colored in between him and the other side.  You can go north,
+east and south.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, A3.
 ~
 ~
 0 -1 3641
 D1
-A black square lies to the east.
+You see a black square, B2.
 ~
 ~
 0 -1 3650
 D2
-A black square lies to the south.
+You see a black square, A1.
 ~
 ~
 0 -1 3657
+E
+map bed~
+   It's got a name for each of them.  The fifth one's called 'Nearly'.
+~
 S
 #3650
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the White Queen's Pawns.
+A Black Square, B2~
+   You're standing on a black marble square.  This is usually the home of one
+of the White Queen's Pawns.  There's a bed here, and a bucket of white paint,
+and a brush.  He's touching up his shield, and he's got a bit on the floor.
+You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, B3.
 ~
 ~
 0 -1 3642
 D1
-A white square lies to the east.
+You see a white square, C2.
 ~
 ~
 0 -1 3651
 D2
-A white square lies to the south.
+You see a white square, B1.
 ~
 ~
 0 -1 3658
 D3
-A white square lies to the west.
+You see a white square, A2.
 ~
 ~
 0 -1 3649
+E
+paint bucket brush floor shield~
+   There's a white corner on a black square.  He's put his pillow on it.  If
+anybody asks, it's a very small extra square, and it's always been there.
+~
 S
 #3651
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the White Queen's Pawns.
+A White Square, C2~
+   You're standing on a white marble square.  This is usually the home of one
+of the White Queen's Pawns.  There's a bed here, and a row of boots, and
+they're all for the right foot, and they're black.  You can go north, east,
+south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, C3.
 ~
 ~
 0 -1 3643
 D1
-A black square lies to the east.
+You see a black square, D2.
 ~
 ~
 0 -1 3652
 D2
-A black square lies to the south.
+You see a black square, C1.
 ~
 ~
 0 -1 3659
 D3
-A black square lies to the west.
+You see a black square, B2.
 ~
 ~
 0 -1 3650
+E
+boots boot~
+   They're from C7. They're a bit tight.  He says that it's what friends are
+for.
+~
 S
 #3652
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the White Queen's Pawns.
+A Black Square, D2~
+   You're standing on a black marble square.  This is usually the home of one
+of the White Queen's Pawns.  There's a bed here, and a big sign, with an
+arrow that points at himself: 'I DIDN'T MOVE.' You can go north, east, south
+and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, D3.
 ~
 ~
 0 -1 3644
 D1
-A white square lies to the east.
+You see a white square, E2.
 ~
 ~
 0 -1 3653
 D2
-A white square lies to the south.
+You see a white square, D1.
 ~
 ~
 0 -1 3660
 D3
-A white square lies to the west.
+You see a white square, C2.
 ~
 ~
 0 -1 3651
+E
+sign arrow~
+   'If I'd MOVED', it says on the back, in small letters, 'then he'd have had
+somewhere to go.'  Somebody else has written below that, 'There was a horse
+looking at it.  It wouldn't have HELPED. Go to sleep.'
+~
 S
 #3653
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the White King's Pawns.
+A White Square, E2~
+   You're standing on a white marble square.  This is usually the home of one
+of the White King's Pawns, and a bishop was standing on it, when it ended.
+The marble's been scrubbed there, and scrubbed.  There's a brass plate: 'MOVE
+SEVEN. HE MEANT WELL.' You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, E3.
 ~
 ~
 0 -1 3645
 D1
-A black square lies to the east.
+You see a black square, F2.
 ~
 ~
 0 -1 3654
 D2
-A black square lies to the south.
+You see a black square, E1.
 ~
 ~
 0 -1 3661
 D3
-A black square lies to the west.
+You see a black square, D2.
 ~
 ~
 0 -1 3652
+E
+marble plate spot~
+   He'd only stepped back to get in front of his king.  It was the last way
+out, and he was standing on it.  He comes here with a brush, at night.
+~
 S
 #3654
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the White King's Pawns.
+A Black Square, F2~
+   You're standing on a black marble square.  This is usually the home of one
+of the White King's Pawns.  There's a bed here, and it's right next to the
+King's square, and there's a plate of biscuits on the wall between them.  You
+can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, F3.
 ~
 ~
 0 -1 3646
 D1
-A white square lies to the east.
+You see a white square, G2.
 ~
 ~
 0 -1 3655
 D2
-A white square lies to the south.
+You see a white square, F1.
 ~
 ~
 0 -1 3662
 D3
-A white square lies to the west.
+You see a white square, E2.
 ~
 ~
 0 -1 3653
+E
+biscuits biscuit plate~
+   They're for him.  He comes to the edge at two in the morning, in his
+socks.  They don't say anything.  They have a biscuit.
+~
 S
 #3655
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of one of the White King's Pawns.
+A White Square, G2~
+   You're standing on a white marble square.  This is usually the home of one
+of the White King's Pawns.  There's a black heel mark on the bed, and he's
+had it framed.  You can go north, east, south and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, G3.
 ~
 ~
 0 -1 3647
 D1
-A black square lies to the east.
+You see a black square, H2.
 ~
 ~
 0 -1 3656
 D2
-A black square lies to the south.
+You see a black square, G1.
 ~
 ~
 0 -1 3663
 D3
-A black square lies to the west.
+You see a black square, F2.
 ~
 ~
 0 -1 3654
+E
+mark heel bed frame~
+   'THE BLACK QUEEN STOOD HERE', it says.  'ON ME.' It's the best thing
+that's ever happened to him, and he was dead at the time.
+~
 S
 #3656
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of one of the White King's Pawns.
+A Black Square, H2~
+   You're standing on a black marble square.  This is usually the home of one
+of the White King's Pawns.  There's a bed here, and a wind chime, made out of
+spoons.  You can go north, south and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, H3.
 ~
 ~
 0 -1 3648
 D2
-A white square lies to the south.
+You see a white square, H1.
 ~
 ~
 0 -1 3664
 D3
-A white square lies to the west.
+You see a white square, G2.
 ~
 ~
 0 -1 3655
+E
+chime spoons spoon~
+   It's how you can tell that it's another day.  It's a different tune.
+~
 S
 #3657
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the White Queen's Rook.
+A Black Square, A1~
+   You're standing on a black marble square.  This is usually the home of the
+White Queen's Rook.  There's a doorbell on the marble, at the right height
+for a castle, and nobody's ever rung it.  You can go north and east.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, A2.
 ~
 ~
 0 -1 3649
 D1
-A white square lies to the east.
+You see a white square, B1.
 ~
 ~
 0 -1 3658
+E
+doorbell bell~
+   You ring it.  There's a long, astonished silence.
+~
 S
 #3658
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the White Queen's Knight.
+A White Square, B1~
+   You're standing on a white marble square.  This is usually the home of the
+White Queen's Knight.  There's a stable here, and a saddle on a stand, with
+the label still on.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, B2.
 ~
 ~
 0 -1 3650
 D1
-A black square lies to the east.
+You see a black square, C1.
 ~
 ~
 0 -1 3659
 D3
-A black square lies to the west.
+You see a black square, A1.
 ~
 ~
 0 -1 3657
+E
+saddle label stable~
+   'BEST SADDLE, for the GAME.' It's never been used.  It's got a dent in it
+from where he sits on it anyway, in the evening, and goes 'clop, clop'.
+~
 S
 #3659
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the White Queen's Bishop.
+A Black Square, C1~
+   You're standing on a black marble square.  This is usually the home of the
+White Queen's Bishop.  There's a pulpit here, a folding one, and a stack of
+the same sermon.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, C2.
 ~
 ~
 0 -1 3651
 D1
-A white square lies to the east.
+You see a white square, D1.
 ~
 ~
 0 -1 3660
 D3
-A white square lies to the west.
+You see a white square, B1.
 ~
 ~
 0 -1 3658
+E
+sermon pulpit stack~
+   'ON LOSING WELL', it's called.  He'd written it for the night.  He's never
+been able to give it.  It begins, 'Friends, it's over', and he can't get past
+that.
+~
 S
 #3660
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the White Queen.
+A White Square, D1~
+   You're standing on a white marble square.  This is usually the home of the
+White Queen.  There's a white rug here, and a writing case, and a black shoe
+on a cushion.  The marble under the rug has got a keyhole in it.  It goes
+down.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, D2.
 ~
 ~
 0 -1 3652
 D1
-A black square lies to the east.
+You see a black square, E1.
 ~
 ~
 0 -1 3661
 D3
-A black square lies to the west.
+You see a black square, C1.
 ~
 ~
 0 -1 3659
 D5
+You see a square of marble, with a keyhole in it.
 ~
 marble square~
 2 3615 3666
+E
+case letter letters shoe cushion~
+   'Dearest Noir', it says, 'I never moved, you know.  The whole game!  I'd
+done my HAIR. Is this your shoe?  Come on Sunday.  We'll let the boys think
+that it's a siege.'
+~
+E
+rug keyhole marble~
+   It takes a white key.  The King's got it.  He says that there's nothing
+down there that he's proud of.
+~
 S
 #3661
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the White King.
+A Black Square, E1~
+   You're standing on a black marble square.  This is usually the home of the
+White King, and it's where he fell.  There's a white outline on the marble,
+with a crown on, and he's lying down in it.  The throne's been put next to
+it.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, E2.
 ~
 ~
 0 -1 3653
 D1
-A white square lies to the east.
+You see a white square, F1.
 ~
 ~
 0 -1 3662
 D3
-A white square lies to the west.
+You see a white square, D1.
 ~
 ~
 0 -1 3660
+E
+outline crown marble~
+   He'd done it so well.  He'd put one hand on his heart.  He'd been down for
+as long as it takes to count to ten, and it was so quiet, and he'd thought,
+'Well, that was a good one.'  Then something pale had come up through the
+marble, and he'd got up.
+~
+E
+throne letter arm~
+   There's a letter on the arm of the throne.  'Dear Cousin', it says,
+'they've offered me a lamp.  You've had one for two years.  What's it LIKE?
+Yours, Welmar.'  There's an answer beside it, and it's got as far as 'Dear
+Welmar, don't', and then he's crossed out the 'don't', and then he's put it
+back.
+~
 S
 #3662
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the White King's Bishop.
+A White Square, F1~
+   You're standing on a white marble square.  This is usually the home of the
+White King's Bishop.  A rook had moved in, when it ended, and the bishop's
+still finding bits of brick.  There's a small chessboard here, on a box, with
+a letter under it.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, F2.
 ~
 ~
 0 -1 3654
 D1
-A black square lies to the east.
+You see a black square, G1.
 ~
 ~
 0 -1 3663
 D3
-A black square lies to the west.
+You see a black square, E1.
 ~
 ~
 0 -1 3661
+E
+chessboard board box letter~
+   'Dear old friend', it says, 'it isn't as I'd thought it would be.  It was
+a REAL board, and I was a real bishop, and I got in the way.  I'd give the
+whole of it for a barrel, and a candle, and you taking all night to move a
+pawn.  As soon as it's over I'm coming HOME.' He hasn't sent it.  He doesn't
+like to tell the wraith when that is.
+~
+E
+letters r brown~
+   There's one here in brown ink.  'Dear Bishop, no, there's nothing in the
+rules.  They'd never thought that they'd NEED to say it.  Your move, I'm
+afraid.  - R.'
+~
 S
 #3663
-A Black Square~
-   You are standing on a black marble square.  This is usually the home
-of the White King's Knight.
+A Black Square, G1~
+   You're standing on a black marble square.  This is usually the home of the
+White King's Knight.  There's a stable here, and it's got a poster of a pawn
+in it, and a black line across the pawn.  You can go north, east and west.
 ~
 36 0 0 0 0 1
 D0
-A white square lies to the north.
+You see a white square, G2.
 ~
 ~
 0 -1 3655
 D1
-A white square lies to the east.
+You see a white square, H1.
 ~
 ~
 0 -1 3664
 D3
-A white square lies to the west.
+You see a white square, F1.
 ~
 ~
 0 -1 3662
+E
+poster pawn line~
+   He'd taken two of them.  He was the only one on his side who'd taken
+ANYTHING. Nobody has ever mentioned that.  They only say, 'And where were
+YOU, at the end?'  He was at F7. He was showing off.
+~
 S
 #3664
-A White Square~
-   You are standing on a white marble square.  This is usually the home
-of the White King's Rook.
+A White Square, H1~
+   You're standing on a white marble square.  This is usually the home of the
+White King's Rook, and he isn't sure that he ought to be on it.  He'd moved
+two squares to the left, in move six.  He's moved back since, when nobody was
+looking.  You can go north and west.
 ~
 36 0 0 0 0 1
 D0
-A black square lies to the north.
+You see a black square, H2.
 ~
 ~
 0 -1 3656
 D3
-A black square lies to the west.
+You see a black square, G1.
 ~
 ~
 0 -1 3663
+E
+marks wheels wheel square~
+   There are wheel marks from here to F1, and there's brick dust.  The Black
+Queen had come right up to G2, and had looked at him.  He says that it was
+strategy.
+~
 S
 #3665
 The Black Treasury~
-   You are standing in the treasury of the Black Court.  Hopefully no one
-has looted the Crown's treasure.
+   You're under the board, in the treasury of the Black Court.  There's some
+money, and there's a tall lamp in the corner, with a black cloth over it.
+The light comes through the cloth.  The way out is up above.
 ~
 36 521 0 0 0 0
 D4
-A small staircase rises above you.
+You see the underside of a marble square.
 ~
 marble square~
 2 3614 3604
+E
+lamp cloth light label corner~
+   'To the Black King', says the label, 'so that you need never be beaten.
+With the compliments of the HIGH TOWER OF MAGIC.' There's a shut eye on the
+foot.  The date's the day of the last game.  He'd put it down here before the
+first move, to be on the safe side.  He'd WON, up there.  He'd have won
+without it.  He knows that now, and so he's put a cloth on it.
+~
+E
+bill paper receipt~
+   There's a receipt under the foot.  'Two lamps, one each.  PAID, in scales.
+From: a gentleman who likes a long game.'
+~
+E
+money coins treasure list~
+   There's a list.  'For when we've won: a party.  New boots for the pawns.
+Let everyone go HOME.' The money's been counted out, in little heaps, and
+there's a name on each one, and he's put one aside for a white pawn as well.
+~
 S
 #3666
 The White Treasury~
-   You are standing in the treasury of the White Court.  Hopefully no one
-has looted the Crown's treasure.
+   You're under the board, in the treasury of the White Court.  There's some
+money, and there's a tall lamp in the middle, and it burns, pale and steady.
+There's a scorched place on the ceiling, in the shape of a man lying down.
+The way out is up above.
 ~
 36 521 0 0 0 0
 D4
-A small staircase rises above you.
+You see the underside of a marble square.
 ~
 marble square~
 2 3615 3660
+E
+lamp light label foot~
+   'To the White King', says the label, 'so that you need never be beaten.
+With the compliments of the HIGH TOWER OF MAGIC.' He WAS beaten, and it was a
+beauty.  Then he'd got up again.  He's asked it to stop.  He's asked it very
+nicely.  He's a king, and it's the only thing that's ever not listened to
+him.
+~
+E
+ceiling place scorch~
+   It's right under E1. The light goes straight up.
+~
+E
+money coins treasure speech paper~
+   There's a speech, on top of the money.  'Well played', it says.  'I've
+never lost to a better side.  Now let's all go in and have supper.'  He's
+learned it by heart.  He practices it down here.
+~
 S
 $~
