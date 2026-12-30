@@ -6,6 +6,11 @@ A heavy golden key lies here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 900 0 0 0
 1 1 0 0
+E
+key golden heavy~
+   It is a heavy key made of gold, with a ribbon on it.  A card hangs from
+the ribbon: 'WINNERS. Please do come in.'
+~
 #901
 shield minotaur~
 a dark minotaur shield~
@@ -16,8 +21,9 @@ A dark minotaur shield has been left here.~
 12 500 135 0
 E
 shield minotaur~
-   A strong, sturdy shield.  It brings to mind legends of a shield that provided
-protection from poisonous gases.
+   It is a strong, sturdy shield.  People say that it keeps out poisonous
+gases.  There's a picture of a bull on the front.  He is shaking somebody's
+hand.
 ~
 A
 23 -2
@@ -29,6 +35,11 @@ A speckled potion speckles here.~
 10 g 0 0 0 a 0 0 0 0 0 0 0
 15 15 15 15
 2 130 50 0
+E
+potion speckled~
+   It is red, and it has green speckles.  When you tilt it, it is green, and
+it has red speckles.  They seem to be having an argument.
+~
 #903
 gauntlets troll~
 a pair of troll gauntlets~
@@ -37,6 +48,11 @@ A pair of gauntlets made from troll skin lie on the ground.~
 9 g 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
 8 200 135 0
+E
+gauntlets troll~
+   They are made from the skin of a troll, and it is still growing.  You have
+to trim them on Sundays.
+~
 #904
 ring platinum~
 a platinum ring~
@@ -47,12 +63,9 @@ A shining ring of platinum lies here.  It has a tiny inscription.~
 1 200 550 0
 E
 ring platinum inscription~
-   The inscription on the ring reads:
-
-Cursed be the gods that supply coins to mortals!
-And cursed be the mortal that accepts valuable gifts from the gods!
+   The inscription on the ring reads: Cursed be the gods that supply coins to
+mortals!  And cursed be the mortal that accepts valuable gifts from the gods!
 Especially cursed are those who do not leave the toilet seat up!
-
 ~
 A
 17 10
@@ -66,6 +79,11 @@ A flail has been carelessly left here.~
 5 fgh 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 8 500 350 0
+E
+flail~
+   It is a wooden stick, a chain and an iron ball.  'PROPERTY OF HOB',
+somebody has burned into the handle.  'NOT NOB'.
+~
 A
 19 2
 #906
@@ -76,6 +94,11 @@ A great, gleaming pile of treasure lies at your feet.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 43500 0 0 0
 20 1 0 0
+E
+coins gold treasure~
+   There are coins and cups in it, and a silver boat, and a very small crown.
+A bow has been tied around all of it, and it must have taken someone hours.
+~
 #907
 spear heavy~
 a heavy spear~
@@ -84,6 +107,11 @@ A heavy spear has been tossed on the ground here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 11
 8 450 200 0
+E
+spear heavy~
+   It is a good, heavy spear with an iron point.  The shaft has been bent and
+straightened again.  It looks as if somebody uses it for his exercises.
+~
 A
 19 1
 #908
@@ -96,9 +124,9 @@ There is a warrior's trident here.~
 8 350 200 0
 E
 trident~
-   This is a common trident, often used by gladiators or mermen.  It has three
-sharp prongs jutting from the business end and a smooth wooden handle with two
-comfortable grip points.
+   This is a common trident, the kind that gladiators and mermen use.  It has
+three sharp prongs at the one end, and a smooth wooden handle with two good
+places to hold it.  A bit of toast is stuck on one of the prongs.
 ~
 #909
 boots boat~
@@ -110,8 +138,9 @@ A pair of boots sit here in a puddle of water.~
 1 500 185 0
 E
 boots boat~
-   The boots are made of a strange lightweight hide and float in a puddle of
-water.
+   The boots are made from some strange, light hide, and they float in a
+puddle of water.  'TAKE ONE', says a card.  'I know what it is like to be
+stuck here.  - M.'
 ~
 A
 14 -20

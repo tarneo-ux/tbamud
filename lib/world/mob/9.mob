@@ -1,10 +1,11 @@
 #900
 homba~
 the homba~
-The homba flits about.
+A homba flits about here, and can't settle on anything.
 ~
-   Part kestrel, part bear, part wolf.  Parts is parts, and makes an ugly whole.
-
+   It is part kestrel, part bear and part wolf.  The king put it together
+himself, out of a kit, and there were some parts left over.  It can't fly,
+but it hasn't been told.
 ~
 6186 0 0 0 65684 0 0 0 -100 E
 4 19 7 0d0+40 1d2+0
@@ -14,21 +15,26 @@ E
 #901
 swordsman~
 the swordsman~
-The greatest swordsman in the land is standing here with a sneer on his face.
+The greatest swordsman in the land is here, with a sneer on his face.
 ~
-   This is the ultimate swordsman.
+   This is the ultimate swordsman.  There are two of him.  Neither one has
+ever brought it up.  They bow to each other in the mornings, and then they
+look away.
 ~
 6186 0 0 0 65552 0 0 0 -400 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 910
 #902
-mummy rabscuttle~
-the Mummy of Rabscuttle~
-The Mummy of Rabscuttle wanders here, hands aloft, walking towards you.
+mummy jester court~
+the Mummy of a Court Jester~
+The Mummy of a Court Jester shuffles towards you, with its hands out.
 ~
-   All bandages, no personality.
+   It is all bandages, with a bell on top.  It is holding its hands out for
+applause.  It gave its last performance six years ago, and it has been giving
+it ever since.  The one about the bishop still isn't funny.
 ~
 530474 0 0 0 65552 0 0 0 -780 E
 11 17 3 2d2+132 1d2+1
@@ -36,13 +42,16 @@ The Mummy of Rabscuttle wanders here, hands aloft, walking towards you.
 8 8 0
 WeaponReduction: 15
 E
+T 911
 #903
 lizard giant~
 the giant lizard~
 A giant lizard is here.
 ~
-   This scaly creature looks like it is well adapted to its underground habitat.
-He looks very powerful.
+   This scaly creature seems quite at home under the ground, and it looks
+very powerful.  It is supposed to shed its skin every spring, and be all new.
+It is still wearing the old one, and it itches, and somebody is going to pay
+for that.
 ~
 6186 0 0 0 65552 0 0 0 100 E
 16 17 0 3d3+184 2d2+2
@@ -50,11 +59,14 @@ He looks very powerful.
 8 8 1
 E
 #904
-woundwort general demon~
-General Woundwort~
-General Woundwort, the dark demon of Minos, awaits to maul you to shreds.
+bramblejaw general rabbit~
+General Bramblejaw~
+General Bramblejaw is here, waiting to maul you to shreds.
 ~
-   He looks vaguely like a rabbit, but sure doesn't act like one.
+   He is a rabbit in the same way that a warship is a boat.  One of his eyes
+is white, and his ears are mostly holes.  He has never once run away from
+anything, and it has made him very lonely.  There are medals on his chest.
+He has bitten all of them, to see if they were real.
 ~
 6186 0 0 0 65552 0 0 0 -1000 E
 25 12 -5 5d5+325 4d4+4
@@ -62,13 +74,15 @@ General Woundwort, the dark demon of Minos, awaits to maul you to shreds.
 8 8 1
 WeaponReduction: 25
 E
+T 912
 #905
-franz henchman~
-Franz the Henchman~
-Franz, Minos' henchman, is here ready to pump you up.
+hob brother henchman~
+Hob the henchman~
+Hob the henchman is here, and he would like you to feel his arm.
 ~
-   Franz is no girlie man.  He is very muscular and looks as if he could squeeze
-your head like a grapefruit.
+   Hob is one of the king's two henchmen, and he is wider than he is tall.
+He looks as if he could squeeze your head like a grapefruit, and he has just
+run out of grapefruit.  He is the clever one.  He'll tell you so.
 ~
 6186 0 0 0 65552 0 0 0 -300 E
 12 16 2 2d2+144 2d2+2
@@ -76,13 +90,15 @@ your head like a grapefruit.
 8 8 1
 WeaponReduction: 15
 E
+T 913
 #906
-hanz henchman~
-Hanz the Henchman~
-Hanz is here flexing his muscles and squeezing grapefruits.
+nob brother henchman~
+Nob the henchman~
+Nob the henchman is here, squeezing a grapefruit.
 ~
-   Hanz is no girlie man.  He is very muscular and looks as if he could lift a
-large dragon.
+   Nob is one of the king's two henchmen, and he looks as if he could lift a
+large dragon.  He did it once.  It was asleep.  He put it down again very
+gently.  He is the clever one, and he wishes that Hob would stop saying it.
 ~
 6186 0 0 0 65552 0 0 0 -300 E
 12 16 2 2d2+144 2d2+2
@@ -90,12 +106,16 @@ large dragon.
 8 8 1
 WeaponReduction: 15
 E
+T 914
 #907
 minos king minotaur~
 King Minos the Minotaur~
-King Minos the Minotaur is ready and waiting to gore you to death.
+King Minos the Minotaur is here, putting down his chalk.
 ~
-   He smells something awful.
+   He has the head of a bull and the shoulders of a barn, and he smells like
+a wet farm.  There is a paper hat between his horns.  He looks you up and
+down, and you see him hope.  You can see him try not to, as well.  He is
+going to hit you as hard as he can.  It wouldn't be fair to you otherwise.
 ~
 96298 0 0 0 65616 0 0 0 -1000 E
 26 12 -5 5d5+338 4d4+4
@@ -103,12 +123,16 @@ King Minos the Minotaur is ready and waiting to gore you to death.
 8 8 1
 WeaponReduction: 25
 E
+T 915
 #908
 turtle dragon~
 the dragon turtle~
 A large dragon turtle breaks the surface churning the water into huge waves.
 ~
-   The turtle's shell is the size of a small house and looks as hard as rock.
+   Its shell is as big as a small house, and as hard as rock, and there is a
+garden on it.  It has carried that around for a thousand years, and it is
+only halfway to where it is going.  It doesn't like to be asked if it is
+nearly there.
 ~
 65640 0 0 0 65552 0 0 0 -200 E
 22 13 -3 4d4+286 3d3+3
@@ -121,7 +145,10 @@ hag sea~
 the sea hag~
 You notice the face of an ugly hag in the sea weeds.
 ~
-   The sea hag is terribly frightful and has razor sharp teeth.
+   She is terribly ugly, and she has teeth like broken glass, and she has
+done her hair with other people's combs.  She collects.  In the old days the
+sea came by every night and took her things away, and she had to start again.
+She has got eleven thousand spoons now, and nowhere to sit.
 ~
 104 0 0 0 65552 0 0 0 -700 E
 4 19 7 0d0+40 1d2+0
@@ -131,9 +158,11 @@ E
 #910
 merman~
 the merman~
-There is a merman swimming here brandishing his trident at you!
+A merman is swimming here, and he waves his trident at you!
 ~
-   The merman has a powerful tail fin instead of legs.
+   He has a strong tail instead of legs, and a badge that says 'DELTA
+PATROL'. He'd like to see your papers.  He would like to see anybody's
+papers.  They all go soft in the water before he can read them.
 ~
 96298 0 0 0 1638416 0 0 0 350 E
 5 19 7 1d1+50 1d2+0
@@ -145,7 +174,8 @@ crab crusty~
 the crusty crab~
 A crusty looking crab is crawling around here searching for food.
 ~
-   It looks like a crab...  What more can be said?
+   It looks like a crab.  It has outgrown its shell, and it can't get it off,
+and that is why it is walking sideways and being short with everybody.
 ~
 65768 0 0 0 65552 0 0 0 0 E
 2 20 8 0d0+20 1d2+0
