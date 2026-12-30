@@ -1,396 +1,736 @@
 #900
-On The Swift Flowing River~
-   As the river exits the city of Midgaard it picks up speed and whisks
-you along high banks flanked by the trees of Haon-Dor.  As the city
-fades in the east, you approach a gloomy forest to the west.
+On The Swift Dark River~
+   The river leaves the city here and picks up speed, as if it had been
+waiting for somebody to stop looking.  High banks go by on both sides, with
+the trees of Haon-Dor on top.  The lights of Midgaard are behind you to the
+east.  To the west it gets dark, and the river goes there anyway.
 ~
 9 0 0 0 0 7
 D1
+The river comes out from under the walls of Midgaard.
 ~
 ~
 0 -1 3200
 D3
+The river runs on, between darker and darker trees.
 ~
 ~
 0 -1 901
+E
+river water~
+   A hat floats past you.  A bit later there is a second hat.  Everything
+that anybody loses in Midgaard goes by here in the end, on its way to the
+sea.  It used to get there.
+~
+E
+bank banks trees tree~
+   Someone has nailed a board to a trunk.  'RIVER ISLAND, all the way west,
+then NORTH for the LANDING or SOUTH for the BEACH. The trials there go from
+LEVEL 4 to LEVEL 26. The king is very nice about it.'
+~
 S
 #901
-The Riverbank~
-   The river is deep, and runs swiftly in an east-west direction.  To the
-north the river eddies and enters a backwash where a small bank extends
-down from a dark, thick stand of trees.  It doesn't look particularly
-inviting however.
+The Backwash~
+   The river runs deep and fast here, to the west.  On the north side the
+water slows down and turns around on itself, and there is a small bank under
+a thick stand of trees.  It doesn't look inviting.  The river goes east and
+west, and you could climb out to the north.
 ~
 9 0 0 0 0 7
 D0
+A small bank, under some very old trees.
 ~
 ~
 0 -1 6120
 D1
+The river leads back up to the city.
 ~
 ~
 0 -1 900
 D3
+The river goes on, and starts to twist.
 ~
 ~
 0 -1 902
+E
+water backwash river~
+   Lost things go around in the backwash: a doll, an oar, nine left gloves.
+They go by, and come back, and go by.  The doll has begun to look seasick.
+~
+E
+bank trees tree~
+   One of the trees has its feet in the water.  It looks at your boat with
+open envy.
+~
 S
 #902
 The Twisty Part Of The River~
-   The river twists and turns and nearly tosses you out of your boat.
-The water is dark, cold, almost reptilian in sheen.  It seems almost
-alive.  The river runs east and south.
+   The river twists here like something that is trying to get a coat off, and
+it very nearly tosses you out of the boat.  The water is dark and cold, and
+it has a sheen on it like scales.  The river goes east and south.
 ~
 9 0 0 0 0 7
 D1
+The river goes back, up to a quieter place.
 ~
 ~
 0 -1 901
 D2
+The river goes on.  You can see some sky there.
 ~
 ~
 0 -1 903
+E
+water river sheen scales~
+   You put your hand in, and you take it out again quickly.  It wasn't the
+cold.  It was that the river had started to hold on to it.
+~
 S
 #903
 The Scenic Route~
-   The dark forest of Haon-Dor recedes behind you to the northeast.
-The river continues in a westerly direction toward the river delta,
-where you can just make out a large island.
+   The forest falls back behind you here, and there is a whole sky, and it
+hits you like a brass band.  The river is wide and slow.  Far off to the west
+you can just see an island, with one light on it.  The river leads east and
+west.
 ~
 9 0 0 0 0 7
 D1
+The river goes back into the dark, under the trees.
 ~
 ~
 0 -1 902
 D3
+The river goes on to its delta.  There is an island in it.
 ~
 ~
 0 -1 904
+E
+sky~
+   You had forgotten how much of it there is.  You sit there with your mouth
+open until a gull makes a remark.
+~
+E
+island light~
+   It goes on, and off, and on again.  It is a sign of some kind.  From here
+it seems to say 'NEXT'.
+~
 S
 #904
 The Swift River Delta~
-   You are at the edge of the river delta, where the river empties
-out on its way to the sea.  The water here is Black.  Deep.  Dark.
-Deadly.  The tidal waves sweep you around and around up and down.
+   The river comes to the sea here, or it tries to.  The tide pushes back,
+and the two of them go around and around, and you go around with them.  A
+buoy with some signs on it is spinning in the middle.  You can go north,
+east, south or west.
 ~
 9 0 0 0 0 7
 D0
+A channel runs north around the island.  The LANDING is that way.
 ~
 ~
 0 -1 911
 D1
+The river leads back up, to the forest and the city.
 ~
 ~
 0 -1 903
 D2
+A channel runs south around the island.  The BEACH is that way.
 ~
 ~
 0 -1 906
 D3
+ROCKS. The buoy is quite firm about it.
 ~
 ~
 0 -1 905
+E
+buoy signs sign~
+   You read it a bit at a time, as it comes around.  'NORTH - landing -
+trials.  SOUTH - pier - beach - free boots.  WEST - rocks.  EAST - home -
+good idea.'
+~
+E
+sea tide~
+   All the lost things of Midgaard are waiting here.  It is hats as far as
+you can see.  The sea won't take them any more.  It says that they aren't
+finished with.
+~
 S
 #905
 Near The Rocks~
-   You bob up and down in the waves comming dangerously close to some
-large, jagged rocks on the eastern shore of an unusual looking island.
-There is no way you could possibly land there without getting killed.
+   You bob up and down much too close to a row of tall black rocks, and there
+is no way that you could land here without being killed.  Behind the rocks is
+a high stone wall with no windows in it.  You can go east or south.
 ~
 9 0 0 0 0 7
 D1
+The middle of the delta.  It is safer there, and it spins.
 ~
 ~
 0 -1 904
 D2
+A channel goes along the shore of the island.
 ~
 ~
 0 -1 906
+E
+rocks rock~
+   Three ships have been wrecked here.  The crews are sitting on the rocks in
+the sun, and playing cards.  'We're all right!'  one of them calls.  'We have
+been all right for YEARS!'
+~
+E
+wall stone~
+   It is the back of the maze.  Somebody has painted a door on it.  You would
+have fallen for it, too, if it weren't for the ship that has got its nose
+stuck in the picture.
+~
 S
 #906
 The South River Delta~
-   You are making your way along a channel in the river delta between
-the island to the west and the shore to the south and east.  To the
-south an aging broken down looking pier juts out from land and toward
-the west the channel works it way close to the island as it moves around
-its southern tip.
+   You are in a channel, with the island on the west and the mainland on the
+east.  An old pier sticks out from the land to the south.  To the west the
+channel squeezes past the tip of the island.  You can go north, east, south
+or west.
 ~
 9 0 0 0 0 7
 D0
+The channel goes up to some rocks.
 ~
 ~
 0 -1 905
 D1
+The channel leads back to the delta.
 ~
 ~
 0 -1 904
 D2
+There is an old pier, with somebody standing on it.
 ~
 ~
 0 -1 907
 D3
+The channel is full of weeds there.
 ~
 ~
 0 -1 908
+E
+pier channel~
+   A bell hangs at the end of it.  Somebody rings it every quarter of an
+hour, and shades their eyes, and looks out over the water, and looks at a
+watch.
+~
 S
 #907
-The Pier~
-   You float next to a crumbling pier long since neglected.
-To the west the water gets sluggish and there are many weeds and
-some seaweed floating about.
+The Pier Of The Late Ferry~
+   You float beside a pier that has nearly fallen to bits.  A dozen people
+stand on the good end of it with their bags, in a neat line.  They have a
+ferry to catch.  To the north is the open channel, and to the west there are
+weeds.
 ~
 9 0 0 0 0 7
 D0
+The channel leads up along the island.
 ~
 ~
 0 -1 906
 D3
+The water is slow there, and full of weeds.
 ~
 ~
 0 -1 908
+E
+people line bags bag~
+   'It's just late,' says a woman with a birdcage.  'It'll be the tide.'  You
+offer her a lift.  She looks at your boat, and she looks at her ticket.  'It
+says FERRY, dear,' she says.  She'd hate to miss it.
+~
+E
+pier ticket~
+   The timetable is still up.  'LAST FERRY: 6.15.' It is six fourteen by the
+clock on the pier.  It is a very good clock.
+~
 S
 #908
 Mired In Seaweed~
-   The going is rough here.  The tide struggles with the normal flow
-of the river and here near the edge of the sea there is a large
-amount of growth.  To the west the channel passes the southern tip of
-the island and heads for open waters.
+   The weeds are so thick here that your boat stops, and has to think.  They
+have caught everything that the river brought down, and it has all been hung
+up on strings and sorted by color.  To the west you can see open water, past
+the tip of the island.  You can go north, east or west.
 ~
 9 0 0 0 0 7
 D0
+The channel is clear there.
 ~
 ~
 0 -1 906
 D1
+An old pier, with people on it.
 ~
 ~
 0 -1 907
 D3
+The channel goes on, past the tip of the island.
 ~
 ~
 0 -1 909
+E
+weeds weed seaweed strings string~
+   There is a string of spoons, and a string of wedding rings, and a string
+of left gloves.  Little cards are pinned to them.  'FINDER'S.' 'FINDER'S.'
+'FINDER'S.' You get the feeling that somebody is very pleased with it all,
+and that she's right behind you.
+~
 S
 #909
 The Last Stop~
-   The delta meets the sea here.  To the west you see nothing but
-ocean on the horizon.  Sea birds squawk noisily at your approach
-and take flight from a nearby beach head on the island.  It looks
-as though this could be the last stop for those heading out to sea.
+   This is the place where the river ends and the sea begins, and there is
+nothing to the west but water until the world stops.  Gulls take off from a
+small beach on the north side and shout at you.  You can go to the beach to
+the north, or back to the east.
 ~
 9 0 0 0 0 7
 D0
+A small beach, at the southern tip of the island.
 ~
 ~
 0 -1 910
 D1
+The channel leads back, through a lot of weeds.
 ~
 ~
 0 -1 908
+E
+sea water ocean~
+   The sun has got one edge of itself in the water, and is having a look at
+it.  It goes down here every night.  You watch it do it.  It is the best
+thing that you've seen all week, and nobody tries to stop it.
+~
+E
+gulls gull birds~
+   They are saying 'MINE.' It is a very old religion.
+~
 S
 #910
-The Beach Head~
-   This is a secluded looking beach on the southern tip of the island.
-There isn't much to see here and there is no way to cross the steep
-rocky cliffs that wall in this place.
+The Beach Of People Who Have Had Enough~
+   A small beach lies here between the sea and a high cliff.  This is where
+people come out who have had enough of the trials.  They have left their
+armor in a heap, and they have built a really good sand castle.  There is no
+way up the cliff.  Your only way is by boat to the south.
 ~
 9 0 0 0 0 2
 D2
+The mouth of the river.  You need a boat there, or a pair of boots that
+float.
 ~
 ~
 0 -1 909
+E
+castle sand~
+   It is a maze.  It has got one way in and nine ways out.
+~
+E
+armor heap~
+   'I WON', somebody has scratched into a breastplate.  Underneath, in
+smaller letters: 'four times'.
+~
+E
+cliff cliffs~
+   There is a hole near the top.  Now and then somebody comes tumbling down
+out of it, and sits up, and starts to laugh.
+~
 S
 #911
 The North Channel~
-   The river splits as runs up against the island and a navigatble
-channel slips off to the north and west.
+   The river splits in two on the point of the island here, and goes off on
+both sides as if it had never met itself.  A lantern on a pole shows the way
+to the landing.  The channel leads north and west, and the delta is to the
+south.
 ~
 9 4 0 0 0 7
 D0
+The channel goes on, around the top of the island.
 ~
 ~
 0 -1 912
 D2
+The delta, where it spins.
 ~
 ~
 0 -1 904
 D3
+The channel goes on, around the top of the island.
 ~
 ~
 0 -1 912
+E
+lantern pole~
+   Someone has hung a board on it.  'HEROES! Keep LEFT. Have your swords out
+and your excuses ready.'
+~
 S
 #912
 The North Channel~
-   The river current carries you swiftly westward as the channel
-begins to narrow as it squeezes past the north end of the island.
+   The channel gets narrow here, and the current carries you along at a good
+speed past the north end of the island.  The walls of the maze come right
+down to the water, and you can hear cheering behind them.  The channel leads
+east, south and west.
 ~
 9 0 0 0 0 7
 D1
+The channel leads back, around the point.
 ~
 ~
 0 -1 911
 D2
+The channel leads back, around the point.
 ~
 ~
 0 -1 911
 D3
+The landing is just around the corner.
 ~
 ~
 0 -1 913
+E
+walls wall cheering~
+   You listen.  It is one voice, and it is doing its best.  'Hooray,' it
+says.  Then there is a sound like somebody turning a page.  'Hooray.'
+~
 S
 #913
-Near The Isle~
-   You are sitting just off a small landing on the island that
-appears to be nothing more than a short path that leads to the
-side of a hill.
+The Landing~
+   You are just off a small stone landing with a mat on it.  A short path
+goes up from there to the side of a hill.  There is a boat rack beside it,
+and it is full.  The channel leads east, and you can land to the south.
 ~
 9 4 0 0 0 7
 D1
+The channel leads back, around the island.
 ~
 ~
 0 -1 912
 D2
+A path to the hill.  A good many people are standing on it.
 ~
 ~
 0 -1 914
+E
+rack boats boat mat landing~
+   Each boat has the name of a hero on it, and most of them have a second
+name painted under the first.  'THE UNBEATABLE' has been changed to 'THE
+UNBEATABLE II', and after that to 'CAROL'.
+~
 S
 #914
-The Lane Of The Lying~
-   Bodies lie everywhere.  Commoner, peasant, duke, duchess.  The Gods
-will not hear you call here.  Hence they will not answer you.  To the
-south the path ends at a dark cave entrance.
-A sign has been posted beside the entrance.
+The Queue Of Heroes~
+   Heroes stand here in a long line, and some of them have brought folding
+chairs.  Every one of them has won already.  They have come back to do it
+again, because it didn't stick.  The line lets you go first.  To the south is
+a dark cave entrance, with a sign beside it, and the landing is to the north.
 ~
 9 0 0 0 0 1
 D0
+The landing, and your boat.
 ~
 ~
 0 -1 913
 D2
+The entrance to the trials.  A blue thread runs in at the door.  READ THE
+SIGN!
 ~
 ~
 0 -1 915
 E
 sign cave~
-   A sign beside the dark cave opening reads:
-   WARNING! Only fools and dead people pass this way.
-The tests of Minos, our glorious ruler, await.
+   'THE TRIALS OF KING MINOS. It is DARK in there, so bring a light.  FIRST:
+level 4, three of them.  SECOND: level 7, a pair.  THIRD: level 11. FOURTH:
+level 16. FIFTH: level 25!! SIXTH: level 12, two brothers.  LAST: the KING,
+level 26. You can go back the way you came from any of the first FIVE. After
+the fifth you can leave by the hole in the roof.  Good luck!  - Minos, King.'
+Under that is a line in pencil: 'it won't last'.
+~
+E
+thread blue~
+   It comes down out of the sky, from some very high web, and goes in at the
+door.  It is what you need for a maze: you tie one end outside, and you hold
+on to the other.  Three steps in, it has been cut.  It was done with one
+clean snip, from the inside.
+~
+E
+heroes hero line chairs~
+   'Beat him on a Tuesday,' says a man with one eyebrow.  'Had a party.  On
+Wednesday he sent me a card.  He was feeling much better, thanks.'
 ~
 S
 #915
-The First Trial Of Minos~
-   Ah... you find yourself in Minos' battlefield playground.
-Minos loves to torture his people through these places.  He
-collects the monsters of the world and puts them here.
+The First Trial: The Meadow~
+   This is the first of the king's battlefields.  It was built to look like a
+sunny meadow, and it did, for a year or two.  Grass has been painted on the
+walls, and there is one real daisy in a pot.  The next trial is to the east,
+and the way out is to the north.
 ~
 9 9 0 0 0 1
+D0
+The way out.  The daylight looks very nice from here.
+~
+~
+0 -1 914
 D1
+The SECOND trial.  LEVEL 7, and there are two of them.
 ~
 ~
 0 -1 916
+E
+scoreboard board score~
+   It hangs over the door, and it is made of slate.  'HEROES: 1. MONSTERS:
+0.' Somebody has washed off the number and written it again so often that
+there is a groove in the stone.  It has always been the same number.
+~
+E
+daisy pot grass walls meadow~
+   It is all right, the daisy.  Someone waters it.
+~
 S
 #916
-The Second Trial Of Minos~
-   Minos' voice reveberates from the four walls of this room:
-'Get some rest and make sure you're healed.  You'll need it for
-the next monster in my playground.  Or are you strong enough?'
-   To the south is the entrance to the next challenge of Minos'
-stronghold.
+The Second Trial: The Fencing Hall~
+   The voice of the king fills this white hall.  'Do have a rest,' it says,
+'and see to your cuts.  I put a bench there.  You will want to be fresh for
+the next one.'  There really is a bench.  The next trial is to the south, and
+you can go back to the west.
 ~
 9 9 0 0 0 1
 D2
+The THIRD trial.  LEVEL 11, and it wants dusting.
 ~
 ~
 0 -1 917
+D3
+The way back, to the first trial and the door.
+~
+~
+0 -1 915
+E
+bench~
+   There is a jug of water on it, and a plate with a napkin over it.  It is a
+bun.  It has been the same bun since the light came, and it is still quite
+good.
+~
+E
+hall scoreboard floor~
+   The floor has been marked out for a duel, with chalk.  The two who live
+here have done it so many times that they have begun to hum it.  One of them
+always wins on Mondays.
+~
 S
 #917
-The Third Trial Of Minos~
-   You go inside a red room.  Very red.  As if the Minos King used
-them to disembowel his guests.  The path continues eastward.  You
-see blue lights in that direction.
+The Third Trial: The Red Room~
+   This room is red, very red, from the floor to the ceiling.  The king had
+wanted it to look like the inside of a heart, and the painter only had the
+one color.  The path goes on to the east, where there is a blue light, and
+you can go back to the north.
 ~
 9 9 0 0 0 0
+D0
+The way back, to a white hall with a bench.
+~
+~
+0 -1 916
 D1
+The FOURTH trial, under a blue light.  LEVEL 16, and it has scales.
 ~
 ~
 0 -1 918
+E
+walls wall ceiling paint~
+   You touch it.  It comes off on your finger.  WET PAINT, says a little
+card.  It has been wet for six years.
+~
+E
+coffin box~
+   A box stands in the corner, standing up, with a lid like a door.  It is
+lined with old playbills.  'Tonight!  The King's own Jester!  POSITIVELY HIS
+LAST APPEARANCE!'
+~
 S
 #918
-The Fourth Trial Of Minos~
-   Minos must be a monster hacking machine.  You see a blue light
-flicker on and off.  A voice crackles, 'WHY ARE YOU HERE!'
+The Fourth Trial: The Question~
+   A blue light flickers on and off in this room, and a voice shouts, 'WHY
+ARE YOU HERE?' Then it coughs.  'Sorry,' it says.  'It's in the script.  You
+don't have to answer.'  The next trial is to the south, and you can go back
+to the west.
 ~
 9 9 0 0 0 0
 D2
+The FIFTH trial.  LEVEL 25! Think about it.  There are carrots in there.
 ~
 ~
 0 -1 919
+D3
+The way back, to a very red room.
+~
+~
+0 -1 917
+E
+light blue~
+   It is a glass ball on a wire, and there's a bit of summer lightning in it.
+It ought to have flashed once and been gone.  It has got the hiccups.
+~
+E
+wall walls writing~
+   People have written their answers on the wall.  'For glory.'  'For the
+gold.'  'My brother said I wouldn't dare.'  'I was looking for the ferry.'
+The king has put a small tick beside the last one.
+~
 S
 #919
-The Fifth Trial Of Minos~
-   This is General Woundwort's quarters.  Hraka abound.  The frayed
-corpses of rabbits lie scattered about this hell-hole.  The General
-is not a very neat person as you can tell.
+The Fifth Trial: The General's Burrow~
+   This burrow belongs to the General, and he keeps it like a fort.  There
+are earth walls, and sandbags, and a map with a great many arrows.  All of
+the arrows point at lettuce.  The next trial is to the east, and you can go
+back to the north, and you should.
 ~
 9 9 0 0 0 0
+D0
+The way BACK. It is still open.  Go on.
+~
+~
+0 -1 918
 D1
+The SIXTH trial.  LEVEL 12, times two.  You can hear somebody counting.
 ~
 ~
 0 -1 920
+E
+map arrows~
+   He has planned the attack on the Midgaard vegetable market for six years,
+and he has got it perfect.  He is only waiting for the garden to be ripe.  It
+is always just about to be.
+~
+E
+sandbags walls earth~
+   Rabbits have scratched their names into the wall, whole families of them.
+It says 'REMEMBER US TO THE FOX' at the bottom.  They must have had a lot of
+spirit.
+~
 S
 #920
-The Sixth Trial Of Minos~
-   Dare we surmise how many more rooms Minos has?  The paths appear to be
-endless.  You shudder the sounds of death cries from the east.  A loud
-voice bellows another warning: 'Leave now or face my wrath!'
-There is a crawlway leading upwards at the far end of the room and
-there is a fresh breeze comming from there.
+The Sixth Trial: The Gym~
+   This is a gym.  There are heavy things on racks here, and some even
+heavier things under them, and a bowl of grapefruit.  Two sets of footprints
+have been worn into the floor in front of a mirror.  The last trial is to the
+south.  In the far corner a ladder leads up to a hole in the roof, and you
+can smell the sea.
 ~
 9 9 0 0 0 0
 D2
+The LAST trial.  The KING. LEVEL 26.
 ~
 ~
 0 -1 921
 D4
+A ladder, a hole and some sky.  That's the way out.
 ~
 ~
 0 -1 923
+E
+grapefruit bowl~
+   They have all been squeezed.  They have gone back into shape overnight.
+The brothers find this very hard on their nerves.
+~
+E
+mirror footprints~
+   They have stood here every day and waited to get a bit bigger.  Nothing
+gets bigger here.  They think that they must be doing it wrong, and they do
+it more.
+~
+E
+ladder hole~
+   'NO SHAME IN IT', somebody has carved into the bottom rung.
+~
 S
 #921
-The Final Trial Of Minos~
-   This is Minos' room.  What else did you expect?  The room is lavishly
-decorated for this bovine king.  Everything is so opulent that it makes
-your eyes bulge.  Survive and reap his fortune!  The only exit is a large
-oak door in the east wall.
+The Last Trial: The Hall Of King Minos~
+   King Minos built this hall for a feast that was going to be held when
+somebody won.  The table is laid, and there are paper hats on the plates.  On
+one wall there are three hooks, where three swords ought to be.  The
+scoreboard hangs over the throne.  The only way out is a big oak door in the
+east wall.
 ~
 9 9 0 0 0 0
 D1
-You see a rather large oak door bound with iron and securely locked.
+A big oak door.  It says 'WINNERS' on it, in gold.
 ~
 door oak~
 2 900 922
+E
+scoreboard board score~
+   'HEROES: 1.' He looks at it every morning.  That was a good day.  It was
+the best fight that he had ever had, and he lay on his back on the floor, and
+he thought, 'So that's it, then.  That was all right.'  Then he got better.
+~
+E
+hooks hook swords wall sword~
+   There is a brass plate under each hook.  'Made for the King by the smith
+in the mountains.  To be given to the WINNER.' There's a note stuck to the
+last one: 'Gone to be sharpened.  Back soon.'  It is in someone else's
+writing.
+~
+E
+table hats hat plates feast throne~
+   Beside the king's plate lies his speech.  'Dear Friend,' it starts.  'Well
+done!  I am so very glad that it was you.'  He has crossed out the 'you', and
+put it back in.
+~
+E
+thread blue plans~
+   A blue thread lies on the floor, with one end cut.  The builder of the
+maze tied it to the door handle on the day that he left.  He took his plans
+with him under his arm, and said that he was going to build one in the
+desert, with a point on top, and NO way out at all.
+~
 S
 #922
-The Royal Chamber~
-   The treasure room of Minos is dark save for your lantern.
-Hopefully it has not been looted yet by the many legendary thieves
-of Midgaard.  A clever looking secret passage leads upward from here.
+The Winner's Room~
+   This is the room for the winner, and it is dark except for your lantern.
+The prizes have been laid out on red velvet, and each of them has a bow on
+it.  Somebody has been in here to dust them.  There is a clever little stair
+behind a curtain, and it leads up.
 ~
 9 521 0 0 0 0
 D4
+A clever little stair.  You can smell the sea at the other end.
 ~
 ~
 0 -1 910
+E
+prizes prize bow bows velvet~
+   'For the WINNER', says every card.  On the back of them there is a list of
+names.  It is very long.  The king has given it all away hundreds of times,
+and in the morning it is back.
+~
+E
+stair curtain~
+   It is for getting out without having to listen to the speech.
+~
 S
 #923
-Above, On The Beach~
-   You sit amongst the rocks above a small beach at the southern
-end of the island.  You could clamber down easy enough, but getting
-back up would be another story.
+Above The Beach~
+   You are sitting in the rocks above a small beach, with the wind in your
+face.  You could get down there easily enough, but you wouldn't get back up.
+A stone seat has been cut here, and it is worn in the middle.
 ~
 9 0 0 0 0 4
 D5
+A small beach, with a sand castle on it.
 ~
 ~
 0 -1 910
+E
+seat stone~
+   It is much too big for a person.  There are hoof marks in front of it, and
+a cushion.  He comes up here in the evenings, when there are no more heroes,
+and he watches the sun go down.  He never misses it.  He claps.
+~
 S
 $~
