@@ -1,21 +1,27 @@
 #5100
-goblin slave~
-the goblin slave~
-A goblin slave lies here asleep.
+goblin captive slave~
+the goblin captive~
+A goblin captive lies here, asleep, and snores rather too well.
 ~
-   The defenseless goblin begs for mercy.
+   The goblin's got both eyes shut, and one of them opens a bit when it
+thinks that you've gone.  There's earth under its nails, and a spoon behind
+its ear.  It's got everything packed.  It's only waiting for one of the
+others to go first.
 ~
 138 0 0 0 0 0 0 0 350 E
 1 20 9 0d0+10 1d2+0
 10 100
 4 4 1
 E
+T 5102
 #5101
 drow commoner~
 the Drow commoner~
-A drow commoner is here, walking around on guard duty.
+A drow commoner goes past on guard duty, looking behind him.
 ~
-   I doubt he is the type to give directions.
+   He's got a sword, a lamp that has gone out, and a rota that says that it's
+his turn until the end of the year.  He'd tell you the way, but he'd tell you
+wrong, and then he'd feel bad about it, and then he'd have to kill you.
 ~
 6248 0 0 0 16 0 0 0 -1000 E
 10 17 4 2d2+120 1d2+1
@@ -23,12 +29,14 @@ A drow commoner is here, walking around on guard duty.
 8 8 1
 WeaponReduction: 15
 E
+T 5103
 #5102
 drow noble warrior~
 the drow warrior~
-A drow warrior stands here guarding his home.
+A drow warrior stands here, guarding his home.
 ~
-   He looks kind of annoyed!
+   He's in very fine armor, and he's annoyed.  He has been on the point of
+betraying somebody all day, and people keep on coming in.
 ~
 6186 0 0 0 16 0 0 0 -1000 E
 12 16 2 2d2+144 2d2+2
@@ -36,12 +44,15 @@ A drow warrior stands here guarding his home.
 8 8 1
 WeaponReduction: 15
 E
+T 5104
 #5103
 drow noble mage~
 the drow mage~
-A drow mage is here protecting his home.
+A drow mage is here, protecting his home.
 ~
-   The mage prepares to cast a spell...  At you!!
+   He's got a black robe, and long clean fingers, and he's just thought of
+something to do with them.  The hem of his robe is singed.  He's tried to put
+out the lamp, too.
 ~
 6186 0 0 0 16 0 0 0 -1000 E
 15 17 1 3d3+172 2d2+2
@@ -52,22 +63,28 @@ T 5101
 #5104
 drow priestess~
 the drow priestess~
-A drow priestess is here shouting orders.
+A drow priestess is here, shouting orders.
 ~
-   I wouldn't want go get on her bad side!
+   She's shouting at the ones who are there and at the ones who aren't.  You
+wouldn't want to get on her bad side.  She's got a slip of paper up her
+sleeve with a very small prayer on it, and if she knew that you'd seen it
+she'd never forgive you.
 ~
 6186 0 0 0 16 0 0 0 -1000 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 2
 E
+T 5105
 T 5101
 #5105
 drow master~
 the drow master~
-A drow master stares at you angrily.
+A drow master stares at you, and gives you a mark out of ten.
 ~
-   The drow master is ALWAYS ready for a fight.
+   The master is ALWAYS ready for a fight.  It's the students who aren't.  It
+has been the same class since the lamp came, and the master has run out of
+things to teach them, and has begun on dancing.
 ~
 6186 0 0 0 16 0 0 0 -1000 E
 21 13 -2 4d4+273 3d3+3
@@ -75,12 +92,15 @@ A drow master stares at you angrily.
 8 8 1
 WeaponReduction: 20
 E
+T 5106
 #5106
 drow weaponsmaster~
 the weaponsmaster~
-A drow weaponsmaster is here shadow boxing.
+A drow weaponsmaster is here, boxing with his own shadow.
 ~
-   He definitely know his way around in combat.
+   His shadow's losing, but not by much.  He's the best there is, and he's
+calm, and he looks at how you stand and shakes his head a little.  He'd have
+liked to teach you.  It's a pity.
 ~
 6186 0 0 0 65552 0 0 0 -1000 E
 23 13 -3 4d4+299 3d3+3
@@ -88,12 +108,16 @@ A drow weaponsmaster is here shadow boxing.
 8 8 1
 WeaponReduction: 20
 E
+T 5107
 #5107
 drow matron mother~
 the Matron Mother~
-The Matron Mother of the house is standing here.
+The Matron Mother of the house stands here, and she has seen you.
 ~
-   She looks really and truly annoyed that you have found your way here.
+   She's old, and then she's a good deal older than that.  Her back's as
+straight as a sword.  She was supposed to be done with all this, long ago,
+and leave it to her daughter, and lie down.  She's annoyed that you've found
+your way in.  She's more annoyed that you're not her daughter.
 ~
 2090 0 0 0 65552 0 0 0 -1000 E
 24 12 -4 4d4+312 4d4+4
@@ -101,13 +125,18 @@ The Matron Mother of the house is standing here.
 8 8 2
 WeaponReduction: 20
 E
+T 5108
 T 5101
 #5108
 drow matron mother~
 the Matron Mother~
-The Matron Mother of the first house is waiting for you.
+The Matron Mother of the First House is waiting for somebody.
 ~
-   She looks like she is about to rip your head of and eat it.
+   She's the oldest person in the city, and nobody has ever come close to
+beating her.  There's ink on her fingers.  She looks up as you come in, and
+for a moment she looks as if she hoped for something.  Then she sees how you
+hold your weapon, and she sighs, and gets up.  She'll have to do it properly.
+She doesn't know how to do it any other way.
 ~
 2090 0 0 0 65552 0 0 0 -1000 E
 25 12 -5 5d5+325 4d4+4
@@ -115,25 +144,33 @@ The Matron Mother of the first house is waiting for you.
 8 8 2
 WeaponReduction: 25
 E
+T 5109
 T 5101
 #5109
-drider~
-the drider~
-The drider looks at you viciously while it draws its sword.
+spider-woman spider woman~
+the spider-woman~
+A spider-woman draws her sword, and looks at you viciously.
 ~
-   This half-spider, half-drow creature is a formidable opponent.
+   She's a woman to the waist, and a spider from there on.  She's a sweeper
+of the First Weaver: she used to go up into the web, on the last night, and
+cut the high threads that nobody else could reach.  There's a pair of silver
+shears on her back.  She hasn't had them in her hands for a long time, and
+it's made her cross.
 ~
 24680 0 0 0 65552 0 0 0 -1000 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 0
 E
+T 5110
 #5110
-drider~
-the drider~
-The drider looks at you viciously while it draws its sword.
+spider-knight spider knight~
+the spider-knight~
+A spider-knight stands at the gate, on eight steel shoes.
 ~
-   This half-spider, half-drow creature is a formidable opponent.
+   The spider-knight is a drow to the waist, and a spider from there on, all
+of it in armor.  It took a whole morning to put on.  It'd take just as long
+to get it off, and there's always somebody at the gate, and there's an itch.
 ~
 24682 0 0 0 65552 0 0 0 -1000 E
 11 17 3 2d2+132 1d2+1
@@ -141,12 +178,17 @@ The drider looks at you viciously while it draws its sword.
 8 8 0
 WeaponReduction: 15
 E
+T 5110
 #5111
-yochlol~
-the yochlol~
-A yochlol forms out of a swirling mist...
+veiled one mist handmaid~
+the Veiled One~
+Mist runs together here, and stands up, and it's got a veil on.
 ~
-   The yochlol is not in a good mood.
+   The Veiled One waits on the First Weaver, and speaks for her, and guards
+the lamp for her, since those were the last orders that she gave.  She's
+given others since.  You can hear them if you're quiet, from very far up:
+'Let me OUT.' The Veiled One has been told not to listen to anybody who
+touches the lamp, and she keeps a promise.
 ~
 223290 0 0 0 65616 0 0 0 -1000 E
 23 13 -3 4d4+299 3d3+3
@@ -154,4 +196,5 @@ A yochlol forms out of a swirling mist...
 8 8 2
 WeaponReduction: 20
 E
+T 5111
 $

@@ -1,822 +1,1435 @@
 #5100
-The City Entrance~
-   You are at the entrance to a small underground city.  A great adamantite
-gate lies open to the west allowing entrance into the city.
+The Webbed Gate~
+   You're at the bottom of a long passage, in front of a gate of dark metal
+that's as tall as a church.  It stands wide open to the west, and it couldn't
+close if it wanted to: cobwebs as thick as your arm have grown over the
+hinges.  The passage goes back up into a cave.
 ~
 51 13 0 0 0 0
 D3
-A huge gate opens to the west allowing entrance into the city.
+You see a street, and a great many eyes that stop looking at you when you
+look at them.
 ~
 gate~
 1 -1 5101
 D4
-A passageway opens up into a fairly large cave above.
+You see the cave, and some of the bones in it.
 ~
 ~
 0 -1 5011
 E
-gate~
-   A large adamantite gate with giant spider shaped emblems stands here.
+gate gates hinges cobwebs webs spider spiders~
+   Two spiders as big as carts have been hammered into the metal, one on each
+side.  Somebody has been keeping the left one polished.  The cobwebs are
+clean, too.  They've been dusted, because nothing else can be done with them.
+~
+E
+book visitors page~
+   A book lies on a stand beside the gate.  'VISITORS', it says.  There's
+only one page.  The last name on it is in a neat, small hand.  'For the High
+Tower.  Delivered: one lamp.  Nobody home would sign for it.'  Under that,
+somebody has written, 'We did NOT ask for a second page, and you may not have
+one.'
 ~
 S
 #5101
-A City Street~
-   You walk along a highly ornate street going north-south.  A large gate
-lies to the east while a building lies to the west.
+Gate Street~
+   You're in the first street of the city, just inside the gate.  You look up
+to see how high the cave is, and you can't.  There's web, and then there's
+more web, gray and still, like a sky that has been put away in the attic.
+The gate is to the east, a low house with bars is to the west, and the street
+leads north and south.
 ~
 51 9 0 0 0 0
 D0
+The street goes on under the webs.
 ~
 ~
 0 -1 5123
 D1
+You see the great gate, which can't close.
 ~
 gate~
 1 -1 5100
 D2
+The street goes on around a corner.
 ~
 ~
 0 -1 5102
 D3
+You see a low house.  Somebody is whispering in there, and somebody else says
+'shh'.
 ~
 ~
 0 -1 5122
+E
+web webs sky~
+   They'd cut it all down once a year, and spin it new.  It took one night,
+and everybody helped, and there was cake.  This is the web of the last year.
+It has been the last year for a long time.
+~
+E
+notice wall board paper~
+   There's a notice on the wall.  'EXPEDITION to find out about the PRETTY
+LIGHTS in the lake.  Report expected ANY DAY.' Someone has made a mark for
+each day underneath, and has had to go on around the corner.
+~
 S
 #5102
-A City Street~
-   You walk along a highly ornate city street going north and west.
+The Watched Corner~
+   The street turns a corner here, and so do all the people in it, one after
+the other, looking back first.  Every one of them has somebody behind them.
+It leads north to the gate and west past the big houses.
 ~
 51 9 0 0 0 0
 D0
+You see the street by the gate.
 ~
 ~
 0 -1 5101
 D3
+You see a street with a tall black house in it.
 ~
 ~
 0 -1 5103
+E
+corner people wall~
+   The stone's been worn smooth at shoulder height, on both sides.  On the
+one side they had been hiding.  On the other side they had been waiting for
+the one who was hiding.
+~
 S
 #5103
-A City Street~
-   You walk along a highly ornate city street going east-west.  A large house
-stands to the south.
+Third House Street~
+   This street belongs to the Third House, which stands to the south, and it
+wants you to know that.  There's a black banner every three steps, with a big
+silver three on it.  The street leads east and west.
 ~
 51 9 0 0 0 0
 D1
+You see a corner.  Somebody's just gone behind it.
 ~
 ~
 0 -1 5102
 D2
+You see the Third House.  The door's open.  That's either careless or it
+isn't.
 ~
 ~
 0 -1 5104
 D3
+The street goes on past a big plain building.
 ~
 ~
 0 -1 5106
+E
+banner banners three~
+   If you look at one from the side you can see that it's been a four,
+before.  If you look very closely you can see the two that they've already
+drawn on the back.
+~
 S
 #5104
-The 3rd House~
-   You stand inside the 3rd house of the city; it is fairly well decorated
-by drow standards having a few statues, murals and such.  A door leads to the
-south.
+The Third House~
+   This is the yard of the Third House.  It has got statues of everybody who
+has ever tried to do away with its Matron Mother, and it's getting hard to
+walk between them.  A door to the south leads to the throne room, and the
+street is to the north.
 ~
 51 9 0 0 0 0
 D0
+You see the street, and the banners.
 ~
 ~
 0 -1 5103
 D2
+You see a door, with a small hole in it at the height of an eye.
 ~
 door~
 1 -1 5105
+E
+statues statue murals mural~
+   They're all the same daughter.  'AZRENE, with poison.'  'AZRENE, with a
+rope.'  'AZRENE, with a cake.'  She's proud of every one of them.  So is her
+mother, who has paid for them.
+~
+E
+list paper hole~
+   A list has been pinned beside the door.  '1. Poison (212 times). 2.
+Stairs.  3. Snakes (they LIKE her). 4. Ask nicely.'  Number four has been
+underlined, and then crossed out very quickly.
+~
 S
 #5105
-The Throne Room~
-   The throne room of the 3rd house is about as decorated as the inner
-courtyard except with a blood covered altar in the center of the room.
+The Throne Room Of The Third House~
+   The throne room of the Third House smells of tea.  There's a red altar in
+the middle, and all of the red has been spilled out of cups.  More cups stand
+along the walls, hundreds of them, each with a neat label.  The door is to
+the north.
 ~
 51 9 0 0 0 0
 D0
+You see a door to the yard.
 ~
 door~
 1 -1 5104
+E
+cups cup labels label tea~
+   'Nightshade, a little thin.'  'Arsenic, with honey.  Very nice.'
+'Something of Azrene's own!  She's coming along.'  The Matron Mother has
+drunk every one of them, and kept the cup.  She has given nine out of ten for
+the last one.
+~
+E
+altar throne~
+   There's a cushion on the throne, with a knife in it, point up.  It's been
+there so long that she's sewn a small cover for it.
+~
 S
 #5106
-A City Street~
-   You walk along a highly ornate city street going east-west.  To the north
-is a large building.
+Academy Street~
+   A plain building stands to the north here, and the clash of swords comes
+out of it, and then a voice says 'Again'. The street leads east to the Third
+House and west to the Second.
 ~
 51 9 0 0 0 0
 D0
+You see a hall full of swords.
 ~
 ~
 0 -1 5118
 D1
+You see banners.
 ~
 ~
 0 -1 5103
 D3
+You see a very large house on a corner.
 ~
 ~
 0 -1 5107
+E
+building wall plaque~
+   'THE WARRIORS' ACADEMY', says a plaque.  'You come in as a boy, and you go
+out as a weapon.'  Someone has scratched below it, 'WHEN?'
+~
 S
 #5107
-A City Street~
-   You walk along a highly ornate city street leading north and east.  To the
-south is an extremely large house.
+Second House Street~
+   The Second House stands to the south, and it's covered in windows, and all
+of them look at the First House.  The street leads north to it, up a small
+hill, and east past the academy.
 ~
 51 9 0 0 0 0
 D0
+You see a great gate on a small hill.
 ~
 ~
 0 -1 5110
 D1
+You see a street, and a plain building.
 ~
 ~
 0 -1 5106
 D2
+You see the Second House, with a doorman who isn't there.
 ~
 ~
 0 -1 5108
+E
+windows window hill~
+   There's a telescope in each of them, and behind every telescope there's a
+small stool, and a notebook.  'Tuesday.  Nothing.  She looked WELL.'
+~
 S
 #5108
-The 2nd House~
-   You stand inside the 2nd house of the city.  The room is highly decorated
-with statues of spiders and murals everywhere.
+The Second House~
+   The yard of the Second House is ready for a party.  There are lanterns,
+and garlands, and two hundred chairs, and a banner across all of it.  There's
+a spider on every garland, and it's a real one.  A door to the west leads to
+the throne room, and the street is to the north.
 ~
 51 9 0 0 0 0
 D0
+You see the street.
 ~
 ~
 0 -1 5107
 D3
+You see a door with a gold two on it.  The two has been put up with only one
+nail.
 ~
 door~
 1 -1 5109
+E
+banner lanterns garlands chairs~
+   'WE'RE FIRST!' says the banner.  It was hung up on the day when the Matron
+Mother of the First House had a cough.  She's been over it for quite some
+time.
+~
+E
+invitations invitation cards statues murals~
+   There's a stack of cards by the door.  'The First House, formerly the
+Second, asks for the honor of your company on the ____.' They've been printed
+very nicely.
+~
 S
 #5109
-The Throne Room~
-   The throne room of the 2nd house is just a little more decorative than
-the inner courtyard having an altar in the center of the room.
+The Throne Room Of The Second House~
+   This throne room has two thrones in it.  The one that's in use is of iron,
+and it's small and hard.  The other one is of gold, with a sheet over it, for
+later.  There's an altar between them.  The door is to the east.
 ~
 51 9 0 0 0 0
 D1
+You see a door to the yard.
 ~
 door~
 1 -1 5108
+E
+throne thrones sheet gold iron~
+   You lift the sheet.  The gold throne has never been sat in.  Nearly never.
+There's a small dent in the middle, and a biscuit crumb.  She must come down
+here at night.
+~
+E
+altar speech paper~
+   A speech lies on the altar, eleven pages long.  It begins, 'I never wanted
+this.'  It's got little marks in it to show where she's going to cry.
+~
 S
 #5110
-The Main Gate~
-   You are at the entrance to the 1st house of the city.  A large gate,
-almost as big and elegant as the one at the entrance to the city, stands
-here.
+The Gate Of The First House~
+   You're at the gate of the First House, and it's nearly as big as the gate
+of the city.  The house is to the west, behind the gate.  The street leads
+north past the temple, and south down a small hill to the Second House.
+You've got a feeling that forty telescopes have just turned towards you.
 ~
 51 9 0 0 0 0
 D0
+You see a wide street.
 ~
 ~
 0 -1 5114
 D2
+You see a house with a great many windows.
 ~
 ~
 0 -1 5107
 D3
-A large gate lies to the west.
+You see a gate with a one on it.  It doesn't need to be a big one.
 ~
 gate~
 1 -1 5111
+E
+gate one bell sign~
+   There's a bell, and a small sign below it.  'ASSASSINS, please use the
+BACK.' There isn't a back.  You look around the corner, and there's only a
+deep hole, with a mat in front of it.
+~
 S
 #5111
-The 1st House~
-   You stand in the inner courtyard of the 1st and largest house in the city.
-The room is extremely large and decorative.  Mural and paintings hang on the
-walls depicting some battles and a spider queen.
+The First House~
+   This is the yard of the First House, and you could hold a battle in it.
+They have.  The paintings go up as high as you can see, and in every one of
+them there's a woman with a whip, and somebody who's sorry.  The gate is to
+the east, and an arch leads west to the throne room.
 ~
 51 9 0 0 0 0
 D1
+You see the great gate.
 ~
 gate~
 1 -1 5110
 D3
+You see a dark arch, and a row of candles behind it.
 ~
 ~
 0 -1 5112
+E
+paintings painting murals mural woman whip~
+   You go along the row.  In the old ones there's a new woman every few
+paces, and each has got the nose of the one before her.  Then it's the same
+woman, in twelve paintings, and then in twenty.  She looks fierce in the
+first.  In the last one she's looking out of the picture at the door.
+~
 S
 #5112
-The Throne Room~
-   The throne room of the 1st house is in one word...awesome.  It is so
-horrifying it is almost beautiful.
+The Throne Room Of The First House~
+   It's so terrible that it's nearly beautiful, and they've worked hard on
+the 'nearly'. The throne is made of a thousand glass spider legs.  It's the
+most uncomfortable chair in the world, and nobody's sat in it for a while.  A
+door leads north, and the yard is to the east.
 ~
 51 9 0 0 0 0
 D0
+You see a door.  There's light under it, and the sound of a pen.
 ~
 door~
 1 -1 5113
 D1
+You see the yard, and the paintings.
 ~
 ~
 0 -1 5111
+E
+throne legs glass dust~
+   There's dust on it, and you didn't think that there could be any.  There's
+a warm shawl over the back.  She has put a stool next to the throne, and sits
+on that.
+~
 S
 #5113
-The Main Chamber~
-   This is the council chamber for the Matron Mother herself.  A huge table
-and chairs surrounding it sits in the center of the room.
+The Council Room~
+   The Matron Mother of the First House runs the city from this room.
+There's a huge table with four chairs, and three of them are nailed to the
+floor, too far away to reach the biscuits.  She's got papers all over it, and
+she's been writing.  The door is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see a door to the throne room.
 ~
 door~
 1 -1 5112
+E
+table chairs chair biscuits~
+   It's the council of the four houses.  They meet each week.  It's always
+the same meeting.  'Item one: who tried to poison the biscuits?  Item two:
+thank you, they were better than last week.'
+~
+E
+papers paper letter pen writing~
+   It's a letter, or the first draft of one.  'To the Empress of Arachnos.
+Dear Madam, We haven't met.  I've ruled here for longer than I meant to, and
+none of my girls can hit a thing.  I hear that you eat your guests.  I'm
+sending a map, with all the doors marked.  They used to be locked.  I've had
+them opened for you.  Do come.  Come hungry.'  She's crossed out 'hungry' and
+put 'soon'.
+~
 S
 #5114
-A City Street~
-   You walk along a highly ornate city street leading north-south and east.
+The Place Of The Last Night~
+   Three streets meet here, and there's a stone web in the ground between
+them, as wide as a dance floor.  It leads north to an academy, east past the
+temple, and south to the First House.  People go around the web, and don't
+step on it.
 ~
 51 9 0 0 0 0
 D0
+You see a building that's got more gold on it than it needs.
 ~
 ~
 0 -1 5115
 D1
+You see a street, and the steps of a huge temple.
 ~
 ~
 0 -1 5117
 D2
+You see a gate with a one on it.
 ~
 ~
 0 -1 5110
+E
+web floor stone ground ring~
+   This was where they'd burned the old webs, on the last night of the year.
+There's a ring of black in the middle.  There's a stack of brooms and knives
+by the wall, one for each house, with ribbons on.  They're ready.  Someone's
+sharpened them again this morning, just in case.
+~
 S
 #5115
-A City Street~
-   You walk along a highly ornate city street leading south.  A building is
-to the west.
+The Low Street~
+   The street stops here, in front of a wall, and the webs come down so low
+that you have to bend.  The door of an academy is to the west, and it's got
+gold on it, and even its door mat has gold on it.  The street leads back to
+the south.
 ~
 51 9 0 0 0 0
 D2
+You see an open place, where the streets meet.
 ~
 ~
 0 -1 5114
 D3
+You see a hall full of silver desks.
 ~
 ~
 0 -1 5116
+E
+mat door gold~
+   'WIPE YOUR FEET. ALL OF THEM', says the mat.
+~
+E
+webs web wall~
+   A child's kite is stuck up there, and next to it a whole ladder, and next
+to that a broom.  You can see how that went.
+~
 S
 #5116
 The Clerics' Academy~
-   This is the most lavish of the academies being that it is for the clerics.
+   The priestesses of the city are taught here, and nothing's too good for
+them.  The desks are silver, and the ink is silver, and there's one big
+question on the board.  The same nine students have been sitting in front of
+it since the lamp came.  The street is to the east.
 ~
 51 9 0 0 0 0
 D1
+You see a street.  The webs hang very low out there.
 ~
 ~
 0 -1 5115
+E
+board question exam~
+   'WHEN DOES THE WEB END?' That's the whole exam.  It used to be the easiest
+question in the world.  You wrote 'Tonight', and you got a hat.
+~
+E
+desks desk students answers paper~
+   You read what's on the nearest desk.  'Define END.' And on the next: 'It
+is not for us to ask.'  And on the one at the back, in very small letters: 'I
+think that somebody ought to go and turn off that lamp.'  She's put her arm
+over it.
+~
 S
 #5117
-A City Street~
-   You walk along a highly ornate city street going east-west.  To the north
-is a giant temple.
+Temple Street~
+   The temple stands to the north, and the street gets out of its way.  It's
+the biggest building in the city, and all the web in the sky begins at its
+roof.  The street leads east and west.
 ~
 51 9 0 0 0 0
 D0
-The entrance to the temple of Lloth is blocked by large ornamental gates.
+You see two gates of black metal, with gold on them.
 ~
 gates gate~
 1 -1 5119
 D1
+The street goes on past a crooked tower.
 ~
 ~
 0 -1 5121
 D3
+You see an open place, where three streets meet.
 ~
 ~
 0 -1 5114
+E
+temple roof web webs~
+   One thread goes up from the top of the temple, and all the others hang on
+that one.  It shines, a little, along its whole length, as if there were a
+light at the bottom end.
+~
+E
+gates gate~
+   'THE FIRST WEAVER IS IN', says a small sign on a chain.  You turn it
+around.  'BACK SOON.' It's as clean as new on that side.
+~
 S
 #5118
 The Warriors' Academy~
-   This looks more like a barracks than a school.
+   This hall looks more like a barracks than a school, and it smells like
+one.  The young warriors stand in two rows, across from each other, with
+their swords out.  The street is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see the street.
 ~
 ~
 0 -1 5106
+E
+rows warriors swords rules rule wall~
+   The rules are up on the wall.  'You finish the school when you've finished
+your rival.'  It used to take them about a year.  They all get up again now,
+after a day or two.  They're on their nine hundredth round, and they've
+started to give each other tips.
+~
+E
+bench crutch crutches~
+   There's a bench for the ones who are getting better.  It's got a cushion
+on it for each, and they've sewn on each other's names.
+~
 S
 #5119
-The Entrance To The Temple Of Lloth~
-   The temple is the largest building in the city.  Even its doors are beyond
-imagination.  Inside of the temple entrance, the walls are made of gold and
-adamantite.
+The Temple Of The First Weaver~
+   This is the hall behind the temple gates, and everything that isn't gold
+is black metal.  The ceiling is lost in web.  You can hear singing from
+below, and it's the last line of a song, over and over.  The gates are to the
+south, and a stair leads down.
 ~
 51 9 0 0 0 0
 D2
+You see the gates, and the street behind them.
 ~
 gates gate~
 1 -1 5117
 D5
+You see stairs.  The singing's louder down there.
 ~
 ~
 0 -1 5126
+E
+web ceiling~
+   It's older here, and thicker, and it doesn't stir when you breathe on it.
+It's got a pattern.  It's the same pattern again and again, like somebody who
+writes their name on everything because there's nothing else left to do.
+~
+E
+singing song~
+   '...and then the web comes down.'  They stop there, and wait for a while,
+and nothing comes down.  So they sing it once more.
+~
 S
 #5120
 The Mages' Academy~
-   The Mages' Academy is fairly well decorated and you can see that the
-drow prefer magic over physical power greatly.
+   This is where the city keeps its mages, and it likes them better than its
+warriors, so there are carpets.  Nine glasses stand in a row on a long table,
+and steam comes off them.  The street is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see the street.
 ~
 ~
 0 -1 5121
+E
+glasses glass steam table potion~
+   It's the last test.  You mix it, you wait until it's gone cold, and you
+drink it, and then you're a mage.  They mixed it perfectly.  It was the day
+the lamp came.  It's still hot.
+~
+E
+carpets carpet~
+   The carpet has got a path worn into it, around and around the table.
+There's a saucer at one end, and somebody's blowing on it.  You look up, and
+they pretend that they weren't.
+~
 S
 #5121
-A City Street~
-   You walk along a highly ornate city street going eastward.  To the north
-is a building.
+Crooked Tower Street~
+   A tall, crooked tower stands to the north, and its windows are all
+different colors, and none of them are colors that you'd paint a room.  The
+street leads east and west.
 ~
 51 9 0 0 0 0
 D0
+You see a long table, and steam.
 ~
 ~
 0 -1 5120
 D1
+You see a street with a small house in it.
 ~
 ~
 0 -1 5123
 D3
+You see the steps of the temple.
 ~
 ~
 0 -1 5117
+E
+tower windows window~
+   A sheet hangs out of one, with a message on it.  'DOES ANYBODY HAVE ICE?'
+~
 S
 #5122
-The Slave Chamber~
-   The room is in shambles.  Straw is strewn all about the room as beds for
-the unfortunate creatures who have fallen prey to drow imperialism.
+The Goblins' Room~
+   The drow keep their goblins in here.  They were caught in the caves, and
+they're supposed to be sweeping.  There's straw all over the floor, a lot of
+it, and much more in one corner than you'd need.  There are bars on the
+window, and none on the door.  The street is to the east.
 ~
 51 9 0 0 0 0
 D1
+You see a street, and a big gate that can't close.
 ~
 ~
 0 -1 5101
+E
+straw corner tunnel hole~
+   You push the straw aside.  There's a tunnel, and it's a good one.  It has
+got props, and a rope, and somebody's put a small step in.  It's been
+finished for years.  A sign says, 'AFTER YOU.'
+~
+E
+vote votes wall scratches bars chalk~
+   It's all on the wall, behind a broom.  'WHO GOES FIRST? Votes for Grix: 8.
+Votes for anybody else: 0. Grix says that he'd like to count them again.'
+There's a new line underneath, in another hand.  'Has anyone SEEN Grix?'
+~
 S
 #5123
-A City Street~
-   You walk along a highly ornate city street leading west and south.  To
-the north is a relatively small house.
+Fourth House Street~
+   The house to the north is the smallest one of the four, and it's the only
+one with a flower pot.  Someone's put a skull in the pot, to make up for it.
+The street leads south to the gate of the city and west to the temple.
 ~
 51 9 0 0 0 0
 D0
+You see a gate that needs some paint.
 ~
 gate~
 1 -1 5124
 D2
+You see the street by the city gate.
 ~
 ~
 0 -1 5101
 D3
+You see a crooked tower.
 ~
 ~
 0 -1 5121
+E
+pot skull flower house~
+   There's a flower behind the skull, a white one, that grows in the dark.
+The skull's made of plaster.  You can see the thumb prints.
+~
 S
 #5124
-The 4th House~
-   You stand inside the 4th house of the city.  Its inner courtyard is rather
-dull by drow standards and rather small as well.
+The Fourth House~
+   The yard of the Fourth House is small, and rather bare, and it has been
+swept.  There's one statue, and it's been borrowed.  An open door leads east,
+and the gate is to the south.
 ~
 51 9 0 0 0 0
 D1
+You see a small room, and two chairs that are close together.
 ~
 ~
 0 -1 5125
 D2
+You see the street.
 ~
 gate~
 1 -1 5123
+E
+statue label~
+   There's a label on its foot.  'Property of the Third House.  Return by the
+end of the month.'
+~
+E
+script paper wall~
+   A sheet of paper hangs inside the gate, where you can't see it from the
+street.  'QUARREL, six o'clock.  MOTHER: I should have fed you to the
+spiders!  DAUGHTER: You're too CHEAP to feed the spiders!  (Throw plate.)'
+Someone has written next to it, 'Darling, use the ugly plate.'
+~
 S
 #5125
-The Throne Room~
-   The throne room is basically similar to the inner courtyard in regards
-to decor.  there is a small throne behind the altar but that is about it.
+The Throne Room Of The Fourth House~
+   There's an altar in this room, with a small throne behind it, and a table
+with a game on it behind that.  It looks as if two people had put on terrible
+faces just before you came in.  The yard is to the west.
 ~
 51 9 0 0 0 0
 D3
+You see a small yard.
 ~
 ~
 0 -1 5124
+E
+game table board~
+   It's checkers.  They're playing for buttons.  The Matron Mother is ahead
+by two thousand.
+~
+E
+altar throne book~
+   There's a diary under the cushion.  'She remembered my birthday AGAIN. If
+anybody hears about it we're ruined.  I gave her a dagger, for the look of
+it, and she's cutting bread with it.  I could burst.'
+~
 S
 #5126
-The Entrance Hall~
-   You stand in the entrance way to the temple which opens up to the north into
-a large hallway going east and west.  Small statues of spiders line the entrance
-way's walls.
+The Hall Of Small Spiders~
+   You're at the bottom of the temple stairs.  Small stone spiders sit along
+both walls, and each of them holds a candle.  A long hall crosses in front of
+you to the north, and the stairs lead up.
 ~
 51 9 0 0 0 0
 D0
+You see a long hall, with pictures on the walls.
 ~
 ~
 0 -1 5127
 D4
+You see the stairs.
 ~
 ~
 0 -1 5119
+E
+spiders spider candles candle statues~
+   There are three hundred and sixty five of them, and they used to light a
+new one each night.  You find the last one, at the end.  It's burning, and it
+isn't getting any shorter, and its neighbor's got a cloth over it, so as not
+to see.
+~
+E
+sign~
+   'THE STORY OF THE FIRST WEAVER. Please walk around it to the EAST.'
+~
 S
 #5127
-A Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
-To the north is a obsidian stairway.
+The Long Hall, First Picture~
+   The walls of this hall are black metal, and a story has been cut into
+them, one picture to a room.  This one is the first.  The hall leads east and
+west, a stair stands to the north, and the hall of small spiders is to the
+south.
 ~
 51 9 0 0 0 0
 D0
+You see the bottom of a great black stair.
 ~
 ~
 0 -1 5135
 D1
+The hall goes on, to the second picture.
 ~
 ~
 0 -1 5128
 D2
+You see a great many small candles.
 ~
 ~
 0 -1 5126
 D3
+The hall goes on, to the seventh picture.
 ~
 ~
 0 -1 5131
+E
+pictures picture engravings wall walls story~
+   It's dark in the picture, and there's nothing in it at all, except for one
+spider, as small as the nail on your thumb.  She's let out a thread.  'SHE
+DIDN'T KNOW WHERE IT WENT', it says.  'SHE WENT TO SEE.'
+~
 S
 #5128
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
+The Long Hall, Second Picture~
+   The hall is cold and very clean.  The second picture is here.  You hear
+steps ahead of you, and when you stop, they stop.  The hall leads east and
+west.
 ~
 51 9 0 0 0 0
 D1
+The hall goes on, to the third picture.
 ~
 ~
 0 -1 5129
 D3
+You see the first picture, and a stair.
 ~
 ~
 0 -1 5127
+E
+pictures picture engravings wall walls story~
+   Some people are lost in the dark, and they're holding hands.  The one in
+front has found a thread, and she's holding on to that, too.  You can see
+from their faces that they're elves, and that they've been crying.  'THEY
+ASKED WHERE IT WENT', it says.  'SHE SAID, HOME.'
+~
 S
 #5129
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
-To the north is a door.
+The Long Hall, Third Picture~
+   This is the third picture, and it's worn, because people have touched it
+on their way past.  There's a door to the north, with a good lock and a
+better polish.  The hall leads east and west.
 ~
 51 9 0 0 0 0
 D0
+You see a fine door.
 ~
 door~
 1 -1 5150
 D1
+The hall goes on, to the fourth picture.
 ~
 ~
 0 -1 5130
 D3
+The hall goes on, to the second picture.
 ~
 ~
 0 -1 5128
+E
+pictures picture engravings wall walls story~
+   It's the city, on the last night of the year.  Everyone's in the street
+with a knife or a broom, and the web's coming down like snow.  The spider's
+as big as a horse, and she's laughing.  She's helping them.  'WHAT CAN'T END
+CAN'T BEGIN', it says.  That part has been touched so often that you can
+hardly read it.
+~
 S
 #5130
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
+The Long Hall, Fourth Picture~
+   The hall bends a little here, so little that you'd never notice.  The
+fourth picture is here, between two lamps that have gone out.  The hall leads
+east and west.
 ~
 51 9 0 0 0 0
 D1
+The hall goes on, to the fifth picture.
 ~
 ~
 0 -1 5134
 D3
+You see the third picture, and a door.
 ~
 ~
 0 -1 5129
+E
+pictures picture engravings wall walls story~
+   An old woman lies in a bed.  Her daughter's standing beside it, and has
+got the whip in her hand.  It looks terrible, until you see that the old
+woman is giving it to her.  They're both smiling.  'IT'S YOURS NOW', it says.
+'TRY TO BE WORSE THAN I WAS.'
+~
+E
+lamps lamp~
+   They're ordinary lamps.  They burned for a while, and then they were
+finished.  You're surprised by how much you like them.
+~
 S
 #5131
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
+The Long Hall, Seventh Picture~
+   This is the last picture before the stair, if it is one.  The wall's quite
+blank, and there's a chisel on the floor below it.  The hall leads east and
+west.
 ~
 51 9 0 0 0 0
 D1
+You see the first picture, and a stair.
 ~
 ~
 0 -1 5127
 D3
+You see the sixth picture, and a door.
 ~
 ~
 0 -1 5132
+E
+pictures picture engravings wall walls story~
+   There's nothing on it.  The artist hadn't got anything to put there.  In
+one corner, down low, somebody has scratched, 'AND THEN WHAT?' You look at it
+for a while.  Then you look east, and there's the first picture again.
+~
+E
+chisel floor~
+   It's been sharpened, and it's been sharpened, and there's hardly any of it
+left.
+~
 S
 #5132
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
-To the south is a door.
+The Long Hall, Sixth Picture~
+   This picture is newer than the others, and you wouldn't say that it's a
+good one.  The artist's hand had been shaking.  A door to the south has been
+left open a bit, and it smells of socks.  The hall leads east and west.
 ~
 51 9 0 0 0 0
 D1
+The hall goes on, to the seventh picture.
 ~
 ~
 0 -1 5131
 D2
+You see a door, and a sock.
 ~
 door~
 1 -1 5133
 D3
+The hall goes on, to the fifth picture.
 ~
 ~
 0 -1 5134
+E
+pictures picture engravings wall walls story~
+   There's a web, and it fills the whole wall, and it goes over the edges.
+The spider's in the middle.  She's as big as a house, and she isn't laughing.
+It takes you a moment to see that all the threads go TO her, and that they're
+quite tight.  She couldn't get out if she tried.  There are no words under
+this one.
+~
 S
 #5133
 The Warriors' Barracks~
-   The room is a complete mess.  None of the beds are made, clothes and other
-items have been left all about the room.  Well drow warriors never were known
-for neatness.
+   The warriors of the temple sleep in here, and none of them has ever made a
+bed.  There are clothes on the floor, and on the beds, and, somehow, on the
+ceiling.  The door is to the north.
 ~
 51 9 0 0 0 0
 D0
+You see the hall, and it smells better out there.
 ~
 door~
-1 -1 5131
+1 -1 5132
+E
+clothes beds bed socks ceiling floor~
+   The ones on the ceiling are stuck in the web.  They'd been waiting for the
+last night of the year to get them down.  There's a list on the wall of who
+owns which, so that there won't be any trouble.
+~
+E
+list~
+   'Third sock from the left: Vorn.  STOP ASKING.'
+~
 S
 #5134
-A Long Hallway~
-   You are in a long hallway lined with adamantite.  The walls are engraved
-with pictures of elves and spiders.  The hallway continues east and west.  As
-you look down the hallway you can make out one or two figures moving away from
-you.
+The Long Hall, Fifth Picture~
+   The fifth picture is here, at the far end of the ring, and somebody's put
+a rope in front of it.  The hall leads east and west.
 ~
 51 9 0 0 0 0
 D1
+The hall goes on, to the sixth picture.
 ~
 ~
 0 -1 5132
 D3
+The hall goes on, to the fourth picture.
 ~
 ~
 0 -1 5130
+E
+pictures picture engravings wall walls story~
+   A man in a gray coat stands at the city gate, with a box.  You can't see
+his face, because he's looking at a list.  The box is open a bit, and a pale
+light falls out of it.  All the people are smiling, and so is the spider.
+There's an eye on the box, and it's shut.  'A GIFT', it says.
+~
+E
+rope~
+   'DO NOT TOUCH', says a card.  It's the only picture that nobody's ever
+wanted to touch.  There's just one mark on it, where somebody has spat.
+~
 S
 #5135
-The Grand Stairway~
-   You are standing at the bottom of a giant obsidian and adamantite
-stairway.  The edges are trimmed with gold.
+The Foot Of The Grand Stair~
+   You're at the bottom of a giant stair of black glass, with a gold edge on
+each step.  You can see yourself in every one, a bit smaller each time.  The
+stair leads up, and the long hall is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see the long hall, and the first picture.
 ~
 ~
 0 -1 5127
 D4
+You see a great many steps, and yourself.
 ~
 ~
 0 -1 5136
+E
+steps step stair glass gold~
+   The middle of each step is worn.  Four hundred priestesses go up here each
+day, and four hundred go down, and they've agreed on which side.
+~
 S
 #5136
-The Grand Hallway~
-   You are standing in the middle of a grand hallway.  The walls are
-of the purest adamantite with gold trim.  Mosaics line the walls.
+The Grand Hall~
+   You're in a grand hall, and there's so much gold in it that you begin to
+miss brown.  Pictures made of small stones cover the walls.  The hall leads
+north, there's a door to the east, and the grand stair leads down.
 ~
 51 9 0 0 0 0
 D0
+The hall goes on this way.
 ~
 ~
 0 -1 5138
 D1
+You see a door.  It's warm.
 ~
 door~
 1 -1 5137
 D5
+You see the grand stair.
 ~
 ~
 0 -1 5135
+E
+pictures mosaics stones walls~
+   They're all of cake.  You look again.  They're all of the last night of
+the year, and there's a table in every one, with a cake on it, as big as a
+cart.  The artist had only been interested in the one thing.
+~
 S
 #5137
 The Mages' Barracks~
-   The mage's living quarters is rather clean with the exception of a few
-used component containers.  It is rather well decorated as well.  Cots line
-the floor for the mages to sleep on.  The only door is to the west.
+   The temple's mages live here, and they're tidy people.  The cots stand in
+a row, the blankets are square, and there are some small boxes on the floor
+that you'd better not kick.  The only door is to the west.
 ~
 51 9 0 0 0 0
 D3
+You see a door to the grand hall.
 ~
 door~
 1 -1 5136
+E
+boxes box containers~
+   'BAT, WING OF.' 'NEWT, EYE OF.' 'LUNCH, DO NOT USE IN SPELLS. AGAIN.'
+~
+E
+cots cot blankets~
+   There's a book on one of the pillows.  'How To Put Out A Lamp', it says.
+All its pages have been tried, one after the other, and each has got a small
+cross at the bottom.  The last page says, 'Have you thought of asking the
+ones who sent it?'
+~
 S
 #5138
-The Grand Hallway~
-   You are walking down a grand hallway, heavily decorated with adamantite
-and gold.  To the north the hall goes down a flight of stairs while a door is
-to the west.
+The Grand Hall, Above The Stair~
+   The grand hall goes on here between two rows of golden pillars.  A stair
+leads down at its end, and singing comes up.  There's a door to the west, and
+the hall leads back to the south.
 ~
 51 9 0 0 0 0
 D2
+The grand hall goes on this way.
 ~
 ~
 0 -1 5136
 D3
+You see a door with a spider on it.  The spider has a bow.
 ~
 door~
 1 -1 5139
 D5
+You see a stair, and a set of golden doors at the bottom.
 ~
 ~
 0 -1 5140
+E
+pillars pillar~
+   They've been hung with ribbons for the feast.  They're black ribbons.
+It's still a feast.
+~
 S
 #5139
-The Clerics' Barracks~
-   The bed chamber is brightly decorated with spider shaped statues, murals
-and the like.  Large beds line the floor making this a comfortable room to
-live in.
+The Priestesses' Rooms~
+   This is where the priestesses sleep, and they've got the best beds in the
+city.  There's a stone spider at the head of each one, holding a lantern to
+read by.  The door is to the east.
 ~
 51 9 0 0 0 0
 D1
+You see a door to the grand hall.
 ~
 door~
 1 -1 5138
+E
+beds bed spider spiders lantern~
+   A slip of paper's been tucked under every pillow.  It's a prayer.
+'Weaver, let it be tomorrow.'  It isn't one of the prayers that they're
+taught.
+~
+E
+murals statues wall~
+   Somebody has drawn the big spider on the wall by her bed, and given her a
+hat, and a cup of tea, and a chair with her feet up.  All of her feet.
+'You've done ENOUGH', it says.
+~
 S
 #5140
-The Grand Stairway~
-   You are climbing a set of obsidian stairs surrounded by adamantite walls.
-To the north are a set of large golden doors.
+The Golden Doors~
+   The stair ends here, in front of two golden doors.  They're to the north,
+and the singing comes from behind them.  The black stair leads up.
 ~
 51 9 0 0 0 0
 D0
+You see two golden doors.
 ~
 doors door golden gold~
 1 -1 5141
 D4
+You see the grand hall, a long way up.
 ~
 ~
 0 -1 5138
+E
+doors door golden~
+   There's a sheet of paper on the door.  'TODAY: Last service of the year.
+TOMORROW: New web, and cake.'  The paper has gone yellow, and somebody has
+very carefully gone over the letters again.
+~
 S
 #5141
-The Main Chamber~
-   This is the south side of a large auditorium used for services by the
-drow priestesses.  In the center is a large sacrificial pit and beyond that
-is an altar.
+The Great Hall Of The Temple~
+   You're on the south side of the great hall of the temple, under a roof
+that you can't see.  There's a pit in the middle, with a rail around it, and
+an altar on the far side.  You can go around the pit to the east or to the
+west.  The golden doors are to the south.
 ~
 51 9 0 0 0 0
 D1
+You see the eastern side of the hall.
 ~
 ~
 0 -1 5142
 D2
+You see two golden doors.
 ~
 doors door golden gold~
 1 -1 5140
 D3
+You see the western side of the hall.
 ~
 ~
 0 -1 5144
+E
+pit rail~
+   You look over the rail.  Something down there looks back at you, a few
+thousand times.  It doesn't look hungry.  It looks like somebody at the end
+of a very long dinner who has just seen the pudding come in.
+~
+E
+benches bench~
+   The front row's got names on it.  The Fourth House is behind a pillar.
+~
 S
 #5142
-The Eastern Side Of The Main Chamber~
-   You are on the eastern side of the chamber overlooking the pit.  To the
-east is a door while to the north is an altar.
+The Eastern Side Of The Pit~
+   You're on the eastern side of the pit.  There's a small iron door to the
+east, with a lot of bolts on it.  The altar is to the north, and the way out
+is to the south.
 ~
 51 9 0 0 0 0
 D0
+You see the altar.
 ~
 ~
 0 -1 5145
 D1
+You see an iron door, with bolts on the outside.
 ~
 door~
 1 -1 5146
 D2
+You see the south side of the hall.
 ~
 ~
 0 -1 5141
+E
+pit~
+   A small ladder's been pushed over the edge, down to where you can't see.
+Its rungs have got thread around them, so that nobody slips.  That wasn't the
+priestesses.  They don't make knots like that.
+~
 S
 #5143
-The Sacrificial Pit~
-   As you climb down into the pit, thousands of spiders cover you, tearing
-your fragile body to shreds.
-@R
-Lloth thanks you for your sacrifice.
-@n
+The Pit Of The Full Spiders~
+   You've gone down into the pit.  Spiders come out of the walls, thousands
+of them, and they get in your boots and in your hair.  They're very sorry
+about this.  It's their job.
 ~
 51 131084 0 0 0 0
 S
 T 5100
 #5144
-The Western Side Of The Main Chamber~
-   You are on the western side of the main chamber overlooking a sacrificial
-pit.  To the north is an altar.
+The Western Side Of The Pit~
+   You're on the western side of the pit.  A desk stands here, with a big
+book on it, for the paperwork.  The altar is to the north, and the way out is
+to the south.
 ~
 51 9 0 0 0 0
 D0
+You see the altar.
 ~
 ~
 0 -1 5145
 D2
+You see the south side of the hall.
 ~
 ~
 0 -1 5141
+E
+book desk paperwork~
+   'GIVEN TO THE FIRST WEAVER. One goblin: RETURNED. One goblin, the same
+one: RETURNED. One thief: RETURNED, without shoes.  One goblin (Grix):
+RETURNED. He says that it's rather nice down there.'  The column's called
+'ACCEPTED', and there hasn't been anything in it since the lamp came.  The
+priestesses have told nobody.
+~
+E
+pit~
+   You can hear a soft sound from down there, like a sigh from somebody who's
+undone their belt.
+~
 S
 #5145
-The Altar~
-   You are standing in front of a highly and freshly bloodstained altar.
-Engraved on the top of the altar is a giant spider with a human head.  Looking
-down from the altar you see a large sacrificial pit with thousands of swarming
-spiders looking for their next meal!
+The Altar Of The First Weaver~
+   You stand before the altar of the First Weaver, and it's red, and it's
+wet.  A pale light falls on it from the north, where a few steps go up to a
+dais.  You can go around the pit to the east or to the west.  The pit itself
+is right in front of you, and there's nothing but good sense to keep you from
+going down.
 ~
 51 9 0 0 0 0
 D0
+You see a dais, and a woman who isn't always one.
 ~
 ~
 0 -1 5148
 D1
+You see the eastern side of the pit.
 ~
 ~
 0 -1 5142
 D3
+You see the western side of the pit.
 ~
 ~
 0 -1 5144
 D5
-Thousands of spiders eye you with undisguised hunger.
+Thousands of spiders look up at you.  A few of them groan.
 ~
 ~
 0 -1 5143
+E
+altar spider red~
+   A great spider's been carved into the top, and she's got the face of a
+woman.  You touch the red.  It's jam.  There's an old hand in the kitchen who
+has been making it for years, and the priestesses have never asked.
+~
+E
+pit warning sign~
+   'DANGER', it says on the edge.  'The spiders WILL do their duty, and it
+takes nine parts of ten out of you.  Then they'll bring you back up here, for
+they've had enough.  Be in good health, or be somewhere else.'
+~
 S
 #5146
-The Slave Cells~
-   This is the main room to the cell chambers for the slaves to be
-sacrificed.  You notice there are no guards around.
+The Cells~
+   This is the guard room of the cells, and there are no guards in it.
+There's a table, and three hands of cards, face down.  The cell is to the
+north, and an iron door leads west.
 ~
 51 9 0 0 0 0
 D0
+You see a cell door.
 ~
 cell~
 1 -1 5147
 D3
+You see an iron door, and the pit behind it.
 ~
 door~
 1 -1 5142
+E
+cards table hands card~
+   You turn them over.  All three of them were cheating, and all three had
+the same ace.
+~
+E
+note wall keys~
+   There's a note on the hook where the keys ought to be.  'Gone to look for
+the prisoner.  Don't tell HER.' There are two more notes below it.  They say
+the same.
+~
 S
 #5147
-The Slave Pen~
-   Rotten meat and breads lie about the floor while shackles hang from the
-walls.  The room reeks of death.  You almost become nauseous and decide to
-leave the room since you were obviously too late to save the slave.
+The Empty Cell~
+   There's nobody in this cell.  The chains are lying on the floor, open, and
+the food hasn't been touched, and you'd not have touched it either.  You
+think that you've come too late.  Then you see the spoon.  The door is to the
+south.
 ~
 51 9 0 0 0 0
 D2
+You see a cell door.
 ~
 cell~
 1 -1 5146
+E
+spoon hole floor chains~
+   It's worn down to the handle.  There's a hole behind the bucket, just wide
+enough for a goblin, and a cool wind comes out of it.  It smells of rain.
+~
+E
+wall writing chalk bucket~
+   Somebody's written on the wall with a bit of chalk, in big round letters.
+'I WENT FIRST. It's EASY. It's the lake, and then you're out.  Come ON, you
+lot!  GRIX.' You know eight goblins who ought to hear about that.
+~
 S
 #5148
-The Dias~
-   You stand upon a dias behind the altar.  Above you is a enormous illusion
-of a female drow turning into a giant spider and back again.  There is a door
-to the west.
+The Dais Of The First Weaver~
+   You're on the dais behind the altar.  Above you, as high as a house, a
+woman turns into a spider, and the spider turns into a woman.  It's only a
+picture made of light.  A door leads west, and the altar is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see the altar, and the edge of the pit.
 ~
 ~
 0 -1 5145
 D3
+You see a small, heavy door.
 ~
 door~
 2 5115 5149
+E
+woman spider picture illusion~
+   You watch it go around a few times.  The woman grows old, and her back
+bends, and just when she's about to lie down, it starts again from the
+beginning.  There's a jump in it.  Somebody has cut off the end.
+~
+E
+lamp light foot~
+   The picture comes out of a lamp.  It stands at the very back, on a silver
+foot, pale and steady, with a shut eye on it.  A thread's been tied to the
+top, and it goes straight up, and the whole city hangs on it.  There are
+marks on the glass, where someone's tried to blow it out.  Someone very big.
+~
 S
 #5149
 The Treasury~
-   This is obviously only a temporary storage place for the collected
-treasure being rather bare.
+   They only keep the treasure here until they've counted it, and they've
+lost count, so it stays.  The room is rather bare.  There's a big wooden box
+in the corner, with a lot of straw in it.  The door is to the east.
 ~
 51 9 0 0 0 0
 D1
+You see a small, heavy door.
 ~
 door~
 2 5115 5148
+E
+box straw label~
+   The lamp came in it.  There's an eye on the lid, and it's shut.  'To the
+First Weaver and her people', says the label, 'so that you need never sweep
+up again.  With the compliments of the HIGH TOWER OF MAGIC.' There's a slip
+of paper at the bottom, under the straw, where nobody had looked.  'To turn
+off: please bring it back to us.  In person.'
+~
 S
 #5150
-The Weaponsmaster's Chamber~
-   This one-person bedchamber is very elegant.  The owner must be held in
-high regard to get this kind of treatment.
+The Weaponsmaster's Room~
+   One person lives in this room, and he's got a real bed, and a carpet, and
+a window that he's painted himself.  In a city like this one you've got to be
+very good at something to be given that.  The door is to the south.
 ~
 51 9 0 0 0 0
 D2
+You see a door to the long hall.
 ~
 door~
 1 -1 5129
+E
+window painting~
+   It's a hill, with grass on it, and the sun.  He's never seen either.  The
+sun's got eight legs.
+~
+E
+bed carpet book~
+   There's a list on the bed table, of everybody whom he has taught.  It's
+very long.  He has written beside each name what they're good at when they
+haven't got a sword in their hand.  'Vorn: whistles.'  'Azrene: a gift for
+pastry.  Somebody ought to tell her.'
+~
 S
 $~
