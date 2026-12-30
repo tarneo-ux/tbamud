@@ -17,1762 +17,2084 @@ Zone 120 is linked to the following zones:
 S
 #12001
 The Judging Booth~
-   You stand in the midst of a small room with windows on the east and south
-walls.  These windows provide a complete view of the competition fields.
-There are several scorecards, pencils and other items that are used by the
-judges sitting on a table.  The only exit is a trapdoor leading down.
+   You're in the judges' booth, high up over the Coliseum, with windows to
+the east and to the south.  There's a table with scorecards on it, and a jar
+of pencils.  They all say ten.  There's only one way out, through a trapdoor,
+and it goes down.
 ~
 120 8 0 0 0 0
 D5
-There is a rickety ladder leading down.
+The trapdoor goes down to Caesar's box.
 ~
 trapdoor~
 1 12033 12002
 E
-pencils pencil~
-   An ordinary #2 lead pencil.  Judging by the teeth marks on the shaft, the
-user should see a dentist very soon!
+pencils pencil jar~
+   They're #2 pencils, and they've got teeth marks all the way along.  That's
+how it goes, when you know the answer, and you've still got to sit there.
 ~
 E
-scorecards~
-   The cards all have been filled in with the judges evaluations of today's
-combatants.  It seems that Sparticus is having a good day.
+scorecards scorecard cards table~
+   'Spartacus: 10. The other man: 10.' It used to be that one of them won.
+Then they'd both begun to get up again.  'How do you score GETTING UP?'
+somebody's written, and nobody's answered him.
 ~
 S
 #12002
 Caesar's Private Box~
-   This is the best view in the house!  You can see gladiators fighting or
-the chariot races with an unobstructed view.  The seats are upholstered in
-red velvet and are in top-notch condition.  There is a rickety ladder leading
-up and a marble staircase leading down.
+   This is Caesar's own box, and it's the best view in the house.  The seats
+are red velvet, and one of them's got a wreath on it, to keep his place.  He
+used to come every day.  There's a rickety ladder that goes up, and there's a
+marble staircase that goes down.
 ~
 120 12 0 0 0 0
 D4
-You see a rickety ladder with a trapdoor leading up.
+A rickety ladder, and a trapdoor.
 ~
 trapdoor~
 1 12033 12001
 D5
-There is a marble staircase leading down.
+The marble stairs go down to the cheap seats, and stop being marble.
 ~
 ~
 0 -1 12003
+E
+wreath seat seats velvet~
+   It's laurel, and it's as green as the day that it was picked.  You can't
+smell it, though.  There's a small dent in the cushion, and it's gone cold.
+~
+E
+program bill games~
+   There's a program stuck down the side.  'TODAY: SPARTACUS. TOMORROW:
+SOMETHING NEW!' It's quite worn.  He'd been looking forward to that.
+~
 S
 #12003
 The West Side Of The Commoner's Seating Area~
-   This is the western side commoner's seating area.  There are row upon
-row of rough wooden benches bolted to the floor.  There is stadium garbage
-everywhere and the smell makes you want to puke.  Stairs lead up to Caesar's
-private box, a small ramp leads down to the playing field and a hallway
-leads south.
+   These are the common seats, on the west side, and they're rows and rows of
+rough wood.  There's a sea of old hotdog papers around your ankles.  Some
+stairs go up to Caesar's box, a ramp goes down to the field, and there's a
+hallway to the south.
 ~
 120 0 0 0 0 1
 D2
-You see a small hallway that leads to a larger area.
+The hallway goes south, under the seats.
 ~
 ~
 0 -1 12004
 D4
-Watch your step!
+Marble stairs go up to the best box in the house.
 ~
 ~
 0 -1 12002
 D5
-Watch your step!
+The ramp goes down to the field.  Somebody's just fallen off a horse.
 ~
 ~
 0 -1 12010
 E
-seats benches~
-   The benches are made of rough cut lumber that has dried and split over time.
-You would probably get splinters if sat on them.  The words 'BURT WAS HERE' have
-been carved into one of the benches with exquisite care.
+seats seat benches bench~
+   You'd get a splinter.  'BURT WAS HERE', somebody's carved, and he's taken
+great care with it.  Under that it says, 'BURT IS STILL HERE.'
+~
+E
+papers hotdog~
+   They're all from the fourteenth of March.  You dig down a bit.  They're
+ALL from the fourteenth of March.
 ~
 S
 #12004
 The Southern Commoner's Seats~
-   This is the southeastern part of the common seating areas.  The benches
-here are made of stone and are probably centuries old.  A few scratches on
-one of the benches catch your eye.  An acrid smell is coming from the east
-and a tunnel leads off to the north.
+   These are the southern seats, and they're stone, and they've been sat on
+for so many years that they've each got a shape.  Some scratches catch your
+eye.  There's a tunnel to the north.  A smell of vinegar and leeches comes
+from the east.
 ~
 120 0 0 0 0 1
 D0
-The tunnel looks like it leads to another seating area.
+The tunnel goes north, to the western seats.
 ~
 ~
 0 -1 12003
 D1
-There is an acrid smell coming from that direction.
+There's a first-aid station, that way.  It's very quiet.
 ~
 ~
 0 -1 12011
 E
-marks scratches~
-   They look like they form the words "Onivel Cinemod Semaj" But you could be
-mistaken.
+marks mark scratches scratch~
+   They look like words.  'Onivel Cinemod Semaj.'  But you could be mistaken.
+It's old, and it's somebody who'd been here right at the beginning.
+~
+E
+seats seat stone~
+   There's a banner stuffed under one.  'COME ON, THE LIONS', it says.
+They'd had to have it made.  They can't be bothered to shout.
 ~
 S
 #12005
 The Abandoned Gate~
-   This used to be a gateway to and from western Rome.  There is an iron gate
-blocking your way and judging by the amount of rust and foliage growing on the
-bars, it hasn't been open for years.  Looking through the gate at the barren
-landscape that lies beyond, you can see why.  A dirt road leads off to the east,
-and a store is directly south.
+   The road used to go out of Rome here.  There's an iron gate to the west,
+and it's rusted solid, and there are weeds all up the bars.  On the other
+side, there isn't much.  The dirt road goes to the east.  There's a shop to
+the south, with a very large sword over the door.
 ~
 120 0 0 0 0 1
 D1
-Through the clouds of dust, you can make out a passable road.
+The dirt road goes east, towards the middle of things.
 ~
 ~
 0 -1 12012
 D2
-You can barely make out a storefront through the foliage.
+It's a weapon shop.  There's a sale on.
 ~
 ~
 0 -1 12006
 D3
-The gate has been permanently rusted shut and is further secured by a large
-chain and padlock.  Don't even bother THINKING about trying to open it.
+The gate's rusted shut.  A long way off, over the sand, there's a wind.
 ~
 gate~
 2 -1 -1
 E
-gate~
-   The gate has been permanently rusted shut and is further secured by a large
-chain and padlock.  Don't even bother THINKING about trying to open it.
+gate chain padlock weeds bars~
+   It's rusted shut, and it's got a chain on it, and a padlock.  Don't even
+bother THINKING about it.  Somebody's hung a card on the chain.  'We used to
+send the armies out this way', it says.  'They're still out.'
 ~
 S
 #12006
 Swords 'R  Us~
-   Welcome to the weaponshop of Titus Andronicus!!  Rare halberds, whips,
-swords and other instruments of death are proudly displayed on the walls
-and in gleaming glass cases.  More common weapons are stacked like wood on
-the floor.  To the north you can barely make out a gate.  There is a very
-secure looking door to the south.
+   'WELCOME', says the banner, 'TO THE WEAPON SHOP OF TITUS ANDRONICUS!!'
+There are halberds on the walls, and whips in glass cases, and the plain
+swords are stacked up on the floor like firewood.  The gate's to the north.
+There's a very solid door to the south.
 ~
 120 136 0 0 0 0
 D0
-You can see a city gate to the north.
+The old gate, and the end of the road.
 ~
 ~
 0 -1 12005
 D2
-There is a very secure looking door blocking your progress.
+It's a VERY solid door.  There's somebody behind it, sharpening something.
 ~
 door~
 2 12034 12007
 E
-swords weapons armor halberds whips~
-   Titus has enough hardware in here to outfit a large army.  Maybe that's why
-he has a lucrative contract to sell weapons to the Emperor's armies for
-outrageous prices.
+swords sword weapons weapon armor halberds whips cases~
+   He's got enough here for an army, and he sells it to an army.  'BIG SALE',
+says the sign, 'ENDS TOMORROW.' It's the longest sale in the history of the
+world.
+~
+E
+order orders book list~
+   There's an order book on the counter.  'Senator B.: one knife, small.
+Senator C.: the same.  Senator C., the other one: the same.'  It goes on for
+two pages.  They'd each asked for it to be gift wrapped, so that nobody'd
+wonder.
 ~
 S
 #12007
 The Back Room~
-   If you thought that there were a lot of weapons in the front of the store,
-you haven't seen anything yet!!  There is barely enough room to walk amongst
-the crates of armor and swords.  No wonder Rome will stand for a thousand
-years.  The only exit is through a door to the north.
+   If you'd thought that there were a lot of swords in the front, then you'd
+better breathe in.  There's a gap between the crates, and you're in it.  No
+wonder that Rome's going to stand for a thousand years.  The door's to the
+north.
 ~
 120 9 0 0 0 0
 D0
-Through the piles of weapons, you can see a door leading north to the rest of
-the store.
+The very solid door, and the shop.
 ~
 door~
 2 12034 12006
 E
-weapons swords crates armor weapon sword crate~
-   There are literally thousands of each.  Take your pick.
+weapons weapon swords sword crates crate armor~
+   There are thousands.  'FOR THE PERSIAN WAR', it says on the crates.
+'Starts on the EIGHTEENTH.' Titus oils them every day, so that they'll be
+ready.
+~
+E
+oven pie dish~
+   There's an old pie dish on a nail.  He doesn't do pies any more.  Don't
+ask.
 ~
 S
 #12008
 Peanut Heaven~
-   You are now so high up that you begin to feel lightheaded and your nose
-feels like it is going to start bleeding.  There aren't even benches to sit
-on here; just bare dirty stone.  The view of the surrounding country is
-spectacular.  Unfortunately you can barely see the playing field.  There is
-a set of steps here, leading down.
+   You're so high up that you've begun to feel sorry for birds.  There aren't
+any seats here, only dirty stone, and some peanut shells.  You can see all of
+Rome, and you can't see the games at all.  There are some steps down.
 ~
 120 0 0 0 0 1
 D5
-Watch your step!
+The steps go down to the noblemen's box.
 ~
 ~
 0 -1 12015
 E
-landscape country~
-   You can see the entire city of Rome from here.  The buildings housing the
-Roman government are to the east.  To the south east, off in the distance, is
-the massive aqueduct and further in that direction lies the Mountain of the
-Gods.
+landscape country view rome city~
+   You can see everything from up here.  The Capitol's to the east.  The
+aqueduct's to the southeast, and the Mountain of the Gods is behind it.
+There are little figures walking up and down Nero Drive.  You watch one of
+them for a while.  He buys an apple.  He goes back, and he buys the apple.
+~
+E
+shells peanut peanuts stone~
+   Somebody's laid them out in rows of seven.  He'd been counting the days.
+It's all one row, really.
 ~
 S
 #12009
 The Practice And Warm-up Area~
-   There are many gladiators, chariot drivers and their coaches here, warming
-up in preparation for the games.  The dust rising from the parched earth makes
-you want to sneeze.  A short tunnel leads east and the thunder of pounding
-hooves and the clash of weapons can be heard coming from the south.
+   This is where they warm up, and it's all dust and shouting.  Gladiators
+are hitting posts.  The drivers are looking under their chariots, and sucking
+their teeth.  There's a short tunnel to the east.  The field's to the south,
+with a good deal of noise coming off it.
 ~
 120 0 0 0 0 2
 D1
-There is a large oval dirt-track in that direction.
+A short tunnel.  You can hear hooves.
 ~
 ~
 0 -1 12016
 D2
-You can hear the clash of weapons and the thunder of hooves in that
-direction.
+The field.  CLANG. 'Sorry!'  CLANG.
 ~
 ~
 0 -1 12010
 E
 coach trainer~
-   The coach tell you "Stop bothering my athletes and get lost!  "
+   'Stop bothering my athletes', he says, 'and get lost!'  He's said it so
+often that he's got his eyes shut.
 ~
 E
-chariot~
-   You see a two wheeled open cart which is obviously meant to be pulled by
-horses.  The flaming paint-job and the large '01' stenciled on the side identify
-the chariot as belonging to Drucilis 'Lightning-whip' Octavious, a favorite
-driver of the masses.
+chariot chariots paint~
+   It's got two wheels, and flames painted down the side, and a big '01'. It
+belongs to Drucilis 'Lightning-Whip' Octavious.  Everybody loves him.  He's
+come in second for two years.
 ~
 E
-driver~
-   The driver is too busy changing a wheel on his chariot to notice you.
+driver drivers~
+   He's changing a wheel.  He changes it every day.  It's the left one.
 ~
 E
-gladiator~
-   He is a big muscular man with lots of armor.  He sizes you up and decides
-that you aren't worth his time or trouble.
+gladiator gladiators posts~
+   He looks you over, and he decides that you aren't worth it.  'Come back
+when I'm bored', he says.  Then he thinks.  'I'm bored', he says.
+~
+E
+mattress straw~
+   There's a big heap of straw here, right by the wall.  'FOR WHAT THE LIONS
+DON'T WANT', says the sign.
 ~
 S
 #12010
 The Jousting Arena~
-   This is a wide open grassy plane... LOOK OUT!!!!  You are almost
-skewered by a gladiator's lance as he makes his charge.  A practicing
-area is due north.
+   You're out on the field, on the grass, and you'd better... LOOK OUT! A
+gladiator goes by with a lance, and it misses your ear by an inch.  'Sorry!'
+he says.  The practice yard's to the north, and there's a ramp that goes up
+into the seats.
 ~
 120 4 0 0 0 2
 D0
-Through a small tunnel you can see athletes stretching and warming up for
-the games.
+The practice yard, and a lot of dust.
 ~
 ~
 0 -1 12009
 D4
-You see a set of steps leading up into the spectator stands.
+The ramp goes up to the common seats.
 ~
 ~
 0 -1 12003
 E
-gladiator~
-   He is in the final stages of a charge against his opponent...  THUD!  CLANG!
-CRASH!!!!...  Judging from the blood and the amount of distance that now
-separates the gladiators head from the rest of his body, you can safely assume
-that this was the final combat of his life.
+gladiator gladiators lance~
+   He's coming in for his last charge, and... THUD! CLANG! CRASH! That's it.
+He's done for.  The crowd doesn't clap.  He lies there, and he counts to ten,
+and then he gets up, and looks for his other sandal.
+~
+E
+sand grass field spot~
+   There's a flat patch, in the shape of a man with his arms out.  He's
+fallen on it seven hundred times.  He says that it's quite comfortable by
+now.
 ~
 S
 #12011
 The First-Aid Station~
-   This is the place to come to if one is overcome by the heat and gore.
-(Or if a lion gets loose)  You see a jar of live leeches and other barbaric
-medical apparati lying about here.  From the west comes the roar of the
-crowd, and a hall leads east.  The healer will be with you shortly.
+   This is the first-aid station, for people who've had too much sun, or too
+much lion.  There's a jar of leeches, and there's a saw, and there's a queue
+of nobody.  The seats are to the west, and there's a hall to the east.
 ~
 120 12 0 0 0 0
 D1
-You see hundreds, perhaps thousands of people.
+The hall goes east, to the south entrance.
 ~
 ~
 0 -1 12018
 D3
-Rows of stone bleachers lie to the west.
+The common seats, and a bored sort of roar.
 ~
 ~
 0 -1 12004
 E
-leech leeches~
-   DISGUSTING!  Each is about the size of matchbox and very slimy.  You are VERY
-glad that you have access to a cleric!
+leech leeches jar~
+   They're DISGUSTING. They're each about the size of a matchbox, and they're
+thin.  Nobody's stayed ill for long enough to feed one.
+~
+E
+saw bench~
+   It's clean.  It's got a price on it.  He'd only bought it the day before,
+and he'd been hoping that he'd never have to, and now he won't, and he feels
+that he's been cheated.
 ~
 S
 #12012
 A Dirt Road~
-   You are on a parched and dusty rural road which runs east and west.  There
-is a structure lying to the south.
+   It's a dusty road, and it goes to the east and to the west.  There's a
+small, square house to the south, and there's washing on the line.  It's the
+same washing.
 ~
 120 0 0 0 0 2
 D1
-Through the dust, you see a paved road.
+The road goes east, and gets better.
 ~
 ~
 0 -1 12019
 D2
-It is difficult to see through the haze and dust.
+A small house.  Something in there wants emptying.
 ~
 ~
 0 -1 12013
 D3
-It is difficult to see through the haze and dust.
+The road goes west, to an old gate.
 ~
 ~
 0 -1 12005
+E
+washing line~
+   There's a tunic on it, and two socks.  It's nearly dry.  It's been nearly
+dry since the lamp came.
+~
 S
 #12013
 The Commoner's House~
-   You are standing in the main living quarters of a common Roman citizen.
-The furnishings are sparse and it is warm here.  A putrid odor is coming
-from the east and passages lead north and south.
+   An ordinary Roman lives here, with an ordinary table, and one good bowl.
+It's warm.  There's a sad smell from the east, and there are ways out to the
+north and to the south.  Somebody's packed a bag, and put it by the door.
 ~
 120 8 0 0 0 0
 D0
-A dusty road lies to the north.
+The dusty road.
 ~
 ~
 0 -1 12012
 D1
-What is that smell??!!!  It is enough to make a yak gag!!!
+You'd smelled it before you saw it.
 ~
 ~
 0 -1 12020
 D2
-You hazard a guess that a bedroom lies in that direction.
+The bedroom.
 ~
 ~
 0 -1 12014
 E
-furnishings furniture~
-   The furniture that you see is very simple and plain.  It is made of rough
-hewn wood and fastened together with nails.  It looks very uncomfortable.
+furnishings furniture table bowl~
+   It's all rough wood, and nails, and the nails have won.  There's a chair
+with a cushion on it.  That's the comfortable one, and it's for visitors.
+~
+E
+bag door~
+   It's packed for two, for the sea.  'We're off TOMORROW!' says the label.
+They've never been.  She's got a new hat in there.  You can see where she
+takes it out, to look at it.
 ~
 S
 #12014
 The Bedchamber~
-   This is the bedroom.  There is a hard and lumpy bed in the far corner.
-It looks like the commoner's wife has been shirking her duties lately, as
-there is a big pile of soiled laundry here.  The only way out is from where
-you came.
+   This is the bedroom.  There's a hard, lumpy bed in the corner, and a big
+heap of washing next to it, and he'd said that he'd do it, and he's going to
+do it tomorrow.  The only way out is back to the north.
 ~
 120 12 0 0 0 0
 D0
-You see the living quarters to the north.
+The front room.
 ~
 ~
 0 -1 12013
 E
-laundry wash clothing~
-   It smells of sweat and is covered with mud.
+laundry wash washing clothing clothes heap~
+   It smells of feet, and there's mud on it.  It's been there so long that
+they've given it a name.  It's Gaius.
+~
+E
+bed~
+   There's a dent on each side, and none in the middle.  There's a baby's
+blanket, new, folded up under the pillow.  It isn't due until April.
 ~
 S
 #12015
 The Noblemans' Box~
-   These are the 'better' seats used primarily by the upper class of Rome.
-There is a large seating area to the east and a staircase leading up here.  The
-view of the chariot track is pretty good.
+   These are the better seats, for the better people, and there's a rope, so
+that you'll know.  You can see the race track quite well.  There are more
+seats to the east, and there's a staircase that goes up to where there aren't
+any.
 ~
 120 0 0 0 0 0
 D1
-Rows upon rows of bleachers lie to the east.
+The common seats.  The rope stops there.
 ~
 ~
 0 -1 12022
 D4
-The stairs look safe enough.
+The staircase goes up, and up, to the peanuts.
 ~
 ~
 0 -1 12008
+E
+rope~
+   It's velvet.  It keeps the common people out, and it's about as high as
+your knee.
+~
+E
+track race chariots~
+   They come around the bend, and it's going to be close, and it's number
+four again.  A nobleman hands another nobleman a coin.  They've had the same
+coin for two years.
+~
 S
 #12016
 The Race Track~
-   This is a hard dirt track about a quarter of a mile long.  There are hoof
-prints everywhere, and you see a large cloud of dust approaching.  You had
-better move before you get run over.  A small tunnel leads west, you can see
-the crowd to the east.  You can hear loud snarls and roars coming from below.
+   You're standing on the race track, and it's a quarter of a mile of hard
+dirt, and there's a cloud of dust coming, and it's got horses in it.  There's
+a tunnel to the west, and there are steps up into the seats.  There's a hole
+with a grating off, and it goes down, and something in it snores.
 ~
 120 0 0 0 0 2
 D3
-You see athletes warming up and stretching.
+A small tunnel, with some gladiators at the end.
 ~
 ~
 0 -1 12009
 D4
+The steps go up to the seats.  They're quick steps.
 ~
 ~
 0 -1 12023
 D5
-Do you like lots of live lions that haven't been fed for a few days?
+It's dark down there, and it's warm, and it smells of CAT. There are a great
+many of them.  Don't.
 ~
 ~
 0 -1 12017
+E
+hole grating sign~
+   'LION PIT', says the sign.  'NO JUMPING. They've only just gone off.'
+There are some claw marks on the edge, going out, and some fingernail marks,
+going in.
+~
+E
+dust cloud horses~
+   'MIND OUT!' says the dust.
+~
 S
 #12017
 The Lion Pit~
-   As you land at the bottom of this dirt-walled pit, the realization that a
-pit full of lions is NOT a good thing to be hanging around in.  Several of
-the gladiators gather around the edge of the pit to watch your demise.  You
-look around you, and all you see is tawny fur and gaping jaws... it is too
-late to run, too late to hide.
-   Twelve lions rip you and your belongings into a gory mass of bloodied
-leather, bronze, and bone.
-   What's that old saying?
-   Cats killed the curious?  Something like that, I'm sure...
+   You've landed in the lion pit, and you're up to the knees in lions.  There
+are twelve of them.  They'd been asleep, and one of them opens an eye, and
+it's yellow, and it's as big as a plate.  There isn't any way out.  Some
+gladiators have come to the edge, to look, and one of them says, 'Oh, NOT
+again.  Who left the grating off?'
 ~
 120 131084 0 0 0 0
+E
+lions lion eye~
+   They've had Christians, and they've had pirates, and they've had an
+accountant.  They'd all got up again afterwards, and asked for their hats.
+It's taken the heart out of them.  They still know how it goes, though.
+~
+E
+gladiators gladiator edge~
+   'Lie FLAT!' one of them shouts.  'They get bored!'
+~
 S
 T 12000
 #12018
 The South Entrance To The Coliseum~
-   You are standing at the south entrance to the Coliseum.  There are
-citizens of Rome everywhere, apparently in a mad rush to get in.  A
-statue of Caligula the Mad Emperor overlooks the area.  There are long
-lines standing to the east, and an acrid smell is coming from the west.
-A busy road lies to the south.
+   This is the south entrance to the Coliseum, and there's such a crush that
+you're carried along for a bit.  There's a statue here of somebody with a
+very strange smile.  The first-aid station's to the west, the lines for
+tickets are to the east, and there's a busy road to the south.
 ~
 120 4 0 0 0 1
 D1
-The lines are very long and people look impatient.
+The ticket booth.  There's a line.  It hasn't moved.
 ~
 ~
 0 -1 12025
 D2
-A road lies in that direction.
+The main highway.
 ~
 ~
 0 -1 12019
 D3
-An acrid, almost medicinal smell is coming from that direction.
+A hall, and a smell of vinegar.
 ~
 ~
 0 -1 12011
 E
-statue caligula~
-   A larger than life stone statue of Caligula, the Mad Emperor, looks at you.
-It looks like it is holding a phallus.  He has got a grin on his face that seems
-to say 'My horse would like you, I bet...  '
+statue caligula horse~
+   'CALIGULA, THE MAD EMPEROR', it says.  It's much larger than life.
+Nobody's ever heard of him.  The Sibyl had ordered it, and she'd paid in
+advance.  'You'll SEE', she'd said.  He's holding a carrot, and he's got a
+look on his face that says, 'My horse would like you.'
+~
+E
+people crush crowd~
+   They're all in a mad rush to get in, and see what's going to happen.  You
+can see from their faces that they know.
 ~
 S
 #12019
 The Main Highway~
-   This is a well built and heavily traveled road running from east to west
-and there is a large structure built entirely of stone to the north.
+   It's a good, wide, straight road, and everybody's on it.  It goes to the
+east and to the west.  An enormous stone building stands to the north, and
+it's got a roar inside it, like the sea in a shell.
 ~
 120 0 0 0 0 1
 D0
-You can hear the roar of a large crowd of people coming from that direction.
+The Coliseum.  It's as big as a hill.
 ~
 ~
 0 -1 12018
 D1
-The highway continues to the east.
+The road goes on to the east.
 ~
 ~
 0 -1 12026
 D3
-The highway continues to the west.
+The road goes on to the west, and loses its stones.
 ~
 ~
 0 -1 12012
+E
+road stones milestone~
+   There's a milestone here.  'ROME: 0', it says.  All the roads lead here.
+Somebody's scratched under it, 'And then what?'
+~
 S
 #12020
 The Outhouse~
-   PEEEEEEEEEEEEEEEE-YEEEEEWWWWWWWW!!!!!  Boy does it stink in here!!!  You
-taste bile in your mouth and your eyes begin to water.  As you wipe away your
-tears, you see that this is a small room, in the far corner of which a hole
-is dug.  The odor intensifies as you move closer and there is a roll of toilet
-paper sitting on the ground.  The only exit is to the west and your nose and
-stomach are strongly suggesting that you use it.
+   PEEEEE-YEW! It's the outhouse.  Your eyes start to run, and they've got
+the right idea.  It's a very small room with a hole in it, and there's a roll
+of paper on the floor.  The way out's to the west, and your nose has already
+left.
 ~
 120 8 0 0 0 0
 D3
-The living quarters lie in that direction.  Why don't you stop pussyfooting
-around and go that way??!!  Please?
+AIR.
 ~
 ~
 0 -1 12013
 E
 roll paper~
-   Hey!!  This is first-class stuff!!  - White Cloud brand with lotion.  The
-roll is about half-used.
+   It's first-class stuff!  It's White Cloud, with lotion.  It's half gone,
+and it doesn't go any farther.  There's a small stamp on it, from the courts.
+'EXHIBIT A.'
 ~
 E
 hole toilet~
-   You walk over to the hole and see that there is a large turd floating in a
-pool black water about 2 feet below the surface of the ground.  As you lean
-closer to get a better look, your nose catches a concentrated dose of the
-fragrant aroma wafting upwards.  Your stomach decides that it has had enough of
-this shoddy treatment and you puke until it is empty.
+   You go over, and you look down the hole.  Why did you do that?  There
+wasn't ANYTHING down there that you'd wanted to know.
 ~
 S
 #12021
 The Slave Quarters~
-   This is where the slaves sleep.  There are hard boards set out for use
-as beds and not much else.  The only exit is to the east.
+   This is where the nobleman's slaves sleep, and there are five boards along
+the wall, and that's all that they've been given.  Everything else here,
+they've made.  There's a drawing on the wall, behind a cloth.  The door's to
+the east, and there's a pair of very good boots beside it, and they're
+greased.
 ~
 120 8 0 0 0 0
 D1
-To the east, a well manicured path winds through the nobleman's estate.
+The garden.  It's beautiful.  They'd done all of it.
 ~
 ~
 0 -1 12027
+E
+boards board beds bed names~
+   There's a name cut into each: 'DIDO. IRIS. LIVIA. MARA. BETH.' They're on
+the underside, where he won't see.  He's got a list of his own, and it says,
+'One to five.'
+~
+E
+drawing cloth wall map~
+   It's a map of the aqueduct, with all of its turns, and it took them a
+year.  There's an arrow out to the valley.  '15TH', it says next to it.
+'Everybody'll be looking at the Senate, and nobody'll be looking at the
+gate.'  They'd had it planned to the minute, and then the fifteenth didn't
+come.
+~
+E
+boots pair~
+   They're all the same size.  They've been taking turns to wear them in.
+'It's got to come SOMETIME', somebody's written in one of them.  'Keep them
+greased.'
+~
 S
 #12022
 The Common Seating~
-   This is where many of the common Roman citizens are seated during the
-games.  These are the cheapest seats in the house, as glare from the sun
-is usually a problem during the afternoon.  Like the other common seating
-areas, this place could stand extensive renovation and a thorough cleaning.
-This area extends to the south and a much more elegant seating area can be
-seen to the west.
+   These are the cheapest seats in the house, since you get the sun in your
+eyes.  The people here have all got one hand up, as if they'd got something
+to ask.  The seats go on to the south.  There are some better ones to the
+west, behind a rope.
 ~
 120 0 0 0 0 1
 D2
-The common seating area continues.
+The seats go on to the south, and so does the smell.
 ~
 ~
 0 -1 12023
 D3
-The seating gets much fancier and elegant in that direction.
+The noblemen's box, and a very small rope.
 ~
 ~
 0 -1 12015
+E
+sun seats seat people~
+   It's the same sun.  A boy here has got a brown stripe across his nose,
+from his fingers.  He's asked his father if they can go home.  'After this
+one', says his father.
+~
 S
 #12023
 The Common Seating~
-   This is where many of the common Roman citizens are seated during the
-games.  Like the other commoners' areas in the coliseum, it could use
-extensive renovation and cleaning.  This area extends to the north and
-lots of noise can be heard coming from the south.
+   There are common seats all around you here, and they could do with a wash,
+and so could the people.  They go on to the north.  There's a lot of noise
+from the south.  People climb up here from the race track, when they've seen
+what's coming.
 ~
 120 0 0 0 0 1
 D0
-The common seating area continues.
+The seats go on to the north.
 ~
 ~
 0 -1 12022
 D2
-You see hundreds, perhaps thousands of people.
+The east entrance, and the crowd.
 ~
 ~
 0 -1 12024
+E
+seats seat people knitting scarf~
+   'What happens next?'  you ask.  A woman takes out her knitting.  'Number
+four wins', she says, 'and then the big one falls on his bottom, and then the
+lions don't get up.'  She's knitting a scarf.  It's down to the track by now.
+~
 S
 #12024
 The East Entrance To The Coliseum~
-   You are standing at the east entrance to the Coliseum.  There are people
-everywhere, apparently in a mad rush to get in.  A statue of Tiberius, an
-Emperor of a time long since passed, stands here looking out over the crowd.
-There is a passage to the north, the ticket booth is to the south and a gate
-opening to the city lies to the east.
+   This is the east entrance to the Coliseum.  There's an iron statue here,
+and it's looking over everybody's heads for someone more important.  There's
+a passage to the north, and the ticket booth's to the south.  The city's to
+the east, through a big gate.
 ~
 120 4 0 0 0 1
 D0
-You see rows upon rows of dilapidated wooden bleachers.
+The passage goes north, up to the seats.
 ~
 ~
 0 -1 12023
 D1
-Nero Drive lies in that direction.
+Nero Drive, and the city.
 ~
 ~
 0 -1 12031
 D2
-There are VERY long lines standing outside the ticket booth.
+The ticket booth, and the lines for it.
 ~
 ~
 0 -1 12025
 E
-statue tiberius~
-   The statue of Tiberius, made of iron, stands here.
+statue tiberius iron~
+   'TIBERIUS', it says.  He's another one that nobody knows.  There are seven
+more plinths behind him, with nothing on them yet.  The Sibyl's paid for all
+of them.
 ~
 S
 #12025
 The Ticket Booth~
-   Long lines are standing here, waiting to buy tickets.  There are three
-vendors working furiously.  Ticket stubs litter the ground and you can see
-that the people are getting very impatient.  There is a large, open cashbox
-here.  Main entrances to the Coliseum are to the north and west.
+   There are three windows here, and three long lines, and three people who
+are stamping as fast as they can.  The floor's deep in stubs.  A big cashbox
+stands open on the counter.  You can go in to the north, or to the west.
 ~
 120 8 0 0 0 0
 D0
-You see hundreds, if not thousands of people.
+The east entrance.
 ~
 ~
 0 -1 12024
 D3
-You see hundreds, if not thousands of people.
+The south entrance.
 ~
 ~
 0 -1 12018
 E
-cashbox~
-   It is a shame that the exchange rate for Roman money is so low.  What amounts
-to a fortune in Rome isn't even worth one gold coin.  The contents of the box
-add up to about...  Well forget it.  It isn't worth your time or trouble to
-carry it around.
+cashbox box money coins~
+   It's a shame about Roman money.  There's a fortune in here, and it'd be
+worth about... well, forget it.  It'd cost you more in shoes.
+~
+E
+stubs stub tickets ticket floor~
+   'ADMIT ONE. 14TH OF MARCH.' There's a poster over them.  'TOMORROW'S SEATS
+ON SALE TOMORROW.'
 ~
 S
 #12026
 A Paved Road~
-   You are on a paved road that runs east to west.  You can see an elaborate
-looking estate to the south and to the north-west, off in the distance, you
-can see a very large stone structure.
+   You're on a paved road that goes to the east and to the west.  There's a
+very grand garden to the south.  You can see something round and enormous in
+the northwest, with flags on it.
 ~
 120 0 0 0 0 1
 D1
-The road leads off to the east.
+The road goes east, to Nero Drive.
 ~
 ~
 0 -1 12033
 D2
-It looks like a Nobleman's estate.  We are talking RICH nobleman's estate.
+The garden's got statues in it, and somebody clipping a bush.
 ~
 estate house~
 0 -1 12027
 D3
-The road leads west towards the highway.
+The road goes on to the west.
 ~
 ~
 0 -1 12019
 E
-structure~
-   That would probably be the Coliseum.  There are a few good matches scheduled
-for today.
+structure coliseum flags round~
+   It's the Coliseum.  There are some good matches on today.  There always
+are.  It's the same ones.
 ~
 S
 #12027
 A Noble Estate~
-   You are on the grounds of a nobleman's estate which is hundreds of times
-the size and splendor of anything that a common citizen of Rome would ever
-hope to own.  Everything is lush and green.  The grass is perfectly manicured
-and the trees are all bearing fruit.  Ornamental plants are in perfectly
-situated to enhance and adorn the three statues of dedicated to gods Jupiter,
-Venus and Neptune.  A tranquil path leads east and west, there is a paved road
-to the north and an extravagant house lies to the south.
+   This garden's so big that it's got its own weather.  The grass is like a
+carpet, and there's fruit on all of the trees, and there are three statues.
+There's a paved road to the north, and there's a house to the south that
+ought to be ashamed of itself.  A path goes to the east, and another goes to
+the west, to a shed.
 ~
 120 0 0 0 0 2
 D0
-You see a paved road in the distance.
+The paved road.
 ~
 ~
 0 -1 12026
 D1
-The path leads east through the estate.
+The path goes east, to Nero Drive.
 ~
 ~
 0 -1 12034
 D2
-You see an incredible house off in the distance.
+The house.  It's mostly windows.
 ~
 ~
 0 -1 12028
 D3
-Off through the trees, you see a small, plain hut.
+It's a small shed, behind a hedge, so that the guests won't see it.
 ~
 ~
 0 -1 12021
 E
-trees tree shrubs shrub plants plant~
-   All of the plants, trees and shrubs are perfectly trimmed, without so much as
-a dead leaf anywhere to be seen.  You welcome the shade that they give from the
-harsh sun above.
+trees tree shrubs shrub plants plant hedge fruit~
+   There isn't one dead leaf.  There never was, since five women had picked
+them up.  Now they don't fall.  The five women still go around every morning
+with a basket, and it gives them a good look at the walls.
 ~
 E
-Neptune~
-   The statue of Neptune is made of pure jade and is holding a crystal trident.
-It is sitting in the center of a small pond which has hundreds of beautiful fish
-swimming in it.
+neptune trident pond fish~
+   He's jade, and he's got a crystal trident, and he's standing in a pond
+with a lot of fish in it.  One of the fish has been about to eat a fly for
+two years.  The fly's had time to think.
 ~
 E
-Jupiter~
-   A statue made of pure gold depicts Jupiter sitting on his throne.  The throne
-looks like it is made of silver.
+jupiter throne~
+   He's solid gold, on a silver throne.  It's not very like him.  He's got
+more hair.
 ~
 E
-Venus~
-   Venus, the Roman goddess of beauty and knowledge is displayed in a all of her
-splendor.
+venus~
+   It's Venus, and she's lovely, and she's looking at her own elbow.  She'd
+posed for it herself.  She hadn't said, and he'd told her that her nose was
+wrong.
 ~
 S
 #12028
 An Opulent House~
-   You stand in a house, the size and splendor of which almost defies the
-imagination.  The floor is done with hand crafted marble tile with silver
-and jeweled inlays.  The light coming through the exquisitely crafted stained
-glass windows bathes the room in splendor and the furniture looks as though
-it was made by master craftsmen from all over the empire.  A path through the
-estate is north of here.
+   You're in a house that's so rich that you feel poor in it, and you've got
+to fight an urge to dust something.  The floor's marble, with silver let into
+it.  Colored light falls on you from the windows.  There's a table laid for a
+party.  The garden's to the north.
 ~
 120 12 0 0 0 0
 D0
-You see a well manicured path that winds through the estate.
+The garden, and three large statues.
 ~
 ~
 0 -1 12027
 E
-furniture~
-   You hope to eventually be able to own a piece of furniture just like these
-someday.  These are only dreams, of course.
+furniture table party chairs~
+   It's laid for thirty.  'TO CELEBRATE', say the cards, 'WHATEVER HAPPENS IN
+THE SENATE TOMORROW.' He's very careful, for a rich man.  That's how you get
+to be one.
 ~
 E
-windows~
-   They are intricate and the scenes that they depict cast honor on several of
-the gods.
+windows window light glass~
+   They're all of the gods, doing something noble.  Down in the corner
+there's one of a man counting his money, and there's a light around his head.
 ~
 E
-floor tile~
-   Very expensive!  A lot of master craftsmen labored long and hard to produce
-such a work of art.
+floor tile tiles marble~
+   It'd taken forty craftsmen six years, and it'd cost more than a legion.
+He's put a rug on it.
 ~
 S
 #12029
 The Great North Gate~
-   This is the northern gateway to the city of Rome.  The huge gate appears
-to be closed and locked against intrusion.  A large road muddy road runs
-through the gate and into the countryside.  Nero Drive runs south from here.
+   This is the great north gate of Rome, and it's iron, and it's shut.
+There's a big, muddy road on the other side of it, and it goes off into the
+country, and so would you.  Nero Drive starts here, and goes to the south.
+The gate's to the north.
 ~
 120 0 0 0 0 1
 D0
-The gate is made of solid iron and is well maintained.
+It's solid iron, and it's locked, and it's very well looked after.
 ~
 gate~
 2 -1 -1
 D2
-Nero Drive continues in that direction.
+Nero Drive goes south, through the whole of the city.
 ~
 ~
 0 -1 12030
 E
-road~
-   The road is wide and very muddy.
+road mud~
+   It's wide, and it's muddy, and there are cart tracks in it, coming in.
+There aren't any going out.
 ~
 E
-gate~
-   The gate is made of solid iron and is well maintained.
+gate notice iron~
+   'SHUT UNTIL TOMORROW', says the notice, 'BY ORDER.' It'd only been meant
+for the one night.
 ~
 S
 #12030
 Nero Drive~
-   You are walking on a paved road that runs south through the city of Rome.
-A great gate is directly north of here.  The Roman citizens are very friendly
-and tip their hats or say hello as you pass.
+   You're on Nero Drive, and it's paved, and it's swept, and everybody says
+hello to you.  They say it very nicely.  The north gate's to the north.  The
+road goes on to the south, and there's a smell of new bread from the west.
 ~
 120 0 0 0 0 1
 D0
-To the north, you can see a gate leading out of the city.
+The great north gate.
 ~
 ~
 0 -1 12029
 D2
-Nero Drive continues in that direction.
+Nero Drive goes on to the south.
 ~
 ~
 0 -1 12031
 D3
-You see the bakery of Rome.
+The bakery.  Oh, that's GOOD.
 ~
 ~
 0 -1 12062
+E
+people person hello citizens~
+   'Hello!'  says a man with a hat.  'Lovely day!'  You walk on for a bit,
+and you turn around, and you walk back.  'Hello!'  he says.  'Lovely day!'
+He's looking at you a little desperately.
+~
+E
+sign drive nero~
+   'NERO DRIVE', says the sign.  Nobody knows who Nero is, either.  The Sibyl
+had told them to keep it wide, for the fire engines.
+~
 S
 #12031
 Nero Drive~
-   You are walking on a great paved road that runs north and south through
-the city.  People are hurrying from one place to another, but always stop
-to say hello.  Most of the people are either coming from or going to the
-town square.  Nero Drive continues to the north, and you can see a large
-open area to the south.
+   Nero Drive's at its busiest here, and they're all on the way to the town
+square, or on the way back.  It goes on to the north, and there's a big open
+place to the south.  The Coliseum's to the west, behind a crowd.
 ~
 120 0 0 0 0 1
 D0
-Nero drive continues in that direction.
+Nero Drive goes on to the north.
 ~
 ~
 0 -1 12030
 D2
-It looks like the town square.
+The town square.  There's music.
 ~
 ~
 0 -1 12032
 D3
-You see the an opulent estate.
+The east entrance to the Coliseum.
 ~
 ~
 0 -1 12024
+E
+people person citizens crowd~
+   You ask a girl what she's doing tomorrow.  'I'm getting MARRIED!' she
+says.  She shows you the ring.  Then her smile gets stuck, only for a moment.
+'Tomorrow', she says.
+~
 S
 #12032
 The Town Square~
-   You are standing in the middle of a large open area which is the common
-area of Rome.  During the day, this place is alive with the hustle and
-bustle of all of the citizens of Rome and everyone in the city is sure to
-stop by at some time or another.  There are several street vendors peddling
-their wares and the overall atmosphere is carnival-like in nature.  To the
-southeast, off in the distance, you can see the aqueduct and the buildings
-of the Roman government lie to the northwest.  Nero Drive leads north and
-south from here and Clay Avenue runs east.
+   This is the middle of Rome, and it's so full of life that it's hard to say
+what's missing.  There are street vendors, and jugglers, and someone with a
+goose.  An old man has a small tent here, with a sign on it.  You can see the
+aqueduct in the southeast.  Nero Drive goes to the north and to the south,
+and Clay Avenue goes to the east.
 ~
 120 0 0 0 0 1
 D0
-Nero Drive heads in the direction of the northern gate.
+Nero Drive goes north.
 ~
 ~
 0 -1 12031
 D1
-Nero Drive heads in the direction of the south gate.
+Clay Avenue, and the big white steps.
 ~
 ~
 0 -1 12039
 D2
-A street made of hard packed clay runs in that direction towards the
-aqueduct and buildings of the Roman government.
+Nero Drive goes south.
 ~
 ~
 0 -1 12033
 E
 aqueduct~
-   To the southeast, off in the distance, stands a large stone structure that is
-used to channel water into the city.
+   It's a very long way for water to come.  You can see it marching off, on
+its big stone legs, to the southeast.
 ~
 E
-vendor vendors~
-   There are several sidewalk vendors here, selling fresh fruits and vegetables,
-home baked goods, fine jewelry and other items.  Most of the items for sale are
-of very high quality.
+vendor vendors goose jugglers juggler~
+   They've got fruit, and cakes, and very nice jewelry.  The juggler's got
+five balls up.  He'd like to put them down.  'I'd only just started', he
+says.
+~
+E
+tent sign soothsayer man~
+   'SOOTHSAYER', says the sign.  'BEWARE THE IDES OF MARCH.' It's got a flap,
+and he's let it down.  'BACK TOMORROW', it says.  He'd got it right, too.
+It's ruined him.
 ~
 S
 #12033
 Nero Drive~
-   You are walking on a paved road that runs north and south through the
-city of Rome.  There are many people here, as polite as always.  Most of
-them are either coming from or going to the town square which lies to the
-north.  Nero Drive continues to the south.  There is an observation area
-overlooking the aqueduct to the east and a paved road leads west.
+   You're on Nero Drive, and people are lifting their hats to you.  It goes
+to the north, to the town square, and it goes on to the south.  There's a
+paved road to the west.  To the east there's a platform, where you can look
+at the aqueduct, if you like that kind of thing.
 ~
 120 0 0 0 0 1
 D0
-The town square lies in that direction.
+The town square.
 ~
 ~
 0 -1 12032
 D1
-The aqueduct and mountain of the gods are in that direction.
+A platform, with a rail around it.
 ~
 ~
 0 -1 12040
 D2
-Nero Drive continues toward the South Gate.
+Nero Drive goes on to the south.
 ~
 ~
 0 -1 12034
 D3
-A paved road runs west through the city.
+A paved road.
 ~
 ~
 0 -1 12026
+E
+people hats hat citizens~
+   They're polite, in Rome.  You've got to be.  If you say something rude
+here, you'll be hearing it for ever.
+~
 S
 #12034
 Nero Drive~
-   This is a busy paved road that runs north through the city.  The people
-of Rome are very friendly and say hello as you pass.  A gate leading out of
-the city lies to the south and a small path goes west towards a nobleman's
-estate.  To the east, off in the distance, lies the great mountain.  It is
-rumored that the Gods watch over and protect the empire from there.
+   It's a busy road, and it's a friendly one.  It goes to the north, and it
+ends at the south gate, to the south.  There's a small path to the west, into
+somebody's garden.  In the east there's a mountain, and people look up at it,
+and look away again.
 ~
 120 0 0 0 0 1
 D0
-Nero Drive leads in that direction.
+Nero Drive goes on to the north.
 ~
 ~
 0 -1 12033
 D2
-You see many people entering and leaving the city through a large gate in the
-walls protecting the city.
+The south gate.
 ~
 ~
 0 -1 12035
 D3
-It looks like a nobleman's estate.  We are talking RICH nobleman's estate.
+A path, between two very neat bushes.
 ~
 ~
 0 -1 12027
+E
+mountain gods east~
+   It's the Mountain of the Gods.  They look after Rome from up there.
+People used to wave.
+~
 S
 #12035
 The South Gate~
-   This is the southern gateway to the city of Rome.  The bronze gate is
-closed and locked.  Looking through the bars, you see a heavily traveled
-road leading out of the city.  Nero Drive starts here and runs north and
-a wizard's shop lies to the east.
+   This is the south gate, and it's bronze, and it's locked.  If you look
+through the bars to the south, you can see a good road, with nobody on it.
+Nero Drive starts here, and it goes to the north.  To the east there's a
+shop, and there's something blue coming out from under the door.
 ~
 120 0 0 0 0 1
 D0
-Nero Drive leads towards the center of town.
+Nero Drive goes north, all the way through the city.
 ~
 ~
 0 -1 12034
 D1
-A small store, from which an occasional detonation can be heard, lies off
-in that direction.  It appears to be surrounded by a rolling pink mist.
+The mage's shop.  There's a noise like 'whup'.
 ~
 ~
 0 -1 12042
 D2
-The gate appears to be closed and locked against intruders.
+The gate's bronze, and it's locked.
 ~
 gate~
 2 -1 -1
 E
-gate~
-   The gate appears to be closed and locked against intruders.
+gate bars bronze road~
+   There's a messenger on the other side, asleep on his horse.  He'd come
+with something urgent.  'They'll open it in the morning', he'd been told.
 ~
 S
 #12036
 The Emperor's Private Office~
-   You are standing in the Emperor's private office.  The room is richly
-furnished with the finest of the loot brought back from conquests of far
-away lands.  There is a massive, intricately carved desk here, upon which
-are important documents, decrees and other paperwork involved in running
-the empire.  On the far wall, there is a marble bookcase that is well
-stocked with the works of Homer, Plato, Socrates and other wise men.
-Further, it seems that the current Emperor likes flowers as there are
-many potted and cut specimens throughout the room.  There is a french
-door leading to the waiting room and a wooden door to the south.
+   This is Caesar's own office.  There are things here from every country
+that he's ever been to, and he'd been to them with an army.  There's a big
+desk, and a marble bookcase, and flowers in all the corners.  There's a lamp
+on the desk.  In the middle of the floor there's a golden stand, a very big
+one, and it's empty.  There's a french door to the east, and there's a wooden
+one to the south.
 ~
 120 8 0 0 0 0
 D1
-Through the door, you see a waiting room.
+The french doors, to the waiting room.
 ~
 doors french~
 2 12035 12043
 D2
-The south door leads directly to the senate chambers.
+A wooden door.  You can hear someone sharpening a pencil.  You hope that it's
+a pencil.
 ~
 door wooden~
 2 12035 12037
 E
-flowers plants flower plant~
-   The plants contribute to a very relaxing atmosphere.
+flowers flower plants plant~
+   They were cut on the fourteenth, and they've stayed cut.  They're very
+relaxing.  There aren't any bees.
 ~
 E
-bookcase books~
-   The books are very old and contain the wisdom of wise men from throughout the
-entire Roman empire.  They appear to be collecting dust.
+bookcase books book~
+   They're Homer, and Plato, and Socrates, and there's one that he's writing
+himself.  It's about his wars.  It stops in the middle of a sentence.  'I
+came', it says, 'I saw, I'.
 ~
 E
-documents decrees paperwork document decree papers paper~
-   The documents are all written on reed scrolls made in Egypt and have been
-sealed with wax.
+lamp light label foot~
+   It's pale, and it's steady, and it's on a silver foot.  'To Caesar', says
+the label, 'so that you need never fall.'  He'd signed for it the same
+evening.  He'd been told that there was something about tomorrow, and he'd
+said, 'Then we won't have one.'
 ~
 E
-desk~
-   The desk is made of solid walnut and gold inlay.  It is exquisitely carved
-with superior craftsmanship, the likes of which has rarely been seen.  It was
-probably brought to Rome from Gaul.
+stand golden gold floor~
+   It's for the LARGE one.  He'd found that he could still hear the knives,
+with only the small one.  So he's ordered the biggest lamp that they've ever
+made.  There's a delivery slip.  'It'll be with you TOMORROW', it says.
+~
+E
+documents document decrees papers paper desk letter letters welmar~
+   There's a letter on the top.  'Dear Welmar', it says.  'We were a bit
+grand, last time.  We were wondering.  Is it still Friday, where you are?
+What's it LIKE, when it's over, and you go home?'  He hasn't sent it.  Under
+it there's a slab of stone, from the Sphinx.  'I'd said that all things pass,
+even Rome', it says.  'I hadn't said WHEN. No refunds.'
 ~
 S
 #12037
 The Senate Chambers~
-   This is the working room where elected senators from all over the empire
-gather to advise the Emperor.  An official seal of the Emperor is hanging on
-the far wall.  There is a wooden door to the north and a bronze door to the
-east and doublehung door to the south.
+   This is the Senate, and it's all marble, and coughing.  The Emperor's seal
+hangs on the wall.  There's one chair that's bigger than the rest, and
+there's a clear space around it, and everybody's being very careful not to
+look at that.  There's a wooden door to the north, a bronze one to the east,
+and a tall double one to the south.
 ~
 120 8 0 0 0 0
 D0
-The door is made of thick walnut.
+A wooden door.  Caesar's behind it.
 ~
 door wooden~
 2 12035 12036
 D1
-The door leads to the foyer.
+A bronze door, to the foyer.
 ~
 door bronze~
 1 12036 12044
 D2
+A tall double door.  It's noisy in there.
 ~
 door doublehung~
 1 12037 12038
+E
+seal wall eagle~
+   It's an eagle, with a wreath, and it looks as if it had heard something.
+~
+E
+chair space chairs floor~
+   There's a chalk mark on the floor, for each of them, so that they won't
+get in one another's way.  Somebody's written on one, very small, 'I don't
+WANT to.'  Next to it there's, 'Nor me.'  They'd have to do it, though.  If
+it was tomorrow.
+~
+E
+agenda paper list~
+   'THE FIFTEENTH', it says.  '1. Roads.  2. Drains.  3. (Any other
+business.)' Number three's been underlined.
+~
 S
 #12038
 The House Of Commons~
-   This is the lower house of the advising body to the Emperor.  Common men
-from all parts of Rome work here to further assist the senators in advising
-the Emperor on critical matters of state.  The seal of the Emperor is painted
-on the far wall.  The only exit is to the north.
+   This is the lower house, where the common men sit, and they tell the
+Senate what they think, and the Senate says, 'Thank you.'  There are benches,
+and a big seal on the wall, and a map of all the drains.  The door's to the
+north.
 ~
 120 8 0 0 0 0
 D0
-You see that the doublehung door leads to the senate chambers.
+The tall double door, back to the Senate.
 ~
 door doublehung~
-1 12104 12037
+1 12037 12037
+E
+seal wall~
+   It's painted on.  The Senate's got a real one.
+~
+E
+map drains benches~
+   It's a very good map.  They'd been going to mend all of it.  There's a red
+ring around the worst one, and a date, and it's the sixteenth.  They'd been
+so close.
+~
 S
 #12039
 Clay Avenue~
-   You are on a wide well traveled road running east and west through the
-heart of Rome.  There are large crowds of people to the west and the road
-continues to the east.  The aqueduct is directly south of here.
+   Clay Avenue's wide, and it goes right through the middle of Rome, to the
+east and to the west.  There's a big crowd to the west.  A flight of steps
+goes to the south, down into the aqueduct, and the steps are wet.
 ~
 120 0 0 0 0 1
 D1
-Clay Avenue continues in that direction.
+Clay Avenue goes on to the east.
 ~
 ~
 0 -1 12046
 D2
-You see an entrance to the aqueduct.
+The steps go down into the aqueduct.  It's dark, and it drips.
 ~
 ~
 0 -1 12041
 D3
-There are large crowds of people in that direction.
+The town square, and all of the noise.
 ~
 ~
 0 -1 12032
 E
-crowds people~
-   It looks like some kind of bizarre or festival is occurring to the west.
-There are hundreds of people of all classes shopping, talking or eating.
+crowds crowd people~
+   It looks like a festival.  It is one.  It's the festival of the day BEFORE
+the festival.
 ~
 S
 #12040
 The Observation Lookout~
-   You are on a platform overlooking a massive aqueduct.  There is a
-telescope mounted to the railing that surrounds the area and you can
-hear the gurgle of water as it is channeled into the city.  Off in
-the distance, you can see the Mountain of the Gods.
-There is a sign mounted to the railing and a ramp leads west.
+   You're on a platform with a rail, and there's the aqueduct, right under
+you.  You can hear the water going by.  There's a telescope on the rail, and
+there's a sign.  You can see the Mountain of the Gods, a long way off.  The
+ramp goes back to the west.
 ~
 120 0 0 0 0 1
 D3
-You can see a busy street in that direction.
+The ramp goes back to Nero Drive.
 ~
 ~
 0 -1 12033
 E
 sign~
-   ********************************************
-   *                                          *
-   *      The Roman Aquarian and Mountain     *
-   *            Observation Platform          *
-   *                                          *
-   *      Designed and built by the Froboz    *
-   *           Magic Platform Company         *
-   *                                          *
-   ********************************************
+   'The Roman Aquarian and Mountain Observation Platform.  Designed and built
+by the Froboz Magic Platform Company.'  Under it, somebody's put, 'It's still
+up.  He's as surprised as you are.'
 ~
 E
-aqueduct~
-   The aqueduct is a massive stone structure that channels water into Rome from
-the Mountain of the Gods.  During the rainy season, it is filled to the top.
-However, due to recent drought, the water level appears to be very low.
+aqueduct water~
+   It brings the water into Rome, from the mountain.  It's low, since there's
+been no rain in the city.  The rain's due on the sixteenth.
 ~
 E
 telescope~
-   If it were operational, it would offer a spectacular view of the Mountain of
-the Gods.  Unfortunately, it appears to have been vandalized.
+   It's been broken.  Somebody'd looked at the mountain with it, and there'd
+been somebody up there with a bigger one, looking back.
 ~
 S
 #12041
 The Aqueduct~
-   You are in a massive stone structure that has been designed to channel
-water into the city of Rome.  Due to the recent drought, the water level
-is low, allowing passage without a boat.  The walls and floor are covered
-with algae and slime producing treacherous footing conditions.  There are
-exits to the north, south and east.
+   You're in the aqueduct, up to the ankles in cold water.  The walls are
+green, and so's the floor, and you put your feet down one at a time.  It goes
+to the north, to the south, to the east and to the west, and you'd swear that
+it does it on purpose.
 ~
 120 12 0 0 0 6
 D0
-You can see a wide street to the north.
+There's daylight to the north, and some steps.
 ~
 ~
 0 -1 12039
 D1
-You see more aqueduct.
+The tunnel goes on to the east, and it drips.
 ~
 ~
 0 -1 12048
 D2
-You see more aqueduct.
+The tunnel goes on to the south, and around.
 ~
 ~
 0 -1 12041
 D3
-You see more aqueduct.
+The tunnel goes on to the west, and it drips.
 ~
 ~
 0 -1 12054
 E
-slime algae~
-   Due to the availability of moisture and nutrients, a green, viscous slime has
-grown and covered everything with a slippery coating.  It seems to go out of its
-way to drip on you.
+slime algae green walls~
+   Something green and slippery has grown over everything, and it drips on
+you, and it seems to be going out of its way to do it.
+~
+E
+chalk mark arrow~
+   There's a small arrow in chalk, low down, where you'd only see it if you'd
+been on your knees with a bucket.  'NOT SOUTH', it says.  'SOUTH'S HERE.
+Dido.'
 ~
 S
 #12042
 The Mage's Shop~
-   You are standing in the mage's shop.  Magical ointments, charms and
-potions are sitting on shelves and behind a glass counter.  There is a
-dense neon blue fog hugging the floor here, making it impossible to see
-below your knees.  You suddenly hear mutterings coming from the back
-room, possibly from...
-KKKKKAAAAAABBBBOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOMMMMMMMMMMMMMMMM!!!!!!
-You are deafened by the noise from a tremendous explosion and the
-concussion from the blast staggers you!  The shopkeeper seems to pay
-no heed to this. The door to the back room opens and an older man,
-wearing a pointed hat, whose face is smudged with soot sticks his head
-out.  'Is everyone alright?  Sorry about that.  I was testing a new
-spell.  I'll try to give advance notice next time.', he says.  The door
-then closes.
+   There are charms here, and potions, and there's a blue fog that comes up
+to your knees.  You're just about to look at something when there's a
+KABOOOOOM! from the back room, and all the bottles jump.  An old man puts his
+head around the door.  'Is everyone all right?'  he says.  'Sorry!  I'll warn
+you next time.'  The shopkeeper hasn't looked up.  The door to the back room
+is to the east, and the street's to the west.
 ~
 120 8 0 0 0 0
 D1
-The door is reinforced with steel and looks VERY sturdy.  Considering the
-'test' that you just witnessed, you are glad that it stands between you and
-whatever is going on in the back room.
+The door's warm.  It's got a few dents in it, from inside.
 ~
 door~
 2 12038 12049
 D3
-You see the south gate through the door.
+The south gate, and some fresh air.
 ~
 ~
 0 -1 12035
 E
-fog mist~
-   This is some really strange stuff!  You have never seen anything this color
-before.  Your legs are totally obscured from the knee down.
+fog mist blue~
+   You've never seen anything that color.  You can't see your legs.  You find
+that you're counting them.
+~
+E
+bottles bottle potions charms tally counter~
+   There's a tally on the counter, and it's for the bangs.  He's at seven
+hundred and thirty.  'NEVER warned me', he's written.  'Not ONCE.'
 ~
 S
 #12043
 The Waiting Room~
-   You are standing in a very large room with a high ceiling and there
-are a few people waiting here to see the Emperor on urgent matters.  The
-master scheduler tells you to have a seat and sends a page to inform the
-his highness of your arrival.  There are large doors to the east and west
-and an exit leads south to the foyer.
+   This is where you wait to see the Emperor.  It's a big room, with a high
+ceiling, and a small, hard bench.  'Take a seat', says the man at the desk.
+'He'll see you tomorrow.'  There are doors to the east and to the west, and
+the foyer's to the south.
 ~
 120 8 0 0 0 0
 D1
-There is a sign on the door that says:  MUNICIPAL COURT OF ROME.  It appears
-to be open.
+The courtroom.
 ~
 ~
 0 -1 12050
 D2
-The foyer is directly to the south.
+The foyer.  There's a lot of running.
 ~
 ~
 0 -1 12044
 D3
-There is a large door to the west.
+The french doors.  Caesar's in there.
 ~
 door~
 2 12035 12036
+E
+bench seat people~
+   There's a man on it who's come about a drain.  There's a skeleton next to
+him.  No, it's only somebody very thin.
+~
+E
+book appointment appointments desk~
+   It's full, from top to bottom, for the fourteenth.  You turn over the
+page.  There isn't a page.  It's the back of the book.
+~
 S
 #12044
 The Entrance Foyer~
-   You have just entered the main government building of the Roman Empire
-and are standing in a massive room with an elaborately decorated domed roof.
-There are many people here; messengers and senators being the most numerous.
-There is a large, ornate door to the west, a hallway leads north and marble
-stairs that lead out of the building are to the south.
+   You're in the big front hall of the Capitol, under a painted dome, and
+everybody's running.  There are senators, and there are messengers, and
+they've got the same piece of paper.  There's a grand door to the west, and a
+hallway to the north.  Some marble stairs go down, and out.
 ~
 120 8 0 0 0 0
 D0
-You see a hallway leading north to what looks like a waiting room.
+The hallway goes north, to the waiting room.
 ~
 ~
 0 -1 12043
 D3
-There is a large door to the west that blocks your path.
+A bronze door, with an eagle on it.  It's the Senate.
 ~
 door~
 1 12036 12037
 D5
-You see a stairway leading out of the building.
+The marble stairs go down to the street.
 ~
 ~
 0 -1 12045
+E
+dome roof ceiling~
+   It's the whole history of Rome, all around the edge.  There's a wolf, and
+there are twins, and there's a man at a river.  There's one panel that's
+empty.  The painter's asleep under it.  He'd been told to wait and see.
+~
+E
+paper messengers messenger senators~
+   It's a warning.  It says, 'CAESAR, DON'T GO IN TOMORROW.' They've all read
+it.  They've all passed it on.  Nobody's given it to HIM.
+~
 S
 #12045
 Outside The Capitol Building~
-   You stand on white marble steps that lead up and into the Capitol
-Building.  There are several statues, none of any real significance,
-at the entrance to the building.  The main entrance to the building
-is at the top of the steps.
+   You're on the white marble steps of the Capitol, and they're so clean that
+you look back to see what your boots have done.  There are some statues, of
+nobody much.  The steps go up to the doors, and down to Clay Avenue.
 ~
 120 0 0 0 0 1
 D4
-The steps lead into the Capitol Building.
+The front doors of the Capitol.
 ~
 ~
 0 -1 12044
 D5
-The steps terminate onto Clay Avenue.
+Clay Avenue.
 ~
 ~
 0 -1 12046
 E
 statue statues~
-   There is really nothing noteworthy about them.
+   They aren't of anybody.  They're spare.  You put a new head on when you
+need one.
 ~
 E
-stairs stairway steps~
-   The stairs are immaculately polished and made of white marble.
+stairs stairway steps step~
+   They're polished every morning.  There's a small, new crack in the third
+one.  It's where he trips, on the way in.  He's going to say that it's
+nothing.
 ~
 S
 #12046
 Clay Avenue~
-   You are standing on a wide, heavily traveled road that runs east and west
-through the heart of the city.  There are marble steps leading up.  To the
-south, off in the distance, you can see a large stone structure and a mountain
-that is partially obscured by the haze.  There is a general store to the north.
+   Clay Avenue's wide here, and it's full of wheels.  It goes to the east and
+to the west.  There's a general store to the north, and some white marble
+steps go up to the Capitol.  In the south there's the aqueduct, and there's a
+mountain, behind the haze.
 ~
 120 0 0 0 0 1
 D0
-The general store lies in that direction.
+The general store.
 ~
 ~
 0 -1 12063
 D1
-There is what appears to be a large gate in that direction.
+The east gate.  It's the only one that's open.
 ~
 ~
 0 -1 12051
 D3
-Clay Avenue continues.
+Clay Avenue goes on to the west.
 ~
 ~
 0 -1 12039
 D4
-There are some white marble steps leading up.
+The steps of the Capitol.
 ~
 ~
 0 -1 12045
 E
-mountain~
-   Off to the southwest, you can see a huge mountain that is partially obscured
-by the haze.  It is rumored that the gods reside there and protect the city.
+mountain haze gods~
+   It's a very big mountain, and there's always a cloud on the top.  The gods
+live up there, and they look after the city.  There's a light on in the
+cloud.  It's a warm one.  It's not one of THOSE.
 ~
 E
 stone structure aqueduct~
-   You see a massive stone structure, built several centuries ago, that is used
-to channel water into the city.
+   It's hundreds of years old, and it's for bringing in the water.  It'd be
+good for getting out, too, if you were thin, and you'd got a map.
 ~
 S
 #12047
 The Summit Of The Mountain Of The Gods~
-   You are at the summit of a very high mountain and are standing above
-the clouds.  The sun is shining brilliantly here and the clouds below
-look like balls of cotton.  The path that you have been walking on is
-damp and the scent of lilac is in the air.
+   You're on the very top of the mountain, over the clouds, and they're all
+around you, like wool.  The sun's shining, and it smells of lilac.  There's a
+throne here, and a table with a cloth on it, and it's been laid for all of
+the gods, and hardly anybody's come.  The path goes down.
 ~
 120 0 0 0 0 5
 D5
-You see a damp path leading back down the mountain.
+The path goes down, into the cloud.
 ~
 ~
 0 -1 12052
+E
+throne table cloth chairs~
+   It's for a meeting.  There's a paper in front of each chair, and there's
+only one line on it.  'WHOSE IS IT?' They've been around the table eleven
+times.  It isn't any of theirs.
+~
+E
+clouds cloud view rome~
+   You can see right down into Rome.  It doesn't move.  It looks like
+something that somebody had made, and put behind glass.  'They used to ASK us
+for things', says somebody behind you.
+~
 S
 #12048
 The Aqueduct~
-   You are in a massive stone structure that has been designed to channel
-water into the city of Rome.  Due to the recent drought, the water level
-is low, allowing passage without a boat.  The walls and floor are covered
-with algae and slime, producing treacherous footing conditions.  There are
-exits in all four cardinal directions.
+   It's dark in the aqueduct, and the water's cold, and you've got the
+feeling that you've been here before.  It goes to the north, to the south, to
+the east and to the west.  One of them's right.
 ~
 120 8 0 0 0 6
 D0
-The aqueduct continues.
+The tunnel goes on to the north.  The air's a bit fresher.
 ~
 ~
 0 -1 12057
 D1
-The aqueduct continues.
+The tunnel goes on to the east.
 ~
 ~
 0 -1 12041
 D2
-The aqueduct continues.
+The tunnel goes on to the south.
 ~
 ~
 0 -1 12041
 D3
-The aqueduct continues.
+The tunnel goes on to the west, and it bends.
 ~
 ~
 0 -1 12048
 E
-slime algae~
-   Due to the availability of moisture and nutrients, a green viscous slime has
-grown and covered everything with a slippery coating.  It seems to go out of its
-way to drip on you.
+slime algae green walls~
+   Something green and slippery has grown over everything, and it drips on
+you, and it seems to be going out of its way to do it.
+~
+E
+chalk mark arrow~
+   There's a small arrow in chalk.  'NORTH', it says.  'I counted.  Iris.'
 ~
 S
 #12049
 Froboz's Workshop~
-   You are standing in the workshop of Froboz the Great, the most powerful and
-famous mage that Rome has ever known.  Workbenches line the walls and are
-covered with various test tubes, beakers, petri dishes and crucibles and there
-is an odor in here that can best be described as a combination of old sweat
-socks and burning tires.  The only exit is back through the door through which
-you came.  In the middle of the room, you see a pile of ashes that looks like it
-once was a body and Froboz is is busy making adjustments on a new type of magic
-wand...  Possibly the one responsible for the explosion a few minutes ago.  He
-removes a jeweler's loupe from his eye as he turns around.  'How in the name of
-Merlin did you get in here??!!  ' he asks.  'Oh, nevermind!  Since you are here,
-you can serve as witnesses to the final test of the new mages' spell:
-"ectowatt".  ' With this he makes a magical gesture and a paladin appears.
-Crossing his fingers, Froboz waves the wand his direction and what happens next
-is incredible!  The Paladin is enveloped in what appears to be a small, well
-contained, thermonuclear explosion.  When the smoke clears you can see that the
-paladin and all of equipment has been reduced to a large pile of flaming
-cinders.  Froboz throws his head back and cackles with insane glee.  'Now, my
-young friends, what can I do for you?  ', he asks.
+   This is the workshop of Froboz the Great, and he's the best mage that
+Rome's ever had, and he'll tell you so.  There are benches along the walls,
+with beakers on them, and it smells of old socks and burning tires.  There's
+a heap of ashes on the floor.  'How did YOU get in?'  he says.  'Never mind!
+You can be a witness!'  He waves a hand, and there's a paladin.  He waves a
+wand, and there isn't.  The door's to the west.
 ~
 120 8 0 0 0 0
 D3
-There is a door, reinforced with steel, in that direction.
+The door to the shop.  It's the only thing in here that isn't smoking.
 ~
 door~
 2 12038 12042
 E
-cinders ashes pile~
-   The ashes are a very fine grayish white powder that seems to be the only
-worldly remains of Froboz's "test specimens".
+cinders ashes ash pile heap paladin~
+   It's fine, and gray, and it used to be a paladin.  It coughs.  It gets up,
+and it dusts itself off.  'Same time tomorrow?'  it says.  'It's always the
+same time', says Froboz.
 ~
 E
-workbench workbenches tubes beakers crucibles dishes~
-   These are all tools of great power.  You cannot even begin to understand what
-any of this stuff does.
+workbench workbenches bench benches tubes beakers crucibles dishes~
+   You can't understand any of it.  There's a note, held down with an
+eyeball.  'Can't find the END of the spell.  Tried everything.  It's as if
+somebody had it.'
 ~
 S
 #12050
 The Courtroom~
-   You stand inside of a large courtroom in which common civil disputes and
-criminal matters are decided.  There is a judge's bench and a witness stand
-on the far side of the room and a jury's box along side.  The Emperor's seal
-is prominently displayed on the wall behind the judge's stand, reminding all
-who enter that he is an extension of his highness.  There is a door, possibly
-leading to the judge's chambers, to the east and the waiting room is to the
-west.
+   It's a courtroom, with a bench for the judge, and a box for the jury, and
+the Emperor's seal over the lot of it.  They've been on this case since the
+lamp came.  There's a door to the east, to the judge's own room.  The waiting
+room's to the west, and there are some cells to the south.
 ~
 120 8 0 0 0 0
 D1
-The door might lead into the judge's private chambers.
+The judge's room.
 ~
 door~
 1 12039 12055
 D2
-The holding cells lie in that direction.
+The holding cells.  Somebody's singing, down there.
 ~
 ~
 0 -1 12060
 D3
-The waiting room lies in that direction.
+The waiting room.
 ~
 ~
 0 -1 12043
 E
 seal~
-   The seal of the Emperor is mounted above the judge's stand.
+   It's the Emperor's, and it's up there to remind you that he's listening.
+He isn't.  He's got the curtains shut.
 ~
 E
 bench stand box jury~
-   You see large wooden structures that are designed to separate the judge, jury
-and witnesses from the rest of the courtroom.  They are made of polished oak and
-are strictly functional.
+   It's all good oak.  The jury's still in the box.  They'd made up their
+minds on the first day.  'We'll hear it TOMORROW', the judge had said.  One
+of them's started a small garden.
 ~
 S
 #12051
 The East Gate Of Rome~
-   You are standing inside of the eastern gate of Rome.  There are two tall
-spires built into the city wall, from which the guards can see the whole
-eastern side of the city.  The gate is currently open and to the east,
-there is a heavily used road, made of packed clay, that leads out of Rome.
-Another road leads westward into the city.
+   This is the east gate, and it's the one that's open, more or less.  There
+are two tall towers in the wall.  There's a big clay road on the other side,
+to the east.  Clay Avenue goes to the west, into the city.
 ~
 120 0 0 0 0 1
 D1
-The clay road heads eastwards.
+The clay road, and the rest of the world.
 ~
 gate~
 1 -1 12064
 D3
-The clay street leads into the city.
+Clay Avenue goes west, into Rome.
 ~
 ~
 0 -1 12046
 E
-gate~
-   The gate is fabricated from iron and has been designed to keep intruders out
-of the city.
+gate iron~
+   It's good iron, and it's for keeping people out.  It isn't bad at the
+other thing, either.
 ~
 E
-spires towers~
-   There are two tall spires on either side of the gate and are constantly
-manned by the city guards.  They are made of stone and stand about 40 feet tall.
+spires spire towers tower~
+   They're forty feet tall, and there's a guard on the top of each, day and
+night.  'Is it getting light?'  one of them calls.  'Is it getting WHAT?'
+says the other one.
 ~
 S
 #12052
 A Mountain Path~
-   You stand on a small trail that leads up and down.  It has recently been
-raining and there are small puddles everywhere.  You are just below the
-clouds and the view of the surrounding countryside is breathtaking.
+   You're on a small path that goes up and down the mountain, and it's been
+raining, and there are puddles.  You're just under the clouds.  You could
+stand here and look at it all day, and there's someone here who does.  She's
+got a mirror, and she isn't looking in it.
 ~
 120 0 0 0 0 5
 D4
-The trail leads up and enters the clouds.
+The path goes up, into the cloud.
 ~
 ~
 0 -1 12047
 D5
-The trail leads down.
+The path goes down the mountain.
 ~
 ~
 0 -1 12056
 E
-trail~
-   The mountain trail is a little muddy, due to the recent rains.
+trail path puddles puddle~
+   It's a bit muddy.  It's REAL mud.  It dries, and it gets wet, and there
+are new footprints in it every day.  You hadn't noticed how much you'd missed
+that.
+~
+E
+mirror view~
+   She's hung it so that it shows the city.  There's a girl on Nero Drive,
+with a ring.  'I'd got such a nice wedding planned for her', says the
+goddess.
 ~
 S
 #12054
 The Aqueduct~
-   You are in a massive stone structure that has been designed to channel
-water into the city of Rome.  Due to the recent drought, the water level
-is low, allowing passage without a boat.  The walls and floor are covered
-with algae and slime, producing treacherous footing conditions.  There are
-exits in all four cardinal directions.
+   You're somewhere in the aqueduct.  There's a sound of water, and there's
+another sound, and it's only your teeth.  It goes to the north, to the south,
+to the east and to the west.
 ~
 120 8 0 0 0 6
 D0
-The aqueduct continues.
+The tunnel goes on to the north.
 ~
 ~
 0 -1 12041
 D1
-The aqueduct continues.
+The tunnel goes on to the east, and it comes back from the west.
 ~
 ~
 0 -1 12054
 D2
-The aqueduct continues.
+The tunnel goes on to the south.  There's a bit of a breeze.
 ~
 ~
 0 -1 12057
 D3
-The aqueduct continues.
+The tunnel goes on to the west.
 ~
 ~
 0 -1 12048
 E
-slime algae~
-   Due to the availability of moisture and nutrients, a green, viscous slime has
-grown and covered the everything with a slippery coating.  It seems to go out of
-its way to drip on you.
+slime algae green walls~
+   Something green and slippery has grown over everything, and it drips on
+you, and it seems to be going out of its way to do it.
+~
+E
+chalk mark arrow~
+   There's a small arrow in chalk.  'SOUTH, now', it says.  'Mind the slimy
+one.  Mara.'
 ~
 S
 #12055
 The Judge's Chambers~
-   You are in a small room that is filled with legal tombs.  There is a
-small desk here, literally buried under legal documents.  There is also
-a small window overlooking the northern part of the city.
+   It's a small room, and it's full to the ceiling with books about law.
+There's a desk, under the papers.  You take that on trust.  There's a window
+here, and you can see the northern part of the city.  The door's to the west.
 ~
 120 8 0 0 0 0
 D3
-The courtroom lies in that direction.
+The courtroom.
 ~
 door~
 1 12039 12050
 E
-papers documents~
-   There are hundreds of pages of petitions, lawsuits and court orders sitting
-on the desk.  One particularly interesting case involves a nobleman, a slave and
-a roll of toilet paper.
+papers paper documents document desk case~
+   There's one about a nobleman, and a slave, and a roll of toilet paper.
+'It was MINE', says the nobleman.  'He'd have needed to ASK me for it', says
+the slave, 'and then he'd have had to know my name.'  It's the best case that
+he's ever had, and he's written out the verdict.  He's going to read it
+tomorrow.  You peep.  It says, 'She's right.'
 ~
 E
-tombs books~
-   The books are very large and filled with Roman legal precedent.
+tombs tomb books book~
+   They're the law of Rome, all of it, and they weigh as much as an ox.  'A
+sentence is over when it's over', says the page that's open.  He's underlined
+it.
 ~
 S
 #12056
 A Mountain Path~
-   You are standing on a small trail that leads through a grove of trees.
-Every thing is lush and green here and it appears to have been raining
-recently.  'This would be an ideal place for a picnic.' , you think to
-yourself.
+   It's a small path, through some trees, and it's all wet and green and new.
+You think that it'd be a very nice place for a picnic.  Somebody's had one.
+He'd had it by himself, and he'd stabbed the cheese.  The path goes up, and
+it goes down.
 ~
 120 0 0 0 0 5
 D4
-You see a small trail leading further up the mountain.
+The path goes on up the mountain.
 ~
 ~
 0 -1 12052
 D5
-You see a small trail, leading down.
+The path goes down, through the trees.
 ~
 ~
 0 -1 12059
 E
 trail path~
-   The path is a little muddy, possibly due to a recent thundershower.
+   It's muddy, since it's only just rained.  Somebody very heavy's been
+stamping up and down it.
 ~
 E
-tree trees vegetation~
-   All of the vegetation is lush, green and in full bloom.  You wish that you
-could take the time to stop and enjoy it properly.
+tree trees vegetation leaves~
+   There's a brown leaf on the ground.  You pick it up.  You haven't seen one
+of those in all of Rome.
+~
+E
+cheese picnic basket~
+   There's a note in the basket.  'He's got the best knives in the world,
+down there', it says, 'and forty people to use them, and NOTHING'S HAPPENING.
+What am I god OF?'
 ~
 S
 #12057
 The Aqueduct~
-   You are in a massive stone structure that has been designed to channel
-water into the city of Rome.  Due to a recent drought, the water level is
-low, allowing passage without a boat.  The walls and floor are covered
-with algae and slime, producing treacherous footing conditions.  A valley
-lies to the south and the other cardinal directions lead further into the
-aqueduct.
+   The water's quicker here, and there's a bit of light on it.  There's a
+valley to the south, and it's so green that it hurts.  The aqueduct goes back
+into the dark to the north, to the east and to the west.
 ~
 120 8 0 0 0 6
 D0
-The aqueduct continues.
+The tunnel goes north, into the dark.
 ~
 ~
 0 -1 12054
 D1
-The aqueduct continues.
+The tunnel goes east, into the dark.
 ~
 ~
 0 -1 12054
 D2
-You see a gorgeous valley.
+There's a green valley, and you can hear a bird.
 ~
 ~
 0 -1 12058
 D3
-The aqueduct continues....
+The tunnel goes west, into the dark.
 ~
 ~
 0 -1 12041
 E
-slime algae~
-   Due to the availability of moisture and nutrients, a green, viscous slime has
-grown and covered everything with a slippery coating.  It seems to go out of its
-way to drip on you.
+slime algae green walls~
+   Something green and slippery has grown over everything, and it drips on
+you, and it seems to be going out of its way to do it.
+~
+E
+chalk mark arrow~
+   There's one last arrow.  'OUT', it says, and it's been drawn over, and
+over, by five different hands.
 ~
 S
 #12058
 The Valley Of The Gods~
-   You stand in a tranquil valley at the base of a large mountain.  A quiet
-stream, with fruit trees growing along its banks, winds its way peacefully
-through the valley and enters a large stone structure that lies to the west.
-There are birds singing and every now and then a ripple breaks the surface
-of the stream.  You can see a path leading through the trees to the up.
+   You're in a quiet valley, at the bottom of a big mountain, and there's a
+stream with fruit trees along it.  A fish jumps.  The birds are all singing,
+and they're none of them singing the same thing.  The stream goes into the
+aqueduct, to the north.  There's a path up the mountain.
 ~
 120 0 0 0 0 4
 D0
-A small path winds its way through the trees.
+The mouth of the aqueduct.  It's dark, and it drips.
 ~
 ~
 0 -1 12057
 D4
-You see a path leading up the mountain.
+The path goes up, through the trees.
 ~
 ~
 0 -1 12059
 E
-trees fruit~
-   The fruit trees, nourished by the fertile ground at the edge of the stream
-and sustained by the brilliant sunshine, line the banks of the stream and are
-laden with fruit.
+trees tree fruit apples~
+   They're ripe, and some of them are past it, and there are some on the
+ground with wasps in them.  It's a lovely sight.
 ~
 E
 fish~
-   A variety of species swims peacefully in the cool, clear water.
+   They're all kinds, and they're in a hurry.
 ~
 E
-stream brook~
-   A stream of the clearest, cleanest water that you have ever seen winds its
-way through the valley.
+stream brook water~
+   It's as clear as air.  There's a tiny paper boat in it, going north, into
+the dark.  The gods send one down every day.  They've got a word on each.
+'HELLO?'
+~
+E
+stone hollow bundle boots~
+   There's a dry hole behind a rock here, with five blankets in it, and a
+cheese, and some money.  'Not yet', says a scrap of paper.  'SOON.'
 ~
 S
 #12059
 A Mountain Path~
-   You are standing on a path that leads up through a stand of large trees.
-Everything is green and it seems like eternal spring - this is Mother Nature
-at her finest.  It is possible to descend into a tranquil valley from here.
+   You're on a path that goes up through some very old trees, and it's spring
+here, and it's a real one, with an end to it.  You can go down from here into
+a valley.  There's a boy sitting on a root, in very good sandals, with a
+letter that he can't seem to deliver.
 ~
 120 0 0 0 0 5
 D4
-The path leads further up the mountain.
+The path goes on up the mountain.
 ~
 ~
 0 -1 12056
 D5
-The path widens out into a tranquil valley.
+The path goes down into the valley.
 ~
 ~
 0 -1 12058
 E
-trees~
-   The trees are old and tower hundreds of feet above the ground.  If you stand
-still and listen carefully, you can hear the birds singing.
+trees tree root~
+   They're hundreds of feet tall.  If you stand very still, you can hear them
+growing.  It's a slow sort of creak, and it's pleased with itself.
+~
+E
+letter address sandals boy~
+   It's from Jupiter.  'TO WHOEVER IT IS', says the envelope.  'PAST GHENNA.
+Is this YOURS?' There are stamps all over it.  He's never missed one, in
+three thousand years.  'I got as far as the end of the map', he says, 'and I
+couldn't find a door to put it under.'
 ~
 S
 #12060
 The Holding Cells~
-   You are standing in the holding cell area, just off of the cortroom.  Those
-who are recently convicted of serious crimes are brought here, pending torture
-and execution.  The courtroom lies to the north and another exit goes east.
+   These are the holding cells, for people who've been found guilty of
+something big.  There's a board on the wall that says 'TO BE EXECUTED', and a
+list.  They're very cheerful, for that.  The courtroom's to the north, and
+there's another door to the east.
 ~
 120 8 0 0 0 0
 D0
-The courtroom lies to the north.
+The courtroom.
 ~
 ~
 0 -1 12050
 D1
+There's a smell of hot iron, and of toast.
 ~
 ~
 0 -1 12061
 E
-cells cell~
-   You can see small and very cramped cells which are filthy.  You shiver and
-vow to never do anything that would cause you to become a resident.
+cells cell prisoners prisoner~
+   They're small, and they're filthy, and there's a party in the third one.
+'It's AT DAWN!' shouts a man with no teeth.  'It's been at dawn for two
+YEARS! Long live Caesar!'  You hadn't thought of that.  There's always
+somebody that it's good for.
+~
+E
+board list~
+   'Marcus.  The other Marcus.  Fat Quintus.  All TOMORROW, 6 A.M.' Fat
+Quintus is painting his ceiling.
 ~
 S
 #12061
 The Torture Chamber~
-   You are standing in a very small room in which there are many tools
-designed specifically for inflicting pain and suffering.  Some of them
-are familiar, such as the rack and the iron maidens.  Others, you have
-never seen before and they make you wonder about the kind of sadistic
-mind that dreamt them up.  The only exit is to the west.
+   It's a small room, and it's full of iron things with handles, and you
+don't want to know what turns what.  It's all very clean.  There's a rack
+here, and there are some towels drying on it.  The iron maiden's got a coat
+in it.  The only way out is to the west.
 ~
 120 8 0 0 0 0
 D3
-The holding cells lie in that direction.
+The holding cells.  They're singing again.
 ~
 ~
 0 -1 12060
+E
+rack towels iron maiden maidens coat tools handles~
+   There hasn't been anything to do.  He oils them on Mondays, when it was a
+Monday.  He's found out that the thumbscrews are good for walnuts.
+~
+E
+toast fire~
+   He's got a bit of bread on the end of a branding iron.  It says 'III' on
+it, when it's done.
+~
 S
 #12062
 The Roman Bakery~
-   You are standing in the bakery of Rome and your mouth waters at the
-delicious aromas wafting from the kitchen.  The only exit is to the east.
+   It's the bakery, and the smell gets hold of you by the nose, and leads you
+in.  There's a tray of new loaves on the counter.  The oven's never been let
+go out.  The street's to the east.
 ~
 120 8 0 0 0 0
 D1
+Nero Drive.
 ~
 ~
 0 -1 12030
+E
+loaves loaf tray bread counter~
+   They're still hot.  He's a proud man, and it's good bread.  Then you see
+his arm.  There's a date burned on it, from the oven door, and it's the
+fourteenth.  'I'd like to burn the other one', he says, 'for a change.'
+~
+E
+cake wedding~
+   There's a cake at the back, under a cloth, with two small people on the
+top.  'FOR TOMORROW', it says.
+~
 S
 #12063
 The General Store~
-   You are standing in the only general store of Rome.  The walls and shelves
-are covered with all of the various items required by Roman citizens and
-stalwart adventurers.  Clay Avenue lies to the south.
+   This is the only general store in Rome, and there are shelves up to the
+roof.  You can get a torch here, or a bag, or a box to put the bag in.
+There's a calendar on the wall.  The street's to the south.
 ~
 120 8 0 0 0 0
 D2
-Clay Avenue lies in that direction.
+Clay Avenue.
 ~
 ~
 0 -1 12046
+E
+shelves shelf~
+   There's a bit of everything.  The dust's been told where to sit.
+~
+E
+calendar wall~
+   It's the kind where you tear off a day each morning.  It says '14'.
+There's a bin under it, full to the top with little squares of paper, and
+they all say '14'.
+~
 S
 #12064
 Before Rome~
-   You travel upon an East-West road wide enough for 30 men to march
-abreast.  It is packed hard through heavy use.  To the west stands the
-Gates of Rome inviting you to enter and partake of all the glory and
-splendor that is Rome.
+   The road's so wide here that thirty men could march along it side by side,
+and they'd done that, and you can see the thirty grooves.  The gate of Rome's
+to the west, and it's every bit as big as they'd told you.  The road goes to
+the east.
 ~
 120 8 0 0 0 1
 D1
+The clay road goes on to the east.
 ~
 ~
 0 -1 12065
 D3
+The east gate of Rome.
 ~
 gate~
 1 -1 12051
+E
+grooves groove road~
+   They're all from boots, and they all go out.  They're waiting for the ones
+that go in.
+~
+E
+sign gate notice~
+   'WELCOME TO ROME', it says.  'THE ETERNAL CITY.' It used to be a figure of
+speech.
+~
 S
 #12065
 Clay Road~
-   You travel upon an East-West road wide enough for 30 men to march
-abreast.  It is packed hard through heavy use.  To the west, your eyes
-catch the splendors of a mighty city.
+   You're on the clay road, and it goes to the east and to the west.  In the
+west there's a city, on seven hills, and it's white, and it's gold, and
+there's a pale light in one window of it, near the top.
 ~
 120 8 0 0 0 1
 D1
+The clay road goes on to the east.
 ~
 ~
 0 -1 12066
 D3
+The clay road goes on to the west, to Rome.
 ~
 ~
 0 -1 12064
+E
+city rome light window hills~
+   You look at it for a while.  The smoke's going up from the chimneys, and
+it doesn't get to the top.
+~
 S
 #12066
 Clay Road~
-   You travel upon an East-West road wide enough for 30 men to march
-abreast.  An old path, almost hidden by the trees, leads north.
+   You're on the clay road, and it goes to the east and to the west.  An old
+path goes off to the north, and the trees have nearly closed up over it.
 ~
 120 8 0 0 0 1
 D0
-An old path leads into a dense forest.
+An old path goes north, into the trees.
 ~
 ~
 0 -1 25000
 D1
+The clay road goes on to the east.
 ~
 ~
 0 -1 12067
 D3
+The clay road goes on to the west.
 ~
 ~
 0 -1 12065
+E
+path trees~
+   Somebody'd had a picnic here once, a legion, by the look of it.  There are
+nine hundred olive stones, in rows.
+~
 S
 #12067
 The End Of The Clay Road~
-   The mighty clay road turns into lesser, but still well traveled roads
-here.  You feel a surge run through your body as you look East into the
-lands that Rome turned into its mighty empire.
+   The clay road stops here, and there's a much smaller one, and it goes on
+to the east, into the lands that used to be somebody else's.  You feel a bit
+taller.  It's the kind of road that does that.  Rome's to the west.
 ~
 120 8 0 0 0 1
 D1
-A dirt trail leads towards the desert to the east.
+A small dirt trail goes on to the east.
 ~
 ~
 0 -1 12068
 D3
-The mighty clay road leads off in this direction.
+The great clay road goes west, to Rome.
 ~
 ~
 0 -1 12066
+E
+stone milestone marker road~
+   There's a big stone here.  'ALL ROADS LEAD TO ROME', it says.  On the back
+it says, 'They lead away from it, too.  It's the SAME road.'  It's in small
+letters, and it's been done with a dagger.
+~
 S
 #12068
 A Small Dirt Trail~
-   This small dirt path seems to be a joint between a large clay road
-located a short distance to the west and the expanse of sand which opens
-up before you to the east.  The clay road appears to lead through the
-foothills towards the snowcapped mountain chain to the west.  Perhaps
-there is a city or settlement in that direction.
-   You cannot see any breaks in the horizon of the sand which fills your
-vision as you look to the east, it seems to stretch forever.
+   It's only a small trail, and it's trying to get from a big clay road, to
+the west, to an enormous desert, to the east.  It's rather out of its depth.
+There's sand in your boots already.
 ~
 120 4 0 0 0 1
 D1
-The expanse of the Great Eastern Desert opens up before you.
+There's sand to the east, and it seems to go on for ever.
 ~
 ~
 0 -1 5028
 D3
-A large clay road begins a short distance to the west.
+The end of the great clay road is to the west.
 ~
 ~
 0 -1 12067
+E
+sand desert trail~
+   The desert's moving, a grain at a time.  It'd got as far as that stone,
+last year.  This year it's got as far as this one.  It'll be in Rome in about
+nine thousand years.  The Sphinx says that he can wait.
+~
 S
 $~

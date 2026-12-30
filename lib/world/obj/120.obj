@@ -6,6 +6,11 @@ There is a pewter ring lying here.~
 11 fg 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 5 150 25 0
+E
+ring pewter~
+   It's pewter, and it's plain.  'To my good friend Caesar', it says on the
+inside.  There's another one just the same, for his good friend Brutus.
+~
 A
 13 10
 A
@@ -18,6 +23,11 @@ There is a bronze belt on the ground here.~
 9 f 0 0 0 al 0 0 0 0 0 0 0
 4 0 0 0
 5 1000 50 0
+E
+belt bronze~
+   It's bronze, and it's for holding in a nobleman.  There's a small pocket
+at the back, about as long as a knife.
+~
 A
 1 -2
 A
@@ -30,6 +40,11 @@ A Roman combat helmet has been left here.~
 9 a 0 0 0 ae 0 0 0 0 0 0 0
 8 0 0 0
 25 120 80 0
+E
+helmet roman combat~
+   It's got a brush on the top, and it's got a dent on the side for each time
+that it's worked.
+~
 A
 2 -2
 A
@@ -42,14 +57,24 @@ A coach's whistle has been left here.~
 8 h 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 1 1000 200 0
+E
+whistle coach~
+   It's a whistle, and it's very loud, and the pea's worn down to nothing.
+It goes, 'HFFFF.'
+~
 #12004
 stethoscope object~
 a stethoscope~
-There is an odd object laying on the ground here.~
+An odd object is lying on the ground here.~
 ~
 11 i 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 1 150 20 0
+E
+stethoscope object~
+   You put one end in your ears, and the other end on a person, and there's
+somebody in there, knocking to be let out.
+~
 A
 18 4
 A
@@ -62,6 +87,10 @@ A woman's hairpin is lying here.~
 11 i 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
 1 300 50 0
+E
+hairpin~
+   It's her best one.  There's a bit of rosemary caught in it.
+~
 A
 1 -1
 A
@@ -74,6 +103,11 @@ A delicious looking apple has been left here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 4 0 0 0
 1 5 5 0
+E
+apple~
+   It's red, and it's round, and there's one bite out of it, and then you
+look again, and there isn't.
+~
 #12007
 orange~
 an orange~
@@ -82,6 +116,11 @@ A sun-ripened orange has been left here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 6 0 0 0
 1 6 6 0
+E
+orange~
+   It's been in the sun, and it's warm all the way through.  It's a very nice
+orange.  Everybody in the street's had it.
+~
 #12008
 sandals leather~
 a pair of leather sandals~
@@ -90,6 +129,11 @@ A pair of leather sandals has been dropped here.~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
 2 250 41 0
+E
+sandals leather~
+   They're good, plain leather.  They've walked from one end of Nero Drive to
+the other, and back, and it's worn them down to about the fourteenth.
+~
 #12010
 hotdog frank dog~
 a hotdog~
@@ -98,6 +142,12 @@ A hotdog loaded with chili and onions has been left here.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 8 0 0 0
 1 11 11 0
+E
+hotdog frank dog~
+   There's chili on it, and there are onions, and it's best not to ask what's
+under them.  It's a very old jest that it's got a dog in it.  It WAS a very
+old dog.
+~
 #12011
 bracelet silver gold~
 a silver and gold bracelet~
@@ -106,6 +156,11 @@ A bracelet, made from silver and gold, has been carelessly left here.~
 11 bh 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
 14 1000 800 0
+E
+bracelet silver gold~
+   It's silver, and it's gold, and they've been plaited.  It was going to be
+for his wife, if he'd won.  He's thinking that he'll give it to her anyway.
+~
 A
 12 25
 A
@@ -118,6 +173,11 @@ A sapphire ring has been left here.~
 11 0 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
 20 350 55 0
+E
+ring sapphire~
+   It's a good, dark blue.  He turns it when he's thinking.  It's turned very
+easily for a while now.
+~
 A
 18 2
 A
@@ -130,6 +190,11 @@ A beautiful jade pendant has been left here.~
 11 0 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 30 165 60 0
+E
+pendant jade~
+   It's green, and it's cool, and it's a present from China, for the Emperor.
+It's been waiting for an appointment.
+~
 A
 3 1
 A
@@ -142,6 +207,11 @@ Froboz' robe has been dropped here.~
 11 0 0 0 0 ak 0 0 0 0 0 0 0
 0 0 0 0
 5 150 25 0
+E
+robe froboz~
+   It's covered in stars, and in small burns.  'HAND WASH ONLY', says the
+label.  'STAND BACK.'
+~
 A
 17 -6
 A
@@ -154,6 +224,11 @@ A nasty looking tempered sword is lying here.~
 5 bmn 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
 16 150 50 0
+E
+sword tempered~
+   It's been put in the fire, and hit, and put in the fire again, and it's
+come out in a bad mood.
+~
 A
 18 -2
 #12016
@@ -164,6 +239,10 @@ A very bloody, but quenched, sword has been left here.~
 5 fmn 0 0 0 ano 0 0 0 0 0 0 0
 1 3 6 3
 14 100 40 0
+E
+sword quenched~
+   It's still got a bit of a hiss in it, from the bucket.
+~
 #12017
 bracers moorish~
 a pair of Moorish bracers~
@@ -172,6 +251,12 @@ A pair of Moorish bracers has been dropped here.~
 9 a 0 0 0 ai 0 0 0 0 0 0 0
 8 0 0 0
 15 250 100 0
+E
+bracers moorish~
+   They came from the south, from a man with a harp.  There's a line of
+poetry on each arm, and it's the same line, and it's about how nothing lasts.
+Caesar's never had it read to him.
+~
 A
 2 -2
 A
@@ -184,6 +269,11 @@ A piece of military combat plate has been left here.~
 9 a 0 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 50 500 95 0
+E
+plate breast roman combat~
+   It's a breast plate, and it's got somebody else's muscles on it.  It's
+very good for you.
+~
 A
 2 1
 A
@@ -191,11 +281,16 @@ A
 #12019
 boots combat~
 a pair of Roman combat boots~
-A pair of combat boots have been left here.~
+A pair of combat boots has been left here.~
 ~
 9 a 0 0 0 ag 0 0 0 0 0 0 0
 8 0 0 0
 45 875 90 0
+E
+boots combat~
+   They've marched to Gaul, and to Egypt, and to the ends of the earth, and
+they'd like to sit down.
+~
 A
 1 2
 A
@@ -208,6 +303,12 @@ Jupiter's Thunderbolt has been left here.~
 5 bgkmn 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 6
 22 1000 250 0
+E
+thunderbolt jupiter~
+   It's all white, and it hums, and it makes your hair stand up.  You've got
+to throw it as if you'd meant it.  He'd had it in his hand on the fourteenth.
+He'd put it down again.
+~
 A
 18 3
 A
@@ -220,6 +321,11 @@ Mars' red loincloth is resting here.~
 9 bk 0 0 0 al 0 0 0 0 0 0 0
 10 0 0 0
 30 1000 200 0
+E
+loincloth red mars~
+   It's red, and it's VERY small, and it's all that he ever goes to war in.
+He says that it saves time.
+~
 A
 1 2
 A
@@ -232,6 +338,11 @@ Someone has left the crystal necklace of knowledge here.~
 11 b 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 35 500 120 0
+E
+necklace crystal venus~
+   It's crystal, and it's as clear as an answer.  When you put it on, you
+know a little more, and you wish that you'd asked nicely.
+~
 A
 3 3
 A
@@ -244,6 +355,11 @@ Mercury's winged sandals have been left here.~
 9 al 0 0 0 ag 0 0 0 0 0 0 0
 8 0 0 0
 14 750 130 0
+E
+sandals winged mercury~
+   There are small, white wings on the heels, and they flap when you say,
+'Letter!'
+~
 A
 2 2
 A
@@ -256,6 +372,11 @@ A scroll has been carelessly left here.~
 2 fp 0 0 0 ao 0 0 0 0 0 0 0
 20 4 15 1
 2 500 200 0
+E
+scroll dark gray~
+   It's dark gray, and it's sealed with his own ring.  It's what he's keeping
+for the morning, just in case.
+~
 #12025
 scroll ornate~
 an ornate scroll~
@@ -264,6 +385,11 @@ An ornate scroll has been left here.~
 2 p 0 0 0 ao 0 0 0 0 0 0 0
 18 10 10 16
 2 700 300 0
+E
+scroll ornate~
+   There's a gold edge, and it's got a good deal of curly writing on it.
+Down at the bottom it says, 'By Froboz.  Not responsible.'
+~
 #12026
 scroll plain~
 a plain scroll~
@@ -272,6 +398,10 @@ A plain scroll is lying on the ground.~
 2 p 0 0 0 ao 0 0 0 0 0 0 0
 15 7 15 1
 2 800 220 0
+E
+scroll plain~
+   It's plain.  That's the kind that you've got to watch.
+~
 #12027
 bag herbs~
 a bag of herbs~
@@ -280,6 +410,11 @@ There is a small, sweet-smelling bag here on the ground.~
 3 b 0 0 0 ao 0 0 0 0 0 0 0
 30 4 4 43
 5 150 20 0
+E
+bag herbs~
+   It smells of a hillside, after the rain.  She'd picked them just as they
+were going over.
+~
 #12028
 staff kodarta~
 a Kodarta staff~
@@ -288,6 +423,11 @@ A Kodarta staff has been carelessly left here.~
 4 0 0 0 0 ao 0 0 0 0 0 0 0
 17 3 3 15
 6 350 40 0
+E
+staff kodarta~
+   It's worn smooth in the middle, where the healer holds it when he's
+nervous.
+~
 #12029
 wand prototype~
 a prototype wand~
@@ -296,6 +436,11 @@ There is a prototype of a new magical wand lying here.~
 3 fhj 0 0 0 ao 0 0 0 0 0 0 0
 30 4 3 26
 26 200 130 0
+E
+wand prototype~
+   It's the first one that he's made.  'PROTOTYPE', it says.  'Point the
+OTHER end.'
+~
 A
 18 -3
 A
@@ -308,6 +453,11 @@ There is a flask, containing a blaze orange potion, resting here.~
 10 0 0 0 0 a 0 0 0 0 0 0 0
 9 4 17 33
 8 1000 100 0
+E
+flask potion blaze orange~
+   It's a blaze of orange, and it's warm, and you'd better not shake it.
+There's a small picture of a man with no eyebrows.
+~
 #12031
 mace executioner~
 an executioner's mace~
@@ -316,6 +466,11 @@ An executioner's mace is lying here.~
 5 hmo 0 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 13 300 18 0
+E
+mace executioner~
+   It's a heavy, ugly thing, and it's got flour on it.  He's been using it on
+the walnuts.
+~
 A
 2 -2
 A
@@ -328,6 +483,11 @@ A frosty mug has been left on the ground here.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 3 3 1 0
 3 10 5 0
+E
+mug beer~
+   It's cold, and there's a frost on it, and it's three quarters froth.
+'IT'LL COST YOU', says the side.
+~
 #12033
 key rusted~
 a rusted key~
@@ -336,6 +496,11 @@ There is a rusted key here.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 12033 0 0 0
 1 1 0 0
+E
+key rusted~
+   It's all rust.  It's for a trapdoor, and nobody's ever thought that it was
+worth a new one.
+~
 #12034
 key double~
 a double sided key~
@@ -344,6 +509,10 @@ A double sided key has been left here.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 10 1 0 0
+E
+key double~
+   It's got a side for each way that you might want to run.
+~
 #12035
 key diamond~
 a diamond studded key~
@@ -352,6 +521,11 @@ A diamond studded key is sitting on the ground.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 30 1 0 0
+E
+key diamond~
+   It's got so many diamonds on it that it hardly fits in the lock.  It's for
+Caesar's own door.  There are forty copies.
+~
 #12036
 key pearl~
 a key with a pearl handle~
@@ -360,6 +534,11 @@ A key with a pearl handle is sitting on the ground.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 10 1 0 0
+E
+key pearl~
+   It's got a pearl handle, and it's for the bronze door.  There's a nick in
+the pearl.  Somebody's been biting it.
+~
 #12037
 key aquamarine~
 an aquamarine key~
@@ -368,6 +547,12 @@ There is an aquamarine colored key here.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 10 1 0 0
+E
+key aquamarine~
+   It's a pretty sort of blue-green.  It fits both sides of the door between
+the Senate and the common men.  It'd only ever worked from the Senate's side.
+They'd said that they hadn't noticed.
+~
 #12038
 key opal~
 an opal key~
@@ -376,6 +561,10 @@ An opal key has been left here.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 20 1 0 0
+E
+key opal~
+   It goes from blue to pink, and back, when there's a bang.
+~
 #12039
 key steel~
 a steel key~
@@ -384,4 +573,9 @@ A steel key is lying on the ground.~
 18 c 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 1 0 0
+E
+key steel~
+   It's for the judge's own room, and it's plain steel, and it's never been
+lent to anybody.
+~
 $~
