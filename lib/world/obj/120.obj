@@ -29,8 +29,6 @@ belt bronze~
 at the back, about as long as a knife.
 ~
 A
-1 -2
-A
 18 1
 #12002
 helmet roman combat~
@@ -45,10 +43,6 @@ helmet roman combat~
    It's got a brush on the top, and it's got a dent on the side for each time
 that it's worked.
 ~
-A
-2 -2
-A
-18 1
 #12003
 whistle coach~
 a coach's whistle~
@@ -92,8 +86,6 @@ hairpin~
    It's her best one.  There's a bit of rosemary caught in it.
 ~
 A
-1 -1
-A
 3 1
 #12006
 apple~
@@ -127,7 +119,7 @@ a pair of leather sandals~
 A pair of leather sandals has been dropped here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
-2 0 0 0
+5 0 0 0
 2 250 41 6 0
 E
 sandals leather~
@@ -153,7 +145,7 @@ bracelet silver gold~
 a silver and gold bracelet~
 A bracelet, made from silver and gold, has been carelessly left here.~
 ~
-11 bh 0 0 0 am 0 0 0 0 0 0 0
+11 b 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
 14 1000 800 11 0
 E
@@ -162,9 +154,7 @@ bracelet silver gold~
 for his wife, if he'd won.  He's thinking that he'll give it to her anyway.
 ~
 A
-12 25
-A
-19 -3
+12 10
 #12012
 ring sapphire~
 a sapphire ring~
@@ -198,7 +188,7 @@ It's been waiting for an appointment.
 A
 3 1
 A
-4 2
+4 1
 #12014
 robe froboz~
 Froboz' robe~
@@ -257,8 +247,6 @@ bracers moorish~
 poetry on each arm, and it's the same line, and it's about how nothing lasts.
 Caesar's never had it read to him.
 ~
-A
-2 -2
 A
 19 2
 #12018
@@ -327,9 +315,9 @@ loincloth red mars~
 He says that it saves time.
 ~
 A
-1 2
+1 1
 A
-2 2
+2 1
 #12022
 necklace crystal venus~
 a crystal necklace~
@@ -344,9 +332,9 @@ necklace crystal venus~
 know a little more, and you wish that you'd asked nicely.
 ~
 A
-3 3
+3 2
 A
-4 2
+4 1
 #12023
 sandals winged mercury~
 a pair of winged sandals~
@@ -361,9 +349,9 @@ sandals winged mercury~
 'Letter!'
 ~
 A
-2 2
+2 1
 A
-14 50
+14 25
 #12024
 scroll dark gray~
 a dark gray scroll~
@@ -433,7 +421,7 @@ wand prototype~
 a prototype wand~
 There is a prototype of a new magical wand lying here.~
 ~
-3 fhj 0 0 0 ao 0 0 0 0 0 0 0
+3 fj 0 0 0 ao 0 0 0 0 0 0 0
 30 4 3 26
 26 200 130 23 0
 E
@@ -442,9 +430,7 @@ wand prototype~
 OTHER end.'
 ~
 A
-18 -3
-A
-24 2
+24 -2
 #12030
 flask potion blaze orange~
 a flask~
@@ -463,18 +449,14 @@ mace executioner~
 an executioner's mace~
 An executioner's mace is lying here.~
 ~
-5 hmo 0 0 0 an 0 0 0 0 0 0 0
-0 1 8 7
+5 mo 0 0 0 an 0 0 0 0 0 0 0
+0 2 8 7
 13 300 18 20 0
 E
 mace executioner~
    It's a heavy, ugly thing, and it's got flour on it.  He's been using it on
 the walnuts.
 ~
-A
-2 -2
-A
-1 -2
 #12032
 mug beer~
 a mug~
