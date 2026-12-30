@@ -5,12 +5,14 @@ You are in an unfinished room.
 50 0 0 0 0 0
 S
 #5001
-A Long Tunnel~
-   You encounter some rapids as you enter this tunnel cut out of
-the mountains by the river.
+A Long Tunnel, By The Bars~
+   The river shoots into the mountain here with a roar, and you hold on to
+whatever you've got.  The tunnel leads on to the east.  To the west some bars
+stand in the water, and behind them it's another city.
 ~
 50 9 0 0 0 7
 D1
+You see the tunnel.
 ~
 ~
 0 -1 5002
@@ -20,131 +22,209 @@ difficult.
 ~
 ~
 0 -1 3205
+E
+bars~
+   They're rusty, and thick.  A paper boat has got stuck in them, all the way
+from here.  It wants to go to Midgaard.  You blow, and it's through.
+~
 S
 #5002
-A Long Tunnel~
-   The tunnel branches off north.
+A Long Tunnel, In The Slow Water~
+   The water slows down here, and lets you look around, but there's nothing
+to see.  The tunnel goes on to the east and west, and another one branches
+off to the north.
 ~
 50 9 0 0 0 7
 D0
+You see the cave-in.
 ~
 ~
 0 -1 5008
 D1
+You see a long tunnel.
 ~
 ~
 0 -1 5003
 D3
+You see a long tunnel.
 ~
 ~
 0 -1 5001
+E
+water~
+   It's black, and it's got a skin on it, like cocoa.
+~
 S
 #5003
-A Long Tunnel~
-   The tunnel branches off south.
+A Long Tunnel, Under The Low Roof~
+   The roof comes down so low here that you've got to lie on your back.  The
+tunnel leads east and west, and there's an opening to the south with a funny
+smell.
 ~
 50 9 0 0 0 7
 D1
+You see the place where the rivers meet.
 ~
 ~
 0 -1 5004
 D2
+You see a narrow crawlway.  It smells of old bread.
 ~
 ~
 0 -1 5017
 D3
+You see a long tunnel.
 ~
 ~
 0 -1 5002
+E
+roof~
+   People have written on it, lying down.  'HELLO.' 'HELLO.' 'WHY ARE WE
+WHISPERING?'
+~
 S
 #5004
-A Tunnel Intersection~
-   The tunnel branches off to the north and south.
+Where The Rivers Meet~
+   Four tunnels meet here in the dark, and so do two rivers.  Small paper
+boats come floating down from the north, each with a light in it.  They lead
+you away to the east.  The other tunnels go south and west.
 ~
 50 9 0 0 0 7
 D0
+You see a bit of daylight, and a river with small lights on it.
 ~
 ~
 0 -1 5643
 D1
+You see an underground lake.
 ~
 ~
 0 -1 5005
 D2
+You see a large cavern.
 ~
 ~
 0 -1 5018
 D3
+You see a long tunnel.
 ~
 ~
 0 -1 5003
+E
+boats boat lights candle light~
+   You lift one out.  It has been folded out of an invitation.  There's a
+name inside, and below it: 'We're all right.  We hope you are.'  You put it
+back quickly, before it can go out.
+~
+E
+sign~
+   'NORTH: the river, and NEW THALOS. EAST: the lake, and the desert.'  It's
+scratched into the rock, low down, for people in boats.
+~
 S
 #5005
 An Underground Lake~
-   You are floating on a jet-black underground lake fed by dripping
-water and lime from above.  The tunnel continues to the east and the
-river leads back west.  Leading upwards to the northwest is a roughly
-hewn hallway.
+   You're floating on a big underground lake, as black as ink.  Water drips
+on it from the roof, one drop at a time.  Hundreds of little paper boats have
+come to rest here, and their lights shine back at you from below.  Tunnels
+lead north, east and west, and a path goes up from the shore to the south.
 ~
 50 9 0 0 0 7
 D0
+You see a dark river.
 ~
 ~
 0 -1 5671
 D1
+You see a long, narrow tunnel.
 ~
 ~
 0 -1 5006
 D2
+You see a path that slopes up from the water.
 ~
 ~
 0 -1 5023
 D3
+You see the place where the rivers meet.
 ~
 ~
 0 -1 5004
+E
+boats boat lights candle light~
+   They come down the river from the mountains, and they can't get any
+further.  The desert's right overhead, and the old city's on the other side
+of it.  They wait here.  None of them has ever burned down.  You can't decide
+if that's lovely or awful.
+~
+E
+drops drop water lake~
+   You wait for the next one.  It hangs there, and hangs there.  You could
+swear that it's looking at you.
+~
 S
 #5006
 A Long Narrow Tunnel~
-   The tunnel rises sharply to the east.  Another narrow tunnel
-leads away to the north.
+   The tunnel climbs steeply to the east, and the walls come so close that
+only one person fits in here at a time.  Another tunnel leads north, and the
+lake is to the west.
 ~
 50 265 0 0 0 5
 D0
+You see a damp hallway.
 ~
 ~
 0 -1 5016
 D1
+You see a wide tunnel.
 ~
 ~
 0 -1 5007
 D3
+You see an underground lake.
 ~
 ~
 0 -1 5005
+E
+walls wall~
+   Hands have worn them smooth, at about the height of a child on someone's
+back.
+~
 S
 #5007
 A Wide Tunnel~
-   The tunnel continues east and west.  To the east the tunnel dives
-down into a bright light.  A small passage way opens to the north.
+   There's a bright light at the end of the tunnel to the east, and warm air,
+and you get sand in your mouth.  The tunnel goes back down to the west.
 ~
 50 9 0 0 0 5
 D1
+You see a very bright light.  The tunnel drops away in front of it.
 ~
 ~
 0 -1 5026
 D3
+You see a long narrow tunnel.
 ~
 ~
 0 -1 5006
+E
+light sand~
+   It's daylight.  It's a good drop down, though.  You'd have to roll, and
+you wouldn't get back up.
+~
+E
+sign~
+   'EAST: the desert.  It's a ONE-WAY hole.'
+~
 S
 #5008
 The Cave-In~
-   You stand at the edge of a large pile of rubble created from the last
-rockslide.
+   A part of the roof came down here, and made a slope out of itself.  You
+could slide down it.  The river is to the south.
 ~
 50 9 0 0 0 5
 D2
+You see a long tunnel.
 ~
 ~
 0 -1 5002
@@ -153,422 +233,640 @@ You can easily slide down the rocks without getting hurt.
 ~
 ~
 0 -1 5009
+E
+rubble rocks slope~
+   Somebody has worn a groove into the middle of it.  There's a tray at the
+top.  'PLEASE RETURN', it says.
+~
 S
 #5009
 At The Foot Of The Rubble~
-   You are at the bottom of a large pile of rubble.  A tunnel branches
-off to the north and east.
+   You're at the bottom of a big slope of rubble, and you've got gravel in
+your shoes.  Tunnels lead off to the north and east.  You could climb back up
+over the rocks.
 ~
 50 9 0 0 0 5
 D0
+You see a cave entrance.
 ~
 ~
 0 -1 5010
 D1
+You see a narrow bend.
 ~
 ~
 0 -1 5012
 D4
+You see the cave-in.
 ~
 ~
 0 -1 5008
+E
+gravel rocks rubble~
+   You look at it more closely.  Some of it's teeth.
+~
 S
 #5010
 A Cave Entrance~
-   You stand in the middle of a large and beautiful cave.  A path leads
-deeper into the darkness.
+   This is the way into a huge and beautiful cave.  White stone hangs from
+the roof in curtains, and it all goes on without a sound.  The path goes down
+into the dark, and the rubble is to the south.
 ~
 50 9 0 0 0 5
 D2
+You see the foot of the rubble.
 ~
 ~
 0 -1 5009
 D5
-You look down into the cave.  Bones are strewn about everywhere.
+You see a giant cave.
 ~
 ~
 0 -1 5011
+E
+sign~
+   'DOWN: the bone dragon, level 24. BELOW THAT: the WEBBED CITY. They don't
+like visitors.  Well, they do.  That's the trouble.'
+~
+E
+curtains stone roof~
+   You tap one of them, and it rings, and far below you something turns over
+in its sleep.
+~
 S
 #5011
 A Giant Cave~
-   This cavern overwhelms you.  The walls and ceiling seem miles away.
-Bones of previous adventurers lie strewn on the cavern floor.  There is
-a passage that spirals downwards in the northeast corner of the cavern.
+   You can't see the walls of this cave, or the roof, and you've stopped
+looking, because of what's on the floor.  There are bones everywhere.  The
+biggest ones are lying in the shape of a dragon.  A passage winds down in the
+corner, and the way out is up.
 ~
 50 9 0 0 0 5
 D4
+You see a cave entrance.
 ~
 ~
 0 -1 5010
 D5
-The passageway spirals down into the gloom.
+You see the gloom.
 ~
 ~
 0 -1 5100
+E
+bones bone~
+   The small ones belong to people who had come to see the big ones.
+~
+E
+dragon skeleton~
+   It had lived for nine hundred years, and it had had enough, and it lay
+down here to die, and it did.  That was the week before the light came.  It
+had one week of peace.  Then something said, 'Get up.'
+~
+E
+passage sign lamp~
+   A white lamp hangs at the top of the passage, wrapped in cobwebs.  There's
+a stamp on it: a shut eye.
+~
 S
 #5012
 A Narrow Bend~
-   The tunnel turns to the south and west.
+   The tunnel makes a tight bend here, between the south and the west.
+Somebody has cut it with a pick, a very neat one.
 ~
 50 9 0 0 0 5
 D2
+You see a large cave.
 ~
 ~
 0 -1 5013
 D3
+You see the foot of the rubble.
 ~
 ~
 0 -1 5009
+E
+bend pick wall~
+   You find a line of marks in fives.  It's somebody's working days.  There's
+never a gap.
+~
 S
 #5013
 A Large Cave~
-   You are standing in a large cave.  Many furs are spread out on the floor.
+   Furs lie all over the floor of this cave, and there's a pot, and a row of
+small boots.  The dark dwarves sleep here, when there's time.  The tunnels
+lead north and east.
 ~
 50 9 0 0 0 5
 D0
+You see a narrow bend.
 ~
 ~
 0 -1 5012
 D1
+You see a damp hallway.
 ~
 ~
 0 -1 5014
+E
+furs boots pot~
+   There are three pairs, one a good deal smaller than the others.  Somebody
+has put a hot stone into each.
+~
 S
 #5014
-A Damp Hallway~
-   The walls here are extremely damp, as well as the floor.
+A Damp Hallway, By The Picks~
+   Water runs down the walls of this tunnel, and you can hear picks.  The
+tunnel leads east and west.
 ~
 50 9 0 0 0 5
 D1
-You hear drops of water.
+You see an underground pool.
 ~
 ~
 0 -1 5015
 D3
+You see a large cave.
 ~
 ~
 0 -1 5013
+E
+walls picks water~
+   They're digging for silver.  They've found it.  They've found all of it,
+really.  Now they put it back at night, so that there's something to do.
+~
 S
 #5015
 An Underground Pool~
-   You are wading in a knee deep pool of lime-water.
+   You're standing up to your knees in a pool, and it's as white as milk.
+The tunnel leads east and west.
 ~
 50 9 0 0 0 6
 D1
+You see a damp hallway.
 ~
 ~
 0 -1 5016
 D3
+You see a damp hallway.
 ~
 ~
 0 -1 5014
+E
+pool milk water~
+   It's the lime.  If you left your hat in it for a year, it'd turn to stone.
+There's a row of stone hats on the shelf.
+~
 S
 #5016
-A Damp Hallway~
-   The walls of the tunnel are extremely damp here.  The tunnel
-leads sharply upwards to the south as it starts to get narrow.
+A Damp Hallway, On The Slope~
+   The damp comes off the walls here, and the tunnel starts to climb.  It
+leads up to the south, and back down to the west, to the sound of dripping.
 ~
 50 9 0 0 0 5
 D2
+You see a long narrow tunnel.
 ~
 ~
 0 -1 5006
 D3
-You hear drops of water.
+You see an underground pool.
 ~
 ~
 0 -1 5015
+E
+walls sound damp~
+   Drip.  Drip.  You find that you're walking in time to it.  You try to
+stop, and that's when you notice how tired you are.
+~
 S
 #5017
 A Narrow Crawlway~
-   This crawlway is just big enough for a human to crawl through or a
-halfling to walk through.
+   You've got to go on hands and knees here.  A halfling could walk, and
+would say so.  The crawlway leads north and east, and a smell of mushrooms
+comes from the south.
 ~
 50 9 0 0 0 5
 D0
+You see a long tunnel.
 ~
 ~
 0 -1 5003
 D1
+You see a large cavern.
 ~
 ~
 0 -1 5018
 D2
-You smell the fragrant odor of fungus.
+You see a fungus patch.
 ~
 ~
 0 -1 5019
+E
+crawlway floor~
+   Somebody has laid a strip of moss, just as wide as your knees.  That's
+kind.  You wonder who has knees like that down here.
+~
 S
 #5018
 A Large Cavern~
-   You have entered a very large cavern.  The rock formations would amaze
-almost any dwarf.
+   This cavern would make a dwarf cry.  The rock has made towers here, and
+flowers, and something very like a cow.  The river is to the north, and the
+crawlway is to the west.
 ~
 50 9 0 0 0 5
 D0
+You see the place where the rivers meet.
 ~
 ~
 0 -1 5004
 D3
+You see a narrow crawlway.
 ~
 ~
 0 -1 5017
+E
+rock cow towers flowers~
+   A plate is fixed below it.  'It's a COW,' it says.  'We've all agreed.'
+~
 S
 #5019
 A Fungus Patch~
-   As you walk through the fungus patch, you are shot at by many millions of
-spores.  You can hardly breathe.
+   You walk into a crowd of mushrooms, and every one of them puffs at you.
+The air's full of gold dust, and you can hardly breathe.  The crawlway is to
+the north, and the path goes on to the east.
 ~
 50 9 0 0 0 5
 D0
+You see a narrow crawlway.
 ~
 ~
 0 -1 5017
 D1
-The fragrant smell of fungus spores continues to the east.
+You see the fungus path.
 ~
 ~
 0 -1 5020
+E
+mushrooms mushroom dust spores~
+   They only do it to say hello.  You sneeze.  They all lean back, very much
+impressed.
+~
 S
 #5020
 The Fungus Path~
-   As you walk along the path, millions of spores are shot at you.  It is
-difficult to breathe.
+   The mushrooms stand along both sides of this path like people at a parade,
+and bow.  They're all bowing the same way.  A giant one stands to the south,
+with a door in it.  The path goes back to the west.
 ~
 50 9 0 0 0 5
 D2
-A giant mushroom temple stands to the south.
+You see the fungus temple.
 ~
 ~
 0 -1 5021
 D3
-The fragrant smell of spores continues to the west.
+You see a fungus patch.
 ~
 ~
 0 -1 5019
+E
+mushrooms mushroom~
+   They used to lean towards the damp, like all the others.  Now they lean
+towards the door.
+~
 S
 #5021
 The Fungus Temple~
-   You find yourself standing inside of a giant mushroom.  The inside
-is decorated in the fashion of a temple.
+   You're inside a giant mushroom, and it has been made into a temple.  The
+mushroom folk stand here in a ring, and they hum.  There's a small white lamp
+in the middle, on a stone.  The door is to the north, and a passage slopes
+down to the east.
 ~
 50 9 0 0 0 5
 D0
+You see the fungus path.
 ~
 ~
 0 -1 5020
 D1
+You see a sloping passage.
 ~
 ~
 0 -1 5022
+E
+lamp light stone~
+   It's a common street lamp, and there's a stamp on its foot: a shut eye.
+It must have fallen off a boat.  They've never had any light down here.  They
+think that it's the best thing that has ever happened.  Not one of them has
+dropped a spore since it came, and there aren't any little ones.
+~
+E
+ring~
+   There's a gap in the ring, just as big as you are.  They've been holding
+it open.
+~
 S
 #5022
-A Sloping Passage~
-   You follow a path sloping down from the fungus temple.
+A Sloping Passage, In Hearing Of The Humming~
+   The passage slopes down here, away from the temple, and gets damp again.
+You can still hear the humming.  It leads north, and the temple is to the
+south.
 ~
 50 9 0 0 0 5
 D0
+You see a sloping passage.
 ~
 ~
 0 -1 5023
 D2
+You see the fungus temple.
 ~
 ~
 0 -1 5021
+E
+humming passage~
+   It's nice, for a while.  Then you notice that there's no end to the tune,
+only a place where it goes around.
+~
 S
 #5023
-A Sloping Passage~
-   You are on a path that gently slopes up from the underground pool.
+A Sloping Passage, Above The Lake~
+   The path climbs gently out of the water here.  There's a lake to the
+north, black and still, with little lights on it.  The path goes on to the
+south.
 ~
 50 9 0 0 0 5
 D0
-You hear sounds of trickling water.
+You see an underground lake.
 ~
 ~
 0 -1 5005
 D2
+You see a sloping passage.
 ~
 ~
 0 -1 5022
+E
+lights lake~
+   You sit down for a minute, and count them.  You get to three hundred.
+Another one comes in while you're looking.
+~
 S
 #5024
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sand constantly shifting around
-you.  A pyramid lies to the east and a snow-capped mountain range to the
-west.
+The Great Eastern Desert, By The Wagon Wheel~
+   A wagon wheel stands upright in the sand here, all by itself, as if the
+rest had gone on without it.  Footprints go by on both sides.  There's a
+pyramid to the east, and mountains with snow on them to the west.  The sand
+goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and some palm trees around a pool.
 ~
 ~
 0 -1 5030
 D1
-Sand as far as the eye can see.
+Sand, and something shiny.
 ~
 ~
 0 -1 5034
 D2
-Sand as far as the eye can see.
+Sand, and a row of pots.
 ~
 ~
 0 -1 5025
+E
+footprints footprint tracks~
+   A groove runs along beside them.  It wobbles, and then it stops being a
+groove, and there are just more feet.  They come from the north, where Old
+Thalos is, and go on to the east, to New Thalos.
+~
+E
+wheel wagon~
+   Somebody has tied a rag to it, and written 'BACK FOR THIS LATER' on the
+rag.
+~
 S
 #5025
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east and a snow-capped mountain range to the
-west.
+The Great Eastern Desert, By The Row Of Pots~
+   Eleven clay pots have been put down here in a neat row.  The sand should
+have covered them long ago, and it hasn't.  There are footprints all around
+them.  The pyramid is to the east, and the mountains are to the west.  The
+sand goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a wagon wheel.
 ~
 ~
 0 -1 5024
 D1
-Sand as far as the eye can see.
+Sand, and a tall dune.
 ~
 ~
 0 -1 5031
 D2
-Sand as far as the eye can see.
+Sand, and a dark hole in a cliff.
 ~
 ~
 0 -1 5026
+E
+footprints footprint tracks~
+   They stop at the pots, and shuffle about, and go on lighter.  The old city
+is east from here, by the heels, and the new one is north, by the toes.
+~
+E
+pots pot~
+   They're empty, all but the last one.  It's full of door keys.
+~
 S
 #5026
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east and a snow-capped mountain range to the
-west.  The hole which you tumbled out of is too high for you to reach.
+The Great Eastern Desert, Below The Hole~
+   You're at the foot of a small cliff here, and there's a hole in it.  It
+must be the one that people tumble out of.  It's too high up for you to
+reach.  The pyramid is to the east, and the mountains are to the west.  The
+sand goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a row of pots.
 ~
 ~
 0 -1 5025
 D1
-Sand as far as the eye can see.
+Sand, and a bird cage.
 ~
 ~
 0 -1 5036
 D2
-Sand as far as the eye can see.
+Sand, and an umbrella.
 ~
 ~
 0 -1 5027
+E
+footprints footprint tracks~
+   One pair starts out of nowhere, right below the hole, with a big dent
+where the rest of him landed.  They come from the south, where Old Thalos is,
+and go on to the east, to New Thalos.
+~
+E
+hole cliff~
+   Somebody has scratched a line into the rock, as high as he could jump.
+There are a lot of lines, and none of them are close.
+~
 S
 #5027
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east and a snow-capped mountain range to the
-west.
+The Great Eastern Desert, By The Umbrella~
+   There's an umbrella here, stuck in the sand, and a chair in its shade, and
+nobody in the chair.  Footprints come and go.  The pyramid is to the east,
+and the mountains are to the west.  The sand goes on to the north, east and
+south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a dark hole in a cliff.
 ~
 ~
 0 -1 5026
 D1
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
 D2
-Sand as far as the eye can see.
+Sand, and a signpost.
 ~
 ~
 0 -1 5028
+E
+footprints footprint tracks~
+   A small, tidy pair goes around the chair twice.  It must have been a hard
+thing to leave.  The old city is east from here, by the heels, and the new
+one is north, by the toes.
+~
+E
+umbrella chair shade~
+   You sit down for a moment.  The shade is exactly as big as you are, and it
+hasn't moved since you came.
+~
 S
 #5028
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-east and a snow-capped mountain range to
-the west.  You spy a narrow dirt trail leading away to the west into the
-foothills.
+The Great Eastern Desert, At The Trail To The West~
+   The sand comes to an end here, or nearly.  A narrow dirt trail leads away
+to the west, and a signpost stands beside it.  The pyramid is to the
+northeast.  The sand goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and an umbrella.
 ~
 ~
 0 -1 5027
 D1
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
 D2
-Sand as far as the eye can see.
+Sand, and nine rings of ash.
 ~
 ~
 0 -1 5029
 D3
-A small dirt trail leads off to the west where it joins a large clay road
-some distance away.
+A small dirt trail leads off to the west, towards Rome.
 ~
 ~
 0 -1 12068
+E
+footprints footprint tracks~
+   A few of them turn off here, towards the west.  Most of them don't.  They
+come from the south, where Old Thalos is, and go on to the east, to New
+Thalos.
+~
+E
+sign signpost post~
+   'WEST: ROME. Level 5 and up.  All roads lead there, and so does this one.
+EAST: nothing.  A LOT of nothing.  Then a pyramid.'
+~
 S
 #5029
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-east and a snow-capped mountain range to
-the west.
+The Great Eastern Desert, By The Cold Campfires~
+   Nine rings of ash lie in the sand here, close together.  They'd only got a
+little way on the first night.  You can still smell the smoke.  The pyramid
+is to the northeast, and the mountains are to the west.  The sand goes on to
+the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a signpost.
 ~
 ~
 0 -1 5028
 D1
-Sand as far as the eye can see.
+Sand, and a well.
 ~
 ~
 0 -1 5037
 D2
-Sand as far as the eye can see.
+Sand, and a city under smoke.
 ~
 ~
 0 -1 5044
+E
+footprints footprint tracks~
+   They sat in circles here.  You can see where each one leaned on the next.
+The old city is south from here, by the heels, and the new one is east, by
+the toes.
+~
+E
+ash fires campfires rings fire~
+   You hold your hand over one, and it's warm.  It isn't very warm.  It's
+about as warm as a cup that somebody has just put down.
+~
 S
 #5030
 A Small Oasis~
-   You stand beside a small pool of crystal-blue water bathed in the
-shade of a few scarce palm trees.  To the north you see a small
-encampment stopped for the day.
+   A few palm trees stand around a pool here, and it's so blue that you want
+to say thank you.  There are tents to the north, and the desert's all around.
+A caravan has stopped for the day.
 ~
 50 0 0 0 0 2
 D0
-You see three tents and some camels hitched to a stake.  Shadows moving
-across the tents suggest activity.
+You see three tents, and some camels hitched to a stake.
 ~
 ~
 0 -1 5056
 D1
-Sand as far as the eye can see.
+Sand, and a bird cage.
 ~
 ~
 0 -1 5036
 D2
-Sand as far as the eye can see.
+Sand, and a harp.
 ~
 ~
 0 -1 5032
 D3
-Sand as far as the eye can see.
+Sand, and a row of pots.
 ~
 ~
 0 -1 5025
+E
+pool water palms trees~
+   It's a real one.  You put your hand in to make sure.  There are some about
+that aren't, and they bite.
+~
+E
+footprints~
+   They come here from all sides, and go in up to the ankles, and stand there
+for a good while.  You can nearly hear them.
+~
 S
 #5031
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east.
+The Great Eastern Desert, By The Singing Dune~
+   A tall dune stands here, and it hums, one long, low note.  You've walked
+around it, and you think that you've just come out where you went in.  The
+pyramid is to the east.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
@@ -582,34 +880,46 @@ Sand as far as the eye can see.
 ~
 0 -1 5031
 D2
-Sand as far as the eye can see.
+Sand, and a harp.
 ~
 ~
 0 -1 5032
 D3
-Sand as far as the eye can see.
+Sand, and a wagon wheel.
 ~
 ~
 0 -1 5024
+E
+footprints footprint tracks~
+   There are yours, and yours, and yours.  The old ones are under them.  The
+way to both cities is south from here, the old one and the new one.  People
+have lost their way at this spot, and walked back over their own tracks.
+~
+E
+dune note hum~
+   Dunes sing when the sand slides down them.  This one took a breath six
+years ago, and it's still on the first note.
+~
 S
 #5032
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east.
+The Great Eastern Desert, By The Harp~
+   A harp lies on its side in the sand here.  It's as big as a cow, and
+somebody had carried it all this way.  The pyramid is to the east.  The sand
+goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a long shadow.
 ~
 ~
 0 -1 5035
 D1
-Sand as far as the eye can see.
+Sand, and a bird cage.
 ~
 ~
 0 -1 5036
 D2
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
@@ -618,47 +928,71 @@ Sand as far as the eye can see.
 ~
 ~
 0 -1 5032
+E
+footprints footprint tracks~
+   Two deep pairs, one in front and one behind, stop at the harp.  They go on
+with some space between them.  They come from the south, where Old Thalos is,
+and go on to the north, to New Thalos.
+~
+E
+harp strings~
+   You touch a string.  It's still in tune.  You wish that you hadn't,
+because now it won't stop.
+~
 S
 #5033
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-east.
+The Great Eastern Desert, By The Milestone~
+   A milestone sticks out of the sand here, and leans a bit.  There used to
+be a road.  The footprints keep close to it, out of habit.  The pyramid is to
+the northeast.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a well.
 ~
 ~
 0 -1 5037
 D1
-Sand as far as the eye can see.
+Sand, and a well.
 ~
 ~
 0 -1 5037
 D2
-Sand as far as the eye can see.
+Sand, and a flat stone.
 ~
 ~
 0 -1 5043
 D3
-Sand as far as the eye can see.
+Sand, and a signpost.
 ~
 ~
 0 -1 5028
+E
+footprints footprint tracks~
+   They walk as people do on a road, on the left and on the right, although
+there isn't one.  The old city is south from here, by the heels, and the new
+one is north, by the toes.
+~
+E
+milestone stone~
+   'THALOS, 1'. Somebody has scratched a small 'OLD' above it.  Someone else
+has scratched that out again.
+~
 S
 #5034
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south-east.
+The Great Eastern Desert, By The Snow Globe~
+   Something shines in the sand here, and you bend down.  It's a glass ball,
+no bigger than an apple, and it's snowing inside.  The pyramid is to the
+southeast.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and two stone feet.
 ~
 ~
 0 -1 5038
 D1
-Sand as far as the eye can see.
+Sand, and a long shadow.
 ~
 ~
 0 -1 5035
@@ -668,129 +1002,193 @@ Sand as far as the eye can see.
 ~
 0 -1 5034
 D3
-Sand as far as the eye can see.
+Sand, and a long shadow.
 ~
 ~
 0 -1 5035
+E
+footprints footprint tracks~
+   The ones beside the glass ball are very small.  They stand there with
+their toes in.  Then a bigger pair comes back for them.  They come from the
+north, where Old Thalos is, and go on to the east, to New Thalos.
+~
+E
+ball glass globe snow~
+   There's a tiny city in it, with a lion on the gate.  You shake it.  It's
+the wrong way around: the snow goes up.  You put it back where it was.
+~
 S
 #5035
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the east, it looks enormous, even from this distance.
+The Great Eastern Desert, In The Shadow Of The Pyramid~
+   A long shadow lies across the sand here, and it's cold inside it.  The
+pyramid stands right in front of you to the east, and it takes up half of the
+sky.  There's a sign.  The sand goes on to the north, south and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and the big iron gate of a city.
 ~
 ~
 0 -1 5039
 D1
-Even from here, you can sense a great evil residing within the pyramid
-protruding from the sand to the east.
+The pyramid is that way.  You can feel that something very old and very cross
+lives in it.
 ~
 ~
 0 -1 5300
 D2
-Sand as far as the eye can see.
+Sand, and a harp.
 ~
 ~
 0 -1 5032
 D3
-Sand as far as the eye can see.
+Sand, and something shiny.
 ~
 ~
 0 -1 5034
+E
+footprints footprint tracks~
+   They go around the shadow, all of them.  Nobody had cut the corner.  The
+old city is south from here, by the heels, and the new one is north, by the
+toes.
+~
+E
+sign~
+   'THE GREAT PYRAMID. Level 5 to 30, and it gets worse as you go in.
+Entrance: YES. Exit:' The rest of the sign has been left blank, and somebody
+has drawn a small, happy face there.
+~
+E
+shadow~
+   You look up at the sun, and at the pyramid, and at the shadow.  It's on
+the wrong side.
+~
 S
 #5036
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-east.
+The Great Eastern Desert, By The Bird Cage~
+   A bird cage hangs from a pole in the sand here.  The little door is open.
+The pyramid is to the northeast.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a long shadow.
 ~
 ~
 0 -1 5035
 D1
-Sand as far as the eye can see.
+Sand, and a piano stool.
 ~
 ~
 0 -1 5041
 D2
-Sand as far as the eye can see.
+Sand, and a harp.
 ~
 ~
 0 -1 5032
 D3
-Sand as far as the eye can see.
+Sand, and some palm trees around a pool.
 ~
 ~
 0 -1 5030
+E
+footprints footprint tracks~
+   They're all in step here for a while.  Somebody must have been singing.
+They come from the south, where Old Thalos is, and go on to the north, to New
+Thalos.
+~
+E
+cage door bird~
+   There's some seed in it, and one yellow feather.  On the pole it says, 'GO
+ON, THEN.'
+~
 S
 #5037
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-east.
+The Great Eastern Desert, By The Well~
+   There's a well here with a wall of flat stones, and a bucket.  Footprints
+come up to it from all sides, thousands of them, and go away again slower.
+The pyramid is to the northeast.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a toy lion.
 ~
 ~
 0 -1 5048
 D1
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
 D2
-Sand as far as the eye can see.
+Sand, and a kite.
 ~
 ~
 0 -1 5042
 D3
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
+E
+footprints footprint tracks~
+   All of them come to the well.  You can see where they knelt.  The old city
+is east from here, by the heels, and the new one is north, by the toes.
+~
+E
+well stones wall bucket water~
+   'BASIM DUG HERE', somebody has cut into the wall.  'HE SAID HERE, AND IT
+WAS.' You let the bucket down.  It takes a while, and it comes up with some
+sand, some water, and a frog who'd rather not talk about it.
+~
 S
 #5038
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south.
+The Great Eastern Desert, By The Statue's Feet~
+   Two big stone feet stand on a block here, and there's no one on them.  The
+pyramid is to the south.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a bathtub.
 ~
 ~
 0 -1 5046
 D1
-Sand as far as the eye can see.
+Sand, and a clock.
 ~
 ~
 0 -1 5045
 D2
-Sand as far as the eye can see.
+Sand, and the side of the pyramid.
 ~
 ~
 0 -1 5040
 D3
-Sand as far as the eye can see.
+Sand, and something shiny.
 ~
 ~
 0 -1 5034
+E
+footprints footprint tracks~
+   Somebody had stopped to read the block, and then to look around at all of
+the sand, and had laughed.  They come from the south, where Old Thalos is,
+and go on to the north, to New Thalos.
+~
+E
+feet statue block writing~
+   'LOOK ON MY WORKS', says the block.  That's an old joke, among statues.
+Under it, much smaller, it says 'left sandal by Ahkeem and Sons'.
+~
 S
 #5039
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting
-around you.  A pyramid lies to the south.  The gates of a city lie a
-short distance off to the north.
+The Great Eastern Desert, Below The Southern Gate~
+   The city gate of New Thalos is a short way off to the north, and you can
+hear the music from here.  The footprints of four thousand people lead up to
+it, and not one of them has blown away.  The pyramid is to the south.  The
+sand goes on to the east, south and west.
 ~
 50 0 0 0 0 2
 D0
-Some city gates stand off to the north.
+You see the big iron gate of New Thalos.
 ~
 ~
 0 -1 5411
@@ -800,7 +1198,7 @@ Sand as far as the eye can see.
 ~
 0 -1 5039
 D2
-Sand as far as the eye can see.
+Sand, and a toy lion.
 ~
 ~
 0 -1 5048
@@ -809,50 +1207,81 @@ Sand as far as the eye can see.
 ~
 ~
 0 -1 5039
+E
+footprints footprint tracks~
+   They're the last ones.  They run.  The old city is south from here, by the
+heels, and the new one is north, by the toes.
+~
+E
+sign~
+   'FOLLOW THE FOOTPRINTS', says a board, in charcoal.  'LOOK at them, and
+they'll tell you the way: on to the new city, or back to the old one.  I
+couldn't leave it unsaid.  L.' Somebody comes out from the gate every week
+and takes the board down.  Somebody else puts it up again.
+~
+E
+music gate~
+   It's the same tune as it was when you left.  It'll be the same tune when
+you come back.
+~
 S
 #5040
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  You are standing near a gigantic pyramid located a couple hundred
-meters west of you.  From here you can sense the great evil which resides
-within the massive structure.
+The Great Eastern Desert, Beside The Pyramid~
+   The pyramid is close by in the west, and it hums, down below, where you
+can only feel it with your feet.  You don't like it here.  There's a sign.
+The sand goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a bird cage.
 ~
 ~
 0 -1 5036
 D1
-Sand as far as the eye can see.
+Sand, and a big cactus.
 ~
 ~
 0 -1 5049
 D2
-Sand as far as the eye can see.
+Sand, and a piano stool.
 ~
 ~
 0 -1 5041
 D3
-The pyramid can be seen across the sands to the west.
+The pyramid is that way.  You can feel that something very old and very cross
+lives in it.
 ~
 ~
 0 -1 5300
+E
+footprints footprint tracks~
+   They're far apart here.  They'd been told not to run, and they were
+walking as fast as you can.  They come from the east, where Old Thalos is,
+and go on to the north, to New Thalos.
+~
+E
+sign~
+   'THE GREAT PYRAMID. Level 5 to 30. NO climbing.  NO picnics.  The builder
+is in, but he can't come to the door.  He's looking for it.'
+~
+E
+pyramid~
+   It has a point on top.  He'd always wanted one with a point on top.
+~
 S
 #5041
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north.
+The Great Eastern Desert, By The Piano Stool~
+   A piano stool stands in the sand here.  There isn't a piano.  The pyramid
+is to the north.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Even from here, you can sense a great evil residing within the pyramid
-protruding from the sand to the north.
+Sand, and the side of the pyramid.
 ~
 ~
 0 -1 5040
 D1
-Sand as far as the eye can see.
+Sand, and a toy lion.
 ~
 ~
 0 -1 5048
@@ -862,96 +1291,150 @@ Sand as far as the eye can see.
 ~
 0 -1 5041
 D3
-Sand as far as the eye can see.
+Sand, and a well.
 ~
 ~
 0 -1 5037
+E
+footprints footprint tracks~
+   Four deep pairs and a wide, flat drag mark go by, and then turn around,
+and then have an argument.  The old city is north from here, by the heels,
+and the new one is east, by the toes.
+~
+E
+stool piano~
+   You sit down on it, and turn around, and it goes up.  It's the most fun
+that you've had in this desert.
+~
 S
 #5042
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north.
+The Great Eastern Desert, By The Kite~
+   A red kite stands in the air here, at the end of its string, and there
+isn't any wind.  The string's tied to a stone.  The pyramid is to the north.
+The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a big cactus.
 ~
 ~
 0 -1 5049
 D1
-Sand as far as the eye can see.
+Sand, and a table with a cloth on it.
 ~
 ~
 0 -1 5055
 D2
-Sand as far as the eye can see.
+Sand, and a flat stone.
 ~
 ~
 0 -1 5043
 D3
-Sand as far as the eye can see.
+Sand, and a piano stool.
 ~
 ~
 0 -1 5041
+E
+footprints footprint tracks~
+   A small pair runs, and runs, and stops, and looks up.  Then it goes on,
+and it looks back the whole way.  You can tell from the heels.  They come
+from the south, where Old Thalos is, and go on to the west, to New Thalos.
+~
+E
+kite string stone~
+   You give the string a pull.  The kite comes down a bit, politely, and goes
+back to where it was.
+~
 S
 #5043
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north.
+The Great Eastern Desert, By The Names~
+   Someone has put up a flat stone here, and there are names on it, a good
+many of them.  The ones who walked here had walked slowly.  The pyramid is to
+the north.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a kite.
 ~
 ~
 0 -1 5042
 D1
-Sand as far as the eye can see.
+Sand, and a table with a cloth on it.
 ~
 ~
 0 -1 5055
 D2
-Sand as far as the eye can see.
+Sand, and a city under smoke.
 ~
 ~
 0 -1 5044
 D3
-Sand as far as the eye can see.
+Sand, and a milestone.
 ~
 ~
 0 -1 5033
+E
+footprints footprint tracks~
+   They stop at the stone.  Each of them had taken the time.  The old city is
+south from here, by the heels, and the new one is north, by the toes.
+~
+E
+stone names~
+   These are the ones who had got out of the city, and not much further.  The
+names have been cut with a knife, by somebody who had a book to copy them
+from.  'Nura counted us', it says at the bottom.
+~
 S
 #5044
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north and a ruined city to the west.
+The Great Eastern Desert, Before The Ruined City~
+   There's a city to the west.  It's black, and quite still, and a thin line
+of smoke stands over it like something drawn with a pencil.  The footprints
+all come from there.  The pyramid is to the north.  There's a sign.  The sand
+goes on to the north, east and south.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and the foot of the pyramid.
 ~
 ~
 0 -1 5050
 D1
-Sand as far as the eye can see.
+Sand, and a table with a cloth on it.
 ~
 ~
 0 -1 5055
 D2
-Sand as far as the eye can see.
+Sand, and nine rings of ash.
 ~
 ~
 0 -1 5029
 D3
-Sand as far as the eye can see.
+You see the broken gate of the old city, black against the sky.
 ~
 ~
 0 -1 5200
+E
+footprints footprint tracks~
+   They all start here.  They're so close together that you can't see the
+sand.  A good many are barefoot.  They come from the west, where Old Thalos
+is, and go on to the south, to New Thalos.
+~
+E
+sign~
+   'OLD THALOS', somebody has written on a burned door, and has leaned it on
+a stone.  'Level 5 to 25. It is not empty.  If you knew us, then please go in
+and tell them where we are.'
+~
+E
+city smoke~
+   Nothing moves.  But there are lights in some of the windows, and they
+aren't white.
+~
 S
 #5045
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south.
+The Great Eastern Desert, By The Clock~
+   A tall clock stands here up to its waist in the sand, and it's ticking.
+The pyramid is to the south.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
@@ -960,7 +1443,7 @@ Sand as far as the eye can see.
 ~
 0 -1 5045
 D1
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5052
@@ -970,74 +1453,109 @@ Sand as far as the eye can see.
 ~
 0 -1 5045
 D3
-Sand as far as the eye can see.
+Sand, and two stone feet.
 ~
 ~
 0 -1 5038
+E
+footprints footprint tracks~
+   They go by without looking.  Nobody wanted to know what time it was.  The
+old city is east from here, by the heels, and the new one is west, by the
+toes.
+~
+E
+clock~
+   It's ticking, but the hands don't move.  It's been ten past nine here for
+as long as it's been ten past nine everywhere else.
+~
 S
 #5046
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south-west.
+The Great Eastern Desert, By The Bathtub~
+   A tin bathtub stands in the sand here, with feet like a lion's.  Someone
+had been sure that they would need it.  The pyramid is to the southwest.  The
+sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and two stone feet.
 ~
 ~
 0 -1 5038
 D1
-Sand as far as the eye can see.
+Sand, and a flat rock with a lizard on it.
 ~
 ~
 0 -1 5047
 D2
-Sand as far as the eye can see.
+Sand, and a flat rock with a lizard on it.
 ~
 ~
 0 -1 5047
 D3
-Sand as far as the eye can see.
+Sand, and the big iron gate of a city.
 ~
 ~
 0 -1 5039
+E
+footprints footprint tracks~
+   Somebody small had been riding in the tub up to here, and then had to
+walk.  You can see it from the stamping.  They come from the north, where Old
+Thalos is, and go on to the west, to New Thalos.
+~
+E
+bathtub tub feet~
+   There's a rubber duck in it, looking out over the side at all of that
+sand.  It isn't what it was promised.
+~
 S
 #5047
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the west.
+The Great Eastern Desert, By The Lizard~
+   A lizard lies on a flat rock here, and does one push-up, and looks at you,
+to see what you'll do about it.  The pyramid is to the west.  The sand goes
+on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a bathtub.
 ~
 ~
 0 -1 5046
 D1
-Sand as far as the eye can see.
+Sand, and a post with a vulture.
 ~
 ~
 0 -1 5051
 D2
-Sand as far as the eye can see.
+Sand, and a rickety rope bridge.
 ~
 ~
 0 -1 5053
 D3
-Even from here, you can sense a great evil residing within the pyramid
-protruding from the sand to the west.
+Sand, and the side of the pyramid.
 ~
 ~
 0 -1 5040
+E
+footprints footprint tracks~
+   One of them steps across the lizard's tail.  There's a gap, and a very
+small leap.  The old city is south from here, by the heels, and the new one
+is north, by the toes.
+~
+E
+lizard rock~
+   It does another one.  You've got the feeling that you're losing.
+~
 S
 #5048
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the west.
+The Great Eastern Desert, By The Toy Lion~
+   A toy lion sits in the sand here, on top of a small hill that somebody has
+made for it, so that it can be seen from a long way off.  The footprints go
+by in a broad band.  The pyramid is to the west.  The sand goes on in every
+direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and the big iron gate of a city.
 ~
 ~
 0 -1 5039
@@ -1047,74 +1565,116 @@ Sand as far as the eye can see.
 ~
 0 -1 5048
 D2
-Sand as far as the eye can see.
+Sand, and a rickety rope bridge.
 ~
 ~
 0 -1 5053
 D3
-Sand as far as the eye can see.
+Sand, and a piano stool.
 ~
 ~
 0 -1 5041
+E
+footprints footprint tracks~
+   Many of them step aside here, so as not to tread on the lion.  No one had
+picked it up.  Everybody had thought that someone would come back for it.
+They come from the south, where Old Thalos is, and go on to the north, to New
+Thalos.
+~
+E
+lion toy hill~
+   It's made of wool, and one ear is wet.  That's from being chewed.  There's
+a ribbon around its neck: 'I BELONG TO ZAID.'
+~
 S
 #5049
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-west.
+The Great Eastern Desert, By The Cactus~
+   A big cactus stands here with both of its arms up, as if you had told it
+to.  The pyramid is to the northwest.  The sand goes on in every direction.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a rickety rope bridge.
 ~
 ~
 0 -1 5053
 D1
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5054
 D2
-Sand as far as the eye can see.
+Sand, and the foot of the pyramid.
 ~
 ~
 0 -1 5050
 D3
-Sand as far as the eye can see.
+Sand, and a kite.
 ~
 ~
 0 -1 5042
+E
+footprints footprint tracks~
+   They come up to the cactus, and go away again hopping.  The old city is
+south from here, by the heels, and the new one is west, by the toes.
+~
+E
+cactus arms~
+   It's cut open at the bottom, very neatly, for the water.  The ones who did
+it had bandaged it afterwards.  It's still wearing the scarf.
+~
 S
 #5050
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north.
+The Great Eastern Desert, Below The Pyramid~
+   The sand goes uphill here towards the pyramid, which stands to the north,
+and which seems to lean over you a bit.  There's a sign.  The sand goes on to
+the east, south and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see... and a pyramid in the distance.
+The pyramid is that way.  You can feel that something very old and very cross
+lives in it.
 ~
 ~
 0 -1 5300
 D1
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5054
 D2
-Sand as far as the eye can see.
+Sand, and a city under smoke.
 ~
 ~
 0 -1 5044
 D3
-Sand as far as the eye can see.
+Sand, and a kite.
 ~
 ~
 0 -1 5042
+E
+footprints footprint tracks~
+   They bend out to the side here, in a wide curve, like water around a
+stone.  They come from the south, where Old Thalos is, and go on to the west,
+to New Thalos.
+~
+E
+sign~
+   'THE GREAT PYRAMID. Level 5 to 30. Have you told somebody where you're
+going?  Tell them again.'
+~
+E
+pyramid~
+   There's a small light in it, near the top, going back and forth.  It goes
+to the left.  It goes to the right.  It stops.  You think that it's counting
+doors.
+~
 S
 #5051
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south-west and a deep canyon to the east.
+The Great Eastern Desert, By The Vulture's Post~
+   An old post stands here at the edge of the canyon, which lies to the east.
+It has a vulture-shaped worn place on top.  The pyramid is to the southwest.
+The sand goes on to the north, south and west.
 ~
 50 0 0 0 0 2
 D0
@@ -1123,100 +1683,160 @@ Sand as far as the eye can see.
 ~
 0 -1 5051
 D2
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5052
 D3
-Sand as far as the eye can see.
+Sand, and a flat rock with a lizard on it.
 ~
 ~
 0 -1 5047
+E
+footprints footprint tracks~
+   They don't come this close to the edge.  The one pair that did had gone
+back a lot faster.  The old city is south from here, by the heels, and the
+new one is west, by the toes.
+~
+E
+post~
+   Something has scratched seven small notches into it.  The last one says
+'SOON'.
+~
+E
+canyon edge~
+   You look down.  The bottom looks up.  You step back.
+~
 S
 #5052
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the south-west and a deep canyon to the east.  Just
-below you can make out a tiny ledge.
+The Great Eastern Desert, Above The Ledge~
+   The canyon is to the east here, and it's so deep that the wind down there
+has its own weather.  You can make out a tiny ledge just below you, and you
+could climb down to it.  The pyramid is to the southwest.  The sand goes on
+to the north, south and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a post with a vulture.
 ~
 ~
 0 -1 5051
 D2
-Sand as far as the eye can see.
+Sand, and a rickety rope bridge.
 ~
 ~
 0 -1 5053
 D3
-Sand as far as the eye can see.
+Sand, and a clock.
 ~
 ~
 0 -1 5045
 D5
+You see a tiny ledge.  You could climb down to it.
 ~
 ~
 0 -1 5063
+E
+footprints footprint tracks~
+   There's a pair that goes right up to the edge, and turns around, and lets
+itself down backwards.  It has claws.  They come from the south, where Old
+Thalos is, and go on to the north, to New Thalos.
+~
+E
+ledge canyon~
+   A board hangs down over the edge on a string.  'DOWN: a dragon, level 20.
+He's nice.  He'll be SO nice.  That's how he gets you.'
+~
 S
 #5053
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the west and a deep canyon to the east.
+The Great Eastern Desert, By The Rope Bridge~
+   A rickety rope bridge hangs across the canyon to the east, and you can't
+quite see the other end.  There's a warning sign.  The pyramid is to the
+west.  The sand goes on to the north, south and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5052
 D1
-A rickety rope bridge stretches across the canyon... it doesn't look too safe.
+A rickety rope bridge hangs across the canyon.  DO read the sign.
 ~
 ~
 0 -1 5062
 D2
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5054
 D3
-Sand as far as the eye can see.
+Sand, and a big cactus.
 ~
 ~
 0 -1 5049
+E
+footprints footprint tracks~
+   Not one of them goes out on the bridge.  There were four thousand people,
+and all of them had more sense.  The old city is south from here, by the
+heels, and the new one is north, by the toes.
+~
+E
+sign warning~
+   'WARNING! DO NOT CROSS THIS BRIDGE. It WILL break.  It ALWAYS breaks.
+There is NOTHING on the other side.  If you've got to: be in good health, and
+climb back up to the WEST.'
+~
+E
+bridge ropes rope~
+   You give the rope a small tug.  It gives you a small creak.  It has the
+sound of something that has been waiting.
+~
 S
 #5054
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the west and a deep canyon to the east.
+The Great Eastern Desert, By The Echo~
+   The canyon to the east gives you back whatever you say to it.  It takes
+its time.  The pyramid is to the west.  The sand goes on to the north, south
+and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and a rickety rope bridge.
 ~
 ~
 0 -1 5053
 D2
-Sand as far as the eye can see.
+Sand, and a table with a cloth on it.
 ~
 ~
 0 -1 5055
 D3
-Sand as far as the eye can see.
+Sand, and the foot of the pyramid.
 ~
 ~
 0 -1 5050
+E
+footprints footprint tracks~
+   They stop at the edge in a long row.  They must have called something, all
+of them together.  The way to both cities is west from here, the old one and
+the new one.  People have lost their way at this spot, and walked back over
+their own tracks.
+~
+E
+canyon echo~
+   You say nothing at all, and wait.  After a while a great many voices come
+up from down there, thin and far away: 'WE'RE STILL HERE!'
+~
 S
 #5055
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  A pyramid lies to the north-west and a deep canyon to the east.
+The Great Eastern Desert, By The Tea Table~
+   A small table stands here at the edge of the canyon, with a cloth on it,
+and four cups.  The canyon is to the east, and the pyramid is to the
+northwest.  The sand goes on to the north, south and west.
 ~
 50 0 0 0 0 2
 D0
-Sand as far as the eye can see.
+Sand, and the edge of the canyon.
 ~
 ~
 0 -1 5054
@@ -1226,31 +1846,43 @@ Sand as far as the eye can see.
 ~
 0 -1 5055
 D3
-Sand as far as the eye can see.
+Sand, and a flat stone.
 ~
 ~
 0 -1 5043
+E
+footprints footprint tracks~
+   Four pairs sit around the table, two big and two small.  There's a crumb
+in each of the small ones.  The way to both cities is west from here, the old
+one and the new one.  People have lost their way at this spot, and walked
+back over their own tracks.
+~
+E
+table cups cloth tea~
+   They'd run out of tea by then.  There's sand in the cups, and it's been
+stirred.
+~
 S
 #5056
 A Nomad Camp~
-   This small group of desert nomads has stopped for the day to rest
-and refresh themselves beside this beautiful oasis.  Three tents and some
-camels make up the party.  From within two of the tents you hear muffled
-voices, obviously surprised at your visit.
+   Three tents and some camels stand here beside the oasis.  Everything's
+packed.  The nomads were going to rest for the day, and leave in the evening,
+when it gets cool.  The camels are to the north, a small tent is to the east,
+the oasis is to the south, and the desert is to the west.
 ~
 50 64 0 0 0 2
 D0
-Some camels are tied up to a mass of stakes plugged into the ground.
+You see the camels.
 ~
 ~
 0 -1 5058
 D1
-You see inside one of the tents a huddled mass of people, probably slaves.
+You see a small tent.  There are people in it, and they look up.
 ~
 ~
 0 -1 5057
 D2
-Sand as far as the eye can see.
+You see a small oasis.
 ~
 ~
 0 -1 5030
@@ -1259,40 +1891,53 @@ Sand as far as the eye can see.
 ~
 ~
 0 -1 5025
+E
+tents bags camels~
+   You look at the sun.  It's a hand above the edge of the desert.  It has
+been a hand above the edge of the desert ever since you've known it.
+~
+E
+sun~
+   'Soon,' says a voice from one of the tents.  'As soon as it's down.'
+~
 S
 #5057
 Inside A Small Tent~
-   This is a small and simple tent with few possessions in sight.  Lying
-here and there are young-looking men and women, possibly slaves to the
-leader of this band.
+   This is a small, simple tent.  A few young people sit here on their bags,
+with their boots on.  They've paid to be taken along to New Thalos.  The camp
+is to the west.
 ~
 50 72 0 0 0 2
 D3
-You see the center of the nomad camp.
+You see a nomad camp.
 ~
 ~
 0 -1 5056
+E
+bags bag boots~
+   Each of them has got a letter from someone who's already there.  They read
+them to each other.  'It's perfect here', say the letters.  'Come quickly.'
+~
 S
 #5058
 Beside The Camels~
-   Here stand about ten camels, all hitched to some stakes plugged into
-the ground.  To the east you see a small tent while to the north you see a
-larger, fancier tent.
+   About ten camels are tied to stakes here, and they look at you as if
+they'd heard about you.  There's a big, fancy tent to the north and another
+tent to the east.  The camp is to the south, and the desert is to the west.
 ~
 50 64 0 0 0 2
 D0
-This tent seems to be the temporary abode of the nomad leader.  You make a
-mental note to visit it before you leave.
+You see the tent of the leader.  It has tassels.
 ~
 ~
 0 -1 5060
 D1
-In this tent there are very large men, all carrying weapons.
+You see some very large men in a tent, and all of them have swords.
 ~
 ~
 0 -1 5059
 D2
-You see the center of the nomad camp.
+You see a nomad camp.
 ~
 ~
 0 -1 5056
@@ -1301,190 +1946,294 @@ Sand as far as the eye can see.
 ~
 ~
 0 -1 5024
+E
+camels stakes camel~
+   They're loaded.  They've been loaded all day.  They've started to take it
+personally.
+~
 S
 #5059
 The Warriors' Tent~
-   This tent has a few furnishings, but mainly it holds the band's
-protectors.  They all stare at you coldly as you enter.
+   The guards of the caravan sit in this tent, and polish their swords, and
+look at you while they do it.  The camels are to the west.
 ~
 50 72 0 0 0 2
 D3
-Outside you see some peaceful camels.
+You see the camels.
 ~
 ~
 0 -1 5058
+E
+swords guards~
+   They're level 10, and they aren't in a hurry.  There's a game of dice on
+the carpet.  The dice have been in the air since lunch.
+~
 S
 #5060
-The Main Tent~
-   This tent is as lavishly decorated on the inside as it is on the
-outside.  A fancy carpet lies on the sand and numerous baskets line the
-walls.
+The Main Tent, By The Baskets~
+   This tent is as fine on the inside as it is on the outside.  A thick
+carpet lies on the sand, and there are baskets along the walls.  There's more
+of it to the east, and the camels are to the south.
 ~
 50 72 0 0 0 2
 D1
+You see the back of the tent, and someone sitting there, very straight.
 ~
 ~
 0 -1 5061
 D2
-You see some peaceful camels.
+You see the camels.
 ~
 ~
 0 -1 5058
+E
+baskets basket carpet~
+   The carpet has a map of the desert woven into it.  All the wells are on
+it.  There's a tiny pyramid that's been put in later, with a different
+thread, and it's a bit too big.
+~
+E
+map~
+   The old city's on the left side, in black.  Somebody has laid a cup on it.
+~
 S
 #5061
-The Main Tent~
-   This is where the leader of this band of nomads resides.  He is
-definitely rich as you inspect the tapestries, baskets, and a few
-paintings as well.
+The Main Tent, By The Plate Of Dates~
+   The leader of the nomads lives here, among rugs, and paintings, and things
+that he's been given by people who wanted to stay friends.  A plate of dates
+stands in front of him, and he hasn't touched it.  The way out is to the
+west.
 ~
 50 72 0 0 0 2
 D3
-You see the entrance to this tent.
+You see the main tent.
 ~
 ~
 0 -1 5060
+E
+dates plate~
+   He'll eat when the sun has gone down.  That's the rule.  He's very hungry.
+~
+E
+rugs paintings~
+   One of the paintings is of a man with a big roll of paper, and wild hair.
+'He asked us the way to somewhere with no corners', it says.  'He gave us
+this, and he never stopped talking.  We sent him to the middle.'
+~
 S
 #5062
 The Rickety Rope Bridge~
-   You carefully begin to walk across the bridge, but suddenly the rope
-breaks and you fall...
-                     ... and fall
-                            and fall
-                               and fall
-                                    ... to your death on the rocks below.
+   You walk out onto the bridge, very, very carefully.  It breaks.  It was
+always going to break.  You fall, and fall, and have time to think about the
+sign, and then you land.  You're on the rocks at the bottom of the canyon,
+and there's nothing here at all.  You can climb back up to the west.
 ~
 50 131084 0 0 0 5
 D3
+You see a long climb, and a warning sign at the top of it.
 ~
 ~
 0 -1 5053
+E
+rocks bottom canyon~
+   A lot of people have been here.  They've left you a message in small
+stones.  'WE READ IT TOO.'
+~
+E
+bridge rope~
+   You look up.  It's back.  It's hanging there again, whole, as if nothing
+had happened.
+~
 S
 T 5000
 #5063
 The Wind-Swept Ledge~
-   Being very careful not to lose your balance, you look around and
-find that this canyon is about a half a kilometer deep.  To the west is
-a dark cave leading under the desert sands and above you a rope bridge
-spans the gap.
+   You're on a ledge on the side of the canyon, and there's half a kilometer
+of air behind you.  A dark cave leads in under the desert to the west, and
+you could climb back up.  The rope bridge hangs over your head.
 ~
 50 0 0 0 0 5
 D3
+You see the mouth of a cave.  There's a doormat.
 ~
 ~
 0 -1 5064
 D4
-The desert sands blow down in your face.
+You see the edge of the canyon, and a lot of sky.
 ~
 ~
 0 -1 5052
+E
+doormat mat~
+   'COME IN, COME IN', it says.
+~
+E
+bridge~
+   You can see from down here that it's only tied to the one side.
+~
 S
 #5064
 The Cave Mouth~
-   The air in here is MUCH cooler than outside.  From the west you hear
-strange sounds, but can see nothing.  The cave slopes down into the
-darkness.
+   It's cool in this cave, and there's a voice further in, and it's
+practicing.  'Hello.  HELLO. Oh, hello THERE.' The cave slopes down to the
+west, and the ledge is to the east.
 ~
 50 9 0 0 0 5
 D1
-Outside is lighter and very windy.
+You see the wind-swept ledge.
 ~
 ~
 0 -1 5063
 D3
+You see something that shines, a long way in.
 ~
 ~
 0 -1 5065
+E
+voice~
+   It clears its throat.  'Was it the lamp?'  it says to itself.  'No.  Smile
+first, and THEN the lamp.'
+~
 S
 #5065
 The Mysterious Lair~
-   You have stumbled upon the home of something.  From the treasure
-haphazardly strewn about and the rotting carcasses, you would guess
-that this is a dragon's lair.  As to what type, you can't really say.
-The cave narrows out into a tunnel to the west.
+   You've walked into somebody's home.  There's treasure on the floor, and
+there are bits of guests, and it's all been tidied into heaps.  It must be a
+dragon's lair, and there are two chairs in it.  The cave mouth is to the
+east, and a tunnel leads on to the west.
 ~
 50 201 0 0 0 5
 D1
+You see the cave mouth.
 ~
 ~
 0 -1 5064
 D3
+You see a wide tunnel.
 ~
 ~
 0 -1 5066
+E
+chairs chair table~
+   There's a teapot on the table between them.  The guest's chair is small,
+and quite new, and a bit charred at the back.
+~
+E
+treasure heaps guests bones~
+   There's a visitors' book.  'So interesting to meet you!'  it says after
+every name, in the same large hand.
+~
 S
 #5066
 A Wide Tunnel~
-   This tunnel seems to go on forever into the darkness.  You carefully
-feel your way along the walls.
+   The tunnel goes on and on here, and you feel your way along the wall.  It
+leads west, and the dragon's lair is to the east.
 ~
 50 9 0 0 0 5
 D1
+You see the mysterious lair.
 ~
 ~
 0 -1 5065
 D3
+You see a narrower tunnel.
 ~
 ~
 0 -1 5067
+E
+wall tunnel~
+   The dragon hasn't ever been able to fit in here.  He's scratched a line
+into the rock with his longest claw, as far as it goes.
+~
 S
 #5067
 A Narrower Tunnel~
-   The tunnel becomes very narrow and you fight to squeeze your way through.
-The floor seems to level off a little.
+   You've got to breathe out to get through here.  It gets a bit flatter
+underfoot.  The tunnel leads east and south.
 ~
 50 9 0 0 0 5
 D1
+You see a wide tunnel.
 ~
 ~
 0 -1 5066
 D2
+You see a narrow crack.
 ~
 ~
 0 -1 5068
+E
+tunnel wall~
+   A button hangs on a sharp bit of rock.  There are nine others beside it,
+in different sizes.
+~
 S
 #5068
 A Narrow Crack~
-   This part of the tunnel is the hardest to move through as the walls
-move in to meet you.
+   This is the narrowest part of all, and the walls have got you by the front
+and by the back.  You can get out to the north or to the west, if you don't
+think about lunch.
 ~
 50 265 0 0 0 5
 D0
+You see a narrower tunnel.
 ~
 ~
 0 -1 5067
 D3
+You see a small cavern.
 ~
 ~
 0 -1 5069
+E
+walls crack~
+   There's a word scratched here, right in front of your nose, where you
+can't help reading it.  'SIDEWAYS.'
+~
 S
 #5069
 A Small Cavern~
-   It is dark and damp and bats hang from the ceiling.  A narrow crack is
-in the east wall.  The floor now slopes upwards.
+   Bats hang from the roof of this small cavern, and you go past them on your
+toes.  There's a narrow crack in the wall to the east, and the floor slopes
+up to the west.
 ~
 50 9 0 0 0 5
 D1
+You see a narrow crack.
 ~
 ~
 0 -1 5068
 D3
+You see a small shaft.
 ~
 ~
 0 -1 5070
+E
+bats bat~
+   They're all asleep.  One of them has opened an eye.  It shuts it again.
+It hasn't been night for them yet.
+~
 S
 #5070
 A Small Shaft~
-   From within this shaft you can see a narrow hole in the roof just
-large enough for one person.  Back east is the cavern.
+   You're at the bottom of a shaft, and there's a hole in the roof, just big
+enough for one.  It's a good place to hide something.  The cavern is to the
+east.
 ~
 50 9 0 0 0 5
 D1
+You see a small cavern.
 ~
 ~
 0 -1 5069
 D4
+You see the foot of the rubble.
 ~
 ~
 0 -1 5009
+E
+shaft hole roof~
+   There's a ladder made of bones.  It's holding very well.
+~
 S
 $~

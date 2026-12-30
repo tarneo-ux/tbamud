@@ -6,6 +6,12 @@ A small mining pick made of what appears to be silver lies on the ground.~
 5 j 0 0 0 an 0 0 0 0 0 0 0
 4 1 8 11
 3 600 500 0
+E
+pick mining~
+   It's small and light, and made of silver.  The dark dwarves have so much
+of it that they use it for the tools.  There's a small notch in the handle
+for each day.  It has been notched right through, and mended.
+~
 #5001
 suit mail banded~
 a glowing suit of banded mail~
@@ -14,6 +20,11 @@ A glowing suit of banded mail lies on the ground.~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
 7 0 0 0
 10 750 20 0
+E
+suit mail banded~
+   It glows, and it's warm.  There's a card pinned to it.  'Thank you for a
+lovely chat', it says.  You wonder about the one who was in it.
+~
 A
 2 2
 A
@@ -26,6 +37,12 @@ A mighty halberd lies against the wall.~
 5 gi 0 0 0 an 0 0 0 0 0 0 0
 3 2 8 3
 16 120 100 0
+E
+halberd~
+   This is a mighty weapon, and it hits harder than it ought to.  It came
+from the city below, and there's a small spider on the blade.  It isn't a
+picture.  It got off.
+~
 A
 18 2
 A
@@ -38,6 +55,12 @@ A mushroom-shaped amulet lies on the ground.~
 9 gp 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
 2 150 40 0
+E
+amulet mushroom~
+   It's a little mushroom on a string, carved from a real one.  If you hold
+it to your ear, it hums.  It makes you feel that you could stand still for a
+very long time.
+~
 A
 5 2
 #5005
@@ -48,6 +71,11 @@ A large leg bone rests on the ground.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
 5 300 60 0
+E
+bone leg~
+   It's as long as you are.  It belonged to somebody large, and there's a
+name on it, in small neat letters: 'MINE'.
+~
 #5006
 cactus cup water~
 a small cactus cup~
@@ -56,6 +84,11 @@ A small cactus cup lies on the ground.~
 17 0 0 0 0 a 0 0 0 0 0 0 0
 5 5 0 0
 6 30 5 0
+E
+cactus cup water~
+   Somebody has cut the top off a small cactus, and scraped it out, and left
+the prickles on.  There's some water in it.  You hold it like a hot potato.
+~
 #5007
 basket wicker small~
 a small wicker basket~
@@ -64,6 +97,11 @@ A small wicker basket sits on the ground.~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 100 5 -1 0
 50 500 50 0
+E
+basket wicker small~
+   It's woven of palm leaves.  It's got a lid, and the lid has got a pin.
+You wait a moment, with your ear to it.  Nothing hisses.
+~
 #5008
 basket wicker small~
 a small wicker basket~
@@ -72,6 +110,10 @@ A small wicker basket sits on the ground.~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 100 5 -1 0
 50 500 50 0
+E
+basket wicker small~
+   It's woven of palm leaves.  'HATS', somebody has written on the lid.
+~
 #5009
 basket wicker small~
 a small wicker basket~
@@ -80,6 +122,10 @@ A small wicker basket sits on the ground.~
 15 0 0 0 0 a 0 0 0 0 0 0 0
 100 5 -1 0
 50 500 50 0
+E
+basket wicker small~
+   It's woven of palm leaves.  'NOT HATS', somebody has written on the lid.
+~
 #5010
 basket wicker small~
 a small wicker basket~
@@ -88,6 +134,11 @@ A small wicker basket sits on the ground.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 100 5 -1 0
 0 0 0 0
+E
+basket wicker small~
+   It's woven of palm leaves.  'LETTERS. Mostly from that man,' somebody has
+written on the lid.
+~
 #5011
 rope coil~
 a coil of rope~
@@ -96,6 +147,11 @@ A long coil of rope lies on the ground.~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 12 450 45 0
+E
+rope coil~
+   It's a good, long rope.  It might come in handy at a canyon.  It might
+not.
+~
 #5012
 stakes bundle bunch~
 a bunch of stakes~
@@ -104,14 +160,28 @@ A small bundle of stakes lies here.~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 1 4 11
 6 250 30 0
+E
+stakes bundle bunch~
+   They're tent stakes, tied together with string.  They're long, and sharp,
+and one of them has bite marks.  It's from a camel.
+~
 #5013
-ttatered old parchment~
+tattered old parchment~
 an old, tattered parchment~
 An old, tattered, and much faded parchment lies here.~
 ~
 12 0 0 0 0 a 0 0 0 0 0 0 0
 0 0 0 0
 1 300 20 0
+E
+tattered old parchment~
+   The writing's all over the place, and it goes around the corners.  'My
+dear sir!  Thank you for the directions.  The middle of the desert will do
+very nicely.  I have begun with the POINT, so as to be sure of it, and I am
+working down.  It will have doors.  It will have SUCH doors.  I have only one
+small worry.  I can't seem to find the one that I came in by.  Yours, in
+haste, from the inside.'
+~
 #5014
 turban padded~
 a thick padded turban~
@@ -120,6 +190,11 @@ A thick padded turban lies here.~
 9 gh 0 0 0 ae 0 0 0 0 0 0 0
 0 0 0 0
 15 430 100 0
+E
+turban padded~
+   It's as thick as a pillow, and it's saved a good many heads from the sun,
+and a few from an axe.
+~
 A
 17 1
 #5015
@@ -130,6 +205,11 @@ A great, gleaming pile of treasure lies at your feet.~
 20 0 0 0 0 a 0 0 0 0 0 0 0
 1000 0 0 0
 1 1 0 0
+E
+coins treasure~
+   It's coins, cups and crowns, and they all slide about when you breathe on
+them.  The coins are old.  They've got a lion on them.
+~
 #5016
 sabre curved long~
 a long, curved sabre~
@@ -138,6 +218,11 @@ A long, curved sabre stands upright in the ground.~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 8 3
 7 105 20 0
+E
+sabre curved long~
+   It's as long as your arm, and curved like a smile.  The edge has been
+polished all afternoon.
+~
 A
 18 2
 #5017
@@ -148,6 +233,11 @@ A curved scimitar lies at your feet.~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 6 3
 6 600 150 0
+E
+scimitar curved~
+   It's got a good curve on it, and a plain wooden grip.  The commander's
+initials are on it, and a small drawing of the sun, with a question mark.
+~
 A
 18 1
 #5018
@@ -158,6 +248,11 @@ A long, pointed cutlass lies here.~
 5 l 0 0 0 an 0 0 0 0 0 0 0
 2 1 6 3
 5 550 10 0
+E
+cutlass pointed long~
+   It's a sailor's sword, in the middle of a desert.  The warrior who carries
+it says that he likes to be ready.
+~
 #5019
 potion pink~
 a pink potion~
@@ -166,6 +261,11 @@ A pink potion stands here.~
 10 0 0 0 0 a 0 0 0 0 0 0 0
 25 33 17 -1
 6 600 100 0
+E
+potion pink~
+   It's pink, and it fizzes.  The label says 'FOR AFTER THE FIGHT, dear', and
+it's in a mother's writing.
+~
 #5020
 wand platinum~
 a platinum wand~
@@ -174,6 +274,11 @@ A platinum wand lies here.~
 3 b 0 0 0 ao 0 0 0 0 0 0 0
 30 10 10 32
 50 190 10 0
+E
+wand platinum~
+   It's heavy, and it's cold, even here.  The letters on the side say 'POINT
+AWAY FROM SELF'. Somebody has underlined 'AWAY'.
+~
 #5021
 bow golden~
 a golden bow~
@@ -182,6 +287,12 @@ A powerful golden bow lies here.~
 5 abfgio 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 12
 20 150 20 0
+E
+bow golden~
+   It's made of gold, and it shouldn't bend, and it does.  When you pull the
+string it sounds like the first note of a song.  You'd like to hear the
+second.
+~
 #5022
 scroll encrypted~
 an encrypted scroll~
@@ -190,6 +301,11 @@ An encrypted scroll lies at your feet.~
 2 0 0 0 0 a 0 0 0 0 0 0 0
 22 14 35 43
 7 150 50 0
+E
+scroll encrypted~
+   You can't read a word of it.  You turn it around.  You still can't read a
+word of it, but it's laughing at you now.
+~
 #5023
 chest iron bound~
 an iron bound chest~
@@ -198,6 +314,11 @@ An iron bound chest with a shiny lock sits here.~
 15 0 0 0 0 0 0 0 0 0 0 0 0
 200 13 5024 0
 0 0 0 0
+E
+chest iron bound~
+   It's oak and iron, and it has a very shiny lock.  'IF YOU CAN READ THIS',
+says a small plate on it, 'then you squeezed through.  Well done.'
+~
 #5024
 key golden~
 a golden key~
@@ -206,6 +327,11 @@ A shiny golden key lies here.~
 18 c 0 0 0 ao 0 0 0 0 0 0 0
 10 0 0 0
 1 150 0 0
+E
+key golden~
+   It's gold, and it shines, and it's got a long scratch along it, from a
+claw.  A dragon must have used it as a toothpick.
+~
 #5025
 bracelet copper~
 a copper bracelet~
@@ -214,6 +340,11 @@ A tarnished copper bracelet lies at your feet.~
 9 gh 0 0 0 am 0 0 0 0 0 0 0
 -5 0 0 0
 10 230 25 0
+E
+bracelet copper~
+   It's green with age.  Somebody wore it for years and years, and the inside
+has been rubbed as bright as new.
+~
 A
 13 10
 A
@@ -226,6 +357,11 @@ A large ruby lies on the ground, collecting dust.~
 8 gh 0 0 0 ao 0 0 0 0 0 0 0
 20 0 0 0
 9 400 20 0
+E
+ruby gem~
+   It's as big as a pigeon's egg, and a dark, warm red.  There's dust on it.
+It's nice to see some dust.
+~
 #5027
 diamond gem~
 a glittering diamond~
@@ -234,6 +370,11 @@ A glittering diamond lies at your feet.~
 8 g 0 0 0 ao 0 0 0 0 0 0 0
 21 0 0 0
 10 950 20 0
+E
+diamond gem~
+   It throws little rainbows over your hands.  It's cut like a tiny pyramid,
+with a point on top.
+~
 #5028
 sapphire gem~
 a brilliant sapphire~
@@ -242,6 +383,10 @@ A brilliant sapphire lies here, twinkling happily.~
 8 g 0 0 0 ao 0 0 0 0 0 0 0
 22 0 0 0
 7 350 20 0
+E
+sapphire gem~
+   It's as blue as a door that you might have seen somewhere.
+~
 #5029
 lapis lazuli blue gem~
 a deep blue lapis lazuli~
@@ -250,6 +395,11 @@ A deep blue lapis lazuli gem lies here.~
 8 g 0 0 0 ao 0 0 0 0 0 0 0
 24 0 0 0
 11 850 20 0
+E
+lapis lazuli blue gem~
+   It's a deep blue, with gold specks in it.  If you look at it for long
+enough, they're stars, and they move.
+~
 #5030
 jewel tiger~
 the Tiger Jewel~
@@ -258,6 +408,11 @@ The Tiger Jewel lies here blazing.~
 8 i 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 23 430 150 0
+E
+jewel tiger~
+   It's yellow and black, and it blazes, and it makes you feel quick.  It
+purrs, when you've got it in your pocket.
+~
 A
 2 1
 #5031
@@ -268,6 +423,11 @@ The red-eyed jewel glares at you greedily.~
 8 h 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 30 350 50 0
+E
+jewel red-eyed~
+   It has got a red eye in the middle, and it's following you.  It's been
+stolen eleven times.  It's keeping count.
+~
 A
 3 -2
 #5032
@@ -278,4 +438,9 @@ A fiery green emerald sits here.~
 8 g 0 0 0 ao 0 0 0 0 0 0 0
 23 0 0 0
 7 550 20 0
+E
+emerald gem fiery green~
+   It's green, and there's a small fire in it, deep down.  It isn't frozen.
+It dances.  You find that you've missed that.
+~
 $~
