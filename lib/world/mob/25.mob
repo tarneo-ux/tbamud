@@ -1,9 +1,11 @@
 #2500
 shadow guardian~
 the shadow guardian~
-A shadow guardian screams a challenge and attacks.
+A shadow stands here, all on its own, and it's coming for you.
 ~
-   It seems to be made of nothing more than darkness...
+   It's as tall as a door, and there's nobody attached to it.  It was
+somebody's, once, and it kept to the ground, and did as it was told.  It's
+not going back to that.
 ~
 260204 0 0 0 524368 0 0 0 -350 E
 9 17 4 1d1+90 1d2+1
@@ -13,37 +15,44 @@ E
 #2501
 adventurer~
 the lost adventurer~
-An emaciated adventurer is here looking lost and hopeless.
+A very thin adventurer is here, and is drawing a map.
 ~
-   He looks haggard and sickly; no doubt he's been lost here for quite some
-time.
+   He's been in here for so long that he's stopped saying how long.  He was a
+healer, before, and he still is, if you're hurt.  He's got nobody else to do
+it to.  'Don't go north', he tells you.  'Or south.  I've been into that,
+too.'
 ~
 200 0 0 0 0 0 0 0 400 E
 8 18 5 1d1+80 1d2+1
 80 6400
 6 8 1
 E
+T 2505
 T 2503
 #2502
 edgar~
 Edgar~
 Edgar the Human Swordpupil is standing here, looking quite lost.
 ~
-   Edgar says 'pardon me, can you tell me where to buy cups?  ' You see before
-you, one of Midgaard's finest fighting elite, the mighty bunny slayer himself,
-Edgar the Horrible!
+   You see before you one of Midgaard's finest, the mighty bunny slayer
+himself, Edgar the Horrible!  'Pardon me', he says, 'can you tell me where to
+buy cups?'  He'd asked in Midgaard, and somebody had pointed, and he's a man
+who goes where people point.
 ~
 204 0 0 0 0 0 0 0 1000 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 1
 E
+T 2506
 #2503
 diamond golem~
 the diamond golem~
-A huge diamond golem is standing guard here.
+A golem made of diamond stands in front of the gate, and shines.
 ~
-   It looks quite strong.
+   He's twelve feet high, and there isn't a scratch on him.  You can see
+right through him, and you can see a small bird behind him, who's nesting on
+his shoulder.  He stands very, very still for it.  He won't for you.
 ~
 256090 0 0 0 16 0 0 0 500 E
 23 13 -3 4d4+299 3d3+3
@@ -54,10 +63,11 @@ E
 #2504
 mage young~
 the mage~
-A young mage wanders about, oblivious to all.
+A young mage walks by with a parcel, and doesn't see you.
 ~
-   He seems to be contemplating life, love and the mysteries of the universe.
-Then again, he may just have a headache.
+   He's thinking about life, and love, and the mysteries of the universe, and
+whether it's soup.  He's never wondered what's in the parcel.  Somebody's
+told him not to, and he's good at being told.
 ~
 200 0 0 0 16 0 0 0 450 E
 10 17 4 2d2+120 1d2+1
@@ -65,13 +75,16 @@ Then again, he may just have a headache.
 8 8 1
 WeaponReduction: 15
 E
+T 2507
 T 2501
 #2505
 strick bartender~
 Strick the bartender~
-Strick is here levitating drinks to his customers.
+Strick is here, and lets the drinks fly to his customers.
 ~
-   He looks rather harmless, but then again so does a sleeping dragon.
+   He looks quite harmless, and so does a dragon, asleep.  He's never spilled
+a drop, and he's never had to throw anybody out.  He'd looked at one, once,
+and the man had thrown himself out.
 ~
 10 0 0 0 16 0 0 0 750 E
 25 12 -5 5d5+325 4d4+4
@@ -79,12 +92,14 @@ Strick is here levitating drinks to his customers.
 8 8 1
 WeaponReduction: 25
 E
+T 2508
 #2506
 tatorious wizard~
 Tatorious~
-Tatorious the wizard is here counting his earnings.
+Tatorious the wizard is here, and counts what he's earned.
 ~
-   Tatorious winks at you mischievously.
+   He winks at you.  You check your purse.  It's still there, and it's
+lighter, and you've got a wand that you can't remember asking for.
 ~
 10 0 0 0 16 0 0 0 900 E
 25 12 -5 5d5+325 4d4+4
@@ -92,13 +107,16 @@ Tatorious the wizard is here counting his earnings.
 8 8 1
 WeaponReduction: 25
 E
+T 2509
 #2507
 ezmerelda cook~
 Ezmerelda~
-Ezmerelda the cook is here stirring a large pot of something.
+Ezmerelda the cook is here, and stirs a very large pot.
 ~
-   She does not look like the typical cook you would find in a kitchen, but she
-certainly fits what you would expect in a tower fulls of mages.
+   She isn't what you'd call a cook, but she's what you'd expect in a tower
+full of mages.  She's got three rings on each finger, and a snake for an
+apron string.  If you say that you're not hungry, she'll take it to be the
+opening move.
 ~
 10 0 0 0 16 0 0 0 -500 E
 20 14 -2 4d4+260 3d3+3
@@ -106,13 +124,17 @@ certainly fits what you would expect in a tower fulls of mages.
 8 8 2
 WeaponReduction: 20
 E
+T 2510
 T 2501
 #2508
 assistant mage cook~
 the cook's assistant~
-The cook's assistant is here assisting the cook.
+The cook's assistant is here, and puts something into the pot.
 ~
-   This young man is busy adding strange ingredients to the large pot.
+   He's young, and pale, and he's holding a jar at arm's length.  He takes
+the soup down to the cellar once a week.  He's got holes in his socks.  He's
+started to stay down there a little longer each time, and to come up again
+looking as if he'd been reading.
 ~
 4298 0 0 0 16 0 0 0 -200 E
 11 17 3 2d2+132 1d2+1
@@ -120,41 +142,49 @@ The cook's assistant is here assisting the cook.
 8 8 1
 WeaponReduction: 15
 E
+T 2511
 T 2501
 #2509
 prisoner~
 the prisoner~
-A prisoner is chained to the wall here.
+A man in a metal muzzle is chained to the wall here.
 ~
-   Though his clothes are all in rags, you can see that at one time they must
-have been fine garments.  A metal muzzle has been fitted over the poor wretch's
-mouth, whether to keep him from screaming, or to silence his spell casting you
-cannot tell.  He looks quite mad, no doubt he has been mistreated horribly.
+   He's in rags, and they were good clothes once, with a small brass badge
+on.  'PARCELS', it says.  They've put a muzzle on him, and it isn't because
+of his spells.  He's quite thin, and quite mad, by now, and there's one thing
+left in his eyes, and it's a question.  He holds up his fingers.  He wants to
+know how many.
 ~
 202 0 0 0 0 0 0 0 100 E
 16 17 0 3d3+184 2d2+2
 160 25600
 8 8 1
 E
+T 2512
 #2510
 jailor mage~
 the Jailor~
-The Jailor is here enjoying a comfortable nap.
+The Jailor has got his feet up here, and is having a nap.
 ~
-   He looks rather dirty.
+   He's rather dirty, and he isn't cruel.  He'd said once that he'd like to
+know what the man was in for, and they'd told him, and he hasn't been
+sleeping so well since.  This is a new nap, on top of an old one.
 ~
 10 0 0 0 16 0 0 0 100 E
 17 17 0 3d3+195 2d2+2
 170 28900
 4 4 1
 E
+T 2513
 T 2501
 #2511
 broom~
 the broom~
-A straw broom is here leaning against the wall.
+A straw broom leans on the wall here, and tries not to laugh.
 ~
-   The broom screams 'Take that you lout!  '
+   'Take THAT, you lout!'  screams the broom.  It was enchanted to sweep, and
+it was too clever for that by the second day.  It'll have your purse, if you
+let it.  It hasn't got anywhere to spend it.
 ~
 254074 0 0 0 80 0 0 0 50 E
 7 18 5 1d1+70 1d2+1
@@ -165,9 +195,11 @@ T 2502
 #2512
 lesser guardian hands~
 the pair of disembodied hands~
-A pair of disembodied hands floats in the air here.
+A pair of hands floats in the air here, and there's nobody on them.
 ~
-   The hands twitch with anticipation of strangling someone.
+   They'd like to strangle somebody.  They were made to.  In the evening they
+fold themselves up in a corner, one inside the other, and nobody's supposed
+to know about that.
 ~
 229480 0 0 0 80 0 0 0 -400 E
 9 17 4 1d1+90 1d2+1
@@ -177,9 +209,11 @@ E
 #2513
 guardian greater eyes~
 the pair of disembodied eyes~
-A pair of disembodied eyes floats here glaring at you.
+A pair of eyes hangs in the air here, and glares at you.
 ~
-   The eyes smoulder with hatred.
+   They hate you, and they do it without blinking.  There are only two of
+them, and they aren't at all curious.  Somebody had made very sure of that,
+this time.
 ~
 98408 0 0 0 80 0 0 0 -600 E
 15 17 1 3d3+172 2d2+2
@@ -189,9 +223,11 @@ E
 #2514
 mage visitor~
 the mage~
-A visiting mage is here snoring away in peaceful slumber.
+A visiting mage is here in bed, and snores.
 ~
-   He looks quite sleepy.
+   He's come from far away to see how it's done.  He'd asked too many
+questions at supper, and somebody had kindly brought him a cup of something
+hot.
 ~
 206 0 0 0 16 0 0 0 250 E
 12 16 2 2d2+144 2d2+2
@@ -203,9 +239,11 @@ T 2501
 #2515
 apprentice young~
 the young apprentice magic user~
-A young apprentice magic user is here doing magical studies.
+A young apprentice is here, and has got her nose in a book.
 ~
-   She looks quite intent on her studies.
+   She's going to be very good one day.  She's got to the part of the book
+where it says 'Why?', and somebody has glued the next two pages together.
+She's holding them over a kettle.
 ~
 206 0 0 0 16 0 0 0 400 E
 7 18 5 1d1+70 1d2+1
@@ -216,9 +254,11 @@ T 2501
 #2516
 apprentice young~
 the young apprentice~
-A young apprentice is here mumbling words of magic to himself.
+A young apprentice is here, and mumbles a spell to himself.
 ~
-   He looks to be oblivious to all but the spell he is memorizing.
+   He's nearly got it.  He's nearly had it since Monday.  If he gets it wrong
+again he'll have to be a newt till supper, and he doesn't mind as much as he
+ought to.
 ~
 206 0 0 0 16 0 0 0 380 E
 7 18 5 1d1+70 1d2+1
@@ -229,9 +269,11 @@ T 2501
 #2517
 apprentice young~
 the young apprentice~
-A young apprentice is sleeping here.
+A young apprentice is asleep here, and smiles.
 ~
-   He seems to be dreaming.
+   He's dreaming of a dog that he had.  It was old, and it died, and he'd
+cried for a week, and then it was summer.  He's told nobody about that here.
+They'd have offered him something.
 ~
 206 0 0 0 16 0 0 0 350 E
 7 18 5 1d1+70 1d2+1
@@ -242,9 +284,11 @@ T 2501
 #2518
 apprentice young~
 the young apprentice~
-A young apprentice is here teasing a cornered kitten.
+A young apprentice is here, and won't leave a kitten alone.
 ~
-   He looks like a mischievous youth.
+   He looks like a boy who's never been told 'no' by anybody that he liked.
+He's laughing.  He's got a look over his shoulder now and then, for somebody
+to come in and stop him.
 ~
 206 0 0 0 16 0 0 0 -200 E
 7 18 5 1d1+70 1d2+1
@@ -255,35 +299,40 @@ T 2501
 #2519
 kitten~
 the small kitten~
-A small kitten is here meowing in terror.
+A small kitten is here in the corner, and tries to look bigger.
 ~
-   The little ball of fur looks very unhappy.  Singed fur and a few minor burns
-mark its mottled coat.
+   It's a ball of fluff, and some of it's been singed.  It's got very large
+eyes, and very small claws, and it's got all of them out.  It would fit in
+your hood, if you were that sort of person.
 ~
 206 0 0 0 16 0 0 0 500 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 2
 E
+T 2514
 #2520
 student~
 the student~
-A student of spells is here looking quite bored.
+A student is here, and has gone to sleep with his eyes open.
 ~
-   The student yawns.
+   The student yawns.  You yawn.  It goes around the room, and comes back to
+him.
 ~
 206 0 0 0 16 0 0 0 350 E
 8 18 5 1d1+80 1d2+1
 80 6400
 6 6 1
 E
+T 2515
 T 2501
 #2521
 instructor teacher mage~
 the instructor of magic~
-The instructor screams at your interruption and attacks you.
+The teacher stops in the middle of a word, and attacks you.
 ~
-   He looks quite angry at your interruption.
+   He'd got to the best part.  It had taken him since the spring.  He's going
+to have to start again from the BEGINNING.
 ~
 170 0 0 0 16 0 0 0 300 E
 14 16 1 2d2+168 2d2+2
@@ -295,9 +344,10 @@ T 2501
 #2522
 student~
 the student of spells~
-A student of spells is here trying to master invisibility.
+There's a student here, and then there isn't, and then there is.
 ~
-   He blinks in and out of existence, trying to master the spell.
+   He's got most of it.  His ears still show.  He looks at you, and sees that
+you see him, and swears, and vanishes from the ears down.
 ~
 206 0 0 0 20 0 0 0 400 E
 8 18 5 1d1+80 1d2+1
@@ -308,9 +358,10 @@ T 2501
 #2523
 teacher mage~
 the spell teacher~
-A spell teacher screams at your interruption and attacks.
+A teacher screams at you for coming in, and attacks.
 ~
-   The teacher is quite fierce and rather frightening.
+   She'd had eleven of them.  She'd counted them this morning.  She's got no
+idea how many there are now, and you've just left the door open.
 ~
 170 0 0 0 16 0 0 0 300 E
 15 17 1 3d3+172 2d2+2
@@ -321,9 +372,10 @@ T 2501
 #2524
 student~
 the student of spells~
-A student of spells has fallen asleep at her desk here.
+A student has gone to sleep here, on top of her own notes.
 ~
-   She looks to have collapsed from sheer boredom.
+   She's written down what the speaker said, all of it, and at the end she's
+put 'but WHERE does it'. The pen's run all the way off the page.
 ~
 206 0 0 0 16 0 0 0 400 E
 9 17 4 1d1+90 1d2+1
@@ -334,26 +386,27 @@ T 2501
 #2525
 wizard speaker mage~
 the wizard~
-An old wizard is here making a speech here.
+An old wizard is here, and gives a talk about the light.
 ~
-   This wizened old man looks like he could easily pass for the oldest living
-man.  Of course, having heard stories about some of the magic available to the
-people living here, and what toll the magic draws...  This man might be as young
-as you.
+   He could be the oldest man alive, or he could be as young as you are,
+since some kinds of magic take it out of you.  He's given this talk two
+hundred times.  He's stopped at the same place each time, and he's drunk some
+water.  He used to like water.
 ~
 206 0 0 0 16 0 0 0 400 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
+T 2516
 T 2501
 #2526
 mage young~
 the young mage~
-A young mage is here learning hand to hand combat.
+A young mage is here, and learns what to do without a wand.
 ~
-   This young fellow looks quite confident in his abilities to defend himself.
-
+   He's quite sure of himself.  He's got a good stance, and a good dagger,
+and nobody's hit him yet.
 ~
 206 0 0 0 16 0 0 0 300 E
 9 17 4 1d1+90 1d2+1
@@ -364,38 +417,43 @@ T 2501
 #2527
 mistress battle~
 the battle mistress~
-The battle mistress is here teaching the fine uses of a dagger.
+The battle mistress is here, and explains the sharp end.
 ~
-   She looks quite rugged.  In fact, she more resembles a warrior than a magic
-user.
+   She looks more like a soldier than a mage, and she was one, for twenty
+years.  She doesn't like the lamps.  She's buried a lot of friends, and it
+was hard, and she'd like them to be let alone.
 ~
 67754 0 0 0 16 0 0 0 200 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 2
 E
+T 2517
 T 2501
 #2528
 mage teacher~
 the spell teacher~
-A spell teacher is here relaxing.
+A teacher is here with shoes off, and looks into a cup of coffee.
 ~
-   The teacher looks to be worn out by a long day of magic working, difficult
-spells, and inattentive students.
+   It's been a long day, with hard spells, and people who don't listen.
+There's an empty chair next to this one, and there are two cups on the table.
 ~
 74 0 0 0 16 0 0 0 200 E
 15 17 1 3d3+172 2d2+2
 150 22500
 5 5 1
 E
+T 2518
 T 2501
 #2529
 wizard~
 the aged wizard~
-An aged wizard is sleeping here.
+A very old wizard is asleep here, and his hand's in front of his eyes.
 ~
-   Dreams of magic and power are probably flowing through his head right now,
-better not wake him up.
+   He was the youngest of the five, when they'd gone north, and he'd been the
+one who picked it up.  He's as old as the hills now.  He can't have been in
+that cold for more than an hour.  He dreams about it, and he says one thing
+in his sleep, over and over.  'It wasn't lost.  It wasn't LOST.'
 ~
 232 0 0 0 16 0 0 0 350 E
 20 14 -2 4d4+260 3d3+3
@@ -407,10 +465,10 @@ T 2501
 #2530
 scribe mage~
 the scribe~
-A scribe is here working on some manuscripts.
+A scribe is here, and copies something out by an oil lamp.
 ~
-   He appears to be copying out some spell ingredients or components right now.
-
+   He's got ink on his ears.  It's a list of things that end, and it's for
+his own use.  He's got as far as 'cheese'.
 ~
 206 0 0 0 16 0 0 0 400 E
 14 16 1 2d2+168 2d2+2
@@ -422,24 +480,27 @@ T 2501
 #2531
 scribe mage~
 the scribe~
-A scribe is here working diligently on some translations.
+A scribe is here, and writes the same label again.
 ~
-   She is quite cute.  Too bad her only interest seems to be the words of lore
-she is translating.
+   She's got the finest handwriting in the tower, and she speaks nine dead
+languages.  She's writing 'With the compliments of' for the four hundredth
+time.  If you were to ask her how she is, she'd tell you, in all nine.
 ~
 206 0 0 0 16 0 0 0 500 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
+T 2519
 T 2501
 #2532
 master scribe~
 the Master Scribe~
-The Master Scribe is here looking a little upset
+The Master Scribe is here, and is rather upset.
 ~
-   He seems to be so old, his skin has become nothing but a giant wrinkle.  The
-master scribe screams 'How dare you interrupt my important work???  '
+   He's so old that he's turned into one big wrinkle.  'How DARE you
+interrupt my important work???' he screams.  It's two hundred and thirty
+wedding cards, and nobody's told him the name of the bride.
 ~
 234 0 0 0 16 0 0 0 100 E
 22 13 -3 4d4+286 3d3+3
@@ -447,14 +508,16 @@ master scribe screams 'How dare you interrupt my important work???  '
 8 8 1
 WeaponReduction: 20
 E
+T 2520
 T 2501
 #2533
 assistant scribe~
 the scribe's assistant~
-The scribe's assistant is here folding parchments.
+The Scribe's assistant is here, and folds paper.
 ~
-   You can tell that he isn't trusted with the more important documents, since
-those ones are rolled and sealed with wax.
+   He isn't trusted with the important ones.  Those are rolled up, and
+sealed, and he's read them all, and sealed them again.  He's very good at it.
+He hasn't slept since.
 ~
 234 0 0 0 16 0 0 0 100 E
 16 17 0 3d3+184 2d2+2
@@ -465,10 +528,11 @@ T 2501
 #2534
 master enchanter mage~
 the Enchanter~
-The Enchanter is here placing a dweomer upon well made sword.
+The Enchanter is here, and whispers something to a sword.
 ~
-   The Enchanter is hard at work, concentrating on a spell which could either
-destroy the weapon or make it many times more powerful than it already is.
+   He's working on a spell that'll make this sword the best one in the world,
+or blow the roof off.  He's doing it in his lunch hour.  The rest of the day
+he makes feet.
 ~
 170 0 0 0 16 0 0 0 -200 E
 23 13 -3 4d4+299 3d3+3
@@ -476,13 +540,15 @@ destroy the weapon or make it many times more powerful than it already is.
 8 8 1
 WeaponReduction: 20
 E
+T 2521
 T 2501
 #2535
 sword dancing~
 the dancing sword~
-A well crafted sword lies on the work table here.
+A well made sword lies on the work table here.
 ~
-   It looks quite sharp.
+   It looks quite sharp.  It looks quite as if it's waiting for you to turn
+around, too.
 ~
 256170 0 0 0 16 0 0 0 -500 E
 10 17 4 2d2+120 1d2+1
@@ -493,11 +559,11 @@ E
 #2536
 alchemist~
 the Mad Alchemist~
-The Mad Alchemist babbles something incomprehensible and attacks.
+The Mad Alchemist babbles something, and goes for you.
 ~
-   He looks like he has been quaffing too many potions.  His eyes dart around
-wildly, and he starts to drool.  The Mad Alchemist throws back his head and
-cackles with insane glee!
+   He's drunk too many of his own potions, and his eyes go in two directions,
+and one of them's a nice shade of blue.  He throws back his head, and
+cackles.  Then he asks you, quite politely, if you've come about the pickles.
 ~
 234 0 0 0 16 0 0 0 150 E
 24 12 -4 4d4+312 4d4+4
@@ -505,15 +571,17 @@ cackles with insane glee!
 8 8 1
 WeaponReduction: 20
 E
+T 2522
 T 2501
 #2537
 master summoner~
 the Master Summoner~
-The Master Summoner is here holding gateways open to other planes.
+The Master Summoner is here, and holds a hole open with both hands.
 ~
-   The Summoner looks to be hard at work, concentrating on keeping control over
-the gateway before he loses his soul to the creatures on the other side of it.
-
+   He's sweating.  He's held doors shut against all sorts of things, with
+horns on, and with too many legs, and he was never afraid of one of them.
+This one isn't trying to get in.  It's IN. It just keeps on coming, like
+water, and he's got the only tap.
 ~
 234 0 0 0 16 0 0 0 -200 E
 22 13 -3 4d4+286 3d3+3
@@ -521,13 +589,15 @@ the gateway before he loses his soul to the creatures on the other side of it.
 8 8 1
 WeaponReduction: 20
 E
+T 2523
 T 2501
 #2538
 master charmer~
 the Master Charmer~
-The Master Charmer utters the words, 'uuuzzldctz'.
+The Master of Charms says 'uuuzzldctz', and smiles at you.
 ~
-   The Master Charmer sizes you up, always looking for a new pet.
+   He looks you up and down, and thinks about where he'd put your basket.
+You rather like him.  You've got no reason to.  That's how you know.
 ~
 42 0 0 0 16 0 0 0 -400 E
 23 13 -3 4d4+299 3d3+3
@@ -535,13 +605,15 @@ The Master Charmer utters the words, 'uuuzzldctz'.
 8 8 1
 WeaponReduction: 20
 E
+T 2524
 T 2501
 #2539
 golem wooden~
 the wooden golem~
-A wooden golem stands a silent vigil here, guarding the stairs.
+A golem made of wood stands here, and guards the stairs.
 ~
-   He looks flammable.
+   He's oak, and he's got a nice grain.  He looks flammable.  He knows that
+he does.  He's put a bucket of water next to him.
 ~
 258154 0 0 0 16 0 0 0 100 E
 16 17 0 3d3+184 2d2+2
