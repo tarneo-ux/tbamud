@@ -1,35 +1,42 @@
 #5000
 dervish raggedy~
 the dervish~
-A raggedy dervish walks on aimlessly.
+A raggedy dervish walks on, aimlessly.
 ~
    Dressed in loose fitting rags, this man looks like he could use some rest.
+He's following the footprints.  He's been following them since he came around
+the pyramid the first time, and he has started to think that he knows those
+feet.
 ~
 204 0 0 0 1572864 0 0 0 900 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 5003
 #5001
 dervish large~
 the dervish~
 A large dervish watches for signs of trouble.
 ~
-   Dressed in loose fitting rags, this man looks like he could use LOTS of rest.
-
+   Dressed in loose fitting rags, this man looks like he could use LOTS of
+rest.  He's guarding the footprints.  Nobody asked him to.  If somebody
+sweeps them away, he says, then nobody will be able to come home.
 ~
 104 0 0 0 1572864 0 0 0 650 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 5004
 #5002
 snake coral~
 the coral snake~
-A brightly colored snake slithers along the sands.
+A brightly colored snake slithers along the sand.
 ~
-   This relatively harmless snake has bright alternating bands of red, yellow
-and black.
+   This relatively harmless snake has bright bands of red, yellow and black.
+It leaves a wavy line behind it.  It goes back now and then to make it
+neater.
 ~
 72 0 0 0 0 0 0 0 -10 E
 4 19 7 0d0+40 1d2+0
@@ -41,7 +48,8 @@ scorpion small~
 the small scorpion~
 A small, red scorpion scuttles away at your approach.
 ~
-   The little tail is mighty dangerous for such a small creature.
+   The little tail is mighty dangerous for such a small creature.  It has had
+its tail up for years, because it's never been sure that you had finished.
 ~
 72 0 0 0 0 0 0 0 -50 E
 3 19 8 0d0+30 1d2+0
@@ -53,7 +61,9 @@ worm giant purple~
 the sand worm~
 A giant, purple sand worm thrusts up out of the sand and attacks!
 ~
-   He's big, mean, and purple.  Watch out!
+   He's big, mean, and purple.  Watch out!  He listens for footsteps.  Four
+thousand people walked over his roof for nine days, and he hasn't had a wink
+of sleep since.
 ~
 165946 0 0 0 80 0 0 0 -300 E
 21 13 -2 4d4+273 3d3+3
@@ -67,7 +77,10 @@ dragon brass~
 the brass dragon~
 A very large brass dragon steps out of the darkness and says 'Hello.'
 ~
-   Then adds to it, 'Prepare to die, have a nice day!  '
+   Then adds to it, 'Prepare to die, have a nice day!'  He means both.  He's
+got the manners of a duke, and he hasn't had anyone to talk to for so long.
+He'd love to hear about your journey, all of it.  He'll try not to eat you
+before the end.
 ~
 65562 0 0 0 65552 0 0 0 950 E
 20 14 -2 4d4+260 3d3+3
@@ -75,14 +88,17 @@ A very large brass dragon steps out of the darkness and says 'Hello.'
 8 8 2
 WeaponReduction: 20
 E
+T 5005
 T 5002
 #5006
 nomad leader~
 the nomad leader~
-The nomad leader sits silently in prayer.
+The nomad leader sits here, very straight, and waits.
 ~
-   He is clad in silk robes lined with gold thread.  At his side is a large,
-engraved cutlass.  He has an especially haughty air about him.
+   He's clad in silk robes lined with gold thread, and he has a large,
+engraved cutlass at his side.  He has an especially haughty air about him.
+It's hunger.  He looks at the light on the wall of the tent, which hasn't
+moved, and then at the dates, which haven't either.
 ~
 2186 0 0 0 16 0 0 0 950 E
 14 16 1 2d2+168 2d2+2
@@ -90,13 +106,16 @@ engraved cutlass.  He has an especially haughty air about him.
 6 6 1
 WeaponReduction: 15
 E
+T 5006
 #5007
 nomad commander~
 the nomad commander~
-The nomad commander stands here staring at you suspiciously.
+The nomad commander stands here, staring at you suspiciously.
 ~
-   This is the nomad leader's second in command.  His clothes are richly woven
-of silk and gold thread.  A nasty cutlass hangs at his side.
+   This is the nomad leader's second in command.  His clothes are of silk and
+gold thread, and a nasty cutlass hangs at his side.  He worked out what's
+wrong with the sun after about a week.  He's been waiting for the right
+moment to bring it up.
 ~
 2186 0 0 0 0 0 0 0 900 E
 12 16 2 2d2+144 2d2+2
@@ -104,12 +123,14 @@ of silk and gold thread.  A nasty cutlass hangs at his side.
 8 8 1
 WeaponReduction: 15
 E
+T 5007
 #5008
 nomad warrior~
 the nomad warrior~
 A proud nomad warrior stands here.
 ~
-   This warrior is dressed in typical nomad clothing and looks quite mean.
+   This warrior is dressed in typical nomad clothing, and looks quite mean.
+He was told to keep watch until sundown.  Then he gets paid.
 ~
 10 0 0 0 0 0 0 0 700 E
 10 17 4 2d2+120 1d2+1
@@ -118,24 +139,31 @@ A proud nomad warrior stands here.
 WeaponReduction: 15
 E
 #5009
-slave young~
-the slave~
-A young slave sits here staring at you with pleading eyes.
+traveler young~
+the young traveler~
+A young traveler sits here on a bag, ready to go.
 ~
-   She looks quite thin and weak.
+   She looks thin and tired, and very hopeful.  She's sold everything that
+she had to go to the city where nothing breaks.  She's got a list of things
+that she's going to do on the first day.  She shows it to you.  It's a good
+list.
 ~
 138 0 0 0 0 0 0 0 1000 E
 3 19 8 0d0+30 1d2+0
 30 900
 5 5 2
 E
+T 5008
 #5010
-dracolich lich~
-the dracolich~
-A pile of bones rises up to form a skeletal dracolich.
+bone dragon bones~
+the bone dragon~
+A heap of bones gets up, and becomes a dragon.
 ~
-   The dracolich is now only bone with pieces of flesh hanging from it.
-Obviously it no longer fears death.
+   There's nothing left of him but bone, and a few bits that he hasn't got
+around to losing.  He isn't afraid of death.  He'd been looking forward to
+it.  He goes through all of this again for each of you, and there's something
+in the empty eyes that isn't hate at all.  It says, 'Properly, this time.
+Please.'
 ~
 649274 0 0 0 65620 0 0 0 -1000 E
 24 12 -4 4d4+312 4d4+4
@@ -143,13 +171,17 @@ Obviously it no longer fears death.
 8 8 0
 WeaponReduction: 20
 E
+T 5009
 T 5001
 #5011
-drider~
-the drider~
-The drider looks at you viciously while it draws its sword.
+spider woman spider-woman~
+the spider-woman~
+A spider-woman draws her sword, and looks at you viciously.
 ~
-   This half-spider, half-drow creature is a formidable opponent.
+   She's a woman to the waist, and a spider from there on, and both halves
+are cross.  She was sent up from the city below to find out where the pretty
+lights in the lake come from.  She doesn't like boats.  She doesn't like
+water.  She's got eight wet feet.
 ~
 104 0 0 0 65552 0 0 0 -1000 E
 8 18 5 1d1+80 1d2+1
@@ -157,25 +189,28 @@ The drider looks at you viciously while it draws its sword.
 8 8 0
 E
 #5012
-duergar dark dwarf~
+dark dwarf~
 the dark dwarf~
-A duergar is here mining precious stones with his pick.
+A dark dwarf is here, mining with a pick.
 ~
-   The duergar could probably crush your head as easily as he does those rocks.
-
+   This gray little dwarf could crush your head as easily as those rocks.  He
+doesn't look up.  The shift ends when the lamp burns down, and somebody has
+given him a very good lamp.
 ~
 104 0 0 0 65552 0 0 0 -850 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 5011
 #5013
-myconoid~
-the myconoid~
-A myconoid lumbers along peacefully.
+mushroom folk one~
+the mushroom man~
+One of the mushroom folk lumbers along peacefully.
 ~
-   The myconoid looks something like a giant mushroom (and probably has the same
-effect).
+   It looks something like a giant mushroom, and it probably has the same
+effect.  It bows to you.  Then it turns back to the lamp, and you can see
+that it's gone quite pale on the side that faces it.
 ~
 200 0 0 0 16 0 0 0 850 E
 6 18 6 1d1+60 1d2+1
@@ -183,11 +218,13 @@ effect).
 8 8 1
 E
 #5014
-myconoid shaman~
-the myconoid shaman~
-A rather large myconoid stands here chanting in a strange tongue.
+mushroom priest~
+the mushroom priest~
+A rather large mushroom stands here, chanting in a strange tongue.
 ~
-   The shaman shoots spores into the air.
+   The priest puffs gold dust at the lamp, and waits, and nothing grows.  It
+does it again.  It has been doing so for a long time, and it's getting
+worried, and it can't tell the others.
 ~
 2380 0 0 0 16 0 0 0 950 E
 14 16 1 2d2+168 2d2+2
@@ -195,14 +232,16 @@ A rather large myconoid stands here chanting in a strange tongue.
 8 8 1
 WeaponReduction: 15
 E
+T 5010
 T 5001
 #5015
-dustdigger oasis~
-the dustdigger~
+false oasis~
+the false oasis~
 A small oasis invites you to dive in.
 ~
-   Looking a little closer at this oasis, you begin to wonder why it seems to be
-moving about...
+   Looking a little closer at this oasis, you begin to wonder why it seems to
+be moving about... The palm trees are looking at you.  That isn't a pool.
+That's a tongue.
 ~
 196654 0 0 0 0 0 0 0 -200 E
 7 18 5 1d1+70 1d2+1
@@ -215,11 +254,14 @@ the camel~
 A very dangerous creature, a camel, snorts at you.
 ~
    It is advisable not to mess with this creature.  After all, you have heard
-many a horror story about experiences with camels.  Bad experiences.
+many a horror story about experiences with camels.  Bad experiences.  It's
+chewing.  It started before you came, and it's going to go on after you're
+gone, and it wants you to know that.
 ~
 65578 0 0 0 0 0 0 0 -351 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 0
 E
+T 5012
 $
