@@ -4,44 +4,42 @@ a ringmail vest~
 A vest made of iron rings lies heaped on the floor.~
 ~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
-6 0 0 0
+7 0 0 0
 50 800 40 25 0
 E
 vest ringmail~
    It's a vest of iron rings, and it's light enough to run in.  Somebody had.
 ~
 A
-17 -1
+2 2
 #5201
 helm iron~
 an iron helm~
 An iron helm has been left on the ground.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
-7 0 0 0
-10 500 80 12 0
+10 0 0 0
+10 500 80 25 0
 E
 helm iron~
    It has a dent on top.  It came from above, like everything else that
 night.
 ~
 A
-18 -2
+5 1
 #5202
 gauntlets iron~
 a pair of iron gauntlets~
 A pair of iron gauntlets rests heavily on the ground.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
-7 0 0 0
-10 220 90 12 0
+8 0 0 0
+10 220 90 25 0
 E
 gauntlets iron~
    They're heavy, and good, and there's a tag on them from the mender.
 'READY SATURDAY.'
 ~
-A
-18 -3
 A
 19 1
 #5203
@@ -50,78 +48,72 @@ a pair of iron sleeves~
 A set of iron sleeves lies on the ground.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
-7 0 0 0
-10 245 50 12 0
+8 0 0 0
+10 245 50 25 0
 E
 sleeves iron~
    They're iron, and they've been polished on the inside by somebody's
 elbows.
 ~
 A
-18 -4
-A
-19 2
+1 1
 #5204
 boots iron~
 a pair of iron boots~
 A pair of iron boots has been left here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
-4 0 0 0
-6 800 200 12 0
+8 0 0 0
+6 800 200 25 0
 E
 boots iron~
    They're too heavy to run in.  That's why they're here.
 ~
 A
-18 -1
-A
-2 -2
+13 10
 #5205
 greaves iron~
 a set of iron greaves~
 A set of iron greaves lies here, unattended.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
-7 0 0 0
-10 540 21 12 0
+10 0 0 0
+10 540 21 25 0
 E
 greaves iron~
    They're iron plates for your legs.  The left one has been signed by a
 whole class.  'GET WELL SOON, KARIM.'
 ~
 A
-18 -3
-A
-2 -3
+13 10
 #5206
 girth iron~
 an iron girth~
 A small iron girth lies at your feet.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
-4 0 0 0
-6 420 60 12 0
+8 0 0 0
+6 420 60 25 0
 E
 girth iron~
    It's a small iron girth, for a small, round person.  The mayor had it made
 for the harvest feast.  He never got to sit down in it.
 ~
+A
+13 15
 #5207
 plate breast iron~
 a battered iron breast plate~
 A battered iron breast plate lies here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
-5 0 0 0
+6 0 0 0
 50 800 15 12 0
 E
 plate breast iron~
    There's a hole in it, right through, with edges like wax.  It's Abdul's
 work.  He never made one as thin again.
 ~
-A
-18 -5
 #5208
 shield iron~
 a sturdy iron shield~
@@ -241,7 +233,8 @@ A demon-faced talisman glares at you angrily.~
 E
 talisman demon~
    It's a demon's face, and it glares.  If you turn it upside down it's an
-old man, laughing.
+old man, laughing.  He'd love to hang around your neck.  You'd be weak and
+clumsy as long as he did, and he'd never leave you.
 ~
 A
 1 -3
@@ -303,6 +296,8 @@ robe black silk~
    It's the robe of a priest, and it's very fine.  The sleeves have been tied
 together, to carry a child in.
 ~
+A
+12 10
 #5223
 cloak green~
 a dark green cloak~
@@ -486,7 +481,7 @@ of the temple, one for each quarter of the city.  The name has been cut into
 the back: 'Temple'.
 ~
 A
-13 1
+13 10
 #5236
 stone lavender pale~
 a pale lavender stone~
@@ -534,7 +529,7 @@ temple, one for each quarter of the city.  The name has been cut into the
 back: 'Lion Gate, by the well'.
 ~
 A
-17 -1
+17 -10
 #5239
 stone gray dull~
 a dull gray stone~
@@ -554,7 +549,7 @@ stone purple vibrant~
 a vibrant purple stone~
 A stunningly vibrant purple stone attracts your attention.~
 ~
-8 dgh 0 0 0 ao 0 0 0 0 0 0 0
+8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 10 1000 100 12 0
 E
@@ -564,13 +559,13 @@ the dome of the temple, one for each quarter of the city.  The name has been
 cut into the back: 'Players' Corner'.
 ~
 A
-13 -50
+6 4
 #5241
 stone pink green~
 a pink and green stone~
 A bright pink and green stone has been left here.~
 ~
-8 dgh 0 0 0 ao 0 0 0 0 0 0 0
+8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 10 660 100 12 0
 E
@@ -580,13 +575,13 @@ fifteen in the dome of the temple, one for each quarter of the city.  The
 name has been cut into the back: 'Market'.
 ~
 A
-18 -5
+18 1
 #5242
 stone green pale~
 a pale green stone~
 A pale green stone lies here collecting dust.~
 ~
-8 dgh 0 0 0 ao 0 0 0 0 0 0 0
+8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 10 710 100 12 0
 E
@@ -596,13 +591,13 @@ temple, one for each quarter of the city.  The name has been cut into the
 back: 'Hot Springs'.
 ~
 A
-19 -5
+19 1
 #5243
 stone clear~
 a clear stone~
 An odd clear stone lies at your feet.~
 ~
-8 dgh 0 0 0 ao 0 0 0 0 0 0 0
+8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
 10 890 100 12 0
 E
@@ -613,7 +608,7 @@ temple, one for each quarter of the city.  The name has been cut into the
 back: 'Fig Row'.
 ~
 A
-17 -3
+12 10
 #5244
 stone iridescent~
 an iridescent stone~
@@ -626,7 +621,8 @@ E
 stone iridescent~
    This stone is every color, one after the other.  It was one of the fifteen
 in the dome of the temple, one for each quarter of the city.  The name has
-been cut into the back: 'EVERYBODY'.
+been cut into the back: 'EVERYBODY'.  It's cold, and it would like you to
+hold it.  It would hold on to you, too, and take a good deal of your life.
 ~
 A
 13 -50
