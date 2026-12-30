@@ -28,6 +28,7 @@
 #include "modify.h"
 #include "oasis.h"
 #include "prefedit.h"
+#include "teleport.h"
 
 /* local file scope variables */
 static int extractions_pending = 0;
@@ -508,6 +509,7 @@ void char_to_room(struct char_data *ch, room_rnum room)
     ch->next_in_room = world[room].people;
     world[room].people = ch;
     IN_ROOM(ch) = room;
+    visit_zone(ch);
 
     /* A teleport can put ch back in the same room with its attacker. */
     clear_pet_combat_if_idle(ch);

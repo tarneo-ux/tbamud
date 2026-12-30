@@ -25,6 +25,7 @@
 #include "class.h"
 #include "race.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
+#include "teleport.h"
 
 #define LOAD_HIT	0
 #define LOAD_MANA	1
@@ -599,6 +600,7 @@ int load_char(const char *name, struct char_data *ch)
 
       case 'V':
 	     if (!strcmp(tag, "Vars"))	read_saved_vars_ascii(fl, ch, atoi(line));
+	else if (!strcmp(tag, "Vist"))	load_visited_zones(fl, ch);
       break;
 
       case 'W':
@@ -889,6 +891,7 @@ void save_char(struct char_data * ch)
     fprintf(fl, "%d\n", NOTHING);
   }
   if (GET_QUEST(ch)        != PFDEF_CURRQUEST)  fprintf(fl, "Qcur: %d\n", GET_QUEST(ch));
+  save_visited_zones(fl, ch);
 
  if (SCRIPT(ch)) {
    for (t = TRIGGERS(SCRIPT(ch)); t; t = t->next)

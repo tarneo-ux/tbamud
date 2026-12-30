@@ -160,7 +160,7 @@ elseif %cmd.mudcommand% == quit || %cmd.mudcommand% == afk
   %at% %actor% %force% %actor% %cmd% %arg%
   wait 1 sec
   halt
-elseif %cmd% == return || %cmd% == recall || %cmd% == teleport || %cmd.mudcommand% == goto
+elseif %cmd% == return || %cmd% == recall || %cmd.mudcommand% == teleport || %cmd.mudcommand% == goto
   %send% %actor% Because you have decided to %cmd%, you cannot finish the reading.
   %echoaround% %actor% %actor.name% has to leave the reading now.
   wait 1 sec
@@ -534,7 +534,7 @@ if %cmd.mudcommand% == quit || %cmd.mudcommand% == afk
     return 0
     halt
   end
-elseif %cmd% == return || %cmd% == recall || %cmd% == teleport || %cmd.mudcommand% == goto
+elseif %cmd% == return || %cmd% == recall || %cmd.mudcommand% == teleport || %cmd.mudcommand% == goto
   if %self.vnum% == %zone%04 && %actor.varexists(Making_Tarot_Appointment_%zone%)%
     say I'm sorry but I won't be able to give you an appointment right now.
     say Please come back when you have more time available.

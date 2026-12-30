@@ -30,6 +30,7 @@
 #include "modify.h"
 #include "asciimap.h"
 #include "quest.h"
+#include "teleport.h"
 
 /* prototypes of local functions */
 /* do_diagnose utility functions */
@@ -2855,6 +2856,7 @@ ACMD(do_areas)
   size_t len = 0, cap = 4096;
   char arg[MAX_INPUT_LENGTH], *second, lev_str[MAX_INPUT_LENGTH], *buf;
   bool show_zone = FALSE, overlap = FALSE, overlap_shown = FALSE;
+  bool visited, visited_shown = FALSE;
   const char *old_name;
 
   one_argument(argument, arg);
@@ -2932,15 +2934,21 @@ ACMD(do_areas)
 
     if (show_zone) {
       if (overlap) overlap_shown = TRUE;
+      visited = has_visited_zone(ch, zone_table[i].number);
+      if (visited) visited_shown = TRUE;
       lev_set = get_zone_levels(i, lev_str);
       old_name = former_zone_name(zone_table[i].number);
-      append_area_text(&buf, &cap, &len, "\tn(%3d) %s%-*s\tn %s%s\tn%s%s%s\r\n", ++zcount, overlap ? QRED : QCYN,
+      append_area_text(&buf, &cap, &len, "\tn(%3d)%s%s%-*s\tn %s%s\tn%s%s%s\r\n", ++zcount,
+                 visited ? "*" : " ", overlap ? QRED : QCYN,
                  count_color_chars(zone_table[i].name)+30, zone_table[i].name,
                  lev_set ? "\tc" : "\tn", lev_set ? lev_str : "All Levels",
                  old_name ? " (was " : "", old_name ? old_name : "", old_name ? ")" : "");
     }
   }
   append_area_text(&buf, &cap, &len, "%s%d%s area%s found.\r\n", QYEL, zcount, QNRM, zcount == 1 ? "" : "s");
+
+  if (visited_shown)
+    append_area_text(&buf, &cap, &len, "You have been to the areas marked with a *.\r\n");
 
   if (overlap_shown) {
     append_area_text(&buf, &cap, &len, "Areas shown in \trred\tn may have some creatures outside the specified range.\r\n");

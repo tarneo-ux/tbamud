@@ -276,6 +276,19 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         set_property(TARGET test_areas APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
     endif()
 
+    # test_teleport.c includes teleport.c to reach its table of places.
+    add_mud_test(test_teleport
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/random.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_teleport.c
+    )
+    target_compile_options(test_teleport PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_teleport APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_teleport APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+
     # Section GC drops the rest of act.other.c beyond do_display().
     add_mud_test(test_display
         ${MUD_SRCDIR}/utils.c
