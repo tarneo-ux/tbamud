@@ -1,275 +1,408 @@
 #7900
 Outside Redferne's Residence~
-   A huge cloud forms the plateau on which you are now standing.  The
-wind here is absolutely quiet and the sun is shining warmly upon you.
-From under the cloud you can hear the faint sounds of Midgaard.  Right
-before you to the north lies the grand Mansion of Naris.
+   You're standing on a cloud, and it gives a bit, like a good mattress.  The
+sun's out, and there isn't any wind.  You can hear the bells of Midgaard from
+somewhere under your boots.  The Mansion of Naris is to the north, and the
+chain goes down through a hole in the cloud.
 ~
 79 516 0 0 0 0
 D0
-You see an enormous arched gate leading into this magnificent building.
+You see an enormous arched gate.  There are parcels in front of it.
 ~
 gate huge arched~
 2 7901 7901
 D5
-You see a Huge Chain that anchors the Mansion of Naris to the ground.
+You see a huge chain.  It keeps the house from going anywhere.
 ~
 ~
 0 -1 7918
+E
+parcels parcel boxes box doorstep~
+   There are eleven of them, and there's a shut eye on each of the lids.
+'NO, THANK YOU', it says on the first one, in brown ink.  'NO, THANK YOU' is
+on the second, and it goes on like that.  'I DID say', it says on the last
+one.  A small cloud has been put over them, in case it rains.
+~
+E
+mat door bell note~
+   'I'm IN', says a note by the bell.  'Come up.  If you don't find me, I've
+only just gone.  So sorry.  - R.'
+~
+E
+cloud hole~
+   It's a real one.  It's on the move, a bit, at the edges, and it'll have
+rained itself away by Tuesday.  He'll get another one.  He says that the
+first morning on a new one is the best.
+~
 S
 #7901
 The Southern End Of The Hall~
-   You are standing in a vast hall that is dimly lit, but wherever the
-light comes from, is a mystery.  The walls seem to radiate warmth and
-give the pleasent feeling of being welcome here.  A large portrait is
-hanging on one of the walls.  A large wooden staircase leads up into
-the tower.  To the east there is a high passage away from the hall.
-This ends shortly after by a tall oak door.  The enormous hall extends
-further north from here.  To the south you can see a huge, and VERY
-heavy-looking iron-wrought door.  It looks like this is the only exit
-from this magnificent old house.
+   It's a huge hall, and it's warm, and it feels as if somebody's glad that
+you've come.  There are candles all along the walls, and they've burned
+halfway down.  The hall goes on to the north.  There's an oak door to the
+east, a yellow one to the west, and a very large iron one to the south, with
+a sign on it.  A staircase leads up.
 ~
 79 524 0 0 0 0
 D0
-The hallway continues that way.  You can see more doorways under the
-wooden staircase in that direction.
+The hall goes on, under the stairs.
 ~
 ~
 0 -1 7904
 D1
-You see a tall oak door there.  It looks quite tightly closed to you.
-On it little runes are chiselled into the wood.
+You see a tall oak door.  There are some little runes on it.
 ~
 door oak tall~
 1 -1 7910
 D2
-Here you see a REAL door.  It would be more proper to call this a
-'GATE', rather than a 'door'.  It is really HUGE!  On it hangs a
-large sign with very large letters spelling:
-                EMERGENCY EXIT
+Now this is a REAL door.  You'd really have to call it a GATE. There's a
+large sign on it, in very large letters: EMERGENCY EXIT.
 ~
 gate iron huge~
 2 7901 7900
 D3
-This looks like a 'door' in the meaning of the word.  The ashen wood
-is painted in a peculiar yellow color.  Small letters are written
-with black on it.
+You see an ashen door, and somebody has painted it yellow.  There are some
+letters on it.
 ~
 door ashen ash yellow~
 1 -1 7902
 D4
-You see the staircase extending upwards into the very high tower.
-It ends in what seems like a large bedroom up there.
+The stairs go up, and up.  Somebody has just gone around the corner, in
+slippers.
 ~
 ~
 0 -1 7909
 E
 letters~
-   They read:
-                LIBRARY
+   They say 'LIBRARY'.
 ~
 E
 runes~
-   These runes are utterly strange to you, but you are in luck today:
-Under the runes you can just make out a sentence in Common.  It
-reads:
-Stay out, if you treasure your life.  That is if you are mortal.
+   You can't read them.  Somebody's written it out again underneath, for you:
+'Stay out, if you treasure your life.  That is, if you're mortal.  It's the
+DUST.'
+~
+E
+candles candle~
+   You watch one of them.  A drop of wax runs down the side, and stops, and
+goes white.  It's a little shorter than it was.  You find that you've got a
+lump in your throat, and it's only a candle.
+~
+E
+portrait portraits picture pictures~
+   There's a row of them, all the way along, people, and dogs, and one goose.
+They've all got two dates below them, one for each end.  He's put a small
+vase by the ones whose day it is today.  It's the goose's.
+~
+E
+sign~
+   'EMERGENCY EXIT.' It's the only exit.  He thinks that that's very funny.
+He's been laughing at it for four hundred years.
 ~
 S
 #7902
 Redferne's Library~
-   This is truly a magnificent place!  Books and scrolls lie together
-on every shelf.  A large globe, with the map of the world upon it,
-stands in the dimly lit north-western corner of the room.  Two large
-and comfortable looking leather armchairs adorn the center of the
-library together with a huge oak desk.  Dim light radiates from an
-enormous crystal chandelier hanging down from the ceiling approximately
-10 feet off the floor.  To the east there is a great old ashen door.  A
-large glass window is set in the west wall.
+   It's a lovely library, with books on all the shelves, and more of them on
+the floor, and two leather armchairs with a big oak desk between them.
+There's a globe in the corner, and a chandelier, and a large window.  The
+yellow door is to the east.
 ~
 79 524 0 0 0 0
 D1
-You can see an old ashen door, painted in a peculiar yellow color.
+You see an ashen door, in a peculiar yellow.
 ~
 door ash ashen~
 1 -1 7901
 E
-river~
-   You see a large and winding river cut through the landscape, starting at an
-enormous inland lake, it seeps through Midgaard and finally ends up in the Grand
-Sea on the west coast of the land.
+desk letters letter ink~
+   It's a letter, and the ink's wet.  It's brown, and there's a ring on it,
+from a cup.  'Dear Welmar', it says, 'I hear that they've sent somebody to
+you, too.  It'll be a tall one, for a king.  Before you say yes, ask them ONE
+thing.  Ask who's sitting in the dark for it.'  You look around.  The pen's
+still rolling.
 ~
 E
-out outside beyond~
-   The clouds muster and form the ground on which this entire building is set.
-Through the thinnest of the clouds you can just make out Midgaard with all of
-its magnificent activity.
+board chess chessboard game bishop~
+   There's a small chessboard on the arm of one chair, with a letter from a
+bishop.  'Dear R., it's my move, but the pawns won't get off the board when
+they're taken, and I can't get by.  Is there anything in the RULES? P.S. I
+used to play with a dwarf, in a cellar.  I miss losing to him.'
 ~
 E
-window glass~
-   These windows are really BIG!  They reach from about 20 inches above the
-floor to approximately 10 inches under the ceiling.  If you try and 'look out',
-you might see what might lie beyond these windows.
-~
-E
-chairs leather armchairs chair armchair~
-   These two chairs are exactly alike one another.  They look incredibly
-comfortable.  They are both made from old leather, and yet they seem so worn
-that they can be nothing but a perfect place for a long needed rest.
-~
-E
-midgaard town city~
-   You see a small speck with woods on the west from it, plains to the east from
-it and mountains to the north from it.  To the east of it you can see a thin
-trail lead to a large castle.  Finally you notice a rather large river pour in
-from the east and go through Midgaard in the middle.
+books shelves scrolls shelf~
+   They've all been read, right to the end, and most of them have got a tear
+on the last page.  'Good', he's written there, in brown, on each.  'Sorry
+it's over.'  He's underlined 'over'.
 ~
 E
 globe world map~
-   You see a large world map stretch out on the enormous globe.  It has towns
-drawn in every spot available for such.  In the middle of the map you can spot a
-large town with the name 'MIDGAARD' written over it.  The rest is mountains,
-woods, plains and water.
+   It's a map of the world on a globe, and it turns.  There's a large town in
+the middle of it, called MIDGAARD, and then there are mountains, and woods,
+and plains, and water.  He's stuck pins in it, with small white heads.  There
+are more of them each time around.  One bit, right at the bottom, has got no
+pin, and no name, and somebody's rubbed at it with a thumb.
+~
+E
+thumb bottom~
+   It's below the place that's marked 'Ghenna'. 'I've got an IDEA whose it
+is', he's written, very small, next to the stand.  'It isn't mine to tell.  I
+do wish that somebody would ask who's MISSING it.'
+~
+E
+window glass windows~
+   They're really BIG, these windows.  They go from your knees nearly up to
+the ceiling.  You could look out of one, or look beyond.
+~
+E
+out outside beyond~
+   You see clouds, and the shadow of the house on them.  Where they're thin
+you can see Midgaard, with all of its people running about, and every one of
+them's late for something.
+~
+E
+midgaard town city~
+   It's a small speck, with woods to the west, and plains to the east, and
+mountains to the north.  You can see a thin trail that leads east from it, to
+a large castle.  There's a flag on it.  The river comes in from the east, and
+goes right through the middle.
+~
+E
+river~
+   It comes out of a big lake, and winds about, and goes through Midgaard,
+and it gets to the sea in the end.  It's never once tried not to.
+~
+E
+chairs leather armchairs chair armchair~
+   They're just the same as one another, and they're old, and there's a dent
+in both of them.  One's his.  You sit down in the other one, and it's a
+different shape from him, and from you.  He's never had it mended.
 ~
 S
 #7903
 The Artifact Room Of Naris~
-   This is gloomy and dark room with only a faint light radiating from the
-walls.  A bunch of funny-looking items fill the center of the room.  There
-is no furniture here what-so-ever.  The only way out seems to be west,
-through the low steel door.
+   It's dim in here, and there's no furniture, and a heap of odd things lies
+in the middle of the floor.  You'd have thought that a god would lock up
+something better.  The steel door is to the west.
 ~
 79 524 0 0 0 0
 D3
-You see only the back of a safe's steel door.
+You see the back of a safe's steel door.
 ~
 door steel safe~
 2 7900 7910
+E
+things thing heap items odd~
+   There's a shoe, a child's one.  There's half a biscuit, and a train ticket
+from a place that hasn't got trains, and a very bad drawing of a horse.  He
+could have had crowns.  There's a card on each of them, with a name, and a
+day.  'She laughed so much that she fell off the wall', says the one on the
+shoe.
+~
+E
+walls light~
+   It isn't the pale kind.  It's a jar of fireflies, and he lets them out in
+the morning.
+~
 S
 #7904
 The Northern End Of The Hall~
-   You are standing in the northern end of the huge hall.  This part is
-under the grand wooden staircase so the light seems to be a little less
-bright here, but this doesn't affect your sight at all.  To the north
-lies the kitchen.  To the south lies the southern end of the hall.  To
-the east there is a huge metal door.  To the west there is a large
-aspenwood door.
+   You're under the big staircase here, and it's a bit darker, and there are
+coats.  The kitchen is to the north, and the hall is to the south.  There's
+an aspen door to the west.  There's a huge metal door to the east, and it's
+got a smell.
 ~
 79 524 0 0 0 0
 D0
+You see a kitchen.  A kettle's whistling.
 ~
 ~
 0 -1 7906
 D1
-You see a huge metal door.  From it a foul stench emanates.  The smell is
-the most awful experience in your entire life.  A thought seeps through this
-terrible stench and into your mind: 'Monsters', you feel BAD about opening
-that door.
+You see a huge metal door.  The smell that's coming out from under it is the
+worst thing that's ever happened to you.  A thought comes with it:
+'MONSTERS'. You feel BAD about opening that door.
 ~
 door metal huge~
 2 -1 7913
 D2
-The rest of the hall lies in that direction, and so does the exit.
+You see the rest of the hall, and the way out.
 ~
 ~
 0 -1 7901
 D3
-The door has 'SITTING ROOM' written on it.  It is made from Aspenwood and
-is beautifully carved with small elves as main issue of sculpture.
+It says 'SITTING ROOM' on the door.  It's aspen, and it's been carved all
+over with small elves, and one of them's got a cup of tea.
 ~
 door aspen wood~
 1 -1 7905
+E
+coats coat hook hooks umbrella~
+   There's a dressing gown on the first hook, and it's swinging.
+~
+E
+clock~
+   It's a tall clock, and it ticks.  'WIND ME, OR I'LL STOP', it says on it.
+He's wound it every night for four hundred years.  You've no idea why that
+should be so nice.
+~
 S
 #7905
 The Sitting Room Of Naris~
-   You are standing in the middle of a really comfortable place.  The
-walls are decorated with paintings of smiling Kings and Queens.  The
-most attractive picture is one of a Prince in shining armor.  By one
-of the walls there is an old armchair.  The only exit is through the
-aspenwood door to the east.
+   It's such a comfortable room.  Kings and queens smile down at you from the
+walls, and there's a prince, in shining armor, who's got the best of the
+light.  There's an old armchair, and it's rocking a little.  The aspen door
+is to the east.
 ~
 79 524 0 0 0 0
 D1
-The door seems to be a very HEAVY door, carved completely from the trunk of
-an Aspen tree.
+You see a very HEAVY door, carved out of the whole trunk of an aspen tree.
 ~
 door aspen heavy~
 1 -1 7904
 E
-chair armchair~
-   This is truly a wonderful relic of the past.  In it is a large cushion.
+chair armchair cushion~
+   You put your hand on the cushion.  It's warm.  You've missed him by about
+a minute.
+~
+E
+tea cup table~
+   There's a cup on the table, half full, and it's hot.  There's a second one
+beside it.  'For YOU', says the saucer.  It's just how you like it, and it
+won't be in ten minutes, so you'd better drink it now.
+~
+E
+prince armor picture pictures paintings painting kings queens~
+   He's got a nice smile, and he's got a dent in his helmet.  'He'd have been
+a good king', it says underneath.  'He'd have been a better baker, and he
+KNEW it.  41 years, and none too many.'
+~
+E
+card invitation mantelpiece~
+   It's from the High Tower.  'Dear R., I can't come to tea.  I can't leave
+it by itself.  - S.' There's a stack of them, and each is a bit shorter.
+He's laid a place for her, anyway.
 ~
 S
 #7906
 The Kitchen Of Naris~
-   This must be the place of food and drink.  You can hear the faint noise
-of rats feasting on meat and bread from somewhere undeterminable.  The sound
-makes you feel the agony of HUNGER.  The only visible exit is south to the
-Northern end of the hall.
+   It's a kitchen that somebody cooks in.  The kettle's just boiled, and
+there are crumbs on the table, and you can hear a lot of small teeth.  The
+larder's behind a wooden door to the north, there's a fridge to the east, and
+the hall is to the south.
 ~
 79 524 0 0 0 0
 D0
-It is dark in there.  But the sounds from there are unmistakable.  The rats
-are here for your information.
+It's dark in there, and it sounds like a party.  It's rats, for your
+information.
 ~
 larder wooden cupboard~
 1 -1 7907
 D1
-You can see the fridge from here.  There are drinks all over the place.
+You see the fridge.  There are bottles all over it, and behind it, and on it.
 ~
 fridge~
 1 -1 7908
 D2
-You can see the northern end of the hall.
+You see the northern end of the hall.
 ~
 ~
 0 -1 7904
+E
+milk jug table crumbs~
+   There's a jug of milk.  You sniff at it, and pull a face, and then you
+sniff at it again, and you've got to sit down.  It's gone SOUR. You haven't
+seen that for two years.
+~
+E
+kettle steam stove~
+   It's hot.  There's a slipper by the stove.  He's gone off in one.
+~
+E
+calendar wall~
+   It's got one page for each day, and he's torn off yesterday's, and he's
+used it for a shopping list.  'Milk.  Candles.  String.  Flowers (goose).'
+~
 S
 #7907
 The Larder~
-   You can see food all over.  Among the heaps of food you notice HUGE rats
-scuttling around, nibbling pieces off the heaps here and there.
+   There's food in here up to the ceiling, and HUGE rats are running about on
+it, and having some of this and some of that.  They don't come up here for
+the view.  It's the only larder for a hundred miles where the cheese gets any
+better.  The kitchen is to the south.
 ~
 79 524 0 0 0 0
 D2
+You see a wooden door.
 ~
 door wooden larder~
 1 -1 7906
+E
+food heaps cheese bread mold~
+   There's mold on it!  It's green, and it's furry, and it's having a lovely
+life.  You'd forgotten what it looks like.
+~
+E
+card sign note~
+   'Dear Rats', says a card, 'PLEASE leave the blue one.  - R.' They've left
+the rind.
+~
 S
 #7908
 The Fridge~
-   This place is LOADED with drink, water and booze.
+   This place is LOADED with drink, and water, and booze.  It's a fridge that
+you can walk about in, and a snowman stands in the corner.  The door is to
+the west.
 ~
 79 524 0 0 0 0
 D3
+You see the kitchen.
 ~
 door fridge~
 1 -1 7906
+E
+snowman corner~
+   He's got a carrot, and a hat, and a card.  'Till March', it says.  He
+looks as if he's making the most of it.
+~
+E
+drink booze bottles bottle~
+   There's a label on each.  'For her birthday.'  'For when it rains.'  'For
+when it's all OVER, and there ought to be plenty of that, there'll be a lot
+of people.'
+~
 S
 #7909
 On The Stairs~
-   You can see up and down the stairway.  It seems to take forever, either
-going up OR down.  It is just a seemingly insurmountable climb, either way.
-Up is the bedroom of Redferne, and down leads to the southern end of the
-hall.
+   You're on the stairs, and it feels as if they went on for ever.  They
+don't.  He's counted them.  It's 212, he's written on the wall, and there's a
+bench at 106. The bedroom is up above, and the hall is down below.
 ~
 79 524 0 0 0 0
 D4
+You see a bedroom, a long way up.
 ~
 ~
 0 -1 7911
 D5
+You see the hall, a long way down.
 ~
 ~
 0 -1 7901
+E
+wall writing bench bannister~
+   'It only FEELS like for ever', it says by the bench.  'I've SEEN for ever.
+It's got no bench.'
+~
 S
 #7910
 The Treasure Room~
-   This place is gloomy.  A HUGE safe is cemented into the west wall.  The
-only visible exit is west, through the oak door.
+   It's the treasure room, and it's gloomy, and it's got a lot of nothing in
+it.  A HUGE safe has been cemented into the wall to the east.  The oak door
+is to the west.
 ~
 79 524 0 0 0 0
 D1
+You see the steel door of a safe.
 ~
 safe steel~
 2 7900 7903
@@ -278,185 +411,262 @@ You see a tall oak door.
 ~
 door oak tall~
 1 -1 7901
+E
+safe steel door~
+   It takes a large steel key.  'The RATS have got it', says a note.  'They
+like to feel trusted.'
+~
+E
+room nothing shelf marks~
+   There are pale squares on the floor, where there used to be chests.  'GAVE
+IT BACK', he's chalked in one of them.  'GAVE IT AWAY' is in the next one.
+'LOST AT CARDS', says the biggest.
+~
 S
 #7911
 Redferne's Bedroom~
-   This is a snugly set bedroom with all the necessities for a romantic
-evening.  A large fireplace adorns the east wall, and sizzling away is
-the wood that is ablaze within.  The bed is enormous, covering at least
-HALF of this great room.  The room stretches at least 140 feet, so can
-you imagine the BED?  A large staircase leads down to the hall.  A couple
-of doors open up to a broad balcony to the south.
+   It's a bedroom, and the bed takes up HALF of it, and the room's 140 feet
+long, so you can work out the bed for yourself.  A fire crackles in a big
+fireplace.  There are doors to a balcony to the south, and the stairs go
+down.
 ~
 79 524 0 0 0 0
 D2
-The sun seems to shine out there, warmly and comforting.
+You see the sun, and it looks warm out there.
 ~
 doors~
 1 -1 7912
 D5
+You see the stairs.  They go on for a good while.
 ~
 ~
 0 -1 7909
+E
+fire fireplace wood ash~
+   A log breaks, and falls in on itself, and sends up some sparks, and
+there's ash under it.  There's a basket by the side, and it's nearly empty.
+Somebody'll have to go and get some more, in the cold, and grumble.  It's the
+best thing in the house.
+~
+E
+bed~
+   There are two pillows, and one's got a dent in it.  The other one's been
+washed, and put back, every week, for a very long time.  It isn't that he
+can't bear to move it.  It's just that it's HERS.
+~
+E
+flower petals vase table~
+   There's a rose in a glass, by the bed.  A petal comes off while you're
+looking, and it takes its time, and lands on the others.  You'd like to clap.
+~
 S
 #7912
 Redferne's Balcony~
-   You see a splendid of the most of this world.  The valleys stretch as
-far as the eye reaches to the south from here.  Down below you can see
-the entrance of this magnificent building.  To the north are the doors
-to Redferne's bedroom.
+   You can see nearly all of the world from this balcony.  There are valleys
+to the south as far as your eye will go, and you can see the gate of the
+house, right down below.  The bedroom is to the north.  Don't lean on the
+railing.
 ~
 79 516 0 0 0 0
 D0
-You see the comfortable bedroom of Naris.
+You see the bedroom, and a fire.
 ~
 doors~
 1 -1 7911
 D5
-You see the ground on which this castle is set.  Funnily it seems to you
-that it is no more than clouds.
+You see the cloud that the house is standing on.  It's a funny thing to build
+on, but he's never had any trouble with the neighbors.
 ~
 ~
 0 -1 -1
+E
+world view valleys lights light night south~
+   He sits out here in the evening.  You can see the sun go down, and it's
+red, and then it's gone, and the lamps come on in Midgaard, and then they go
+out.  The other ones stay on, the pale ones, one in the forest, one in the
+desert, one under the mountain.  There's a line on the railing for each of
+them, cut with a knife.  He's run out of railing.
+~
+E
+tower north~
+   There's a black line, right up through a storm, with one lit window.
+There's a telescope on the railing, and it points at it.  'She's still UP',
+says a note.
+~
+E
+chair rug slipper~
+   There's a chair, and a rug, and one slipper.  The balcony door has just
+gone 'click' behind you.
+~
 S
 #7913
 The Monster Pen~
-   This looks like the cage in which a large carnivore is being kept.
-Judging by the state the walls are in, this could very well be a large
-AGGRESSIVE animal.  This makes you pretty insecure, this stating your
-feeling about the place quite mildly.
+   It's a cage, and it's big, and the walls have been chewed.  You'd say that
+it's a large, HUNGRY sort of thing that lives in here.  You feel rather
+unsure about the whole idea.  The door is to the west.
 ~
 79 520 0 0 0 0
 D3
-This looks like the only exit from here.
+You see a big metal door.  It's the only way out.
 ~
 door cage metal pen~
 1 -1 7904
+E
+walls wall marks~
+   They're very straight marks, all of them, and in fours.  It's been
+sharpening its hands.
+~
+E
+sign card bowl basket~
+   There's a bowl, with 'CLEAVER' on it, and a card.  'Found in the snow,
+very small.  Told that it'd never be nice.  It ISN'T. It's got a good home,
+though.'
+~
 S
 #7914
 On The Huge Chain~
-   This place has quite a good view over Midgaard.  Your possibilities of
-movement seem to extend only to the up and down directions.  Unless you
-want to let go of the secure and seemingly unmovable chain, then those are
-the directions you should take from here.
+   You're on the chain, a little way up, with your arms around a link.  You
+can see the whole of Midgaard.  Somebody down there is pointing at you.  The
+chain goes up into the clouds, and down to the road crossing.
 ~
 79 4 0 0 0 5
 D4
-Upwards, you see the chain disappearing into the clouds above.
+The chain goes up, right into the clouds.
 ~
 ~
 0 -1 7915
 D5
-Down below, you see the huge chain anchored to the ground at the Road
-Crossing of southern Midgaard.
+You see the road crossing, and a small crowd.
 ~
 ~
 0 -1 3120
+E
+chain link~
+   It's as thick as a tree, and it's warm, and it hums.  'Another one', it
+says.  'Good.  Mind your HANDS.'
+~
+E
+midgaard city town view~
+   You can see right into everybody's garden.  The baker's got a goose.  You
+wonder if it knows.
+~
 S
 #7915
-The Chain Where It Is Too Windy~
-   Hanging on to the chain you figure out that there is no way of leaving
-down from here.  The wind pulls you from left to right and back.  This
-seems like a totally impossible task.  The ascend is the only way ahead
-for you.  Otherwise you would risk death by falling to the hard ground
-below.  DO NOT DESCEND NOW OR YOU WILL SURELY DIE!!!!
+The Chain, Where It's Too Windy~
+   It's windy here, and then it's a lot more than that.  The chain swings
+about like a snake with a wasp on it, and you'll have to go on up.  DO NOT GO
+BACK DOWN FROM HERE. The chain would like that to be VERY clear.
 ~
 79 4 0 0 0 5
 D4
-That way seems to be the only way away from here.
+That's the way.  The chain says so, and it ought to know.
 ~
 ~
 0 -1 7916
 D5
-THAT WAY IS CERTAIN DEATH!!!!  You can see the wind tearing at the chain
-down below you.  It swings like a furious serpent from side to side!  The
-descent is ABSOLUTELY out of the QUESTION.
+The wind's tearing at the chain down there, and it's whipping from side to
+side.  You'd be off it in a second.  DON'T.
 ~
 ~
 0 -1 7920
+E
+chain wind link~
+   'UP', says the chain.  'I'm not being rude.  Everybody turns around HERE,
+and I can't hold them, and I feel AWFUL about it for days.'
+~
 S
 #7916
-On The Great Chain Of Naris~
-   You are approximately on the middle of the treacherous Chain.  One false
-step and death will come and collect you quickly.  The chain leads upwards
-and down.  No way are you going to descend now... You've only just begun
-your climb.  Besides it could cost you your life.  Look down and you'll
-see why.
+Halfway Up The Chain~
+   You're halfway up, more or less, and you've had a look down, and you wish
+that you hadn't.  The chain goes up, and it's quieter that way, and it goes
+down to the windy bit.
 ~
 79 4 0 0 0 5
 D4
-There seems to be only one way from here and that's up.
+It's calmer up there.
 ~
 ~
 0 -1 7918
 D5
-The chain down there is swinging wildly back and forth.  Going down there
-will be pretty risky!
+The chain's swinging about, down there.  It's risky, and what comes after
+that is worse.
 ~
 ~
 0 -1 7915
+E
+chain link names name~
+   People have scratched their names on this link.  'WAS HERE', they say, and
+'WAS HERE', and 'STILL HERE, SEND HELP'. 'I DID send help', says the chain.
+'He'd only needed a push.'
+~
+E
+view down~
+   It's all very small, and very green, and there's a pale dot here, and a
+pale dot there.  They don't twinkle.  You'd thought that they were pretty,
+when you started.
+~
 S
 #7917
-The Chain~
-   As you descend, the chain seems to absorb all weather around it, making
-it swing less and less in the very powerful wind tearing at it.  The Chain
-seems to chuckle quietly, and as you descend further you hear a soft whisper
-originating from within the Chain *ITSELF*.  It says 'Welcome back some
-other time, stranger.  Your company is always... hmmm... interesting.  God
-Speed.'  The chain extends further down through the now spreading clouds.
+The Chain, On The Way Down~
+   You're on your way down, and it's as calm as a pond.  The chain's holding
+the wind back for you.  'Come again', it whispers.  'Your company's always...
+hmm... INTERESTING. God speed.'  It goes on down through the clouds, and
+there's nothing left of it up above.
 ~
 79 4 0 0 0 5
 D4
-It seems to you that the Chain is dissolving again.  Maybe it is just an
-illusion, but still...
+It's all cloud up there now.  It must've thought that you were done.
 ~
 ~
 0 -1 -1
 D5
-That way seems safe enough... now.
+That way's quite safe.  Now.
 ~
 ~
 0 -1 7914
+E
+chain link~
+   'He LIKES it when people come', it says.  'He's shy.  He always means to
+stay in the room, and then he hears the door.'  It thinks about it.  'He saw
+you, you know.  He said that you've got a good face for an ending.'
+~
 S
 #7918
-The Mighty Chain Of Naris~
-   This place truly a splendid view of the WHOLE COUNTRY SIDE!  A magnificent
-light shines upon you and the way up through the clouds is opened.  Up there
-you can now see the Mansion of Naris, Residence of the Greater God Redferne.
-The chain beneath you seems to evaporate in the mustering clouds that
-surround you by now.
+The Top Of The Chain~
+   You come up through the top of the clouds, and you can see the WHOLE
+COUNTRY, with the sun on it.  The Mansion of Naris is up above, the home of
+the Greater God Redferne (retired). The clouds have closed around the chain,
+down below.
 ~
 79 4 0 0 0 5
 D4
-You see the sunny top of the clouds.  Beyond these, the Mansion towers before
-your eyes.  Beautiful!!
+You see the top of the clouds, with the sun on it, and a very large house.
+It's beautiful!
 ~
 ~
 0 -1 7900
 D5
-You see nothing but the thick clouds.  They've closed completely around the
-Chain.
+You see thick clouds.  The chain goes down in there, and it's quite calm.
 ~
 ~
 0 -1 7917
+E
+chain link~
+   'There', says the chain.  'That's the hard part done.  If you go down now,
+I'll have you home in a minute.  If you go up, wipe your feet.'
+~
+E
+country view castle east~
+   You can see a great castle, far off to the east, with all its flags out.
+You can see a very small wooden gate in the grass, too, near the city, and
+behind it a floor of black and white squares.  Nothing's moving on it.  It
+ought to be somebody's turn.
+~
 S
 #7920
 The Free Fall From The Chain~
-   This is probably the third worst place to be in this entire MUD right
-now.  You fall
-.
-.
-.
-and fall
-.
-.
-.
-and fall
-.
-.
-.
-and HIT THE GROUND WITH SUCH A *SPLUTCH* that you survive only by the
-grace of the Gods.
+   You've let go!  This is probably the third worst place to be in the entire
+world.  You fall and fall and fall, and the baker's goose looks up.
 ~
 79 131084 0 0 0 0
 S
