@@ -7,7 +7,7 @@ A brain dead zombie is here, drooling all over himself.
 slow and very stupid.  It looks back at you and says 'fooooooood.  '
 ~
 524360 0 0 0 0 0 0 0 -500 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20
@@ -21,7 +21,7 @@ A mourner stands here weeping over a lost love.
 She has been paying her last respects for the third time this week.
 ~
 2248 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 2
 WeaponReduction: 20
@@ -37,7 +37,7 @@ to dig graves instead of ascending to immortality.  You'd best keep out of his
 way.
 ~
 2124 0 0 0 524288 0 0 0 1000 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -52,7 +52,7 @@ of as "father".  He stands at the podium and lectures over some drivel that you
 really don't care about.
 ~
 2248 0 0 0 524288 0 0 0 1000 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -68,7 +68,7 @@ through the corner of his eyes as if he's expecting another flogging at any
 moment.
 ~
 2186 0 0 0 0 0 0 0 1000 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 5 5 1
 WeaponReduction: 20
@@ -82,7 +82,7 @@ A nasty ghoul is here, and it wants to eat you for dinner.
 of its face, probably the remains of whatever it caught last.
 ~
 524298 0 0 0 80 0 0 0 -1000 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 0
 WeaponReduction: 20
@@ -98,7 +98,7 @@ to toe in a thick blanket of dirt.  Its claws look very nasty and the mere
 thought of being struck by them sends shivers up and down your spine.
 ~
 524298 0 0 0 524368 0 0 0 -1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -112,7 +112,7 @@ A mean looking skeleton warrior is here grinning at you.
 what kind of forces keep it from collapsing into a heap on the floor.
 ~
 524360 0 0 0 524368 0 0 0 -1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 0
 WeaponReduction: 20
@@ -126,7 +126,7 @@ The shadows in this room seem to move of their own will.
 weak.
 ~
 524360 0 0 0 524368 0 0 0 -1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20
@@ -140,7 +140,7 @@ A rotting mummy wrapped in dirty cloth is here.
 in its eye sockets and pus drips from between bandages.
 ~
 524298 0 0 0 524368 0 0 0 -1000 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 0
 WeaponReduction: 20
@@ -154,7 +154,7 @@ A banshee is here, leaning on a sarcophagus and crying loudly.
 cheek bones.  You wonder why she is so upset.
 ~
 524298 0 0 0 524288 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 6 6 2
 WeaponReduction: 20
@@ -168,7 +168,7 @@ You glance right through the spectre and see the wall on the other side.
 by the way he's coming after you, he'd like to see through you.
 ~
 524298 0 0 0 524372 0 0 0 -1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 DamageType: 5
@@ -183,7 +183,7 @@ A jeweled skull is sitting here, grinning at you.
 jewel encrusted skull and a pile of fine dust.
 ~
 524298 0 0 0 0 0 0 0 -1000 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -198,7 +198,7 @@ A huge guardian daemon with huge teeth is guarding the door.
 
 ~
 10 0 0 0 524368 0 0 0 -750 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -213,7 +213,7 @@ trying to raise an army of undead with which to destroy Midgaard.  You must
 stop him!
 ~
 10 0 0 0 524368 0 0 0 -1000 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -226,7 +226,7 @@ An Imp is here, don't even ask it for reimbursement.
    Well, you've always wanted to talk to an IMP.  Now here's your chance!
 ~
 142 0 0 0 1572864 0 0 0 -1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -240,7 +240,7 @@ A man sits here, snoring loudly.
 him to sleep.
 ~
 2248 0 0 0 0 0 0 0 500 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 4 4 1
 WeaponReduction: 20
@@ -254,7 +254,7 @@ An undead spider is here, spinning more cobwebs.
 moves about on its thin legs and still spins its ghostlike cobwebs.
 ~
 524298 0 0 0 84 0 0 0 -500 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20

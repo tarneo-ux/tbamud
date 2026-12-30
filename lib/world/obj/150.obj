@@ -323,4 +323,20 @@ Somebody's calling, in the house to the east, and nobody's answering.~
 13 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0
 0 0 0 0
+#15023
+gloves clean white~
+a pair of clean white gloves~
+A pair of clean white gloves has been folded up here.~
+~
+11 0 0 0 0 ah 0 0 0 0 0 0 0
+0 0 0 0
+1 250 30 13 0
+E
+gloves clean white~
+   They're white, and he's washed them every day for ten years.  They're very
+steady gloves.  They fit you, and they close a little by themselves, as if
+they'd found something to hold on to.
+~
+A
+18 1
 $~

@@ -25,7 +25,7 @@ those physically wounded, but are seldom known for their great prowess in the
 emotoinal aid they give.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -130,7 +130,7 @@ A haruspex is predicting your demise.
 the inspection of the entrails of sacrificial animals.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 2
 WeaponReduction: 20
@@ -161,7 +161,7 @@ equipment in the realm. But, the prices are steep and only the most experienced
 questors can afford to pay her.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -243,7 +243,7 @@ Sanctus.  The magi guards numbers have dwindled over the years to only a select
 few who have the necessary skills to protect this most valuable of treasures.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25

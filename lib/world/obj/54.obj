@@ -1225,4 +1225,36 @@ silence mace~
 anything, or anyone.  It doesn't make a sound when you swing it, and none
 when it lands.  What you hear is what comes after.
 ~
+#5497
+clogs wooden chef's~
+a pair of chef's clogs~
+A pair of wooden clogs stands here, side by side.~
+~
+9 0 0 0 0 ag 0 0 0 0 0 0 0
+5 0 0 0
+4 200 20 14 0
+E
+clogs wooden chef's~
+   They're made of wood, and they don't mind what falls on them.  He's stood
+in them for a hundred guests a night.  There's a bit of dinner on the left
+one, and it's still good.
+~
+A
+14 10
+#5498
+shield round lion~
+a round lion shield~
+A round shield with a lion on it is lying here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+8 0 0 0
+8 400 40 15 0
+E
+shield round lion~
+   It's round, and it's brass, and there's a lion on it.  There were three of
+these on the gate, that night.  This is the one that was sent away.  He keeps
+it so bright that he doesn't have to look at it.
+~
+A
+13 5
 $~

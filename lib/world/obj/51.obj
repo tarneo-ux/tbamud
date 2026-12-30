@@ -277,4 +277,19 @@ E
 unfinished object~
    It isn't finished.  In this city that's nothing odd.
 ~
+#5122
+buckler small black~
+a small black buckler~
+A small black buckler is lying here, face down.~
+~
+9 g 0 0 0 aj 0 0 0 0 0 0 0
+10 0 0 0
+4 700 80 23 0
+E
+buckler small black~
+   It's black, and no bigger than a plate, and you'd have to be very good to
+stop anything with it.  He was.  Its shadow is a little late.
+~
+A
+2 1
 $~

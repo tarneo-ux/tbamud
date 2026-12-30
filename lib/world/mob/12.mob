@@ -92,7 +92,7 @@ what you can see, it has no eyes, yet it can make it's way about without bumping
 into things.
 ~
 253978 0 0 0 65656 0 0 0 1000 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 0
 DamageType: 2
@@ -154,7 +154,7 @@ white faux fur trim.  A red Santa hat is perched jauntily on her short brown
 curls with the pompom bouncing against her left ear with every movement.
 ~
 90158 0 0 0 66576 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -184,7 +184,7 @@ has a long line of genealogy dating back to the times of Confucius.  He is
 Gina's favorite pet and doesn't look too dangerous.
 ~
 188506 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 4

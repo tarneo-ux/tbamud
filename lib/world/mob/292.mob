@@ -21,7 +21,7 @@ The Sentinel Beast's eyes glow chaotically as it attacks!
 multi-colored glowing eyes, the horns, the six inch long claws...
 ~
 42 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20
@@ -37,7 +37,7 @@ are no small matter, however; she is still one of the best mages in the city.
 
 ~
 10 0 0 0 0 0 0 0 700 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -51,7 +51,7 @@ The Bookstore Owner looks up from a paperback as you come in.
 fingers twitch and his eyes dart, you wonder if he really is what he appears...
 ~
 253962 0 0 0 80 0 0 0 -500 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -66,7 +66,7 @@ The Thieves' Guildmaster, Seobagn, watches you with narrowed eyes.
 practised ease.  You wonder if its your coin.
 ~
 10 0 0 0 0 0 0 0 -800 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -133,7 +133,7 @@ The dealer sets out a new hand for all to play.
 doesn't seem to care one way or another.
 ~
 10 0 0 0 0 0 0 0 200 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -147,7 +147,7 @@ Ben counts his money, ignoring you completely.
 His eyes light up while he counts his money--a man possessed by his greed.
 ~
 138 0 0 0 0 0 0 0 -785 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 6 6 1
 WeaponReduction: 20
@@ -161,7 +161,7 @@ The shopkeeper smiles at you as you enter her store.
 her establishment and invites you to browse as long as you wish.
 ~
 188426 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 2
 WeaponReduction: 20
@@ -218,7 +218,7 @@ when it comes to plants.  You've no doubt this woman is an expert in her field.
 
 ~
 188426 0 0 0 0 0 0 0 500 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 2
 WeaponReduction: 20
@@ -248,7 +248,7 @@ at hiding them, is he?  ).  Obviously, this man is here more to protect the
 mayor than to do office work.
 ~
 10 0 0 0 0 0 0 0 0 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 6 6 1
 WeaponReduction: 20
@@ -277,7 +277,7 @@ armor, a little part of your brain start screaming about how you'd be crazy to
 mess with them.
 ~
 10 0 0 0 16 0 0 0 0 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -291,7 +291,7 @@ The council member looks quite upset as you interrupt them!
 
 ~
 138 0 0 0 0 0 0 0 350 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -331,7 +331,7 @@ A innguard is here, ready to fight off some marauding hordes.
 at a moments notice.
 ~
 10 0 0 0 0 0 0 0 600 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -345,7 +345,7 @@ Jenk is here, ready to sell you anything!
 He's corrupt, greedy, and you're kind of man!
 ~
 188426 0 0 0 0 0 0 0 -500 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -359,7 +359,7 @@ The black marketeer is here ready to sell you anything you want.
 need...  Now what is it that you need?
 ~
 10 0 0 0 0 0 0 0 -750 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -388,7 +388,7 @@ The High Priest is here, glowing with the benevolence of AO.
 glows with the same light as his soul.
 ~
 16394 0 0 0 0 0 0 0 1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -402,7 +402,7 @@ The recruiting sergeant tries to make you sign his forms.
 the same.  ARGH!!!  Resist!  Resist!!
 ~
 253962 0 0 0 80 0 0 0 0 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 0
 WeaponReduction: 20
@@ -417,7 +417,7 @@ The Captain of the Guard salutes you with his epee.
 you...  Shall we have a go at it?
 ~
 10 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -484,7 +484,7 @@ that stick straight up and wears an electric blue robe to hide the rest of his
 features.
 ~
 72 0 0 0 16 0 0 0 700 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -498,7 +498,7 @@ The gateguard is here, guarding the gate.
 guard guard guard guard guard guard.  ' (looks like he got the right job!  )
 ~
 10 0 0 0 0 0 0 0 400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -511,7 +511,7 @@ A bright shining light here nearly blinds you!
 That wasn't too bright now, was it?
 ~
 42 0 0 0 16 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -523,7 +523,7 @@ Some guardian wisps here attack!
    The wisp is made up of clammy, misty air, and a bad attitude.
 ~
 42 0 0 0 0 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -536,7 +536,7 @@ The orb glows with a pure white light.
 object of your quest!
 ~
 10 0 0 0 16 0 0 0 1000 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 0
 WeaponReduction: 25
@@ -550,7 +550,7 @@ The liche that was MouseRider curses you horribly!
 power and achieved it, making him immortal.  Will you be able to stop him?
 ~
 524298 0 0 0 0 0 0 0 -1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -579,7 +579,7 @@ Tiersten looks at you with angry eyes and bared fangs!
 And a demonologist to boot!  He growls incoherently at you as he attacks!
 ~
 524298 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -593,7 +593,7 @@ A mist-like being stabs at you with a tendril!
 you!
 ~
 42 0 0 0 1048596 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20
@@ -622,7 +622,7 @@ of the household as far as you can tell, and leeches onto the power with a
 death-grip.  What a horrible woman!
 ~
 14 0 0 0 0 0 0 0 -600 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 2
 E
@@ -635,7 +635,7 @@ Talbot spars with his brother Korino here.
 beats his brother's sword back to take a vicious swipe...
 ~
 10 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -648,7 +648,7 @@ Korino spars with his brother Talbot here.
 blow and ripostes around...
 ~
 10 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -702,7 +702,7 @@ about this magnificent beast.  Red within red eyes, with tiny pupils of black
 in the center.
 ~
 42 0 0 0 80 0 0 0 -500 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -728,7 +728,7 @@ The farmer sells her lackluster with all the excitement it warrants.
    She looks wearied, but keeps hanging in there!
 ~
 188426 0 0 0 0 0 0 0 200 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 2
 E
@@ -740,7 +740,7 @@ A receptionist stands in front of you, waiting to help you.
    She looks at you happily, and pushes a ledger at you.
 ~
 10 0 0 0 0 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 2
 E

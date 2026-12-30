@@ -5051,11 +5051,11 @@ static void test_medit_autoroll_lengthens_fights(void)
   check_autoroll(9, 90, 1, 2, 1, 0, 0);
   check_autoroll(10, 120, 1, 2, 1, 0, 15);
   check_autoroll(14, 168, 2, 2, 2, 0, 15);
-  check_autoroll(15, 172, 2, 2, 2, 0, 0);
-  check_autoroll(19, 218, 3, 3, 3, 0, 0);
-  check_autoroll(20, 260, 3, 3, 3, 0, 20);
-  check_autoroll(25, 325, 4, 4, 4, 0, 25);
-  check_autoroll(30, 390, 5, 5, 5, 0, 25);
+  check_autoroll(15, 187, 2, 2, 2, 0, 0);
+  check_autoroll(19, 237, 3, 3, 3, 0, 0);
+  check_autoroll(20, 310, 3, 3, 3, 0, 20);
+  check_autoroll(25, 375, 4, 4, 4, 0, 25);
+  check_autoroll(30, 450, 5, 5, 5, 0, 25);
   check_autoroll(33, 670, 5, 5, 10, 6, 0);
   check_autoroll(40, 1245, 6, 5, 18, 20, 0);
   check_autoroll(43, 1410, 7, 5, 25, 20, 18);
@@ -5127,7 +5127,7 @@ static void test_auto_set_stats_climbs_with_every_level(void)
     exp = GET_EXP(&mob);
   }
   autorolled(&d, &olc, &mob, 30);
-  TEST_ASSERT_EQUAL_INT(390, GET_MOVE(&mob));
+  TEST_ASSERT_EQUAL_INT(450, GET_MOVE(&mob));
   TEST_ASSERT_EQUAL_INT(10, GET_HITROLL(&mob));
   TEST_ASSERT_EQUAL_INT(5, GET_DAMROLL(&mob));
   TEST_ASSERT_EQUAL_INT(90000, GET_EXP(&mob));

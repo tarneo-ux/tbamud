@@ -227,7 +227,7 @@ You see a very large Royalty Guard.
 could very well be your doom should you tangle with him!
 ~
 34940 0 0 0 16 0 0 0 -600 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 0
 WeaponReduction: 25
@@ -241,7 +241,7 @@ Here stands a magnificent Knight of the dark realm.
 behind his visor in vengeance.
 ~
 2172 0 0 0 16 0 0 0 -400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -254,7 +254,7 @@ Here stands a magnificent knight of the light realm.
 behind his visor in joy.
 ~
 2172 0 0 0 16 0 0 0 400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -267,7 +267,7 @@ A Dungeon Master stands here.
 can bless you properly.
 ~
 2174 0 0 0 16 0 0 0 -500 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 0
 WeaponReduction: 20
@@ -282,7 +282,7 @@ hair that crowns her head like a black cloud.  If looks could kill, you would
 already be dead.
 ~
 2174 0 0 0 16 0 0 0 -750 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25
@@ -296,7 +296,7 @@ The King of the Castle of Desire stands here.
 and you are not.
 ~
 2174 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25

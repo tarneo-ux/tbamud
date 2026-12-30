@@ -111,7 +111,7 @@ A beautiful parrot is here.
 such a beautiful bird would be on such a small island like this.
 ~
 10 0 0 0 0 0 0 0 -250 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 8
@@ -171,7 +171,7 @@ The waitress is here, ready to serve you.
 most friendliest smile you have ever seen.
 ~
 188426 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 2
 BareHandAttack: 12
@@ -187,7 +187,7 @@ some hair on the sides.  He's a short, husky man.  One who would be good at
 protecting what he owns.
 ~
 188426 0 0 0 0 0 0 0 500 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 BareHandAttack: 3
@@ -202,7 +202,7 @@ A black widow spider is here.
 condition.
 ~
 10 0 0 0 0 0 0 0 -330 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 BareHandAttack: 4
@@ -216,7 +216,7 @@ A coiled up rattle snake is here.
 Maybe you should just leave it alone.
 ~
 10 0 0 0 8 0 0 0 -400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 9
@@ -275,7 +275,7 @@ The scorpion leader is standing here.
 run through you.  Maybe you shouldn't have come here.
 ~
 10 0 0 0 0 0 0 0 -500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 1
@@ -289,7 +289,7 @@ Earth dragon is here.
 feel like someone's lunch.
 ~
 10 0 0 0 0 0 0 0 -350 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 BareHandAttack: 8
@@ -303,7 +303,7 @@ Purple dragon is here.
 
 ~
 10 0 0 0 0 0 0 0 -400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 BareHandAttack: 11

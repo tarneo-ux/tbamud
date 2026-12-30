@@ -12,7 +12,7 @@ prosecuted, and so he set about protecting them and their awful home as best he
 could.
 ~
 6232 0 0 0 65536 0 0 0 800 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -27,7 +27,7 @@ down at his hands, you see that two of his fingers are missing.  This man is a
 leper!
 ~
 10 0 0 0 0 0 0 0 700 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 1
 WeaponReduction: 25
@@ -41,7 +41,7 @@ A wild old hermit begins screaming "GET OUT OF MY TREE!!!" as soon as you enter.
 affect from his leprosy.
 ~
 42 0 0 0 0 0 0 0 100 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 1
 WeaponReduction: 25
@@ -56,7 +56,7 @@ appears to be sizing you up in proportion to a dinner plate does not give much
 time for admiration, though.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 2
 WeaponReduction: 25
@@ -71,7 +71,7 @@ he is going.  In fact - it doesn't even appear that he looks straight ahead, so
 mechanical is his gait.
 ~
 8264 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25
@@ -86,7 +86,7 @@ swathed from head to toe in wet bandages which soak up most of the festering
 wounds all over her body.
 ~
 72 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 WeaponReduction: 25
@@ -100,7 +100,7 @@ A terribly diseased man stands at the fence to the pen, gripping the rail.
 with the occasional spittle dripping down his chin.
 ~
 10 0 0 0 0 0 0 0 200 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 1
 WeaponReduction: 25
@@ -114,7 +114,7 @@ An awfully disfigured woman walks through the camp, head down.
 wanders this small area in hopelessness.
 ~
 72 0 0 0 0 0 0 0 300 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 2
 WeaponReduction: 25
@@ -128,7 +128,7 @@ Tomm Walker strides about the community, encouraging faith in the Gods.
 find absolution and be heals through divine power.
 ~
 72 0 0 0 0 0 0 0 900 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 1
 WeaponReduction: 25
@@ -142,7 +142,7 @@ A dying leper lies amid stained sheets and cloths, gasping his last breathes.
 it is a wonder why he has not been thrown to the Sternal Flame as of yet.
 ~
 10 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -156,7 +156,7 @@ A boa constrictor lazily unwinds from a tree branch, eyeing you thoughtfully.
 now.  It might be a good idea to sort of back up - real slow-like.
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -170,7 +170,7 @@ A wild boar snorts a couple of times and then lowers its tusks.
 thumb for wild boars...
 ~
 72 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -185,7 +185,7 @@ Most of their extremities are numbed or missing, making it easy to receive a
 wound without noticing it.
 ~
 72 0 0 0 0 0 0 0 200 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 1
 WeaponReduction: 25
@@ -201,7 +201,7 @@ garden is the area's main source and backup for foodstuffs when the Lord of
 Jareth runs into snags or delays in sending shipments.
 ~
 10 0 0 0 0 0 0 0 400 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 2
 WeaponReduction: 25
@@ -215,7 +215,7 @@ A horribly scarred man kneels at the altar, praying feverishly.
 position of prayer and supplication.
 ~
 10 0 0 0 0 0 0 0 500 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 5 5 1
 WeaponReduction: 25
@@ -230,7 +230,7 @@ itself, but the fact that he is a leper with pussy pustules all over his body
 is enough to make even the most stalwart of men retch in agony.
 ~
 104 0 0 0 131072 0 0 0 -200 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -244,7 +244,7 @@ A pathetic excise for a chicken clucks about half-heartedly.
 filth.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -258,7 +258,7 @@ Dalgon walks about the village trying his best to remain productive for the comm
 only age can bring.  He is twenty-two.
 ~
 72 0 0 0 0 0 0 0 600 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25
@@ -272,7 +272,7 @@ A tall gangly man ambles through the area.
 respected by none.
 ~
 76 0 0 0 0 0 0 0 700 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 1
 WeaponReduction: 25

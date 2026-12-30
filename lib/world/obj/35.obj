@@ -122,4 +122,35 @@ gyroscope toy~
 your eye.  And then, by and by, it slows down, wobbles and falls over.  It is
 lovely to watch it stop.
 ~
+#3509
+sleeves mail patched~
+a pair of patched sleeves~
+A pair of patched mail sleeves is lying here.~
+~
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+4 0 0 0
+5 120 10 9 0
+E
+sleeves mail patched~
+   They were a man's once, and they've been taken in for a goblin, and then
+let out again for a big one.  Every patch is from a different shirt.  He's
+lost none of the people that they came from.
+~
+A
+13 5
+#3510
+scarf long knitted~
+a long knitted scarf~
+A long knitted scarf is lying here in a heap.~
+~
+11 0 0 0 0 ac 0 0 0 0 0 0 0
+0 0 0 0
+1 90 10 8 0
+E
+scarf long knitted~
+   It's red, and it goes around twice.  He wore it over his ears for nine
+weeks, and it helped a little.  If you hum, it hums along.
+~
+A
+12 8
 $~

@@ -23,7 +23,7 @@ A bored storekeeper is here, waiting for you to do something.
 bought a bag it would be the high point of his day.  It always is.
 ~
 10 0 0 0 0 0 0 0 750 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -38,7 +38,7 @@ try it.  She has been told that there was a murder this morning.  It's the
 horses that she worries about.  They have started to finish her sentences.
 ~
 6154 0 0 0 1572880 0 0 0 750 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 2
 WeaponReduction: 20
@@ -69,7 +69,7 @@ down on Saturdays, for beans,' she says.  'Well.  He'll come tomorrow.'  She
 stops for a moment, with a cabbage in her hand.
 ~
 10 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 2
 WeaponReduction: 20
@@ -105,7 +105,7 @@ hitting the target is another matter.  He closes it, to aim.  Then he opens
 it again, and growls, and looks for the rock.
 ~
 75822 0 0 0 0 0 0 0 -500 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 BareHandAttack: 13
@@ -123,7 +123,7 @@ knows how to win, and she has been wondering what.  She was going to leave in
 the morning, and then she was going to forget about it.
 ~
 4106 0 0 0 0 0 0 0 -600 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -140,7 +140,7 @@ himself on it every day.  He laughs a lot.  He started on the way down from
 the smith's, and he hasn't been able to stop.
 ~
 4106 0 0 0 0 0 0 0 -900 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -232,7 +232,7 @@ A bartender is here, polishing a glass.
 clean an hour ago.  By now it is so thin that it rings when somebody sneezes.
 ~
 10 0 0 0 0 0 0 0 200 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -246,7 +246,7 @@ is polished, though.  He is going to be rich today, as soon as it has been
 shared out, and he isn't going to let you spoil it.  He's going to buy a cow.
 ~
 1740 0 0 0 0 0 0 0 -500 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -261,7 +261,7 @@ until the chief had counted the money.  You wonder who it is that keeps this
 lot in line.  (He is DIRTY, too.)
 ~
 1546 0 0 0 0 0 0 0 -500 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 E

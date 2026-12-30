@@ -24,7 +24,7 @@ He listens to them in the evenings.  It is the nicest thing that anyone has
 ever lent him.
 ~
 3598 0 0 0 16 0 0 0 -1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -180,7 +180,7 @@ was his job to hold the door open, and to say, 'Mind the step.'  Now he keeps
 them safe, and he keeps the order, and anyone who upsets them will be sorry.
 ~
 2318 0 0 0 16 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -198,7 +198,7 @@ waking up, and somewhere behind him a lot of people stand up, and sit down
 again.
 ~
 104 0 0 0 524304 0 0 0 250 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 4 4 1
 E
@@ -215,7 +215,7 @@ all that, you see somebody who has been at her work for too long, and is
 afraid to be asked if it is finished.
 ~
 92686 0 0 0 65616 0 0 0 -1000 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 WeaponReduction: 25
@@ -234,7 +234,7 @@ think so.  Her lips are moving.  She is counting, and when she gets to the
 end she starts again, in case someone is lonely.
 ~
 26894 0 0 0 16 0 0 0 1000 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 WeaponReduction: 25
@@ -265,7 +265,7 @@ size for the others.  He hasn't ever killed anyone by himself.  He'd like you
 to know that he COULD. His voice squeaks when he says it.
 ~
 10 0 0 0 16 0 0 0 -300 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -280,7 +280,7 @@ was nobody he could show it to.  He is quite glad that you came.  It won't
 make any difference.
 ~
 16394 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25

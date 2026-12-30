@@ -8,7 +8,7 @@ Being married to the dreadful wench of a Lady must be quite demanding on one's
 nerves.
 ~
 72 0 0 0 0 0 0 0 600 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 1
 WeaponReduction: 25
@@ -23,7 +23,7 @@ been favorable on your part, because she suddenly dons a bright smile and comes
 walking your way.
 ~
 72 0 0 0 0 0 0 0 600 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 2
 WeaponReduction: 25
@@ -38,7 +38,7 @@ pleasantness.  Her manners in court are unmatched and yet she knows her place
 enough to never overstep her bounds.
 ~
 72 0 0 0 0 0 0 0 780 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -52,7 +52,7 @@ The Lord's manservant regards you solemnly.
 within them.  His only desire seems to be to serve his Lord.
 ~
 72 0 0 0 0 0 0 0 200 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -68,7 +68,7 @@ with the fact that everything is free plus whatever gold he can sponge from his
 sister, he has it made.
 ~
 10 0 0 0 0 0 0 0 100 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -82,7 +82,7 @@ A very militaristic man stands rigidly while the gala goes on around him.
 his time in the field, doing whatever it is that knights do best.
 ~
 10 0 0 0 0 0 0 0 700 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25
@@ -96,7 +96,7 @@ A soldier from the Lord's brother's contingent beds down in the hay.
 be out in this barn rather than indoors where it is much more festive.
 ~
 4106 0 0 0 0 0 0 0 500 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -110,7 +110,7 @@ An impatient soldier paces back and forth, waiting for his captain.
 ready to get back out into action.
 ~
 4106 0 0 0 0 0 0 0 800 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -124,7 +124,7 @@ A bored soldier leans against a wood post in the barn, waiting for something to 
 him.
 ~
 4106 0 0 0 0 0 0 0 300 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -138,7 +138,7 @@ A lady-in-waiting fusses and fritters about the Lady's bedroom, tidying up.
 when she finds the slightest smudge of dirt anywhere.
 ~
 10 0 0 0 0 0 0 0 600 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -152,7 +152,7 @@ A lady-in-waiting wanders about the keep, searching for her Lady.
 
 ~
 72 0 0 0 0 0 0 0 500 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 2
 WeaponReduction: 20
@@ -166,7 +166,7 @@ A visiting scholar rests from a long day in the Grand Ballroom.
 the Lord and Lady possess for drinking and carousing.
 ~
 10 0 0 0 0 0 0 0 700 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -180,7 +180,7 @@ A scantily-clad woman pats the drunk man's back soothingly, giving you a wink.
 most of his dinner on the ground outside the castle at this very moment.
 ~
 10 0 0 0 0 0 0 0 300 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -194,7 +194,7 @@ A man with a bowed fiddle plays with vigor for the room.
 every time he gets going really well into an overture.
 ~
 10 0 0 0 0 0 0 0 500 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -208,7 +208,7 @@ A cook works about the kitchen, keeping the food fresh and tasty.
 they are for the Lord and Lady.  They must be well paid.
 ~
 10 0 0 0 0 0 0 0 500 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -222,7 +222,7 @@ The stable boy smiles up at you, looking to take your horse.
 sort of annoying.
 ~
 10 0 0 0 0 0 0 0 900 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -236,7 +236,7 @@ An ale salesman lies stretched out on the bed, catching some Z's.
 and now has to sleep it off.
 ~
 10 0 0 0 0 0 0 0 500 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -250,7 +250,7 @@ Alanis the sorceress waits patiently for the Lady to return.
 join the staff permanently - unbeknownst to the Lord.
 ~
 10 0 0 0 0 0 0 0 400 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -264,7 +264,7 @@ Felice, the castle healer, relaxes on the bed, reading a thick book.
 
 ~
 10 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20

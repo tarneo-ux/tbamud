@@ -276,4 +276,19 @@ food~
    It is just random and assorted food.  Don't ask questions.  It is only a
 game.
 ~
+#6421
+shield tall door~
+a tall shield~
+A tall shield is standing here, in the way.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+8 0 0 0
+12 400 40 18 0
+E
+shield tall door~
+   It's as tall as a door, and it's got a handle, and hinges.  Nobody had told
+the Guardian to put the door back afterwards.
+~
+A
+5 1
 $~

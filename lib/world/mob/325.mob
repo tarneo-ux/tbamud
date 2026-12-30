@@ -36,7 +36,7 @@ creating a soulful melody that uplifts spirits and makes the day just a bit
 brighter.
 ~
 78 0 0 0 0 0 0 0 600 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -49,7 +49,7 @@ A wandering minstrel strolls past, her voice raised in jubilant song.
 feeling and power.
 ~
 76 0 0 0 0 0 0 0 500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -63,7 +63,7 @@ that his tonics can make a man think better, run quicker and cause the woman of
 his dreams to fall immediately in love with him.
 ~
 188430 0 0 0 0 0 0 0 600 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -78,7 +78,7 @@ She can sound mean, sad, scared or happy at will, making her a very effective
 storyteller.
 ~
 188426 0 0 0 0 0 0 0 800 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -121,7 +121,7 @@ toward you or away from you.  Looking closer, you begin to think that she may
 be very blind.
 ~
 14 0 0 0 0 0 0 0 300 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -135,7 +135,7 @@ A woman sits cross-legged on the ground, a deck of strange cards spread out befo
 important in the way they lay on the ground.
 ~
 14 0 0 0 0 0 0 0 300 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 WeaponReduction: 25
@@ -149,7 +149,7 @@ A gypsy dancer sways with the beat of the music, her hips a gyrating phenomenon.
 sensuous moves - but then, it is just as hard to look away.
 ~
 14 0 0 0 0 0 0 0 400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -176,7 +176,7 @@ A man covered in tattoos and piercings serves food from a large grill.
 other place in Dibrova that he would rather be.
 ~
 188430 0 0 0 0 0 0 0 800 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -218,7 +218,7 @@ A vendor walks the festival, carrying a crate filled with foodstuffs.
 she still has it - only a few left and going quick.
 ~
 188430 0 0 0 0 0 0 0 400 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -233,7 +233,7 @@ left shoulder.  He meets no eyes nor does he evade them, he simply strolls
 along minding his own business.
 ~
 76 0 0 0 0 0 0 0 200 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -248,7 +248,7 @@ song his lute carries.  It must be a fine thing indeed to be so very in tune
 with one's inner self.
 ~
 14 0 0 0 0 0 0 0 600 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -262,7 +262,7 @@ flute.  She plays with such skill and feeling that even the wind seems to
 listen to her song.
 ~
 14 0 0 0 0 0 0 0 900 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 2
 E
@@ -275,7 +275,7 @@ A woman dressed as a cat enacts her part in the production.
 most stoic of onlookers grin.  She plays her part well.
 ~
 14 0 0 0 0 0 0 0 89 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -302,7 +302,7 @@ A gypsy woman kneels at water's edge cleaning her clothes.
 pleased to be cleaning clothes in a river.
 ~
 14 0 0 0 0 0 0 0 800 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 2
 E
@@ -358,7 +358,7 @@ when a new face is painted on and the child leaps from his or her chair,
 laughing in delight.
 ~
 14 0 0 0 0 0 0 0 800 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 WeaponReduction: 25
@@ -372,7 +372,7 @@ One of the performers rests after a gruelling performance on stage.
 performances onstage.
 ~
 14 0 0 0 0 0 0 0 600 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -384,7 +384,7 @@ A woman lies on her back, catching her breath after a tiring show.
    She stares at the sky as she breathes, lost in thought.
 ~
 14 0 0 0 0 0 0 0 600 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 2
 E
@@ -397,7 +397,7 @@ A townsman walks along, taking in the sights and sounds of the festival.
 gypsies, however his open eyes and twisting neck give him away.
 ~
 76 0 0 0 0 0 0 0 500 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 1
 WeaponReduction: 25
@@ -411,7 +411,7 @@ A wide-eyed countryman walks the festival, amazed at all the people and sights.
 people when he comes to town once a month - and then only the same faces.
 ~
 76 0 0 0 0 0 0 0 0 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -425,7 +425,7 @@ level of stature as she and that they should pay heed to where she treads.
 Most of them pay her no heed at all.
 ~
 76 0 0 0 0 0 0 0 500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -439,7 +439,7 @@ he still keeps one hand on his dagger - just in case any of those MoS types
 show up.
 ~
 76 0 0 0 0 0 0 0 600 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -453,7 +453,7 @@ A stout countryman's wife bounces through the festival, smiling warmly.
 thing, she must not get out very much.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 2
 E
@@ -466,7 +466,7 @@ A farmer walks through the festival with a disbelieving look fixed upon his face
 fine life or wandering.  All of this is almost too much.
 ~
 76 0 0 0 0 0 0 0 600 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -492,7 +492,7 @@ A midget runs through the crowds, back-flipping and somersaulting.
 people in his routine as he dives and rolls between their legs.
 ~
 76 0 0 0 0 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 E
@@ -505,7 +505,7 @@ A man walks through the festival on tall wooden poles.
 stumbles or rests for any period of time.
 ~
 76 0 0 0 0 0 0 0 600 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -519,7 +519,7 @@ put, nap in the middle of this throng of people.  He rests easily, his chest
 rising and falling in rhythmic sleeping patterns.
 ~
 14 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -562,7 +562,7 @@ A woman tends to the animals, keeping a close watch on them.
 children who pet them.  And that is exactly what she does.
 ~
 72 0 0 0 0 0 0 0 700 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -589,7 +589,7 @@ A man stares off into space, reciting his lines quickly and quietly.
 saying are the proper lines, psyching himself for his time on stage.
 ~
 14 0 0 0 0 0 0 0 600 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -602,7 +602,7 @@ A woman nervously paces back and forth at the edge of the stage.
 and dance, giving herself confidence for her time on stage.
 ~
 14 0 0 0 0 0 0 0 300 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 2
 E
@@ -644,7 +644,7 @@ set of soiled robes which have at least on hue of every color under the sun on
 them.
 ~
 188430 0 0 0 0 0 0 0 600 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -658,7 +658,7 @@ A woman draped in awful-colored clothing stands proudly at her wagon.
 outer fringes of the world and beyond.
 ~
 188490 0 0 0 0 0 0 0 300 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -672,7 +672,7 @@ A woman draped in cheap jewelry beckons you in closer.
 made specially for you - but only today, right now!
 ~
 188426 0 0 0 0 0 0 0 400 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -686,7 +686,7 @@ The puppet master causes his little creatures to dance and cavort comically.
 show, but for the most part this rat-nosed man seems engrossed in his job.
 ~
 14 0 0 0 0 0 0 0 800 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25
@@ -714,7 +714,7 @@ A gypsy man with a big sloppy grin serves the ale.
 have taken a couple swills himself...
 ~
 188430 0 0 0 0 0 0 0 500 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -741,7 +741,7 @@ A farmer drinks some ale as he watches the stage show.
 on his mug.  Maybe he is afraid the misses will take it away...
 ~
 72 0 0 0 0 0 0 0 400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -754,7 +754,7 @@ One of the locals of the area stands near the keg, refilling his glass frequentl
 has a story for just about everything.
 ~
 72 0 0 0 0 0 0 0 300 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -779,7 +779,7 @@ A young lad of the city blushes as he watches the gypsy dancer move.
    He may be blushing, but he sure ain't turning around, either.
 ~
 14 0 0 0 0 0 0 0 800 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -792,7 +792,7 @@ An older woman clucks in disapproval at the display onstage.
 front of male gypsy dancer for the last hour and a half.
 ~
 14 0 0 0 0 0 0 0 500 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 2
 E
@@ -818,7 +818,7 @@ A young country girl watches in rapture as the dancers make their exotic moves.
 gypsy band.
 ~
 14 0 0 0 0 0 0 0 700 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -831,7 +831,7 @@ A gypsy woman prepares food for the hungry festival-goers.
 the same.
 ~
 14 0 0 0 0 0 0 0 600 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 WeaponReduction: 20
@@ -904,7 +904,7 @@ request.  He is dressed in the traditional butler's garb and is standing
 upright like a englishman should.
 ~
 256026 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25

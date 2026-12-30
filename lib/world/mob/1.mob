@@ -385,7 +385,7 @@ his price is high, but many think it is well worth it.  Have someone you would
 rather see dead?  Just ask this guy for some help.
 ~
 18520 0 0 0 524368 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -400,7 +400,7 @@ fighting machine, only a fool would ever try to kill someone with as much skill
 as this man.  Then again, fools are born everyday.
 ~
 256010 0 0 0 80 0 0 0 800 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -502,7 +502,7 @@ A Master Magi is in deep contemplation of the universe.
 today.  He holds himself with a dignity that astonishes even you.
 ~
 2058 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -561,7 +561,7 @@ A Master Magi in a yellow robe strolls by.
 throughout the city and is revered almost as much as the gods.
 ~
 72 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -593,7 +593,7 @@ the man to go to.  He shouts over the other customers to you, 'What can I
 getcha?  '
 ~
 188426 0 0 0 16 0 0 0 900 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -714,7 +714,7 @@ A magi in a purple robe is making a fashion statement.
 not laugh or even smirk since you know they take offense to such things.
 ~
 72 0 0 0 16 0 0 0 -400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -729,7 +729,7 @@ enjoy tearing the corporal a new one.  More latrine duty is in the corporals
 future.
 ~
 72 0 0 0 0 0 0 0 -400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -799,7 +799,7 @@ A patrolman is making sure everyone behaves.
 Only the foolish mess with these trained and disciplined men.
 ~
 72 0 0 0 0 0 0 0 0 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -875,7 +875,7 @@ Looks like a lot of heads are going to roll when he finds who he is looking for.
 He looks very strong and wise.
 ~
 6232 0 0 0 16 0 0 0 1000 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -889,7 +889,7 @@ Trying to account for every possible outcome he carries a heavy responsibility
 that few people never appreciate.  He orders men to their death.
 ~
 6216 0 0 0 16 0 0 0 1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -934,7 +934,7 @@ price.  Few people can afford him though.  So don't expect him to jump at your
 first offer.
 ~
 72 0 0 0 0 0 0 0 -330 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -977,7 +977,7 @@ bright future in the army.  Too bad he will probably be dead before he can get
 that far.
 ~
 72 0 0 0 0 0 0 0 -200 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -990,7 +990,7 @@ A staff sergeant walks by, keeping step to a cadence in his head.
 fighting styles.
 ~
 2120 0 0 0 0 0 0 0 1000 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -1016,7 +1016,7 @@ A loyal citizen of Sanctus wanders past.
 to think something is funny.  He doesn't have a care in the world.
 ~
 72 0 0 0 0 0 0 0 350 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -1058,7 +1058,7 @@ A farmer has come in off the fields to see something of the city.
 to get back to his farm as soon as possible.
 ~
 72 0 0 0 0 0 0 0 350 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 2
 E
@@ -1072,7 +1072,7 @@ A magi stands in front of a set of stairs with his arms crossed.
 or standing watch over something, but you can't tell what.
 ~
 256010 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1086,7 +1086,7 @@ A cleric carefully watches a set of stairs leading up.
    He looks intent on whatever purpose he has been given
 ~
 256010 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1101,7 +1101,7 @@ A sentry is watching the gates, ensuring your protection.
 competent and will warn of any attack upon the city.
 ~
 2058 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1117,7 +1117,7 @@ army.  He pretends to hate his job, but deep down you know he loves making the
 recruits lives miserable.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1131,7 +1131,7 @@ A thief watches the entrance to the upstairs warily.
 glancing towards the stairs in the back.
 ~
 256010 0 0 0 80 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1163,7 +1163,7 @@ A miserable recruit is carrying out Gunney's orders.
 This guy needs a beer, a woman, and some time off.
 ~
 72 0 0 0 0 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -1179,7 +1179,7 @@ those who live hard lives.  He was himself just a farmer before he his calling
 to become a Cleric.
 ~
 10 0 0 0 0 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1195,7 +1195,7 @@ of responsibility and is only given to those who show promise within the army.
 
 ~
 10 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -1431,7 +1431,7 @@ The carpenter frowns at your intrusion.
 building of houses.  He looks very busy and should not be bothered.
 ~
 10 0 0 0 0 0 0 0 0 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -1447,7 +1447,7 @@ for nothing more than a warm smile.  He is very gentle and looks like he cares
 deeply about all of his patients.  He smiles at you warmly.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20

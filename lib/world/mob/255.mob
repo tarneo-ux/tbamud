@@ -35,7 +35,7 @@ The Captain blurs into focus, just as he slams his weapon into your head!
 And much meaner!
 ~
 763962 0 0 0 65556 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 10
@@ -64,7 +64,7 @@ The ghost of the First Mate comes flying at you, a silent scream of fury on it's
    This man must have been a maniac even when he was alive!
 ~
 712824 0 0 0 65540 0 0 0 -1000 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 1
 BareHandAttack: 9
@@ -79,7 +79,7 @@ An old sailor sits before the fire, cross-legged, staring at the flames.
 domain.
 ~
 2074 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 6 6 1
 BareHandAttack: 5

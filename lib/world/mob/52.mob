@@ -11,7 +11,7 @@ so since it got out, and it can't look at a thing without breaking it.  It
 looks at you.
 ~
 92202 0 0 0 65552 0 0 0 -870 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -132,7 +132,7 @@ Somebody has hung a scarf around its neck, against the wind.  It doesn't feel
 the wind.  It hasn't taken off the scarf.
 ~
 256266 0 0 0 80 0 0 0 800 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25

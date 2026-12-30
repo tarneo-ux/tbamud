@@ -155,7 +155,7 @@ Nystul the Librarian sits at his desk, writing some scrolls.
 of Truth.  His head is bowed over a book, but power radiates from him.
 ~
 10 0 0 0 256 0 0 0 1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -238,7 +238,7 @@ meaningless and he gives out irrelevant clues, his sleek body and his much
 practiced jaw muscles can be very dangerous.
 ~
 10 0 0 0 0 0 0 0 500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 6
@@ -319,7 +319,7 @@ He seems to hold his dinner in his hands, and when he dances, the bells on his
 hat jingle merrily.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -365,7 +365,7 @@ kindly eyes seem to emit pure Compassion, and as she wanders, she helps the
 drunks up and leads them out the door.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 2
 WeaponReduction: 25
@@ -430,7 +430,7 @@ A blue ball of light soars over to you and winks.
 peaceful, but will defend itself.
 ~
 76 0 0 0 256 0 0 0 500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 SavingPara: 3
@@ -492,7 +492,7 @@ purveyor of Justice sends criminals to jail everyday, sometimes with his bare
 hands.
 ~
 10 0 0 0 256 0 0 0 500 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -518,7 +518,7 @@ the Avatar.  The Avatar's mentor in Justice, she has gone to the woods to drive
 life into a corner.
 ~
 72 0 0 0 320 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 2
 SavingPara: 4
@@ -633,7 +633,7 @@ The ettin scratches its heads and attacks.
 the intelligence.  But, in fact, it has only half.
 ~
 104 0 0 0 0 0 0 0 -100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 BareHandAttack: 9
@@ -653,7 +653,7 @@ It does not seem like these things could hurt you, but your money pouch seems
 much lighter.
 ~
 204 0 0 0 1572864 0 0 0 -100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 BareHandAttack: 8
@@ -673,7 +673,7 @@ reaches for you, you know it does.  In any case these creatures are strong and
 endurable.
 ~
 104 0 0 0 0 0 0 0 -100 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 0
 BareHandAttack: 9
@@ -699,7 +699,7 @@ the Avatar's success, there are few ways to show Valor.  One of the more
 dangerous is to descend into the pits of hell and clean them out.
 ~
 72 0 0 0 0 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 2
 Str: 12
@@ -723,7 +723,7 @@ Geoffrey the Fighter leads this campaign.
 shoulders make you look like a mouse.  He epitomizes Valor.
 ~
 72 0 0 0 256 0 0 0 1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -749,7 +749,7 @@ HOPE that you are never on the receiving end of his immense sword.  This is The
 Lord of Serpent Hold, courage itself solidified into a human form.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -774,7 +774,7 @@ A treasure chest is here, overflowing with gold.
 adventurer, of the Mimic.
 ~
 104 0 0 0 0 0 0 0 -500 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 0
 WeaponReduction: 20
@@ -800,7 +800,7 @@ coming out of the main.  The eyeballs draw you in, making you forget who you
 are....
 ~
 104 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 0
 WeaponReduction: 20
@@ -826,7 +826,7 @@ his great Sacrifice to his craft has led to his incredible strength and
 weaponskill.  This is not one you wish to fight.
 ~
 72 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -854,7 +854,7 @@ she does.  She is the Keeper of Oral History, as well as a prominent
 weaponsmith.
 ~
 10 0 0 0 256 0 0 0 1000 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -880,7 +880,7 @@ pure Love come from her body.  Her love for you almost knocks you down.  You
 cannot hurt this one.
 ~
 72 0 0 0 256 0 0 0 1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -905,7 +905,7 @@ A tentacle reaches out of the sand and latches onto your leg.
 No one is really sure what the Sandtrap looks like but it is a dangerous foe.
 ~
 236 0 0 0 1572864 0 0 0 -100 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 BareHandAttack: 2
@@ -931,7 +931,7 @@ Only this one doesn't have a dorky color attached to it.  And doesn't talk about
 annoying C terms.
 ~
 42 0 0 0 0 0 0 0 -1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 BareHandAttack: 8
@@ -959,7 +959,7 @@ shiny sword serves to remind you that he is among Britannia's most powerful
 battalion.
 ~
 72 0 0 0 0 0 0 0 500 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -985,7 +985,7 @@ Destiny.  He is a symbol of Honor.  He is right now trying to figure out a plan
 of attack to get the dragon.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1011,7 +1011,7 @@ disadvantage its tentacles and magical powers more then make up for any
 disadvantage.
 ~
 42 0 0 0 0 0 0 0 -100 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 BareHandAttack: 2
@@ -1037,7 +1037,7 @@ and their combat tactics.  He is red with wings, very strong and his aura is
 overpowering.
 ~
 72 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 BareHandAttack: 8
@@ -1063,7 +1063,7 @@ The spirit of a peaceful man floats around here.
 some responsibility.
 ~
 524360 0 0 0 0 0 0 0 100 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1088,7 +1088,7 @@ This ghost was an evil man in a past life.
 to you.
 ~
 524392 0 0 0 0 0 0 0 -100 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1114,7 +1114,7 @@ rusty shield and sword.  In fact the only thing completely clean on it are its
 white teeth, perhaps from its nightly meals of flesh and bone.
 ~
 524392 0 0 0 0 0 0 0 -100 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 0
 WeaponReduction: 20
@@ -1140,7 +1140,7 @@ beast can use all magics, is strong and hardy.  Right now he seems to be busy...
 Killing you.
 ~
 524392 0 0 0 0 0 0 0 -500 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 BareHandAttack: 8
@@ -1166,7 +1166,7 @@ A mourner bows her head over the grave.
 expressing poignant Spirituality.  This gives her strength to persevere.
 ~
 72 0 0 0 0 0 0 0 0 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 2
 WeaponReduction: 20
@@ -1192,7 +1192,7 @@ Enlightened smile on his face confirms that he indeed is one with the spirit of
 Spirituality.
 ~
 10 0 0 0 256 0 0 0 1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1219,7 +1219,7 @@ yourself to him.  But as all godly powers must be, he is truly and totally
 neutral.
 ~
 10 0 0 0 256 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1245,7 +1245,7 @@ latest, and some people say greatest, of the Avatar's enemies.  And now you have
 the joy of meeting him.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1272,7 +1272,7 @@ Avatar that eventually was destroyed, during this era he still is corrupt and
 VERY, VERY dangerous.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1298,7 +1298,7 @@ then his parents, he is also more dangerous.  He was the last of the Triad that
 the Avatar destroyed.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1325,7 +1325,7 @@ eventually proved to be their mistress.  Without the Avatar the world would
 still be under her complete power.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -1351,7 +1351,7 @@ later to be known as the Avatar, was to face.  Mondain has killed his father to
 gain the power of the dark gem that he wielded.
 ~
 42 0 0 0 256 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1376,7 +1376,7 @@ Sentri stoically stands here, protecting his Lord and castle.
 British.  In seeing this done he is completely armored and wields a heavy blade.
 ~
 10 0 0 0 0 0 0 0 750 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -1403,7 +1403,7 @@ that he has a full set of mantras, probably stolen from their rightful owners.
 He is protected though by the power of his god.
 ~
 76 0 0 0 256 0 0 0 -750 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1478,7 +1478,7 @@ The shark smells blood.
    This fish can sense blood in the water and comes to kill you.
 ~
 104 0 0 0 128 0 0 0 -100 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -1503,7 +1503,7 @@ The peaceful seahorse swims here.
 pleases you.
 ~
 72 0 0 0 128 0 0 0 100 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 0 1
 BareHandAttack: 4
@@ -1529,7 +1529,7 @@ The squid's tentacles reach for you.
 fear as it grabs for you.
 ~
 104 0 0 0 0 0 0 0 -100 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 0
 BareHandAttack: 2

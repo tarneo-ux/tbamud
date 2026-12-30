@@ -49,7 +49,7 @@ A woodsman watches you, a stalk of grass hanging from his mouth
 doing?  '
 ~
 76 0 0 0 0 0 0 0 800 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -63,7 +63,7 @@ A shadowy form steps out of the mist.
 determined to rip your guts out.
 ~
 42 0 0 0 56 0 0 0 -1000 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -77,7 +77,7 @@ The Graye guardsman is posted here.
 its a dangerous world out there.  '
 ~
 10 0 0 0 0 0 0 0 900 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -119,7 +119,7 @@ A citizen of Graye rushes by here, looking over his shoulder.
 demons.
 ~
 200 0 0 0 0 0 0 0 700 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -132,7 +132,7 @@ A citizen of Graye rushes by here, looking over her shoulder.
 demons.
 ~
 200 0 0 0 0 0 0 0 700 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -145,7 +145,7 @@ A major demon lurks about here.
 intellect, only raw power and rage.
 ~
 108 0 0 0 4 0 0 0 -900 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 0
 WeaponReduction: 20
@@ -158,7 +158,7 @@ A shadow wraith drifts into your way.
    All you see is a fog-like apparition, with two glowing red eyes...
 ~
 42 0 0 0 4 0 0 0 -900 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 0
 WeaponReduction: 20
@@ -173,7 +173,7 @@ of hair.  He glares at you with his one good eye and says, 'Put down that
 weapon, prisoner!  '
 ~
 46 0 0 0 0 0 0 0 -800 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 1
 WeaponReduction: 20
@@ -188,7 +188,7 @@ are a great adventurer..  Please bring him back to us!  ' The advisor turns
 from you and continues to sob uncontrollably.
 ~
 10 0 0 0 0 0 0 0 900 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -202,7 +202,7 @@ The Arch-Demon Irgon emerges from the shadows.
 A thick white claw points at you, and he utters, 'prepare to die.  '
 ~
 42 0 0 0 4 0 0 0 -900 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 1
 WeaponReduction: 25
@@ -218,7 +218,7 @@ and deeper...  NOOO!!  Scrytin growls, 'Won't become a minion of mine eh?..
 Then you shall DIE!  '
 ~
 104 0 0 0 0 0 0 0 -999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -232,7 +232,7 @@ The good king Relnar is here.
 is so prosperous and happy.
 ~
 10 0 0 0 0 0 0 0 999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25

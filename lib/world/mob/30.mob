@@ -188,7 +188,7 @@ everything, and she is always here to help those who have hit hard times and
 need a little boost.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -337,7 +337,7 @@ about the pale light, and he charges the same for beer whether it is real or
 not.
 ~
 24586 0 0 0 0 0 0 0 900 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 1
 WeaponReduction: 20
@@ -351,7 +351,7 @@ A waiter is going around from one place to another.
    A tired looking waiter.
 ~
 24586 0 0 0 0 0 0 0 900 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -365,7 +365,7 @@ A man now leads a quiet, peaceful life as a waiter is standing here.
 recognize his face.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -379,7 +379,7 @@ A waiter who seems to have reached contact with his God is standing here.
 begin to worship your God.  Naaah.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -392,7 +392,7 @@ A waiter who knows where all his customers keep their money is standing here.
    Hmmm...  Wonder where he got that coin he is playing with.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -406,7 +406,7 @@ A waiter is here.
 firebreathers.
 ~
 24586 0 0 0 0 0 0 0 600 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -433,7 +433,7 @@ A Peacekeeper is standing here, ready to jump in at the first sign of trouble.
    He looks very strong and wise.  Looks like he doesn't answer to ANYONE.
 ~
 6232 0 0 0 16 0 0 0 1000 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 BareHandAttack: 10
@@ -556,7 +556,7 @@ An oozing green gelatinous blob is here, sucking in bits of debris.
    A horrid looking thing; it is huge, greenish, and looks like the blob.
 ~
 256216 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 BareHandAttack: 6

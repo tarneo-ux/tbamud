@@ -8,7 +8,7 @@ visitor into the tower before they enter for security.  He is rather satisfied
 with his duties now and carries an arrogant smirk.
 ~
 12378 0 0 0 0 0 0 0 150 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 300 25000
 8 8 1
 E
@@ -24,7 +24,7 @@ for inspection.  He stands proud and tall for the safety of the people of Los
 Torres.
 ~
 12378 0 0 0 0 0 0 0 175 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 325 24000
 8 8 1
 E
@@ -71,7 +71,7 @@ is very short. He is also a bit on the pudgy side as well, though he doesn't
 seem to care.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -88,7 +88,7 @@ and purple stains on it.  She lazily will take her customer's orders and she
 seems to have an obsession with lace, due to the decor in the room.
 ~
 188426 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -105,7 +105,7 @@ a scar in his left cheek that looks like a slash from a weapon or a claw of
 sorts.
 ~
 16394 0 0 0 65536 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 4 8 1
 E
@@ -121,7 +121,7 @@ boots'.  He is wearing a black robe over what seems to be flowing black pants
 and a black shirt.
 ~
 74 0 0 0 16 0 0 0 0 E
-20 14 -2 4d4+260 4d5+4
+20 14 -2 4d4+310 4d5+4
 0 0
 8 8 1
 BareHandAttack: 13
@@ -157,7 +157,7 @@ has long black hair that flies out from behind her veiled head.  She has a very
 tall and skinny figure and she stands with her hand on her hip.
 ~
 10266 0 0 0 80 0 0 0 -200 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 1000 29500
 8 8 2
 E
@@ -191,7 +191,7 @@ random people for a laugh, and makes lewd gestures at those who have
 disrespected him before.
 ~
 10 0 0 0 0 0 0 0 -50 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -225,7 +225,7 @@ hair is blonde with a white streak of hair down the right.  His eyes are colored
 differently, one being brown and one being hazel.
 ~
 26 0 0 0 0 0 0 0 -100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -273,7 +273,7 @@ as he meets with people.  He tends to favor those who agree with him, and maybe
 he's a bit irrational when it comes to those who don't...
 ~
 10266 0 0 0 0 0 0 0 -250 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 250 32400
 8 8 1
 BareHandAttack: 7
@@ -290,7 +290,7 @@ from the council, though he looks like he could use some help.  Maybe you should
 say hello to him?
 ~
 10 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -306,7 +306,7 @@ stepping right in front of the path so that no one will go through.  He has a
 bald head and is also wearing a pair of black sunglasses.
 ~
 262170 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 BareHandAttack: 6
@@ -430,7 +430,7 @@ currently practicing one of his forms right now with his eyes closed, thinking
 about what he is doing.
 ~
 10 0 0 0 64 0 0 0 100 E
-15 17 1 3d3+172 3d2+3
+15 17 1 3d3+187 3d2+3
 150 23500
 8 8 1
 BareHandAttack: 13

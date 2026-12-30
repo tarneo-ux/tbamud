@@ -105,7 +105,7 @@ minister of Louis XIV. He appears completely absorbed in what he is saying, his
 eyes bright and fierce with righteous fervor.
 ~
 2058 0 0 0 16 0 0 0 50 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -136,7 +136,7 @@ from between his shoulders, but he looks incredibly muscular and strong, his
 strength no doubt more powerful because of his anger.
 ~
 18442 0 0 0 88 0 0 0 10 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -232,7 +232,7 @@ vials. His expression is stern and wise, as though he has learned much of the
 world in his years.
 ~
 188426 0 0 0 16 0 0 0 100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -295,7 +295,7 @@ suspiciously. His constant sharpening of his dagger is an indication that he
 must use it often.
 ~
 2058 0 0 0 1048784 0 0 0 -100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 6 8 1
 BareHandAttack: 3
@@ -344,7 +344,7 @@ her emerald green eyes flicker with fiery personality and an almost devilish
 enjoyment of life.
 ~
 2058 0 0 0 4 0 0 0 -50 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 BareHandAttack: 3
@@ -425,7 +425,7 @@ Musketeers. His wide frame and intimidating height make him slower in movement
 and reaction, but he is nevertheless one of the best fighters in all France.
 ~
 6216 0 0 0 8 0 0 0 25 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -440,7 +440,7 @@ Neatly groomed, he is mostly sombre in expression, lines of time and hardship
 creasing his face.
 ~
 6154 0 0 0 65536 0 0 0 12 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 3
@@ -455,7 +455,7 @@ quick wit and intelligence. A gleam catches in his eye as he glances around,
 always on the ready for a good scuffle in the name of duty.
 ~
 6154 0 0 0 65536 0 0 0 12 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 3
@@ -520,7 +520,7 @@ somewhat powerful despite his state, as though he once held a position of great
 importance.
 ~
 2058 0 0 0 65536 0 0 0 -10 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -552,7 +552,7 @@ muscular, he seems a formidable enough warrior, almost looking for an excuse to
 kill.
 ~
 10 0 0 0 1048656 0 0 0 -500 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 10
@@ -585,7 +585,7 @@ particularly strong, something about his presence gives the impression that he
 is a force to be reckoned with.
 ~
 65608 0 0 0 65620 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 6
@@ -616,7 +616,7 @@ of the problems in France. He looks completely sure of himself, and this
 despite the circulating rumors that he is not even really the king.
 ~
 6154 0 0 0 0 0 0 0 -50 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 6 8 1
 E
