@@ -577,4 +577,130 @@ switch %random.2%
   break
 done
 ~
+#5434
+Sultan's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Welcome! Isn't it wonderful? Isn't everything wonderful?
+  break
+  case 2
+    emote looks at the door, and at the empty chair, and smiles.
+  break
+  case 3
+    say Have some cake! We have so MUCH cake.
+  break
+done
+~
+#5435
+Nichole's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say And one, and two, and TURN! Again!
+  break
+  case 2
+    emote feels for something under the third pillow.
+  break
+  case 3
+    say We used to stamp harder than this. Before. Never mind. AGAIN!
+  break
+done
+~
+#5436
+Jailer's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    %echo% The jailer snores.
+  break
+  case 2
+    %echo% The jailer mumbles in his sleep, 'It had a name. It HAD a name.'
+  break
+done
+~
+#5437
+Gardener's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Nothing ever wilts. Do you know how BORING that is?
+  break
+  case 2
+    emote plants a dandelion, very gently, and then pulls it up.
+  break
+done
+~
+#5438
+Chef's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say They'll be here any minute! Don't touch that!
+  break
+  case 2
+    emote tastes the soup, and tastes it again, and writes down 'yes'.
+  break
+done
+~
+#5439
+Keeper's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say You may say a name, if you've got one.
+  break
+  case 2
+    say The city in the desert is still burning. They all know it.
+  break
+  case 3
+    emote pours a little water into the basin, and it makes hardly any sound.
+  break
+done
+~
+#5440
+Couatl's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Ask me about the gate. Nobody ever asks me about the gate.
+  break
+  case 2
+    emote folds its wings, and looks at the door.
+  break
+done
+~
+#5441
+Mimic's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    emote blinks.
+  break
+  case 2
+    say Are you eating enough? Stand up straight.
+  break
+done
+~
+#5442
+Wolverine's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    emote scrapes the glove along a pipe. There isn't a pipe.
+  break
+  case 2
+    say One, two. You know the rest.
+  break
+done
+~
 $~

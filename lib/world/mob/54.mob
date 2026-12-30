@@ -782,9 +782,13 @@ E
 #5450
 sultan~
 the Sultan~
-The Sultan rests here on his throne.
+The Sultan sits here on his throne, smiling.
 ~
-   You see a large wealthy man in red robes smiling at you.
+   You see a large, wealthy man in red robes, and he's smiling at you.  He's
+been smiling since the opening.  He told four thousand people that everything
+was going to be all right, and then it was, and he can't stop now.  They'd
+notice.  When he turns his head to the window, the smile stays where it was a
+moment longer than the rest of him.
 ~
 26906 0 0 0 16 0 0 0 200 E
 10 17 4 2d2+120 1d2+1
@@ -792,13 +796,15 @@ The Sultan rests here on his throne.
 5 5 1
 WeaponReduction: 15
 E
+T 5434
 #5451
-harem girl~
-a harem girl~
-A lovely, veiled harem girl stands here.
+dancer girl sultans~
+a dancer~
+One of the Sultan's dancers is practicing here.
 ~
-   You see a dark skinned beauty, wearing almost transparent silks and light
-blue veil.  Her loyalty to the Sultan is unwavering.
+   She's dressed in silk and a pair of old socks, and she can kick a hat off
+your head, and catch it.  She sends her pay to a man in the alley behind the
+bank, and he thinks that it comes from the bank.
 ~
 10 0 0 0 0 0 0 0 0 E
 3 19 8 0d0+30 1d2+0
@@ -808,23 +814,27 @@ E
 #5452
 jailer~
 the jailer~
-The Jailer sleeps here, snoring loudly.
+The jailer sleeps here, snoring loudly.
 ~
-   You see a pathetic soul lying here.  Probably some ex-nobleman that has
-fallen out of grace with the Sultan.
+   You see a poor soul, lying on a bench.  He was a nobleman once, and he
+said the name of the old city at dinner.  He says that he likes it down here.
+Nobody's cheerful.  There's a big key on his belt, and he's got one hand on
+it.
 ~
 142 0 0 0 0 0 0 0 -100 E
 18 16 0 3d3+207 3d3+3
 180 32400
 4 4 1
 E
+T 5436
 #5453
-eunuch~
-a eunuch~
-A eunuch stands here watching over the girls.
+steward sultans~
+a steward~
+A steward stands here, watching over the dancers.
 ~
-   You see a large man whose only duty is to protect the harem.  He has been
-castrated for the ladies' safety.
+   He's a very large man with a very clean collar.  It's his duty to see that
+nobody troubles the dancers.  He's troubled people for less than what you're
+doing now.  He knows all the steps, and his foot's tapping.
 ~
 42 0 0 0 16 0 0 0 0 E
 12 16 2 2d2+144 2d2+2
@@ -833,12 +843,14 @@ castrated for the ladies' safety.
 WeaponReduction: 15
 E
 #5454
-sultans favorite girl nichole~
-Nichole, the Sultan's favorite~
-Nichole, the Sultan's favorite girl rests on a mound of pillows.
+leader dancers sultans favorite nichole~
+Nichole, the leader of the dancers~
+Nichole, the leader of the dancers, rests on a mound of pillows.
 ~
-   You see the most beautiful Arabian girl that has ever meet your eyes.  Too
-bad she is about to kill you.
+   You see one of the most beautiful people that you've ever met.  Too bad
+that she's about to kill you.  She learned to dance in the old city, and to
+fight on the way here, and she says that it's the same thing, and that you
+only have to mean it.
 ~
 42 0 0 0 16 0 0 0 100 E
 10 17 4 2d2+120 1d2+1
@@ -846,12 +858,17 @@ bad she is about to kill you.
 5 5 2
 WeaponReduction: 15
 E
+T 5435
 #5455
-allah~
-Allah~
-Allah is here.
+keeper quiet room~
+the Keeper~
+The Keeper of the Quiet Room is here.
 ~
-   You see the all-knowing Allah.
+   You can't tell how old the Keeper is, and there's a face under the hood
+that you'd like to tell everything to.  People come here at night, one by
+one, and say a name, and cry a bit, and go home.  The Keeper knows all the
+names.  It'd be a very bad idea to raise your voice in here, and a worse one
+to raise your hand.
 ~
 257306 0 0 0 524304 0 0 0 1000 E
 11 17 3 2d2+132 1d2+1
@@ -859,6 +876,7 @@ Allah is here.
 5 5 0
 WeaponReduction: 15
 E
+T 5439
 T 5404
 #5456
 mage guildguard~
@@ -922,9 +940,11 @@ T 5400
 #5460
 servant boy~
 the servant boy~
-A servant boy is here running errands.
+A servant boy is here, running errands.
 ~
-   You see a small boy running around the halls of the palace.
+   You see a small boy who's been told to bring the salt, to find the
+trumpet, and not to run.  He's running.  His front teeth have been about to
+come in for a good while.
 ~
 72 0 0 0 0 0 0 0 0 E
 2 20 8 0d0+20 1d2+0
@@ -1055,11 +1075,13 @@ It's a map of Midgaard.  He's having a lovely time.
 E
 T 5411
 #5469
-ixitxachitl ray~
-the ixitxachitl~
-A very large ray with a wicked looking tail swims here.
+ray old~
+the old ray~
+A very large old ray swims here, with a wicked looking tail.
 ~
-   You see a large ray with sharp fangs and a barbed tail.
+   It's as big as a carpet, and it's got fangs, and a tail with a hook on the
+end.  It used to live a quiet life.  Then they put a lamp on the dock.  It
+ate the lamp, and it hasn't slept since.
 ~
 231466 0 0 0 144 0 0 0 -500 E
 10 17 4 2d2+120 1d2+1
@@ -1070,9 +1092,11 @@ E
 #5470
 cryohydra~
 the cryohydra~
-The cryohydra stands here.
+The cryohydra stands here, breathing frost.
 ~
-   A gray-brown reptilian creature with amber eyes stands before you.
+   It's gray-brown, with amber eyes, and there are more of those than you'd
+like.  Every breath falls to the floor and breaks.  One of the heads has got
+a cold.
 ~
 100456 0 0 0 0 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -1082,9 +1106,10 @@ E
 #5471
 minotaur lizard~
 the minotaur lizard~
-the minotaur lizard stands here.
+The minotaur lizard stands here, with its head down.
 ~
-   A huge lizard like reptile with horns like a minotaur.
+   It's a huge lizard with a pair of horns like a bull's.  It's looking at
+you, and then at the wall behind you, and working something out.
 ~
 104 0 0 0 0 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -1094,9 +1119,10 @@ E
 #5472
 dog death~
 the death dog~
-The death dog stands here.
+A death dog stands here, on both sides of you.
 ~
-   A large two-headed hound barks at you viciously.
+   It's a large hound with two heads, and it barks at you viciously, twice.
+One of them might be nice, if you got it alone.
 ~
 2152 0 0 0 0 0 0 0 0 E
 4 19 7 0d0+40 1d2+0
@@ -1108,7 +1134,10 @@ lion spotted~
 the spotted lion~
 The spotted lion stands here.
 ~
-   A large fierce dapple skinned lion glares at you.
+   It's a large, fierce lion with a dappled coat, and it glares at you.
+There used to be a pair of them at the Lion Gate, in the old city, and
+children gave them bread.  This one followed the children.  It hasn't had any
+bread for a long time.
 ~
 104 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -1116,11 +1145,13 @@ The spotted lion stands here.
 8 8 1
 E
 #5474
-behir~
-the behir~
-A behir slithers on the ground.
+serpent footed~
+the dozen-footed serpent~
+A serpent with a dozen feet walks in a ring here.
 ~
-   You see a large snake-like reptile with more than a dozen legs.
+   You see a huge snake with more than a dozen legs, and every one of them is
+out of step.  It's very bad-tempered about that.  There's a crackle in the
+air around it, and your hair stands up.
 ~
 100456 0 0 0 65536 0 0 0 -300 E
 12 16 2 2d2+144 2d2+2
@@ -1131,11 +1162,11 @@ E
 #5475
 chimera creature lion goat dragon~
 the chimera~
-A creature with three heads: lion, goat, and dragon stands here.
+The chimera is here, and all three of its heads look up.
 ~
-   The chimera is still a mystery, better left unexplored.  This creature has
-the hindquarters of a goat, the forepaws of a lion and the body of a red dragon.
-
+   It has the hindquarters of a goat, the forepaws of a lion, and the body of
+a red dragon, and a head of each.  The lion wants to eat you, the dragon
+wants to burn you, and the goat's looking at your shirt.
 ~
 67626 0 0 0 65680 0 0 0 -500 E
 9 17 4 1d1+90 1d2+1
@@ -1145,22 +1176,26 @@ E
 #5476
 couatl~
 the couatl~
-A couatl hovers here.
+A couatl hovers here, and it nods to you.
 ~
-   A beautiful creature with the body of a serpent and feathered wings the
-color of the rainbow.
+   It's a beautiful creature with the body of a serpent, and wings with
+feathers in all the colors of the rainbow.  It could have gone home years
+ago.  It's waiting until somebody asks what happened to the old city.  It
+would like to tell them.
 ~
 92186 0 0 0 65680 0 0 0 300 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
+T 5440
 #5477
 giant hornet~
 the giant hornet~
 The giant hornet hovers here.
 ~
-   It is a hornet, what else can be said?
+   It is a hornet, what else can be said?  It's as big as a pony.  That can
+be said.
 ~
 196696 0 0 0 144 0 0 0 300 E
 5 19 7 1d1+50 1d2+0
@@ -1172,8 +1207,9 @@ pegasus~
 the pegasus~
 The pegasus stands here, flexing its wings.
 ~
-   A magnificent winged steed, this horse looks much like the Arabian
-thoroughbreds you have seen in stables.
+   It's a magnificent white horse with wings.  It lets you scratch it behind
+the ear, and it looks at the other horse as if to say that they aren't
+related.
 ~
 104522 0 0 0 144 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -1282,10 +1318,10 @@ T 5428
 #5485
 gardener elf~
 the gardener~
-A small elf stands here tending the garden.
+A small elf stands here, tending the garden.
 ~
-   A young elf stands here in dirt covered overalls.  He seems to be weeding his
-garden.
+   He's a young elf in overalls, and he's got dirt up to his elbows.  He's
+weeding.  There aren't any weeds here, and so he's had to plant some.
 ~
 10 0 0 0 0 0 0 0 0 E
 10 17 4 2d2+120 1d2+1
@@ -1293,13 +1329,15 @@ garden.
 8 8 1
 WeaponReduction: 15
 E
+T 5437
 #5486
 nightmare demon horse~
 the nightmare~
-A large horse, black as night, stands here.
+A huge horse, black as night, stands here, on fire.
 ~
-   You see the largest horse you have ever seen before.  Standing 10' at the
-shoulder it breathes flame from his nostrils and leaps to attack you.
+   It's the largest horse that you have ever seen, ten feet at the shoulder.
+Flames come out of its nose when it breathes.  It's called Buttercup.  The
+Sultan's friend has a sense of humor.
 ~
 26634 0 0 0 590032 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -1310,22 +1348,24 @@ E
 #5487
 wolverine wolf~
 the wolverine~
-A large wolf like creature leaps out from the darkness.
+A thing like a wolf leaps out of the darkness.
 ~
-   You see a half wolf, half human beast wearing a glove with long thin blades
-on it.
+   It's half a wolf and half a man, and it's wearing a glove with long thin
+blades on it, and a striped jersey.  It says that it isn't that one.  It says
+that it isn't the other one, either.
 ~
 42 0 0 0 589824 0 0 0 -351 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
+T 5442
 #5488
 mimic painting~
 the mimic~
 You see an incredibly life-like painting of the Sultan's mother.
 ~
-   Boy is she ugly.
+   Boy is she ugly.  She heard that.
 ~
 10 0 0 0 0 0 0 0 0 E
 10 17 4 2d2+120 1d2+1
@@ -1333,6 +1373,7 @@ You see an incredibly life-like painting of the Sultan's mother.
 8 8 1
 WeaponReduction: 15
 E
+T 5441
 #5489
 mayor rabbit~
 the mayor~
@@ -1354,9 +1395,11 @@ T 5429
 #5490
 chef~
 the chef~
-The chef stands here making dinner.
+The chef stands here, making dinner.
 ~
-   You see a very large human who seems to taste everything he makes.
+   You see a very large human, who seems to taste everything that he makes.
+He's cooked for a hundred guests every night for years, and they've never
+come.  He's a happy man.
 ~
 10 0 0 0 0 0 0 0 400 E
 14 16 1 2d2+168 2d2+2
@@ -1364,4 +1407,5 @@ The chef stands here making dinner.
 8 8 1
 WeaponReduction: 15
 E
+T 5438
 $

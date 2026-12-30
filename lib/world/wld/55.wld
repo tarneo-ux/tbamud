@@ -95,7 +95,7 @@ up, and he isn't at all happy to see you.  The only way out is to the south.
 ~
 55 8 0 0 0 0
 D2
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5508
@@ -115,7 +115,7 @@ south.
 ~
 55 88 0 0 0 0
 D2
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5509
@@ -183,7 +183,7 @@ The sign on the door says 'DO NOT DISTURB'.
 ~
 0 -1 5504
 D1
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5509
@@ -207,7 +207,7 @@ the west.
 ~
 55 200 0 0 0 0
 D0
-You see by The Altar.
+You see the altar.
 ~
 ~
 0 -1 5505
@@ -222,7 +222,7 @@ You see the Temple Gates.
 ~
 0 -1 5513
 D3
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5508
@@ -249,7 +249,7 @@ to the west.
 ~
 55 12 0 0 0 0
 D3
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5509
@@ -297,7 +297,7 @@ let through.  The temple is to the north.
 ~
 55 152 0 0 0 0
 D0
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5508
@@ -321,7 +321,7 @@ and steps lead down to the square in the south.
 ~
 55 0 0 0 0 1
 D0
-You see inside The Temple.
+You see the inside of the temple.
 ~
 ~
 0 -1 5509
@@ -634,7 +634,7 @@ A courtyard with a fountain.  The guard would like to see a spell first.
 ~
 0 -1 5518
 D2
-You see inside the Eastern Gate of New Thalos.
+You see the inside of the Eastern Gate of New Thalos.
 ~
 ~
 0 -1 5431
@@ -653,7 +653,7 @@ is to the north.
 ~
 55 152 0 0 0 0
 D0
-You see inside The West Gate Of New Thalos.
+You see the inside of the West Gate of New Thalos.
 ~
 ~
 0 -1 5423
@@ -1179,30 +1179,44 @@ much that it hasn't got a face any more.
 S
 #5550
 The Grand Entrance~
-   Nowhere have you seen such an obscene display of wealth then in this
-corridor.  The shaggy carpeting under your feet makes it seem as if you
-are walking on a cloud.  Platinum candelabras hang delicately from the
-ceiling casting light on the ancient tapestries adorning the walls.  The
-crick in your neck tells you that it is time to stop staring.  To the west
-the numerous halls of the palace being and the gate lies to the east.
+   You've never seen so much money in one corridor.  The carpet is so deep
+that you can't see your boots, and platinum candlesticks as tall as you are
+stand along the walls.  They've got white lamps in them now.  There are guard
+houses to the north and south, the golden gate is to the east, and the halls
+of the palace begin to the west.
 ~
 55 8 0 0 0 0
 D0
+You see a guard house.
 ~
 ~
 0 -1 5560
 D1
+The inside of the golden gate.  It has a big keyhole.
 ~
 gate~
 2 5400 5558
 D2
+You see a guard house.
 ~
 ~
 0 -1 5557
 D3
+You see a long hall of cedar wood.
 ~
 ~
 0 -1 5605
+E
+tapestries tapestry walls~
+   They show the Sultan opening the city.  In the last one he's cutting a
+ribbon, and smiling.  If you go up close, you can see that the weaver has
+given him very tired eyes.
+~
+E
+lamps lamp candlesticks~
+   There's a small stamp on the foot of each one: a shut eye.  'High Tower of
+Magic', says the label.  'No need to thank us.'
+~
 S
 #5551
 The Library~
@@ -1270,14 +1284,26 @@ above the floor.
 S
 #5553
 The Jail~
-   You are in jail.  For some reason, someone feels that you've screwed
-up pretty bad and should be put away safely for a while.
+   You are in jail.  Somebody must feel that you've made a mess of things,
+and that you ought to be put away safely for a while.  The straw is fresh,
+the blanket is folded, and there's a mint on the pillow.  The gate is to the
+north.
 ~
 55 696 0 0 0 0
 D0
+The gate of the jail.  It is locked, and you are on the wrong side of it.
 ~
 gate~
 2 5493 5444
+E
+mint pillow straw~
+   There's a card with it.  'We hope that you enjoy your stay.'
+~
+E
+walls wall~
+   Somebody has scratched the days into the wall, in fives.  After the ninth
+row they've just written 'TUESDAY', and underlined it.
+~
 S
 #5554
 City Hall~
@@ -1340,34 +1366,53 @@ They've gone on making the bricks for it anyway.
 ~
 S
 #5557
-The Guard House~
-   You stand inside the southern of the two main guard houses.  The
-stone interior has a spartan look to it, only the bare neccesities.
-A few weapons are mounted on the walls in case they might be needed.
+The Southern Guard House~
+   This is the southern guard house of the palace.  It's bare and tidy, and
+it's got only what a guard needs: a bench, a rack of spears, and a kettle.
+The entrance hall is to the north.
 ~
 55 8 0 0 0 0
 D0
+You see the grand entrance.
 ~
 ~
 0 -1 5550
+E
+rack spears weapons kettle bench~
+   One of the spears isn't new.  The shaft is burned black halfway up, and
+somebody has carved names into the rest of it.  The guards touch it on their
+way out.
+~
 S
 #5558
 The Palace Gate~
-   You stand before a magnificently crafted gate wrought in solid gold.
-You gape in awe at the splendor of the spirilng towers beyond the portal.
-The ruler of all the eastern lands resides in this fine palace, and he is
-not a poor man.  The grand entrance lies byond the gate, and Sultan's Walk
-is to the east.
+   A gate of solid gold stands in front of you, and behind it the towers of
+the palace go up and up.  The ruler of all the eastern lands lives here, and
+he isn't a poor man.  The gate is locked.  It's to the west, and Sultan's
+Walk is to the east.
 ~
 55 0 0 0 0 1
 D1
+You see Sultan's Walk.
 ~
 ~
 0 -1 5420
 D3
+The golden gate.  It has a big keyhole.
 ~
 gate~
 2 5400 5550
+E
+gate gold keyhole~
+   There are only a few keys.  The Sultan has one, and so has the man who
+goes around and collects his taxes.  It doesn't seem wise, but nobody has
+ever robbed a taxcollector.  Nobody can stand to talk to him for that long.
+~
+E
+towers~
+   They've put a white lamp on top of each one.  You can't see the stars from
+here any more.
+~
 S
 #5559
 The Northwest Tower~
@@ -1396,37 +1441,52 @@ the city.  They come every day.
 ~
 S
 #5560
-The Guard House~
-   You stand inside the northern of the two main guard houses.  Strong
-guards are seated here, playing cards.  The stone interior is clean but
-bare walled save the weapons and armor mounted in the walls.
-   The only exit is south.
+The Northern Guard House~
+   This is the northern guard house of the palace.  There's a table with four
+hands of cards on it, and a very large heap of money in the middle.  Shields
+hang on the walls.  The entrance hall is to the south.
 ~
 55 8 0 0 0 0
 D2
+You see the grand entrance.
 ~
 ~
 0 -1 5550
+E
+cards table money heap~
+   They've been raising each other since the opening.  No one wants to win.
+Then it would be over.
+~
 S
 #5561
 The Kitchen~
-   Your footsteps echo off the stone tiles of the kitchen.  On the south
-wall you see the large fire place and a huge copper pot bubbling merrily.
-The chef is busy chopping up greens and other vegetables at the wooden
-table for tonight's meal.  Servants scurry about grabbing utensils and
-preparing fresh hares.
-   A small door leads out into the hall northward and the doorway to the
-dining hall is west.
+   A huge copper pot bubbles on the fire here, and the chef is chopping
+carrots so fast that they don't know it yet.  Servants run around you with
+forks, and hares, and forks with hares on them.  A small door leads north to
+the hall, and the dining hall is to the west.
 ~
 55 8 0 0 0 0
 D0
+There's a wooden door.
 ~
 door~
 1 -1 5563
 D3
+You see the dining hall.
 ~
 ~
 0 -1 5571
+E
+pot fire copper~
+   It's a hundred kinds of soup, and it's a very good one.  Behind it there's
+a small pot on a small flame.  'For HIM', says the label.  It's plain
+lentils.  It's what they ate on the way here.
+~
+E
+carrots hares forks table~
+   One of the hares is wearing a very good waistcoat.  No, that was the
+mayor.  He's come about the carrots.
+~
 S
 #5562
 The Northeast Tower~
@@ -1450,19 +1510,27 @@ weather,' he says.
 ~
 S
 #5563
-A Hall~
-   You are at the eastern end of the southern hallway.  A small servants'
-entrance gives access to the kitchen and the hall continues west.
+The Hall By The Kitchen~
+   The southern hallway of the palace ends here, and it smells of dinner.  A
+small servants' door leads south into the kitchen, and the hall goes on to
+the west.
 ~
 55 8 0 0 0 0
 D2
+There's a small door for the servants.
 ~
 door small~
 1 -1 5561
 D3
+You see the hall.
 ~
 ~
 0 -1 5572
+E
+door~
+   The door handle is the only thing in the palace that has got a bit worn.
+The Sultan comes this way at night, for the lentils.
+~
 S
 #5564
 The Tanners' Guild~
@@ -1484,38 +1552,54 @@ hand: 'Still.'
 ~
 S
 #5565
-A Hall~
-   You have come to the eastern end of the northern hallway.  The only
-exit is west except for the simple wooden door to the north.
-There is a golden plaque above the door.
+The Hall By The Quiet Room~
+   It gets quiet at this end of the northern hallway.  You can't hear the
+city at all.  There's a plain wooden door to the north, with a golden plaque
+above it, and the hall goes back to the west.
 ~
 55 8 0 0 0 0
 D0
+There's a wooden door.
 ~
 door~
 1 -1 5566
 D3
+You see the hall.
 ~
 ~
 0 -1 5574
 E
 plaque~
-   Engraved on the plaque are the following words:
-                     The Holy Shrine of Allah
+   Engraved on the plaque are the following words: The Quiet Room.  Under
+that somebody has added, in pencil: 'You may come in.  You don't have to
+smile.'
 ~
 S
 #5566
-The Shrine Of Allah~
-   As you step into this room you seem to leave the material plane.
-The walls here are decorated with beautiful, multi-colored tiles.
-There is a strange stillness about the air.  You sense the presence
-of an all-mighty being.
+The Quiet Room~
+   You step in, and it's as if you'd left the world outside, and hung it on a
+hook.  The walls are covered in beautiful tiles, blue and green, and there's
+nothing else here but a mat, a basin of water, and somebody who has been
+waiting for you, and doesn't mind how long it took.  The door is to the
+south.
 ~
 55 8 0 0 0 0
 D2
+There's a wooden door.
 ~
 door~
 1 -1 5565
+E
+tiles tile walls blue~
+   They're from many houses, and no two of them match.  All of them have been
+in a fire.  If you're from the old city, then you'll find yours.
+~
+E
+mat basin water~
+   The mat is worn through in the middle, by knees.  It's worn.  You look at
+it for a while.  Whatever it is that lies on the city, it hasn't come in
+here.  No one had thought to light a lamp.
+~
 S
 #5567
 Outside The Northern Gate Of New Thalos~
@@ -1539,8 +1623,8 @@ mat~
 ~
 E
 plains sign board~
-   A board points north.  'PLAINS AND FOREST. Level 5 and up.  The lions are
-spotted, and by the time that you've spotted them, it's late.'
+   A board points north.  'PLAINS AND FOREST. All levels.  There's nothing to
+fear out here but the grass, and there's a lot of that.'
 ~
 S
 #5568
@@ -1556,7 +1640,7 @@ A road leads east, to the sea.
 ~
 0 -1 5690
 D2
-You see outside The Wall.
+You see the outside of the wall.
 ~
 ~
 0 -1 5570
@@ -1600,8 +1684,8 @@ She looks at the jug for a while.
 ~
 E
 board sign road~
-   A board points west.  'THE MOUNTAINS, and MIDGAARD. Level 8 and up.  The
-bridge is older than it looks.'
+   A board points west.  'THE MOUNTAINS, and MIDGAARD, by way of the mines.
+Level 3 and up.  The bridge is older than it looks.'
 ~
 S
 #5570
@@ -1612,7 +1696,7 @@ only way out that you can see is to the north.
 ~
 55 0 0 0 0 2
 D0
-You see outside The Eastern Gate Of New Thalos.
+You see the outside of the Eastern Gate of New Thalos.
 ~
 ~
 0 -1 5568
@@ -1625,169 +1709,221 @@ from the outside.  They must have sat here for a bit.
 S
 #5571
 The Grand Dining Hall~
-   A long oaken table, coverd with silverware, plates, and a table cloth
-with gold trim, dominates the room.  Although no diners occupy the room
-as of yet, servants sprint about setting the table and placing condiments.
-   The kitchen entrance is to the east, and two huge double doors open
-into the hallway north.
+   A long oak table fills this hall, with a gold cloth on it, and so much
+silver that you can't see the gold.  Servants are laying it for a hundred
+guests, who are expected at any moment.  The kitchen is to the east, and two
+big doors lead north into the hall.
 ~
 55 8 0 0 0 0
 D0
+There are two big double doors.
 ~
 doors double~
 1 -1 5572
 D1
+You see the kitchen.
 ~
 ~
 0 -1 5561
+E
+table silver cloth plates chairs~
+   You count the chairs.  The one at the head is the Sultan's.  The one next
+to it has a black ribbon on it, and it's laid for every meal, and the
+servants have been told not to ask.
+~
 S
 #5572
-A Hall~
-   You stand at a T-crossing in the long hallways.  There are two large
-double doors to the south.
+The Hall By The Dining Hall~
+   Three halls of the palace meet here.  Two big doors lead south, and
+there's a clatter of plates behind them.  The halls lead north, east and
+west.
 ~
 55 8 0 0 0 0
 D0
+You see the hall.
 ~
 ~
 0 -1 5573
 D1
+The hall goes on, and it smells of dinner.
 ~
 ~
 0 -1 5563
 D2
+There are two big double doors.
 ~
 doors double~
 1 -1 5571
 D3
+You see the hall.
 ~
 ~
 0 -1 5577
+E
+doors door~
+   Dolphins are carved on them.  The man who did it had never seen the sea.
+They've got feet.
+~
 S
 #5573
-A Hall~
-   You stand at an intersection of the hallways.  Wooden corridors
-lead off in all directions except west, the garden of the palace
-can be entered there.
+The Crossing In The Palace~
+   You're at the crossing of the great halls of the palace, and everybody who
+works here comes through at a run.  The halls lead north, south and east, and
+the garden is to the west.  The air from there is warm, and it smells of
+flowers.
 ~
 55 8 0 0 0 0
 D0
+You see the hall.
 ~
 ~
 0 -1 5574
 D1
+You see the hall of cedar wood.
 ~
 ~
 0 -1 5605
 D2
+You see the hall.
 ~
 ~
 0 -1 5572
 D3
+You see palm trees.  Indoors.  He's rich.
 ~
 ~
 0 -1 5578
+E
+flowers air~
+   A page runs by you with a tray, and another one with a trumpet, and then
+the first one comes back for the tray.
+~
 S
 #5574
-A Hall~
-   You have come to a T-crossing on the hallways.  The wooden corridors
-continue east, west and south.  There is a large iron door to the north.
+The Hall By The Iron Door~
+   The hall is as bright and new here as anywhere in the palace, but people
+walk by on the far side of the carpet.  There's a heavy iron door to the
+north, and it's cold.  The halls lead east, west and south.
 ~
 55 8 0 0 0 0
 D0
+There's a heavy iron door.  It's cold.
 ~
 door iron heavy~
 1 -1 5575
 D1
+The hall goes on, and it gets quiet.
 ~
 ~
 0 -1 5565
 D2
+You see the crossing of the halls.
 ~
 ~
 0 -1 5573
 D3
+You see the hall.
 ~
 ~
 0 -1 5579
+E
+door iron~
+   Something behind it howls.  'That's the plumbing,' says a page, and walks
+faster.
+~
 S
 #5575
 The Entrance To The Dungeon~
-   You enter a cold damp room with bare roughly hewn stone walls.
-This room seems very out of place compared to the splendor of the
-rest of the Palace.
-   A large steel grating leads down into darkness, and an iron door
-returns you to the hallway.
+   They stopped decorating at the door.  This is a cold, wet room of rough
+stone, and the drops have nobody to impress.  A steel grating in the floor
+leads down into the dark, and the iron door is to the south.
 ~
 55 8 0 0 0 0
 D2
+There's an iron door, and behind it you can see a bit of carpet.
 ~
 door iron~
 1 -1 5574
 D5
+There's a steel grating, and a ladder below it.
 ~
 grating steel~
 1 -1 5591
+E
+grating steel sign~
+   There's a sign on it.  'THE SULTAN'S GUESTS. Level 10 and up.  DO NOT
+FEED. Do not become food.'
+~
 S
 #5576
 A Guest Room~
-   This is a simple room used for visiting nobles.  A small dresser stands
-on the east wall with a mirror hung right above it.  A queen sized bed made
-up in satin sheets stands in the middle of the room against the south
-wall under a window.  The only obvious exit is north back out into the
-hallway.
+   This is a guest room for visiting nobles.  There's a small dresser with a
+mirror above it, and a very big bed with satin sheets, under a window.  The
+hall is to the north.
 ~
 55 8 0 0 0 0
 D0
+There's a wooden door.
 ~
 door~
 1 -1 5577
 E
 mirror~
-   You see a the fighting image of some armor clad humanoid wielding a weapon.
+   You see the fighting image of some humanoid in armor, with a weapon.  It
+straightens its hair when you do.
 ~
 E
 window~
-   Looking out this window you can see the grounds of the palace that separate
-the walls of the palace from the building itself.
+   You can see a strip of grass, and the palace wall.  On the grass a guard
+is practicing his smile.
+~
+E
+bed sheets dresser~
+   You slide off.  You try it again, with a run, and you go over the other
+side.
 ~
 S
 #5577
-A Hall~
-   The long hall continues here with a wooden door in the south wall.  On
-the north wall hangs the picture of some forgotten nobleman who once ruled
-the land.
+The Hall By The Nobleman~
+   A picture of some forgotten nobleman hangs on the north wall here, across
+from a wooden door to the south.  The hall leads east and west.
 ~
 55 8 0 0 0 0
 D1
+You see the hall.
 ~
 ~
 0 -1 5572
 D2
+There's a wooden door.
 ~
 door~
 1 -1 5576
 D3
+The hall goes on to its end.
 ~
 ~
 0 -1 5582
+E
+picture nobleman~
+   You ask a page who he is.  The page has no idea.  It came with the frame.
+~
 S
 #5578
 The Sultan's Garden~
-   You have entered the Sultan's private gardens.  A light sweat breaks
-out on your skin from the humidity here.  All around you are thousands of
-exotic plants and flowers.  The sweet smell of jasmine and honeysuckle
-reminds you of happier days at home.  Off to the north, through the palm
-trees, you see a delicate white gazebo.
-   A path leads out into the hallway and west towards the gazebo.
-To your right stands a gold sign.
+   This is the Sultan's private garden.  It's so warm that you start to
+sweat, and there are thousands of flowers here, from everywhere that he's
+ever heard of.  It smells of jasmine and honeysuckle.  A gold sign stands on
+your right, a path leads west to a white gazebo, and the hall is to the east.
 ~
 55 0 0 0 0 2
 D1
+You see the crossing of the halls.
 ~
 ~
 0 -1 5573
 D3
+You see a delicate white gazebo.
 ~
 ~
 0 -1 5583
@@ -1805,152 +1941,222 @@ sign~
    ======================================================================
    ======================================================================
 ~
+E
+flowers jasmine honeysuckle garden~
+   They've all been open since the opening.  There's one bed at the back with
+only bare earth in it.  The gardener has sown it every spring, he says.  'She
+never wanted roses,' he says.  'She wanted them to come up.'
+~
 S
 #5579
-A Hall~
-   The long stretch of hallway continues east and west from here.  The
-small red carpet covering the centerline is always underfoot and an
-occasional bench or potted plant lines the wall.
-There is a door here to the north with a plaque mounted over it.
+The Hall By The Art Exhibit~
+   A red carpet runs along the middle of this hall, with a bench now and
+then, and a plant that somebody has to water.  There's a door to the north,
+with a plaque on it.  The hall leads east and west.
 ~
 55 8 0 0 0 0
 D0
+There's a wooden door with a plaque on it.
 ~
 door~
 1 -1 5580
 D1
+You see the hall.
 ~
 ~
 0 -1 5574
 D3
+The hall goes on to its end.
 ~
 ~
 0 -1 5584
 E
 plaque door~
-   The plaque on the door reads:
-                   THE ART EXHIBIT
-                         of
-                     NEW THALOS
-                          - the management is not responsible for lost items.
+   The plaque on the door reads: THE ART EXHIBIT of NEW THALOS - the
+management is not responsible for lost items.
+~
+E
+plant bench~
+   The plant is made of cloth.  Somebody still waters it.  They've grown fond
+of each other.
 ~
 S
 #5580
 The Art Exhibit~
-   You are standing in the Sultan's tribute to the finer virtues.
-Large paintings hang from the walls displaying nature scenes, nudes,
-and glorious victories in battle.  Strange scupltures rest on pedestals
-at each corner of the room and mirrors are placed in strategic locations
-so the viewer may see an entire sculpture at a glance.
-   Your eyes, however, are pulled towards a painting that dominates the
-far wall.
+   This is what the Sultan has done for the finer things in life.  There are
+paintings of trees, of battles, and of people who had been too warm.  Statues
+stand in the corners, and mirrors have been put up so that you can see the
+back of them.  One big painting takes up the whole west wall, and another
+one, of an old lady, seems to be looking at you.  The door is to the south.
 ~
 55 8 0 0 0 0
 D2
+There's a wooden door.
 ~
 door~
 1 -1 5579
 E
-painting~
+painting temple west~
    The large painting on the west wall appears to be of the temple of New
-Thalos, and occupies the entire western wall of this room.
+Thalos, and occupies the entire western wall of this room.  That's what the
+card says.  You look at it for longer.  There's a lion on the gate, and a fig
+tree.  It isn't the new temple.
+~
+E
+statues mirrors statue mirror~
+   You can see the backs of all the statues, and your own.  You ought to
+stand up straighter.
 ~
 S
 #5581
 A Guest Room~
-   This is another room made up for visiting nobles.  There is a dresser
-up against the eastern wall with a mirror above it and a queen sized bed,
-made up in satin sheets, against the south wall.
+   This is another guest room, for another noble.  The bed is made, and
+there's a chocolate on the sheets, and a guard who's looking at the
+chocolate.  There's a dresser with a mirror, and the hall is to the north.
 ~
 55 8 0 0 0 0
 D0
+There's a wooden door.
 ~
 door~
 1 -1 5582
+E
+chocolate bed~
+   It's got a tooth mark in it.  The guard is looking at the ceiling now.
+~
+E
+dresser mirror drawer~
+   You open the drawer.  There's a pair of small shoes in it, grown out of,
+with sand in the toes.
+~
 S
 #5582
-A Hall~
-   You have reached the western end of the southern hallway.  The only
-exit is east except for the doors in the southern and western walls.
+The Hall By The Dancers' Door~
+   The southern hallway of the palace ends here.  There's music behind the
+door to the west, and somebody is counting: 'And one, and two, and TURN!'
+There's another door to the south, and the hall goes back to the east.
 ~
 55 8 0 0 0 0
 D1
+You see the hall.
 ~
 ~
 0 -1 5577
 D2
+There's a wooden door.
 ~
 door~
 1 -1 5581
 D3
+There's a tall door with a drum painted on it.  It has a keyhole with the
+crest of the city.
 ~
 door~
 2 5401 5587
+E
+door drum keyhole crest~
+   'THE HOUSE OF THE DANCERS', it says on the drum.  'Practice every day.  No
+visitors.  No, not even you.'  The keyhole would need the key to the city.
+~
 S
 #5583
 The Garden Gazebo~
-   Walking through the gardens you come across a small white wooden
-structure.  The sounds of birds, the smell of flowers, ahhh, paradise.
-You believe that you have never been in a more peaceful setting.
+   A small white gazebo stands at the end of the path, with a bench around
+the inside.  Birds are singing, and there are so many flowers that it hums.
+You believe that you have never been anywhere as peaceful.  Two horses are
+kept here, and one of them agrees with you.  The garden is to the east.
 ~
 55 8 0 0 0 0
 D1
+You see the garden.
 ~
 ~
 0 -1 5578
+E
+bench birds gazebo~
+   'FOR SAMIRA', says a small brass plate, 'who would have liked it.'
+~
+E
+horses~
+   They were a present to the Sultan, both of them, from two different
+friends.  One's white, and has wings.  The other one is on fire.
+~
 S
 #5584
-A Hall~
-   This is the western end of the northern hallway.  Two doors are set
-in the walls here, one to the north, another to the west.
+The Hall By The Throne Room~
+   The northern hallway of the palace ends here between two doors.  The one
+to the north has boots outside it.  The one to the west has gold on it, and
+it's got a page on each side, who both say 'Shh'. The hall goes back to the
+east.
 ~
 55 8 0 0 0 0
 D0
+There's a plain door, with boots in front of it.
 ~
 door~
 1 -1 5585
 D1
+You see the hall.
 ~
 ~
 0 -1 5579
 D3
+There's a tall golden door.  The throne room is behind it.
 ~
 door~
 1 -1 5589
+E
+boots~
+   There are eleven pairs, and one more boot.  They'd rather not talk about
+it.
+~
 S
 #5585
 The Guard Room~
-   You stand in a barren chamber lined with nothing but cots and
-footlockers.  The guards come here when off duty to sleep, for
-they may only leave the Palace grounds with special permission.
-   The only exit is to the south.
+   The guards of the palace sleep here when they're off duty, in two rows of
+beds, with a box at the foot of each.  It's very clean, and it smells of
+socks.  The hall is to the south.
 ~
 55 8 0 0 0 0
 D2
+There's a wooden door.
 ~
 door~
 1 -1 5584
+E
+beds bed box boxes socks~
+   There's a roster on the wall.  They've got three watches.  The third one
+is 'Smiling'.
+~
 S
 #5586
 The Guard Room~
-   This is living quarters for the guards of the palace.  Barren compared
-to the rest of the Palace, you see only cots and footlockers here.  On the
-walls you see pictures of well known knights who have give a proud name to
-the Sultan's Guard.
+   More guards sleep here, right behind the house of the dancers, and they
+say that they can't hear a thing.  There are beds, and boxes, and pictures on
+the walls.  The dancers are to the north.
 ~
 55 8 0 0 0 0
 D0
+You see the house of the dancers.
 ~
 ~
 0 -1 5587
+E
+pictures picture knights walls~
+   They're of famous guards.  The first eight have their names on brass.  The
+ninth frame is of a woman on a gate, with a sword in both hands, and the
+glass has been turned to the wall.  You turn it around.  'Samira', it says on
+the back.  Then you turn it to the wall again, because it seems to be the
+custom.
+~
 S
 #5587
-The Harem~
-   This is the room where the Sultan keeps the beautiful women of his
-Palace.  There are ten girls here lying about the room dressed in silks
-you can almost see through.  In the western end of the room stands a
-large mound of pillows and a beautiful young maiden sits perched atop.
-It is unfortunate for you that only the Sultan is allowed in here.
+The House Of The Dancers~
+   This is the house of the Sultan's dancers.  They practice here all day, in
+silk and in old socks, and the floor shakes with it.  Musicians sit along the
+wall with drums and flutes.  At the western end there's a mound of pillows,
+and their leader is on top of it, and she's counting, and she's just seen
+you.  The guards' room is to the south, and the hall is to the east.
 ~
 55 8 0 0 0 0
 D0
@@ -1958,35 +2164,56 @@ D0
 door secret~
 1 -1 5588
 D1
+There's a tall door.  It leads to the hall.
 ~
 door~
 2 5401 5582
 D2
+You see the room of the guards.
 ~
 ~
 0 -1 5586
+E
+drums flutes musicians floor~
+   It's an old dance, with a lot of stamping.  They used to dance it in the
+old city at harvest time.  'It's NEW,' says one of them quickly.  'We made it
+up.'  The old floor boards know it anyway.
+~
+E
+pillows mound~
+   There's a sword under the third one.  You hadn't looked.  She told you.
+~
 S
 #5588
-A Small room~
-   This is secret chamber allowing the Sultan direct access to his harem
-at any time he chooses.
+A Small Secret Room~
+   This is a small secret room between the throne and the dancers.  There's a
+chair in it with its back to both.  The Sultan comes in here, now and then,
+for a quarter of an hour, and stops smiling.  The doors are to the north and
+to the south.
 ~
 55 8 0 0 0 0
 D0
+There's a door.  The throne room is behind it.
 ~
 door~
 1 -1 5589
 D2
+There's a door that has been made to look like a wall.
 ~
 door secret~
 1 -1 5587
+E
+chair~
+   It's just a kitchen chair, and it's got one short leg.  There's a
+handkerchief on it.  It has 'S' on it, and it isn't his.
+~
 S
 #5589
 The Throne Room~
-   You stand in the throne room of the mighty Sultan of New Thalos.  Guards
-stand at attention near his side ready to make the ultimate sacrifice for
-their beloved leader.  The gold inlaid throne studded with jewels stands
-upon a mable dias.  The Sultan is not a man to be trifled with.
+   This is the throne room of the Sultan of New Thalos.  Guards stand along
+the walls with their chins up, and the gold throne stands on a marble step at
+the northern end, with so many jewels on it that it must be awful to sit on.
+Doors lead east and south.
 ~
 55 8 0 0 0 0
 D0
@@ -1994,178 +2221,291 @@ D0
 throne~
 2 5400 5590
 D1
+There's a tall golden door.  It leads to the hall.
 ~
 door~
 1 -1 5584
 D2
+There's a small door.  You weren't supposed to see it.
 ~
 door~
 1 -1 5588
+E
+throne jewels step~
+   It's very fine.  It doesn't stand quite against the wall, and there are
+scratches on the marble behind it, as if it were moved now and then.  There's
+a keyhole in the arm, with the crest of the palace on it.
+~
 S
 #5590
 The Treasure Room~
-   You have somhow managed to gain access to the treaure vault of the
-Sultan.  The alarm sounding in the background tells you that you must
-have tripped off some kind of alarm system.  It might be adviseable to
-grab as much stuff as you possibly can and run for the door.
+   You've got into the treasure room of the Sultan, and a bell is ringing
+somewhere, and you'd better be quick.  Then you see that there isn't any gold
+in here.  There's only a door.  It stands in the middle of the floor and
+leads nowhere.  It's burned black on one side, and it's still blue on the
+other.  A ledger lies in the corner.  The way out is to the south.
 ~
 55 8 0 0 0 0
 D2
+There's the back of the throne.
 ~
 door~
 2 5400 5589
+E
+door burned black blue~
+   It's a plain house door, with a lion for a knocker.  There are lines on
+the side of the frame, with a knife, to show how tall somebody was, and a
+name beside each: 'Samira, 4. Samira, 5.' They go up to nineteen.  This is
+the door of the Sultan's own house, in Old Thalos.  He went back for it.  The
+city is still out there, in the middle of the desert, and so is she.  The
+candle in front of it is an ordinary one, and it's nearly burned down.
+~
+E
+ledger book floor~
+   You open the ledger.  'From the Mint of New Thalos.  Struck to order for a
+gentleman in red: 500, gold.  Paid: with three scales, dragon, red.  He said
+that it was for a sword.'  And then, in the Sultan's own hand: 'I should have
+asked him whose.'
+~
+E
+candle~
+   It's from outside the city.  He sends somebody for them, every week.
+~
 S
 #5591
 The Jailer's Room~
-   Climbing down the old wooden ladder you enter a small cave like
-room.  There is a small bench with some old magazines and a low
-burning candle sitting off to one side.  A door is set into the
-stone on the north wall, and the steel grating opens up above.
+   You come down an old wooden ladder into a room like a small cave.  The
+jailer lives here, with a bench, a candle, and a heap of magazines.  There's
+a door in the stone to the east, and the grating is above you.
 ~
 55 9 0 0 0 0
 D1
+There's a door in the stone.
 ~
 door~
 1 -1 5592
 D4
+There's a steel grating, and light behind it.
 ~
 steel~
 1 -1 5575
+E
+magazines magazine heap~
+   'GOOD DUNGEONKEEPING.' 'WHAT CELL?' He's read them all.  He's done the
+crosswords, too, and he's spelled everything 'AAAAAARGH'.
+~
+E
+notice list wall~
+   There's a list on the wall.  'NORTH, from here: one with three heads.  One
+with a dozen feet.  Five dogs, ten heads.  One with more heads, cold.  SOUTH:
+one that stings.  One with feathers, polite.  One lion.  One lizard with
+horns.  They came out of the desert behind us, the first year.  They're from
+home.  H.M. says we can't just kill them.'
+~
 S
 #5592
-A Tunnel In The Dungeon~
-   You stand in a roughly hewn stone tunnel with cells to the north and
-south.  The tunnel continues east.
+The Dungeon, By The Buzzing Cell~
+   You're in a tunnel below the palace, cut out of the rock.  There's a cell
+to the north, and three kinds of breathing come out of it.  There's a cell to
+the south, and that one buzzes.  The tunnel goes on to the east, and the
+jailer's room is to the west.
 ~
 55 9 0 0 0 0
 D0
+The door of a cell.  It's hot.
 ~
 cell~
 2 5493 5597
 D1
+You see the tunnel.
 ~
 ~
 0 -1 5593
 D2
+The door of a cell.  It hums.
 ~
 cell~
 2 5493 5601
 D3
+There's a door.  The jailer's room is behind it.
 ~
 door~
 1 -1 5491
+E
+doors door cell cells~
+   They're good doors.  The jailer has the key, and he sleeps like a stone.
+The scratches are all on the inside.  So far.
+~
 S
 #5593
-A Tunnel In The Dungeon~
-   You stand in a roughly hewn stone tunnel with cells to the north and
-south.  The tunnel continues east and west.
+The Dungeon, By The Scraping Cell~
+   Water drips from the roof of the tunnel here.  Something scrapes along
+behind the door to the north, for a long time, and then it gets to its other
+end.  It's quite still behind the door to the south.  The tunnel leads east
+and west.
 ~
 55 9 0 0 0 0
 D0
+The door of a cell.  Something slides along behind it.
 ~
 cell~
 2 5493 5598
 D1
+You see the tunnel.
 ~
 ~
 0 -1 5594
 D2
+The door of a cell.  There's a feather under it.
 ~
 cell~
 2 5493 5602
 D3
+You see the tunnel.
 ~
 ~
 0 -1 5592
+E
+doors door cell cells~
+   They're good doors.  The jailer has the key, and he sleeps like a stone.
+The scratches are all on the inside.  So far.
+~
 S
 #5594
-A Tunnel In The Dungeon~
-   You stand in a roughly hewn stone tunnel with cells to the north and
-south.  The tunnel continues east and west.
+The Dungeon, By The Barking Cell~
+   Something barks behind the door to the north here, and then it answers
+itself.  Something behind the door to the south has heard you, and it's
+purring.  The tunnel leads east and west.
 ~
 55 9 0 0 0 0
 D0
+The door of a cell.  It has been chewed.
 ~
 cell~
 2 5493 5599
 D1
+You see the end of the tunnel.
 ~
 ~
 0 -1 5595
 D2
+The door of a cell.  Something purrs behind it.
 ~
 cell~
 2 5493 5603
 D3
+You see the tunnel.
 ~
 ~
 0 -1 5593
+E
+doors door cell cells~
+   They're good doors.  The jailer has the key, and he sleeps like a stone.
+The scratches are all on the inside.  So far.
+~
 S
 #5595
-A Tunnel In The Dungeon~
-   You stand in a roughly hewn stone tunnel with cells to the north and
-south.  The tunnel continues west and you notice a small crack in the
-stone to the east.
+The Dungeon, By The Frozen Cell~
+   The tunnel ends here.  There's frost on the door to the north, and two
+dents in the door to the south, side by side, as if from horns.  You notice a
+small crack in the stone to the east.  The tunnel goes back to the west.
 ~
 55 9 0 0 0 0
 D0
+The door of a cell.  There's frost on it.
 ~
 cell~
 2 5493 5600
 D1
+You see a small crack in the stone.
 ~
 crack~
 2 5400 5596
 D2
+The door of a cell.  It has been hit from the inside.
 ~
 cell~
 2 5493 5604
 D3
+You see the tunnel.
 ~
 ~
 0 -1 5594
+E
+crack stone~
+   Red light comes out of it, and an odd, thin, scraping sound, like knives
+on a pipe.  Somebody is humming a skipping rhyme.  There's a keyhole here.
+You could just as well not have found it.
+~
 S
 #5596
 The Secret Cell~
-   This room seems more like a lair than a cell.  Small bits of hay lie
-strewn about the floor covering bones of unkown origin.  Spatterd blood
-and tufts of gray hair lie matted in one corner.  As you turn to leave
-you notice a pair of small red eyes peering at you from the darkness.
+   This is more of a lair than a cell.  There's hay on the floor, and bones
+under the hay, and you don't know whose.  Tufts of gray hair stick to the
+corner.  As you turn to go, two small red eyes look at you out of the dark.
+The crack is to the west.
 ~
 55 553 0 0 0 0
 D3
+You see a crack in the stone, and it looks a good deal smaller from in here.
 ~
 crack~
 2 5400 5595
+E
+bones hay hair eyes~
+   The jailer's list doesn't say anything about this one.  It wasn't in the
+desert.  It says that it came in through somebody's dreams.  Whatever you do,
+don't fall asleep.
+~
 S
 #5597
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With Black Walls~
+   This cell is hot, and the walls are black, and one side of it smells of
+goat.  The door is to the south.
 ~
 55 553 0 0 0 0
 D2
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5592
+E
+floor wall walls straw~
+   Somebody has scratched the wall in three different hands.  'It was HIS
+idea.'  'It was NOT.' 'Meh.'
+~
 S
 #5598
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With The Ring~
+   This cell isn't long enough for what's in it, and so it has gone around
+twice.  The door is to the south.
 ~
 55 553 0 0 0 0
 D2
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5593
+E
+floor wall walls straw~
+   The floor has been polished in a big ring, by a dozen small feet, walking.
+~
 S
 #5599
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With Ten Bowls~
+   There's a lot of dog in this cell, and most of it is teeth.  The door is
+to the south.
 ~
 55 553 0 0 0 0
 D2
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5594
+E
+floor wall walls straw~
+   There's a bowl for each head, with a name on it.  There's been some
+trouble about the names.
+~
 S
 $~

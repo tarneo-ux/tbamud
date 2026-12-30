@@ -1,139 +1,215 @@
 #5600
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With Ice On The Walls~
+   Ice covers the walls of this cell, and your breath hangs in front of you.
+The door is to the south.
 ~
 56 553 0 0 0 0
 D2
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5595
+E
+floor wall walls straw~
+   There's an old frozen puddle, and in it, quite clear, is a leaf of the old
+city's fig trees.
+~
 E
 info credits~
 Links: 10n to a valley
 ~
 S
 #5601
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With The Paper Nest~
+   The walls of this cell are covered in gray paper, chewed very fine.  It
+hums.  The door is to the north.
 ~
 56 553 0 0 0 0
 D0
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5592
+E
+floor wall walls straw~
+   It's built itself a nest out of the jailer's magazines.  You can still
+read a bit.  'WHAT CEL'
+~
 S
 #5602
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With The Feathers~
+   This cell is clean and light, and there are feathers on the floor in all
+the colors of the rainbow.  The door is to the north.
 ~
 56 553 0 0 0 0
 D0
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5593
+E
+floor wall walls straw~
+   It could have left.  The lock is broken from the inside.  It's stayed to
+keep an eye on the others.
+~
 S
 #5603
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Cell With The Sharpened Wall~
+   There's a thick smell of cat in this cell, and one wall has been used for
+sharpening.  The door is to the north.
 ~
 56 553 0 0 0 0
 D0
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5594
+E
+floor wall walls straw~
+   It has scratched the same thing into the wall as they've got on the old
+gate: a lion, with its mouth open.
+~
 S
 #5604
-The Cell~
-   You are in a cold, cramped chamber with only one exit.
+The Round Cell~
+   Something has run at the walls of this cell until they've got round.  The
+door is to the north.
 ~
 56 553 0 0 0 0
 D0
+The door of the cell.  You'd like it to stay open.
 ~
 cell~
 2 5493 5595
+E
+floor wall walls straw~
+   Pairs of holes go all the way around, at the height of your chest.  It
+must have been looking for a corner.
+~
 S
 #5605
-A Hall~
-   You stand in a large cedar wood hall leading east and west.  On the
-floor lies a thin and narrow purple rug.  The hall leads west inside the
-Palace and east to the Grand Entrance.
+The Cedar Hall~
+   You're in a long hall of cedar wood, and it smells like the inside of a
+good box.  A thin purple rug runs down the middle.  The hall leads west into
+the palace and east to the grand entrance.
 ~
 56 8 0 0 0 0
 D1
+You see the grand entrance.
 ~
 ~
 0 -1 5550
 D3
+You see the crossing of the halls.
 ~
 ~
 0 -1 5573
+E
+rug purple wood~
+   The wood is so new that there's sap on it.  You put your hand on the wall,
+and it takes you a moment to get it back.
+~
 S
 #5606
-A Path Through The Mountains~
-   The narrow path turns here heading south and west.
+The Path By The Rock With A Hat~
+   The path turns a corner here around a big rock with a face like somebody's
+uncle.  It leads south and west.
 ~
 56 0 0 0 0 5
 D2
+You see the path between the boulders.
 ~
 ~
 0 -1 5607
 D3
+You see the path of small stones.
 ~
 ~
 0 -1 5611
+E
+rock face uncle~
+   Travelers have given him a hat.
+~
 S
 #5607
-A Path Through The Mountains~
-   Travel is hard and slow as you almost have to climb around large
-boulders strewn about the path.
+The Path Between The Boulders~
+   You climb over one boulder here, and under the next one.  The path leads
+north and east.
 ~
 56 0 0 0 0 5
 D0
+You see the path by the rock with a hat.
 ~
 ~
 0 -1 5606
 D1
+You see the western edge of the ravine.
 ~
 ~
 0 -1 5608
+E
+boulders boulder~
+   'NOT FAR NOW', says some paint on one side.  You look at the other side.
+'NOT FAR NOW'.
+~
 S
 #5608
-The Edge Of The Ravine~
-   The ground drops off below down to a rushing river.  A small rope
-bridge sways to and fro in the wind giving you access to the other
-side.
+The Western Edge Of The Ravine~
+   The ground stops here, and it goes on again a good way further east.
+There's a river at the bottom, and it sounds angry.  A small rope bridge
+hangs across, and the path is to the west.
 ~
 56 0 0 0 0 5
 D1
+You see a small rope bridge.  It's waving at you.
 ~
 ~
 0 -1 5609
 D3
+You see the path between the boulders.
 ~
 ~
 0 -1 5607
+E
+sign bridge rope~
+   A sign hangs on the post.  'WEST: the Valley of Ankou.  Level 37 and up.
+EAST: New Thalos, all levels.  ONE AT A TIME. Don't bounce.'
+~
 S
 #5609
 On A Rope Bridge~
-   The small rope bridge shudders under your weight as you make your
-way across the valley.
+   The bridge shakes with every step, and the wind tries to find out what's
+in your pockets.  The mountains are on both sides, to the east and to the
+west, and there's a lot of nothing below.
 ~
 56 0 0 0 0 2
 D1
+You see the eastern edge of the ravine.
 ~
 ~
 0 -1 5627
 D3
+You see the western edge of the ravine.
 ~
 ~
 0 -1 5608
+E
+ropes rope bridge knots~
+   It's old, older than the city, and it's been mended with whatever there
+was: a belt, a sleeve, a bit of a flag with a lion on it.  All of New Thalos
+came over this once with its beds on its back, for the wood.
+~
+E
+river below down~
+   Small lights go by down there, one behind the other.  You must have
+blinked.  It's too far to be sure.
+~
 S
 #5610
 The Ledge Around The Valley~
-   You are walking around a small ledge overlooking a large valley
-deep within the eastern mountains.  The ledge turns north following
-the shape of the valley and a steep trail continues to the east.  A
-weathered sign has been wedged between two rocks.
+   You're on a ledge above a big valley, deep in the mountains.  The ledge
+follows the valley to the north, and a steep trail leads off to the east.  A
+weathered sign has been wedged in between two rocks.
 ~
 56 0 0 0 0 5
 D0
@@ -142,6 +218,7 @@ The ledge runs on north to the edge of a very high cliff.
 ~
 0 -1 26600
 D1
+You see the path of small stones.
 ~
 ~
 0 -1 5611
@@ -155,687 +232,1000 @@ north-east of the forest.
 ~
 S
 #5611
-A Path Through The Mountains~
-   You are walking through a rock strewn path deep within the mountains
-east of Midgaard.  The going is rough and you constantly twist your
-ankle on the small stones lying about.
+The Path Of Small Stones~
+   Small stones roll about under your feet here, and each of them wants your
+ankle.  The path leads east and west.
 ~
 56 0 0 0 0 5
 D1
+You see the path by the rock with a hat.
 ~
 ~
 0 -1 5606
 D3
+You see the ledge around the valley.
 ~
 ~
 0 -1 5610
+E
+stones stone ankle~
+   You kick one over the edge.  You wait.  You're still waiting.
+~
 S
 #5612
-On The Eastern Edge Of The Mountains~
-   You stand on the eastern edge of the eastern mountains.  The high
-peaks lie to the west and rolling hills and plains open up to your
-east.
+The Eastern Edge Of The Mountains~
+   The mountains end here all at once, and you can see for miles.  There are
+hills to the east, and a plain, and a river like a ribbon, and far off
+there's a city that shines even in the daytime.  A sign stands by the path,
+which leads south and west.
 ~
 56 0 0 0 0 5
 D2
+You see the foothills.
 ~
 ~
 0 -1 5613
 D3
+You see the path by the boulder.
 ~
 ~
 0 -1 5629
+E
+sign~
+   'NEW THALOS, straight on!  You can't miss it.  All levels.  WEST: the rope
+bridge, and the way to MIDGAARD through the mines.  Level 3 and up.'
+~
+E
+city plain hills river~
+   You shade your eyes with your hand.  It's a cold sort of shine.  A hawk
+goes up over the hills, and turns away from it.
+~
 S
 #5613
-In The Foothills~
-   The path curves down the face of the mountain allowing you to
-move up or down the face of this missive hunk of stone.
+In The Foothills, On The Loop~
+   The path goes down the side of the mountain in a long loop, because
+whoever made it had a donkey.  It leads up to the north and down to the east.
 ~
 56 0 0 0 0 5
 D0
+You see the eastern edge of the mountains.
 ~
 ~
 0 -1 5612
 D1
+You see the foothills.
 ~
 ~
 0 -1 5614
+E
+path loop~
+   The donkey's shortcut goes straight down.  You can see where it was used.
+You can see where it was regretted.
+~
 S
 #5614
-In The Foothills~
-   The path curves down the face of the mountain allowing you to
-move up or down as you please.
+In The Foothills, By The Nine Stones~
+   There's grass between the stones here, and a warm wind comes up from the
+plain.  The path leads up to the west and down to the south.
 ~
 56 0 0 0 0 5
 D2
+You see a rocky trail by the river.
 ~
 ~
 0 -1 5615
 D3
+You see the foothills.
 ~
 ~
 0 -1 5613
+E
+grass stones cairn~
+   Somebody has piled up nine flat stones beside the path, the biggest at the
+bottom.  People do that here, one for each day.
+~
 S
 #5615
-A Rocky Trail~
-   The faint sound of a flowing river reaches your ears from the south and
-through the trees you can see water.  The path you are on continues north
-and east from here.
+A Rocky Trail By The River~
+   You can hear a river through the trees here, and see a bit of it, to the
+south, with a place where a boat could land.  The trail leads up into the
+hills to the north, and to the east it gets wide enough to be called a road.
 ~
 56 0 0 0 0 5
 D0
+You see the foothills.
 ~
 ~
 0 -1 5614
 D1
+You see the road.
 ~
 ~
 0 -1 5630
 D2
+You see the River Ishtar.  You'd need a boat.
 ~
 ~
 0 -1 5645
+E
+sign trees~
+   A sign is nailed to a tree.  'BOATS: buy one in New Thalos, at the
+shipwright's.  It's a bit late to tell you now.'
+~
 S
 #5616
-On A Road~
-   This long road continues to the east and south.
+On The Road, At The Corner~
+   The road turns a corner here in the grass, and there isn't any reason for
+it.  It leads east, towards the city, and south, to the river.
 ~
 56 0 0 0 0 2
 D1
+You see the road.
 ~
 ~
 0 -1 5617
 D2
+You see the road.
 ~
 ~
 0 -1 5633
+E
+corner grass road~
+   Somebody has asked the road menders.  'It's on the plan,' they said.
+There's a ring on the plan, from a cup.
+~
 S
 #5617
-On A Road~
-   The well kept road continues east and west from here.
+On The Road, Among The Carts~
+   This road is so well kept that it squeaks.  People with carts are on their
+way to the city in the east, and they walk faster than they need to.  It
+leads east and west.
 ~
 56 0 0 0 0 2
 D1
+You see the road.
 ~
 ~
 0 -1 5618
 D3
+You see the road.
 ~
 ~
 0 -1 5616
+E
+people carts~
+   'My brother went last year,' says a man with a cart.  'He wrote that
+everything's perfect.  He wrote it eleven times.'  He looks at the letter
+again.  'It isn't like him.'
+~
 S
 #5618
-On A Road~
-   You stand on a well maintained road leading east towards New Thalos
-and west towards the Eastern Mountains.  To the north you can see wide
-plains stretching out as far as the eye can see.  South of you begins
-a dark green forest.
+On The Road, Below The White Walls~
+   The walls of New Thalos stand in front of you, to the east, as white as a
+plate.  There's a wide plain to the north, and the river runs behind the
+trees to the south.  The road leads west to the mountains.
 ~
 56 0 0 0 0 2
 D1
+You see the western gate of New Thalos.
 ~
 ~
 0 -1 5569
 D3
+You see the road.
 ~
 ~
 0 -1 5617
+E
+sign walls wall~
+   A sign stands here.  'NEW THALOS. Founded: YES. Population: HAPPY. Please
+wipe your wheels.'
+~
 S
 #5619
 The Headwaters Of The River Of Lost Souls~
-   You are at the headwaters of what is oft called the darkest river
-in the land.  Looking at the swampy water pooling in this rocky valley,
-you can see why the water downstream is so dark.  The rock walls reach
-up around you, blocking all exits except the one to the south, where the
-river flows.
+   This is where the river starts that people call the River of Lost Souls.
+The water comes up black and slow in a ring of rocks, and you can't see the
+bottom.  High walls stand on all sides, and the river leads off to the south.
 ~
 56 0 0 0 0 7
 D2
-The waters of this swampy pool are flowing slowly towards the south.
+The waters of this swampy pool are flowing slowly to the south.
 ~
 ~
 0 -1 5634
+E
+rocks boats boat candles water~
+   A row of small paper boats is drying on a rock, with a stub of a candle in
+each.  Somebody comes here from New Thalos, at night, when nobody's looking,
+and puts them in.  They're all folded out of the same kind of paper: 'You are
+invited to the GRAND OPENING!' On the inside of each one is a name.
+~
 S
 #5620
-River Ishtar~
-   The river calms a bit after being thrashed in the interior of
-the mountain.  Although still deep within the rocks you can see
-faint traces of green to the east.
+River Ishtar, Out Of The Mountain~
+   The river has been thrown about inside the mountain, and it's glad to be
+out.  You can see a bit of green to the east.  The river comes from the west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5621
 D3
+You see a split in the river.
 ~
 ~
 0 -1 5639
+E
+green mountain rock~
+   It's a tree.  After all of that stone you'd like to shake it by the hand.
+~
 S
 #5621
-River Ishtar~
-   The river flows east and west through the hills.
+River Ishtar, By The Otter~
+   The river goes through the hills here in long, lazy curves.  It leads east
+and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5622
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5620
+E
+hills curves~
+   An otter lies on its back and looks at you, and eats something.  It
+doesn't offer you any.
+~
 S
 #5622
-River Ishtar~
-   The river begins its decent out of the mountains now and continues
-its flow to the east.
+River Ishtar, Going Downhill~
+   The river starts to go downhill here, and it's quite fun, if you've got
+something to hold on to.  It leads east and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5644
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5621
+E
+river~
+   'WHEEE', somebody has painted on a rock.
+~
 S
 #5623
-River Ishtar~
-   The river flows under the wall of the city to the east and stretches
-off towards high snow capped mountains far far to the west.
+River Ishtar, Outside The Western Grating~
+   The river goes in under the wall of the city here, through a big iron
+grating to the east.  High mountains with snow on them are a long way behind
+you in the west.
 ~
 56 0 0 0 0 7
 D1
+A big iron grating.  You could open it.
 ~
 grating~
 1 -1 5487
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5649
+E
+grating~
+   One of the bars has been bent out of the way at the bottom.  It's wide
+enough for a child, if the child doesn't eat.
+~
 S
 #5624
-River Ishtar~
-   The river flows out from the city down a long winding gully towards
-the Sea of Dragons.  To the south of you lies the Great Eastern Desert
-and north a wide open expanse of grass.  You can just barely make out
-a road that seems to be traveling along side the river but the
-banks are to steep for you to see very far.
+River Ishtar, In The Gully~
+   The river runs down a long gully here.  The desert is somewhere behind the
+southern bank, and there's a road beyond the northern one, but both of the
+banks are too steep to climb.  The river leads east, and the wall of the city
+is to the west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5625
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5483
+E
+banks bank gully~
+   You find a sock, a bung and a very surprised crab.
+~
 S
 #5625
-River Ishtar~
-   The river continues its descent down the lowlands flowing ever so
-gently south.  It is hard to believe this is the same river that came
-cascading down the mountainside.
+River Ishtar, On The Quiet Stretch~
+   The river goes quietly downhill here, on its way to the sea.  You'd never
+think that this was what came crashing out of the mountains.  It leads east
+and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5626
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5624
+E
+river water~
+   It carries a few leaves along, green ones.  They're from the trees of the
+city, where they never get to turn.
+~
 S
 #5626
-River Ishtar~
-   Small animals and herd animals can be heard in the distance, though
-you don't actually see any near the river.  Perhaps the steep slopes
-pervent them from using the river.
+River Ishtar, Below The Cattle~
+   You can hear cattle somewhere above you, but you can't see them, and they
+can't get down here to drink.  They're complaining about it.  The river leads
+east and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5684
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5625
+E
+cattle slopes~
+   'Mooo,' says one.  It's got a point.
+~
 S
 #5627
-The Edge Of The Ravine~
-  You stand at the edge of a really long drop down.  A small rope
-bridge has conviently been placed here to allow you access to the
-other side of the bridge.  Unfortunately the wind seems to be kicking
-up making the bridge sway slightly.  The path leads off through the
-mountains to the east.
+The Eastern Edge Of The Ravine~
+   You're at the edge of a really long drop.  There's a rope bridge across it
+to the west, and the wind's playing with it.  The path leads east through the
+mountains.
 ~
 56 0 0 0 0 5
 D1
+You see the path by the signpost.
 ~
 ~
 0 -1 5628
 D3
+You see a small rope bridge.
 ~
 ~
 0 -1 5609
+E
+sign~
+   'WEST: the Valley of Ankou.  LEVEL 37 AND UP. Yes, really.  EAST: New
+Thalos.  We've got cake.'
+~
+E
+bridge drop~
+   You drop a coin.  You don't hear it land, but after a while somebody down
+there says 'Ow'.
+~
 S
 #5628
-A Path Through The Mountains~
-   The narrow path makes its way through the mountains east
-and west.  You hear the squawking of a large bird over head
-most likely a buzzard waiting for you to drop.
+The Path By The Signpost~
+   A big bird goes around in circles over your head, and it's in no hurry.
+Another path comes up from the south here, out of the foothills.  The path
+leads on to the east and west.
 ~
 56 0 0 0 0 5
 D1
+You see the path by the boulder.
 ~
 ~
 0 -1 5629
 D2
+A trail leads down into the foothills, towards the mines.
 ~
 ~
 0 -1 4049
 D3
+You see the eastern edge of the ravine.
 ~
 ~
 0 -1 5627
+E
+sign~
+   A signpost with three arms stands here.  'SOUTH: the Unquiet Mines, level
+3 to 13, and MIDGAARD behind them.  EAST: New Thalos, all levels.  WEST: the
+rope bridge.  Think again.'
+~
+E
+bird buzzard~
+   It has the look of somebody who's got a table booked.
+~
 S
 #5629
-A Path Through The Mountains~
-   A large boulder suddenly decides it wants to occupy the same space
-you are currently standing in.
+The Path By The Boulder~
+   A large boulder lands on the path beside you.  It must have wanted to
+stand just where you're standing.  It's in no hurry to try again.  The path
+leads east and west.
 ~
 56 0 0 0 0 5
 D1
+You see the eastern edge of the mountains.
 ~
 ~
 0 -1 5612
 D3
+You see the path by the signpost.
 ~
 ~
 0 -1 5628
+E
+boulder~
+   There's a date chalked on it, and a time.  Somebody has been keeping
+track.  'MISSED', it says.  It says so nine times.
+~
 S
 #5630
-On A Road~
-   The road you are on continues east and west.
+On The Road, By The First Stone~
+   The road starts here at the foot of the hills.  There's a stone with a
+zero on it, scrubbed clean.  The road leads east, and the trail goes on to
+the west.
 ~
 56 0 0 0 0 4
 D1
+You see the road.
 ~
 ~
 0 -1 5631
 D3
+You see a rocky trail by the river.
 ~
 ~
 0 -1 5615
+E
+stone zero~
+   They've got a stone at every mile.  All of them have a zero on them.  'We
+like to make a fresh start,' says a road mender.
+~
 S
 #5631
-On A Road~
-   The road you are on continues east and west.
+On The Road, By The Frog~
+   The road goes over a tiny bridge here, and under it there's a stream with
+a frog in it.  The road leads east and west.
 ~
 56 0 0 0 0 2
 D1
+You see the road.
 ~
 ~
 0 -1 5632
 D3
+You see the road.
 ~
 ~
 0 -1 5630
+E
+frog stream bridge~
+   It's the only one for miles who doesn't care about New Thalos at all.
+~
 S
 #5632
-On A Road~
-   The road you are on continues east and west.
+On The Road, By The Bench~
+   You can smell the river here, and hear it.  Somebody has put a bench by
+the side of the road, facing back the way that they came.  The road leads
+east and west.
 ~
 56 0 0 0 0 2
 D1
+You see the road.
 ~
 ~
 0 -1 5633
 D3
+You see the road.
 ~
 ~
 0 -1 5631
+E
+bench~
+   'FOR THOSE WHO HAVE CHANGED THEIR MINDS', it says.  It looks quite new.
+It's been sat on a lot, all the same.
+~
 S
 #5633
-On A Road~
-   The road bends here toward the riverbank giving access to
-the River Ishtar.  The road continues north and west from the
-river bank.
+On The Road, By The Little Dock~
+   The road comes down to the river here, and there's a small dock to the
+south, where you can put in a boat.  The road turns north from here, and goes
+back to the west.
 ~
 56 0 0 0 0 2
 D0
+You see the road.
 ~
 ~
 0 -1 5616
 D2
+You see a small dock on the River Ishtar.  You'd need a boat.
 ~
 ~
 0 -1 5649
 D3
+You see the road.
 ~
 ~
 0 -1 5632
+E
+sign dock~
+   'NEW THALOS: by road, to the north and then east.  By river, east, and
+mind the grating.'
+~
 S
 #5634
-The River Of Lost Souls~
-   The river flows south through a valley in the mountains.  You can see
-a small village to the west.
+The River Of Lost Souls, In The Valley~
+   The river goes south through a valley in the mountains, and it hardly
+makes a sound.  You can see the smoke of a village a long way off in the
+west.  It leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the headwaters of the River of Lost Souls.
 ~
 ~
 0 -1 5619
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5635
+E
+village smoke~
+   They don't fish here.  'You shouldn't take things out of it,' they say.
+'It's carrying them for somebody.'
+~
 S
 #5635
-The River Of Lost Souls~
-   The river flows south in the southern end of this wide valley.  The
-walls of the valley close in to the south.
+The River Of Lost Souls, Where It Narrows~
+   The walls of the valley come closer here, and the water starts to pull at
+you.  The river leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5634
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5636
+E
+water boat paper~
+   A paper boat has got stuck behind a stone.  The candle's still burning.
+You give it a push.
+~
 S
 #5636
-The River Of Lost Souls~
-   The river begins to speed up as it cascades down this mountain
-crevice.  High above you a small rope bridge sways in the wind.
+The River Of Lost Souls, Under The Bridge~
+   The river goes faster here, between two walls of rock.  There's a small
+rope bridge high above you, and it's swinging in the wind.  The river leads
+north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5635
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5637
+E
+bridge~
+   Somebody's looking down at you, and waving, or else they're holding on.
+~
 S
 #5637
-The River Of Lost Souls~
-   The river rapidly flows down this crack in the side of the mountain
-to the south.  Hopefully you will hear any aproaching rapids.
+The River Of Lost Souls, In The Crack~
+   You shoot down a crack in the side of the mountain here, and all that you
+can do is steer.  You hope you'd hear a waterfall in time.  The river leads
+north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5636
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5638
+E
+crack walls rock~
+   The spray has worn small bowls into the rock, and there's a drop of wax in
+every one.
+~
 S
 #5638
-The River Of Lost Souls~
-   The river seems to calm a bit as the crevase widens lessens
-its stranglehold on the waters.  The river continues to the north
-through a crack and flows to the south.
+The River Of Lost Souls, Below The Crack~
+   The mountain lets go of the river here, and it gets wide and slow again,
+and so does your heart.  The river leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5637
 D2
+You see a split in the river.
 ~
 ~
 0 -1 5639
+E
+water~
+   You look over the side.  You see your own face, and after that a lot of
+others.  Then the wind gets up, and it's only water.
+~
 S
 #5639
 A Split In The River~
-   The waters of the river crash down upon a rock and split into
-two bodies of water.  The river you are on continues its southern
-course and the new river heads off to the east.  To your west you
-notice that the rocks have split and crumbled as if torn asunder
-by some massive force.  It looks impossible to traverse.  The River
-of Lost Souls also continues to the north.
+   The water hits a big rock here, and splits in two.  The river that you're
+on goes on to the south, and the River Ishtar begins to the east, clear and
+quick.  There's a tumble of broken stone on the western bank.  It looks as if
+something had torn it open, and you can't get through.  The black river comes
+down from the north.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5638
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5620
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5640
+E
+rock stone stones bank rocks~
+   It has 'LEFT' painted on it, and an arrow, for the ones who are going to
+New Thalos.  Somebody has scratched another word below it for the other side:
+'HOME'.
+~
 S
 #5640
-The River Of Lost Souls~
-   The river continues north and south from here through a water
-eroded valley.
+The River Of Lost Souls, In The Old Valley~
+   The water has cut its own valley here, one grain at a time, and it's kept
+at it.  The river leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see a split in the river.
 ~
 ~
 0 -1 5639
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5641
+E
+valley banks bank~
+   It took ten thousand years, and it shows.  You find that you've been
+missing that.
+~
 S
 #5641
-The River Of Lost Souls~
-   The river continues north and south from here through a water
-eroded valley.
+The River Of Lost Souls, Among The Reeds~
+   Reeds stand along both sides here, and they whisper.  The paper boats go
+by in a line, with a little light in each.  The river leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5640
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5642
+E
+reeds boats lights~
+   You count thirty, and then you stop.  It's four thousand people who got
+out.  Nobody will tell you how many there were before.
+~
 S
 #5642
-The River Of Lost Souls~
-   The river continues north and south from here through a water
-eroded valley.
+The River Of Lost Souls, Where The Sand Begins~
+   It's warmer here, and there's sand in the wind.  The river has started to
+smell of the desert.  It leads north and south.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5641
 D2
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5643
+E
+sand wind~
+   It gets between your teeth.  It tastes a bit like smoke.
+~
 S
 #5643
-The River Of Lost Souls~
-   The river makes a sharp bend here and heads south into a large
-mountain and north through a valley.  On a ledge above you, and to
-the west, you can see movement.
+The River Of Lost Souls, At The Mountain~
+   The river makes a sharp bend here, and goes south into a big mountain, and
+under it.  Something is moving on a ledge above you, to the west.  The valley
+is to the north.
 ~
 56 0 0 0 0 7
 D0
+You see the River of Lost Souls.
 ~
 ~
 0 -1 5642
 D2
+The river goes into the mountain, and into the dark.
 ~
 ~
 0 -1 5004
+E
+sign mountain~
+   'SOUTH: under the mountain, and out into the GREAT EASTERN DESERT. Level 5
+and up.  Bring a light.'  There are drips of wax all along the top of it.
+~
+E
+ledge movement~
+   It's a goat.  It's got one of the invitations in its mouth.
+~
 S
 #5644
-River Ishtar~
-   The river widens here, no longer bounded by rock, and flows east
-towards a plain.
+River Ishtar, By The Heron~
+   The rocks end here, and the river spreads itself out and takes a deep
+breath.  The plain begins to the east, and the hills are to the west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5645
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5622
+E
+rocks plain~
+   The very last rock has a heron on it.  It's been standing on one leg for
+so long that it's forgotten which.
+~
 S
 #5645
-River Ishtar~
-   The river continues here east to east.  There is a landing area to
-the north where you can gain access to the shore.
+River Ishtar, By The Landing~
+   There's a flat bit of shore to the north here, where you can get out of
+the water.  The river leads east and west.
 ~
 56 0 0 0 0 7
 D0
+You see a rocky trail on the shore.
 ~
 ~
 0 -1 5615
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5646
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5644
+E
+shore~
+   There are a lot of old marks of boats in the clay, and none of them are of
+boats that left.
+~
 S
 #5646
-River Ishtar~
-   The river meanders through the foothills of the eastern mountains.
-The air is dryer on this side of the continental divide and it seems
-a bit warmer.
+River Ishtar, In The Foothills~
+   The air is drier on this side of the mountains, and warmer.  The river
+winds through the foothills, and leads east and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5647
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5645
+E
+foothills air mountains~
+   You can see the snow on the mountains behind you.  In front of you there's
+something white, too, but it isn't snow.
+~
 S
 #5647
-River Ishtar~
-   The river continues its journey eastward flowing through the
-plains.  To the west you see the peaks of large snow capped
-mountains and to the east you see the outline of a large city.
+River Ishtar, In Sight Of The City~
+   The river runs through flat land here.  There are mountains far off to the
+west, and to the east you can see the walls of a big city, and every one of
+its lamps.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5648
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5646
+E
+lamps city walls~
+   It's the middle of the day, or the middle of the night.  From here it
+looks the same.
+~
 S
 #5648
-River Ishtar~
-   The river flows east and west from here.
+River Ishtar, By The Willows~
+   Willows hang down into the water here, and something plops.  The river
+leads east and west.
 ~
 56 0 0 0 0 7
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5649
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5647
+E
+willows willow~
+   They've put a rope on one, for swinging.  It's old, and it's frayed, and
+it'll break one day.  Some boys from the city come all this way to use it.
+~
 S
 #5649
-River Ishtar~
-   The river slows as it widens and meanders through the lowlands.  A
-small dock give access to the north shore.
+River Ishtar, By The Little Dock~
+   The river gets wide and slow here, in front of the city.  A small dock is
+on the north shore, and the river leads east to the wall, and back to the
+west.
 ~
 56 0 0 0 0 7
 D0
+You see a small dock, and the road behind it.
 ~
 ~
 0 -1 5633
 D1
+You see the River Ishtar.
 ~
 ~
 0 -1 5623
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5648
+E
+dock~
+   'PARKING: two hours', says a sign.  A boat is tied up here with a cobweb
+on it.  It must be from out of town.
+~
 S
 #5651
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Stone Chair~
+   A stone like a chair stands here.  You can go north, east, south or west,
+and it all looks the same.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5652
 D1
+You see more mountains.
 ~
 ~
 0 -1 5656
 D2
+You see more mountains.
 ~
 ~
 0 -1 5654
 D3
+You see more mountains.
 ~
 ~
 0 -1 5657
+E
+chair stone~
+   It's quite comfortable.  That's how it gets you.
+~
 S
 #5652
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Crooked Tree~
+   A crooked little tree grows out of the rock here.  You can go north, east,
+south or west, but you have a feeling that you'll be back.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5652
 D1
+You see more mountains.
 ~
 ~
 0 -1 5655
 D2
+You see more mountains.
 ~
 ~
 0 -1 5652
 D3
+You see more mountains.
 ~
 ~
 0 -1 5651
+E
+tree~
+   Somebody has tied a red thread to it, so as to know it again.  There are
+eleven threads.
+~
 S
 #5653
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Leaning Boulder~
+   You can hear a river here, very close.  A big boulder leans against the
+rocks to the east.  You can also go north, south or west.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5654
@@ -845,736 +1235,1013 @@ You see a large boulder blocking your path.
 boulder rock crack~
 1 -1 5639
 D2
+You see more mountains.
 ~
 ~
 0 -1 5656
 D3
+You see more mountains.
 ~
 ~
 0 -1 5657
+E
+boulder rock crack~
+   There's cold air coming out from behind it.  It's leaning.  It isn't
+fixed.
+~
 S
 #5654
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Sound Of Water~
+   There's a spring somewhere to the west of here, by the sound of it.  You
+can go north, east, south or west between the rocks.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5654
 D1
+You see more mountains.
 ~
 ~
 0 -1 5658
 D2
+You see more mountains.
 ~
 ~
 0 -1 5657
 D3
+You hear water.
 ~
 ~
 0 -1 5660
+E
+rocks spring~
+   It's funny how all the rocks look alike.  You think that one of them has
+just said so, about you.
+~
 S
 #5655
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Patch Of Snow~
+   A patch of snow lies in the shadow here.  There are footprints in it, and
+they're yours.  You can go north, east, south or west.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5655
 D1
+You see more mountains.
 ~
 ~
 0 -1 5659
 D2
+You see more mountains.
 ~
 ~
 0 -1 5658
 D3
+You see more mountains.
 ~
 ~
 0 -1 5654
+E
+snow footprints~
+   You put your foot in one.  It's yours, all right.  You look tired, from
+the prints.
+~
 S
 #5656
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, Among The Shy Rocks~
+   The rocks stand close together here, like people at a party who don't know
+anybody.  You can go north, east, south or west.
 ~
 56 0 0 0 0 0
 D0
+You see more mountains.
 ~
 ~
 0 -1 5653
 D1
+You see more mountains.
 ~
 ~
 0 -1 5658
 D2
+You see more mountains.
 ~
 ~
 0 -1 5655
 D3
+You see more mountains.
 ~
 ~
 0 -1 5651
+E
+rocks~
+   The one in the corner is looking at its watch.
+~
 S
 #5657
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Cold Fire~
+   There's a cold fire here, with a tin cup beside it.  You can go north,
+east, south or west.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5654
 D1
+You see more mountains.
 ~
 ~
 0 -1 5658
 D2
+You see more mountains.
 ~
 ~
 0 -1 5654
 D3
+You see more mountains.
 ~
 ~
 0 -1 5654
+E
+fire cup tin~
+   'WENT TO LOOK FOR THE RIVER', says a scrap of paper under the cup.  'BACK
+BY LUNCH.' It doesn't say which.
+~
 S
 #5658
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Goat~
+   A goat stands on a rock here, and watches you go by.  You can go north,
+east, south or west.  It could tell you which, but it won't.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5655
 D1
+You see more mountains.
 ~
 ~
 0 -1 5657
 D2
+You see more mountains.
 ~
 ~
 0 -1 5659
 D3
+You see more mountains.
 ~
 ~
 0 -1 5654
+E
+goat rock~
+   It looks north, at last, and then it shakes its head.  It's only a goat,
+though.
+~
 S
 #5659
-In The Mountains~
-   You are walking over rocks and stones through the mountains between
-the Ishtar and Dark rivers.
-   It is funny how all the rocks look alike.
+In The Mountains, By The Echo~
+   You shout, and an echo comes back, and it sounds a bit fed up.  You can go
+north, east, south or west.
 ~
 56 0 0 0 0 5
 D0
+You see more mountains.
 ~
 ~
 0 -1 5652
 D1
+You see more mountains.
 ~
 ~
 0 -1 5659
 D2
+You see more mountains.
 ~
 ~
 0 -1 5654
 D3
+You see more mountains.
 ~
 ~
 0 -1 5658
+E
+echo~
+   'HELLO!' you shout.  'YOU AGAIN?' says the echo.
+~
 S
 #5660
 The Headwaters Of The Dark River~
-   A large natural spring issues forth from the heart of the mountain
-and flows west down the mountain.  It looks like there was a terrible
-earthquake here not too long ago, and a path that leads eastwards
-through the mountains is covered with rocks, making passage difficult.
+   A spring comes up here out of the heart of the mountain, black and very
+cold, and runs off to the west.  There's been an earthquake, and the path to
+the east is covered with rocks.  You could still climb over them.
 ~
 56 1 0 0 0 7
 D1
+You see rocks, and mountains behind them.
 ~
 ~
 0 -1 5654
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5661
+E
+spring water rocks~
+   It isn't an evil sort of dark.  It's just water that nobody has ever put a
+lamp to.
+~
 S
 #5661
-On The Dark River~
-   The river flows down the mountain through a large crevasse to the west
-and up into the mountains east.
+The Dark River, Under The Thread Of Sky~
+   The river falls down the mountain through a deep crack here.  It leads
+west, and up into the mountains to the east.
 ~
 56 1 0 0 0 7
 D1
+You see the headwaters of the Dark River.
 ~
 ~
 0 -1 5660
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5662
+E
+crack~
+   It's so narrow that the sky's only a thread.  There are stars in it, even
+at noon.
+~
 S
 #5662
-On The Dark River~
-   The walls of this canyon tower overhead as the river continues east
-and west from here.
+The Dark River, In The Canyon~
+   The walls of the canyon are so high here that you whisper.  The river
+leads east and west.
 ~
 56 1 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5661
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5663
+E
+walls canyon~
+   You can see all the ages of the mountain in them, one on top of the other,
+like a cake that somebody has been very patient with.
+~
 S
 #5663
-On The Dark River~
-   The walls of rock around you slowly shrink to ground level as the river
-flows out of the mountains and onto the plains.
+The Dark River, In The Brown Grass~
+   The walls get lower here, and you come out of the mountains and into some
+grass.  The river leads east and west.
 ~
 56 1 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5662
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5664
+E
+grass walls~
+   It's brown at the tips.  It's autumn here.  You hadn't noticed that you'd
+missed it.
+~
 S
 #5664
-On The Dark River~
-   The river continues east and west from here out of the foothills
-to the east down into the mountains south of here.
+The Dark River, At The Turn~
+   The river makes up its mind here, and turns back to the mountains.  It
+leads east and south.
 ~
 56 1 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5663
 D2
+You see the Dark River.
 ~
 ~
 0 -1 5665
+E
+river mountains~
+   It must have forgotten something.
+~
 S
 #5665
-On The Dark River~
-   The river, following a low spot in the foothills, bends and twists.
-Tall mountains can be seen off to the south and east.
+The Dark River, By The Old Boat~
+   The river bends and twists here, and looks for the lowest place between
+the hills.  There are high mountains to the south.  It leads north and south.
 ~
 56 1 0 0 0 7
 D0
+You see the Dark River.
 ~
 ~
 0 -1 5664
 D2
+You see the Dark River.
 ~
 ~
 0 -1 5666
+E
+hills bend~
+   An old boat lies on the bank, and it's rotting very nicely.  There are
+mushrooms in it.
+~
 S
 #5666
-On The Dark River~
-   The river makes a wide sweeping turn here into the mountain.
+The Dark River, In Front Of The Hole~
+   The river makes a big, wide turn here, and heads for a hole in the
+mountain to the west.  The hills are to the north.
 ~
 56 1 0 0 0 7
 D0
+You see the Dark River.
 ~
 ~
 0 -1 5665
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5667
+E
+hole mountain sign~
+   A board has been nailed up beside it.  'THIS WAY: DARK. Under the DESERT.
+Level 10 and up.  No lamps have been delivered.'
+~
 S
 #5667
-On The Dark River~
-   The river flows west from here into the heart of the mountain and
-east towards the foothills once more.
+The Dark River, Inside The Mountain~
+   The river goes into the mountain here.  The daylight is behind you to the
+east, and there's none to the west.
 ~
 56 9 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5666
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5668
+E
+daylight light~
+   It gets smaller behind you, like a coin that somebody's putting away.
+~
 S
 #5668
-On The Dark River~
-   You can barely make out what is ahead of you as the river flows
-quietly through the passageway.
+The Dark River, In The Silence~
+   You can hardly see what's in front of you here, and the river doesn't tell
+you.  It goes to the south, and the daylight is to the east.
 ~
 56 9 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5667
 D2
+You see the Dark River.
 ~
 ~
 0 -1 5669
+E
+dark river~
+   You hold your breath, and hear a drop fall.  You hear it land.  You count
+to five in between.
+~
 S
 #5669
-On The Dark River~
-   The river slowly flows west towards the heart of the mountain.  There
-are small cracks in the passage wall to the north where you might be able
-to get up out of the water.
+The Dark River, By The Cracks~
+   The river moves slowly towards the heart of the mountain here.  There are
+cracks in the wall to the north, and you could get out of the water that way.
+The river leads east and west.
 ~
 56 9 0 0 0 7
 D0
+You see a narrow ledge.
 ~
 ~
 0 -1 5672
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5668
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5670
+E
+cracks wall~
+   They've been used as steps before.  They're worn round.
+~
 S
 #5670
-On The Dark River~
-   The river continues east and west from here flowing south of a dark
-ledge high above the water level.
+The Dark River, Below The Ledge~
+   There's a dark ledge high above you here, and you can't get up to it.  The
+river leads east and west.
 ~
 56 9 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5669
 D3
+You see the Dark River.
 ~
 ~
 0 -1 5671
+E
+ledge~
+   A pair of eyes looks down at you, and after a moment, politely, it shuts
+them.
+~
 S
 #5671
-On The Dark River~
-   The river flows south through a narrowing part of the passage as it
-progresses deeper into the mountain.
+The Dark River, Before The Lake~
+   The passage gets narrow here, and the river goes south, deeper into the
+mountain.  It smells of lime, and of something else that has been here for
+much longer.  You can still go back to the east.
 ~
 56 9 0 0 0 7
 D1
+You see the Dark River.
 ~
 ~
 0 -1 5670
 D2
+You see a big black lake under the mountain.
 ~
 ~
 0 -1 5005
+E
+passage wall~
+   There's a sign, scratched with a knife.  'LAKE. Then DESERT. Not for
+beginners.'
+~
 S
 #5672
 On A Small Ledge~
-   You clamber out of the water up onto this narrow ledge to see if
-it leads deeper into the mountain.  Unfortunately, the ledge is only
-wide enough to rest upon for a while and there does not appear to be
-any other exits other than rejoining the underground river.
+   You climb up onto a narrow ledge, all wet, and hope that it goes on from
+here.  It doesn't.  It's a good place to rest, and the river is back down to
+the south.
 ~
 56 9 0 0 0 2
 D2
+You see the river.
 ~
 ~
 0 -1 5669
+E
+ledge wall~
+   A lot of people have rested here.  They've all scratched something into
+the wall.  'NOT THIS WAY EITHER.' 'TOLD YOU.' 'HAS ANYONE GOT A TOWEL?'
+~
 S
 #5681
-On The Plains~
-   You stand on an open expanse of grass extending in all directions.
-To the south of you stand the might northern gates of New Thalos.  East
-and west of you the grassy fields continue and north, in the distance,
-you see a line of trees.
+On The Plains, Below The Gate~
+   Grass goes on forever in every direction here, except to the south, where
+the northern gate of New Thalos stands.  It does the same to the east and to
+the west, and far away in the north there's a line of trees.
 ~
 56 0 0 0 0 2
 D0
+You see more grass, and trees far away.
 ~
 ~
 0 -1 5682
 D1
+You see grass.
 ~
 ~
 0 -1 5681
 D2
+You see the northern gate of New Thalos.
 ~
 ~
 0 -1 5567
 D3
+You see grass.
 ~
 ~
 0 -1 5681
+E
+grass~
+   It's green and even near the wall, as if it had been cut this morning.
+You can see just where it stops.  It's a line as straight as a ruler, and
+it's moved out a bit since last year.
+~
 S
 #5682
-On The Plains~
-   You stand on an open field of grass.  The forest to the north is
-closer but still a good distance away.  To the south a small dirt
-path has been trodden into the ground heading towards New Thalos.
+On The Plains, On The Dirt Path~
+   The forest is closer here, but it's still a good walk away to the north.
+A small dirt path leads south to New Thalos.  The grass goes on to the east
+and west.
 ~
 56 0 0 0 0 2
 D0
+You see the edge of the forest.
 ~
 ~
 0 -1 5683
 D1
+You see grass.
 ~
 ~
 0 -1 5682
 D2
+You see the walls of New Thalos.
 ~
 ~
 0 -1 5681
 D3
+You see grass.
 ~
 ~
 0 -1 5682
+E
+path dirt~
+   It hasn't been paved.  It's just feet that did this.  You take your boots
+off for a bit.
+~
 S
 #5683
 The Edge Of The Forest~
-   You stand at the edge of a huge forest.  The line of trees
-continues as far as the eye can see to the east and west.  A
-large expanse of grass spreads out to the south.
+   You're at the edge of a huge forest.  The trees go on to the east and west
+for as far as you can see, and they stand too close together for you to get
+in.  The plains are to the south.
 ~
 56 0 0 0 0 2
 D1
+You see more trees.
 ~
 ~
 0 -1 5683
 D2
+You see the plains.
 ~
 ~
 0 -1 5682
 D3
+You see more trees.
 ~
 ~
 0 -1 5683
+E
+trees forest tree~
+   Somebody has carved a face into the first one.  It has got leaves for
+hair, and it's looking at the city, and it doesn't like it.
+~
 S
 #5684
-River Ishtar~
-   The river broadens even more here and the waters become murky.
-The smell of saltwater has reached you from the east.  The Dragon
-Sea cannot be far away.  To the east you can see the faint outline
-of a city and to the north you see a large expanse of grass.
+River Ishtar, Near The Sea~
+   The river gets broad and brown here, and you can taste salt.  The sea
+can't be far off to the east.  The river comes down from the west.
 ~
 56 0 0 0 0 7
 D1
+You see the river delta.
 ~
 ~
 0 -1 5685
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5626
+E
+salt sea~
+   A gull lands on your boat, looks at you, and leaves something.
+~
 S
 #5685
 The River Delta~
-   This is where the river empties out into the Dragon Sea.  The backrush
-of water has kicked up a lot of sand and the blue sea is stained where
-the river empties.  Looking west all you can see is water... all the way
-to the horizon.  North of here is a small dock you think you should be
-able to reach with out too much trouble.  The river stretches off to the
-west back towards New Thalos.
+   The river runs out into the Dragon Sea here, and paints it brown for a
+mile.  The waves push back, and you go up and down between them.  There's a
+small dock somewhere to the north, and you'd have to go around by the sea.
+The sea is to the east, and the river leads west to New Thalos.
 ~
 56 0 0 0 0 7
 D1
+You see the Dragon Sea.
 ~
 ~
 0 -1 5686
 D3
+You see the River Ishtar.
 ~
 ~
 0 -1 5684
+E
+waves sand~
+   All the things that the river has carried end up here, in the sand.  You
+see a paper boat among them.  This one had taken the wrong turn.
+~
 S
 #5686
-The Dragon Sea~
-   You are on the clear blue seas of the Dragon Sea.  Water extends
-in all directions as far as the eye can see.  Off in the distance
-you think you might see a small dock to the north.
+The Dragon Sea, Off The River~
+   There's nothing but water here, blue and clear, and a few clouds that are
+going somewhere else.  You might be able to see a small dock to the north.
+The river is to the west, and the sea goes on to the east and south.
 ~
 56 0 0 0 0 7
 D0
+You see the Dragon Sea.
 ~
 ~
 0 -1 5687
 D1
+You see more sea.
 ~
 ~
 0 -1 5686
 D2
+You see more sea.
 ~
 ~
 0 -1 5686
 D3
+You see the river delta.
 ~
 ~
 0 -1 5685
+E
+water clouds~
+   It's salty.  You knew that.  You had to try.
+~
 S
 #5687
-The Dragon Sea~
-   The Dragon Sea comes up along the shore here.  The deep blue waters
-rolling in and crashing against the beach.  To the north you see a
-small dock jutting out into the surf.
+The Dragon Sea, South Of The Dock~
+   The waves roll in here, and break on the beach.  A small dock is to the
+north, and the open sea is to the east and south.
 ~
 56 0 0 0 0 7
 D0
+You see a small wooden dock.
 ~
 ~
 0 -1 5695
 D1
+You see the Dragon Sea.
 ~
 ~
 0 -1 5696
 D2
+You see the Dragon Sea.
 ~
 ~
 0 -1 5686
+E
+waves beach~
+   Every wave is a bit different.  You could watch that for years.
+~
 S
 #5688
-The Dragon Sea~
-   You are on the clear blue seas of the Dragon Sea.  Water extends
-in all directions as far as the eye can see.  Off in the distance
-you think you might see a small dock to the west.
+The Dragon Sea, North Of The Dock~
+   You go up with a wave here, and see the coast, and go down again, and
+don't.  A small dock is to the south, and the sea goes on to the north and
+east.
 ~
 56 0 0 0 0 7
 D0
+You see more sea.
 ~
 ~
 0 -1 5688
 D1
+You see the Dragon Sea.
 ~
 ~
 0 -1 5697
 D2
+You see a small wooden dock.
 ~
 ~
 0 -1 5695
+E
+coast wave~
+   You see the city, too, when you're up.  It lights the clouds from below.
+~
 S
 #5689
-The Dragon Sea~
-   You are on the clear blue seas of the Dragon Sea.  Water extends
-in all directions as far as the eye can see.  Off in the distance
-you think you might see a small dock to the west.
+The Dragon Sea, Off The Dock~
+   The water is dark under your feet here, and something large has just gone
+by.  A small dock is to the west, and the sea goes on to the north, east and
+south.  You could dive down.
 ~
 56 0 0 0 0 7
 D0
+You see the Dragon Sea.
 ~
 ~
 0 -1 5697
 D1
+You see more sea.
 ~
 ~
 0 -1 5689
 D2
+You see the Dragon Sea.
 ~
 ~
 0 -1 5696
 D3
+You see a small wooden dock.
 ~
 ~
 0 -1 5695
 D5
+You see the legs of the dock, down in the green.
 ~
 ~
 0 -1 5698
+E
+water something~
+   It was about as big as a carpet.  It had a tail on it, and it wasn't in a
+good mood.
+~
 S
 #5690
-On A Road~
-   The people of New Thalos take great pride in the services their
-city may provide.  One of these services is the construction crews
-the go to great lengths to keep all the roads in order.  Although
-the taxes in New Thalos are higher then other cities in the realm
-most of the money is used for the good of the people.
+On The Sea Road, By The City~
+   The road out of the eastern gate is the best one that you've ever walked
+on.  The road menders of New Thalos see to that.  They come by every day and
+look for something to mend.  The road leads east, and the city is to the
+west.
 ~
 56 0 0 0 0 2
 D1
+You see the sea road.
 ~
 ~
 0 -1 5691
 D3
+You see the eastern gate of New Thalos.
 ~
 ~
 0 -1 5568
+E
+road menders~
+   One of them sits on the edge of the road with a trowel in his lap.  'Go
+on,' he says.  'Stamp on it.  Please.'
+~
 S
 #5691
-On A Road~
-   You walk along a well used road with beautiful scenery.  To the north
-tall pine trees form a wall that goes on for miles.  Between the road
-and the trees lies a great expanse of grassy plains.  South of here,
-beyond the river, lies the Great Eastern Desert.  The road continues
-east and west.
+On The Sea Road, By The Pines~
+   The road goes by between tall pines, far off to the north, and the river
+to the south, and behind that lies the desert.  The road leads east and west.
 ~
 56 0 0 0 0 2
 D1
+You see the sea road.
 ~
 ~
 0 -1 5692
 D3
+You see the sea road.
 ~
 ~
 0 -1 5690
+E
+pines desert~
+   It's green on the one side and yellow on the other, and the road runs
+between them like a parting.
+~
 S
 #5692
-On A Road~
-   The Dragon Sea can be seen to the east now spreading out to unknown
-lands.  The road continues east and west.  To the south you hear the
-sounds of boats traveling the River Ishtar delivering goods.
+On The Sea Road, Above The Boats~
+   You can see the Dragon Sea to the east from here.  Voices come up from the
+river to the south, where somebody's telling somebody else that THAT isn't
+how you tie a boat.  The road leads east and west.
 ~
 56 0 0 0 0 2
 D1
+You see the sea road.
 ~
 ~
 0 -1 5693
 D3
+You see the sea road.
 ~
 ~
 0 -1 5691
+E
+sea voices~
+   'It's a knot, isn't it?'  'It WAS a boat.'
+~
 S
 #5693
-On A Road~
-   This is the man land route through the land.  Merchants can bring
-their goods to the coastline and have them ferried onto ships for
-export.  Travel by foot west will take you through New Thalos up and
-over the Eastern Mountains and down into Midgaard.
+On The Sea Road, By The Toll Stone~
+   This was going to be the main road for all the trade of the east.  There's
+a big stone here with a list of prices on it.  The road leads east to the sea
+and west to New Thalos.
 ~
 56 0 0 0 0 2
 D1
+You see the shore.
 ~
 ~
 0 -1 5694
 D3
+You see the sea road.
 ~
 ~
 0 -1 5692
+E
+stone list prices~
+   'CART: 2. CART, with ox: 3. OX, with opinions: 5.' There's hardly any
+traffic.  New Thalos sends its goods out into the world, and the world sends
+them back.  'It made the others look bad,' says a note on a crate.
+~
 S
 #5694
 Near The Shore~
-   The road ends here turning into a small dirt path leading down the
-beach and onto a dock.  To the north and south you see the coastline
-stretching out before you.  West of here the lowlands roll up into
-huge snow capped mountains.
+   The road ends here, and a small path goes on down the beach to a dock in
+the east.  The shore runs off to both sides.  The road leads west.
 ~
 56 0 0 0 0 2
 D1
+You see a dock.
 ~
 ~
 0 -1 5695
 D3
+You see the sea road.
 ~
 ~
 0 -1 5693
+E
+beach shore path~
+   You pick up a shell, and hold it to your ear.  It's the sea.  You hold it
+the other way around, and it's the sea again.  It isn't very bright, but it's
+got a nice voice.
+~
 S
 #5695
 On A Dock~
-   You stand on a simple wooden dock that acts as an extension of the
-road to the west.  The dock seems to have been here for quite a long
-time but is still sturdy.  A small ladder has been built on the eastern
-end to allow easy access to and from ships.
+   You're on a simple wooden dock, and it's gray, and it creaks, and there
+are barnacles on it.  A ladder goes down into the water on the eastern side.
+The sea is to the north, to the east and to the south, and the shore is to
+the west.
 ~
 56 0 0 0 0 1
 D0
+You see the Dragon Sea.
 ~
 ~
 0 -1 5688
 D1
+You see the ladder, and the Dragon Sea.
 ~
 ~
 0 -1 5689
 D2
+You see the Dragon Sea.
 ~
 ~
 0 -1 5687
 D3
+You see the shore.
 ~
 ~
 0 -1 5694
+E
+sign ladder~
+   'NO SWIMMING BELOW THE DOCK. Something lives there.  Level 10 and up.'
+The last bit of the sign has been bitten off.
+~
+E
+barnacles dock wood~
+   It was here before the city.  It's the only thing around that has ever
+been mended, and you could kiss it.
+~
 S
 #5696
-The Dragon Sea~
-   You are on the clear blue seas of the Dragon Sea.  Water extends in
-all directions as far as the eye can see.  Off in the distance you think
-you might see a small dock to the west.
+The Dragon Sea, By The Jumping Fish~
+   A fish jumps out of the water here, looks around, and thinks better of it.
+The coast is to the west, and the sea goes on to the north and east.
 ~
 56 0 0 0 0 7
 D0
+You see the Dragon Sea.
 ~
 ~
 0 -1 5689
 D1
+You see more sea.
 ~
 ~
 0 -1 5696
 D3
+You see the Dragon Sea.
 ~
 ~
 0 -1 5687
+E
+fish~
+   It might have been the big one, from the shipwright's wall.  He'll never
+believe you.
+~
 S
 #5697
-The Dragon Sea~
-   The ocean spreads out in all directions rolling gently.  In the
-distance you can see an island on the horizon.  To the west you see
-the mainland.
+The Dragon Sea, In Sight Of An Island~
+   The sea rolls along, big and slow.  There's an island on the horizon, and
+it doesn't get any closer, whatever you do.  The coast is to the west, and
+the sea goes on to the north, east and south.
 ~
 56 0 0 0 0 7
 D0
+You see more sea.
 ~
 ~
 0 -1 5697
 D1
+You see more sea, and an island, a long way off.
 ~
 ~
 0 -1 5697
 D2
+You see the Dragon Sea.
 ~
 ~
 0 -1 5689
 D3
+You see the Dragon Sea.
 ~
 ~
 0 -1 5688
+E
+island horizon~
+   It's where dragons go to be left alone, the sailors say.  'Did it work?'
+you ask.  'Well,' they say.  'We've stopped going.'
+~
 S
 #5698
-Under The dock~
-   You are swiming underneath the dock.  You can see the four wooden
-pylons that support the structure.  The murky water clouds you vision
-as you gaze westward, but you think you can make out an iron grating
-in that direction.
+Under The Dock~
+   You're swimming below the dock, between its four fat legs.  The water is
+murky, and it's hard to see, but there's an iron grate to the west.  The
+surface is above you.
 ~
 56 1 0 0 0 7
 D3
+You see an iron grate in the murk.
 ~
 grate~
 1 -1 5699
 D4
+You see the light on the water.
 ~
 ~
 0 -1 5697
+E
+legs grate bones~
+   Some shells and some buckles lie in front of the grate.  There's a sign as
+well.  It says 'SWIMMING BELOW THE DOCK.' It's the other bit.
+~
 S
 #5699
-The Lair Of The Ixitxachitl~
-   Blood swirls around in the water as the Ixitxachitl devours the
-last of its meal.  Swirling around quickly as you intrude upon his
-meal the large sting ray attacks!
+The Lair Of The Old Ray~
+   The water is red in here, and it was somebody's lunch.  A huge old ray
+turns around on the spot, sees you, and brings its tail along.  The grate is
+to the east.
 ~
 56 1 0 0 0 7
 D1
+You see an iron grate.
 ~
 grate~
 1 -1 5698
+E
+lunch water~
+   It's better not to look.  There's a boot.  It was a good boot.
+~
 S
 $~
