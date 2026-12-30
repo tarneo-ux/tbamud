@@ -1,17 +1,18 @@
 #5300
 mace egyptian~
 an egyptian mace~
-A hierogylph-engraved mace has been left here.~
+A hieroglyph-engraved mace has been left here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 10 800 50 0
 E
 mace egyptian~
-   The mace is formed from solid brass, and engraved in strange hieroglyphs.
+   It's solid brass, and covered in glyphs.  The Watchers say that it's a
+curse on all thieves.  It's a recipe for lentils.
 ~
 #5301
-robe sand~
+robe robes sand~
 some sand-colored robes~
 Sand-colored robes lie here.~
 ~
@@ -20,9 +21,9 @@ Sand-colored robes lie here.~
 5 500 40 0
 E
 robes sand~
-   The robes are colored a sandy off-white, and are in fact caked and covered
-with sand as well.  You don't seem to be able to remove all of the sand, no
-matter how much you try.
+   They're the color of sand, mostly because of the sand.  You shake them
+out, and there's as much in them as before.  You've got a feeling that you
+could go on doing that.
 ~
 #5302
 dirk obsidian~
@@ -34,7 +35,9 @@ A flat dirk made of chipped obsidian lies here.~
 8 1000 100 0
 E
 dirk obsidian~
-   The blade of the dirk is black, glassy obsidian, chipped razor sharp.
+   The blade is black glass, and so sharp that you only notice it later.
+There's a row of small notches for every tomb.  The last forty have all been
+the same tomb.
 ~
 A
 2 1
@@ -50,8 +53,8 @@ A dirty cloth turban has been forgotten here.~
 10 150 25 0
 E
 turban cloth~
-   The turban used to be white cloth, now it is covered with oil and dirt from
-the head and hair of its previous owner, who must not have bathed much.
+   It was white once.  There's a fig inside it, and a key that doesn't fit
+anything, and somebody else's ring.
 ~
 A
 2 1
@@ -67,7 +70,8 @@ Long cloth wrappings lie on the ground in a pile.~
 15 125 17 0
 E
 wrappings cloth~
-   The cloth wrappings are old, wrinkled, and stink of embalming fluid.
+   They're long, and wrinkled, and they smell of spice.  Somebody has written
+on the end, 'START HERE'.
 ~
 #5305
 bottle fluid~
@@ -79,7 +83,8 @@ A dusty bottle lies here on the ground.~
 5 250 50 0
 E
 bottle fluid~
-   The bottle is dusty and the fluid has a strange sickly-sweet smell to it.
+   It's got dust on it, and the smell's sweet, and then it isn't.  'For the
+journey', says the label.  'Shake well.'  You don't.
 ~
 #5306
 jar formaldehyde~
@@ -91,7 +96,8 @@ A small jar lies here on the ground.~
 6 300 60 0
 E
 jar formaldehyde~
-   The jar is sticky and smells really bad.
+   It's sticky, and it smells like a school.  You'd have to be very dead to
+be glad of it.
 ~
 #5307
 ball fire~
@@ -103,7 +109,8 @@ A little ball of fire hovers in the air before your eyes.~
 10 350 50 0
 E
 ball fire~
-   The ball of fire is hot to the touch and very very bright.
+   It's hot, and very, very bright, and it follows you around the room a
+little.  He'd made it himself, for company.
 ~
 A
 13 10
@@ -119,8 +126,9 @@ A curved scimitar made of stone rests on the ground.~
 18 1000 75 0
 E
 scimitar stone~
-   The scimitar is formed from solid stone, chipped and carved to perfection,
-with a sharp, cold blade that is marred only by a few nicks here and there.
+   It's one piece of stone, with an edge like a cold wind.  There are only a
+few nicks in it, here and there.  There's a tiny flower cut into the grip,
+where nobody'd see it.
 ~
 A
 18 2
@@ -136,7 +144,7 @@ A stone key has been dropped here.~
 15 1 0 0
 E
 key stone~
-   The key is made from stone, but is otherwise unremarkable.
+   It's a key, and it's stone.  There's a boat scratched on it.
 ~
 #5310
 sarcophagus stone~
@@ -148,11 +156,9 @@ A mighty stone sarcophagus lies in the center of the tomb.~
 0 0 0 0
 E
 sarcophagus stone~
-   The sarcophagus is engraved on the sides with the images of pharaohs, great
-wars fought long ago, mighty pyramids being constructed...  A raised image atop
-the sarcophagus is formed in the visage of one of the mighty pharaohs, painted
-in gold and studded with precious gems.  You see a small keyhole in the side of
-the sarcophagus.
+   There are pharaohs on the sides of it, and wars, and pyramids going up.
+There's a golden face on the lid, with gems in it, and it looks as if it had
+been about to laugh.  You see a small keyhole in the side.
 ~
 #5311
 dust~
@@ -164,8 +170,9 @@ A small pile of dust is being scattered by the breeze.~
 1 1 1 0
 E
 dust~
-   The dust is old.  As you sift it through your hands you find tiny chips of
-aged bone inside -- it must be the ancient remains of something.
+   You let it run through your fingers.  It's the only one of them who really
+went.  The others keep it in here, and they're so jealous that they can
+hardly look at it.
 ~
 #5312
 scarab emerald~
@@ -177,8 +184,8 @@ A small emerald scarab lies here on the ground.~
 5 1 0 0
 E
 scarab emerald~
-   The scarab is intricately detailed, down to the tiny hairs on its insectile
-legs and the faceting of the emeralds in its eyes.
+   It's all there, down to the hairs on its legs, and there's an emerald in
+each of its eyes.  It'd fit nicely into something.  It holds very still.
 ~
 #5313
 lamp~
@@ -190,8 +197,8 @@ A small, tarnished, battered lamp has been dropped here.~
 10 250 60 0
 E
 lamp~
-   The lamp is quite old and tarnished.  You rub at it to get some of the grime
-off, but it doesn't seem like anybody is home.
+   It's old, and dented, and you rub at it with your sleeve.  'I'm IN HERE',
+somebody says.  'You don't have to rub.  You can knock.'
 ~
 A
 17 -5
@@ -207,8 +214,8 @@ A small brass ankh has been left here.~
 9 1000 30 0
 E
 ankh~
-   The ankh is a small brass symbol of an ancient religion.  It glows with a
-soft bright light that is soothing to you.
+   It's a small brass cross with a loop at the top.  It stands for life, and
+it shines a little, and it's warm.  She'd used it as a bookmark.
 ~
 A
 3 1
@@ -224,9 +231,9 @@ A medium-sized parchment book with well-worn pages lies here.~
 15 750 25 0
 E
 book riddles~
-   The book has well-worn pages, containing many befuddling riddles to surprise,
-confuse, and amuse you.  You find yourself bewildered by its contents and put it
-down to sort your head out.
+   The pages are soft from use.  All the riddles are in here, and none of the
+answers.  'See volume two', it says at the back.  Nobody's ever seen volume
+two.  That's the last riddle.
 ~
 #5316
 paw lion~
@@ -238,9 +245,9 @@ The mighty paw of a lion-like creature has been dropped here.~
 20 180 60 0
 E
 paw lion~
-   The massive paw has straps on it formed of bronze, so that it will fit snugly
-over your hand.  As you put it on, it melds with your hand, becoming an
-extension of your arm.
+   It's as big as your head, with bronze straps on it, so that you can wear
+it on your hand.  You put it on, and it's warm, and it's part of your arm.
+You feel an urge to push something off a table.
 ~
 A
 5 1
@@ -256,8 +263,9 @@ A small piece of parchment covered in hieroglyphics lies here.~
 1 1 1 0
 E
 answer hieroglyphics parchment~
-   You cannot decipher the strange hieroglyphics that cover the sheet of
-parchment.
+   You can't read the glyphs, but there's a small picture under them: a man
+lies on his side, with his hands under his cheek.  Somebody's put out the
+lamp.
 ~
 #5318
 treasure~
@@ -269,8 +277,8 @@ The massive treasure of the sphinx lies here in a big pile.~
 23 1000 0 0
 E
 treasure~
-   The treasure is incredibly large, filled with gold coins and valuables, more
-wealth than you could ever possibly imagine accumulated in one place.
+   It's more gold than you could count.  It's what all the kings had paid to
+be told the truth.  The sphinx has never known what to do with it.
 ~
 #5319
 sand pile~
@@ -282,8 +290,8 @@ You see a small pile of sand.~
 12 1000 0 0
 E
 sand pile~
-   You think you see some coins and valuables glinting amongst the grains of
-sand.
+   There's something shiny in it.  He's kept the savings of a lifetime in
+there, for his holiday.
 ~
 #5320
 curse mummy~
@@ -295,9 +303,9 @@ Some fortunate soul has escaped the mummy's curse, for now.~
 1 500 50 0
 E
 curse mummy~
-   Rumor has it that whomever disturbs the grave of the mummy shall be cursed
-for all eternity, and that the descendents of that person shall likewise be
-cursed for ten generations to follow.
+   It says that whoever disturbs the mummy will be cursed forever, and their
+children, for ten generations.  Someone has crossed out 'forever'.
+'Everyone's got that now', he's put.  'Say something WORSE.'
 ~
 A
 13 -50
@@ -313,9 +321,8 @@ A small glass elixir lies under your feet.~
 2 1000 50 0
 E
 elixir small glass~
-   The elixir is deceptively small.  Something tells you that its contents are
-truly quite potent.  Perhaps too potent for ordinary mortals to attempt to
-consume.
+   It's a very small bottle.  You've got a feeling that what's in it is
+rather large.  'To keep him awake', says the label.  'One drop.'
 ~
 #5322
 mask golden~
@@ -327,10 +334,9 @@ A beautiful, intricately detailed mask has been forgotten here.~
 10 150 75 0
 E
 mask golden~
-   This beautiful mask was shaped from solid gold and magically enchanted to
-perfectly fit the face of any who choose to wear it, its golden features and
-turquoise highlights even moving to match the expressions of the face of the
-wearer.
+   It's solid gold, with blue stones on it, and it fits you.  You frown, and
+it frowns.  It looks wide awake, whatever you do.  He'd have worn it when he
+couldn't keep his face up any longer by himself.
 ~
 A
 12 25
@@ -346,8 +352,9 @@ the diamond~
 5 1 0 0
 E
 diamond~
-   Aha!  You see a multifaceted gemstone, which strangely reflects no light,
-making it very hard to see when it lies on the ground.
+   Aha!  It's got more sides than you can count, and there's no shine on any
+of them.  You'd only find it by stepping on it.  It's the stone that doesn't
+shine.
 ~
 #5324
 wand sun brass pipe~
@@ -359,9 +366,9 @@ A small length of brass pipe shines here with its own light.~
 10 250 10 0
 E
 wand sun brass pipe~
-   This small brass shaft is a holy weapon used by the ancient people of this
-land to defend against the deadliest of foes.  It shines with the brilliant
-blazing light of the sun.
+   It's a short length of brass, and it blazes like noon.  It was made to put
+things to rest that wouldn't lie down.  There used to be a great many of
+these.  Somebody's bought up all the others.
 ~
 A
 21 -2
@@ -377,8 +384,9 @@ A small sandy-colored ring has been carelessly dropped here.~
 5 200 75 0
 E
 ring sandy~
-   The ring is small, smooth, sandy-colored and unremarkable, save that it
-gives off a continuous low humming noise that tickles your fingertips.
+   It's small, and smooth, and it's got nothing on it.  It hums, very low,
+and tickles your finger.  You find that you've started to breathe along with
+it.
 ~
 A
 3 1
@@ -394,9 +402,8 @@ A small golden sphinx glints in the light.~
 5 500 75 0
 E
 sphinx golden~
-   The golden sphinx is incredibly detailed and very small, fitting easily into
-the palm of your hand.  You can even make out the expression of wisdom and peace
-on its face.
+   It fits in the palm of your hand.  You can see its face, and it's wise,
+and it's at peace.  It knows the answer.  It got it from the big one.
 ~
 A
 4 2
@@ -410,9 +417,9 @@ Massive leggings formed from the body of a sphinx stand here.~
 20 200 50 0
 E
 leggings sphinxian~
-   These magically fashioned leggings impart the strength and stamina of the
-mightiest of the ancient sphinxes.  You feel ancient power emanating from them;
-they seem to be almost alive.
+   They're enormous, and they're furry, and somebody's knitted the feet.  You
+put them on, and you feel strong, and old, and as if you could lie in the sun
+until the end of the world.
 ~
 A
 1 3

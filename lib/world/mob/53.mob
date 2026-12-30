@@ -3,8 +3,9 @@ asp snake~
 the horrible asp~
 A small, poisonous asp slithers over your feet.
 ~
-   The asp is a small, smooth-scaled snake the color of worn pottery.  The
-poison bite of this snake has felled many a mighty pharaoh.
+   She's small and smooth, and the color of old pots.  Her great-grandmother
+bit a queen, and she's never been allowed to forget it.  There's a picture of
+it on the wall at home.
 ~
 72 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -15,10 +16,10 @@ T 5301
 #5301
 cobra snake~
 the hooded cobra snake~
-A cobra snake rears up and opens its fearsome hood.
+A cobra rears up, and opens its fearsome hood.
 ~
-   The cobra snake waves back and forth before you, its hood displaying
-brilliant colors designed to serve notice to its prey that it is about to
+   It sways from side to side, and shows you the colors on its hood, so that
+you know that it's about to strike.  It's only polite.  It's still about to
 strike.
 ~
 72 0 0 0 0 0 0 0 0 E
@@ -30,10 +31,11 @@ T 5301
 #5302
 mongoose~
 the wily little mongoose~
-A small mongoose slinks along the ground, hunting snakes.
+A small mongoose slinks along the floor, hunting snakes.
 ~
-   The mongoose is a wily rodent, a quick hunter of nasty poisonous snakes.
-She sniffs you and appears to be looking for food in your hand.
+   She's quick, and she's clever, and she catches the same snake every
+morning.  By the evening it's got better.  They've started to say hello.  She
+sniffs at your hand, to see if you've brought something else for a change.
 ~
 104 0 0 0 0 0 0 0 10 E
 11 17 3 2d2+132 1d2+1
@@ -44,23 +46,26 @@ E
 #5303
 pyramid watcher~
 the pyramid watcher~
-The pyramid watcher protects the tombs from intruders.
+A pyramid watcher stands here, and keeps the tombs safe from you.
 ~
-   The pyramid watcher has made a pledge to destroy any would-be looters of the
-tombs of the pharaohs.  He is clad from head to foot in utilitarian sand-colored
-clothing.
+   His family has promised to guard the tombs until the pharaohs have gone.
+He's clad in the color of sand from head to foot, with one bit of egg.
+Nobody had told him what to do if the pharaohs get up and ask him for
+breakfast.
 ~
 4122 0 0 0 65536 0 0 0 250 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 5306
 #5304
 thief tomb~
 the tomb thief~
-A sneaky tomb thief moves about in search of treasure.
+A tomb thief moves about here, in search of something that's left.
 ~
-   The thief brushes against you briefly, then slinks back into the shadows.
+   The thief brushes against you, and says sorry, and slinks back into the
+shadows.  You check your purse.  You've still got it.  You check it again.
 ~
 200 0 0 0 1638400 0 0 0 -250 E
 10 17 4 2d2+120 1d2+1
@@ -72,12 +77,12 @@ T 5303
 #5305
 ali baba thief~
 Ali Baba~
-Ali Baba is here, hunting for the pharaoh's tomb.
+Ali Baba is here, looking for the tomb of the pharaohs.
 ~
-   You see a tall, full-bearded man with a mischievous glint in his eye.  Ali
-Baba has made his life from stealing things from others, including many items
-stolen recently from under the nose of the hapless guardians of this pyramid.
-Someday he might get caught, but not today...
+   He's tall, with a full beard, and there's mischief in his eye.  He's told
+everybody that story about the cave and the forty thieves, and he always
+leaves out that there was a tiger.  Someday he might get caught, but not
+today...
 ~
 2140 0 0 0 589824 0 0 0 -300 E
 18 16 0 3d3+207 3d3+3
@@ -88,11 +93,12 @@ T 5303
 #5306
 magic carpet~
 the magic carpet~
-A small woven carpet lies under your feet.
+A small woven carpet lies under your feet, and hums.
 ~
-   The carpet is simply beautiful, made from intricately woven silken material.
-It seems to rise up at the touch of your feet.  Wait, it is rising, a few feet
-above the ground!  In fact, it seems to be ALIVE!
+   It's made of silk, and it's beautiful, and it goes up as you step on it,
+and then it's a few feet above the ground!  It hasn't had anyone to fly with
+for a very long time.  It'd like to show you a trick.  It's got the one
+trick.
 ~
 256026 0 0 0 65552 0 0 0 500 E
 9 17 4 1d1+90 1d2+1
@@ -102,10 +108,13 @@ E
 #5307
 mummy~
 the mummy~
-A mummy reaches for you, disturbed by your presence.
+A mummy reaches for you with both hands, and groans.
 ~
-   You only see the disfigured, rotting features of decaying human flesh,
-animated by the distempered spirit of a long-deceased person.
+   Under the bandages there's somebody who had been told that there would be
+fields, and a river, and all his friends.  He woke up here.  He doesn't know
+the way to the fields, and he's asked everyone, and all that comes out is a
+groan.  He takes hold of you, so that you'll listen.  He doesn't know how
+strong he is.
 ~
 712808 0 0 0 65616 0 0 0 -600 E
 12 16 2 2d2+144 2d2+2
@@ -113,14 +122,16 @@ animated by the distempered spirit of a long-deceased person.
 8 8 0
 WeaponReduction: 15
 E
+T 5307
 #5308
 sand man sandman~
 the sandman~
-A sandman rises up from the desert floor.
+A sandman gets up out of the floor of the desert.
 ~
-   The sandman is exactly that -- some sort of strange being formed from the
-sands of the desert floor.  It seems quite large and strong and at home in the
-heat and sandy winds.
+   He's big, and made of sand, and he lives in the storm and likes it there.
+He used to go around the towns at night, with a small bag, and see to it that
+people slept.  They sleep now, and they wake up, and it's never enough, and
+they complain to HIM.
 ~
 190584 0 0 0 65552 0 0 0 0 E
 14 16 1 2d2+168 2d2+2
@@ -131,10 +142,11 @@ E
 #5309
 efreeti efreet~
 the efreeti~
-The efreeti stands here, sheathed in a column of fire.
+The efreeti stands here, dressed in a column of fire.
 ~
-   The efreeti is a mighty being formed from living fire.  He gazes down at you
-with disdain and scorn, arms folded across his mighty chest.
+   He's made of living fire, and he looks down at you with his arms crossed,
+as if you were a bill.  He was only taken on until the pharaohs had left.  He
+could be on a beach.
 ~
 256026 0 0 0 65552 0 0 0 -600 E
 20 14 -2 4d4+260 3d3+3
@@ -143,15 +155,17 @@ with disdain and scorn, arms folded across his mighty chest.
 DamageType: 1
 WeaponReduction: 20
 E
+T 5308
 T 5304
 #5310
 caryatid column~
 the caryatid~
-A sandstone column stands here, carved into a feminine figure.
+A sandstone pillar stands here, cut in the shape of four women.
 ~
-   The column has been carved into a set of four shapely women, each facing
-outward into the room.  The sandstone of the caryatid is smooth with age, but
-you can still make out a deadly stone sword in the hands of each figure.
+   They stand back to back, and look out into the room, each with a stone
+sword.  They'd been told to let nobody in, and nobody has got in, and they'd
+been told to let the pharaohs out, and they've had to hear them row, every
+night.  They haven't got the faces for crying.  They were cut with calm ones.
 ~
 260122 0 0 0 65536 0 0 0 0 E
 24 12 -4 4d4+312 4d4+4
@@ -162,12 +176,13 @@ E
 #5311
 djinn genie~
 the djinn~
-The djinn issues forth from the confines of a small lamp.
+The djinn pours out of a small lamp, and looks for somewhere to sit.
 ~
-   The djinn is a mighty being formed from the air itself and frequently
-imprisoned in a small lamp, used to do the bidding of those who find him.  He
-smiles down at you congenially, arms folded across his blue-tinged skin, and
-strokes his goatee.
+   He's made of air, and he's blue, and he's got a very nice little beard.
+He used to grant wishes.  Then everyone wished to live forever, and somebody
+else did it first, and for nothing.  He's got all the other wishes left.
+Nobody's asked.  He smiles at you, and strokes his beard, and waits for you
+to ask.
 ~
 256026 0 0 0 65552 0 0 0 600 E
 28 11 -6 5d5+364 4d4+4
@@ -175,46 +190,49 @@ strokes his goatee.
 8 8 1
 WeaponReduction: 25
 E
+T 5309
 T 5302
 #5312
 hieracosphinx sphinx~
 the hieracosphinx~
-A hieracosphinx looks at you cunningly.
+A hieracosphinx looks at you with its head on one side.
 ~
-   The hieracosphinx are cunning, small, but nasty creatures, having the heads
-of birds, mighty wingspans, and a full set of four paws to rend their victims to
-pieces.  They tend to be quite jealous of the sharper wits of their older
-cousins.
+   It's got the head of a hawk, and wings, and four paws with everything on
+them.  It's the smallest sort of sphinx, and it's in the first class, and it
+knows one riddle, and it's forgotten the end.  It thinks that you laughed.
 ~
 92280 0 0 0 65536 0 0 0 -200 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
+T 5310
 #5313
 gynosphinx sphinx~
 the gynosphinx~
-A gynosphinx sits here, befuddled by a riddle.
+A gynosphinx sits here, and bites her pencil over a riddle.
 ~
-   The gynosphinx is a crafty but gentle creature, having the body of a
-beautiful dark-skinned woman from the waist up, a feathery set of wings and the
-hind legs of a mighty cat.  Right now she is confused, having just heard a
-puzzling riddle from a cousin criosphinx.
+   She's a woman to the waist, and then there are wings, and then there's a
+great deal of cat.  She's gentle, and clever, and quite lost: her cousin has
+told her a riddle, and he's gone off without telling her the answer, and he
+KNOWS what that does to her.
 ~
 92186 0 0 0 65552 0 0 0 100 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 2
 E
+T 5311
 T 5305
 #5314
 criosphinx sphinx~
 the criosphinx~
-A criosphinx calmly watches you.
+A criosphinx watches you calmly, and you can tell that he's got one.
 ~
-   The criosphinx is a calm and friendly creature, having the head of a ram atop
-the body of a well-furred feline with eagle-like wings.  He delights in riddles,
-and in poking occasional fun at his easily confused lesser cousins.
+   He has got the head of a ram, and wings like an eagle's, and he's in no
+hurry.  He teaches the hard riddles.  He's friendly to everybody, and he
+likes to watch them think.  He told one to his cousin this morning.  He's
+going to tell her the answer.  He's going to do it tomorrow.
 ~
 92186 0 0 0 65552 0 0 0 300 E
 23 13 -3 4d4+299 3d3+3
@@ -222,16 +240,16 @@ and in poking occasional fun at his easily confused lesser cousins.
 8 8 1
 WeaponReduction: 20
 E
+T 5312
 T 5305
 #5315
 androsphinx sphinx~
 the androsphinx~
-A mighty androsphinx tosses its lion-like mane.
+A mighty androsphinx tosses its mane, and takes the register.
 ~
-   The mighty androsphinx is a huge creature, with the body of a lion whose face
-is quite man-like, perhaps even handsome, and a massive pair of feathered wings.
-Tales are told of pharaohs that were rendered permanently deaf by the mighty
-roar of this sphinx.
+   It's huge, with the body of a lion and the face of a man, and a handsome
+one.  It's the head of the school.  Its roar once left a pharaoh deaf for
+life.  He'd been running in the hall.
 ~
 92186 0 0 0 65552 0 0 0 400 E
 27 11 -6 5d5+351 4d4+4
@@ -239,16 +257,18 @@ roar of this sphinx.
 8 8 0
 WeaponReduction: 25
 E
+T 5313
 T 5305
 #5316
 great sphinx~
 the great sphinx~
-A mighty sphinx rests here in the sand, dormant now for centuries.
+The great sphinx lies here in the sand, with its eyes half shut.
 ~
-   The great sphinx towers tens of feet above you, resting here in a state of
-dormancy.  It has become almost indistinguishable from the sand that surrounds
-it, although you can still make out the features of the handsome face that once
-advised many rulers.
+   It goes up above you like a hill.  The sand's got into all the lines of
+its face, and it's a kind one, and it has told a great many kings the truth.
+It knows the answer to every riddle that there is.  Lately it's had to think
+about one of them.  It holds a small bit of parchment under one paw, so that
+it won't blow away, and so that nobody will take it out.
 ~
 256026 0 0 0 65552 0 0 0 500 E
 30 10 -8 6d6+390 5d5+5
@@ -256,17 +276,18 @@ advised many rulers.
 8 8 0
 WeaponReduction: 25
 E
+T 5314
 T 5305
 #5317
 ramses mummy~
-Ramses the Damned~
-You have awakened the mighty servant to the pharaohs, Ramses.
+Ramses the Wakeful~
+Ramses the Wakeful gets up from his chair, and picks up his mask.
 ~
-   As your light spills over his face and body, you can see his features begin
-to fill out, swell, and harden, until an apparently healthy man stands before
-you, clad only in the raiments he was left in when he last slept.  His hair is a
-soft black, his skin a deep chocolate, and his tall frame is totally still, his
-chest not even moving to breathe.
+   He's a tall man with dark skin and soft black hair, in the clothes that
+he'd had on when they asked him.  He hasn't shut his eyes since.  They'd
+said, 'Only until we've gone.'  He heard them get into the boat.  He's still
+waiting to hear them leave.  He looks at you, and you can see that he'd let
+you through, if it were up to him, and that he's going to do his job.
 ~
 714842 0 0 0 65552 0 0 0 150 E
 30 10 -8 6d6+390 5d5+5
@@ -274,5 +295,6 @@ chest not even moving to breathe.
 8 8 1
 WeaponReduction: 25
 E
+T 5315
 T 5302
 $

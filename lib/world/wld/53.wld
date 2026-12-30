@@ -1,11 +1,13 @@
 #5300
-The Great Eastern Desert~
-   A vast desert stretches for miles, the sands constantly shifting around
-you.  Rising out of the sand to the north you see a mighty pyramid.
+The Great Eastern Desert, Before The Pyramid~
+   The Great Pyramid stands in front of you to the north, and it takes up
+most of the sky.  It was built to last forever, and it's rather put out about
+how easy that turned out to be.  The desert goes on to the east, south and
+west.
 ~
 53 0 0 0 0 2
 D0
-The sands of the desert continue onward towards the pyramid.
+You see the foot of the pyramid.
 ~
 ~
 0 -1 5301
@@ -26,15 +28,21 @@ Sand as far as the eye can see.
 0 -1 5035
 E
 pyramid~
-   The massive pyramid rises out of the sand, a monument to long-dead pharaohs.
+   A hundred thousand people worked on it for forty years, and all of it was
+so that a few of them wouldn't end.  Then a light came, and gave it away for
+nothing, to everyone, even to the snakes.
+~
+E
+sign~
+   'FOREVER. Now open.'  It's an old sign.
 ~
 S
 #5301
-At The Base Of The Pyramid~
-   The mighty pyramid towers above you out of the hot desert sands, made
-from huge blocks of stone that have been coated over with a rough sandy
-plaster-like substance.  The face of the pyramid is steep, but you think
-you might be able to climb it.
+At The Foot Of The Pyramid~
+   You're at the foot of the pyramid.  Blocks as big as houses lie on top of
+each other, and there's no door in any of them.  The side is steep, but
+people have climbed up here before you.  A few of them have come down again.
+The desert is to the south.
 ~
 53 0 0 0 0 2
 D2
@@ -43,586 +51,674 @@ Sand as far as the eye can see.
 ~
 0 -1 5300
 D4
-The steep slope of the pyramid rises up before you.
+The steep side of the pyramid goes up in front of you.
 ~
 ~
 0 -1 5302
 E
-pyramid~
-   You wonder how anyone could have built such a massive thing out in this heat.
+blocks block pyramid door~
+   'DELIVERIES', says a chalk arrow, and it points at a solid wall.  There's
+another arrow next to it, and that one points at the first arrow.
+~
+E
+hats hat ground sand~
+   Seven hats lie in a row on the sand here, neatly, where they've come down.
+One of them has a note in it.  'I'm all right.  Only go UP on the EAST side,
+and only come DOWN on the WEST side.  I've tried it.'
 ~
 S
 #5302
-Climbing The Great Pyramid~
-   Hot air rises off the sides of the pyramid, and the wind chokes you with
-a flurry of sand and dust.  So far you have made it halfway up the side.  The
-walls of the pyramid are quite steep.
+The Western Side Of The Pyramid~
+   You're halfway up the western side, and the wind has noticed you.  There's
+a ledge as wide as a foot, if it's a small foot.  You can edge along it to
+the north or to the south.  Your way back is down.  The stones above you are
+loose, and going up here would be a very bad idea.
 ~
 53 0 0 0 0 5
 D0
-If you are daring you could try to skirt around to the northern side.
+The ledge goes around to the northern side.
 ~
 ~
 0 -1 5303
 D2
-If you are daring you could try to skirt around to the southern side.
+The ledge goes around to the southern side.
 ~
 ~
 0 -1 5304
 D4
-It looks too dangerous to try to climb any higher.
+DANGER. The stones up there are loose.  You can see where the last ones went.
 ~
 ~
 0 -1 5307
 D5
-Far below you are the burning sands of the desert.
+The sand is a long way below you.
 ~
 ~
 0 -1 5301
 E
-pyramid~
-   You wonder how anyone could have built such a massive thing out in this heat.
+ledge stones stone chalk~
+   Someone has written on the stone with chalk.  'NOT UP HERE. Go around to
+the EAST side, and THEN up.'  It's the first arrow on this pyramid that's
+right.
 ~
 S
 #5303
-Climbing The Great Pyramid~
-   Hot air rises off the sides of the pyramid, and the wind chokes you with
-a flurry of sand and dust.  The walls of the pyramid are quite steep, and
-you are having trouble keeping from sliding down into the sands below.
+The Northern Side Of The Pyramid~
+   There's shade on the northern side, and a wind that tries to get its
+fingers under you.  The ledge leads east and west.  The stones above you are
+loose, and there's nothing at all below you.  You'd better not go up or down
+here.
 ~
 53 0 0 0 0 5
 D1
-If you are daring you could try to skirt around to the eastern side.
+The ledge goes around to the eastern side.
 ~
 ~
 0 -1 5305
 D3
-If you are daring you could try to skirt around to the western side.
+The ledge goes around to the western side.
 ~
 ~
 0 -1 5302
 D4
-It looks too dangerous to try to climb any higher.
+DANGER. Loose stones.
 ~
 ~
 0 -1 5307
 D5
-This side of the pyramid has a dangerous drop before the sandy floor.
+DANGER. There's a long, long drop, and then there's the ground.
 ~
 ~
 0 -1 5307
 E
-pyramid~
-   You wonder how anyone could have built such a massive thing out in this heat.
+ledge stone stones wind~
+   The names of the builders have been cut in here, where the pharaohs
+couldn't see them.  There are thousands.  'Built by us', it says over them,
+'and we got thirsty.'
 ~
 S
 #5304
-Climbing The Great Pyramid~
-   Hot air rises off the sides of the pyramid, and the wind chokes you with
-a flurry of sand and dust.  The walls of the pyramid are quite steep, and
-you are having trouble keeping from sliding down into the sands below.
+The Southern Side Of The Pyramid~
+   The sun hits the southern side like a hammer, and you could fry an egg on
+the stone.  Somebody has.  The ledge leads east and west.  The stones above
+you are loose, and there's nothing at all below you.  You'd better not go up
+or down here.
 ~
 53 0 0 0 0 5
 D1
-If you are daring you could try to skirt around to the eastern side.
+The ledge goes around to the eastern side.
 ~
 ~
 0 -1 5305
 D3
-If you are daring you could try to skirt around to the western side.
+The ledge goes around to the western side.
 ~
 ~
 0 -1 5302
 D4
-It looks too dangerous to try to climb any higher.
+DANGER. Loose stones.
 ~
 ~
 0 -1 5307
 D5
-This side of the pyramid has a dangerous drop before the sandy floor.
+DANGER. There's a long, long drop, and then there's the ground.
 ~
 ~
 0 -1 5307
 E
-pyramid~
-   You wonder how anyone could have built such a massive thing out in this heat.
+egg ledge stone~
+   It was done on the outside, and it's been done for quite some time.  It's
+got a line of salt around it.  An ant goes along the line, and has a look,
+and goes home to tell the others.
 ~
 S
 #5305
-Climbing The Great Pyramid~
-   Here on the eastern side of the pyramid there is a little more shelter
-from the heat and wind.  The stone side is not nearly so slippery smooth
-from the ravages of time, and you think you may be able to even reach the
-top from here.
+The Eastern Side Of The Pyramid~
+   It's quieter on the eastern side.  The wind stays around the corner, and
+the blocks are rough here, and make a sort of stair.  You can climb up to the
+top.  The ledge leads north and south.  You can't get down on this side, or
+you can, but only once.
 ~
 53 0 0 0 0 5
 D0
-If you are daring you could try to skirt around to the northern side.
+The ledge goes around to the northern side.
 ~
 ~
 0 -1 5303
 D2
-If you are daring you could try to skirt around to the southern side.
+The ledge goes around to the southern side.
 ~
 ~
 0 -1 5304
 D4
-You see the apex of the pyramid many yards above you.
+You see the top of the pyramid.
 ~
 ~
 0 -1 5306
 D5
-This side of the pyramid has a dangerous drop before the sandy floor.
+DANGER. There's a long, long drop, and then there's the ground.
 ~
 ~
 0 -1 5307
 E
-pyramid~
-   You wonder how anyone could have built such a massive thing out in this heat.
+blocks block stair~
+   There's a step missing, and a neat little note where it ought to be.
+'Step to follow.  - The Builder.'  He'd meant to come back and do it.
 ~
 S
 #5306
-The Apex Of The Great Pyramid~
-   Bathed in sweat, you have managed to reach the summit of the great
-pyramid.  The four sides of the pyramid slope sharply down into the
-hot sands in all four cardinal directions.
-A plaque has been set into the sandy stones beneath your feet.
+The Top Of The Great Pyramid~
+   You're on top of the Great Pyramid, and you can see all of the desert, and
+nobody can tell you to do anything.  A plaque has been let into the stones
+under your feet.  All four sides go down from here, to the north, east, south
+and west, but you came up by the only good one.
 ~
 53 0 0 0 0 1
 D0
-The north side of the pyramid slopes down into the sands.
-It looks really dangerous.  I wouldn't go that way.
+DANGER. The northern side is all loose stones.
 ~
 ~
 0 -1 5307
 D1
-The east side of the pyramid slopes down into the sands.
+You see the blocks that you climbed up on.
 ~
 ~
 0 -1 5305
 D2
-The south side of the pyramid slopes down into the sands.
-It looks really dangerous.  I wouldn't go that way.
+DANGER. The southern side is all loose stones.
 ~
 ~
 0 -1 5307
 D3
-The west side of the pyramid slopes down into the sands.
-It looks really dangerous.  I wouldn't go that way.
+DANGER. The western side is all loose stones.
 ~
 ~
 0 -1 5307
 D5
-You see some sandy stones pressed closely together to form a hard surface.
+You see some sandy stones, pressed close together.  There's a crack between
+them.
 ~
 stones~
 1 -1 5308
 E
 plaque~
    The plaque reads:
-                        The Great Pyramid
-                Created by the Andersen work crew.
+   The Great Pyramid
+   Created by the Andersen work crew.
 ~
 E
-stones~
-   As you look closer you can make out a crack in the center of the stones
-beneath your feet.  With some effort you might be able to lift that section up
-and get inside!
+stones crack~
+   There's a crack in the middle, and cold air comes up out of it.  With some
+effort you might be able to lift that part up, and get inside!  It isn't a
+door.  The builder says that there isn't a door.
+~
+E
+view desert~
+   New Thalos is a lot of small lights in the east.  There's smoke in the
+west, and it doesn't move.  In the south a storm is turning around and around
+in one place, like a dog that can't find the right spot to lie down.
 ~
 S
 #5307
-On The Dangerous Stones~
-   Here the elements have carved away at the sides of the pyramid quite a
-bit.  You aren't so sure of your footing anymore...
-Suddenly the wind picks up, and you lose your balance!
-You tumble down the side of the pyramid, and fall to your death!
-SPLAT.
-Ouch.
+On The Loose Stones~
+   The stone under your foot says 'tock', and leaves.  You leave with it.
+You go down the side of the pyramid, on your back, and then on your front,
+and you've got the time to read a word on every block as you pass.  They say
+'WE. DID. TELL. YOU.'
 ~
 53 131084 0 0 0 0
 S
 T 5300
 #5308
-A Ladder~
-   You are climbing an ancient ladder that leads down into the depths of
-the pyramid.  The air around is thick with layers of dust and a strange
-musty smell.  Above you you see tiny beams of light coming through the
-stones of the ceiling.
+The Forgotten Ladder~
+   You're on a ladder, just under the top of the pyramid.  The dust's so
+thick that you could plant something in it.  Thin lines of light come in
+between the stones up above you.  The ladder leads down.
 ~
 53 12 0 0 0 0
 D4
-You see the sandy stones of the ceiling.
+You see the stones of the ceiling, and light between them.
 ~
 stones~
 1 -1 5306
 D5
-You see a small dusty chamber.
+You see a small, dusty chamber.
 ~
 ~
 0 -1 5309
 E
-stones~
-   As you look closer you can make out a crack in the center of the stones above
-your head.  With some effort you might be able to lift that section up and get
-outside!
+stones crack ceiling~
+   There's a crack in the middle.  With some effort you might be able to lift
+that part up, and get outside!
+~
+E
+ladder dust~
+   It's the builder's ladder.  He forgot to take it out again.  It's the only
+reason why anybody has ever got in here, and he's been very ashamed of it.
 ~
 S
 #5309
-A Musty Chamber~
-   You are standing in a dank, musty chamber just inside the pyramid.
-Footprints and other strange marks are set into the dusty floor here.
-It would seem that some of the tenants of this monument are still alive.
-Exits lead in all directions.   The door to the west is covered with
-inscriptions.
+The Chamber Of Arrows~
+   A small ladder leads up from this chamber, and there are footprints in the
+dust, going every way.  A hall leads east.  There's a crawlway to the north,
+and a crack in the wall to the south, and somebody's put a chalk arrow beside
+each.  The stone door to the west is covered with writing.
 ~
 53 8 0 0 0 0
 D0
-You see a tiny crawlway raised about three feet off the ground.
+You see a crawlway, a few feet above the floor.  You'd have to go on your
+knees.
 ~
 ~
 0 -1 5312
 D1
-A dust-covered hallway leads off to the east.
+You see a dusty hall.
 ~
 ~
 0 -1 5339
 D2
-You see a small crack in the wall through which you might be able to slide.
+You see a small crack in the wall.  You could just get through.
 ~
 ~
 0 -1 5324
 D3
-You see a large stone door, covered in sigils and hieroglyphs.
+You see a big stone door.  It's warm.
 ~
 door stone~
 1 -1 5310
 D4
-A small rickety ladder leads up.
+A small, shaky ladder leads up.
 ~
 ~
 0 -1 5308
 E
-sigils hieroglyphs inscriptions writing~
-   You cannot understand the strange glyphs that cover the door, but most of
-them seem to depict scenes of fire and massive creatures of apparently
-tremendous strength.  You have a feeling that the glyphs are serving as a
-warning.
+arrows arrow chalk~
+   'WAY OUT', it says beside the crack.  'WAY OUT', it says beside the
+crawlway.  'WAY OUT', it says beside the hall.  Only the ladder hasn't got
+one.  He never looks up.
 ~
 E
-door stone~
-   The stone door is covered in strange inscriptions and hieroglyphs that warn
-you not to proceed any further.
+sigils hieroglyphs inscriptions writing door stone~
+   You can't read the glyphs, but the pictures are quite clear.  There's a
+big man made of fire, and there are a lot of small men who are made of fire
+now, too.  Someone has hung a card on it.  'BOILER ROOM. Knock.'
+~
+E
+table sheet book footprints~
+   There's a sheet on the wall, for the Watchers.  'Things that came in the
+post: One lamp, tall, on a silver foot, for the pharaohs.  Signed for.'  And
+then, a good deal later, in a hand that shakes: 'THEY'RE UP.'
 ~
 S
 #5310
 The Fire Pool~
-   This room is dominated by a massive raised pool that is filled with
-not water but flames of intense heat.  The multicolored flames lick out
-at you, searching for things to burn.  The pool proceeds to the east into
-a small chamber.
+   A pool fills nearly all of this room, and it's full of fire.  The flames
+are red, and blue, and a green that you'd rather not look at.  They lean over
+to have a look at you.  A narrow edge leads around it, east to the door and
+west to a small chamber.
 ~
 53 12 0 0 0 0
 D1
-You see a large stone door.
+You see a big stone door.
 ~
 door stone~
 1 -1 5309
 D3
-You see a small chamber filled with fire.
+You see a small chamber, full of fire.
 ~
 ~
 0 -1 5311
+E
+fire flames pool edge~
+   It's supposed to keep the pharaohs warm on their journey.  It was only
+meant to burn until they'd left.
+~
 S
 #5311
-The Chamber Of The Efreet~
-   You make your way across the fire pool, and into a small stone chamber.
-Here the flames are nearly as high as your head, singeing your face and
-evaporating your sweat instantaneously.
+The Chamber Of The Efreeti~
+   The flames are as high as your head in here, and the walls glow.  Somebody
+has a stone chair, a stone table and a stone book, since nothing else would
+do.  The edge of the pool is to the east.
 ~
 53 8 0 0 0 7
 D1
-The pool of fire ends to the east.
+You see the edge of the pool of fire.
 ~
 ~
 0 -1 5310
+E
+book table chair~
+   It's a contract.  'The efreeti will keep the fire going until the pharaohs
+depart.  Then he is free to go.'  It's been signed, and it's a very good
+contract, and he's read it a great many times.  He keeps on getting stuck at
+the word 'until'.
+~
 S
 #5312
-A Tiny Crawlway~
-   You have to go down onto your hands and knees to fit inside this tiny
-space.  The crawlway is thick with sand and dust, and markings of the
-passage of other creatures.
+The Builder's Crawlway~
+   You go on your hands and knees in here, and so has everybody else.
+There's a hole above your head, and it leads up.  The crawlway leads north,
+and the musty chamber is to the south.
 ~
 53 9 0 0 0 0
 D0
-The crawlway continues to the north.
+The crawlway goes on.
 ~
 ~
 0 -1 5313
 D2
-The crawlway ends to the south in a musty chamber.
+You see a chamber with too many arrows in it.
 ~
 ~
 0 -1 5309
 D4
-A small hole above your head leads into a dank chamber.
+You see a hole, and a dark chamber above it.
 ~
 ~
 0 -1 5337
+E
+arrow arrows chalk~
+   'WAY OUT', it says, and it points the way that you're going.  There's a
+second one a bit further on, and it points back.
+~
 S
 #5313
-A Tiny Crawlway~
-   You are on your hands and knees, inside a small crawlway that winds
-through the inside of the pyramid.  The crawlway is thick with sand, dust,
-and markings of the passage of other creatures.
+A Corner In The Crawlway~
+   The crawlway turns a corner here.  You find that you have got stuck behind
+your own bag, and then you haven't.  It leads south and west.
 ~
 53 9 0 0 0 0
 D2
-The crawlway continues to the south.
+The crawlway goes on.
 ~
 ~
 0 -1 5312
 D3
-The crawlway continues to the west.
+The crawlway goes on.
 ~
 ~
 0 -1 5314
+E
+wall scratches chalk~
+   Somebody's been counting how many times he has gone around this corner.
+There isn't any more wall to count on.
+~
 S
 #5314
-A Tiny Crawlway~
-   You are on your hands and knees, inside a small crawlway that winds
-through the inside of the pyramid.  The crawlway is thick with sand, dust,
-and markings of the passage of other creatures.
+The Polished Crawlway~
+   Something has polished the floor of the crawlway here, and it wasn't
+somebody with knees.  The crawlway leads east and west, and it gets tighter
+to the west.
 ~
 53 9 0 0 0 0
 D1
-The crawlway continues to the east.
+The crawlway goes on.
 ~
 ~
 0 -1 5313
 D3
-The crawlway gets a little tighter to the west.
+The crawlway gets a little tighter.
 ~
 ~
 0 -1 5315
+E
+floor skin skins~
+   It's snakes.  They've got such a lot of old skins, and they don't know
+where to put them.  They've hung them up in a row, by size.
+~
 S
 #5315
-A Tightening In The Crawlway~
-   Here you are forced to slide on your belly through a particularly tight
-section of the crawlway, as the stones of the pyramid close together about
-you.  Below you is a small, slippery-looking hole that plummets into
-blackness.
+A Tight Place In The Crawlway~
+   You're on your belly now.  There's a hole in the floor, round and black
+and as smooth as glass, and you'd have to be careful not to slip down into
+it.  The crawlway leads east, and there's a very tight end of it to the
+south.
 ~
 53 9 0 0 0 0
 D1
-The crawlway gets a little larger to the east.
+The crawlway gets a bit wider.
 ~
 ~
 0 -1 5314
 D2
-The crawlway continues to diminish in size to the south.
+The crawlway gets tighter still.
 ~
 ~
 0 -1 5316
 D5
-The hole looks very slippery and very dark.
+The hole is very smooth and very dark.  You wouldn't get back up.
 ~
 ~
 0 -1 5317
+E
+hole arrow chalk~
+   There's an arrow here, too, and it points down.  'WAY O' it says.  There's
+a long, long line of chalk after the O.
+~
 S
 #5316
-The Crawlway's End~
-   The crawlway shrinks away to nothing as the sandy stones of the pyramid
-close together into a space through which only a snake could fit.   There is
-barely enough space to turn around and make your way back through the tiny
-crawlway to the north.
+The End Of The Crawlway~
+   This is as far as you'll get.  The stones come together, and only a snake
+could go on.  You've got just enough room to turn around, and you'll have to
+breathe out first.  The crawlway leads back to the north.
 ~
 53 9 0 0 0 0
 D0
-The crawlway gets a little larger to the north.
+The crawlway gets a bit wider.
 ~
 ~
 0 -1 5315
+E
+stones gap~
+   You put your eye to the gap.  There's a small round chamber behind it,
+with a ball of string and a saucer of milk.  An asp has got her glasses on.
+She gets up, and pulls a curtain.
+~
 S
 #5317
-A Slippery Hole~
-   The sides of this hole are slippery-smooth.  You lower yourself in, and
-proceed to move downward... when suddenly you lose your purchase!
-@
-You fall for what seems like an eternity, and smash into the stones below...
-@
-Under The Hole
-   You are in a small chamber underneath the slippery hole, far below
-the pyramid now.   The floor is strewn with bones.  To the south is a
-small rocky crevasse.
+The Smooth Hole~
+   You let yourself down, a very little bit at a time.  That works for a very
+little bit.  Then you fall for so long that you get bored.
+   You're in a small chamber at the bottom of the hole, far below the
+pyramid.  The floor is covered with bones.  The hole's above you, and it's as
+smooth as a bottle, and you won't be going back up that way.  There's a gap
+in the rock to the south.
 ~
 53 13 0 0 0 0
 D2
-You see a rocky crevasse that proceeds deep under the pyramid.
+You see a gap in the rock.  It goes down, under the pyramid.
 ~
 ~
 0 -1 5319
 D4
-The hole looks far too slippery to climb back up.
+The hole's much too smooth to climb up.
 ~
 ~
 0 -1 -1
 E
-bones~
-   The bones have whitened and cracked in the dry air, apparently the remains of
-adventurers, thieves, and creatures that did not survive the fall.
+bones bone~
+   They're old, and dry, and broken in the same places as each other.  One
+lot has gone.  You can see where they had lain, and then sat up, and looked
+around, and walked off to the south, holding on to the wall.
 ~
 S
 #5318
-Under The Hole~
-   You are in a small chamber underneath the slippery hole, far below
-the pyramid now.   The floor is strewn with bones.  To the south is a
-small rocky crevasse.
+Under The Smooth Hole~
+   You're in a small chamber at the bottom of the hole, far below the
+pyramid.  The floor is covered with bones.  The hole's above you, and it's as
+smooth as a bottle, and you won't be going back up that way.  There's a gap
+in the rock to the south.
 ~
 53 9 0 0 0 0
 D2
-You see a rocky crevasse that proceeds deep under the pyramid.
+You see a gap in the rock.  It goes down, under the pyramid.
 ~
 ~
 0 -1 5319
 D4
-The hole looks far too slippery to climb back up.
+The hole's much too smooth to climb up.
 ~
 ~
 0 -1 -1
 E
-bones~
-   The bones have whitened and cracked in the dry air, apparently the remains of
-adventurers, thieves, and creatures that did not survive the fall.
+bones bone~
+   They're old, and dry, and broken in the same places as each other.  One
+lot has gone.  You can see where they had lain, and then sat up, and looked
+around, and walked off to the south, holding on to the wall.
 ~
 S
 #5319
-A Rough Crevasse~
-   You are now exploring deep within a strange rocky crevasse that plunges
-down into the rock on which the pyramid was constructed.  To the south you
-see the flickering light of a fire, and the crevasse proceeds downward.
+A Rough Crack In The Rock~
+   You're in a deep, rough crack in the rock that the pyramid stands on.  You
+can see a small fire to the south, and hear somebody arguing with himself.
+The bones are to the north, and the crack leads down into the dark.
 ~
 53 8 0 0 0 0
 D0
-You see a small stone chamber littered with bones.
+You see a small chamber with bones in it.
 ~
 ~
 0 -1 5318
 D2
-You see the flickering light of a small fire.
+You see a small fire.
 ~
 ~
 0 -1 5320
 D5
-The crevasse continues downward into total darkness.
+It goes down, and it's quite dark down there.
 ~
 ~
 0 -1 5321
 E
-rough~
-   As you look through the rough terrain, your eyes catch a small glint of
-light!
+rough crack rock~
+   You go over the rough stone with your eyes, and then with your fingers.
+There's something here.  You'd nearly say that it glints, but it doesn't.
+It's a bit of nothing with corners on it.  It looks as if you could pick it
+up.
 ~
 S
 #5320
-A Small Fire~
-   Here a small fire burns in a nook in the rocks, providing some warmth and
-comforting light in the cold, dark, dry air.
-Standing here is a strange-looking old man, who stares at you balefully.
+The Builder's Fire~
+   A small fire burns here in a corner of the rock, and an old man sits
+beside it, with a roll of paper as long as he is.  The end of a blue thread
+is tied around his thumb.  He looks at you as if you were a wall that
+shouldn't be there.  The way out is to the north, and he's sure that it
+isn't.
 ~
 53 8 0 0 0 0
 D0
-You see a massive crevasse that plunges into darkness.
+You see a deep, rough crack in the rock.
 ~
 ~
 0 -1 5319
 E
-man old~
-   The old man looks like he has been trapped down here far too long, and has
-begun to lose his mind.  He moves about slowly, cackling to himself.  He turns
-to you and shouts, 'nope measse!  Nope measse!  ', then turns back and stares
-into the fire.  'What a strange person,' you think to yourself.
+man old builder~
+   He built a maze for a king, once, on an island in a river, and then he
+built this, with a point on top and no way out at all.  He was very proud of
+that.  He only went back in to get his ladder.  'NEPO EMASES!' he shouts at
+the dark, down below.  'NEPO EMASES! It was something LIKE that.  It opened,
+if you said it the right way around!'
+~
+E
+paper roll plans plan drawing~
+   It's the pyramid, from the inside.  He's found every room but one.
+There's one on the paper that isn't in the stone, very high up, with a lamp
+in it.  'That one isn't mine', he says.  'I must have had the wrong sheet
+underneath.  It's from that tower.  They'd asked me about a tower.'
+~
+E
+thread blue thumb~
+   It's been cut at the other end.  'I'd always tie it to the door', he says,
+'and then one day I thought, I'm the BUILDER.'
 ~
 S
 #5321
-Down The Crevasse~
-   The crevasse proceeds downward into the dark depths of the earth.
-The air about you is now cold and quite dry, and your light source
-gutters in a cool breeze that wafts up from below.
+Down The Crack~
+   You climb through the crack with both hands.  The air's cold, and it comes
+and goes, and comes and goes.  You'd like to think that it's the wind.  The
+crack leads up and down.
 ~
 53 9 0 0 0 0
 D4
-It is too dark for you to see any further along the crevasse.
+It's too dark to see where the crack goes.
 ~
 ~
 0 -1 5319
 D5
-It is too dark for you to see any further along the crevasse.
+It's too dark to see where the crack goes.
 ~
 ~
 0 -1 5322
+E
+air wind~
+   It smells of stone, and very faintly of fish.
+~
 S
 #5322
-At The Crevasse's End~
-   Here the crevasse comes to an abrupt end.  A chilling wind howls
-at your face from a black shape to the south, but the light from your
-source is too dim to see exactly what it is.
+In Front Of The Teeth~
+   The crack ends here.  Something big and black lies in front of you to the
+south, and cold air blows out of it into your face, and is drawn back in.
+The way back is up.
 ~
 53 9 0 0 0 0
 D2
-You see a strange-looking black shape.
+You see a big, black shape, and then you see that it's got teeth.
 ~
 sesame~
 2 5323 5323
 D4
-It is too dark for you to see anything along the crevasse.
+It's too dark to see where the crack goes.
 ~
 ~
 0 -1 5321
 E
-tiger head animal sesame~
-   You are now certain that the wind is the cold breath of some unearthly giant
-animal, whose voice rumbles lowly on the breeze, and whose massive jaws could
-easily swallow you whole.  You move closer for a better look, when suddenly a
-pair of eyes flashes.  A cold voice echoes: 'SEEK YE THE DIAMOND...  IN THE
-ROUGH...  ' ...  Then all is silent.
+black shape~
+   The more your eyes get used to it, the more it looks like the head of an
+animal.  It's as big as a barn.  It might be a tiger.
 ~
 E
-black shape~
-   Wind howls about your ears like the roar of a tiger.  As your eyes adjust to
-the light the shape to the south almost seems to take the form of a massive
-animal head.
+tiger head animal sesame teeth~
+   It's stone.  It's nearly all stone.  One eye opens.  'SAY IT', says a
+voice as cold as a cellar.  'AND BRING THE STONE THAT DOESN'T SHINE. IT WAS
+HERE A MOMENT AGO. IT'LL BE LYING AROUND IN THE ROUGH.' The eye shuts.  'AND
+NOT BACKWARDS', it says.  'THERE'S A MAN UP THERE WHO SAYS IT BACKWARDS.'
 ~
 S
 #5323
-The Vault Of The Lamp~
-   The jaws of the massive stone tiger part wide to reveal a great vault.
-An arched ceiling lies far above your head... and all about you is a low
-guttural rumbling noise and a chill wind.
-Giant heaps of ancient treasure, gold coins, and valuables surround you
-on all sides.
+Inside The Tiger~
+   You're inside the tiger.  It's a high vault with ribs, and gold lies in
+heaps, right up to the walls, and all of it goes up and down a little when he
+breathes.  A battered old lamp hangs in the middle.  The jaws are to the
+north.
 ~
 53 9 0 0 0 0
 D0
-Through the jaws of the tiger you see the blackness of the crevasse.
+You see the jaws of the tiger, and the dark behind them.
 ~
 ~
 2 5323 5322
 E
-treasure gold coins valuables~
-   You reach for some of the tasty goodies, when you hear a loud rumbling sound
-and see a bright flash of light...  Then the words: 'TAKE ONLY THE LAMP...
-TOUCH NOTHING ELSE.  ' ...  All is silent once again.
+treasure gold coins valuables heaps~
+   You pick up a coin, and it's painted wood.  'IT'S FOR THE LOOK OF IT',
+says the voice, all around you.  'THE REAL GOLD GAVE ME WIND. THE LAMP'S
+REAL. HE TALKS ALL NIGHT. YOU'D BE DOING ME A FAVOR.'
+~
+E
+lamp~
+   It's got no shut eye on it.  You turn it around to make sure.  It's just
+an ordinary lamp with somebody in it.
 ~
 S
 #5324
 A Crack In The Wall~
-   You exhale, and squeeze yourself into the narrow crack in the wall.
-Dust fills your eyes as you disturb it, and chunks of mortar and stone
-mixed with a touch of sand fall on you as you scrape your way through.
+   You breathe out, and push yourself into the crack in the wall.  Dust falls
+into your ears.  Bits of thread and gold hang from the stones on both sides,
+from all the people who were wider on the way out.  The crack leads north and
+south.
 ~
 53 9 0 0 0 0
 D0
-You see a musty chamber.
+You see a chamber with too many arrows in it.
 ~
 ~
 0 -1 5309
@@ -631,213 +727,270 @@ You see a tomb.
 ~
 ~
 0 -1 5325
+E
+thread gold bits stones~
+   There's a button, too, and half a sandal, and a small sign, down low:
+'WATCH YOUR SACK.' Thieves look after each other.
+~
 S
 #5325
-A Looted Tomb~
-   The floor of this small tomb is littered with the lids of smashed sarcophagi,
-bits of treasure dropped by thieves and looters, and corpses pulled from their
-resting places.
+The Tomb With The Luggage~
+   The lids have been knocked off all the coffins in this tomb, and the
+floor's covered with somebody's packing.  More tombs lie to the east and to
+the west, and there's a crack in the wall to the north.
 ~
 53 8 0 0 0 0
 D0
-You see a small crack in the wall through which you might be able to slide.
+You see a crack in the wall.  You could just get through.
 ~
 ~
 0 -1 5324
 D1
-To the east is another tomb.
+You see another tomb.
 ~
 ~
 0 -1 5333
 D3
-To the west is another tomb.
+You see another tomb.
 ~
 ~
 0 -1 5326
+E
+packing luggage floor~
+   There are sandals, forty pairs, and a game board, and a fan, and a list.
+'THINGS TO TAKE: Sandals.  Fan.  Something to read.'  They'd planned to be
+gone for good, and they still packed a coat.
+~
+E
+coffins coffin lids lid~
+   You look into one.  It's been slept in.  There's a dent in the pillow, and
+somebody has scratched a word on the inside of the lid, from the inside.
+'HERE?'
+~
 S
 #5326
-A Demolished Tomb~
-   This tomb has been utterly destroyed by thieves and looters in search of the
-treasures of the pharaohs.  Nothing of interest remains in this room, except a
-large stone coffin that leans against the western wall.
+The Tomb With Nothing In It~
+   The thieves have taken everything out of this tomb, and then they've taken
+the shelves.  They haven't been able to take the big stone coffin that leans
+against the wall to the west.  The other tombs are to the east.
 ~
 53 8 0 0 0 0
 D1
-To the east is another tomb.
+You see another tomb.
 ~
 ~
 0 -1 5325
 D3
-You see a large stone coffin.
+You see a big stone coffin, standing up.
 ~
 coffin lid~
 2 5312 5327
 E
-man garments pharaoh~
-   As you look closer at the figure sculpted into the stone coffin you notice a
-small marking carved into its chest.  It looks like a scarab or small beetle
-would fit into the small space, if properly sized.  Hmmm.
+man garments pharaoh mark chest beetle~
+   There's a small hollow in the middle of his chest.  It has got six little
+grooves for legs.  A beetle would fit in there, if it were a small one, and
+held still.  Hmmm.
 ~
 E
 coffin lid~
-   The coffin is sculpted into the form of a man, standing several heads above
-you, and clad in the garments of pharaohs.  It has apparently been untouched by
-the ravages of time and the activities of looters.  Several markings on the side
-indicate spots where unsuccessful attempts were made to open the coffin.  You
-can't see any way to open it.
+   It's in the shape of a man, half again as tall as you, and dressed like a
+pharaoh.  People have tried to open it with a crowbar, and with a bigger
+crowbar, and, by the look of it, with a camel.  He's smiling a little.
+There's something odd about his chest.
 ~
 S
 #5327
-A Stairway~
-   You stand now at the head of a stairway that goes down into darkness.
-The steps and walls are smooth sandy stone, covered with a thick layer
-of dust.  Some inscriptions are carved into the wall here.
+Behind The Coffin~
+   You're behind the stone coffin, at the head of a stair.  Nobody's been
+here, and the dust's as smooth as milk.  There's some writing on the wall.
+The stair leads down, and the coffin is to the east.
 ~
 53 9 0 0 0 0
 D1
-You see the backside of the coffin lid, featureless stone.
+You see the back of the coffin lid.  It's quite plain.
 ~
 coffin lid~
 2 -1 5326
 D5
-It is too dark to see down the stairway.
+It's too dark to see down the stair.
 ~
 ~
 0 -1 5328
 E
 coffin lid~
-   On this side the coffin lid is smooth featureless stone.
+   It's smooth on this side.  He's got a label on his back: 'THIS WAY OUT.'
+You feel warm towards him.
 ~
 E
-inscriptions~
-   You blow dust away from the inscriptions to read: Beware the curse of the
-mummy.
+inscriptions writing wall~
+   You blow off the dust.  'BEWARE THE CURSE OF THE MUMMY.' There's a smaller
+line below it.  'It isn't his fault.  He's only tired.'
 ~
 S
 #5328
-A Stairway~
-   You are on a stairway that disappears into darkness in both directions.
-The smooth, uneven steps of the stairway have not been travelled in what
-appears to be centuries.
+The Uneven Stair~
+   The stair goes down through the dark, and no two of its steps are the
+same.  You think that it might be to annoy thieves.  Then you think of the
+builder, and you aren't so sure.  The stair leads up and down.
 ~
 53 9 0 0 0 0
 D4
-It is too dark to see up the stairway.
+It's too dark to see up the stair.
 ~
 ~
 0 -1 5327
 D5
-It is too dark to see down the stairway.
+It's too dark to see down the stair.
 ~
 ~
 0 -1 5329
+E
+steps step stair~
+   One of them is only painted.
+~
 S
 #5329
-A Stairway~
-   You stand now at the base of the uneven stairway.  The walls, floor,
-and ceiling of this small landing are covered with strange hieroglyphics.
+The Landing Of Glyphs~
+   The stair ends at this small landing, and the walls, the floor and the
+ceiling are covered with glyphs.  A thin seam runs around a stone in the wall
+to the south.  The stair leads up.
 ~
 53 9 0 0 0 0
 D2
-You see a seam in the stone wall.
+You see a seam around a stone.  It might open.
 ~
 stone~
 1 -1 5330
 D4
-It is too dark to see up the stairway.
+It's too dark to see up the stair.
 ~
 ~
 0 -1 5328
 E
-walls floor ceiling hieroglyphics~
-   The hieroglyphics are covered with a thick layer of dust.  You clear the dust
-away with your hand, and find that you cannot comprehend them.
+walls wall floor ceiling hieroglyphics glyphs~
+   You wipe off some of the dust.  You can't read a word of it, but it's the
+same row of signs, over and over again, and it looks like something that
+you'd say to a person before you left the room for a moment.
+~
+E
+seam stone~
+   It'd open, if you were to push it.
 ~
 S
 #5330
-The Ancient Hall~
-   Here the air is deathly still, motes of dust thickly obscuring your
-vision.  Several stone statues line the walls of the hall, depicting the
-gods of an ancient society.  Strange glyphs and sigils cover the walls, a
-peculiar pictorial form of written language that you don't understand.
-   Some steps lead to a raised dais to the south.
+The Hall Of The Waiting Gods~
+   The air stands quite still in this hall, and the dust hangs in it, and
+moves out of your way.  Old gods stand along the walls, with the heads of
+birds and dogs.  All of them are looking to the south, where a few steps go
+up to a dais.  The landing is to the north.
 ~
 53 9 0 0 0 0
 D0
-You see a seam in the stone wall.
+You see a seam around a stone.
 ~
 stone~
 1 -1 5329
 D2
-You see a small raised dais.
+You see a small dais.
 ~
 ~
 0 -1 5331
 E
+gods god statues statue~
+   They've got the faces of people in a waiting room.  There's a number in
+the hand of the last one.
+~
+E
 writings glyphs sigils hieroglyphics symbols~
-   You don't understand the meaning of these symbols.
+   There's one that you can work out: an eye, and a clock, and a man on a
+chair.  The man's in every picture.  The clock's gone from the last few.
 ~
 S
 #5331
-A Raised Dais~
-   You are at the southern end of the ancient hall, the dust and darkness
-absorbing your light so that you cannot see past the steps of the dais.
-A low pedestal rests here.  You see something written into the face of it.
+The Dais Of The Watch~
+   You're on the dais at the end of the old hall.  There's a low pedestal
+here, with something written on it, and there's a seam in the floor in front
+of it.  Somebody lives down there.  You can hear him not sleeping.  The hall
+is to the north.
 ~
 53 9 0 0 0 0
 D0
-You cannot see past the steps of the dais.
+You see the old hall.
 ~
 ~
 0 -1 5330
 D5
-You see a seam in the stone floor.
+You see a seam in the stone floor.  It's the lid of a tomb.
 ~
 tomb~
 1 -1 5332
 E
-pedestal writings~
-   The writings are covered in sand and worn nearly away by the passage of time:
-'I am Ramses the Damned, once counselor and aide to the mightiest of pharaohs
-and queens of this land.  Much time has passed since I last walked the earth.
-Disturb my rest at your peril.  '
+pedestal writings writing~
+   It's nearly worn away.  'I am RAMSES THE WAKEFUL, friend and servant of
+all the pharaohs of this land.  They asked me to stay awake, and keep watch,
+until they'd gone.  I said that I would.  If you've come to tell me that
+they've gone, then knock.  If you haven't, then DON'T.'
+~
+E
+seam floor tomb lid~
+   It'd open, if you were to pull.  The edge has been worn smooth, by
+somebody who's been putting his head out to look.
 ~
 S
 #5332
-The Tomb Of Ramses~
-   You stand in an empty tomb, a cubicle no more then ten feet to a side.
+The Tomb Of Ramses The Wakeful~
+   It's a plain stone room, ten feet long and ten feet wide, without a bed.
+It never had one.  There's a chair, and it's hard.  The way out is up.
 ~
 53 9 0 0 0 0
 D4
-That leads back the way you came.
+You see the lid of the tomb.
 ~
 tomb~
 1 -1 5331
+E
+chair~
+   There's a nail in the seat, point up, in case he should nod off.  He put
+it there himself.
+~
+E
+walls wall marks~
+   He's made a mark for each night.  They go around the room, and over the
+ceiling, and they come down on the other side, and they start again on top of
+the first ones.  Every one of them is straight.
+~
 S
 #5333
-A Ransacked Tomb~
-   This tomb has been completely ransacked and destroyed by the actions of
-pyramid thieves and looters.  The floor is littered with junk.
+The Tomb Of The Thieves' List~
+   They've been through this tomb so many times that the thieves have begun
+to steal from each other.  Broken pots and boards lie all over the floor.  A
+low tunnel leads east, and there's another tomb to the west.
 ~
 53 8 0 0 0 0
 D1
-To the east is a low-ceilinged tunnel.
+You see a low tunnel.
 ~
 ~
 0 -1 5334
 D3
-To the west is another tomb.
+You see another tomb.
 ~
 ~
 0 -1 5325
+E
+pots boards floor junk~
+   There's a list on the wall.  'MONDAYS: Selim.  TUESDAYS: Selim's brother.
+WEDNESDAYS: Please leave it alone, it needs a day to get some dust on it.'
+~
 S
 #5334
-A Tunnel~
-   The low-ceilinged tunnel runs east-west.
+The Spoon Tunnel~
+   Somebody has dug this tunnel in a hurry, and with a spoon.  You've got to
+bend down.  It leads east and west.
 ~
 53 9 0 0 0 0
 D1
-You cannot see into the darkness of the low tunnel.
+You can't see into the dark.
 ~
 ~
 0 -1 5335
@@ -846,279 +999,356 @@ You see a tomb.
 ~
 ~
 0 -1 5333
+E
+walls wall tunnel spoon~
+   The spoon's still in the wall.  'BACK IN A MINUTE', it says on the handle.
+~
 S
 #5335
 A Fork In The Tunnel~
-   Here the tunnel forks off through a gaping hole down in the
-southern wall, continuing onward to the east and west as well.
+   The tunnel forks here.  There's a big hole in the floor by the wall to the
+south, and warm air comes up out of it.  You could climb down there.  The
+tunnel leads east and west.
 ~
 53 9 0 0 0 0
 D1
-You cannot see into the darkness of the low tunnel.
+You can't see into the dark.
 ~
 ~
 0 -1 5336
 D2
-The hole is low, at the floor of the southern wall.
+The hole's low down, at the foot of the wall.  You'd have to climb down.
 ~
 ~
 0 -1 -1
 D3
-You cannot see into the darkness of the low tunnel.
+You can't see into the dark.
 ~
 ~
 0 -1 5334
 D5
-Through the hole you see rubble and sand.
+You see rubble and sand.
 ~
 ~
 0 -1 5346
 E
-hole~
-   The hole is low, at the floor of the southern wall.
+hole air~
+   The air smells of flowers, and of lion.  You hear somebody say, a long way
+off, 'No.  Try again.'
 ~
 S
 #5336
-A Tunnel~
-   The low-ceilinged tunnel makes a turn to the west and ends
-to the north as it spills out into a dusty hallway.
+A Corner In The Tunnel~
+   The tunnel turns a corner here, and comes out through a broken wall into a
+hall to the north.  The rest of it leads west.
 ~
 53 9 0 0 0 0
 D0
-The mouth of the tunnel is stone that has been torn away by looters.
+You see a dusty hall behind a broken wall.
 ~
 ~
 0 -1 5342
 D3
-You cannot see into the darkness of the low tunnel.
+You can't see into the dark.
 ~
 ~
 0 -1 5335
+E
+wall stones broken~
+   It's been bricked up nine times by the Watchers, and broken open ten times
+by the thieves.  They've begun to leave each other tea.
+~
 S
 #5337
-A Dank Chamber~
-   This chamber has a dank, dusty, musty smell to it.  Small footprints
-in the dust betray the recent passage of some sort of creatures.  A hole
-in the floor lies to the west and a stairway is to the east.
+The Chamber Of Jars~
+   This chamber is damp, and it's the only one in the pyramid that is.  A row
+of tall jars stands along the wall.  There's a hole in the floor on the west
+side, and a stair to the east.
 ~
 53 8 0 0 0 0
 D1
-You see a spiral stone stairway.
+You see a spiral stair.
 ~
 ~
 0 -1 5338
 D3
-You see only blackness through the hole in the floor.
+You see a hole in the floor.  It's black in there.
 ~
 ~
 0 -1 5312
+E
+jars jar row~
+   'HEART', it says on one of them.  'LIVER.' 'LUNGS.' There's a hook next to
+them, with a slip on it.  'I've got up, and I should like mine back, please.
+- Third dynasty, upper shelf.'  The slip has been stamped, 'WE ARE LOOKING
+INTO IT.'
+~
 S
 #5338
-A Spiral Stairway~
-   Some dusty, broken stone stairs here spiral slowly in a constricted
-space down towards a dusty hallway.
+A Winding Stair~
+   The stair winds around so tightly that you meet your own feet.  The steps
+are broken and full of dust.  It leads up and down.
 ~
 53 8 0 0 0 0
 D4
-The stairs spiral up into a dank chamber.
+You see a damp chamber.
 ~
 ~
 0 -1 5337
 D5
-The stairs spiral down into a dusty hallway.
+You see a dusty hall.
 ~
 ~
 0 -1 5341
+E
+steps step dust~
+   There are footprints, and they're all bandaged.  They go down, and stop,
+and go up again, like somebody who's come into a room and forgotten why.
+~
 S
 #5339
-A Dust-Covered Hallway~
-   This hallway is covered with dust that has accumulated over the
-centuries that the pyramid has stood.  Small markings and footprints
-in the dust betray the recent passage of others -- perhaps thieves?
+The Swept Hall~
+   The dust in this hall is as deep as your ankles, and someone has swept a
+path through it, and given up.  The hall leads east and west.
 ~
 53 8 0 0 0 0
 D1
-The hallway proceeds to the east towards a strange smell.
+You see a chamber.  It smells odd.
 ~
 ~
 0 -1 5340
 D3
-The hallway proceeds towards the west towards a musty smell.
+You see a chamber with too many arrows in it.
 ~
 ~
 0 -1 5309
+E
+dust path broom~
+   The broom's leaning on the wall.  'WATCHERS' DUTIES', it says on a tile
+over it.  '1. Keep out thieves.  2. Sweep.  3. If the pharaohs should wake,
+wish them a good journey.'  There's a question mark at number three, and it's
+been gone over a few times.
+~
 S
 #5340
-A Smelly Chamber~
-   This small chamber has a sickly putrescent smell to it, the
-smell of formaldehyde and other ointments used to preserve the
-corpses of those who died ages ago.
+The Room Of Last Kind Words~
+   This is the room where they made people ready for the journey, and it
+smells of spice, and salt, and something that spice and salt can't cover.
+There's a long stone table.  The hall leads east and west.
 ~
 53 8 0 0 0 0
 D1
-You see a dusty hallway.
+You see a dusty hall.
 ~
 ~
 0 -1 5341
 D3
-You a dusty hallway.
+You see a dusty hall, with a path in it.
 ~
 ~
 0 -1 5339
+E
+table stone hooks~
+   A list has been cut into the edge.  'BRAIN (out). BANDAGES (on). KIND
+WORD.' There's a tick beside every kind word, for a thousand years.  They'd
+never left it out.
+~
+E
+wall complaints~
+   A new list hangs beside it.  'COMPLAINTS. It itches.  I can't smell my
+lunch.  I was told that there'd be FIELDS.'
+~
 S
 #5341
-A Dust-Covered Hallway~
-   This hallway is covered with a thick, choking dust that rises
-up to obscure your light source and sting your eyes.  Small marks
-and footprints in the dust betray the recent passage of others.
+The Hall Of The Painted Field~
+   You can't see your boots for dust in here.  Bandaged footprints go around
+and around in it.  The hall leads east and west, and a winding stair leads
+up.
 ~
 53 8 0 0 0 0
 D1
-The hallway turns to the north.
+The hall goes on to a corner.
 ~
 ~
 0 -1 5342
 D3
-You smell something peculiar over there.
+You see a room, and you smell it, too.
 ~
 ~
 0 -1 5340
 D4
-A tightly spiralling stone stairway leads up.
+You see a winding stair.
 ~
 ~
 0 -1 5338
+E
+footprints bandage bandages~
+   You follow one of them.  They stop in front of a picture of a field on the
+wall, with a river, and some ducks.  He'd stood here for a long time.  The
+paint's worn off, where he's tried to go in.
+~
 S
 #5342
-A Turn In The Hallway~
-   You are standing in an elbow turn in a dust-covered stone hallway,
-that dead ends to the north and continues on to the west.  To the south
-the stones of the pyramid have been torn asunder by thieves, making
-a low-ceilinged tunnel.
+The Hall Of The Cat~
+   The hall turns a corner here.  Thieves have torn a hole in the wall to the
+south, and there's a tunnel behind it.  The hall leads north to a dead end,
+and west.
 ~
 53 8 0 0 0 0
 D0
-The hallway ends to the north.
+The hall comes to an end.
 ~
 ~
 0 -1 5343
 D2
-The tunnel is dark.
+You see a dark tunnel.
 ~
 ~
 0 -1 5336
 D3
-The dust-covered hallway continues to the west.
+The hall goes on.
 ~
 ~
 0 -1 5341
+E
+hole wall tiles~
+   They'd been careful to break only the plain tiles.  The one with the cat
+on it has been taken out in one piece, and leaned against the wall.  It's got
+a saucer in front of it.
+~
 S
 #5343
 A Dead End~
-   The dust-covered hallway has come to an abrupt end at a stony,
-featureless wall.  Here and there are signs of the recent passage
-of others in the dust.
+   The hall just stops here.  You'd call it a dead end, and you'd be the
+first one to say so to its face.  The floor's covered in dust, and there are
+cracks in it, and a draft from down below.  The hall leads back to the south.
 ~
 53 8 0 0 0 0
 D2
-The dusty hall continues to the south.
+The hall goes back this way.
 ~
 ~
 0 -1 5342
 D5
-The floor is quite dusty, and made of stone.  You see some cracks.
+The floor is stone, and it's dusty.  You can see some cracks in it.
 ~
 floor~
 1 -1 5344
 E
-cracks~
-   The cracks look like you might be able to pull away some pieces of the floor,
-perhaps even fit your body through the space you make.
+cracks crack floor~
+   You might be able to pull up a piece of the floor here, and get through.
+~
+E
+wall arrow chalk~
+   'WAY OUT', it says on the blank wall, in chalk.  'DEFINITELY.'
 ~
 S
 #5344
-The Tomb Entrance~
-   You are in a small, dark chamber that has stood undisturbed for
-many years.  To the north stands a massive stone tomb, which is
-covered in hieroglyphics and gold-lined carvings that mark it as the
-final resting place of the mighty pharaohs of this land.
+The Door Of The Pharaohs~
+   It's small and dark in here, and nobody has ever found it.  A great stone
+tomb stands to the north, with gold in all its lines.  There are cracks in
+the ceiling, and that's the way back up.
 ~
 53 13 0 0 0 0
 D0
-You see the tomb of the pharaohs.
+You see the tomb of the pharaohs.  It isn't locked.  They'd wanted to be able
+to get out.
 ~
 tomb~
 1 -1 5345
 D4
-The stone ceiling has some cracks in it, through which a dim light streams.
+You see the cracks in the ceiling.
 ~
 ceiling~
 1 -1 5343
 E
-hieroglyphics carvings~
-   The markings indicate that this tomb is indeed the tomb of the greatest
-pharaohs of the ancient civilization that built this massive pyramid.
+hieroglyphics carvings lines gold~
+   There's a picture of a boat, and a sun going down behind it, and a whole
+family on board, waving.  It's the happiest picture that you've ever seen on
+a tomb.
 ~
 E
 tomb~
-   The tomb looks like it has stood for many years, much like the pyramid which
-encloses it.  It is covered in small hieroglyphics.
+   'THE GREATEST OF THE PHARAOHS', it says.  'GONE TO THE FIELDS.' The second
+line's been scratched out from the inside.
 ~
 S
 #5345
 The Tomb Of The Pharaohs~
-   Great golden sarcophogai line the walls of this massive tomb.  It has
-withstood the passage of time intact, untouched by the hands of thieves
-and looters.  The treasures taken by the pharaohs to their graves still
-lie before your feet.
+   Golden coffins stand along the walls of this great tomb, and all of the
+lids are open.  A boat stands in the middle, painted blue, with a lunch in it
+and a cat's basket.  Everything's ready.  They've had their coats on for
+years.  The way out is to the south.
 ~
 53 9 0 0 0 0
 D2
-That way leads back out of the tomb.
+You see the door of the tomb.
 ~
 tomb~
 1 -1 5344
 E
-treasures~
-   The treasures are dusty and fragile, but still seem quite valuable.  You
-decide not to take them out of respect for the ancient dead.
+boat oars~
+   It's a good boat.  There are nine seats, and they've got names on.  The
+oars have been worn thin, and there are nine grooves in the floor on each
+side.  They've been trying to row it.
+~
+E
+lunch basket cat~
+   The lunch is roast goose, and it's still good.  That's the worst of it.
+The cat's basket is empty, but the cushion's warm.  She's the only one who
+has ever found the way out, and she won't say.
+~
+E
+lamp light corner~
+   A tall lamp stands in the corner, on a silver foot, and burns, pale and
+steady.  'To the Pharaohs', says the label, 'so that all that work wasn't for
+nothing.  With the compliments of the HIGH TOWER OF MAGIC.' Somebody has
+thrown a sandal at it.
+~
+E
+treasures treasure~
+   It's dusty, and it's worth a fortune, and it's packed.  You leave it
+alone.  You wouldn't take somebody's suitcase.
 ~
 S
 #5346
-A Rubble-Strewn Hallway~
-   This hallway formerly had a beautiful arch to the ceiling, now
-collapsed under the weight of the slowly settling stones of the
-pyramid.  Now, a massive pile of rubble leads up into a hole high
-in the northern portion of the hallway.  To the south, through the
-rubble and fallen stones you see a sandstone crypt.
+The Hall Of Rubble~
+   There was a fine arch over this hall, and the pyramid has sat down on it.
+A heap of rubble goes up to a hole in the roof, and you can climb up there.
+A sandy crypt is to the south.
 ~
 53 13 0 0 0 0
 D2
-You see a sandstone crypt.
+You see a sandy crypt, with some daylight in it.
 ~
 ~
 0 -1 5347
 D4
-From here you see only darkness.
+You see only the dark.
 ~
 ~
 0 -1 5335
+E
+rubble arch heap stones~
+   Somebody with very large paws has cleared a path through it, and put the
+stones on both sides, by color.
+~
 S
 #5347
-A Sandstone Crypt~
-   This small crypt is lit by a hole in the wall to the south, through
-which sand pours from the desert outside.  A hot wind blows in from the
-desert, drying your skin instantly.  To the east and north the arched
-hallway continues.
+The Gate Of The School~
+   The wall of this crypt has fallen in to the south, and the desert is
+coming in through the hole, one grain at a time.  A hot wind blows.  There
+are claw marks on the floor as long as your arm.  A broken hall leads north,
+and an arched one leads east.
 ~
 53 8 0 0 0 0
 D0
-The arched hallway collapses into rubble shortly to the north.
+The hall goes on into rubble.
 ~
 ~
 0 -1 5346
 D1
-You see a beautifully arched hallway.
+You see an arched hall.
 ~
 ~
 0 -1 5348
@@ -1127,57 +1357,81 @@ You see a lot of sand.
 ~
 ~
 0 -1 5353
+E
+marks claw claws floor~
+   They're in rows, neat ones, with a line under each.  It's a register.
+'PUPILS IN SCHOOL TODAY: 0.' It's been kept every day.
+~
+E
+sign~
+   'THE SPHINXES' SCHOOL OF RIDDLES', says a sign that hangs from one nail.
+'Get it right, and you may pass.  Get it wrong, and you'll be eaten.  NO
+RUNNING.'
+~
 S
 #5348
-An Arched Hall~
-   This hallway has a beautiful arch to it, formed painstakingly and
-exquisitely out of the sandy stones of the pyramid.  The dust that
-covers most of the rest of the pyramid interior is not present here,
-scoured away by the blowing of the desert winds that howl about
-your ears.
+The Hall Of Easy Riddles~
+   A beautiful arch goes over this hall, and there's no dust in it at all.
+The wind comes in and sweeps it twice a day.  There are riddles along the
+walls, at the height of a child's eye.  The hall leads east and west.
 ~
 53 8 0 0 0 0
 D1
-The arched hall proceeds to the east, making a sharp southward turn.
+The arched hall goes on, and turns.
 ~
 ~
 0 -1 5349
 D3
-The arched hall proceeds into a sandstone crypt.
+You see a sandy crypt.
 ~
 ~
 0 -1 5347
+E
+riddles riddle walls wall~
+   They're the easy ones.  'What gets wetter the more it dries?'  Somebody
+has drawn a towel under it.  'What has a neck, and no head?'  Somebody has
+drawn a bottle, and somebody else has drawn a thief.
+~
+E
+arch~
+   You've never seen a better one.  The builder can do arches.  It's only
+doors.
+~
 S
 #5349
-An Arched Hall~
-   This hallway has a beautiful arch to it, formed painstakingly and
-exquisitely out of the sandy stones of the pyramid.  To the east is
-a small, golden-colored crypt, and the hall proceeds to the south
-and north.
+The Hall Of Hard Riddles~
+   The riddles are higher up here, and there are fewer drawings.  A small
+golden crypt is to the east, and the arched hall leads north and south.
 ~
 53 8 0 0 0 0
 D0
-The arched hall proceeds to the north, making a sharp westward turn.
+The arched hall goes on, and turns.
 ~
 ~
 0 -1 5348
 D1
-A small golden crypt lies to the east.
+You see a small golden crypt.
 ~
 ~
 0 -1 5350
 D2
-The arched hall proceeds to the south.
+The arched hall goes on.
 ~
 ~
 0 -1 5351
+E
+riddles riddle walls wall~
+   'The more there is of it, the less you see.'  You get that one.  It's all
+around you.  'The one who makes it sells it.  The one who buys it doesn't use
+it.  The one who uses it doesn't know.'  There's a coffin drawn below.  Under
+that is written, in ink that's hardly dry: 'He knows NOW.'
+~
 S
 #5350
-A Golden Crypt~
-   You stand inside a small crypt with walls and ceiling made of
-golden bricks that obscure the large sandy stones of the pyramid.
-Small rugs and tapestries are scattered about the floor here, and
-they appear to have been used recently.
+The Teachers' Room~
+   The walls of this small crypt are gold brick, and there are rugs and
+cushions all over the floor, with hollows in them.  It's the teachers' room.
+There's a smell of tea and of large cat.  The arched hall is to the west.
 ~
 53 8 0 0 0 0
 D3
@@ -1186,254 +1440,304 @@ You see an arched hall.
 ~
 0 -1 5349
 E
-bricks~
-   The small golden bricks are very smooth and also quite soft.
+bricks brick~
+   They're very smooth, and quite soft.  One of them has tooth marks in it.
+It'd been a long meeting.
 ~
 E
-rug rugs tapestry tapestries~
-   The rugs and tapestries are very fine and worn with age, their colors now
-faded.  They depict scenes of life in an ancient desert city.
+rug rugs tapestry tapestries cushions~
+   They're old, and fine, and full of hair.  They show a town by a river, on
+an ordinary day.  Somebody's carrying bread.
+~
+E
+list notes board wall~
+   'RIDDLES TO BE TAKEN OUT OF THE LESSONS: Number 7, the coffin.  Number 19,
+the candle.  Number 40, the man.'  Beside the last one it says, 'No!  Not
+THAT one!  It's the best one we've GOT!' The claws had gone right through the
+board.
 ~
 S
 #5351
-An Arched Hall~
-   This hallway has a beautiful arch to it, formed painstakingly and
-exquisitely out of the sandy stones of the pyramid.  The arched
-hall proceeds to the north and ends to the south in a small vault.
+The Hall Of The Last Riddle~
+   One riddle has got this whole part of the hall to itself.  Something
+shines at the end of it to the south.  The arched hall leads back to the
+north.
 ~
 53 8 0 0 0 0
 D0
-The arched hall continues to the north.
+The arched hall goes on.
 ~
 ~
 0 -1 5349
 D2
-You see a small vault from which a shining light issues.
+You see a small vault, with a light in it.
 ~
 ~
 0 -1 5352
+E
+riddle wall riddles~
+   'What goes on four legs in the morning, on two legs at noon, and on three
+legs in the evening?  And WHAT DOES IT DO AT NIGHT?' It's the last part that
+they'd eat you for.  People used to laugh when they got it, and then they'd
+be quiet for a bit, and the sphinx would let them pass.  Nobody has known the
+answer since the light came.
+~
 S
 #5352
-A Shining Vault~
-   The stones of the pyramid here take on a strange, twinkling quality,
-almost seeming to shine with an internal light.  As you look closer you
-see tiny glass-like glittery particles within the stones, that reflect
-the light from your light source so perfectly that they seem to shine.
+The Shining Vault~
+   The stones of this vault are full of tiny bits of glass, and they throw
+your light around until you stand in the middle of a sky.  The arched hall is
+to the north.
 ~
 53 8 0 0 0 0
 D0
-You see a hall with a beautifully arched ceiling.
+You see a hall with a beautiful arch.
 ~
 ~
 0 -1 5351
 E
-particles glass~
-   The glassy particles reflect and refract your light source in a myriad of
-dazzling colors that dance across your eyes and make you giggle.
+particles glass stones sky~
+   They dance across your eyes, and they make you giggle.  The sphinxes bring
+the small ones in here, when they've got everything wrong, and are waiting to
+be eaten.  Then somehow nobody ever gets around to it.
 ~
 S
 #5353
-A Massive Sand Dune~
-   You stand now on a massive sand dune on the southern side of
-the pyramid.  At the foot of the sand dune to the north you see a
-small hole where the stones of the pyramid have collapsed.  Not
-far to the south is a massive roiling sandstorm; the wind from the
-storm howls and bites at your face even here.
+The Hill Before The Storm~
+   You're on a great hill of sand, on the southern side of the pyramid.
+There's a small hole in the wall to the north, at the foot of the hill.  A
+storm stands in front of you to the south, from the ground to the sky, and it
+roars.
 ~
 53 4 0 0 0 2
 D0
-You see a small hole leading back into the pyramid.
+You see a small hole that leads into the pyramid.
 ~
 ~
 0 -1 5347
 D2
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5354
 E
-sand dune sandstorm~
-   The sand is very white, and very sandy.  There sure is a lot of it.
+sand dune hill~
+   It's very white and very sandy, and there's a great deal of it.
+~
+E
+storm sandstorm~
+   It was going to stop on Thursday.  You can see the end of it from here, a
+clear blue line along the top.  It's been about to stop ever since.
+~
+E
+sign~
+   'FOR THE GREAT SPHINX: straight on to the south.  If you get lost, you
+aren't going straight on.'
 ~
 S
 #5354
-A Swirling Sandstorm~
-   You are caught in the midst of a massive sandstorm.  Howling winds
-buffet you from all sides, and the sand tears at your skin, blinding
-you and choking you.  You have lost all sense of direction.
+In The Storm, With A Tent~
+   You're in the storm.  It pulls at your clothes, and gets in at your
+sleeves, and comes out at your collar.  You can't tell north from south, or
+east from west.  Something flaps past your head.
 ~
 53 0 0 0 0 2
 D0
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5353
 D1
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5354
 D2
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5355
 D3
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5354
 E
 sand~
-   Sand is about all you CAN see right now.  Unfortunately, it isn't very
-interesting sand, only white, dry, and blowing all over the place.
+   It's white, and dry, and in your ears.
+~
+E
+something~
+   It's a tent.  It comes by again a bit later.  There's a man in it, asleep.
 ~
 S
 #5355
-A Swirling Sandstorm~
-   You are caught in the midst of a massive sandstorm.  Howling winds
-buffet you from all sides, and the sand tears at your skin, blinding
-you and choking you.  You have lost all sense of direction.
+In The Storm, With A Piano~
+   The storm is louder here, and it's got a tune.  It could be north that
+you're facing, or south, and east and west have given up.  There's music in
+the sand.
 ~
 53 0 0 0 0 2
 D0
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5354
 D1
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5355
 D2
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5356
 D3
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5355
 E
 sand~
-   Sand is about all you CAN see right now.  Unfortunately, it isn't very
-interesting sand, only white, dry, and blowing all over the place.
+   It's white, and dry, and in your teeth.
+~
+E
+music tune~
+   A piano goes by, on its back, with all its strings humming.  It hasn't got
+a stool.  You know where the stool is.
 ~
 S
 #5356
-A Swirling Sandstorm~
-   You are caught in the midst of a massive sandstorm.  Howling winds
-buffet you from all sides, and the sand tears at your skin, blinding
-you and choking you.  You have lost all sense of direction.
+In The Storm, Where It's Still~
+   You're in the middle of the storm, and it's suddenly quite still.  Every
+grain hangs in the air, and you can walk between them.  Sand stands all
+around you, to the north, east, south and west, and waits.
 ~
 53 0 0 0 0 2
 D0
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5355
 D1
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5356
 D2
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5357
 D3
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5356
 E
-sand~
-   Sand is about all you CAN see right now.  Unfortunately, it isn't very
-interesting sand, only white, dry, and blowing all over the place.
+sand grain grains~
+   You touch one, and it moves over a bit, and then it goes back to where it
+was.  This is the last grain.  It was going to land, and then it'd have been
+over.
 ~
 S
 #5357
-A Swirling Sandstorm~
-   You are caught in the midst of a massive sandstorm.  Howling winds
-buffet you from all sides, and the sand tears at your skin, blinding
-you and choking you.  You have lost all sense of direction.
+In The Storm, Near Something Big~
+   The storm has got you back, and it's cross with you.  You can't tell north
+from south, or east from west, but there's something very big ahead, and it's
+breathing.
 ~
 53 0 0 0 0 2
 D0
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5356
 D1
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5357
 D2
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5358
 D3
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5357
 E
 sand~
-   Sand is about all you CAN see right now.  Unfortunately, it isn't very
-interesting sand, only white, dry, and blowing all over the place.
+   It's white, and dry, and in your boots, and there's a small crab in it.
+You don't ask.
+~
+E
+something~
+   You can only make out a shape, and a feeling, as if a very old teacher had
+looked up from a book.
 ~
 S
 #5358
-A Massive Sand Dune~
-   Somehow you managed to make your way through the howling winds
-of the sandstorm, and clamber up on this sand dune.  You can see the
-storm to the north of you, and presumably the pyramid is somewhere
-beyond it.  Nothing but flat, featureless, open dunes of sand lie in
-every other direction.
+The Hill Of The Great Sphinx~
+   You've come out on the far side, onto a white hill as smooth as a pillow,
+and somebody lies on it, half in the sand.  The storm is to the north.
+There's a small hole in the sand to the south, and somehow you can't get to
+it.  There's only desert everywhere else.
 ~
 53 0 0 0 0 2
 D0
-You see only a wall of whirling, blowing, dry sand.
+You see a wall of sand, going around.
 ~
 ~
 0 -1 5357
 D2
-On the southern side of the sand dune is a small hole in the sand.
-For some reason you seem unable to get to it.
+There's a small hole in the sand.  Every time that you get close to it you
+find that you haven't.  There's a riddle in the way.
 ~
 riddle~
 2 5317 5359
 E
 hieroglyphics symbols~
-   Like most of the ancient hieroglyphics of this land, the symbols are totally
-incomprehensible to you.  Perhaps the Sphinx has the answer to this ancient
-riddle.
+   You can't read them.  Perhaps the sphinx knows the answer.
 ~
 E
 riddle~
-   A vision forms before your eyes, in glowing hieroglyphic symbols.
+   The words stand in the air in front of the hole, and glow.  'AND WHAT DOES
+IT DO AT NIGHT?'
 ~
 E
-sand dune~
-   The sand is very white, and very sandy.  There sure is a lot of it.
+sand dune hill~
+   It's very white and very sandy.  There's a long hollow in it, in the shape
+of a tail.
+~
+E
+paws paw letter stone~
+   A flat stone lies between the paws.  'To our old friend the Sphinx, from
+the City on the Seven Hills.  You told our kings, 'All things pass, even
+Rome.'  We'd like our money back.'  It hasn't been answered yet.  The sphinx
+is still thinking about it.
 ~
 S
 #5359
-Through The Hole In The Sand~
-   You squeeze through the small hole in the sand and land in a small
-white chamber.  Above you is a small hole, reachable by climbing up
-the small sandy slope down which you slid.
+The Quiet Room~
+   You slide down through the hole on a slope of sand, and land in a small
+white room, and it's quiet.  It's so quiet that you'd like to sit down for a
+bit.  The slope leads up.
 ~
 53 13 0 0 0 0
 D4
-You see a sand dune.
+You see the hill of white sand.
 ~
 ~
 0 -1 5358
+E
+walls wall writing~
+   It's written on the wall, very small, where only the ones who'd got it
+right would see it.  'WHAT DOES IT DO AT NIGHT? IT RESTS. Wasn't that nice?
+Mind your head on the way out.'
+~
 S
 $~
