@@ -2821,6 +2821,7 @@ static const struct {
 } former_zone_names[] = {
   { 40, "Mines of Moria" },
   { 41, "Mines of Moria" },
+  { 55, "New Thalos II" },
   { 61, "Haon-Dor, Light Forest II" },
   { 64, "Rand's Tower" },
   { 70, "Sewer, First Level" },

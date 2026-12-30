@@ -1,9 +1,12 @@
 #5400
 mage guildmasters~
 the guildmaster~
-Your guildmaster stands here.
+Your guildmaster stands here, up to his elbows in bubbles.
 ~
-   An old man peering through ancient tomes rests here.
+   He's an old man with singed eyebrows, and he peers at you through two
+pairs of glasses.  He can teach you magic.  He has tried to find out what it
+is that lies over this city, and he has got it down to eleven pages.  The
+last one says, 'Oh dear.'  He doesn't show it to people.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 16 17 0 3d3+184 2d2+2
@@ -13,9 +16,11 @@ E
 #5401
 cleric guildmasters~
 the guildmaster~
-Your guildmaster stands here.
+Your guildmaster sits here, quite still.
 ~
-   An older man wrapped in purple, long-flowing robes meditates here.
+   An older man in a long, flowing purple robe is meditating here.  He opens
+one eye for you.  He can teach you the ways of the clerics.  He never goes to
+the parties.  He says that he can't hear anything there.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 16 17 0 3d3+184 2d2+2
@@ -25,9 +30,12 @@ E
 #5402
 warrior guildmasters~
 the guildmaster~
-Your guildmaster stands here.
+Your guildmaster stands here, waiting to train you.
 ~
-   A smaller man dressed in black robes stands here waiting to train you.
+   He's a small man in black robes, and you'd walk right past him, and you'd
+be the only one who thought that it was a good idea.  He held a street for an
+hour once, by himself, so that the carts could get out.  He'll teach you how.
+He won't tell you which street.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 16 17 0 3d3+184 2d2+2
@@ -37,11 +45,11 @@ E
 #5403
 thief guildmasters~
 the guildmaster~
-Your guildmaster stands here.
+Your guildmaster rests here in the corner.
 ~
-   A small human dressed in black rests in the corner.  As you enter he grabs a
-knife and throws it at you.  It lands in the wall next to your left ear.  'We
-will now begin', is all he says.
+   A small human dressed in black rests in the corner.  As you come in he
+grabs a knife and throws it at you.  It lands in the wall next to your left
+ear.  'We will now begin', is all he says.
 ~
 26635 0 0 0 16 0 0 0 1000 E
 16 17 0 3d3+184 2d2+2
@@ -51,11 +59,12 @@ E
 #5404
 receptionist woman~
 the receptionist~
-A dark skinned, veiled woman greets you from behind the desk.
+A veiled woman greets you from behind the desk.
 ~
-   This Arabian beauty is obviously the daughter of some high ranking official.
-As you attempt to sneak a peek under her veil you notice a small moon-shaped
-birthmark on her left cheek.
+   She's got dark eyes, and they miss nothing.  When you try to sneak a peek
+under the veil you see a small birthmark in the shape of a moon on her left
+cheek, and she sees you.  She writes something in the book.  'That's extra,'
+she says.
 ~
 26635 0 0 0 16 0 0 0 800 E
 10 17 4 2d2+120 1d2+1
@@ -64,11 +73,14 @@ birthmark on her left cheek.
 WeaponReduction: 15
 E
 #5405
-bartender man mage old~
+bartender man mage old withered~
 the old withered man~
 An old withered man leans against the bar.
 ~
-   He looks distracted as he pours five drinks at once without error.
+   He looks distracted, and he pours five drinks at once, and doesn't spill a
+drop.  He doesn't use his hands.  He was a great mage in the old city, and he
+had one spell for putting out fires.  He was in the bath.  He has never told
+anyone but the bottles.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -77,61 +89,77 @@ An old withered man leans against the bar.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5416
 #5406
 john brother singer lead~
 Brother John~
-Brother John, lead singer for the Lokettes stands on stage.
+Brother John, lead singer for the Lokettes, stands on stage.
 ~
-   You see the lead singer of the Lokettes lip synching to an old Zochan tune.
-
+   You see the lead singer of the Lokettes lip synching to an old Zochan
+tune.  He's still doing it well.  His mouth has been half a word behind since
+the second year, and nobody has liked to say so.
 ~
 74 0 0 0 0 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
+T 5415
 #5407
 panhandler~
 the panhandler~
-A panhandler rests here.
+A panhandler rests here, holding out a bowl.
 ~
-   A small skinny man rests here hoping to find a warm heart.
+   This one had a fruit stall in the old city, by the fountain, and a wife
+who sang.  He came through the passage in the last week, and by then the
+houses had been given out.  He holds up his bowl, and he gives you a grin
+with it.  It's a good grin.  It's about all that he brought.
 ~
 204 0 0 0 0 0 0 0 -20 E
 2 20 8 0d0+20 1d2+0
 20 400
 5 5 1
 E
+T 5408
 #5408
 panhandler~
 the panhandler~
-A panhandler rests here.
+A panhandler rests here, and looks at your boots.
 ~
-   A small skinny man rests here staring at your clothes.
+   He's a small, skinny man, and he's staring at your clothes.  'Those are
+WORN,' he says, and he sounds full of envy.  'You've walked in those.  You
+can't buy that here.  Everything I get given is new.'
 ~
 204 0 0 0 0 0 0 0 -20 E
 3 19 8 0d0+30 1d2+0
 30 900
 5 5 1
 E
+T 5408
 #5409
 beggar~
 the beggar~
-A grubby beggar sits here in the filth.
+A beggar sits here, on a very clean street.
 ~
-   This poor soul seems down on his luck, perhaps you might spare a dime?
+   This poor soul came to New Thalos a week too late, and there wasn't a
+house left.  Perhaps you might spare a dime?  He would take it, and thank
+you.  What he'd really like is for somebody to ask him where he's from.
 ~
 204 0 0 0 0 0 0 0 -20 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 1
 E
+T 5408
 #5410
 baker~
 the baker~
 The baker stands here playing solitaire.
 ~
-   You see a large man in a white apron covered in flour from head to toe.
+   He's a large man in a white apron, and he's covered in flour from head to
+toe, although he hasn't baked since the opening.  The loaves are still warm.
+He has won at solitaire nine hundred times.  He looks at the oven now and
+then, like a man who looks at a dog that has died.
 ~
 26634 0 0 0 16 0 0 0 100 E
 51 3 -20 10d10+765 8d5+8
@@ -140,12 +168,15 @@ The baker stands here playing solitaire.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5409
 #5411
 shopkeeper~
 the shopkeeper~
-The shopkeeper stands here.
+The shopkeeper sits on a stool behind his counter.
 ~
-   You see a half-elf sitting on a stool behind his counter.
+   He's a half-elf, and he's a good listener.  He has everything here that
+you'd need for a long journey.  He packed it all himself, in the first week,
+in case they'd have to leave again.  Then he put price tags on it.
 ~
 26634 0 0 0 16 0 0 0 100 E
 51 3 -20 10d10+765 8d5+8
@@ -154,12 +185,16 @@ The shopkeeper stands here.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5433
 #5412
 banker~
 the banker~
-A banker stands here waiting to help you.
+A banker stands here, waiting to help you.
 ~
-   This small halfling seems adept at counting money.
+   He's small and round, and he counts money the way that other people
+breathe.  He can do it in the dark.  He holds a coin up to his ear, and
+frowns a little.  'They used to sound different,' he says.  'When they'd been
+about a bit.'
 ~
 26634 0 0 0 16 0 0 0 0 E
 10 17 4 2d2+120 1d2+1
@@ -172,9 +207,10 @@ ahkeem tailor~
 Ahkeem the tailor~
 Ahkeem the tailor welcomes you to his store.
 ~
-   This middle-aged man looks over you with disdain and quickly suggests a new
-wardrobe.
-
+   This middle-aged man looks over you with disdain, and quickly suggests a
+new wardrobe.  He's got a tape around his neck and pins in his mouth.  Under
+the table he is mending something, an old brown sleeve, with very small
+stitches.  He puts it away when he sees you looking.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -183,12 +219,16 @@ wardrobe.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5417
 #5414
 vera lady~
 Vera the veggie lady~
 Vera the veggie lady beams as you look over her stand.
 ~
-   A tall slender woman stands before you smiling broadly.
+   A tall slender woman stands before you, smiling broadly.  She has got one
+tomato in each hand, and she knows which of them you'd like.  She set the
+table for six on the first night here.  She only needed two.  She's been
+giving away vegetables to thin people ever since.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -197,13 +237,15 @@ Vera the veggie lady beams as you look over her stand.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5418
 #5415
 butch~
 Butch the meatcutter~
 Butch the meatcutter stands here in his bloodied apron.
 ~
-   This stocky dwarf has a mad glint in his eye as he twirls his clever
-carelessly into the air.
+   This stocky dwarf has a mad glint in his eye as he twirls his cleaver
+carelessly into the air.  He catches it.  He counts his fingers, and he takes
+a bow.  There is an odd number.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -212,13 +254,16 @@ carelessly into the air.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5419
 #5416
 abdul armorer~
 Abdul the armorer~
 Abdul stands here, waiting to help you.
 ~
-   Abdul returns your gaze with a steady eye.  You quickly glance away under his
-cold stare and place your order.
+   Abdul returns your gaze with a steady eye.  You quickly glance away under
+his cold stare, and place your order.  It's a while before you see that he
+wasn't looking at you at all.  He was looking at your chest, to see where it
+would go in.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -227,12 +272,15 @@ cold stare and place your order.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5424
 #5417
 igor weaponsmith~
 Igor the weaponsmith~
 Igor stands here doing... something.
 ~
-   You see a small dwarf with a large hump on his left shoulder.
+   You see a small dwarf with a large hump on his left shoulder.  When you
+look back, it's on the right.  He says 'Yeth', to nobody, and goes on
+hammering.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -246,9 +294,10 @@ cassandra~
 Cassandra~
 Cassandra stands proudly over her selection.
 ~
-   You see a happy weather-worn face whose lines suggest many years on the open
-sea.  It is only through years of fishing that she is able to withstand the
-smell that permeates the air.
+   You see a happy, weather-worn face, and the lines in it suggest many years
+on the open sea.  It is only through years of fishing that she is able to
+withstand the smell.  There's one line for each year, she says.  She hasn't
+had a new one since she came here.
 ~
 26634 0 0 0 16 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -260,22 +309,26 @@ E
 #5419
 foreman man~
 the foreman~
-The foreman stands here screaming at the workers.
+The foreman stands here, screaming at the workers.
 ~
-   A worried working dwarf stands here constantly making notes in his book and
-looking at his watch.
+   He's a worried, working dwarf, and he's always making notes in his book,
+and looking at his watch.  The notes say 'POTHOLE. Day 2,204.' He told the
+Sultan that it would be done by lunch.
 ~
 74 0 0 0 0 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
+T 5410
 #5420
 construction worker~
 the construction worker~
-A construction worker steadily works here.
+A construction worker works here, steadily.
 ~
-   A large sweaty looking man doesn't even return your glance.
+   He's large and sweaty, and he doesn't even return your glance.  He tips in
+a load, and stamps on it, and looks.  Then he spits in his hands.  You've got
+the feeling that he'd miss it.
 ~
 74 0 0 0 0 0 0 0 10 E
 10 17 4 2d2+120 1d2+1
@@ -284,12 +337,13 @@ A construction worker steadily works here.
 WeaponReduction: 15
 E
 #5421
-statue brahman~
-the statue of Brahman~
-The statue of Brahman stands here.
+statue founder basim~
+the statue of Basim~
+The statue of Basim the Well-Digger stands here.
 ~
-   The statue made of solid marble depicts the mighty God defeating Siva in
-magical combat.
+   He's made of solid marble, with a spade over his shoulder.  On the third
+day in the desert, when there was no more water, he said, 'Here,' and he dug,
+and there was.  He looks as if he were still a bit surprised.
 ~
 256026 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -298,12 +352,15 @@ magical combat.
 E
 T 5404
 #5422
-statue siva~
-the statue of Siva~
-The statue of Siva stands here.
+statue founder safiya~
+the statue of Safiya~
+The statue of Safiya the Smuggler stands here.
 ~
-   The statue of the High Lord of Destruction stands here beings attacked by
-Brahman in magical combat.
+   She has a rope in one hand, and her other hand is in the pocket of the
+statue next to her.  She'd dug a tunnel into the old city, for brandy.  Two
+thousand people came out through it.  She charged every one of them, and she
+gave it all back at the other end, and she hoped that nobody would hear of
+it.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
 15 17 1 3d3+172 2d2+2
@@ -312,11 +369,14 @@ Brahman in magical combat.
 E
 T 5404
 #5423
-statue indra~
-the statue of Indra~
-The statue of Indra stands here.
+statue founder omar~
+the statue of Omar~
+The statue of Omar the Porter stands here.
 ~
-   This statue looks like an enormous elephant.
+   He is enormous, and so is the statue.  There are three children on his
+back, and an old man under each arm.  He made that trip eleven times.  The
+marble has been cut a bit lower on one side, because that is how he walked,
+afterwards.
 ~
 256026 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -325,11 +385,13 @@ The statue of Indra stands here.
 E
 T 5404
 #5424
-statue yama~
-the statue of Yama~
-The statue of Yama stands here.
+statue founder nura~
+the statue of Nura~
+The statue of Nura the Counter stands here.
 ~
-   This is a statue of the God of Death.  It is covered with odd runes.
+   She's old, and she's got a book.  She wrote down everyone who came, and
+everyone who didn't.  The marble pages are covered in tiny names.  When you
+look closely you see that somebody has filled in half of them with plaster.
 ~
 256026 0 0 0 16 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
@@ -338,12 +400,13 @@ The statue of Yama stands here.
 E
 T 5404
 #5425
-statue surya~
-the statue of Surya~
-The statue of Surya stands here.
+statue founder zaid~
+the statue of Zaid~
+The statue of Zaid the Lamplighter stands here.
 ~
-   The statue of Surya, the God in charge of the Sun, almost glows with a fiery
-aura.
+   He holds up a lantern, and the stone of it almost glows.  He walked in
+front at night, so that the rest had something to follow.  He was nine.  The
+sculptor has made him tall, and given him a beard, and it doesn't suit him.
 ~
 256026 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -352,12 +415,13 @@ aura.
 E
 T 5404
 #5426
-statue kali~
-the statue of Kali~
-The statue of Kali stands here.
+statue founder halima~
+the statue of Halima~
+The statue of Halima the Hard stands here.
 ~
-   The statue of the Black Mother, Kali, is made of black marble and is covered
-with silver runes.
+   She's cut from black marble, with silver letters around the hem.  'LEAVE
+IT. KEEP WALKING.' She said that for nine days, to all of them, about
+everything.  They hated her for it.  They're all alive.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
 15 17 1 3d3+172 2d2+2
@@ -366,12 +430,13 @@ with silver runes.
 E
 T 5404
 #5427
-statue brihaspati~
-the statue of Brihaspati~
-The statue of Brihaspati stands here.
+statue founder idris~
+the statue of Idris~
+The statue of Idris the Scholar stands here.
 ~
-   The statue of Brihaspati, the God of Scholars and Knowledge is made of a
-weathered marble.
+   He's made of a weathered marble, and he has books in his arms, up to his
+chin.  Some of them are on fire.  He could take what he could carry, and so
+he had to choose.  He's looking at the one that fell.
 ~
 256026 0 0 0 16 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
@@ -380,12 +445,13 @@ weathered marble.
 E
 T 5404
 #5428
-statue puchan~
-the statue of Puchan~
-The statue of Puchan stands here.
+statue founder maryam~
+the statue of Maryam~
+The statue of Maryam the Carter stands here.
 ~
-   The statue of Puchan, God of Travellers, is covered with dust and worn as if
-it had been dragged a long way down a dusty road.
+   This statue is covered with dust, and worn as if it had been dragged a
+long way down a dusty road.  It was.  It's the only one that wasn't made
+here.  They dust it every morning, and by noon it's all back.
 ~
 256026 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -394,11 +460,13 @@ it had been dragged a long way down a dusty road.
 E
 T 5404
 #5429
-aziz human canon~
+aziz human canon cannon~
 Aziz~
-Aziz the Human Canon stands here.
+Aziz the Human Cannon stands here.
 ~
-   This big and burly man grins at you as he draws his sword.
+   This big and burly man grins at you as he draws his sword.  You don't ask
+how he got the name.  There's a scorch mark on the seat of his trousers, and
+he's got a helmet with a point on it.
 ~
 200 0 0 0 16 0 0 0 0 E
 11 17 3 2d2+132 1d2+1
@@ -406,12 +474,14 @@ Aziz the Human Canon stands here.
 8 8 1
 WeaponReduction: 15
 E
+T 5431
 #5430
 mustafah human robber~
 Mustafah~
 Mustafah the Human Robber stands here.
 ~
-   This man is lithe and has an evil smirk upon his face.
+   This man is lithe, and he has an evil smirk upon his face.  He practices
+it.  He's robbed the same merchant so often that they send each other cards.
 ~
 200 0 0 0 16 0 0 0 0 E
 7 18 5 1d1+70 1d2+1
@@ -423,8 +493,10 @@ fatima elf invoker~
 Fatima~
 Fatima the Elven Invoker stands here.
 ~
-   This female elf has dusky skin and black hair.  A combination you don't see
-very often on elves.
+   This elf has dusky skin and black hair, and you don't see that very often
+on elves.  She's got a book open on her knee, and she's memorizing a spell.
+She has forgotten the last word again.  'It's on the tip of my finger,' she
+says.
 ~
 200 0 0 0 16 0 0 0 0 E
 9 17 4 1d1+90 1d2+1
@@ -436,7 +508,9 @@ kareem dwarf mercenary~
 Kareem~
 Kareem the Dwarven Mercenary stands here.
 ~
-   This short stocky fellow has a chest the girth of a barrel.
+   This short, stocky fellow has a chest the girth of a barrel.  It is a
+barrel.  He's got the rest of himself in there somewhere, and something to
+drink.
 ~
 200 0 0 0 16 0 0 0 0 E
 12 16 2 2d2+144 2d2+2
@@ -449,8 +523,10 @@ nomad merchant~
 the nomad merchant~
 A nomad merchant looks you over.
 ~
-   This robust fellow returns your gaze with a smile, but something inside tells
-you not to trust him very far.
+   This robust fellow returns your gaze with a smile, but something inside
+tells you not to trust him very far.  He goes out into the desert, and he
+comes back, and so he's one of the few here with dust in his beard.  'They
+don't believe me,' he says, 'when I tell them that it is Tuesday out there.'
 ~
 30924 0 0 0 0 0 0 0 -100 E
 51 3 -20 10d10+765 8d5+8
@@ -459,12 +535,15 @@ you not to trust him very far.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5430
 #5434
-bodyguard guard~
+bodyguard guard sultans~
 the Sultan's Bodyguard~
-A bodyguard sizes you up.
+One of the Sultan's bodyguards sizes you up.
 ~
-   The large half-orc quickly glances you over and returns to his duties.
+   The large half-orc quickly glances you over, and returns to his duties.
+He gets paid to stand in front of the Sultan.  He's noticed that the Sultan
+would sometimes rather that he didn't.
 ~
 6202 0 0 0 16 0 0 0 0 E
 12 16 2 2d2+144 2d2+2
@@ -476,22 +555,26 @@ T 5405
 #5435
 kid thief~
 the skinny kid~
-A skinny kid wanders around.
+A skinny kid wanders around, looking at purses.
 ~
-   This small child sees you looking at him and quickly looks away.
+   This small child sees you looking, and quickly looks away.  The shoes are
+two different sizes, and both of them are wrong.  There is a whole gang of
+them down here.  They divide everything by nine, and there are only seven.
 ~
 204 0 0 0 0 0 0 0 100 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 5421
 #5436
 dockworker~
 the dockworker~
-A strong dockworker walks by moving crates.
+A strong dockworker walks by, carrying a crate.
 ~
-   Although seemingly dull-witted, this hulking mass carries the huge crates
-from the boats like it was a box of lilies.
+   He seems dull-witted, but this hulking mass carries the huge crates as if
+they were boxes of lilies.  This one is a box of lilies.  He puts his nose
+into it when he thinks that nobody's looking.
 ~
 72 0 0 0 0 0 0 0 0 E
 12 16 2 2d2+144 2d2+2
@@ -499,13 +582,16 @@ from the boats like it was a box of lilies.
 8 8 1
 WeaponReduction: 15
 E
+T 5420
 #5437
-man taxcollector~
+man taxcollector collector tax~
 the taxcollector~
-A small man walks around scribbling in a notebook.
+A small man walks around, scribbling in a notebook.
 ~
-   The city's taxcollector walks from store to store collecting the Sultan's fee
-for living in his grand city.
+   The city's taxcollector goes from store to store and collects the Sultan's
+fee for living in his grand city.  Everyone pays at once, and thanks him, and
+asks after his mother.  It's ruining him.  Something heavy hangs in his coat
+pocket, and it's got the crest of the palace on it.
 ~
 200 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -513,12 +599,14 @@ for living in his grand city.
 8 8 1
 E
 #5438
-gord~
-Gord~
-Gord the Rogue stand here.
+dodge rogue~
+Dodge~
+Dodge the Rogue stands here.
 ~
-   Gord wanders about trying to look innocent.  He fails miserably and makes
-everyone around him watch their purses guardedly.
+   Dodge wanders about, trying to look innocent.  It fails miserably, and
+everyone around him holds on to their purses.  He's really rather good.  He's
+never been caught with anything, because he always forgets where he has put
+it.
 ~
 204 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -530,8 +618,11 @@ chulainn knight~
 Chulainn~
 Chulainn the Knight stands here.
 ~
-   This large man does not seem to be surprised at your approach and looks at
-you quizzically.
+   This large man doesn't seem to be surprised at your approach, and looks at
+you quizzically.  He's got a spear with him that is longer than the both of
+you.  He came for the opening, and he meant to go home after it.  It's a long
+way, and it's an island, and it rains there.  He'd give anything for some
+rain.
 ~
 6348 0 0 0 16 0 0 0 800 E
 15 17 1 3d3+172 2d2+2
@@ -541,10 +632,12 @@ E
 #5440
 daghdha~
 Daghdha~
-Daghdha the Arch-Magi stands here.
+Daghdha the Arch-Mage stands here.
 ~
-   This man is dressed in long brown robes and has a penetrating gaze.
-
+   This man is dressed in long brown robes, and he has a penetrating gaze.
+It's gone through you, and out the other side, and up to the lamps on the
+palace roof.  'Those weren't made for lighting,' he says, and he says no more
+about it.  He's a very good cook.
 ~
 72 0 0 0 16 0 0 0 200 E
 15 17 1 3d3+172 2d2+2
@@ -553,36 +646,44 @@ Daghdha the Arch-Magi stands here.
 E
 T 5404
 #5441
-curley greenleaf~
-Curley GreenLeaf~
-Curley GreenLeaf stands here.
+wilf greenbough~
+Wilf Greenbough~
+Wilf Greenbough stands here, fiddling with his hair.
 ~
-   Curley constantly fiddles with his hair that gave him his namesake.
+   Wilf constantly fiddles with his hair, and it isn't all hair.  There are
+leaves in it, and they're growing.  He's a druid from the woods, and he only
+came in to ask about the figs.  They've been ripe for six years.  'It isn't
+kind,' he says.  'You've got to let them drop.'
 ~
 204 0 0 0 16 0 0 0 0 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
+T 5432
 #5442
 man wandering prophet~
 the wandering prophet~
-A small gray-haired man walks around spouting gospel.
+A small gray-haired man walks around, spouting gospel.
 ~
-   This sad case may have been an evangelist in another lifetime.  He is known
-to stand on corners and accost passers-by with his doomsday preaching.
+   This sad case may have been an evangelist in another lifetime.  He stands
+on corners, and tells people that the end is near.  He'd told them so in the
+old city, too, for thirty years.  Nobody had listened, and then it came.  He
+hadn't meant it.  He's been trying to get it right ever since.
 ~
 200 0 0 0 0 0 0 0 0 E
 7 18 5 1d1+70 1d2+1
 70 4900
 8 8 1
 E
+T 5414
 #5443
 alley cat~
 the alley cat~
-A small harmless feline searches for food.
+A small harmless cat searches for food.
 ~
-   You see a small starved cat.
+   You see a small, thin cat.  It's the only thing in this city that you've
+seen with a bit out of its ear.  It looks at you as if you might be fish.
 ~
 200 0 0 0 0 0 0 0 -10 E
 2 20 8 0d0+20 1d2+0
@@ -594,7 +695,9 @@ vulture~
 the vulture~
 A vulture circles above you.
 ~
-   As you look up at this bird, you see the only thing it wants is a corpse.
+   As you look up at this bird, you see that the only thing it wants is a
+corpse.  There haven't been many lately.  It followed four thousand people
+across a desert, and it had such hopes.  It's too proud to go home.
 ~
 200 0 0 0 0 0 0 0 -200 E
 2 20 8 0d0+20 1d2+0
@@ -602,23 +705,30 @@ A vulture circles above you.
 8 8 1
 E
 #5445
-old man~
+old man chess~
 the old man~
 An old man sits here playing chess.
 ~
-   He seems intent on winning.
+   He seems intent on winning.  He used to play on a corner in the old city,
+with somebody else.  This one plays better, he says.  The other one used to
+let him take moves back.
 ~
 200 0 0 0 0 0 0 0 200 E
 4 19 7 0d0+40 1d2+0
 40 1600
 6 6 1
 E
+T 5413
 #5446
 lugh librarian~
 Lugh the Librarian~
 Lugh the Librarian sits behind a desk.
 ~
-   The huge hulking mass rises as someone asks him a question.
+   The huge hulking mass rises as you ask him a question, and he puts a very
+small pair of glasses on.  He was a hero, once, a long way from here.  He
+keeps the books now.  He'll find you anything, and he'll whisper.  There is a
+shelf at the back that he dusts himself.  If you ask about that one, he takes
+the glasses off again.
 ~
 26650 0 0 0 0 0 0 0 300 E
 10 17 4 2d2+120 1d2+1
@@ -626,12 +736,14 @@ Lugh the Librarian sits behind a desk.
 6 6 1
 WeaponReduction: 15
 E
+T 5412
 #5447
 dirt dust devil~
 the dirt devil~
-The wind kicks up some dust.
+A little dust devil spins around here.
 ~
-   What you see before you is really a baby air elemental.
+   What you see before you is really a baby air elemental.  It picks up a
+leaf, and drops it, and looks at you, to see if you saw.
 ~
 108 0 0 0 0 0 0 0 -1000 E
 1 20 9 0d0+10 1d2+0
@@ -641,11 +753,11 @@ E
 #5448
 lamia beast~
 the lamia~
-A strange lamia stands here waiting for her next meal.
+A strange lamia stands here, waiting for her next meal.
 ~
-   This is a creature with the upper torso of a beautiful woman, but the lower
-body of a four-legged beast.  She licks her lips as she looks at you greedily.
-
+   She is a woman down to the belt, and a beast with four legs from there on.
+She licks her lips as she looks at you greedily.  She lived in a cave on the
+edge of Old Thalos, and she misses the traffic.
 ~
 588 0 0 0 0 0 0 0 -500 E
 12 16 2 2d2+144 2d2+2
@@ -658,7 +770,9 @@ dervish~
 the raggedy dervish~
 A raggedy dervish stands here.
 ~
-   This man looks like he could use a lot of rest.
+   This man looks like he could use a lot of rest.  He's been spinning.  It
+was supposed to last until the bells of the old city rang, and nobody has
+told him.
 ~
 104 0 0 0 65536 0 0 0 -750 E
 8 18 5 1d1+80 1d2+1
@@ -749,9 +863,10 @@ T 5404
 #5456
 mage guildguard~
 the guildguard~
-The Guard for the Guild of Mages stand here.
+The guard for the Guild of Mages stands here.
 ~
-   This man looks like a mage/warrior, I wouldn't mess with him.
+   This one looks like half a mage and half a warrior, and you wouldn't want
+to mess with either half.  The sword hums.  It's got a favorite tune.
 ~
 256010 0 0 0 80 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -762,9 +877,11 @@ T 5401
 #5457
 cleric guildguard~
 the guildguard~
-The Guard for the Guild of Clerics stands here.
+The guard for the Guild of Clerics stands here.
 ~
-   This man looks like a cleric/warrior, I wouldn't mess with him.
+   This one looks like half a cleric and half a warrior.  There's a mace, and
+it has 'PEACE' on it, in reverse, so that you can read it afterwards in the
+mirror.
 ~
 256010 0 0 0 80 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -775,9 +892,11 @@ T 5402
 #5458
 warrior guildguard~
 the guildguard~
-The Guard for the Guild of Warriors stands here.
+The guard for the Guild of Warriors stands here.
 ~
-   The man looks like Conan's cousin, I wouldn't mess with him.
+   The man looks like somebody's very big cousin.  You wouldn't want to meet
+the family.  He's doing push-ups with one finger, and picking his nose with
+the others.
 ~
 256010 0 0 0 80 0 0 0 0 E
 8 18 5 1d1+80 1d2+1
@@ -788,10 +907,11 @@ T 5403
 #5459
 thief guildguard~
 the guildguard~
-The Guard for the Guild of thieves stands here.
+The guard for the Guild of Thieves stands here.
 ~
-   You see a thief dressed all in black, he quickly stands as you enter and
-steps to bar your way.  You notice his hands resting on two sheathes.
+   You see a thief dressed all in black, who quickly stands as you enter, and
+steps to bar your way.  You notice two hands resting on two sheaths.  You
+notice a third one, in your bag.
 ~
 256010 0 0 0 80 0 0 0 -100 E
 8 18 5 1d1+80 1d2+1
@@ -816,7 +936,9 @@ sultans guard~
 the Sultan's Guard~
 A guard stands here, protecting the innocent.
 ~
-   You see a trained fighter, ready to help those in need.
+   You see a trained fighter, ready to help those in need.  There hasn't been
+anyone in need since the opening, or none who'd say so.  The drill goes on
+all the same, twice a day: gate, wall, wells, children first.
 ~
 200 0 0 0 0 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -830,7 +952,9 @@ sultans guard~
 the Sultan's Guard~
 A guard stands here, watching the gate.
 ~
-   You see a trained fighter, ready to defend the city.
+   You see a trained fighter, ready to defend the city.  This one asked for
+the gate.  All the ones who stand here did.  They were too young, or too far
+away, the last time.
 ~
 74 0 0 0 0 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -844,7 +968,9 @@ sultans guard chief~
 the Chief Guard~
 The Chief of the Sultan's Guard stands here.
 ~
-   You see a large man skilled in hunting and killing.
+   You see a large man, skilled in hunting and killing.  He was the third man
+on the Lion Gate, that night, and he was sent away with the children.  'That
+was an order,' he'll tell you.  You hadn't asked.
 ~
 72 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -855,9 +981,11 @@ T 5405
 #5464
 mercenary~
 the mercenary~
-A mercenary stands here waiting for a job.
+A mercenary stands here, waiting for a job.
 ~
-   You see an assassin down on his luck looking to be freelanced out.
+   You see an assassin down on his luck, looking to be freelanced out.
+Nobody here has got any enemies.  He did a birthday party last week.  He says
+that he's not proud of it, but the cake was good.
 ~
 72 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
@@ -865,12 +993,13 @@ A mercenary stands here waiting for a job.
 8 8 1
 E
 #5465
-shipwright captain~
+shipwright captain old~
 the shipwright~
-An old captain rests here carving on a stick.
+An old captain rests here, carving on a stick.
 ~
    You see the shipwright of New Thalos, waiting to make someone a boat.  He
-beams a smile at you through his beard as you walk in.
+beams a smile at you through his beard as you walk in.  He came to the desert
+because of a bet.  He lost it, and then he found the river.
 ~
 26634 0 0 0 0 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -879,13 +1008,16 @@ beams a smile at you through his beard as you walk in.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5423
 #5466
 blacksmith~
 the blacksmith~
-The blacksmith stands here pumping air into his fire.
+The blacksmith stands here, pumping air into his fire.
 ~
-   You see a large human, dripping in sweat, standing before you.  He takes a
-break from his sweltering work to bid you welcome.
+   You see a large human, dripping in sweat.  He takes a break from his
+sweltering work to bid you welcome.  He's got the fire from the old city, he
+says.  He carried it here in a pot.  It burns just a bit redder than it
+should, and he's proud of that.
 ~
 26634 0 0 0 0 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -897,9 +1029,10 @@ E
 #5467
 horse~
 the horse~
-A horse stands here.
+A very well brushed horse stands here.
 ~
-   You see one of the fine Arabian beasts known about the land.
+   You see one of the fine Arabian beasts known about the land.  It knows,
+too.  It lets you look at it from the left.
 ~
 202 0 0 0 0 0 0 0 0 E
 4 19 7 0d0+40 1d2+0
@@ -909,16 +1042,18 @@ E
 #5468
 tourist~
 the tourist~
-A tourist stands here looking lost.
+A tourist stands here, looking lost.
 ~
-   You see a small, rotund man, with a strange object around his neck and a nose
-guard.  He is looking at a small map that he seems to be holding upside down.
+   You see a small, rotund man, with a strange object around his neck and a
+nose guard.  He is looking at a small map, and he's holding it upside down.
+It's a map of Midgaard.  He's having a lovely time.
 ~
 204 0 0 0 0 0 0 0 0 E
 5 19 7 1d1+50 1d2+0
 50 2500
 8 8 1
 E
+T 5411
 #5469
 ixitxachitl ray~
 the ixitxachitl~
@@ -1049,10 +1184,11 @@ E
 #5479
 elriva~
 Elriva~
-Elriva stands here mixing a love potion.
+Elriva stands here, mixing a love potion.
 ~
-   You see a very healthy female dressed in black, with long flowing hair to
-match her outfit.
+   You see a very healthy witch dressed in black, with long flowing hair to
+match her outfit.  She tastes it, and looks at the ladle very tenderly, and
+shakes her head.  'Too strong,' she says.
 ~
 26634 0 0 0 0 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -1061,12 +1197,15 @@ match her outfit.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5425
 #5480
 braheem~
 Braheem~
-Braheem stands here talking to the walls.
+Braheem stands here, talking to the walls.
 ~
-   You see a powerful but slightly insane mage.
+   You see a powerful but slightly insane mage.  The walls answer him, now
+and then, and then he looks upset.  He's asked them what they're made of.  He
+wishes that he hadn't.
 ~
 26634 0 0 0 0 0 0 0 0 E
 51 3 -20 10d10+765 8d5+8
@@ -1075,26 +1214,30 @@ Braheem stands here talking to the walls.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5426
 #5481
 high priest~
 the high priest~
-The high priest rests here meditating, well he WAS meditating.
+The high priest rests here meditating. Well, he WAS meditating.
 ~
-   He does NOT look real happy that you have disturbed him.
+   He does NOT look real happy that you have disturbed him.  He's got a
+pillow mark on his cheek, from all the prayer.  If you're hurt he'll help
+you, and he'll be so glad of it that you might want to sit down.
 ~
 202 0 0 0 16 0 0 0 1000 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 5422
 T 5406
 #5482
 royal guard elite~
 the Royal Guard~
-An Elite Royal Guard stands here smiling happily.
+An elite Royal Guard stands here, smiling happily.
 ~
-   You see one of the Royal Guards of New Thalos who seems to have undergone
-some heavy training.
+   You see one of the Royal Guards of New Thalos, who seems to have undergone
+some heavy training.  The smile was part of it.  It took the longest.
 ~
 30746 0 0 0 16 0 0 0 1000 E
 15 17 1 3d3+172 2d2+2
@@ -1105,10 +1248,12 @@ T 5405
 #5483
 patch bartender~
 Patch the bartender~
-A large half-orc with a patch over one eye pours beer behind the counter.
+Patch the bartender pours beer here, behind the counter.
 ~
-   You see a really big guy here who seems to have lost an eye in one manner or
-another.
+   He's a large half-orc with a patch over one eye.  He seems to have lost it
+in one manner or another, and he'll tell you a different one each time.  This
+was his bar in the old city as well.  He went back for the counter.  He says
+that people need something to lean on.
 ~
 26634 0 0 0 16 0 0 0 -500 E
 51 3 -20 10d10+765 8d5+8
@@ -1117,13 +1262,15 @@ another.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 5427
 #5484
 stitch~
 Stitch, the leather dude~
 Stitch, the leather dude reclines in his chair.
 ~
-   You see a small hobbit with his feet kicked up on his desk waiting for some
-sucker, uhm, customer to walk in his store.
+   You see a very small man with very large feet, and he's put them both up
+on his desk.  He's waiting for some sucker, uhm, customer to walk into his
+store.  He's wearing all of his own stock, and he can't bend his arms.
 ~
 26634 0 0 0 16 0 0 0 -500 E
 30 10 -8 6d6+390 5d5+5
@@ -1131,6 +1278,7 @@ sucker, uhm, customer to walk in his store.
 8 8 1
 WeaponReduction: 25
 E
+T 5428
 #5485
 gardener elf~
 the gardener~
@@ -1190,7 +1338,11 @@ mayor rabbit~
 the mayor~
 The Mayor of New Thalos stands here.
 ~
-   You see a chubby rabbit dressed in his best suit.
+   You see a chubby rabbit dressed in his best suit.  It was a joke, on the
+night of the opening.  Somebody wrote him in, and everybody voted for him,
+and in the morning they were all too polite to take it back.  He's turned out
+to be quite good.  He signs with his foot.  The Key to the City hangs around
+his neck.
 ~
 72 0 0 0 0 0 0 0 1000 E
 10 17 4 2d2+120 1d2+1
@@ -1198,6 +1350,7 @@ The Mayor of New Thalos stands here.
 8 8 1
 WeaponReduction: 15
 E
+T 5429
 #5490
 chef~
 the chef~

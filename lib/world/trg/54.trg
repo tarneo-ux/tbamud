@@ -176,4 +176,405 @@ if %actor%
   end
 end
 ~
+#5408
+Beggar's small talk~
+0 b 1
+~
+switch %random.4%
+  case 1
+    say Spare a coin? An old one, if you've got it.
+  break
+  case 2
+    say I had a house with a blue door. Not here.
+  break
+  case 3
+    emote looks up at the flags, and down at the bowl.
+  break
+  case 4
+    say They were very nice about it. 'Next week,' they said.
+  break
+done
+~
+#5409
+Baker's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say It's fresh! Of course it's fresh. It can't help it.
+  break
+  case 2
+    emote puts a red queen on a black king, and wins, and shuffles.
+  break
+  case 3
+    say I'd give my rolling pin for one burned loaf.
+  break
+done
+~
+#5410
+Foreman's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    shout MORE STONES! No, SMALLER ones! No, BIGGER!
+  break
+  case 2
+    emote looks at his watch, and at the pothole, and at his watch.
+  break
+  case 3
+    say It was flat a minute ago! You all saw it! It was FLAT!
+  break
+done
+~
+#5411
+Tourist's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say Excuse me, which way is the Temple of Midgaard?
+  break
+  case 2
+    emote points the strange object at you, and it goes click.
+  break
+  case 3
+    say Is it always this lively? Everyone's so HAPPY!
+  break
+done
+~
+#5412
+Librarian's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    emote straightens the cloth on the shelf at the back.
+  break
+  case 2
+    say If you are going into the desert, tell me what is left. Quietly.
+  break
+  case 3
+    say The books here are all very new. They'd like to meet an old one.
+  break
+done
+~
+#5413
+Chess players' small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say Your move. It's been your move for a while.
+  break
+  case 2
+    emote reaches for a knight, and thinks better of it.
+  break
+  case 3
+    say At the Lion Gate we used to play for figs.
+  break
+done
+~
+#5414
+Prophet's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say THE END IS NEAR! It is. I think. It was the last time.
+  break
+  case 2
+    say REPENT! Or have a fig. I don't know any more.
+  break
+  case 3
+    emote looks at the bright white lamps on the palace, and goes quiet.
+  break
+done
+~
+#5415
+Brother John's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Thank you, New Thalos! This one's our last song!
+  break
+  case 2
+    emote sings, and a moment later his mouth moves.
+  break
+  case 3
+    say One more? All right! ONE more!
+  break
+done
+~
+#5416
+Old mage's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    emote pours five drinks with nobody's hands.
+  break
+  case 2
+    say What'll it be? It'll be the same as last night. It's all right.
+  break
+  case 3
+    say I knew a spell, once, for putting things out.
+  break
+done
+~
+#5417
+Tailor's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Those boots. Who did that to you?
+  break
+  case 2
+    emote measures you from across the room, and sighs.
+  break
+  case 3
+    say In this light it will never fade. Nothing does.
+  break
+done
+~
+#5418
+Vera's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Are you eating? You aren't eating. Look at you.
+  break
+  case 2
+    say Take a fig. Go on. They'll be just as good tomorrow.
+  break
+  case 3
+    emote puts six plates in a row, and takes four of them away.
+  break
+done
+~
+#5419
+Butcher's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    emote throws his cleaver up in the air. Everybody steps back.
+  break
+  case 2
+    shout NEXT!
+  break
+  case 3
+    say Still fresh! Look! It's looking at you!
+  break
+done
+~
+#5420
+Dockworker's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say Mind your back.
+  break
+  case 2
+    emote carries a crate past you, and then carries it back again.
+  break
+  case 3
+    say In goes out, out goes in. Don't ask me.
+  break
+done
+~
+#5421
+Kid's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say Mister! Your bag's open! No? It is now.
+  break
+  case 2
+    emote counts coins into nine heaps, and looks at two of them.
+  break
+  case 3
+    say We've got a way in that the guards don't know. Not telling.
+  break
+done
+~
+#5422
+Priest's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Has anybody got a cough? Anybody? A splinter?
+  break
+  case 2
+    emote looks at his list of prayers, and adds a dot.
+  break
+  case 3
+    say Nobody has asked me about the ones who stayed behind. Not once.
+  break
+done
+~
+#5423
+Shipwright's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say A boat's for getting away in. They forget that, here.
+  break
+  case 2
+    emote carves a bit off a stick, and it's a smaller boat.
+  break
+  case 3
+    say That river comes past an island. There's a maze on it. Don't.
+  break
+done
+~
+#5424
+Mender of armor's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Thicker. I make them thicker now.
+  break
+  case 2
+    emote knocks on a breastplate, and listens.
+  break
+done
+~
+#5425
+Witch's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    emote stirs seven times to the left, and winks at the pot.
+  break
+  case 2
+    say I sold a man a potion for getting over it. He brought it back.
+  break
+done
+~
+#5426
+Braheem's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Don't look at me like that. Not you. The wall.
+  break
+  case 2
+    say I asked for a dozen lamps from the High Tower. They sent a LETTER.
+  break
+  case 3
+    emote puts an ear to the bricks. 'It says that it's tired,' he says.
+  break
+done
+~
+#5427
+Patch's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    say Shut the door. It's bright out there.
+  break
+  case 2
+    say I lost it to a parrot. The eye, I mean.
+  break
+  case 3
+    emote wipes the old counter, very carefully, around the burn marks.
+  break
+done
+~
+#5428
+Leather dude's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    emote creaks.
+  break
+  case 2
+    say It's you. It's SO you. I can hardly see the cow.
+  break
+done
+~
+#5429
+Mayor's small talk~
+0 b 3
+~
+switch %random.3%
+  case 1
+    emote thumps his foot on a form. APPROVED.
+  break
+  case 2
+    emote eats a form. DENIED.
+  break
+  case 3
+    emote looks at the empty hook on the wall, and his ears go down.
+  break
+done
+~
+#5430
+Merchant's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    say I'll buy your old coins. Two new ones for each. Three!
+  break
+  case 2
+    say I sold a red gentleman a purse. He filled it here. Never haggled.
+  break
+  case 3
+    emote shakes the sand out of his sleeve, and the sweepers glare.
+  break
+done
+~
+#5431
+Party's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Has anyone seen our healer?
+  break
+  case 2
+    say We need one more. Then we're off. Any day now.
+  break
+done
+~
+#5432
+Druid's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say It isn't kind. You've got to let them drop.
+  break
+  case 2
+    emote picks a leaf out of his hair, and it's a new one.
+  break
+done
+~
+#5433
+Shopkeeper's small talk~
+0 b 3
+~
+switch %random.2%
+  case 1
+    say Going somewhere? Why?
+  break
+  case 2
+    emote checks the straps of a big backpack, under the counter.
+  break
+done
+~
 $~
