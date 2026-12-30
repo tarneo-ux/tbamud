@@ -5,7 +5,7 @@ A large iron pick has been dropped here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 4 3 6 14
-10 200 0 1 0
+10 200 0 9 0
 E
 large iron pick~
    This large pick looks incredibly strong and heavy.  Small gashes and
@@ -18,7 +18,7 @@ A glistening black axe is lying here.~
 ~
 5 agj 0 0 0 an 0 0 0 0 0 0 0
 3 2 6 3
-5 100 0 5 0
+5 100 0 13 0
 E
 blackened axe black glistening~
    This incredibly sharp axe looks to be made of some normal metal which has
@@ -56,7 +56,7 @@ phosphorescent mushroom fungi fungus~
 ~
 1 0 0 0 0 ao 0 0 0 0 0 0 0
 0 0 -1 0
-3 5 0 1 0
+3 5 0 9 0
 E
 phosphorescent mushroom fungi fungus~
    Smooth and fragile to the touch, this tiny domed mushroom glows faintly all
@@ -156,7 +156,7 @@ A Goethite shackle lies here.~
 ~
 11 ag 0 0 0 am 0 0 0 0 0 0 0
 0 0 0 0
-7 400 0 1 0
+7 400 0 9 0
 T 2710
 E
 goethite shackle~
@@ -194,7 +194,7 @@ A dark visored helmet is lying here.~
 ~
 9 gj 0 0 0 ae 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 13 0
 E
 dark visored helmet~
    This dark helmet glimmers various shades of blue and green when turned in
@@ -208,7 +208,7 @@ An irridescent breastplate is lying here.~
 ~
 9 gj 0 0 0 ad 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 13 0
 E
 irridescent breastplate plate~
    This breastplate is a deep inky black that shimmers irridescent green and
@@ -222,7 +222,7 @@ A pair of ink-black boots stand here.~
 ~
 9 gj 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-6 200 0 5 0
+6 200 0 13 0
 E
 ink black boots ink-black~
    These thigh-high boots are plated and jointed at the knee, allowing for
@@ -236,7 +236,7 @@ A leathery pouch is lying here.~
 ~
 17 0 0 0 0 ao 0 0 0 0 0 0 0
 10 10 0 0
-15 50 0 1 0
+15 50 0 9 0
 E
 leathery water pouch~
    Apparently made for holding water, this tan-colored leather has been

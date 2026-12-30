@@ -6698,7 +6698,7 @@ B) Timer       : @c0@n                        @RHELP OEDIT-TIMER@n
 C) Values      : @c0 0 0 0@n                  @RHELP OEDIT-VALUES@n
 D) Applies menu                           @RHELP OEDIT-APPLIES@n
 E) Extra descriptions menu                @RHELP OEDIT-EXTRA@n
-M) Min Level   : @c0@n                        @RHELP OEDIT-MIN-LEVEL@n
+M) Item Level  : @c0 (a player needs level 0)@n @RHELP OEDIT-ITEM-LEVEL@n
 P) Perm Affects: @cNOBITS@n                   @RHELP OEDIT-PERM-AFFECTS@n
 S) Script    : @cNot Set.@n                   @RHELP SCRIPT-MENU@n
 W) Copy object
@@ -6708,11 +6708,14 @@ Enter choice :
 
 See also: LIMITS, WEAPONS
 #51
-OEDIT-MIN-LEVEL MIN-LEVEL MINIMUM-LEVEL 
+OEDIT-ITEM-LEVEL OEDIT-MIN-LEVEL ITEM-LEVEL MIN-LEVEL MINIMUM-LEVEL
 
-M) Min Level   : @c0@n
-   The level the player has to be before they can use the object. Should always
-be used.
+M) Item Level  : @c0 (a player needs level 0)@n
+   How strong the object is: the level of the monster that carries it. If several
+monsters carry it, use the lowest. On the floor or in a container, use the middle
+monster level of the zone. A player can wear, wield or hold the object from 8
+levels below its item level, so an item level of 20 needs level 12, and 9 or lower
+needs nothing. Should always be used.
 
 #51
 OEDIT-S-DESCRIPTION 
@@ -6926,7 +6929,7 @@ will not be able to take it. By giving it a large weight this causes the code
 to say it is too heavy for you instead of "You can't take that". Good for 
 statues, and funny when you see players dropping all their stuff and stripping
 naked to get the things. Objects without take flags do not require a weight, 
-cost, cost/day, applies, min level, and perm affects.
+cost, cost/day, applies, item level, and perm affects.
    Note that the TAKE bit controls whether or not an item can be picked up 
 using the get or take command, whereas the HOLD bit controls if the object 
 can be worn using the hold command. The wear flags determine how you can 

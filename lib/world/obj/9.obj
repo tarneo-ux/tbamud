@@ -18,7 +18,7 @@ A dark minotaur shield has been left here.~
 ~
 9 dgh 0 0 0 aj 0 0 0 0 0 0 0
 10 0 0 0
-12 500 135 0
+12 500 135 7 0
 E
 shield minotaur~
    It is a strong, sturdy shield.  People say that it keeps out poisonous
@@ -47,7 +47,7 @@ A pair of gauntlets made from troll skin lie on the ground.~
 ~
 9 g 0 0 0 ah 0 0 0 0 0 0 0
 5 0 0 0
-8 200 135 0
+8 200 135 25 0
 E
 gauntlets troll~
    They are made from the skin of a troll, and it is still growing.  You have
@@ -60,7 +60,7 @@ A shining ring of platinum lies here.  It has a tiny inscription.~
 ~
 1 ag 0 0 0 abo 0 0 0 0 0 0 0
 0 0 -1 0
-1 200 550 0
+1 200 550 5 0
 E
 ring platinum inscription~
    The inscription on the ring reads: Cursed be the gods that supply coins to
@@ -78,7 +78,7 @@ A flail has been carelessly left here.~
 ~
 5 fgh 0 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
-8 500 350 0
+8 500 350 12 0
 E
 flail~
    It is a wooden stick, a chain and an iron ball.  'PROPERTY OF HOB',
@@ -106,7 +106,7 @@ A heavy spear has been tossed on the ground here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 11
-8 450 200 0
+8 450 200 12 0
 E
 spear heavy~
    It is a good, heavy spear with an iron point.  The shaft has been bent and
@@ -121,7 +121,7 @@ There is a warrior's trident here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 0 1 8 11
-8 350 200 0
+8 350 200 5 0
 E
 trident~
    This is a common trident, the kind that gladiators and mermen use.  It has
@@ -135,7 +135,7 @@ A pair of boots sit here in a puddle of water.~
 ~
 22 deq 0 0 0 ag 0 0 0 0 0 0 0
 0 0 0 0
-1 500 185 0
+1 500 185 5 0
 E
 boots boat~
    The boots are made from some strange, light hide, and they float in a

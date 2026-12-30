@@ -277,7 +277,7 @@ A beautiful claymore with an engraved hilt lies here.~
 ~
 5 agikmno 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-10 1000 0 0 0
+10 1000 0 44 0
 E
 hilt claymore sword engravings~
    The hilt is engraved with one word, a name ;it is the name "MacLeod".
@@ -710,7 +710,7 @@ A huge black club with metal bands lies here.~
 ~
 5 hjl 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 6
-20 1000 0 0 0
+20 1000 0 33 0
 #28774
 collar iron toadstool~
 Toadstool's iron collar~

@@ -5,7 +5,7 @@ A vest made of iron rings lies heaped on the floor.~
 ~
 9 ag 0 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
-50 800 40 0
+50 800 40 25 0
 E
 vest ringmail~
    It's a vest of iron rings, and it's light enough to run in.  Somebody had.
@@ -19,7 +19,7 @@ An iron helm has been left on the ground.~
 ~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 7 0 0 0
-10 500 80 0
+10 500 80 12 0
 E
 helm iron~
    It has a dent on top.  It came from above, like everything else that
@@ -34,7 +34,7 @@ A pair of iron gauntlets rests heavily on the ground.~
 ~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 7 0 0 0
-10 220 90 0
+10 220 90 12 0
 E
 gauntlets iron~
    They're heavy, and good, and there's a tag on them from the mender.
@@ -51,7 +51,7 @@ A set of iron sleeves lies on the ground.~
 ~
 9 0 0 0 0 ai 0 0 0 0 0 0 0
 7 0 0 0
-10 245 50 0
+10 245 50 12 0
 E
 sleeves iron~
    They're iron, and they've been polished on the inside by somebody's
@@ -68,7 +68,7 @@ A pair of iron boots has been left here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
 4 0 0 0
-6 800 200 0
+6 800 200 12 0
 E
 boots iron~
    They're too heavy to run in.  That's why they're here.
@@ -84,7 +84,7 @@ A set of iron greaves lies here, unattended.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
 7 0 0 0
-10 540 21 0
+10 540 21 12 0
 E
 greaves iron~
    They're iron plates for your legs.  The left one has been signed by a
@@ -101,7 +101,7 @@ A small iron girth lies at your feet.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
 4 0 0 0
-6 420 60 0
+6 420 60 12 0
 E
 girth iron~
    It's a small iron girth, for a small, round person.  The mayor had it made
@@ -114,7 +114,7 @@ A battered iron breast plate lies here.~
 ~
 9 0 0 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
-50 800 15 0
+50 800 15 12 0
 E
 plate breast iron~
    There's a hole in it, right through, with edges like wax.  It's Abdul's
@@ -129,7 +129,7 @@ A small, but sturdy, iron shield has been left here.~
 ~
 9 gh 0 0 0 aj 0 0 0 0 0 0 0
 5 0 0 0
-5 500 1000 0
+5 500 1000 25 0
 E
 shield iron~
    It's small, but it doesn't budge.  A lion has been painted on it, and it's
@@ -237,7 +237,7 @@ A demon-faced talisman glares at you angrily.~
 ~
 9 agh 0 0 0 ac 0 0 0 0 0 0 0
 5 0 0 0
-11 250 15 0
+11 250 15 11 0
 E
 talisman demon~
    It's a demon's face, and it glares.  If you turn it upside down it's an
@@ -280,7 +280,7 @@ A nice two-handed sword hangs on a hook in the wall.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 3
-22 550 80 0
+22 550 80 25 0
 E
 sword two-handed~
    It's a long, plain sword, with chalk on the grip.  The golem has been
@@ -297,7 +297,7 @@ A black silk robe lies heaped in one corner.~
 ~
 9 0 0 0 0 ak 0 0 0 0 0 0 0
 1 0 0 0
-6 130 50 0
+6 130 50 11 0
 E
 robe black silk~
    It's the robe of a priest, and it's very fine.  The sleeves have been tied
@@ -310,7 +310,7 @@ A beautiful dark green cloak has been dropped here by someone.~
 ~
 9 ag 0 0 0 ac 0 0 0 0 0 0 0
 0 0 0 0
-12 450 40 0
+12 450 40 25 0
 E
 cloak green~
    It's a deep green, like a forest at night.  There's a leaf sewn into the
@@ -397,7 +397,7 @@ A pale blue stone sits here.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 550 60 0
+10 550 60 12 0
 E
 stone pale blue~
    This stone is pale blue, like a morning.  It was one of the fifteen in the
@@ -413,7 +413,7 @@ A pretty scarlet and blue stone has been dropped here.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 550 60 0
+10 550 60 12 0
 E
 stone scarlet blue~
    This stone is scarlet and blue.  The two colors don't mix, and they don't
@@ -430,7 +430,7 @@ A small incandescent blue stone lies here.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 550 60 0
+10 550 60 12 0
 E
 stone blue incandescent~
    This stone is so blue that it hums.  It was one of the fifteen in the dome
@@ -446,7 +446,7 @@ Someone has left a deep red stone here.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 550 60 0
+10 550 60 12 0
 E
 stone red deep~
    This stone is a deep, dark red.  It was one of the fifteen in the dome of
@@ -462,7 +462,7 @@ A tiny pink stone lies at your feet.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 550 60 0
+10 550 60 12 0
 E
 stone pink~
    This stone is pink, and as small as a tooth.  It was one of the fifteen in
@@ -478,7 +478,7 @@ A lovely, pearly white stone has been carelessly left here.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 870 60 0
+10 870 60 12 0
 E
 stone pearly white~
    This stone is white, like a pearl.  It was one of the fifteen in the dome
@@ -494,7 +494,7 @@ A beautiful pale lavender stone lies here.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 530 60 0
+10 530 60 12 0
 E
 stone lavender pale~
    This stone is a pale lavender.  It was one of the fifteen in the dome of
@@ -510,7 +510,7 @@ A stunning lavender and green stone rests on the ground.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 470 60 0
+10 470 60 12 0
 E
 stone lavender green~
    This stone is lavender on one side and green on the other.  It was one of
@@ -526,7 +526,7 @@ A stone is here, sort of a dusty rose color and very pretty.~
 ~
 8 dg 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 980 60 0
+10 980 60 12 0
 E
 stone rose dusty~
    This stone is a dusty rose.  It was one of the fifteen in the dome of the
@@ -556,7 +556,7 @@ A stunningly vibrant purple stone attracts your attention.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 1000 100 0
+10 1000 100 12 0
 E
 stone purple vibrant~
    This stone is a purple that you can hear.  It was one of the fifteen in
@@ -572,7 +572,7 @@ A bright pink and green stone has been left here.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 660 100 0
+10 660 100 12 0
 E
 stone pink green~
    This stone is pink and green, like a slice of melon.  It was one of the
@@ -588,7 +588,7 @@ A pale green stone lies here collecting dust.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 710 100 0
+10 710 100 12 0
 E
 stone green pale~
    This stone is a pale green.  It was one of the fifteen in the dome of the
@@ -604,7 +604,7 @@ An odd clear stone lies at your feet.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 890 100 0
+10 890 100 12 0
 E
 stone clear~
    This stone is quite clear.  You can see the street through it, and in
@@ -621,7 +621,7 @@ A large iridescent stone has been left here.~
 ~
 8 dgh 0 0 0 ao 0 0 0 0 0 0 0
 0 0 0 0
-10 370 100 0
+10 370 100 12 0
 E
 stone iridescent~
    This stone is every color, one after the other.  It was one of the fifteen

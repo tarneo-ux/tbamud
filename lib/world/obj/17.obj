@@ -19,7 +19,7 @@ A 10 foot long pole is sunk into the ground here.~
 ~
 5 gmn 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 14
-15 75 7 0 0
+15 75 7 33 0
 E
 lance~
    The knight's lance is well made of a sturdy steel.  Its weight is cumbersome,
@@ -32,7 +32,7 @@ A beautiful dragon hilted sword lies here!~
 ~
 5 agkmno 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-20 540 540 0 0
+20 540 540 33 0
 T 1700
 T 1701
 E

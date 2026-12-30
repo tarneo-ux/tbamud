@@ -5,7 +5,7 @@ A ring is here, with yellow and green ornamentation.  It looks very old.~
 ~
 9 dhq 0 0 0 ab 0 0 0 0 0 0 0
 0 0 0 0
-1 50 20 0
+1 50 20 7 0
 E
 ring yellow green~
    It is heavy for its size, and rather loose.  'HARROW MINE, 25 YEARS OF
@@ -59,7 +59,7 @@ A metal helmet is here.~
 ~
 9 g 0 0 0 ae 0 0 0 0 0 0 0
 -5 0 0 0
-4 300 100 0
+4 300 100 12 0
 E
 helmet metal~
    It feels like magic, and it also feels like a mistake.  There are a great
@@ -88,7 +88,7 @@ A beautifully crafted dirk is lying here.~
 ~
 5 np 0 0 0 an 0 0 0 0 0 0 0
 1 1 8 11
-2 850 500 0
+2 850 500 8 0
 E
 dirk~
    It is a medium-sized, beautifully made dirk of some gray metal.  The blade

@@ -107,7 +107,7 @@ A crudely fashioned two-handed military sword is lying here.~
 ~
 5 k 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-20 1000 100 0 0
+20 1000 100 33 0
 #10613
 longsword elcardorian military~
 an Elcardorian military longsword~
@@ -191,7 +191,7 @@ A huge axe is lying here stuck one sided into the ground.~
 ~
 5 bgjmno 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 3
-30 267 26 0 0
+30 267 26 37 0
 A
 18 -1
 A
@@ -254,7 +254,7 @@ A coil of barb wire lays here on the ground with a handle on the end.~
 ~
 5 hj 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 2
-1 20 2 0 0
+1 20 2 33 0
 #10628
 cinnamon danish~
 a cinnamon danish~

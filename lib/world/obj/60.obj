@@ -5,7 +5,7 @@ A heavy lumber axe lies here.~
 ~
 5 d 0 0 0 an 0 0 0 0 0 0 0
 3 1 8 3
-12 50 15 0
+12 50 15 5 0
 E
 axe lumber~
    It is a heavy axe of the kind lumberjacks use to chop down trees.
@@ -19,7 +19,7 @@ A checkered shirt lies here.~
 ~
 9 d 0 0 0 ad 0 0 0 0 0 0 0
 1 0 0 0
-2 20 8 0
+2 20 8 5 0
 E
 shirt checkered~
    It is an extra large, checkered shirt made from heavy cloth.
@@ -31,7 +31,7 @@ A pair of worn leather boots lies here.~
 ~
 9 d 0 0 0 ag 0 0 0 0 0 0 0
 2 0 0 0
-4 60 10 0
+4 60 10 5 0
 E
 boots~
    They are fashioned from rough leather that has been oiled frequently to make
@@ -188,7 +188,7 @@ A limb has fallen here.~
 ~
 5 g 0 0 0 an 0 0 0 0 0 0 0
 0 1 6 7
-16 1 20 0
+16 1 20 1 0
 E
 cudgel oak oaken limb~
    The cudgel looks quite sturdy, and would make a nice weapon.

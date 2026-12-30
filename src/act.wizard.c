@@ -661,8 +661,9 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
   sprintbitarray(GET_OBJ_EXTRA(j), extra_bits, EF_ARRAY_MAX, buf);
   send_to_char(ch, "Extra flags   : %s\r\n", buf);
 
-  send_to_char(ch, "Weight: %d, Value: %d, Cost/day: %d, Timer: %d, Min level: %d\r\n",
-     GET_OBJ_WEIGHT(j), GET_OBJ_COST(j), GET_OBJ_RENT(j), GET_OBJ_TIMER(j), GET_OBJ_LEVEL(j));
+  send_to_char(ch, "Weight: %d, Value: %d, Cost/day: %d, Timer: %d, Item level: %d, Level needed: %d\r\n",
+     GET_OBJ_WEIGHT(j), GET_OBJ_COST(j), GET_OBJ_RENT(j), GET_OBJ_TIMER(j), GET_OBJ_LEVEL(j),
+     GET_OBJ_MIN_LEVEL(j));
 
   send_to_char(ch, "In room: %d (%s), ", GET_ROOM_VNUM(IN_ROOM(j)),
 	IN_ROOM(j) == NOWHERE ? "Nowhere" : world[IN_ROOM(j)].name);
@@ -3866,10 +3867,10 @@ ACMD (do_zcheck)
                           GET_OBJ_COST(obj), MAX_OBJ_COST);
       }
 
-      if (GET_OBJ_LEVEL(obj) > LVL_IMMORT-1 && (found=1))
+      if (GET_OBJ_MIN_LEVEL(obj) > LVL_IMMORT-1 && (found=1))
         len += snprintf(buf + len, sizeof(buf) - len,
-                          "- has min level set to %d (max %d).\r\n",
-                          GET_OBJ_LEVEL(obj), LVL_IMMORT-1);
+                          "- needs level %d to use (max %d).\r\n",
+                          GET_OBJ_MIN_LEVEL(obj), LVL_IMMORT-1);
 
       if (obj->action_description && *obj->action_description &&
           GET_OBJ_TYPE(obj) != ITEM_STAFF &&

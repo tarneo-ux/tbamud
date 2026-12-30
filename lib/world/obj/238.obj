@@ -61,7 +61,7 @@ A emerald covered bow lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 3 4 6 12
-14 1000 0 0 0
+14 1000 0 35 0
 A
 2 -1
 A
@@ -125,7 +125,7 @@ A large sword made from the nose of a swordfish lies here.~
 ~
 5 0 0 0 0 an 0 0 0 0 0 0 0
 1 8 6 11
-20 1000 0 0 0
+20 1000 0 50 0
 A
 14 -20
 A
@@ -367,7 +367,7 @@ A dragon claw is lying here.~
 ~
 5 n 0 0 0 an 0 0 0 0 0 0 0
 0 8 6 8
-20 1000 0 0 0
+20 1000 0 50 0
 #23899
 head~
 a crystal dragon's head~

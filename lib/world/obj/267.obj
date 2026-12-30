@@ -282,7 +282,7 @@ The Blade of Terror has been thrown to the ground.~
 ~
 5 aejl 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
-15 1000 0 0 0
+15 1000 0 43 0
 E
 blade pitch black terror~
    The blade is made from the same kind of stone the outer area of the
@@ -373,7 +373,7 @@ A cat o' nine tails is on the ground here.~
 ~
 5 bdghijkn 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 2
-20 920 0 20 0
+20 920 0 28 0
 A
 19 1
 #26726
@@ -455,7 +455,7 @@ A glowing red potion bubbles in a canister on the ground.~
 ~
 10 0 0 0 0 ao 0 0 0 0 0 0 0
 15 2 17 33
-3 1000 0 30 0
+3 1000 0 38 0
 E
 potion red glowing~
    It looks rather strange.  Somehow you get the feeling it might not be a good
@@ -504,7 +504,7 @@ A green cloak of wisdom is in a heap on the ground.~
 ~
 9 aghjl 0 0 0 ac 0 0 0 0 0 0 0
 3 0 0 0
-3 1000 0 30 0
+3 1000 0 38 0
 E
 cloak wisdom~
    It's of a silvery metal, and practically eminates magic.
