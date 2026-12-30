@@ -1,64 +1,84 @@
 #15000
 The King's Road~
-   You stand at the beginning of the actual King's Road.  The road is wide
-enough for several horses to ride along side by side with room to spare.
-The stones which make up the road have been put into place with such skill
-that the road seems to be perfectly smooth and perfectly straight.
-   You spot a small trail leading to the south through the undergrowth which
-surrounds the road at this point.
-A traveller passes by and waves cheerfully at you.
+   The King's Road begins here, wide enough for four horses side by side, and
+so straight that you could rule a line with it.  It isn't usually this busy.
+There's a man with a cello on his back, and there's a cart of paper lanterns.
+The road runs east to the castle, and west it thins out into a lane.  A small
+trail leads south, through the bushes, and nobody's looking at it.
 ~
 150 4 0 0 0 1
 D1
-The King's Road continues in a straight line to the east towards a grand
-castle.
+The King's Road goes straight on to the east, towards a grand castle.
 ~
 ~
 0 -1 15001
 D2
-A small overgrown trail leads through the undergrowth to the south.
+A small overgrown trail goes south, into the undergrowth.  Somebody's been
+down it with a horse.
 ~
 ~
 0 -1 15061
 D3
-The King's Road thins out a bit into a lane just to the west.
+The road thins out into a lane, just to the west.
 ~
 ~
 0 -1 3502
 E
-traveller~
-   The traveller smiles cheerfully and calls 'hello' when you greet him, but
-continues on his way.  The traveller is in excellent condition.
+traveller traveler man cello~
+   He smiles, and he calls 'Hello!'  and he keeps on walking.  'It's Friday,
+this Friday!'  he says.  'There's DANCING!' The cello looks as if it's
+carrying him.
+~
+E
+trail bushes south~
+   A horse has gone in there, slowly, and it's come out again, slowly.  It's
+gone once a month, by the look of it.
+~
+E
+cart lanterns lantern~
+   They're paper, and they've each got a candle end in them.  They'll be
+burned out by midnight.  That's when you know to go home.
 ~
 S
 #15001
 The King's Road~
-   You stand in the center of the great King's Road.  The road is very well
-built, and goes in a straight line due east-west.
+   You're in the middle of the King's Road.  Wagons rattle past you to the
+east, with flags, and chairs, and a very large fish.  There's one line of
+footprints that goes west, and they've been made by somebody in a hurry.  The
+road goes on in both directions, and it doesn't bend for anybody.
 ~
 150 0 0 0 0 1
 D1
-The King's Road continues in a straight line to the east.
+The road goes east, and gets a bit more excited.
 ~
 ~
 0 -1 15002
 D3
-You see that the King's Road continues westwards towards a large city.
+The road goes west, towards the lane and the town.
 ~
 ~
 0 -1 15000
+E
+footprints footprint prints line~
+   They came from the castle.  He'd walked in with something heavy, and out
+without it.  There's a gray thread on a thistle.
+~
+E
+fish wagons wagon chairs flags~
+   It's a lobster.  It's looking at you.  It's got no idea about Friday.
+~
 S
 #15002
 The King's Road~
-   You stand on the King's Road, which leads east and west.  The
-skill of the builders is apparent, since it is impossible to notice
-any turn or irregularity in the road.
-   A wide dirt road joins it from the south here, rutted by wagons and horses.
-A red steel shield on a post beside it marks the land of Baron Westlawn.
+   You stand on the King's Road, which leads east and west.  The people who
+built it were so proud of how straight it is that they've left a string along
+the edge.  A wide dirt road joins it from the south here, rutted by wagons
+and horses.  A red steel shield on a post beside it marks the land of Baron
+Westlawn.
 ~
 150 0 0 0 0 1
 D1
-You see a castle in the far east.
+There's a castle, in the far east, with all its flags up.
 ~
 ~
 0 -1 15003
@@ -68,28 +88,32 @@ The dirt road runs south to a wooden barrier with guards in red steel.
 ~
 0 -1 30900
 D3
-The King's Road continues in a straight line to the west.
+The King's Road goes straight on to the west.
 ~
 ~
 0 -1 15001
 E
 shield post~
-   Painted under the shield:  Westlawn's soldiers are a match for heroes of
-level 33 to 35.  His field hands and villagers are levels 25 to 29.
+   Painted under the shield: Westlawn's soldiers are a match for heroes of
+level 33 to 35. His field hands and villagers are levels 25 to 29.
+~
+E
+string edge~
+   It goes all the way to the castle.  There's a card tied to it.  'PLEASE
+DON'T LEAN ON THE STRING.'
 ~
 S
 #15003
 On The King's Road Outside A Castle~
-   You are standing on the King's Road.  Before you is a large
-Castle, evidently built not so much for strength as for beauty.
-It is not totally without defenses, though, for it is surrounded
-by a deep moat, and its windows are just narrow slits for archers
-to shoot through.  To the north there is a drawbridge across the
-moat.  The road goes on to the east, past a silver signpost.
+   The castle stands in front of you, and it was built by people who'd rather
+have had it pretty.  It's got a deep moat, though, and narrow windows, for
+arrows.  Today there are paper lanterns in them.  A drawbridge crosses the
+moat to the north.  The road goes on to the east, past a silver signpost, and
+back to the west.
 ~
 150 0 0 0 0 1
 D0
-You see the drawbridge.
+The drawbridge.  Somebody's tied a bow on each of the chains.
 ~
 ~
 0 -1 15004
@@ -99,1099 +123,1478 @@ The King's Road goes on east to a wooden gate.
 ~
 0 -1 30800
 D3
-The King's Road continues in a straight line to the west.
+The King's Road goes straight on to the west.
 ~
 ~
 0 -1 15002
 E
 sign post signpost silver~
-   Baron Cailveh's tower lies to the east.  His knights and family are a match
-for heroes of level 35 to 37.  The people of his town are levels 25 to 32.
+   Baron Cailveh's tower lies to the east.  His knights and family are a
+match for heroes of level 35 to 37. The people of his town are levels 25 to
+32.
+~
+E
+castle windows window lanterns notice~
+   There's a notice under one of them.  'DANCING ON FRIDAY, AS USUAL.
+Everyone's welcome.  After the last dance, the King will give his answer.'
+Somebody's added, 'SAY YES!' and somebody else has added, 'Shhh.'
 ~
 S
 #15004
 On The Drawbridge~
-   You have arrived at the drawbridge leading into the Castle.  Before
-you is a huge, double-doored gate.  It seems very strong.  You see some
-whirls in the moat.
+   You're on the drawbridge, and it booms a little under your boots.  A huge
+gate with double doors stands to the north, and it's got a wreath on it, of
+real flowers.  Something's making whirls in the moat.  The King's Road is to
+the south.
 ~
 150 4 0 0 0 1
 D0
-The gate has huge, but intricately carved hinges.  As the Castle itself,
-it seems designed not only for strength, but also for beauty.
+The gate's huge, and it's strong, and it's got daisies on it.
 ~
 gate door~
 1 -1 15007
 D2
-You see the King's Road.
+The King's Road, and all the people on it.
 ~
 ~
 0 -1 15003
 E
 whirls whirl moat~
-   You can't see much, but it seems that something beneath the surface is
-creating them.
+   You can't see much.  Something's under there, and it's going around and
+around.  There's a sign on the rail.  'HE'S PRACTICING. DON'T LAUGH.'
+~
+E
+wreath flowers flower daisies~
+   They were fresh this morning, and they've begun to go at the edges.
+There's a girl who changes them every day.  She'd been offered some that
+don't, and she'd said, 'What would I DO, then?'
 ~
 S
 #15005
 The Kitchen~
-   You are in the Kitchen.  Lots of helpers hurry to do the Chief Cook's
-bidding, and there is a wonderful smell that makes you feel very hungry.
-All around the room, there are shelves with different kinds of cooking
-gear stacked on them.  There is an exit to the north, and one to the east;
-both leading to small passages.
+   You've walked into the castle's kitchen, and it's hot, and it's loud, and
+it smells so good that you've got to hold on to something.  Everybody's
+running.  There are shelves on all sides, with pots on them.  There are only
+a few days to Friday, and four hundred pies to go.  The ways out are to the
+north and to the east, down two small passages.
 ~
 150 8 0 0 0 0
 D0
-You see a small, dimly lit passage.
+A small, dim passage, with flour on the floor.
 ~
 ~
 0 -1 15010
 D1
-You see a small, dimly lit passage.
+A small, dim passage, with a tray lying in it.
 ~
 ~
 0 -1 15006
+E
+shelves shelf pots pot gear~
+   There's a slate between the pots.  'WILL HE SAY YES?' it says.  'Chef:
+YES. Cook: YES. Other cook: YES. James: I couldn't possibly comment.  (YES.)
+Cat: NO.' They've all bet a pie on it.  The cat's bet a mouse.
+~
+E
+pies pie~
+   They're apple.  The crust says 'ONE EACH', and they've had to say it
+again, to the Guard.
+~
+E
+cat mouse~
+   She's under the table.  She's had nine lives, and this is the eighth, and
+she's never thought that nine was too few.
+~
 S
 #15006
 A Small Passage~
-   You are standing in a small passage, that is clearly intended mostly
-for the servants of the Castle.  It is only dimly lit and quite narrow.
-The passage leads west, and to the east there is a small door.
+   This passage is for the servants, and it's narrow, and it's dim, and two
+people with trays can't pass without one of them learning to dance.  The
+kitchen's to the west.  There's a small door to the east.
 ~
 150 8 0 0 0 0
 D1
-The door is small and uninteresting.
+A small door, with a round window in it, and jam on the window.
 ~
 door small~
 1 -1 15007
 D3
-You hear clanging of pots, and smell cooking meat.
+The kitchen.  It's shouting.
 ~
 ~
 0 -1 15005
+E
+wall marks tray trays~
+   There are pencil lines on the wall, with names.  They're how tall all the
+kitchen boys were, each year.  The top one says 'CHEF, aged 14'. It's about
+up to your elbow.
+~
 S
 #15007
 The Entrance Hall~
-   You are standing in the impressive Entrance Hall of the Castle.
-To the north is an exit into the Great Hall.  There is also an exit
-east, and a small door to the west.
+   This is the entrance hall, and it's grand, and there's a ladder in the
+middle of it with nobody on it.  The Great Hall's to the north, and the guard
+room's to the east.  A small door to the west has a smell of pies coming
+under it.  The gate's to the south, and there's a table beside it with a
+guest book.
 ~
 150 8 0 0 0 0
 D0
-You see the King's Great Hall.
+The Great Hall.  It goes up, and up.
 ~
 ~
 0 -1 15012
 D1
-There seems to be a small guard room to the east.
+The guard room.  You can hear dice.
 ~
 ~
 0 -1 15008
 D2
-To the south, there is a gate, that leads to the Drawbridge.
+The great gate.  The drawbridge is on the other side.
 ~
 gate~
 1 -1 15004
 D3
-The door is small and uninteresting.
+A small door, for people with trays.
 ~
 door small~
 1 -1 15006
+E
+book guest table~
+   'A man in a gray coat', says the last page.  'Purpose of visit: DELIVERY.
+One box, tall.  Length of stay: he'd wanted to wait for an answer, and he was
+told that it's on Friday.  He asked, which Friday?'
+~
+E
+ladder~
+   'BACK IN TEN MINUTES', says the card on it.  There's a string of paper
+stars hanging from the top, and it's got about as far as the door.
+~
 S
 #15008
 The Guard Room~
-   You are in a small room, evidently meant for guards currently
-not on duty.  There is only one exit, back to the entrance hall.
+   It's a small room, for guards who aren't being guards just now.  There's a
+table, for dice, and there's a kettle, and there's a sheet of paper on the
+wall that they've all signed.  The only way out is west, to the entrance
+hall.
 ~
 150 8 0 0 0 0
 D3
-You see the Castle Entrance.
+The entrance hall.
 ~
 ~
 0 -1 15007
+E
+paper sheet wall~
+   'TO THE KING', it says.  'We'd like you to live for ever, please.  SIGNED,
+the Royal Guard.'  Everyone's signed it.  Peter's signed it twice.  At the
+bottom there's a different hand.  'Thank you.  I'm touched.  Who'd do the
+washing up?  W.'
+~
+E
+dice table kettle~
+   They play for buttons.  Jerry's got forty.  Michael's holding up his
+trousers.
+~
 S
 #15009
 Under The Tower~
-   You are below one the three mighty towers of the Castle.  There are
-no guards here, and you sense that this part of the Castle is largely
-unused.  There are stairs going up to the tower, and there is also an
-exit to the north.
+   You're below one of the castle's three towers, and it's quiet, and
+nobody's dusted.  That's because the Astrologer lives at the top, and he says
+that he's following the dust.  Some stairs lead up into the tower.  The
+passage is to the north.
 ~
 150 12 0 0 0 0
 D0
-You see a small, dimly lit passage.
+A passage, a bit cleaner than this.
 ~
 ~
 0 -1 15014
 D4
-The stairs are old, but in good repair. They lead up into the tower.
+The stairs go up into the south-east tower.
 ~
 ~
 0 -1 15034
 E
-stairs~
-   The stairs are old, but in good repair.  They lead up into the tower.
+stairs stair~
+   They're old, but they're good ones.  There's a jug of milk on the third
+stair, and a note.  'I'm NOT walking up.  James.'
+~
+E
+dust floor~
+   There's a drawing in it, and it's all dots.  He's put a ring around one of
+them, and a question mark, and then he's sneezed.
 ~
 S
 #15010
 The Small Passage~
-   You are standing in a small passage, that is clearly intended
-mainly for the servants of the Castle.  The passage leads north
-and south.
+   This is a small passage for the servants, and the best thing about it is
+the gossip.  It runs north and south, and there's a bench in it, where
+nobody's got the time to sit.
 ~
 150 8 0 0 0 0
 D0
-You see a small, dimly lit passage.
+The passage goes on to the north.
 ~
 ~
 0 -1 15015
 D2
-You hear the clanging of pots, and smell cooking meat.
+The kitchen, in a cloud of steam.
 ~
 ~
 0 -1 15005
+E
+bench~
+   It's very worn, for a bench that nobody sits on.  'He missed his lunch
+again', somebody's scratched into it.  'READING LETTERS.'
+~
 S
 #15011
 The Great Hall~
-   You are standing in the south-west end of the Great Hall. It
-is truly vast; the roof is so high above your head, that it seems no
-closer than the clouds outside.  The roof is beautifully painted, by
-someone who must have been a true master.  The hall is very large,
-and could easily seat several hundred people at a banquet.
-~
-150 8 0 0 0 0
-D0
-You see the King's Great Hall.
-~
-~
-0 -1 15016
-D1
-You see the King's Great Hall.
-~
-~
-0 -1 15012
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful evil Wizard Tharoecon.
-~
-S
-#15012
-The Great Hall~
-   You are standing in the southern end of the Great Hall.  It
-is truly vast; the roof is so high above your head, that it seems no
-closer than the clouds outside.  The roof is beautifully painted, by
-someone who must have been a true master.  The hall is very large,
-and could easily seat several hundred people at a banquet.  To your
-north, you see King Welmar's great throne, and to the south is the
-Castle Entrance.
-~
-150 8 0 0 0 0
-D0
-You see the part of the Great Hall where the throne is.
-~
-~
-0 -1 15017
-D1
-You see the King's Great Hall.
-~
-~
-0 -1 15013
-D2
-You see the Castle Entrance.
-~
-~
-0 -1 15007
-D3
-You see the King's Great Hall.
-~
-~
-0 -1 15011
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful evil Wizard Tharoecon.
-~
-S
-#15013
-The Great Hall~
-   You are standing in the south-east end of the Great Hall.  It
-is truly vast; the roof is so high above your head, that it seems no
-closer than the clouds outside.  The roof is beautifully painted, by
-someone who must have been a true master.  The hall is very large,
-and could easily seat several hundred people at a banquet.
-~
-150 8 0 0 0 0
-D0
-You see the King's Great Hall.
-~
-~
-0 -1 15018
-D3
-You see the King's Great Hall.
-~
-~
-0 -1 15012
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful, evil Wizard Tharoecon.
-~
-S
-#15014
-A Passage~
-   You are standing in a passage, that leads north and south.  To the south
-it leads towards one of towers.
-~
-150 8 0 0 0 0
-D0
-You see the small passage continue.
-~
-~
-0 -1 15019
-D2
-~
-~
-0 -1 15009
-S
-#15015
-The Passage~
-   You are in a passage, that leads north and south. To the east there
-is an exit to the Great Hall.
-~
-150 8 0 0 0 0
-D0
-You see the passage continue.
-~
-~
-0 -1 15020
-D1
-You see the King's Great Hall.
-~
-~
-0 -1 15016
-D2
-You see the passage continue.
-~
-~
-0 -1 15010
-S
-#15016
-The Great Hall~
-   You are standing in the north-west end of the Great Hall.  It
-is truly vast; the roof is so high above your head, that it seems no
-closer than the clouds outside.  The roof is beautifully painted, by
-someone who must have been a true master.  The hall is very large,
-and could easily seat several hundred people at a banquet.  To your
-east, you see King Welmar's great throne, and to the west there is
-an exit to a passage.
-~
-150 8 0 0 0 0
-D1
-You see the part of the Great Hall where the throne is.
-~
-~
-0 -1 15017
-D2
-You see the King's Great Hall.
-~
-~
-0 -1 15011
-D3
-You see a passage.
-~
-~
-0 -1 15015
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful evil Wizard Tharoecon.
-~
-S
-#15017
-By The Throne In The Great Hall~
-   You are standing by the King's huge ivory throne.  The throne is, to
-an even greater degree than the Hall itself, a masterpiece.  It is
-intricately and beautifully carved, and it seems to be made out of a
-single block of ivory, though you shiver at the thought of meeting
-the animal that died to yield a piece of that size.  The Hall continues
-to the east, west and south.
-~
-150 8 0 0 0 0
-D1
-You see the King's Great Hall.
-~
-~
-0 -1 15018
-D2
-You see the King's Great Hall.
-~
-~
-0 -1 15012
-D3
-You see the King's Great Hall.
-~
-~
-0 -1 15016
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful evil Wizard Tharoecon.
-~
-E
-throne ivory~
-   It is large and very beautiful.  The carvings are mainly of animals and magic
-beasts.
-~
-S
-#15018
-The Great Hall~
-   You are standing in the north-east end of the Great Hall.  It
-is truly vast; the roof is so high above your head, that it seems no
-closer than the clouds outside.  The roof is beautifully painted, by
-someone who must have been a true master.  The hall is very large,
-and could easily seat several hundred people at a banquet.  To your
-west, you see King Welmar's great throne, and to the east there is
-an exit to a small passage.
-~
-150 8 0 0 0 0
-D1
-You see a passage.
-~
-~
-0 -1 15019
-D2
-You see the King's Great Hall.
-~
-~
-0 -1 15013
-D3
-You see the part of the Great Hall where the throne is.
-~
-~
-0 -1 15017
-E
-roof paintings paint~
-   The paintings on the roof depict the great heroes and gods.  One of the gods
-is fairly heavy-bellied and incredibly hairy, with a massive beard.  Also among
-them are the great enemies and wrongdoers, such as the evil Goddess Yochlol and
-the powerful evil Wizard Tharoecon.
-~
-S
-#15019
-The Small Passage~
-   You are standing in a small passage, that leads north and south.
-To the west, there is an exit into the Great Hall.
-~
-150 8 0 0 0 0
-D0
-The passage continues to the north.
-~
-~
-0 -1 15024
-D2
-The passage continues to the south.
-~
-~
-0 -1 15014
-D3
-To the west you see the Great Hall.
-~
-~
-0 -1 15018
-S
-#15020
-The Passage~
-   You are standing in a north-south leading passage.  There is a door
+   You're in the south-west corner of the Great Hall.  The roof's so high
+that there's a bird up there who thinks that it's outside.  It's painted,
+too, from one end to the other.  They've begun to put the tables out for
+Friday, and this one's for the children.  The hall goes on to the north and
 to the east.
 ~
 150 8 0 0 0 0
 D0
-The passage leads to a staircase.
+The hall, with its great painted roof.
+~
+~
+0 -1 15016
+D1
+The hall.  You can see the big doors, and the ladder.
+~
+~
+0 -1 15012
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+In this corner there's a wicked goddess, with too many legs.  Somebody's told
+her, in very small paint, that it's her own fault.
+~
+E
+tables table children chairs~
+   There's a name on every chair, and there's one left over.  It only says,
+'In case.'
+~
+E
+bird~
+   It's a sparrow.  It's built a nest in a painted tree.
+~
+S
+#15012
+The Great Hall~
+   This is the southern end of the Great Hall, and there are four hundred
+chairs in a heap.  The King's throne is right ahead of you, to the north, and
+the entrance hall's to the south.  The hall goes on to the east and to the
+west.  Somebody's sweeping, a long way off.
+~
+150 8 0 0 0 0
+D0
+The great ivory throne, and the man on it, who's looking at you.
+~
+~
+0 -1 15017
+D1
+The hall goes on to the east.  There's a pole there, with ribbons.
+~
+~
+0 -1 15013
+D2
+The entrance hall.
+~
+~
+0 -1 15007
+D3
+The hall goes on to the west.  The tables are quite low, there.
+~
+~
+0 -1 15011
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+Right over the door there's a wicked wizard.  The painter's done him from
+life, and he's caught him sneezing.
+~
+E
+chairs chair heap~
+   They were made for the King's wedding.  There were four hundred then, too.
+Some of them have been mended eleven times, and you can't tell which.
+~
+S
+#15013
+The Great Hall~
+   You're in the south-east corner of the Great Hall.  A tall pole stands
+here, with ribbons on it, in every color, and somebody's got badly tangled up
+and had to be cut out.  The painted roof is far above you.  The hall goes on
+to the north and to the west.
+~
+150 8 0 0 0 0
+D0
+The hall.  There's a passage at that end.
+~
+~
+0 -1 15018
+D3
+The hall, and four hundred chairs.
+~
+~
+0 -1 15012
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+There's a hero in this corner without a face.  'LEFT FREE', it says, 'for
+whoever's next.'
+~
+E
+pole ribbons ribbon~
+   You go around it, and you duck, and you go around it, and at the end it's
+a plait.  Then somebody's got to undo it.  That's the fun of it, says the
+King.  You get to do it again.
+~
+S
+#15014
+A Passage~
+   You're in a passage that leads north and south.  To the south it goes to
+the foot of one of the towers, and there's nobody there.  They've hung some
+paper stars here, too, since they'd made too many.
+~
+150 8 0 0 0 0
+D0
+The passage goes on to the north.
+~
+~
+0 -1 15019
+D2
+The foot of the tower, and a lot of dust.
+~
+~
+0 -1 15009
+E
+stars star paper~
+   One of them's got writing on it.  'I wish that he'd stay.'  It's a child's
+writing.  You look at the next one.  It's the same wish, and it's somebody
+else's.
+~
+S
+#15015
+The Passage~
+   This passage leads north and south.  To the east there's a wide doorway
+into the Great Hall, and you've got to be quick, since the trays don't stop
+for anybody.
+~
+150 8 0 0 0 0
+D0
+The passage goes on to the north.
+~
+~
+0 -1 15020
+D1
+The Great Hall, and a corner of its painted roof.
+~
+~
+0 -1 15016
+D2
+The passage goes south, to the kitchen.
+~
+~
+0 -1 15010
+E
+doorway trays tray~
+   'KEEP LEFT', says one side of the doorway.  'KEEP LEFT', says the other
+side.  It had seemed like such a good idea.
+~
+S
+#15016
+The Great Hall~
+   You're in the north-west corner of the Great Hall.  The King's throne is
+to the east.  There's a passage to the west, and the hall goes on to the
+south.  A long table stands here with nothing on it yet but letters, and
+they're in very neat heaps.
+~
+150 8 0 0 0 0
+D1
+The throne, and the King, and his two large friends.
+~
+~
+0 -1 15017
+D2
+The hall goes on to the south, under the painted roof.
+~
+~
+0 -1 15011
+D3
+A passage, with trays in it.
+~
+~
+0 -1 15015
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+There's a goddess here who's got an apple in her hand, and she's holding it
+out to someone, and he's got his hands behind his back.  He's young, and he
+looks a good deal like the King.
+~
+E
+letters letter heaps heap table~
+   They're from everybody who'd heard.  'PLEASE SAY YES', says the biggest
+heap.  The second one says, 'What did the others say?'  There isn't a third
+heap.  There's only one letter there, and it's from a girl of six.  'Do you
+WANT to?'  it says.  He's put that one in his pocket, and taken it out, and
+put it back.
+~
+S
+#15017
+By The Throne In The Great Hall~
+   You're standing by the King's huge ivory throne.  It's all been cut from
+one piece, and you're glad that you've never met the animal.  There's a small
+table next to it with a cup of tea, and a pen, and a sheet of paper that says
+'NO', and 'YES', and 'NO', and then a drawing of a stag.  The hall goes on to
+the east, to the west and to the south.
+~
+150 8 0 0 0 0
+D1
+The hall goes on to the east.
+~
+~
+0 -1 15018
+D2
+The hall goes on to the south, as far as the big doors.
+~
+~
+0 -1 15012
+D3
+The hall goes on to the west.  There's a table there, with letters.
+~
+~
+0 -1 15016
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+Over the throne, there's only sky.  He'd asked for that.  'So I'll remember
+to look up', he'd said.
+~
+E
+throne ivory carvings~
+   It's covered in animals, and magic beasts, and there's one very small
+mouse, where his left hand goes.  It's nearly worn away.  His father had worn
+it down, and his father's father, and it's his turn.
+~
+E
+paper sheet pen table tea~
+   There's something else on the back.  'Things that I'd miss, if I said no:
+1. All of it.  Things that I'd miss, if I said yes:' He's drawn a line there,
+and he's thought about it for so long that the ink's gone through.
+~
+S
+#15018
+The Great Hall~
+   You're in the north-east corner of the Great Hall.  The throne's to the
+west, and there's a small passage to the east.  The hall goes on to the
+south.  There's a barrel here with a cloth over it, and the cloth's got a
+hand under it, and the hand goes away when you cough.
+~
+150 8 0 0 0 0
+D1
+A small passage.  There's a guard in it.
+~
+~
+0 -1 15019
+D2
+The hall goes on to the south.  There's a pole with ribbons.
+~
+~
+0 -1 15013
+D3
+The great ivory throne.
+~
+~
+0 -1 15017
+E
+roof paintings paint painting~
+   Every hero in the land's up there, and every god, and one of the gods has
+got a big belly and an even bigger beard, and hair on absolutely everything.
+There's a battle in this corner.  If you count, there are more people running
+away than there were to begin with.
+~
+E
+barrel cloth hand~
+   'FOR FRIDAY', it says on it.  'This means YOU, Michael.'
+~
+S
+#15019
+The Small Passage~
+   You're in a small passage that leads north and south.  To the west there's
+a way into the Great Hall.  A draft comes down from the north, and there are
+grunts on it, and somebody shouting, 'And AGAIN!'
+~
+150 8 0 0 0 0
+D0
+The passage goes north, towards the shouting.
+~
+~
+0 -1 15024
+D2
+The passage goes south, towards a tower.
+~
+~
+0 -1 15014
+D3
+The Great Hall.
+~
+~
+0 -1 15018
+E
+wall draft hook hooks~
+   There's a row of hooks here, for swords.  You don't take one into the hall
+on a Friday.  It gets in the way of the dancing.
+~
+S
+#15020
+The Passage~
+   You're in a passage that leads north and south, and there's a door to the
+east.  A bucket stands next to it, and it's full of flowers that didn't make
+it into the hall.
+~
+150 8 0 0 0 0
+D0
+There's a big marble staircase, that way.
 ~
 ~
 0 -1 15025
 D1
-The door is quite small and unobtrusive.
+A plain wooden door.  It's where the servants live.
 ~
 door~
 1 -1 15021
 D2
-The passage continues to the south.
+The passage goes on to the south.
 ~
 ~
 0 -1 15015
+E
+bucket flowers flower~
+   They've wilted, and they've been kept.  'She's going to PRESS them', says
+a label.  'Don't throw out.  It's only what they're like when they're
+finished.'
+~
 S
 #15021
 The Servants' Corridor~
-   You are standing in a corridor, that stretches further to the east.
-There are doors to the north and west.  The corridor itself is mainly
-used by servants, and lacks some of the beauty of the rest of the
-castle.
+   This corridor's for the servants, and there aren't any tapestries, but
+it's the only one that's got a carpet that people have chosen for themselves.
+It goes on to the east.  There's a door to the north, and there's a door to
+the west.
 ~
 150 8 0 0 0 0
 D0
-There is a door there!
+The servants' quarters.  Somebody's snoring in there, very politely.
 ~
 door~
 1 -1 15026
 D1
-The corridor seems to come to its end a bit further east.
+The corridor goes on to the east, and stops.
 ~
 ~
 0 -1 15022
 D3
-The door to the west is made out of wood.
+A wooden door, back to the passage.
 ~
 door wood~
 1 -1 15020
+E
+carpet~
+   They'd each brought a bit from home, and sewn it together.  There's a
+piece of a baby's blanket, and half of a flag, and one square that says
+'WELCO'.
+~
 S
 #15022
 The End Of The Servants' Corridor~
-   The corridor leads only west from here, but there is a door to
-the north.
+   The corridor stops here.  There's a door to the north, with a brass plate,
+and you can see your face in it.  The way back is to the west.
 ~
 150 8 0 0 0 0
 D0
-The door leads to a room intended for the butler.
+A door with a very clean brass plate.
 ~
 door~
 1 15009 15027
 D3
-You see the corridor continue.
+The corridor goes back to the west.
 ~
 ~
 0 -1 15021
+E
+plate brass door~
+   'JAMES', it says.  'Please knock.  Please don't knock LOUDLY.'
+~
 S
 #15023
 The Training Room~
-   This is the Training Room of the men of the Castle guard.  It is
-very large, with weapons standing in racks by all the walls.  Most
-of the weapons seem to be intended for training only, with blunt
-edges and the like, but there are some that might be useful for
-real fighting.  There is a door to the north.
+   This is where the castle's guards train, and it's enormous, and the swords
+stand in racks on all sides.  Most of them are blunt.  There's a dummy in the
+middle, and it's got a gray coat on.  There's a heavy door to the north, and
+there's a way out to the east.
 ~
 150 8 0 0 0 0
 D0
-The door is large and heavy.
+A large, heavy door.  The barracks are behind it.
 ~
 door large heavy~
 1 -1 15028
 D1
-You see a small passage.
+A small passage, and some fresh air.
 ~
 ~
 0 -1 15024
+E
+dummy coat gray~
+   It's stuffed with straw.  'He was very polite', says the label, 'and he'd
+wiped his feet, and we STILL didn't like it.'  There are forty holes in it,
+and one bandage.  Somebody'd felt bad.
+~
+E
+racks rack swords sword weapons weapon~
+   They're blunt ones, for training, and there are some real ones between
+them, and you find out which is which in the usual way.
+~
+E
+chalk board wall~
+   'WALTZ', it says on the wall.  '1: feet.  2: other feet.  3: say sorry.'
+The Training Master teaches that, too.
+~
 S
 #15024
 The Small Passage~
-   You are standing in a small passage leading north and south.  There
-is also an exit to the west, from which grunts, cheers and heavy blows
-can be heard.
+   You're in a small passage that leads north and south.  To the west there's
+a wide doorway, and there are cheers coming out of it, and heavy blows, and
+someone counting, 'One, two, three, one, two, three.'
 ~
 150 8 0 0 0 0
 D0
-The passage leads north to some stairs.
+The passage goes on to a staircase that isn't as pretty as the others.
 ~
 ~
 0 -1 15029
 D2
-You see the passage continuing.
+The passage goes on to the south.
 ~
 ~
 0 -1 15019
 D3
-You see the Training Room.
+The training room.
 ~
 ~
 0 -1 15023
+E
+doorway wall notice~
+   'THE GUARD WILL DANCE WITH ANYONE WHO ASKS', says the notice.  'This is an
+ORDER. Peter.'  He's always the first one that they ask.
+~
 S
 #15025
 The Stair Room~
-   You are standing below a great staircase, that leads up to the
-second floor of the Castle.  The stairs are made of marble, and there
-are pillars carved in the likenesses of trees with little animals
-running up and down the trunks.
+   A great marble staircase goes up from here to the upper floor, and it's so
+lovely that people have been late for things.  The pillars are cut like
+trees, with small animals running up and down them.  The passage is to the
+south.
 ~
 150 8 0 0 0 0
 D2
-You see the passage.
+A passage.  It's a bit of a comedown.
 ~
 ~
 0 -1 15020
 D4
-The stairs lead up to the second floor.
+The staircase goes up, and around, to the second floor.
 ~
 ~
 0 -1 15049
 E
-stairs stair~
-   Made out of marble, and as all the rest of the Castle made primarily for
-beauty and with great skill.
+stairs stair staircase~
+   They're marble, and they've got a dip in the middle of each step, from
+three hundred years of people coming down them on a Friday.
 ~
 E
-pillar pillars tree trees~
-   Very nice.  Squirrels and little birds all over.
+pillar pillars tree trees animals squirrels squirrel birds~
+   There are squirrels, and little birds.  One squirrel's got a real nut.  It
+gets a new one on Mondays, and nobody's ever said who does it.  The King has
+been seen with nuts.
 ~
 S
 #15026
 The Servants' Quarters~
-   You are standing in a large room, that seems to house many of the
-servants.  The room is full of comfortable-looking beds.  There is also
-a large chest, probably containing some of the servants' belongings.
+   Most of the servants sleep here, and the beds look so comfortable that
+you've got to ask them to stop.  There's a quilt on each.  A line of string
+runs down the middle of the room, with small bits of paper pegged to it.  The
+door's to the south.
 ~
 150 8 0 0 0 0
 D2
-The door is made out of wood.
+A wooden door, to the servants' corridor.
 ~
 door wood~
 1 -1 15021
 E
-bed~
-   The beds all look comfortable, despite the fact that this is just the
-servants' place.
+bed beds quilt quilts~
+   They ARE comfortable.  The King had tried one, years ago, and he'd gone
+upstairs, and had all of them changed.  He's still got his old one.
+~
+E
+string paper bits pegs~
+   They're bets.  'He'll say YES. (My pie.)' 'YES. (My Sunday off.)' 'YES.
+(My good spoon.)' There's one at the end that says, 'He'll say no, and I'll
+cry, and he'll be right.'  There isn't a name on it.
 ~
 S
 #15027
 The Butler's Quarters~
-   You see at once that this must be the butler's room, for it lies
-in the servants' wing, and still it is large and comfortable; almost
-luxurious, in fact.  There is a large bed and a drawer in the room.
-The only exit is via the door to the south.
+   This has got to be the butler's room, since it's in the servants' wing,
+and it's got a better carpet than you have.  There's a large bed, and a
+drawer, and four pairs of the same shoes in a row.  The only door's to the
+south.
 ~
 150 8 0 0 0 0
 D2
-You see the corridor.
+The door to the servants' corridor.  There's a coat hook on it, and it's
+polished.
 ~
 door~
 1 15009 15022
 E
 bed~
-   Looks very comfortable indeed.
+   It's very comfortable.  The corners of the sheet are so sharp that there's
+a warning.
+~
+E
+drawer list notebook~
+   There's a notebook in it.  'The King's tea: two sugars.  He says one.  The
+King's knees: worse.  He says better.  The King's box: NOT OPENED. I've
+dusted it.  It's warm, and I didn't care for it.'
+~
+E
+shoes pairs~
+   Three pairs are black, for work.  The fourth pair's got very thin soles,
+and it's worn out at the toes.  So THAT'S who it is.
 ~
 S
 #15028
 The Guards' Barracks~
-   You are standing in a very large room with bunks all over.  It is
-obvious, that this is where the guards off duty spend most of their
-time, drinking and gambling or, probably, mostly sleeping.
+   This is the guards' barracks, and there are bunks all over it, and socks
+all over the bunks.  They're meant to be sleeping, and they're mostly
+talking.  Somebody's written on the wall, in chalk, 'SO THAT:', and there's a
+long list.  The heavy door's to the south.
 ~
 150 8 0 0 0 0
 D2
-The door is large and heavy.
+A large, heavy door.  The training room's behind it.
 ~
 door large heavy~
 1 -1 15023
 E
-bunk bunks~
-   They look a bit hard, but you could sleep in them.
+bunk bunks socks sock~
+   They look a bit hard, and you could sleep on one.  There's a teddy bear in
+the third.  He's got a very small chain mail shirt.
+~
+E
+list chalk wall~
+   There's a gap on the label of the King's box, so they've all tried to fill
+it in.  'So that you need never... Jim: LEAVE US. Brian: get old.  Mick: miss
+a Friday.  Matt: be sad about HER. Anne: worry who's next.  Bertram: die in a
+bed, with all of us standing around, not knowing what to do with our hands.'
+They've stopped there.  Nobody's put anything after that one.
 ~
 S
 #15029
 The Stairs~
-   You are standing by a staircase leading down.  As you look down,
-you notice that for the first time since you entered the castle,
-things are not aesthetically made.  Instead it looks more functional
-and prison-like.
+   There's a staircase here that goes down, and it's the first thing in the
+castle that nobody's tried to make pretty.  Then you see that somebody has
+tried.  There's a jam jar on the top step, with a daisy in it.  The passage
+is to the south.
 ~
 150 8 0 0 0 0
 D2
-You see the small passage.
+The passage goes back to the south.
 ~
 ~
 0 -1 15024
 D5
-The stairs down lead into darkness.
+It's granite, and it's gray, and it goes down into the dim.
 ~
 ~
 0 -1 15055
 E
-stairs stair staircase~
-   They seem to be made of granite, and stretch down into a more dimly lit area
-than where you come from.
+stairs stair staircase steps~
+   They're granite, and they go down to the prison.  There's a dry patch in
+the middle, from one pair of boots.  They go down every evening, at six, with
+a tray.
+~
+E
+daisy jar jam~
+   There's a label.  'FOR E., IF HE'LL HAVE IT.' He sends them back up, with
+a thank you.  He says that he shouldn't.
 ~
 S
 #15030
 At A Bend In The Corridor~
-   You are standing at a place where the corridor bends from east to north.
+   The corridor bends here.  It comes from the east, and it goes to the
+north, and there's a chair in the corner for anybody who needs to think about
+it.
 ~
 150 8 0 0 0 0
 D0
-You see the corridor continue.
+The corridor goes north.  There's a guard in it.
 ~
 ~
 0 -1 15035
 D1
-You see the corridor continue.
+The corridor goes east, past the tapestries.
 ~
 ~
 0 -1 15031
+E
+chair corner~
+   The King sits on it, on his way up to bed.  There didn't used to be a
+chair.
+~
 S
 #15031
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  It leads east and west.
+   You're in a long corridor that leads east and west, with tapestries on
+both sides.  They're of old times, and old heroes, and the biggest one is of
+a very young king who's falling off his horse.
 ~
 150 8 0 0 0 0
 D1
-You see the corridor continue.
+The corridor goes on to the east.
 ~
 ~
 0 -1 15032
 D3
-You see the corridor continue.
+The corridor goes on to a bend, to the west.
 ~
 ~
 0 -1 15030
+E
+tapestry tapestries king horse~
+   The tapestries are old, and they're all of heroes.  'WELMAR'S FIRST
+BATTLE', it says under the big one.  There'd been a nicer one, and he'd had
+it taken down.  'That's not how it WENT', he'd said.
+~
 S
 #15032
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  It leads east and west.
+   This is the middle of a long corridor that leads east and west.  The
+tapestries go on, and on, and there's a mousehole in the wall under them, and
+somebody's put a little rug in front of it.
 ~
 150 8 0 0 0 0
 D1
-You see the corridor continue.
+The corridor goes on to the east.
 ~
 ~
 0 -1 15033
 D3
-You see the corridor continue.
+The corridor goes on to the west.
 ~
 ~
 0 -1 15031
+E
+tapestry tapestries~
+   The tapestries are old, and they're all of heroes.  They've all got a
+small date sewn into the corner, for when he was born, and another small
+date, next to it.  You'd never noticed that they've ALWAYS got two.
+~
+E
+mousehole hole rug~
+   There's a very small lantern up on the wall next to it.  They're coming on
+Friday as well.
+~
 S
 #15033
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  The corridor continues west,
-and to the north you see the luxurious guest wing.
+   The corridor ends here.  To the west it goes back past the tapestries, and
+to the north there's the guest wing, where the carpet gets a good deal
+deeper.
 ~
 150 8 0 0 0 0
 D0
-You see the guest wing.
+The guest wing.  You can see a large door with a lot of gold on it.
 ~
 ~
 0 -1 15038
 D3
-You see the corridor continue.
+The corridor goes back to the west.
 ~
 ~
 0 -1 15032
+E
+tapestry tapestries~
+   The tapestries are old, and they're all of heroes.  This one's not done.
+The needle's still in it.  It's of an old man at a dance, and you can only
+see his boots so far, and a bit of a blue dress.
+~
+E
+carpet footprints~
+   There's a set of prints in it, from somebody with something tall on his
+back.  They go in, and they come out, and he'd stopped at each tapestry to
+look at the dates.
+~
 S
 #15034
 In The South-East Tower~
-   This part of the tower is fairly uninteresting, but it leads further
-upwards...
+   You're partway up the south-east tower, and there's not a lot here, but
+there's a plate with a crust on it.  The stairs go up to the top, and they go
+down to the bottom, and there's a smell of candle wax.
 ~
 150 8 0 0 0 0
 D4
-The room at the top of the tower seems darkish for some reason.
+The stairs go up.  Somebody's counting, up there.
 ~
 ~
 0 -1 15052
 D5
-You see the stairs at the bottom of the tower.
+The stairs go down to the foot of the tower.
 ~
 ~
 0 -1 15009
+E
+plate crust~
+   'Thank you, that was very nice', says a note under it.  'What day is it?'
+~
+E
+wall slit window~
+   There's chalk all down the wall, in fives.  He'd started on the paper, and
+he'd run out of that.
+~
 S
 #15035
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  It leads north and south.  There
-is also an exit to the east here.
+   The corridor leads north and south here, and there are tapestries all
+along it.  To the east there's a short, plain bit, with an iron door at the
+end of it, and two men who don't look as if they dance.
 ~
 150 8 0 0 0 0
 D0
-You see the corridor continue.
+The corridor goes on to the north.
 ~
 ~
 0 -1 15040
 D1
-You see a small room.
+An iron door, and two very big men.
 ~
 ~
 0 -1 15036
 D2
-You see the corridor continue.
+The corridor goes south, to a bend.
 ~
 ~
 0 -1 15030
+E
+tapestry tapestries~
+   The tapestries are old, and they're all of heroes.  There's a gap here,
+with a nail in it.  'OUT FOR WASHING', says a card.  'The dragon had moths.'
+~
 S
 #15036
 By The Treasure Room~
-   You are standing by a great iron door.  The door is very large, and
-seems very solid indeed.  There is a sign posted by it.
+   You're in front of a huge iron door, to the east, and there's a sign on
+it.  It looks very solid, and so do the two men who go with it.  The
+corridor's to the west.
 ~
 150 8 0 0 0 0
 D1
-You see a large steel door.
+The door's iron, and it's as thick as you are.
 ~
 door steel large~
 2 15007 15037
 D3
-You see the corridor.
+The corridor, and a much friendlier sort of wall.
 ~
 ~
 0 -1 15035
 E
 sign~
-   TREASURE ROOM
-   Authorized personnel only - all others keep out.
-ANY trespassing will be SEVERELY punished!!
+   'TREASURE ROOM. Authorized personnel only - all others keep out.  ANY
+trespassing will be SEVERELY punished!!' Under it, it says, 'David can only
+dance with Dick, and it's his turn to lead.'
 ~
 S
 #15037
 The Great Treasury~
-   As you enter this room, you are astonished by the riches that
-are stowed away here; not so much in gold, but paintings, tapestries,
-skillful carvings and sculptures all over the vast room.  You realize,
-however, that most of these things are too well known to be sold
-anywhere, without branding yourself as a thief, and condemning yourself
-to instant death at the hands of the Royal Guard.
+   You've come into the Great Treasury, and there isn't as much gold as you'd
+thought.  It's nearly all pictures, and carvings, and rolled up tapestries,
+and they've all got a label that says which wall they're for, and in which
+month.  Everybody in the land knows them.  You couldn't sell one without
+being asked how the King is.  The door's to the west.
 ~
 150 8 0 0 0 0
 D3
-You see a large steel door.
+The great steel door, from the inside.
 ~
 door large steel~
 2 15007 15036
 E
-painting paintings carving carvings sculptures tapestries~
-   It seems they are stored here temporarily to enable changing of the
-decoration in the Castle on a regular basis.
+painting paintings carving carvings sculptures tapestries pictures label~
+   He has them changed, so that nobody'll stop seeing them.  'If it's always
+there', he says, 'it isn't there.'
+~
+E
+portrait queen adela blue~
+   One picture's got its face to the wall.  You turn it.  It's a woman in a
+blue dress, laughing at the painter.  'ADELA', it says.  'June: the bedroom.
+July: the bedroom.  August: the bedroom.'  It goes on like that.  It's only
+in here because the frame's being mended.
 ~
 S
 #15038
 The Guest Wing~
-   You have arrived at the part of the Castle where prominent
-guests are housed.  To the east there is a large, ornamented
-door, and a somewhat smaller one leads north.
+   This is where the castle puts its guests.  To the east there's a large
+door with gold leaves on it, and to the north there's a smaller one, for
+people who are only quite important.  The corridor's to the south.  Everybody
+walks a bit faster past the big door.
 ~
 150 8 0 0 0 0
 D0
-The door seems to lead to a guest room.
+A small door, with a small gold leaf.
 ~
 door small~
 1 -1 15043
 D1
-You see the guest suite behind the ornamented door.
+A large, ornamented door.  There's a pale line of light under it, and then
+there isn't.
 ~
 door ornament ornamented~
 1 -1 15039
 D2
-You see the corridor.
+The corridor, and the tapestries.
 ~
 ~
 0 -1 15033
+E
+door doors gold leaves leaf~
+   There's a card hanging on the large one.  'OCCUPIED', it says, and then,
+in pencil, 'by a BOX'.
+~
 S
 #15039
 The Guest Suite~
-   This must be where only the most highly regarded guests stay, since
-it is luxurious beyond your wildest imagination.  This is only the living
-room of the suite, but it is huge and tastefully decorated.  All the
-furniture is not only beautiful, but also made for comfort.  To the
-north, there is an exit to the bedroom, and there is a door to the west.
+   This is the living room of the best guest suite, and the chairs are so
+soft that they've lost a duke.  In the middle of the carpet there's a box,
+and it's tall, and it's tied up with a silver string, and nobody's opened it.
+The bedroom's to the north.  The door's to the west, and it's been propped
+open with a shoe, in case.
 ~
 150 8 0 0 0 0
 D0
-You see the bedroom.
+The bedroom.  There's nobody in it.
 ~
 ~
 0 -1 15044
 D3
-Behind the door you see the entrance to the Guest Wing.
+The door, back to the guest wing.
 ~
 door~
 1 -1 15038
+E
+box lid eye string~
+   There's an eye on the lid, and it's shut.  You put your hand on it, and
+it's warm, like a cat that's pretending to be asleep.  You can't open it.
+You could, of course.  You find that you've got your hands in your pockets.
+~
+E
+label~
+   'To the King of the Castle', it says, 'so that you need never', and then
+there's a gap.  They hadn't been able to find out what goes in it.  There's a
+pencil on a string, for him to do it himself.
+~
+E
+chairs chair furniture duke carpet~
+   They got him out, in the end.  He'd said that he hadn't really wanted to
+go.
+~
 S
 #15040
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  It leads north and south.
+   The corridor leads north and south, with old heroes on both walls.
+There's music coming from somewhere to the north, and it goes wrong in the
+same place each time.
 ~
 150 8 0 0 0 0
 D0
-You see the corridor continue.
+The corridor goes north, towards the music.
 ~
 ~
 0 -1 15045
 D2
-You see the corridor continue.
+The corridor goes on to the south.
 ~
 ~
 0 -1 15035
+E
+tapestry tapestries~
+   The tapestries are old, and they're all of heroes.  There's a lady in this
+one who's holding up a dragon by the tail.  'She was my grandmother', says a
+card, in the King's own hand.  'She'd never have waited until Friday.'
+~
 S
 #15041
 The Ball Room~
-   You are standing in the great Ball Room.  It is a truly large room,
-with a stage for an orchestra in the south-east end.
+   You're in the great ballroom.  The floor's been waxed, and you find this
+out, and you hold on to a cleaning woman, and she's used to it.  The room
+goes on to the north and to the east.  There are small numbers painted all
+over the floor.
 ~
 150 8 0 0 0 0
 D0
-You see the Ball Room.
+The ballroom goes on to the north.
 ~
 ~
 0 -1 15046
 D1
-To the east you see the stage.
+The stage, and forty empty chairs.
 ~
 ~
 0 -1 15042
+E
+numbers number floor wax~
+   '1', says one, and '2', and '3'. They're for the Guard.  There's a set
+that goes straight into the wall, and that one's Brian's.
+~
 S
 #15042
 By The Stage~
-   Before you you see the stage.  It is large enough for some 40
-musicians to play on at the same time.  The Ball Room continues
-to the west and north.
+   The stage is right in front of you, and it's got room for forty musicians,
+and there are forty chairs on it with forty cushions.  There's one more
+chair, down here, on its own, next to a potted fern.  The ballroom goes on to
+the west and to the north.
 ~
 150 8 0 0 0 0
 D0
-You see the Ball Room.
+The ballroom goes on to the north.
 ~
 ~
 0 -1 15047
 D3
-You see the Ball Room.
+The ballroom goes on to the west.
 ~
 ~
 0 -1 15041
+E
+stage chairs cushions musicians~
+   There's a sheet of music on each stand.  'THE LAST WALTZ', it says.  It
+isn't a sad one.  At the end it says, 'And now go HOME, all of you.'
+~
+E
+fern chair card dance~
+   There's a dance card on it, on a blue ribbon, and it's so old that it's
+gone soft.  There's only one name in it, on every line, from the first dance
+to the last.  'Welmar.'  Every Friday they play the first one, and he stands
+next to the chair, and nobody dances.  Then he claps his hands, and they all
+do.
+~
 S
 #15043
 A Guest Room~
-   You are standing in a large room.  Although it is comfortable enough,
-you can tell it is not meant for any of the most illustrious guests,
-since it lacks that extreme luxury found elsewhere in the Castle.
+   It's a big room, and it's a comfortable one, but there's only ONE kind of
+soap, so you can tell that it isn't for the very best guests.  There's a
+suitcase on the bed, half unpacked.  The door's to the south.
 ~
 150 8 0 0 0 0
 D2
-Behind the door, you see the entrance to the Guest Wing.
+The door to the guest wing.
 ~
 door~
 1 -1 15038
+E
+suitcase case bed soap~
+   It belongs to a man with a fiddle, who's come early.  He's packed one
+clean shirt, and eleven spare strings.  'They break', he's written on the
+packet.  'It's all right.  That's what the others are FOR.'
+~
 S
 #15044
 The Bedroom~
-   This room is dominated by the huge four-poster bed, that stands
-against the northern wall.  The room is large and cosy, and the bed
-virtually begs you to lie down in it and sleep.
+   There's a four-poster bed against the northern wall here, and it's so big
+that it's got a front and a back door.  It wants you to lie down.  Nobody
+has, not this week.  The living room, and the box, are to the south.
 ~
 150 8 0 0 0 0
 D2
-You see the living room of the suite.
+The living room.  The box hasn't moved.
 ~
 ~
 0 -1 15039
 E
-bed~
-   Large, comfortable, bolstered...  Invites you to sleep in it.
+bed four-poster~
+   It's large, and it's soft, and it's still made.  James had put a guest in
+it on Tuesday, and she'd come out again after ten minutes.  'It's not the
+bed', she'd said.  'It's that you can hear it NOT ticking.'
 ~
 S
 #15045
 The Corridor~
-   You are standing in a long corridor, decorated with tapestries
-depicting old times and old heroes.  It leads north and south.  There
-is an exit to the east, that leads to a large room.
+   The corridor leads north and south here.  To the east there's a wide
+double doorway, into a room that's so big and so shiny that it looks like a
+lake.
 ~
 150 8 0 0 0 0
 D0
-You see the corridor continue.
+The corridor goes north, to the Grand Staircase.
 ~
 ~
 0 -1 15049
 D1
-You see the Ball Room.
+The ballroom, from end to end.
 ~
 ~
 0 -1 15046
 D2
-You see the corridor continue.
+The corridor goes on to the south.
 ~
 ~
 0 -1 15040
+E
+doorway notice~
+   'FRIDAYS', it says over it, in gold.  That's all.  Nobody's ever had to
+ask.
+~
 S
 #15046
 The Ball Room~
-   You are standing in the great Ball Room.  It is a truly large room,
-with a stage for an orchestra in the south-east end.
+   You're in the great ballroom, just inside the door.  The stage is over in
+the south-east corner.  The room goes on to the east and to the south, and
+the corridor's to the west.  There's a table here with a bowl on it, for the
+punch, and a spoon that's as long as an oar.
 ~
 150 8 0 0 0 0
 D1
-You see the Ball Room.
+The ballroom goes on to the east.
 ~
 ~
 0 -1 15047
 D2
-You see the Ball Room.
+The ballroom goes on to the south.
 ~
 ~
 0 -1 15041
 D3
-You see the corridor.
+The corridor, and the tapestries.
 ~
 ~
 0 -1 15045
+E
+table bowl punch spoon~
+   The bowl's empty.  It's so big that they've got to put a cook in it, to
+wash it.  He sings, in there.  It sounds wonderful.
+~
+E
+invitations invitation list guests~
+   There's a list under the bowl.  'COMING: the town.  COMING: the mice.  The
+Emperor, Rome: SENT BACK.' You turn over the invitation.  'We regret', it
+says.  'We're having a LARGE one delivered.  We shan't be needing Fridays.
+We shall be needing to be looked at.  Please find enclosed a wreath, which
+will NEVER fade.'  They've hung it on the door of the coal cellar.
+~
 S
 #15047
 The Ball Room~
-   You are standing in the great Ball Room.  It is a truly large room,
-with a stage for an orchestra in the south-east end.
+   This is the northern end of the great ballroom, and it's all windows, and
+each window's got a paper lantern in it.  The room goes on to the south and
+to the west.  To the east there's an arch, into a tower.
 ~
 150 8 0 0 0 0
 D1
-To the east, you can enter a tower.
+An arch, and the foot of a stair.
 ~
 ~
 0 -1 15048
 D2
-To the south you see the stage.
+The stage.
 ~
 ~
 0 -1 15042
 D3
-You see the Ball Room.
+The ballroom goes on to the west.
 ~
 ~
 0 -1 15046
+E
+windows window lanterns lantern~
+   There's a white light, a long way off, over the hills.  It's one of the
+lamps.  It's very steady.  You look at the paper lantern, and it's nearly
+out, and it's much the prettier.
+~
 S
 #15048
 In The Tower~
-   You are standing in the north-eastern of the three great watch-
-towers of the Castle.  To the west, you can enter the Ball Room and
-there are stairs leading up into the Tower.
+   You're in the north-east tower, the highest of the three.  The ballroom's
+to the west, and there's a stair that goes up, and it's got a good many
+people's initials on it, in pairs.
 ~
 150 8 0 0 0 0
 D3
-You see the Ball Room.
+The ballroom, through the arch.
 ~
 ~
 0 -1 15047
 D4
-The stairs lead a long way up to the top of the Tower.
+The stairs go up to the very top.
 ~
 ~
 0 -1 15054
 E
-stairs~
-   The stairs are made out of granite, and seem solid enough.
+stairs stair initials wall~
+   They're granite, and they're solid, and there's 'W. + A.' on the third
+step, inside a stag.  He'd have been about nineteen.
 ~
 S
 #15049
 The Grand Staircase~
-   You are standing on a great staircase, that leads up and down.  To
-the east, there is a large oak door, and a corridor leads south.
+   You're on the grand staircase, and it goes up to the tower, and down to
+the ground floor, and you've got your chin up without meaning to.  There's a
+large oak door to the east.  The corridor's to the south.
 ~
 150 8 0 0 0 0
 D1
-The door is large and made out of oak.
+A large oak door.  There's a letter 'W' on it, quite small.
 ~
 door oak large~
 1 15014 15050
 D2
-You see the corridor.
+The corridor, and the ballroom.
 ~
 ~
 0 -1 15045
 D4
-The stairs continue up to the top of the tower.
+The stairs go up to the top of the tower.
 ~
 ~
 0 -1 15053
 D5
-The stairs lead down to the first floor of the Castle.
+The marble stairs go down, and around.
 ~
 ~
 0 -1 15025
 E
-stairs~
-   The stairs are made of marble, and there are pillars carved in the likenesses
-of trees with little animals running up and down the trunks.
+stairs stair pillars pillar trees animals~
+   They're marble, with trees for pillars, and small animals running up and
+down the trunks.  There's a snail up here that's been on his way down for
+three hundred years.
+~
+E
+banister rail~
+   It's very smooth.  There's a cushion at the bottom of it.  The cushion's
+new, and the King's sixty-one.
 ~
 S
 #15050
 The Cosy Room~
-   You have entered a large, cosy living room.  There is a fireplace
-with a fire burning, and a few comfortable chairs around a little
-table.  There is a door to the west, and also an exit to the east.
+   It's a big room, and it feels like a small one.  There's a fire, and there
+are two chairs at a little table, and only one of them's been sat in.
+There's a basket next to it, full of letters.  The oak door's to the west,
+and the bedroom's to the east.
 ~
 150 8 0 0 0 0
 D1
-You see a large bedroom.
+The King's bedroom.
 ~
 ~
 0 -1 15051
 D3
-The door is large, and made out of oak.
+The large oak door, to the staircase.
 ~
 door large oak~
 1 15014 15049
 E
-fire fireplace~
-   The fire is built out of logs, and seems to be able to burn for quite a while
-longer.
+fire fireplace logs~
+   It's a good fire.  He puts a log on himself, before he goes to bed, and
+it's always gone out by the morning, and he always lights it again.
 ~
 E
-table~
-   The table is made of mahogany, and elegant in a cosy way(!  )
+table chairs chair~
+   It's mahogany, and there's a game of draughts on it.  It's his move.  It's
+been his move for twenty years.  It isn't a lamp that's done that.  It's only
+him.
 ~
 E
-chairs~
-   The chairs are arranged around the fireplace.
+basket letters~
+   They're from people who'd said yes, and he's written to all of them, to
+ask what it's like.  'It's always the same day', says one, 'and it was a nice
+day.'  'Nobody's ill', says one.  'Nobody's anything.'  'We won', says one.
+'I'm nearly sure.'  There isn't one that says that he should.  There isn't
+one that says that he shouldn't, either, but the ink's run on most of them.
+~
+E
+brown ink redferne ring question~
+   There's a letter right on the top, in brown ink, with a tea ring.  'Ask
+who's sitting in the dark for it.'  The King's put a line under that.  'I DID
+ask', he's written beside it.  'He'd gone quite white.  He'd said that nobody
+had ever asked.  Then he'd forgotten his hat.'
 ~
 S
 #15051
 King Welmar's Bedroom~
-   This is a large room, with a wonderful view.  To one side of the
-room, stands a large four-poster bed.  All around the room there are
-massive bookshelves, filled with all kinds of books.  The titles include
-works such as: 'A Treatise on the History of Midgaard and surrounding
-areas', 'Magic - A Beginner's Introduction' and many others.  There is
-an exit to the west.
+   This is the King's bedroom.  There's a big window, and there's a bed with
+four posts, and he only sleeps on the left side of it.  The walls are all
+books.  You can read some of the titles: 'A Treatise on the History of
+Midgaard and Surrounding Areas', and 'Magic - A Beginner's Introduction'. The
+living room's to the west.
 ~
 150 8 0 0 0 0
 D3
-There is a large and cosy room to the west.
+The living room, and the fire.
 ~
 ~
 0 -1 15050
 E
 books book shelf shelves bookshelf bookshelves~
-   Most of the books seem worn, as if thoroughly studied.  The King evidently is
-interested in keeping himself educated.
+   They're worn, since he's read them.  There are three that he hasn't.  'I'm
+saving them', he says.  James thinks that he'd better not.
 ~
 E
 bed~
-   Seems nice enough to sleep in, though you would never dare to, since it is a
-Royal Bed!
+   It'd be nice to sleep in, and you wouldn't dare.  It's a ROYAL bed.
+There's a nightcap on the left post, and there's a blue ribbon on the right
+one.
 ~
 E
-history midgaard~
-   A dry tome, filled with boring knowledge.
+history midgaard treatise~
+   It's as dry as a biscuit.  There's a list of kings at the back, and each
+of them's got two dates.  He's written his own name in, at the bottom.
+There's one date, and a little line.
 ~
 E
-magic~
-   Beginner?  This book goes beyond most of what YOU know about magic anyway.
-But then, there are levels of magical knowledge, it seems.
+magic beginner introduction~
+   BEGINNER? It's a good deal more than YOU know.  There's a page turned
+down.  'You may stop a thing', it says, 'or you may keep it.  People will
+tell you that it's the same.'
+~
+E
+window view answer draft letter~
+   You can see the woods to the south, and a bit of a roof.  On the sill
+there's an old letter, and it's the first draft of one.  'Wizard', it says.
+'I've been to Townsbridge.  They'd been DEAD, and I'd buried them, and it was
+the worst day of my life, and it was over.  Now they're walking around, and
+they don't know who they are.  Is this what you're selling?'  He'd crossed
+all of it out.  He'd sent a shorter one.
 ~
 S
 #15052
 Up In The Tower~
-   After a long climb, you finally reach the top of the tower.  This
-room is small, and the only light source is a flickering candle, on
-a cluttered table, in the middle of the room.  The only obvious exit
-is back down the stairs.
+   You've come up to the top of the south-east tower, and you're out of
+breath, and there's a candle on a table that's all over with odd things.
+There are papers on the floor, and they're all dots.  A very big telescope
+looks out at the night.  There's a chart pinned up over it.  The only way out
+is down.
 ~
 150 8 0 0 0 0
 D5
@@ -1200,576 +1603,664 @@ The stairs go down the tower.
 ~
 0 -1 15034
 E
-table~
-   On the table are various objects, all very strange-looking.
+table things objects~
+   There's a brass fish that points north, and a cup of cold tea with a moon
+in it, and a ball that says 'ASK AGAIN ON SATURDAY'.
 ~
 E
 candle~
-   Small, uninteresting...  A candle that is as normal as can be.
+   It's small, and it's a perfectly ordinary candle.  He's very fond of it.
+He's written on the wax, 'THIS ONE'S ALLOWED.'
+~
+E
+chart papers paper dots lights~
+   It's a chart of the whole land, at night, and he's counted all the lights
+that don't twinkle.  '211', it says.  'The High Tower says 212. I've counted
+three times.'  Then there's an arrow.  'OH. The other one's DOWNSTAIRS.'
+~
+E
+star stars swan~
+   There's a star in the Swan with a ring around it.  'Should've gone out on
+the ninth of March', he's written, 'at a quarter past four.  I'd made a CAKE.
+It hasn't.  They've stopped going out.  All of them.  Who's going to tell the
+King?'
 ~
 S
 #15053
 The Top Of The Tower~
-   You have arrived at the top of the tower.  This tower is pretty
-uninteresting, and seems made purely for reasons of defense and
-guarding.  The windows are slits for bowmen, very narrow on the
-outward side and broad inwards to allow a wide shooting angle.
-The only evident exit is down the stairs again.
+   This is the top of the north-west tower, and it's plain, and it's cold,
+and it's only for shooting arrows out of.  The slits are narrow on the
+outside, and wide on the inside, and there's a seat in one.  The only way out
+is back down.
 ~
 150 8 0 0 0 0
 D5
-The stairs go down to the second floor.
+The stairs go down to the grand staircase.
 ~
 ~
 0 -1 15049
 E
-window slit~
-   As you look out the windows, you are granted a view of the countryside.
+window windows slit slits view~
+   You can see the fields, and the road, and a line of small, slow, wobbly
+lights.  They're people, with lanterns.  They're early.
+~
+E
+seat blanket~
+   There's a blanket on it.  Somebody comes up here to be by himself, and
+there's always somebody at the bottom of the stairs who's pretending not to
+have followed him.
 ~
 S
 #15054
 The Top Of The Tower~
-   This is the highest of all the towers, and is obviously used for
-lookout purposes.  The view is splendid in all four directions.  All
-around you, the rich countryside spreads out to the horizon.  To the
-north and east you see a vast mountain range, and far to the west
-a beautiful lake.  A bit closer, the town of Midgaard lies at the
-end of the King's Road.  The only exit you can see is down again.
+   This is the very top of the highest tower, and you can see everything
+there is.  To the north and to the east there are mountains, and to the south
+there are hills.  The river goes west, through Midgaard, and on to a lake.
+There's a pale light here and there, that doesn't move.  The only way to
+leave is down, or it's the only good one.
 ~
 150 8 0 0 0 0
 D0
-To the north, the tall White Mountains have their highest peaks.
-The mountaintops disappear in the white clouds, far above the
-plains.  The sight of those high, far mountains fills you with a
-desire to scale them, to see the world from that vantage.
+There are mountains to the north, with snow on them, and one white light,
+quite high up, where nobody lives.
 ~
 ~
 0 -1 -1
 D1
-In the east you see an arm of the dominating mountain range on this
-continent, the White Mountains.  Though not as high as those in the
-north, the sight of those mountains fills you with awe.
+There's a great arm of the White Mountains to the east.  They aren't as high
+as the ones in the north, but you'd still take your hat off.
 ~
 ~
 0 -1 -1
 D2
-To the south, rolling hills stretch away, as far as you can see.
+The hills roll away to the south, as far as you can see.  Nearer, there's a
+gap in the woods, and a small roof, and no smoke.
 ~
 ~
 0 -1 -1
 D3
-As you look west, you see a river flowing through all of Midgaard
-and continuing beyond it towards a great lake.  Still further
-away, you can glimpse something silvery that has to be the Sea.
+You see the river going through Midgaard, and on to a great lake.  A long way
+after that, there's something silver, and it's got to be the sea.
 ~
 ~
 0 -1 -1
 D5
-You see the stairs going back down to the second floor.
+The stairs go down to the second floor.
 ~
 ~
 0 -1 15048
+E
+light lights pale~
+   You count them.  You get to nineteen.  They're like stars that have come
+down, and they've sat on people.
+~
+E
+view river lake road~
+   The King's Road's got lights on it, too, but they're going up and down,
+since there's a person under each of them.
+~
 S
 #15055
 The Bottom Of The Stairs~
-   The stairs lead down to a damp part of the castle, you can hear
-water dripping somewhere around you.  The area is lit by a single
-torch flickering in the room which this staircase is built off of.
-   The stairs lead upwards and they open up onto a fairly small
-room to the east.
+   You're at the bottom of the stairs, and it's damp, and there's a drip.
+Somebody's put a cup under it, and somebody else has put a sock in the cup,
+so that it's quieter.  The stairs go up.  A small room with a torch in it
+opens up to the east.
 ~
 150 8 0 0 0 0
 D1
-A small room opens up to the east.
+A small guard room, with a torch, and a man with cards.
 ~
 ~
 0 -1 15056
 D4
-The stairs lead upwards out of this dank, dark place.
+The stairs go up, out of the damp.
 ~
 ~
 0 -1 15029
+E
+cup sock drip water~
+   It's for the prisoner.  He'd never complained about it.  That's how they'd
+known.
+~
 S
 #15056
 The Guard Room~
-   You are at a loss to explain why someone would want to spend all
-day down here.  The only explanation that seems even remotely logical
-to you is that there must be an important prisoner kept in one of the
-cells through the south door.
-   The decorations of the room are sparse, merely a table, a chair,
-and a deck of cards.  A stairwell has been built into the western wall
-and it leads upwards.
+   There's a table here, and a chair, and a pack of cards, and that's all
+that you need, if you're Gwydion.  You'd wonder who'd want to spend the day
+down here.  He'd asked to.  There's a small wooden door to the south, with a
+peephole at the top.  The stairs are through the arch to the west.
 ~
 150 8 0 0 0 0
 D2
-Through the peep hole at the top of the small wooden door you can see
-that there is a small corridor leading past several cells.
+There's a peephole at the top of the door.  You can see a short passage, and
+some cells, and a light that doesn't move.
 ~
 door wooden~
 1 15017 15057
 D3
-A small stairwell built into the western wall of the room leads upwards.
+The foot of the stairs, and the drip.
 ~
 ~
 0 -1 15055
 E
-table cards deck~
-   There is a deck of cards on the table in a small pile.  There is one card
-lying on the floor however.
+table cards deck pack chair~
+   There are two hands on the table.  Gwydion plays one of them, and then he
+goes and reads the other one out, through the door.  The prisoner's winning.
+He always says that he isn't.
 ~
 E
-card floor~
-   The card on the floor seems to be the Ace of Spades...  A bad card to find
-indeed.  What could be the bad luck brought about by this discovery?
+card floor ace~
+   It's the ace of spades, and it's under the table, and there's a boot print
+on it.  It's the bad luck card.  Gwydion takes it out before each game, so
+that it'll never be HIS.
 ~
 S
 #15057
 The Prison~
-   This small passage is about thirty feet long and is well lit by the
-torches on each wall.  The torches have been locked inside small metal
-cages to ensure that they are not removed.  The strangest thing about
-the torches however, is the manner in which they burn, they have what
-appears to be a constant flame in that it does not flicker whatsoever,
-and does not give off any smoke.  Perhaps they have been magicked to
-burn forever...
-   There are three cells along this passage way, one on each side of
-the corridor right near the north end and one isolated at the south
-end of the corridor with a small metal plaque located over the door
-in the keystone of the archway.
+   This passage is about thirty feet long, and there are torches along it, in
+little iron cages.  They burn without any smoke, and they don't flicker, and
+they don't get any shorter.  There's a cell to the east, and there's one to
+the west, and there's one by itself to the south, with a small plaque over
+the door.  The guard room's to the north.
 ~
 150 8 0 0 0 0
 D0
-A small wooden door blocks the way out of the prison.
+The wooden door to the guard room.
 ~
 door wooden~
 1 15017 15056
 D1
-A cell door is set into the eastern wall.
+A cell door.
 ~
 door cell~
 2 15017 15060
 D2
-The cell door to the south has been double padlocked and there is a
-plaque placed in the keystone above the door.
+A cell door, with a small plaque on the keystone.
 ~
 door cell~
 2 15017 15059
 D3
-A cell door is set into the western wall.
+A cell door.  There's a scratching behind it.
 ~
 door cell~
 2 15017 15058
 E
+torches torch cages cage flame~
+   They'd been the ordinary kind.  Two years ago they'd stopped going out.
+So the King had them arrested.  'What for?'  they'd asked.  'For LOITERING',
+he'd said.
+~
+E
 plaque keystone~
-   The plaque in the keystone is engraved with four simple words: Ergan,
-Murderer of Townsbridge
+   It's got four simple words on it: Ergan, Murderer of Townsbridge.  You can
+see that there's been another one, before that, and that somebody'd had it
+changed.  'That's what I AM', he'd told them.  'Put it up.'
 ~
 S
 #15058
 A Cell~
-   This cell is in a shambles.  There is a small hole in the
-western wall where something has broken through the stones
-into the cell.  There is a cell door in the eastern wall.
+   This cell's in a mess.  There's a small hole in the western wall, and the
+stones have come IN. Something's dug its way into a prison.  The cell door's
+to the east.
 ~
 150 8 0 0 0 0
 D1
-The cell door to the east leads back to the prison hallway.
+The cell door, to the passage.
 ~
 door cell~
 2 15017 15057
 E
-hole~
-   The hole is much too small for you to clamber through.
+hole stones wall~
+   It's much too small for you.  It'd be about right for a cockroach with a
+lot of friends.  There's a note, in very bad writing.  'HE GIVES US HIS
+CRUSTS', it says.
 ~
 S
 #15059
 Ergan's Cell~
-   This large cell is almost like a living quarters with a cot
-in one corner serving as a bed, a small table built out of the
-wall in another corner.  There is even a rug in the center of
-the floor to keep some warmth.  It seems that the prisoner kept
-here is treated quite well, almost too well for a murderer of
-an entire town...
+   It's a large cell, and there's a bed, and a table that's built out of the
+wall, and a rug on the floor, so that it won't be cold.  It's a kind room.
+The man who's in it has moved over to the one corner where there isn't any
+rug.  The door's to the north.
 ~
 150 8 0 0 0 0
 D0
-The cell door to the north leads back to the prison hallway.
+The cell door.  There's a tray in front of it, and it's been wiped.
 ~
 door cell~
 2 15017 15057
+E
+bed cot rug~
+   The bed's not been slept in.  The rug was made by the cleaning women, and
+it's got a border of small houses.  He's never once stepped on it.
+~
+E
+table list names paper~
+   There's a paper on it, with 276 names, and he'd written it out from
+memory, in one night, for the King, so that there'd be something to put on
+the wood.  'I'd known them all', he's put at the end.  'I was the WATCH.'
+~
+E
+wall scratches king letter~
+   He's scratched it in, very small, down where nobody'd see.  'It came out
+of the stones.  It'd wanted a hand, and I'd had one, and I'd had a sword in
+it.  I could SEE. I couldn't let go.'  Under it there's the King's writing.
+'I know.  I believe you.'  Under that it says, 'It's still my hand.'
+~
 S
 #15060
 A Cell~
-   This small cell is damp and dark and looks like noone and nothing
-has lived in it for quite some time.  A small cell door is located in
-the west wall.
+   This small cell's damp, and it's dark, and there hasn't been anybody in it
+for a very long time.  There's a broom in it, since there'd got to be
+somewhere to put the broom.  The cell door's to the west.
 ~
 150 8 0 0 0 0
 D3
-The cell door to the west leads back to the prison hallway.
+The cell door, to the passage.
 ~
 door cell~
 2 15017 15057
+E
+broom~
+   'IN FOR LIFE', somebody's chalked on the handle.
+~
 S
 #15061
 An Overgrown Trail~
-   Moving off of the King's Road, you find yourself on a small
-fading trail which appears to have been so little used that it
-has almost completely grown over with vegitation from the woods
-here.  Sounds of the forest can be heard all round and you feel
-a peaceful feeling come over you as you realize that mankind
-has not passed this way for some time.
-   The faded trail appears to lead north and south.
+   You've stepped off the King's Road, and the trail's so old that the wood
+has nearly taken it back.  The birds are singing, and you can feel your
+shoulders come down.  The King's Road is to the north.  The trail goes on to
+the south.
 ~
 150 0 0 0 0 4
 D0
-The travel upon the King's Road can be heard off to the north.
+You can hear the King's Road, with its wagons, to the north.
 ~
 ~
 0 -1 15000
 D2
-The trail continues southwards.
+The trail goes on to the south, under the leaves.
 ~
 ~
 0 -1 15062
+E
+trail hoofprints prints leaves~
+   There are hoofprints, and there's one bent stalk, and there's a petal.
+Somebody comes by here with flowers, on a quiet horse, and by himself.
+~
 S
 #15062
 An Overgrown Trail~
-   Continuing through the heavy undergrowth, you find yourself
-in the middle of the forest.  The sounds of the forest can be
-heard all round and you feel a peaceful feeling come over you
-as you realize that mankind has not passed this way for some
-time.
-   The fading trail you are on appears to have been so little
-used that it has almost completely grown over with vegitation
-from the woods here.
-   The faded trail appears to lead north and east.
+   You're in the middle of the wood, and there's an old milestone here, with
+moss on it.  It's still a lovely day.  The trail comes from the north, and it
+turns to the east.
 ~
 150 0 0 0 0 4
 D0
-The trail continues northwards.
+The trail goes north, towards the road.
 ~
 ~
 0 -1 15061
 D1
-The trail appears to continue to the east.
+The trail goes east.  There are fewer birds.
 ~
 ~
 0 -1 15063
+E
+milestone stone moss~
+   'TOWNSBRIDGE, 1', it says.  Somebody's scraped the moss off the name, and
+only off the name.
+~
 S
 #15063
 An Overgrown Trail~
-   Continuing through the heavy undergrowth, you find yourself
-in the middle of the forest.  The sounds of the forest can be
-heard all round and you feel a peaceful feeling come over you
-as you realize that mankind has not passed this way for some
-time.
-   The fading trail you are on appears to have been so little
-used that it has almost completely grown over with vegitation
-from the woods here.
-   The faded trail appears to lead west and south.  To the south
-a strange eerie silence seems to hang in the air, almost blocking
-out all the sounds that you can hear from the north and east.
+   The trail turns here.  It comes from the west, and it goes to the south,
+and to the south there isn't a sound.  It's as if someone had put a hand over
+it.  There's a tree stump here with a worn place on it, and a ring in the
+bark, where you'd tie up a horse.
 ~
 150 0 0 0 0 4
 D2
-The undergrowth begins to open up to the south and you can see what
-appears to be a small village to the south.  It is very quiet, almost
-too quiet.
+It's quiet.  You can see the end of a dirt road.
 ~
 ~
 0 -1 15064
 D3
-The overgrown trail continues to the northwest.
+The trail goes back west, to where the birds are.
 ~
 ~
 0 -1 15062
+E
+stump ring bark tree~
+   The horse won't go any farther.  He's never made it.  There's a bit of
+apple in the grass, for waiting.
+~
 S
 #15064
 A Dirt Road~
-   As you leave the forest to the north, you find yourself at
-what appears to be the beginning of a dirt road and a small
-village.  Upon first laying eyes on this place you realize
-that there is something funny about this settlement... there
-is no sound other that the whistling wind here.  You would have
-expected to hear people going about their regular business, but
-the village is silent.  You cannot see any movement around the
-village either.  It is almost as still and silent as the woods
-to the north.
-There is a small sign lying by the side of the road here.
+   The wood stops, and there's a dirt road, and the start of a small village.
+You'd expect a dog.  You'd expect somebody to say, 'Who's THAT?' There's only
+the wind.  There's a sign by the side of the road.  The road goes south, and
+the wood's to the north.  The door of a house is open, to the west.
 ~
 150 0 0 0 0 2
 D0
-An trail leads into the heavy undergrowth to the north.
+The trail goes north, into the wood.
 ~
 ~
 0 -1 15063
 D2
-The dirt road continues through the village to the south.
+The dirt road goes on to the south.
 ~
 ~
 0 -1 15065
 D3
-A house stands a short distance off the west side of the road, its
-door hanging ajar.
+A house.  The door's open, and everything's on the floor.
 ~
 ~
 0 -1 15068
 E
 sign~
-   /----------------------------------\
-   |     Welcome to the hamlet of     |
-   |           Townsbridge            |
-   |                                  |
-   |                                  |
-   |     Population:  276             |
-   |                                  |
-   \----------------------------------/
-   The number 276 has been scratched out and replaced with the
-number 0.
+   'Welcome to the hamlet of Townsbridge.  Population: 276.' The number 276
+has been scratched out, and somebody's put 0. Then someone else has come,
+with a knife, and he's scratched out the 0, and he's cut it in again, very
+deep: '276'.
 ~
 S
 #15065
 A Small Intersection~
-   Continuing along the dirt road, you find yourself at a place where
-a small path splits away from the main road and leads off to the west.
-The woods around the village seem to be pressing inwards towards you
-as if the village hides a secret which they do not want to be spread
-about.
-   There is another house standing on the east side of the road.
+   The dirt road goes north and south here, past a house on the east side,
+and there's somebody calling, in there.  A small path leaves the road to the
+west.  The trees have come in close around the village.  They look as if
+they're standing in front of something.
 ~
 150 0 0 0 0 2
 D0
-The dirt road continues to the north.
+The dirt road goes on to the north.
 ~
 ~
 0 -1 15064
 D1
-You can hear a wailing sound coming from the house to the east.
+You can hear somebody wailing, in the house to the east.  If you listen, it's
+words.  It's 'SUPPER!'
 ~
 ~
 0 -1 15069
 D2
-The dirt road continues towards the south where a horrible smell
-permeates the air.
+The dirt road goes on to the south.
 ~
 ~
 0 -1 15066
 D3
-A small, dark trail leads off into the woods to the west.
+A small, dark trail goes off into the woods to the west.
 ~
 ~
 0 -1 15072
+E
+trees tree woods path~
+   The branches have been tied together, over the start of the path, with a
+royal blue cord.  'NOT THIS WAY', says the tag.  'PLEASE. W.'
+~
 S
 #15066
 A Dirt Road~
-   This section of the dirt road is quiet, but there is an awful stench
-in the air.  It brings to mind rotting corpses and raw sewage.  The woods
-contiue to press closely about you, and almost totally surround the small
-building to the west with a thatched roof.  There is a blackened shell of
-a building to the east with a small sign hanging out front from a black
-and charred chain.
-   The dirt road continues north and south.
+   The road's very quiet here, and it goes north and south.  There's a
+cottage to the west, with a thatched roof, and it's nearly gone under the
+trees.  To the east there's what's left of a shop, with a black sign on a
+black chain.  There's a sad, stale smell from the south, and there are roses
+in it.
 ~
 150 0 0 0 0 2
 D0
-The small dirt road continues towards the north.
+The dirt road goes on to the north.
 ~
 ~
 0 -1 15065
 D1
-The building to the east is merely a shell of what it once probably
-was.  The walls are blackened as if they had been exposed to fire at
-some point in the past...
+There are four black walls, and there isn't a roof.  There'd been a fire.
 ~
 ~
 0 -1 15071
 D2
-The stench from the south is almost overpowering now... it seems that
-the source wouldn't be too far from here.
+The road ends, that way.  You can see flowers.
 ~
 ~
 0 -1 15067
 D3
-A small quiet cottage stands on the west side of the road, apparently
-untouched by the desecration and destruction that appears to have hit
-this small village.
+A small, quiet cottage.  It looks as if somebody's just gone out.
 ~
 ~
 0 -1 15070
 E
-sign~
-   The sign is covered with soot and the wood is quite charred, but you can
-still make out the following letters:
-        T   TO  SB  DGE   NER L    RE
+sign chain~
+   The sign's covered in soot, and the wood's burned, but you can still make
+out some of the letters: T TO SB DGE NER L RE. It was the Townsbridge General
+Store.  The last line's easier.  'BACK SOON.'
 ~
 S
 #15067
 A Large Pit~
-   The dirt road ends at the edge of a large pit here and you now
-realize where the awful smell was coming from.  This pit appears
-to be a mass grave for the citizens of the village.  There are
-bones and corpses lying all over the place.  A lot of the corpses
-look too recent to be from the Townsbridge murders of almost a
-decade ago, but the village seems to have been empty for almost
-that long.
-   The dirt road leads away from the carnage to the north.
+   The road ends at a large pit, and it's a grave.  They'd had to make one
+for everybody.  It'd been filled in, and there'd been grass on it, and then
+the light came, and it was opened from the inside.  There's a row of boards
+along the edge, with names, and there are fresh flowers under them.  The road
+goes back to the north.
 ~
 150 0 0 0 0 2
 D0
-Just near the north edge of the pit a small and narrow trail leads
-away.
+The dirt road goes north, back through the village.
 ~
 ~
 0 -1 15066
+E
+boards board names name row~
+   There are 276. 'Tom Miller.  Old Tom Miller.  Peg.  Peg's baby, who hadn't
+got a name yet, so we've put Rose.'  He comes once a month, and he reads all
+of them out, and it takes him an hour.  Sometimes one of them lifts its head.
+~
+E
+flowers flower roses~
+   They're from the castle garden.  He brings new ones, and he takes the old
+ones home.  You can see that some of them have been moved.  They've been put
+in a jug.  HE hadn't done that.
+~
+E
+pit grave bones light~
+   It isn't a horrible place.  It's only a very sad one.  There's a thin,
+pale light down at the bottom, and it's there at noon as well.  They'd been
+asleep.
+~
 S
 #15068
 A House~
-   This house is a wreck, furniture has been strewn all about
-the room, and it looks like a tornado landed right in the middle
-of the room.  The destruction that has taken place in this room
-is almost beyond belief.  The oddest part of it all though, is
-how it all seems so recent, since there are no cobwebs, and there
-is no dust on anything.
-   The dirt road can be seen to the east through the doorway.
+   Everything in this house has been turned upside down.  The chairs are on
+the bed, and the drawers are on the floor, and there isn't any dust.  It was
+done last night.  It's done every night.  The road's to the east.
 ~
 150 8 0 0 0 0
 D1
-You can see the dirt road through the doorway to the east.
+The dirt road, through the open door.
 ~
 ~
 0 -1 15064
+E
+chairs chair drawers drawer bed furniture floor~
+   Somebody comes back from the pit each night to look for something.  He
+starts with the drawers.  You can see where he's sat down, after.
+~
+E
+shoe table~
+   There's a child's shoe on the table, right in the middle, on a clean
+handkerchief with a 'W' on it.  The King had found it, behind the stove.  He
+finds it, too, every night.  Then he forgets, and he starts again.
+~
 S
 #15069
 A House~
-   This darkened room is barely lit by the outdoor light, but what
-you can see of it gives you the creeps.  There are cobwebs dangling
-from everything, a thick layer of dust begins to rise up at your
-passage, and a strange howl comes from somewhere around you.  The
-furniture in this house is old and of a type that hasn't been seen
-around these lands for some time.  If it was in better shape, you
-might be able to sell it as antique.
-   The meager light of the road shines through the doorway to the
-west.
+   It's dark in here, with a bit of light from the door, and there are
+cobwebs on everything.  The table's been laid, though, for five, and there's
+a chair pulled out.  Something cold goes past you with a wooden spoon.  The
+road's to the west.
 ~
 150 9 0 0 0 0
 D3
-You can see the dirt road through the doorway to the west.
+The road.  It's brighter out there, but not by much.
 ~
 ~
 0 -1 15065
+E
+table plates chair chairs five~
+   The plates are clean, and there's no dust on them.  She does them again
+every day.  There's nothing on them.  She's never noticed.
+~
+E
+cobwebs cobweb furniture dust~
+   It's good furniture.  Nobody's made a chair like that for eighty years.
+She'd had it from her mother.
+~
 S
 #15070
 A Small Cottage~
-   This cottage looks to have been left in exactly the same shape as
-it was in quite some time ago.  It looks as if the residents left one
-day and haven't returned home yet.  Oddly enough, the furniture is
-dust free and the food on the table still looks fresh.  This house is
-really strange, perhaps it wuld be in your best interests to leave as
-soon as humanly possible.
-   The road is back through the open doorway to the east.
+   You could think that they'd only gone out for a minute.  The bed's made,
+and the kettle's on, and there's bread on the table, and it's still warm.  It
+was baked ten years ago.  You find that you're standing on your toes.  The
+door's open, to the east, and there's the road.
 ~
 150 8 0 0 0 0
 D1
-You can see the dirt road through the doorway to the east.
+You can see the dirt road, through the open door.
 ~
 ~
 0 -1 15066
+E
+bread table food kettle~
+   It'd been two days old, and hard as a boot, and the birds had been at it.
+Then the light came, and it's been warm ever since.  It isn't as if anyone
+could have it.  You put it down again.  It would've been like taking it from
+them.
+~
+E
+bed note~
+   There's a note on the pillow.  'Gone to see what the noise is.  Back in a
+minute.  X.'
+~
 S
 #15071
 The Burned Shop~
-   As you enter this small building, you notice that that blackened
-walls are due to a fire that seemed to burn here unattended for quite
-some time.  There is almost nothing left of the roof that would have
-once covered this building, and the north and east walls have been
-burnt to almost half the height of the other two walls.  There are
-some burnt goods around on the ground and the remains of a counter
-near what is left of the north wall seems to indicate that this was
-once a shop.
-   The road lies to the west through the blackened wall.
+   This used to be the shop, and there was a fire, and there wasn't anybody
+to put it out.  There isn't a roof.  There's half of a counter by the north
+wall, and there are burned things on the floor.  There's one thing that's
+new, and it's green.  The road's to the west, through a hole in the wall.
 ~
 150 0 0 0 0 2
 D3
-You can see the dirt road to the west.
+You can see the dirt road, through the black wall.
 ~
 ~
 0 -1 15066
+E
+counter goods things burned floor~
+   There'd been candles, and they'd all run together.  There'd been a jar of
+sweets.  There's a tin box with six coins in it, and a list of who owed what.
+The King's written 'PAID' on it.
+~
+E
+green new plant tree apple~
+   It's an apple tree, about as high as your knee, and it's come up through
+the floor.  It's got four leaves, and one of them's yellow.  It's the only
+thing in Townsbridge that's any older than it was last year.
+~
 S
 #15072
 A Dark Path~
-   As you move away form the open air into the darkness of the path
-and the sinister looking woods around you, you get a feeling of awe
-and something almost akin to horror.  The wood around is completely
-silent, not even the rustling of leaves or the cracking of branches
-breaks the silence.  The final thing you notice is that the darkness
-all around you seems to be almost contrived, and doesn't seem natural
-for this kind of vegitation.
-   The path continues west and you can see light to the east.
+   It gets dark at once, and it's not the trees.  It's as if the dark had
+been hung up here, like washing.  Nothing rustles.  There's a pale bit of
+daylight to the east.  The path goes on to the west.
 ~
 150 9 0 0 0 1
 D1
-The path continues towards a small intersection with a dirt road.
+The path goes back to the village, and you'd like to, as well.
 ~
 ~
 0 -1 15065
 D3
-The path continues through the darkness.
+The path goes on to the west, and into the dark.
 ~
 ~
 0 -1 15073
+E
+dark darkness trees wood~
+   It's old.  It's a good deal older than the lamps.  You hold up your light,
+and the dark doesn't mind.  It only leans in to have a look at it.
+~
 S
 #15073
 A Dark Path~
-   This narrow path leads through the overhanging trees in the unnatural
-darkness.  It seems almost as if the trees are crowding in on you here,
-as if they didn't want to feel your presence.  The wood is almost totally
-silent and you wonder silently to yourself why this could be.
-   The path appears to continue east and west.
+   The path's narrow here, and it leads east and west, and the trees have
+turned their backs.  You hadn't known that they could.  There are some
+footprints in the mud.  A man in heavy boots went west, and he was walking.
+He came back from there with somebody else's steps.
 ~
 150 9 0 0 0 1
 D1
-The path continues through the darkness.
+The path goes back to the east.
 ~
 ~
 0 -1 15072
 D3
-The glow from the west appears to be quite strong, but it does not
-give enough light to see by here, nor can you see the source of the
-glow.
+There's a green light to the west, between some tall, black stones.
 ~
 ~
 0 -1 15074
+E
+footprints footprint boots mud steps~
+   They're ten years old, and nothing's grown in them.  On the way there,
+he's looking for something.  He'd heard a noise, and he was the WATCH, so
+he'd gone to see.  On the way back, they're very even, and very deep, and
+they don't go around the puddles.
+~
+E
+trees tree backs~
+   You go around to the front of one.  It's got its back to you there, too.
+~
 S
 #15074
 The Circle Of Stones~
-   You are at the edge of a circle of seven large monolith-like stones.
-Each stone towers over your head and appears to be at least double your
-height.  The stones are made of a dark black material, almost black in
-color.
-   In the center of the ring of stones, you can see a black circular
-mirror-like disk on the ground.  The surface is highly reflective and
-almost appears to be rippling.  The trees surrounding the circle tower
-far above your heads blocking out the sky.
-   A strange glow seems to be emanating from each stone, almost green
-in color.  This glow provides enough light for you to see with even
-though the sky above has been blotted out.
+   Seven black stones stand in a ring here, twice as tall as you are, and
+they've got a green light in them.  In the middle there's a round, black
+pool, and it's as flat as a mirror, and then there's a ripple, and it wasn't
+the wind.  The trees meet high up over your head.  The path's to the east,
+and it's a very good time to think of it.  There's no way up, but you look.
 ~
 150 8 0 0 0 1
 D1
-A narrow path leads away into the darkness.
+The path goes back to the east, through the dark.
 ~
 ~
 0 -1 15073
 D4
-You cannot see the sky above since the trees around the stone ring
-block it out entirely.
+The branches have closed up over the ring.  There isn't one star.
 ~
 ~
 0 -1 -1
 E
-stones glow stone ring circle~
-   Each stone is at least fifteen feet tall, maybe more, and the dark material
-glows with a greenish aura providing more than enough light for you to see by.
+stones glow stone ring circle light green~
+   They're fifteen feet tall, at least, and the light in them's green, and
+cold, and hungry.  It isn't the pale light.  You can tell them apart quite
+easily.  The pale one wants everything to stay.  This one had wanted
+everything to be OVER.
+~
+E
+pool disk mirror ripple~
+   You can see your own face in it, and it's smiling, and you're not.
+~
+E
+scratches count marks tally edge~
+   There's a tally, on the edge of the pool, cut with a claw.  '276.' There's
+a line through it.  '0?' it says.  '276? 0?' It'd killed them all, and it'd
+been so pleased, and then somebody else's light had come, and got them up
+again.  It's FURIOUS.
 ~
 S
 $~

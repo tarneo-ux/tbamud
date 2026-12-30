@@ -1,10 +1,13 @@
 #15000
 gwydion guard royal~
 Gwydion~
-Gwydion the Royal Guard is here on duty.
+Gwydion is here on guard, with a hand of cards behind his back.
 ~
-   As all members of the Guard, Gwydion wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's got the chain mail that they all wear, and he moves like someone who
+knows how to use what's under it.  He'd asked for this job.  'He shouldn't be
+down here by himself', he'd said, about the prisoner.  He's lost four hundred
+games in a row.  He'd like the King to live for ever, since he's got an idea
+that the next one mightn't let him bring cards.
 ~
 75 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -12,40 +15,52 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 8 8 1
 WeaponReduction: 15
 E
+T 15002
 #15001
 king welmar~
 King Welmar~
-The wise King Welmar sits here in his throne.
+King Welmar sits here on his throne, and he's looking at the roof.
 ~
-   In his later middle-age, with his beard starting to gray, King Welmar is
-still very powerfully built, and wouldn't take kindly to an attack.  Despite
-that, you know he is well-loved throughout the land, and has a reputation as a
-wise and just ruler.
+   He's sixty-one, and his beard's going gray, and he's still built like a
+door.  You wouldn't want to attack him.  You wouldn't want to disappoint him,
+either.  He's wise, and he's fair, and everybody loves him, and he's just
+been offered all the time that there is.  He looks at you.  'You've been to
+those places', he says.  'You've SEEN them.'  He doesn't ask you what he
+should do.  He's the first person in the whole castle who'd like to, and
+hasn't.
 ~
 11 0 0 0 16 0 0 0 1000 E
 33 9 -9 6d6+418 5d5+5
 330 108900
-6 8 1
+6 6 1
 E
+T 15003
 #15002
 ghost horrible~
 the horrible ghost~
-You hear a frightening wail, and see a horrible ghost approaching.
+Something cold goes by with a wooden spoon, and calls, and waits.
 ~
-   The ghost is almost translucent, and looks really SCARY!
+   You can see the wall through her.  It's a frightful noise, until you hear
+the words.  'SUPPER!' she calls.  'It's getting COLD!' She goes to the door,
+and she looks up the road, and down it.  Nobody's come in yet, and it's been
+ten years.  She'll go for you, if you get in the way.  You aren't one of
+hers.
 ~
 778302 0 0 0 524304 0 0 0 -700 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 0
 E
+T 15004
 #15003
 jim guard royal~
 Jim~
-Jim the Royal Guard is here on duty.
+Jim the Royal Guard is here on duty, and he's guarding the punch.
 ~
-   As all members of the Guard, Jim wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, and he's well trained, and he's wearing his good
+socks.  He'd like the King to live for ever, because of the Fridays.  He met
+his wife on one.  He's met her on nearly all of them since.  They pretend
+that they've never seen each other before.
 ~
 73 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -53,13 +68,16 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 8 8 1
 WeaponReduction: 15
 E
+T 15005
 #15004
 brian guard royal~
 Brian~
-Brian the Royal Guard is here, training with the Master.
+Brian the Royal Guard is here, learning how to be hit.
 ~
-   As all members of the Guard, Brian wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, and he's coming along nicely, and he's got two left
+feet and a bruise from each.  He'd like the King to live for ever.  The King
+had said that he'd be a fine soldier one day, and Brian would like him to be
+there for it.
 ~
 75 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -67,13 +85,16 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 8 8 1
 WeaponReduction: 15
 E
+T 15006
 #15005
 mick guard royal~
 Mick~
-Mick the Royal Guard is here, training with the Master.
+Mick the Royal Guard is here, learning how to duck.
 ~
-   As all members of the Guard, Mick wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, with a dent in it from Brian.  He'd been left on the
+drawbridge in a basket, and he'd been picked up by somebody who'd got his
+crown on crooked.  He'd like the King to live for ever.  He doesn't say why.
+He goes quite red.
 ~
 75 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -81,13 +102,16 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 8 8 1
 WeaponReduction: 15
 E
+T 15006
 #15006
 matt guard royal~
 Matt~
-Matt the Royal Guard is here on duty.
+Matt the Royal Guard is here on duty, and he's looking at the tapestries.
 ~
-   As all members of the Guard, Matt wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, and he moves like a man who's been in a fight, and
+he'd still rather look at pictures.  The King had caught him at it, once.
+They'd stood there for an hour.  He'd like the King to live for ever, since
+nobody else knows who sewed the dragon.
 ~
 73 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -95,14 +119,16 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 8 8 1
 WeaponReduction: 15
 E
+T 15005
 #15007
 jochem guard royal~
 Jochem~
-Jochem the Royal Guard sits here, off duty.
+Jochem the Royal Guard is sitting here, and he's writing a poem.
 ~
-   As all members of the Guard, Jochem wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like a fighter who has seen more
-than one battle, and longs to see the next!
+   He's fought in more than one war, and he used to look forward to the next.
+He's stuck on a rhyme for 'Welmar'. It's for Friday.  'It's to change his
+mind', he says.  He doesn't know what to.  He'd like the King to live for
+ever, so that he'll have the time to finish it.
 ~
 73 0 0 0 0 0 0 0 900 E
 13 16 2 2d2+156 2d2+2
@@ -110,14 +136,16 @@ than one battle, and longs to see the next!
 6 6 1
 WeaponReduction: 15
 E
+T 15007
 #15008
 anne guard royal~
 Anne~
-Anne the Royal Guard is here on duty.
+Anne the Royal Guard is here on duty, and she's watching all the doors.
 ~
-   As all members of the Guard, Anne wears the chain mail required of them as
-uniform.  She seems very well trained, and moves like a fighter who has seen
-more than one battle, and longs to see the next!
+   She's got a scar on her chin, and she's got a very good left hook, and
+she's thought about it more than the rest of them.  'There isn't an heir',
+she says.  'If he goes, it's the barons.'  She'd like him to live for ever,
+and she isn't sure that it's a kind thing to want.
 ~
 73 0 0 0 0 0 0 0 900 E
 13 16 2 2d2+156 2d2+2
@@ -125,14 +153,16 @@ more than one battle, and longs to see the next!
 8 8 2
 WeaponReduction: 15
 E
+T 15005
 #15009
 andrew guard royal~
 Andrew~
-Andrew the Royal Guard is here on duty.
+Andrew the Royal Guard is here on duty, and he's making the tea.
 ~
-   As all members of the Guard, Andrew wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like a fighter who has seen more
-than one battle, and longs to see the next!
+   He's in chain mail, and he's been in a battle, and it's his turn with the
+kettle.  The King had once carried him two miles, with an arrow in his leg.
+It'd been the KING'S leg.  Andrew had only fainted.  He'd like the King to
+live for ever, so that he'll get to pay him back.
 ~
 73 0 0 0 0 0 0 0 900 E
 13 16 2 2d2+156 2d2+2
@@ -140,86 +170,98 @@ than one battle, and longs to see the next!
 8 8 1
 WeaponReduction: 15
 E
+T 15005
 #15010
 bertram bert guard royal~
 Bertram~
-Bertram the Royal Guard is here on duty.
+Bertram the Royal Guard is here on duty, and he's thinking.
 ~
-   As all members of the Guard, Bertram wears the chain mail required of them as
-uniform.  He seems very well trained, and carries his scars with pride.  This
-guy seems tough...
+   He's tough, and he's old, and he's got more scars than teeth.  He's stood
+behind the King for forty years.  'I said yes, on the sheet', he tells you.
+'I'd signed it before I'd thought.  We're the same AGE, him and me.'  He
+looks at his hands.  'I wouldn't want it.  I'd want to be let off.'
 ~
 73 0 0 0 0 0 0 0 900 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
+T 15005
 #15011
 jeanette guard royal~
 Jeanette~
-Jeanette the Royal Guard is here on duty.
+Jeanette the Royal Guard is here on duty, and she's humming a waltz.
 ~
-   As all members of the Guard, Jeanette wears the chain mail required of them
-as uniform.  She seems very well trained, and carries her scars with pride.
-This girl could be nasty if she wanted to...
+   She's got her scars, and she's proud of them, and she can pick up two men
+by their belts.  She'd like the King to live for ever.  She's never once lost
+a fight, and she says that she'd count this as losing one.
 ~
 73 0 0 0 0 0 0 0 900 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 2
 E
+T 15005
 #15012
 peter captain guard royal~
 Peter, the Captain of the Royal Guard~
 Peter, the Captain of the Royal Guard, walks around inspecting.
 ~
-   As all members of the Guard, Peter wears the chain mail required of them as
-uniform.  Even though all the other guards seem well trained, you realize none
-of them would stand a chance against this man in a fight.  He stands at least
-two meters tall, but still moves with an almost feline grace.  He actually
-radiates strength and confidence, and you have to fight a sudden urge to come to
-attention as you see him.
+   He's two meters tall, and he moves like a cat, and none of the rest of
+them would stand a chance.  You find that you're standing up straight.  He's
+got a plan for everything.  He's got a plan for dragons, and for floods, and
+for bees.  There's a page in his book that says 'HIS MAJESTY', and it's
+blank, and he's turned down the corner.  He'd very much like not to need it.
 ~
 73 0 0 0 0 0 0 0 900 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
+T 15008
 #15013
 master trainingmaster~
 the Training Master~
-The Training Master is here, supervising.
+The Training Master is here, and he's counting, 'One, two, three.'
 ~
-   Aged, but experienced, the Training Master is skilled in the use of virtually
-every weapon type invented by Man.
+   He's old, and he can use every weapon that anybody's ever thought of, and
+two that he's kept quiet about.  He'd taught the King to fight, and he'd
+taught him to dance.  'It's the same thing', he says.  'You've got to know
+when to stop.'  Then he looks as if he wishes that he hadn't said it.
 ~
 75 0 0 0 0 0 0 0 950 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
+T 15009
 #15014
 herald royal~
 the Royal Herald~
-The Royal Herald is standing here.
+The Royal Herald is standing here, with two scrolls.
 ~
-   This is a young, powerfully built man, whose primary function is to make
-Royal Announcements.
+   He's young, and he's large, and he's got the loudest voice in the land.
+He's got two scrolls ready for Friday.  One says, 'HE SAID YES!' and there
+are trumpets drawn on it.  The other one says, 'HE SAID NO.' He's tried to
+read that one out in front of a mirror.  He can't get to the end.
 ~
 72 0 0 0 0 0 0 0 800 E
 18 16 0 3d3+207 3d3+3
 180 32400
 8 8 1
 E
+T 15010
 #15015
 ergan murderer~
 Ergan the Murderer~
-Slumped in a corner you see Ergan, aka the Murderer of Townsbridge.
+Ergan the Murderer sits in the corner, and he's holding on to his own hand.
 ~
-   You remember a time almost a decade ago, when the news of the day was how
-this man had slaughtered the entire population of the little village of
-Townsbridge.  He was imprisoned, and here he is - a shadow of the undoubtedly
-great warrior he once was, but still to be reckoned with.
+   He'd killed everybody in Townsbridge, ten years ago.  You'll have heard.
+He'd been the watch there, and a great fighter, and there isn't much left of
+him.  He's got his left hand around his right wrist, and he's holding it so
+tight that it's gone white.  'Don't stand there', he says.  'Please.  It
+isn't ME. Stand over THERE.' He's asked twice if the lamp could be given to
+him, so that he'd never stop being sorry.  The King said no to that, as well.
 ~
 24828 0 0 0 589824 0 0 0 -1000 E
 13 16 2 2d2+156 2d2+2
@@ -227,52 +269,63 @@ great warrior he once was, but still to be reckoned with.
 6 6 1
 WeaponReduction: 15
 E
+T 15011
 T 15000
 #15016
 butler james~
 James the Butler~
-James the Butler is standing here, looking pompous.
+James the Butler is standing here, and he's noticed your boots.
 ~
-   The typical perfect butler: upper middle age, a bit bald and with an
-impressive belly.
+   He's a bit bald, and he's got a wonderful stomach, and nobody's ever heard
+him come into a room.  He's looked after the King for thirty years.  He's put
+the box straight, twice a day, and he's never once asked about it.  'It isn't
+my place', he says.  His tray's shaking, only a little.
 ~
 73 0 0 0 0 0 0 0 500 E
 8 18 5 1d1+80 1d2+1
 80 6400
 8 8 1
 E
+T 15012
 #15017
 woman cleaning~
 the Cleaning Woman~
-There is a Cleaning Woman here, trying not be noticed.
+There's a cleaning woman here, and she's humming, and you're in her way.
 ~
-   Although she has a menial job, she seems to like it.
+   She does the floors, and she likes it.  'They get dirty', she says, 'and
+then I do them, and they're LOVELY, and then they get dirty.  What'd I do
+with a floor that stayed clean?  I'd only stand there.'  She's told that to
+the King.  He'd written it down.
 ~
 73 0 0 0 0 0 0 0 800 E
 1 20 9 0d0+10 1d2+0
 10 100
 8 8 2
 E
+T 15013
 #15018
 cockroach roach~
 the cockroach~
-A large cockroach is crawling by the wall.
+A large cockroach is crawling by the wall, with a crust.
 ~
-   Very large indeed, and they say cockroaches are hard to kill...
+   It's a very big one, and people say that they'll live for ever, and
+nobody's ever thought of asking them if they like it.
 ~
 196696 0 0 0 0 0 0 0 -250 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 0
 E
+T 15014
 #15019
 astrologer~
 the Astrologer~
-The Astrologer is sitting here, studying a book.
+The Astrologer is sitting here, and he's counting under his breath.
 ~
-   He is old and white-haired, with a long beard.  As you see him, you can
-almost believe the rumors about stars deciding Fate, and that astrology is
-capable of seeing the future.
+   He's old, and he's white all over, and he's got a beard with a pencil in
+it.  He can tell you what's going to happen, mostly on Thursdays.  He's
+stopped, though.  The stars have stopped going out, and it's put him off.
+'They're SUPPOSED to', he says.  'That's how you know that they're lit.'
 ~
 26651 0 0 0 0 0 0 0 900 E
 23 13 -3 4d4+299 3d3+3
@@ -280,90 +333,108 @@ capable of seeing the future.
 6 6 1
 WeaponReduction: 20
 E
+T 15015
 #15020
 tim guard lifeguard~
 Tim, the King's Lifeguard~
-Tim, the King's Lifeguard, is standing here.
+Tim, the King's Lifeguard, is standing here. He's the one on the left.
 ~
-   This guy looks just like his twin, Tom.  There seems to be no doubt that he
-is completely prepared to give his life for the King, if necessary.
+   He's just like Tom.  He'd give his life for the King, and he'd do it
+before breakfast.  It's only just come to him that if the King says yes,
+nobody will ever need him to.
 ~
 11 0 0 0 16 0 0 0 900 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 15016
 #15021
 tom guard lifeguard~
 Tom, the King's Lifeguard~
-Tom, the King's Lifeguard, is standing here.
+Tom, the King's Lifeguard, is standing here. He's the one on the right.
 ~
-   This guy looks just like his twin, Tim.  There seems to be no doubt that he
-is completely prepared to give his life for the King, if necessary.
+   He's just like Tim.  He'd give his life for the King, and he's worked it
+out, and if the King says no, there's one thing that he can't stand in front
+of.  He's been practicing anyway.
 ~
 11 0 0 0 16 0 0 0 900 E
 17 17 0 3d3+195 2d2+2
 170 28900
 8 8 1
 E
+T 15016
 #15022
 chef cook~
 the Chef~
-The Chef is here, shouting orders to the other cooks.
+The Chef is here, and he's shouting at a pie.
 ~
-   It seems he has been tasting his own food a bit too enthusiastically.  He is,
-in other words, a bit fat.
+   He's round, and he's red, and he tastes everything twice.  He'd started
+here at fourteen, and he'd burned the King's egg on his first day, and the
+King had eaten it.  All of it!  He'd said, 'Thank you.'  The Chef had cried
+into the sink.  He's cooked him an egg every morning since, and he's counted
+them.
 ~
 26778 0 0 0 0 0 0 0 500 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
+T 15017
 #15023
 cook~
 the cook~
-There is a cook here, making himself busy with a pot.
+There's a cook here, and he's got four pots and two hands.
 ~
-   A junior cook, eager to do the Chef's bidding.
+   He's very keen, and he's got flour up to the ears.  'Four hundred pies',
+he says.  'And then on Saturday they'll all be GONE.' He sounds terribly
+pleased about it.
 ~
 138 0 0 0 0 0 0 0 300 E
 4 19 7 0d0+40 1d2+0
 40 1600
 8 8 1
 E
+T 15018
 #15024
 david man guard~
 David~
 David, a big, mean-looking man, stands here, guarding the door.
 ~
-   He really is big, and you get the feeling he wouldn't take kindly to an
-attempt to get past him.
+   He really is big, and you don't think that he'd like it if you tried to
+get by.  He's got a flower behind his ear.  He looks at you as if you'd
+better not have seen it.
 ~
 11 0 0 0 16 0 0 0 250 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
+T 15019
 #15025
 dick man guard~
 Dick~
 Dick, a big, mean-looking man, stands here, guarding the door.
 ~
-   He really is big, and you get the feeling he wouldn't take kindly to an
-attempt to get past him.
+   He really is big, and you don't think that he'd like it if you tried to
+get by.  It's his turn to lead, on Friday.  He's written 'LEFT' on the back
+of one hand, and he's written 'LEFT' on the back of the other.
 ~
 11 0 0 0 16 0 0 0 250 E
 19 16 -1 3d3+218 3d3+3
 190 36100
 8 8 1
 E
+T 15019
 #15026
 jerry guard royal~
 Jerry~
-Jerry the Royal Guard is here off duty, playing dice.
+Jerry the Royal Guard is here off duty, and he's winning at dice.
 ~
-   As all members of the Guard, Jerry wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, and there are forty buttons in his helmet, and not one
+of them's his.  He's been taking bets on what the King's going to say.
+They've all bet on yes.  He can't find anybody to bet on no, and he won't do
+it himself, and he says that it's bad for business.
 ~
 73 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -371,13 +442,15 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 5 5 1
 WeaponReduction: 15
 E
+T 15020
 #15027
 michael guard royal~
 Michael~
-Michael the Royal Guard is here off duty, playing dice.
+Michael the Royal Guard is here off duty, and he's losing at dice.
 ~
-   As all members of the Guard, Michael wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like an experienced fighter.
+   He's in chain mail, and he's holding it shut.  He's lost every game since
+last spring.  He'd like the King to live for ever, since it's got to be his
+own turn to win one DAY.
 ~
 73 0 0 0 0 0 0 0 800 E
 11 17 3 2d2+132 1d2+1
@@ -385,14 +458,16 @@ uniform.  He seems very well trained, and moves like an experienced fighter.
 5 5 1
 WeaponReduction: 15
 E
+T 15020
 #15028
 hans guard royal~
 Hans~
-Hans the Royal Guard is here on duty.
+Hans the Royal Guard is here on duty, and he's lighting the lanterns.
 ~
-   As all members of the Guard, Hans wears the chain mail required of them as
-uniform.  He seems very well trained, and moves like a fighter who has seen more
-than one battle, and longs to see the next!
+   He's been in more than one war, and he's got a very steady hand.  He
+lights them, and they burn down, and he lights them again.  'Somebody'd said
+that we could use a white one', he says.  'You'd only have to do it once.'
+He looks at his match.  'I don't know.  I LIKE doing it.'
 ~
 73 0 0 0 0 0 0 0 900 E
 13 16 2 2d2+156 2d2+2
@@ -400,28 +475,32 @@ than one battle, and longs to see the next!
 8 8 1
 WeaponReduction: 15
 E
+T 15005
 #15029
 boris guard royal~
 Boris~
-Boris the Royal Guard is here on duty.
+Boris the Royal Guard is here on duty, and nobody's told him why.
 ~
-   As all members of the Guard, Boris wears the chain mail required of them as
-uniform.  He seems very well trained, and carries his scars with pride.  This
-guy seems tough...
+   He's tough, and he's got his scars, and he's been guarding the bottom of
+this tower for nine years.  Nobody's ever tried to get in.  He'd like the
+King to live for ever, since it was the King who'd told him to stand here,
+and he's the only one who knows what it's for.
 ~
 73 0 0 0 0 0 0 0 900 E
 15 17 1 3d3+172 2d2+2
 150 22500
 8 8 1
 E
+T 15005
 #15030
 zombie villager~
 the zombie~
-A zombie is shambling over some corpses here, moving quite silently.
+A thin, gray man in his burying clothes is walking up and down here.
 ~
-   It is entirely possible that this zombie was once one of the villagers of
-Townsbridge who has been brought to an undead life by a fuelling desire for
-revenge.
+   He'd lived in Townsbridge, and he'd died in it, and he'd been let lie.  He
+doesn't know you, and he doesn't know his own name, though it's right behind
+him on a board.  He'll fight you, since he thinks that it's still that night.
+He's only trying to get to the door.
 ~
 696378 0 0 0 524368 0 0 0 0 E
 11 17 3 2d2+132 1d2+1
@@ -429,14 +508,15 @@ revenge.
 8 8 0
 WeaponReduction: 15
 E
+T 15021
 #15031
 skeleton villager~
 the skeleton~
-A skeleton is moving about with a loud clatter here, climbing over corpses.
+Some bones are walking around here, very carefully, with a jug of roses.
 ~
-   It is entirely possible that this skeleton was once one of the villagers of
-Townsbridge who has been brought to an undead life by a fuelling desire for
-revenge.
+   It had been somebody, in Townsbridge.  It can't have been a very big
+somebody.  It'll fight you if you come near, with whatever it's got.  It puts
+the jug down first.
 ~
 696378 0 0 0 80 0 0 0 0 E
 10 17 4 2d2+120 1d2+1
@@ -444,19 +524,24 @@ revenge.
 8 8 0
 WeaponReduction: 15
 E
+T 15021
 #15032
 pit fiend demon~
 the pit fiend~
-A large demon surrounded by flames rises out of the dark pool.
+A huge demon stands up out of the black pool, and it's in a foul temper.
 ~
-   It is a horrifying thing, this demonic creature from the depths of the Abyss.
-It glares down at you through blood-red eyes, and bares its huge white fangs and
-its razor-sharp talons.
+   It's all fire, and teeth, and claws, and it's a good deal older than the
+wood.  It'd killed a whole village, with another man's hand, and it's kept
+the sword.  It'd liked the QUIET. Then somebody else's light had come along,
+and they'd all got up again!  It hates the lamps.  It'd hate anybody who's
+got one.  It isn't on your side, though.  It hates you, too, and you're
+nearer.
 ~
 256058 0 0 0 80 0 0 0 1000 E
 33 9 -9 6d6+418 5d5+5
 330 108900
-6 8 1
+6 6 1
 E
+T 15022
 T 15001
 $
