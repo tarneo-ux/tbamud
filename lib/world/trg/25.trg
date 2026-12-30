@@ -418,4 +418,182 @@ switch %random.2%
   break
 done
 ~
+#2525
+Spellbinder's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say HOLD STILL! ...No, it does. That's what I don't like about it.
+  break
+  case 2
+    emote ties a knot in nothing, and gives it a pull, and nods.
+  break
+done
+~
+#2526
+Golem Maker's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say There. Now you've got a nice face. Mind the stairs.
+  break
+  case 2
+    emote looks at a gap in a row of golems, and blows his nose.
+  break
+done
+~
+#2527
+Cloth golem's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote falls over, and gets up as something else.
+  break
+  case 2
+    emote holds its pocket open, and a mouse gets out, and says thank you.
+  break
+done
+~
+#2528
+Illusionist's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say GRR! ...Too much? I can do a goose.
+  break
+  case 2
+    emote turns blue, and then into a hat stand, and then into an old man in a nightshirt.
+  break
+done
+~
+#2529
+Necromancer's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    say Lie DOWN, can't you! I said the WORDS! I said them TWICE!
+  break
+  case 2
+    emote ties a ribbon around a skeleton's wrist, and waits, and takes it off again.
+  break
+done
+~
+#2530
+Tired giant's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote lies down on the floor, and closes his eyes, and opens them again, and gets up.
+  break
+  case 2
+    emote yawns, and it goes on for a minute, and doesn't help.
+  break
+done
+~
+#2531
+Faceless witch's small talk~
+0 b 1
+~
+switch %random.3%
+  case 1
+    emote giggles, and it goes right down your back.
+  break
+  case 2
+    say That one can't bear to be alone. Write it DOWN, dear.
+  break
+  case 3
+    emote waves at somebody in a mirror. They don't wave back.
+  break
+done
+~
+#2532
+Librarian's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    %echo% The Librarian mumbles, 'Nine books. NINE', and turns his cheek over.
+  break
+  case 2
+    %echo% The Librarian stamps something in his sleep. It's his own hand.
+  break
+done
+~
+#2533
+Gray Master's small talk~
+0 b 4
+~
+switch %random.3%
+  case 1
+    say A hundred and fourteen. It was a hundred and thirteen this morning.
+  break
+  case 2
+    say I don't think that we FOUND it, you know. I think that we picked it up.
+  break
+  case 3
+    emote moves a pebble from one side to the other, and back.
+  break
+done
+~
+#2534
+Dark Master's small talk~
+0 b 4
+~
+switch %random.2%
+  case 1
+    say The WORLD shall kneel! On Monday. I've got a thing on Monday. TUESDAY.
+  break
+  case 2
+    emote laughs a terrible laugh, and somewhere behind him a dog wakes up, and barks.
+  break
+done
+~
+#2535
+White Master's small talk~
+0 b 4
+~
+switch %random.2%
+  case 1
+    say Nobody ought to have to lose anybody. What's wrong with that? Tell me what's WRONG with that.
+  break
+  case 2
+    emote straightens a pen that wasn't crooked.
+  break
+done
+~
+#2536
+Calico cat's small talk~
+0 b 2
+~
+switch %random.2%
+  case 1
+    emote gets up, and turns around three times, and takes the rest of the cushion.
+  break
+  case 2
+    emote looks at the pale light to the north, and its fur goes up.
+  break
+done
+~
+#2537
+Grand Mistress's small talk~
+0 b 4
+~
+switch %random.3%
+  case 1
+    say It was so cold. And it was so WARM. You'd have picked it up, too.
+  break
+  case 2
+    say People ask me how I've stayed so young. Nobody's ever asked me if I've got tired of it.
+  break
+  case 3
+    emote strokes the cat, and looks north, and counts something under her breath.
+  break
+done
+~
 $~

@@ -2819,6 +2819,7 @@ static const struct {
   zone_vnum number;
   const char *name;
 } former_zone_names[] = {
+  { 26, "High Tower of Magic II" },
   { 40, "Mines of Moria" },
   { 41, "Mines of Moria" },
   { 51, "Drow City" },
