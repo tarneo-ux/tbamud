@@ -53,6 +53,7 @@ if %actor.is_pc%
     bow
     wait 1 sec
     say may I suggest you visit the newbie zones under HELP AREAS by typing TELEPORT NEWBIE.
+    say And see the kind soul in the donation room, east of the temple. She has something for you.
   end
   if %actor.level% >= 30
     wait 1 sec

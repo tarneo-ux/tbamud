@@ -16,6 +16,7 @@
 #include "structs.h"
 #include "utils.h"
 #include "constants.h"
+#include "db.h"
 #include "handler.h"
 #include "spells.h"
 
@@ -217,6 +218,74 @@ static void test_item_bonuses_add_up_to_a_limit(void)
     TEST_ASSERT_EQUAL_STRING("", apply_unit(APPLY_STR));
 }
 
+static struct obj_data *new_item(bool newbie)
+{
+    struct obj_data *obj;
+
+    CREATE(obj, struct obj_data, 1);
+    obj->item_number = NOTHING;
+    IN_ROOM(obj) = NOWHERE;
+    obj->worn_on = NOWHERE;
+    obj->short_description = "a test item";
+    GET_OBJ_TYPE(obj) = ITEM_CONTAINER;
+    if (newbie)
+        SET_BIT_AR(GET_OBJ_EXTRA(obj), ITEM_NEWBIE);
+    obj->next = object_list;
+    object_list = obj;
+    return obj;
+}
+
+/* Newbie-only items go at the limit, wherever they are, and nothing else does. */
+static void test_newbie_items_dissolve_at_the_limit(void)
+{
+    struct obj_data *worn = new_item(TRUE), *bag = new_item(FALSE);
+    struct obj_data *newbie_bag = new_item(TRUE), *kept = new_item(FALSE);
+
+    worn->affected[0].location = APPLY_HITROLL;
+    worn->affected[0].modifier = 3;
+    GET_LEVEL(&ch) = NEWBIE_LEVEL_LIMIT - 1;
+    equip_char(&ch, worn, WEAR_BODY);
+    TEST_ASSERT_EQUAL_PTR(worn, GET_EQ(&ch, WEAR_BODY));
+    TEST_ASSERT_EQUAL_INT(3, GET_HITROLL(&ch));
+    obj_to_char(bag, &ch);
+    obj_to_obj(newbie_bag, bag);
+    obj_to_obj(kept, newbie_bag);
+
+    dissolve_newbie_items(&ch);
+    TEST_ASSERT_EQUAL_PTR(worn, GET_EQ(&ch, WEAR_BODY));
+    TEST_ASSERT_EQUAL_PTR(newbie_bag, bag->contains);
+
+    GET_LEVEL(&ch) = NEWBIE_LEVEL_LIMIT;
+    dissolve_newbie_items(&ch);
+    TEST_ASSERT_NULL(GET_EQ(&ch, WEAR_BODY));
+    TEST_ASSERT_EQUAL_INT(0, GET_HITROLL(&ch));
+    TEST_ASSERT_NULL(bag->contains);
+    /* What was in the newbie-only bag is saved. */
+    TEST_ASSERT_EQUAL_PTR(kept, ch.carrying);
+    TEST_ASSERT_EQUAL_PTR(bag, kept->next_content);
+
+    extract_obj(kept);
+    extract_obj(bag);
+}
+
+/* Staff and monsters keep them, whatever their level. */
+static void test_staff_and_monsters_keep_newbie_items(void)
+{
+    struct obj_data *obj = new_item(TRUE);
+
+    equip_char(&ch, obj, WEAR_BODY);
+    GET_LEVEL(&ch) = LVL_IMMORT;
+    dissolve_newbie_items(&ch);
+    TEST_ASSERT_EQUAL_PTR(obj, GET_EQ(&ch, WEAR_BODY));
+
+    GET_LEVEL(&ch) = NEWBIE_LEVEL_LIMIT;
+    SET_BIT_AR(MOB_FLAGS(&ch), MOB_ISNPC);
+    dissolve_newbie_items(&ch);
+    TEST_ASSERT_EQUAL_PTR(obj, GET_EQ(&ch, WEAR_BODY));
+
+    extract_obj(obj);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -230,6 +299,8 @@ int main(void)
     RUN_TEST(test_player_flags_are_never_innate);
     RUN_TEST(test_other_flags_on_the_same_affect_still_drop);
     RUN_TEST(test_item_bonuses_add_up_to_a_limit);
+    RUN_TEST(test_newbie_items_dissolve_at_the_limit);
+    RUN_TEST(test_staff_and_monsters_keep_newbie_items);
 
     return UNITY_END();
 }

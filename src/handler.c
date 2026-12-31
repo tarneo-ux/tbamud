@@ -1044,6 +1044,83 @@ void extract_obj(struct obj_data *obj)
   free_obj(obj);
 }
 
+static bool list_has_newbie_item(struct obj_data *list)
+{
+  for (; list; list = list->next_content)
+    if (OBJ_FLAGGED(list, ITEM_NEWBIE) || list_has_newbie_item(list->contains))
+      return TRUE;
+
+  return FALSE;
+}
+
+/* Tell ch, who has just reached the last level before NEWBIE_LEVEL_LIMIT, that
+ * the newbie-only items are about to go. */
+void warn_newbie_items(struct char_data *ch)
+{
+  int i;
+  bool found = list_has_newbie_item(ch->carrying);
+
+  for (i = 0; i < NUM_WEARS && !found; i++)
+    if (GET_EQ(ch, i))
+      found = OBJ_FLAGGED(GET_EQ(ch, i), ITEM_NEWBIE) ||
+        list_has_newbie_item(GET_EQ(ch, i)->contains);
+
+  if (found)
+    send_to_char(ch, "The kind soul's gifts flicker, and for a moment you can see through them.\r\n"
+      "They will not last past your next level.\r\n");
+}
+
+/* Destroy one newbie-only item.  Whatever is inside goes to ch. */
+static void dissolve_obj(struct char_data *ch, struct obj_data *obj)
+{
+  struct obj_data *inside;
+
+  if (obj->worn_by)
+    act("You are zapped by $p!  The illusion breaks, and only dust is left.", FALSE, ch, obj, 0, TO_CHAR);
+  else
+    act("The illusion of $p breaks, and only dust is left.", FALSE, ch, obj, 0, TO_CHAR);
+  act("$p dissolves into dust in $n's hands.", TRUE, ch, obj, 0, TO_ROOM);
+
+  while ((inside = obj->contains)) {
+    obj_from_obj(inside);
+    obj_to_char(inside, ch);
+  }
+  extract_obj(obj);
+}
+
+static void dissolve_list(struct char_data *ch, struct obj_data *list)
+{
+  struct obj_data *next;
+
+  for (; list; list = next) {
+    next = list->next_content;
+    dissolve_list(ch, list->contains);
+    if (HAS_OUTGROWN(ch, list))
+      dissolve_obj(ch, list);
+  }
+}
+
+/* Destroy every newbie-only item that ch has outgrown, worn, carried or in a
+ * bag.  heartbeat() calls this every second, so it also covers logging in, being
+ * handed such an item and putting one on.  It must not run where a level is
+ * gained: that is often in the middle of a blow, and the code around the blow
+ * still uses the weapon. */
+void dissolve_newbie_items(struct char_data *ch)
+{
+  int i;
+
+  if (IS_NPC(ch) || GET_LEVEL(ch) < NEWBIE_LEVEL_LIMIT || GET_LEVEL(ch) >= LVL_IMMORT)
+    return;
+
+  for (i = 0; i < NUM_WEARS; i++)
+    if (GET_EQ(ch, i)) {
+      dissolve_list(ch, GET_EQ(ch, i)->contains);
+      if (HAS_OUTGROWN(ch, GET_EQ(ch, i)))
+        dissolve_obj(ch, GET_EQ(ch, i));
+    }
+  dissolve_list(ch, ch->carrying);
+}
+
 static void update_object(struct obj_data *obj, int use)
 {
   /* dont update objects with a timer trigger */

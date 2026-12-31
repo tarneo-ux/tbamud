@@ -782,6 +782,13 @@ do                                                              \
 #define OBJ_LEVEL_LEEWAY        8
 /** The level a player needs to wear, wield or hold obj. */
 #define GET_OBJ_MIN_LEVEL(obj)  MAX(0, GET_OBJ_LEVEL(obj) - OBJ_LEVEL_LEEWAY)
+/** The level at which players lose their newbie-only items. */
+#define NEWBIE_LEVEL_LIMIT      10
+/** Whether obj is newbie-only and ch is past that.  Monsters and staff can use
+ * such items at any level. */
+#define HAS_OUTGROWN(ch, obj)   (OBJ_FLAGGED((obj), ITEM_NEWBIE) && !IS_NPC(ch) && \
+                                 GET_LEVEL(ch) >= NEWBIE_LEVEL_LIMIT && \
+                                 GET_LEVEL(ch) < LVL_IMMORT)
 /** Type of obj. */
 #define GET_OBJ_TYPE(obj)	((obj)->obj_flags.type_flag)
 /** Cost of obj. */

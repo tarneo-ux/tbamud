@@ -476,6 +476,7 @@ const char *extra_bits[] = {
   "KEEN",
   "UNDEAD_BANE",
   "HUNGRY",
+  "NEWBIE_ONLY",
   "\n"
 };
 

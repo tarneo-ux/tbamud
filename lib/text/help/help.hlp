@@ -4577,6 +4577,25 @@ some of the item's other bonuses.
 
 See also: ITEM-BONUSES, SCORE, IDENTIFY, OEDIT-FLAGS
 #0
+KIND-SOUL ILLUSIONS NEWBIE_ONLY NEWBIEITEMS
+
+   The kind soul in the Midgaard Donation Room, east of the temple, gives every
+character below level 10 a weapon and a piece of body armor made for their class.
+Both are about twice as strong as what you will find for yourself.
+
+   They are illusions.  When you reach level 10 they dissolve into dust, whether
+you wear them, carry them or keep them in a bag.  Nobody can sell or donate them,
+and nobody of level 10 or higher can use them.  If you lose one before then, go
+back to the kind soul and she will give you another.
+
+   Have something real ready by then.  The weapon shop and the armory in Midgaard
+sell a weapon and body armor for each class that you can use from level 7.
+
+   For builders: NEWBIE_ONLY is an extra flag in the item editor.  Give such an
+item NO_SELL and NO_DONATE too, and an item level of 9 or lower.
+
+See also: DONATE, LEVELS, OEDIT-FLAGS
+#0
 IDLE VOID LIMBO
 
    If you are idle for an extended amount of time you will be pulled into the
@@ -6706,8 +6725,10 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 22)  KEEN            Critical hits on one more number. Weapons only.
 23)  UNDEAD_BANE     +2 to hit and 2d6 damage to the undead. Weapons only.
 24)  HUNGRY          Whoever uses the item heals half as fast.
+25)  NEWBIE_ONLY     The item dissolves when its owner reaches level 10.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
+For 25, see HELP NEWBIE_ONLY.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages

@@ -800,3 +800,6 @@ __attribute__((weak)) void load_visited_zones(FILE *fl, struct char_data *ch)
 { (void)fl; (void)ch; }
 __attribute__((weak)) bool use_teleporter(struct char_data *ch, char *argument)
 { (void)ch; (void)argument; return FALSE; }
+
+__attribute__((weak))
+void warn_newbie_items(struct char_data *ch) { (void)ch; }

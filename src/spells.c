@@ -318,6 +318,8 @@ ASPELL(spell_identify)
     send_to_char(ch, "Weight: %d, Value: %d, Rent: %d, Item level: %d, Level needed: %d\r\n",
                      GET_OBJ_WEIGHT(obj), GET_OBJ_COST(obj), GET_OBJ_RENT(obj), GET_OBJ_LEVEL(obj),
                      GET_OBJ_MIN_LEVEL(obj));
+    if (OBJ_FLAGGED(obj, ITEM_NEWBIE))
+      send_to_char(ch, "Newbie only: levels 1 to %d\r\n", NEWBIE_LEVEL_LIMIT - 1);
 
     switch (GET_OBJ_TYPE(obj)) {
     case ITEM_SCROLL:

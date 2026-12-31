@@ -156,4 +156,64 @@ asleep on the first page.
 ~
 A
 13 3
+#18616
+shield practice dented~
+a dented practice shield~
+A dented practice shield is lying here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+5 0 0 0
+5 20 0 2 0
+E
+shield practice dented~
+   It has more dents than flat parts.  Somebody has painted a face around the
+largest one.
+~
+A
+13 3
+#18617
+boots pair chalk dusted chalk-dusted~
+a pair of chalk-dusted boots~
+A pair of boots is standing here in a small ring of chalk dust.~
+~
+9 0 0 0 0 ag 0 0 0 0 0 0 0
+4 0 0 0
+3 20 0 3 0
+E
+boots pair chalk dusted chalk-dusted~
+   They're sturdy, they fit nearly anyone, and the chalk never quite comes
+out.
+~
+A
+13 3
+#18618
+cord practice braided~
+a braided practice cord~
+A braided cord is lying here, tied in a loop.~
+~
+9 0 0 0 0 am 0 0 0 0 0 0 0
+2 0 0 0
+1 20 0 4 0
+E
+cord practice braided~
+   The Halls give one to each class.  This one has been worn for much longer
+than a class should last.
+~
+A
+13 5
+#18619
+belt wide brewer~
+a brewer's wide belt~
+A wide leather belt is lying here.  It smells of hops.~
+~
+9 0 0 0 0 al 0 0 0 0 0 0 0
+0 0 0 0
+3 20 0 5 0
+E
+belt wide brewer~
+   It was made for lifting barrels.  It keeps your back straight, and your
+swing with it.
+~
+A
+18 1
 $~

@@ -475,8 +475,9 @@
 #define ITEM_KEEN             21   /**< Weapon threatens criticals more often */
 #define ITEM_UNDEAD_BANE      22   /**< Weapon hits the undead better and harder */
 #define ITEM_HUNGRY           23   /**< Wearer heals half as fast */
+#define ITEM_NEWBIE           24   /**< Dissolves at NEWBIE_LEVEL_LIMIT */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    24
+#define NUM_ITEM_FLAGS    25
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
