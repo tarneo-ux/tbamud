@@ -10,7 +10,7 @@ back onto the chain, and hands him his parcel.  'He's most polite', says the
 Knight.  'He cried, last time.'
 ~
 26894 0 0 0 16 0 0 0 1000 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 1
 WeaponReduction: 25
@@ -44,7 +44,7 @@ blanket in the corner, and he's knitted it himself, and it's had to be
 knitted again quite often.
 ~
 256120 0 0 0 65552 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20

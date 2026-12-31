@@ -8,7 +8,7 @@ uniform he sits on top of a powerful nightmare.  He turns toward you and levels
 his sword at your neck, just before he charges.
 ~
 72 0 0 0 80 0 0 0 -250 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -65,7 +65,7 @@ body twitches almost uncontrollably as he scans you deciding if it is worth the
 risk to try to make you his next meal.
 ~
 524488 0 0 0 0 0 0 0 -5 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 BareHandAttack: 4
@@ -83,7 +83,7 @@ A gray-skinned goblin is prowling around here.
 nasty expression
 ~
 2248 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 0
 BareHandAttack: 5
@@ -103,7 +103,7 @@ unnoticed until it struck.  Made of crystals and minerals it is slow but
 powerful.
 ~
 10 0 0 0 4 0 0 0 -290 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 7
@@ -123,7 +123,7 @@ carapace of this creature provides it with a protective shells while its
 stinger drips with a nasty venom.
 ~
 200 0 0 0 0 0 0 0 0 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 0
 BareHandAttack: 1
@@ -143,7 +143,7 @@ doomguard.  Like an invisible man in visible armor it forever walks the halls
 of the citadel protecting it from outside threats.
 ~
 4168 0 0 0 0 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 0
 WeaponReduction: 20
@@ -162,7 +162,7 @@ nightmare is in a vaguely humanoid shape.  It jerks and quirks as if it is not
 totally in control of its own movements.
 ~
 42 0 0 0 4 0 0 0 -50 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 6
@@ -182,7 +182,7 @@ hands clutch at his scythe.  His bony skull only partially concealed by his
 black robe.  He looks at you a moment before he attacks.
 ~
 40970 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 3
@@ -223,7 +223,7 @@ green glow that flows from deep within the Doomguard.  Who can guess what foul
 dwenomers have been placed on this armor to give it its vital force.
 ~
 40970 0 0 0 16 0 0 0 -500 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 BareHandAttack: 10
@@ -243,7 +243,7 @@ eternally hungry.  He likes to take his victims here to eat in peace.  Will you
 be his next victim.
 ~
 532556 0 0 0 16 0 0 0 -60 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 BareHandAttack: 9
@@ -263,7 +263,7 @@ Playing with rattles or slingshots or tops and the like.  It seems content with
 its lot in life.
 ~
 4106 0 0 0 0 0 0 0 -200 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -303,7 +303,7 @@ she wears are woven with the vastness of space.  She sits on her throne,
 glaring at you while her children scuttle about her.
 ~
 253962 0 0 0 64 0 0 0 -1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 BareHandAttack: 12
@@ -322,7 +322,7 @@ a flawed doomguard in on assignment, patrolling outside the citadel walls here.
 relegated to outerpatrol due to its inferior quality.
 ~
 72 0 0 0 0 0 0 0 0 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 BareHandAttack: 10
@@ -338,7 +338,7 @@ Like an invisible man in visible armor, it forever walks the halls of the
 citadel.
 ~
 4168 0 0 0 64 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25
@@ -355,7 +355,7 @@ Scarlet Fever stands here with her hand on her saber
    She looks diseased.
 ~
 72 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -410,7 +410,7 @@ A Large venus flytrap pokes itself out of the vines here.
    It is a venus flytrap.  What more do you people want?
 ~
 10 0 0 0 64 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 0
 WeaponReduction: 20

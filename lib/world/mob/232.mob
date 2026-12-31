@@ -7,7 +7,7 @@ A tall man wearing a wizards hat stands behind a counter.
 his eyes.  His hat makes him look very comical.
 ~
 256030 0 0 0 73808 0 0 0 600 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 12
@@ -22,7 +22,7 @@ A beautiful Baker stands behind a counter full of goodies.
 her nose.  She is very attractive and has a friendly attitude.
 ~
 256030 0 0 0 8272 0 0 0 150 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 2
 WeaponReduction: 20
@@ -37,7 +37,7 @@ questionable.  His beard needs to be tended to.  He looks as though he could get
 out and exercise a LOT!
 ~
 256026 0 0 0 80 0 0 0 -200 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -51,7 +51,7 @@ You see Lora Croft examining some of the weapons she sells.
 is almost see through.  She looks very strong yet feminine
 ~
 256026 0 0 0 8272 0 0 0 250 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 2
 WeaponReduction: 20
@@ -67,7 +67,7 @@ his waist.  He seems to know what he is doing though, all the Pets seem to
 worship him.
 ~
 256030 0 0 0 8272 0 0 0 300 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -81,7 +81,7 @@ A Sabertooth Tiger stands here protecting it's owner.
 you suspiciously, growling at you as you try to approach.
 ~
 237598 0 0 0 65616 0 0 0 -100 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 0
 BareHandAttack: 4
@@ -96,7 +96,7 @@ A large anaconda watches you closely.
 good you taste.
 ~
 206862 0 0 0 80 0 0 0 -100 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 0
 BareHandAttack: 6
@@ -112,7 +112,7 @@ he swings the hammer.  He is very strong and has a soft smile.  He looks pleased
 to see you.
 ~
 188426 0 0 0 80 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 7

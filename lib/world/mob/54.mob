@@ -9,7 +9,7 @@ is that lies over this city, and he has got it down to eleven pages.  The
 last one says, 'Oh dear.'  He doesn't show it to people.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -23,7 +23,7 @@ one eye for you.  He can teach you the ways of the clerics.  He never goes to
 the parties.  He says that he can't hear anything there.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -38,7 +38,7 @@ hour once, by himself, so that the carts could get out.  He'll teach you how.
 He won't tell you which street.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -52,7 +52,7 @@ grabs a knife and throws it at you.  It lands in the wall next to your left
 ear.  'We will now begin', is all he says.
 ~
 26635 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -100,7 +100,7 @@ tune.  He's still doing it well.  His mouth has been half a word behind since
 the second year, and nobody has liked to say so.
 ~
 74 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -316,7 +316,7 @@ and looking at his watch.  The notes say 'POTHOLE. Day 2,204.' He told the
 Sultan that it would be done by lunch.
 ~
 74 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -346,7 +346,7 @@ day in the desert, when there was no more water, he said, 'Here,' and he dug,
 and there was.  He looks as if he were still a bit surprised.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -363,7 +363,7 @@ gave it all back at the other end, and she hoped that nobody would hear of
 it.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -379,7 +379,7 @@ marble has been cut a bit lower on one side, because that is how he walked,
 afterwards.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -394,7 +394,7 @@ everyone who didn't.  The marble pages are covered in tiny names.  When you
 look closely you see that somebody has filled in half of them with plaster.
 ~
 256026 0 0 0 16 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -409,7 +409,7 @@ front at night, so that the rest had something to follow.  He was nine.  The
 sculptor has made him tall, and given him a beard, and it doesn't suit him.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -424,7 +424,7 @@ IT. KEEP WALKING.' She said that for nine days, to all of them, about
 everything.  They hated her for it.  They're all alive.
 ~
 256026 0 0 0 16 0 0 0 -1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -439,7 +439,7 @@ chin.  Some of them are on fire.  He could take what he could carry, and so
 he had to choose.  He's looking at the one that fell.
 ~
 256026 0 0 0 16 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -454,7 +454,7 @@ long way down a dusty road.  It was.  It's the only one that wasn't made
 here.  They dust it every morning, and by noon it's all back.
 ~
 256026 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -609,7 +609,7 @@ never been caught with anything, because he always forgets where he has put
 it.
 ~
 204 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -625,7 +625,7 @@ way, and it's an island, and it rains there.  He'd give anything for some
 rain.
 ~
 6348 0 0 0 16 0 0 0 800 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -640,7 +640,7 @@ palace roof.  'Those weren't made for lighting,' he says, and he says no more
 about it.  He's a very good cook.
 ~
 72 0 0 0 16 0 0 0 200 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -656,7 +656,7 @@ came in to ask about the figs.  They've been ripe for six years.  'It isn't
 kind,' he says.  'You've got to let them drop.'
 ~
 204 0 0 0 16 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -822,7 +822,7 @@ Nobody's cheerful.  There's a big key on his belt, and he's got one hand on
 it.
 ~
 142 0 0 0 0 0 0 0 -100 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 4 4 1
 E
@@ -993,7 +993,7 @@ on the Lion Gate, that night, and he was sent away with the children.  'That
 was an order,' he'll tell you.  You hadn't asked.
 ~
 72 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -1184,7 +1184,7 @@ ago.  It's waiting until somebody asks what happened to the old city.  It
 would like to tell them.
 ~
 92186 0 0 0 65680 0 0 0 300 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -1276,7 +1276,7 @@ An elite Royal Guard stands here, smiling happily.
 some heavy training.  The smile was part of it.  It took the longest.
 ~
 30746 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -1309,7 +1309,7 @@ on his desk.  He's waiting for some sucker, uhm, customer to walk into his
 store.  He's wearing all of his own stock, and he can't bend his arms.
 ~
 26634 0 0 0 16 0 0 0 -500 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -1355,7 +1355,7 @@ blades on it, and a striped jersey.  It says that it isn't that one.  It says
 that it isn't the other one, either.
 ~
 42 0 0 0 589824 0 0 0 -351 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E

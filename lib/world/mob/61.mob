@@ -65,7 +65,7 @@ and there is a sigh from so deep down that it takes a while to arrive.  It
 has been awake for much too long.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25
@@ -82,7 +82,7 @@ and a single acorn drops at your feet.  It seems to be asking you to look
 after it.
 ~
 256072 0 0 0 1638480 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25
@@ -99,7 +99,7 @@ do.  There is bark under her claws.  She has had cold feet for years, all
 four of them, and she is looking for somebody to blame.
 ~
 90216 0 0 0 16 0 0 0 -1000 E
-20 14 -2 4d4+260 3d3+3
+20 14 -2 4d4+310 3d3+3
 200 40000
 8 8 0
 WeaponReduction: 20
@@ -132,7 +132,7 @@ back at you, all of them, and you see yourself in there eight times, very
 small, and with a garnish.
 ~
 2634 0 0 0 65616 0 0 0 -1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -167,7 +167,7 @@ let it happen again.  He was so happy when he found a way.  He looks tough,
 and he would do anything at all for them, except listen.
 ~
 778 0 0 0 80 0 0 0 0 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E

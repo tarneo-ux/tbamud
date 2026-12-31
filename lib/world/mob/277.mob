@@ -9,7 +9,7 @@ hired for one evening.  He keeps looking at the cake, and he has stopped
 smiling.
 ~
 74 0 0 0 16 0 0 0 500 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 E
@@ -26,7 +26,7 @@ he still says please.  But he hasn't slept since he lit the first lamp, and
 he thinks that you have come to put it out.
 ~
 74 0 0 0 20 0 0 0 0 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -241,7 +241,7 @@ them for years, and they no longer sing.  He is quite sure that dwarves are
 to blame.
 ~
 10 0 0 0 0 0 0 0 600 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 6 6 1
 E
@@ -257,7 +257,7 @@ the crates is an old dwarven one, and his king went to look into it and
 hasn't come home.  He would rather blame the elves.
 ~
 10 0 0 0 0 0 0 0 200 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 6 6 1
 E
@@ -271,7 +271,7 @@ The shopkeeper smiles, and waits patiently for you to buy something.
 each ear.  He would fight like a madman to protect his string.
 ~
 10 0 0 0 0 0 0 0 600 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -286,7 +286,7 @@ and often instead of selling it.  He knows exactly how many apples are in
 that barrel.
 ~
 10 0 0 0 0 0 0 0 600 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -301,7 +301,7 @@ weapons all his life, and he has tested every one of them himself.  You
 decide to pay the full price.
 ~
 10 0 0 0 0 0 0 0 600 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -316,7 +316,7 @@ learned.  His voice never goes up or down.  'Knees,' he says.  'Always the
 knees.'
 ~
 10 0 0 0 0 0 0 0 350 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25

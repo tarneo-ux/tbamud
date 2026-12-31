@@ -283,4 +283,20 @@ A large piece of venison.~
 19 0 0 0 0 a 0 0 0 0 0 0 0
 24 0 0 0
 10 80 20 0
+#6025
+strap wrist leather~
+a leather wrist strap~
+A leather wrist strap has been dropped here.~
+~
+9 0 0 0 0 am 0 0 0 0 0 0 0
+2 0 0 0
+1 40 0 5 0
+E
+strap wrist leather~
+   It is a broad strap of old leather, and it keeps a wrist steady when there
+is an axe at the end of it.  John's name is burned into it, and so is a very
+small tree.
+~
+A
+13 5
 $~

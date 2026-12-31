@@ -80,7 +80,7 @@ his face is worn looking.  Even though he looks old, he still seems to be
 beautiful.  His clothes look to be some of the best you have seen.
 ~
 10 0 0 0 96 0 0 0 0 E
-21 13 12 4d4+273 3d3+3
+21 13 12 4d4+325 3d3+3
 210 44100
 6 6 1
 BareHandAttack: 13
@@ -170,7 +170,7 @@ A wood imp watches you carefully.
 beard.  His branches are all messed up and he has no leaves.
 ~
 3144 0 0 0 32 0 0 0 0 E
-16 17 10 3d3+184 2d2+2
+16 17 10 3d3+200 2d2+2
 160 25600
 8 8 1
 BareHandAttack: 7
@@ -239,7 +239,7 @@ completely covered by armor. His face expressionless, his body motionless. He
 just looks to be one big living statue.
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -253,7 +253,7 @@ The Weatherman watches the sky.
 clothes.
 ~
 10 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25

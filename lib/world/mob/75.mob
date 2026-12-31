@@ -41,7 +41,7 @@ A giant fruit bat hangs here sleeping.
 tree.  Its black wings are wrapped around its body like a cozy blanket.
 ~
 8206 0 0 0 0 0 0 0 1000 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 4 4 1
 BareHandAttack: 3
@@ -160,7 +160,7 @@ The barkeeper is standing here.
 smiles at you revealing several gaps where she is missing teeth.
 ~
 10 0 0 0 0 0 0 0 -300 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 2
 WeaponReduction: 25
@@ -323,7 +323,7 @@ He is softly chanting strange incantations.  He sways his arms around tossing
 black powder into a large pewter bowl set in the center of the pentagram.
 ~
 172042 0 0 0 0 0 0 0 -1000 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 12
@@ -496,7 +496,7 @@ long robe about her but has removed everything else except some gold jewelry and
 a elegant hair comb holding her black hair up.
 ~
 253978 0 0 0 73736 0 0 0 1000 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 6 6 2
 Dex: 9
@@ -541,7 +541,7 @@ An old man is standing here.
    The old man peers over his glasses at you.
 ~
 138 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -556,7 +556,7 @@ The young man is standing here selling fruit.
 at.
 ~
 14 0 0 0 16 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -572,7 +572,7 @@ He wears a long blue robe with gold embroidery.  He has thin, long, white, hair
 growing from the top of his head to the bottom of his chin.
 ~
 253962 0 0 0 0 0 0 0 1000 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25

@@ -11,7 +11,7 @@ as you look at him as if to ask what you want from him, better not waist his
 time.
 ~
 26714 0 0 0 120 0 0 0 -400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 BareHandAttack: 8
@@ -75,7 +75,7 @@ long if it is sleeping..  You might be able to get passed it.  What a guardian!
 
 ~
 18526 0 0 0 120 0 0 0 -1000 E
-26 12 -5 5d5+338 4d4+4
+26 12 -5 5d5+390 4d4+4
 260 67600
 8 8 2
 BareHandAttack: 4
@@ -173,7 +173,7 @@ folded across his back.  His eyes pass serenely over you and the rest of the
 room.  You represent no threat to such a creature.
 ~
 256090 0 0 0 8312 0 0 0 -500 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
@@ -189,7 +189,7 @@ at you carefully to make sure you don't try to walk off with anything from his
 shop.
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 12
@@ -205,7 +205,7 @@ other.  He watches you with interest.  Wonder if he's hungry or looking for
 business?
 ~
 188638 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 BareHandAttack: 8
@@ -234,7 +234,7 @@ A huge wyvern is here sharpening his claws.
 back.  It's a good thing he's selling weapons and not using them...  On you.
 ~
 256094 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 3
@@ -249,7 +249,7 @@ A wyvern is here tanning some hides.
 Wonder if she wants your hide too?
 ~
 256078 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 2
 BareHandAttack: 4
@@ -264,7 +264,7 @@ A big wyvern is here selling his home cooked meals.
 other hand maybe he's had a few too many of his customers.
 ~
 190686 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 8
@@ -280,7 +280,7 @@ that a smile on his face?  Or is he just thinking of how much he can charge you?
 
 ~
 190670 0 0 0 8440 0 0 0 0 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 BareHandAttack: 4

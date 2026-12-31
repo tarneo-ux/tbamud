@@ -8,7 +8,7 @@ month, because of the queue.  He's been told not to tell you about the coal.
 He's been told so often that it's the only thing in his head.
 ~
 6154 0 0 0 16 0 0 0 1000 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -41,7 +41,7 @@ He'd only wanted to finish one.  If you won't move, then he'll have to begin,
 and he isn't good at gentle.
 ~
 712746 0 0 0 80 0 0 0 -900 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 DamageType: 5
@@ -91,7 +91,7 @@ big one, for a few years, and then they'd have cried.  They're all rather
 proud of him now.  He bites.
 ~
 72 0 0 0 16 0 0 0 100 E
-21 13 -2 4d4+273 3d3+3
+21 13 -2 4d4+325 3d3+3
 210 44100
 8 8 1
 WeaponReduction: 20
@@ -107,7 +107,7 @@ and very nicely combed.  He's looking for a mountain that he used to know.
 He says that it was his uncle.
 ~
 2120 0 0 0 0 0 0 0 600 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -136,7 +136,7 @@ job, and it's why he doesn't sleep.  He knows what ten feet are.  He knows
 how many barrels there are in ten feet.
 ~
 2058 0 0 0 0 0 0 0 700 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 1
 E
@@ -152,7 +152,7 @@ hand, and tell you, and he'd stay.  That was the best part of what he did.
 Nobody ever saw it but the ones who were going.
 ~
 2058 0 0 0 16 0 0 0 999 E
-22 13 -3 4d4+286 3d3+3
+22 13 -3 4d4+341 3d3+3
 220 48400
 8 8 1
 WeaponReduction: 20
@@ -216,7 +216,7 @@ it, and himself in front of the maze.  He thinks that you've come for the
 coal.  Everybody has.
 ~
 2090 0 0 0 16 0 0 0 -1000 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 1
 WeaponReduction: 25

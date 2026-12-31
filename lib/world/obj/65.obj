@@ -328,4 +328,20 @@ barrel water~
    It's water from under the mountain, and it's so cold that it hurts your
 teeth.  It's the only thing here that nobody's tried to sell to the Tower.
 ~
+#6524
+guards arm iron miner~
+a pair of miner's arm guards~
+A pair of iron arm guards is lying here, white with dust.~
+~
+9 0 0 0 0 ai 0 0 0 0 0 0 0
+6 0 0 0
+8 350 40 19 0
+E
+guards arm iron miner~
+   They're iron, up to the elbow, for holding things up that would rather come
+down.  There's a row of scratches on the inside, in tens, and a sum.  It comes
+out right.
+~
+A
+1 1
 $~

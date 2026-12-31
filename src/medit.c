@@ -1297,9 +1297,9 @@ static const struct {
   int hitroll;          /* added to the attack bonus */
 } mid_level_stats[] = {
   { 10, 120, 15,  0 },
-  { 15, 115,  0, -2 },
-  { 20, 130, 20,  0 },
-  { 25, 130, 25,  0 }
+  { 15, 125,  0, -2 },
+  { 20, 155, 20,  0 },
+  { 25, 150, 25,  0 }
 };
 
 void medit_autoroll_stats(struct descriptor_data *d)

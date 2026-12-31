@@ -39,7 +39,7 @@ shouts 'CHARGE' whenever there's a noise.  It would roll right over you, and
 it'd be ever so pleased.  It's waited for so long.
 ~
 229386 0 0 0 16 0 0 0 -600 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 0
 WeaponReduction: 25
@@ -55,7 +55,7 @@ geraniums.  It'll go over you like a cart over an egg.  Then somebody will
 lean out, and ask if you're all right.
 ~
 229386 0 0 0 16 0 0 0 600 E
-27 11 -6 5d5+351 4d4+4
+27 11 -6 5d5+405 4d4+4
 270 72900
 8 8 0
 WeaponReduction: 25
@@ -71,7 +71,7 @@ never comes straight at you.  He goes two steps ahead, and one to the side,
 and you're still looking at where he was.
 ~
 42 0 0 0 16 0 0 0 -400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -86,7 +86,7 @@ He'll jump over anybody.  He's jumped over his own side.  He does it when
 he's happy, and he hasn't done it for a while.
 ~
 42 0 0 0 16 0 0 0 400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -101,7 +101,7 @@ properly.  He's done four funerals in two years, and all four of them had
 come to it, and one had asked if there was cake.  It's shaken him.
 ~
 10 0 0 0 16 0 0 0 -500 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 0
 WeaponReduction: 20
@@ -118,7 +118,7 @@ the other color in his life, and he looks across at them, now and then, as
 you'd look at the sea.
 ~
 10 0 0 0 16 0 0 0 500 E
-24 12 -4 4d4+312 4d4+4
+24 12 -4 4d4+372 4d4+4
 240 57600
 8 8 0
 WeaponReduction: 20
@@ -135,7 +135,7 @@ wouldn't leave.  She'd won it for them, with a horse.  She's only got the one
 shoe on.
 ~
 2094 0 0 0 16 0 0 0 -750 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 0
 WeaponReduction: 25
@@ -152,7 +152,7 @@ her hair done, and said, 'Shall I?' and nobody had listened.  She'd have had
 it won in twenty.
 ~
 2094 0 0 0 16 0 0 0 750 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 0
 WeaponReduction: 25
@@ -169,7 +169,7 @@ each time, and then he looks over at E1. 'He won't lie DOWN', he says.  'It
 isn't my fault if he won't lie down.'
 ~
 2110 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25
@@ -187,7 +187,7 @@ He's still got the hand on his heart.  He keeps on forgetting to take it
 down.
 ~
 2110 0 0 0 16 0 0 0 999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 0
 WeaponReduction: 25

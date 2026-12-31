@@ -325,7 +325,7 @@ A rather large jock occupies the room.
 hunger...
 ~
 8 0 0 0 0 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 6 8 0
 E
@@ -389,7 +389,7 @@ A swarm of frgos circles above the building to the west.
 strange.
 ~
 10 0 0 0 0 0 0 0 0 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -427,7 +427,7 @@ Chris is drooling here.
 of jeans and a purple beret.
 ~
 12 0 0 0 0 0 0 0 150 E
-23 13 -3 4d4+299 3d3+3
+23 13 -3 4d4+356 3d3+3
 230 52900
 8 8 1
 WeaponReduction: 20
@@ -442,7 +442,7 @@ adventurer are not afraid!  (unless you are less than 15th level ...  That is.
 
 ~
 40 0 0 0 20 0 0 0 -276 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -586,7 +586,7 @@ Chief FREC orders you around here.
 anyone proud...
 ~
 12 0 0 0 16 0 0 0 -300 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -612,7 +612,7 @@ The clock ghost flits about randomly here.
 transparent though.
 ~
 524302 0 0 0 20 0 0 0 -100 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 E
@@ -624,7 +624,7 @@ An ethereal wraith-like shape is here.
    This ghostly creature is gray in color and has an amorphous shape.
 ~
 524298 0 0 0 16 0 0 0 -400 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 0
 DamageType: 5

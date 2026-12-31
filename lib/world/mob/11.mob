@@ -26,7 +26,7 @@ in because I didn't like seeing the error messages in zcheck la de la la de la
 la de la
 ~
 10 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 0
 WeaponReduction: 25
@@ -43,7 +43,7 @@ with snow as if the dragon has almost become part of the architecture.  His
 steely eyes are bright but cold, glimmering with a strange blue fire.
 ~
 253962 0 0 0 0 0 0 0 0 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 500 90000
 8 8 1
 BareHandAttack: 8
@@ -61,7 +61,7 @@ dress merges with the floor in a flowing train of ice, rooting her to the spot
 for all eternity.
 ~
 24586 0 0 0 0 0 0 0 0 E
-28 11 -6 5d5+364 4d4+4
+28 11 -6 5d5+420 4d4+4
 280 78400
 8 8 2
 WeaponReduction: 25
@@ -78,7 +78,7 @@ part of his body has turned almost completely into ice, rendering him a statue
 in his own abode.
 ~
 24586 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 1
 WeaponReduction: 25
@@ -95,7 +95,7 @@ fine sheen of frozen droplets covers her gown, studding it with crystals as if
 bejewelled.
 ~
 253962 0 0 0 0 0 0 0 0 E
-25 12 -5 5d5+325 4d4+4
+25 12 -5 5d5+375 4d4+4
 250 62500
 8 8 2
 DamageType: 2

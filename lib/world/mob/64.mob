@@ -57,7 +57,7 @@ solid... It has a candle in what might be its hand.  'Did I forget
 something?'  it asks you.  'Was it the stove?  Was it the door?  Was it you?'
 ~
 260154 0 0 0 16 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 E
@@ -72,7 +72,7 @@ It IS your deepest, darkest fears come to life!  It only used to be somebody
 else's, but it isn't fussy.
 ~
 260154 0 0 0 16 0 0 0 0 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 0
 E
@@ -86,7 +86,7 @@ guarding.  Nobody told it what it was guarding, or when to stop.  It would
 have been a good question.
 ~
 194618 0 0 0 16 0 0 0 0 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 0
 BareHandAttack: 9
@@ -102,7 +102,7 @@ Nobody has told HIM when to stop.  He looks ready to take it out on anyone
 silly enough to step into his pentagram.
 ~
 16394 0 0 0 80 0 0 0 0 E
-19 16 -1 3d3+218 3d3+3
+19 16 -1 3d3+237 3d3+3
 190 36100
 8 8 0
 E

@@ -34,7 +34,7 @@ Caspan recognizes you as an intruder immediately and attacks!
 limb.
 ~
 231466 0 0 0 16 0 0 0 -600 E
-29 11 -7 5d5+377 4d4+4
+29 11 -7 5d5+435 4d4+4
 290 84100
 8 8 1
 BareHandAttack: 3
@@ -49,7 +49,7 @@ Penelope stands here, looking beautiful as a Goddess.
 trick or two with the fellas.
 ~
 229386 0 0 0 0 0 0 0 600 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -61,7 +61,7 @@ One of Mordecai's soldiers marches by, intent on his duties.
    Dressed in matching rags, these soldiers present a pitiful ragtag bunch.
 ~
 6154 0 0 0 0 0 0 0 -400 E
-18 16 0 3d3+207 3d3+3
+18 16 0 3d3+225 3d3+3
 180 32400
 8 8 1
 E
@@ -141,7 +141,7 @@ Mordecai stand before you; proud, defiant... and dirty.
    Mordecai is a menacing figure.  A true Lord of Grubs.
 ~
 2110 0 0 0 16 0 0 0 -999 E
-30 10 -8 6d6+390 5d5+5
+30 10 -8 6d6+450 5d5+5
 300 90000
 8 8 1
 WeaponReduction: 25
@@ -195,7 +195,7 @@ A grouchy old man is here, complaining about the weather.
    What crawled up this guys arse?
 ~
 10312 0 0 0 0 0 0 0 -200 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E

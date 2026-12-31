@@ -7,7 +7,7 @@ An Elven Guardian is standing here guarding the portal.
 
 ~
 10 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -20,7 +20,7 @@ An Elven Soldier is standing here guarding the path.
 guard the path from any intruder not wanted here.
 ~
 10 0 0 0 16 0 0 0 1000 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -33,7 +33,7 @@ An Elven Guard is walking around, protecting the villagers.
 guard the village from unwanted intruders.
 ~
 72 0 0 0 16 0 0 0 1000 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 2
 E
@@ -45,7 +45,7 @@ A Large Elven weaponsmith is walking behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -57,7 +57,7 @@ A Large Elven armorsmith is walking around behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -69,7 +69,7 @@ A Tiny Elven mage is floating behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-16 17 0 3d3+184 2d2+2
+16 17 0 3d3+200 2d2+2
 160 25600
 8 8 1
 E
@@ -81,7 +81,7 @@ An Elf named Quintor is here counting money behind the counter.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-15 17 1 3d3+172 2d2+2
+15 17 1 3d3+187 2d2+2
 150 22500
 8 8 1
 E
@@ -93,7 +93,7 @@ A fat Elf is standing behind the bar taking orders.
    You notice a tired look on his face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 1
 E
@@ -105,7 +105,7 @@ A nice-looking Elf is standing in the reception.
    You notice a tired look on her face.
 ~
 10 0 0 0 0 0 0 0 900 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 8 8 2
 E
@@ -120,7 +120,7 @@ notice some scars on the hands and one on the neck of the elf.  He has
 obviously been in battle in his days.
 ~
 72 0 0 0 16 0 0 0 1000 E
-17 17 0 3d3+195 2d2+2
+17 17 0 3d3+212 2d2+2
 170 28900
 4 4 1
 E
