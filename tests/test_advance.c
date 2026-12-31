@@ -144,7 +144,7 @@ static void test_demote_does_not_overshoot_target_level_during_happy_hour(void)
   /* Match do_advance()'s demote path in src/act.wizard.c: do_start() resets
    * the victim to 1 XP, then do_advance() assigns the requested target level
    * before calling gain_exp_regardless(). At level 10 with +100% Happy Hour,
-   * the old code awarded 1 + 2 * 499,999 = 999,999 XP and lifted the player
+   * the old code awarded 1 + 2 * 291,749 = 583,499 XP and lifted the player
    * to level 11 instead of leaving them at level 10. */
   GET_LEVEL(&pc) = 10;
   GET_EXP(&pc) = 1;

@@ -1031,6 +1031,21 @@ static void test_hungry_items_halve_healing(void)
     GET_EQ(&ch, WEAR_HEAD) = GET_EQ(&ch, WEAR_WIELD) = NULL;
 }
 
+/* 5% of the maximum comes back each game hour, on top of what everyone gets. */
+static void test_a_share_of_hit_points_and_mana_comes_back(void)
+{
+    int hit, mana;
+
+    GET_COND(&ch, HUNGER) = GET_COND(&ch, THIRST) = 24;
+    GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = 0;
+    hit = hit_gain(&ch);
+    mana = mana_gain(&ch);
+    GET_MAX_HIT(&ch) = 1000;
+    GET_MAX_MANA(&ch) = 600;
+    TEST_ASSERT_EQUAL_INT(hit + 50, hit_gain(&ch));
+    TEST_ASSERT_EQUAL_INT(mana + 30, mana_gain(&ch));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -1082,5 +1097,7 @@ int main(void)
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
     RUN_TEST(test_item_regeneration_adds_to_each_tick);
     RUN_TEST(test_hungry_items_halve_healing);
+    RUN_TEST(test_a_share_of_hit_points_and_mana_comes_back);
+
     return UNITY_END();
 }

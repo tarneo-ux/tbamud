@@ -59,6 +59,11 @@ static int graf(int grafage, int p0, int p1, int p2, int p3, int p4, int p5, int
  * of view, the only difference the removal of these functions will make is
  * that a character's age will now only affect the HMV gain per tick, and _not_
  * the HMV maximums. */
+
+/* A player also recovers this percentage of their maximum hit points and mana
+ * each game hour, so that high levels don't have to rest for longer and longer. */
+#define PERCENT_GAIN  5
+
 /* manapoint gain pr. game hour */
 int mana_gain(struct char_data *ch)
 {
@@ -91,6 +96,8 @@ int mana_gain(struct char_data *ch)
 
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
       gain *= 2;
+
+    gain += GET_MAX_MANA(ch) * PERCENT_GAIN / 100;
 
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;
@@ -146,6 +153,8 @@ int hit_gain(struct char_data *ch)
 
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
       gain /= 2;	/* Ouch. */
+
+    gain += GET_MAX_HIT(ch) * PERCENT_GAIN / 100;
 
     gain = race_hit_gain(ch, gain);
 

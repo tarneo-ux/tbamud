@@ -583,10 +583,10 @@ void init_spell_levels(void)
   spell_level(SKILL_PIERCING, CLASS_THIEF, 13);
   spell_level(SKILL_EVADE, CLASS_THIEF, 14);
   spell_level(SKILL_SECOND_BACKSTAB, CLASS_THIEF, 18);
-  spell_level(SKILL_THIRD_ATTACK, CLASS_THIEF, 24);
-  spell_level(SKILL_FEINT, CLASS_THIEF, 26);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_THIEF, 19);
+  spell_level(SKILL_FEINT, CLASS_THIEF, 20);
   spell_level(SKILL_COUNTER_ATTACK, CLASS_THIEF, 32);
-  spell_level(SKILL_DIRTY_TRICK, CLASS_THIEF, 22);
+  spell_level(SKILL_DIRTY_TRICK, CLASS_THIEF, 20);
   spell_level(SKILL_CRIPPLING_STRIKE, CLASS_THIEF, 28);
   spell_level(SKILL_VANISH, CLASS_THIEF, 35);
   spell_level(SKILL_TWO_WEAPON, CLASS_THIEF, 38);
@@ -619,15 +619,28 @@ void init_spell_levels(void)
 
 /* This is the exp given to implementors -- it must always be greater than the
  * exp required for immortality, plus at least 20,000 or so. */
-#define EXP_MAX  40000000
+#define EXP_MAX  60000000
 
 /* The last level with its own number in the tables below. */
-#define LAST_TABLE_LEVEL  30
+#define LAST_TABLE_LEVEL  8
 
 /* From LAST_TABLE_LEVEL up, going from a level to the next costs every class
- * this times the level squared. A monster's exp also goes by its level squared,
- * so each level takes about 16 kills of monsters of that level, fought alone. */
-#define HIGH_LEVEL_EXP  700
+ * the level squared times a number that depends on the level. A monster's exp
+ * also goes by its level squared, and with the exp for damage each level takes
+ * about 25 kills of monsters of that level before level 20, and 16 after it. */
+static int next_level_exp(int level)
+{
+  int rate;
+
+  if (level < 20)
+    rate = 1150;
+  else if (level < 30)
+    rate = 800;
+  else
+    rate = 1100;
+
+  return rate * level * level;
+}
 
 /* Function to return the exp required for each class/level */
 int level_exp(int chclass, int level)
@@ -648,7 +661,7 @@ int level_exp(int chclass, int level)
   if (level > LAST_TABLE_LEVEL) {
     exp = level_exp(chclass, LAST_TABLE_LEVEL);
     for (n = LAST_TABLE_LEVEL; n < level; n++)
-      exp += HIGH_LEVEL_EXP * n * n;
+      exp += next_level_exp(n);
     return exp;
   }
 
@@ -666,28 +679,6 @@ int level_exp(int chclass, int level)
       case  6: return 40000;
       case  7: return 60000;
       case  8: return 90000;
-      case  9: return 135000;
-      case 10: return 250000;
-      case 11: return 375000;
-      case 12: return 750000;
-      case 13: return 1125000;
-      case 14: return 1500000;
-      case 15: return 1875000;
-      case 16: return 2250000;
-      case 17: return 2625000;
-      case 18: return 3000000;
-      case 19: return 3375000;
-      case 20: return 3750000;
-      case 21: return 4000000;
-      case 22: return 4300000;
-      case 23: return 4600000;
-      case 24: return 4900000;
-      case 25: return 5200000;
-      case 26: return 5500000;
-      case 27: return 5950000;
-      case 28: return 6400000;
-      case 29: return 6850000;
-      case 30: return 7400000;
     }
     break;
 
@@ -702,28 +693,6 @@ int level_exp(int chclass, int level)
       case  6: return 27500;
       case  7: return 55000;
       case  8: return 110000;
-      case  9: return 225000;
-      case 10: return 450000;
-      case 11: return 675000;
-      case 12: return 900000;
-      case 13: return 1125000;
-      case 14: return 1350000;
-      case 15: return 1575000;
-      case 16: return 1800000;
-      case 17: return 2100000;
-      case 18: return 2400000;
-      case 19: return 2700000;
-      case 20: return 3000000;
-      case 21: return 3250000;
-      case 22: return 3500000;
-      case 23: return 3800000;
-      case 24: return 4100000;
-      case 25: return 4400000;
-      case 26: return 4800000;
-      case 27: return 5200000;
-      case 28: return 5600000;
-      case 29: return 6000000;
-      case 30: return 6400000;
     }
     break;
 
@@ -738,28 +707,6 @@ int level_exp(int chclass, int level)
       case  6: return 20000;
       case  7: return 40000;
       case  8: return 70000;
-      case  9: return 110000;
-      case 10: return 160000;
-      case 11: return 220000;
-      case 12: return 440000;
-      case 13: return 660000;
-      case 14: return 880000;
-      case 15: return 1100000;
-      case 16: return 1500000;
-      case 17: return 2000000;
-      case 18: return 2500000;
-      case 19: return 3000000;
-      case 20: return 3500000;
-      case 21: return 3650000;
-      case 22: return 3800000;
-      case 23: return 4100000;
-      case 24: return 4400000;
-      case 25: return 4700000;
-      case 26: return 5100000;
-      case 27: return 5500000;
-      case 28: return 5900000;
-      case 29: return 6300000;
-      case 30: return 6650000;
     }
     break;
 
@@ -774,28 +721,6 @@ int level_exp(int chclass, int level)
       case  6: return 32000;
       case  7: return 64000;
       case  8: return 125000;
-      case  9: return 250000;
-      case 10: return 500000;
-      case 11: return 750000;
-      case 12: return 1000000;
-      case 13: return 1250000;
-      case 14: return 1500000;
-      case 15: return 1850000;
-      case 16: return 2200000;
-      case 17: return 2550000;
-      case 18: return 2900000;
-      case 19: return 3250000;
-      case 20: return 3600000;
-      case 21: return 3900000;
-      case 22: return 4200000;
-      case 23: return 4500000;
-      case 24: return 4800000;
-      case 25: return 5150000;
-      case 26: return 5500000;
-      case 27: return 5950000;
-      case 28: return 6400000;
-      case 29: return 6850000;
-      case 30: return 7400000;
     }
     break;
   }

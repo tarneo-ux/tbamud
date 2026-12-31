@@ -696,6 +696,35 @@ static void load_player(const char *name, struct char_data *ch, struct player_sp
   TEST_ASSERT_GREATER_OR_EQUAL_INT(0, load_char(name, ch));
 }
 
+/* The stub of level_exp() asks for a million per level. */
+static void test_old_exp_is_fitted_to_the_level_once(void)
+{
+  static const struct { const char *name, *fields; int exp; } players[] = {
+    { "alice", "Levl: 20\nTopL: 50\nExp : 300\n", 20000000 },
+    { "bob", "Levl: 20\nTopL: 50\nExp : 25000000\n", 20999999 },
+    { "dave", "Levl: 20\nTopL: 50\nExp : 20400000\n", 20400000 },
+    /* Lost exp by dying, after the change. */
+    { "edna", "Levl: 20\nTopL: 50\nExpT: 2\nExp : 300\n", 300 }
+  };
+  struct char_data ch;
+  struct player_special_data specials;
+  size_t i;
+  FILE *fl;
+
+  for (i = 0; i < ARRAY_LEN(players); i++)
+    write_player(players[i].name, players[i].fields, 20);
+  TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
+  fprintf(fl, "~\n");
+  fclose(fl);
+  build_player_index();
+
+  for (i = 0; i < ARRAY_LEN(players); i++) {
+    load_player(players[i].name, &ch, &specials);
+    TEST_ASSERT_EQUAL_INT(20, GET_LEVEL(&ch));
+    TEST_ASSERT_EQUAL_INT_MESSAGE(players[i].exp, GET_EXP(&ch), players[i].name);
+  }
+}
+
 static void test_old_levels_move_up_once(void)
 {
   struct char_data ch;
@@ -723,7 +752,8 @@ static void test_old_levels_move_up_once(void)
 
   load_player("beth", &ch, &specials);
   TEST_ASSERT_EQUAL_INT(30, GET_LEVEL(&ch));
-  TEST_ASSERT_EQUAL_INT(7500000, GET_EXP(&ch));
+  /* Too little exp for level 30 in the level table of today. */
+  TEST_ASSERT_EQUAL_INT(level_exp(GET_CLASS(&ch), 30), GET_EXP(&ch));
 
   load_player("cara", &ch, &specials);
   TEST_ASSERT_EQUAL_INT(32, GET_LEVEL(&ch));
@@ -772,6 +802,7 @@ int main(void)
   RUN_TEST(test_clean_pfiles_empties_table_when_all_removed);
   RUN_TEST(test_clean_pfiles_handles_missing_index);
   RUN_TEST(test_old_levels_move_up_once);
+  RUN_TEST(test_old_exp_is_fitted_to_the_level_once);
   RUN_TEST(test_empty_index_closes_file_and_allows_saving_first_player);
   RUN_TEST(test_failed_fprintf_preserves_existing_index_and_retries);
   RUN_TEST(test_failed_terminator_fflush_and_fclose_preserve_existing_index);
