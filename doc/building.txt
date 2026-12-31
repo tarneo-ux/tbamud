@@ -1054,6 +1054,11 @@ but has no substantive effect otherwise. The flags have the following values:
 22)  KEEN            Critical hits on one more number. Weapons only.
 23)  UNDEAD_BANE     +2 to hit and 2d6 damage to the undead. Weapons only.
 24)  HUNGRY          Whoever uses the item heals half as fast.
+25)  NEWBIE_ONLY     The item dissolves when its owner reaches level 10.
+26)  ANTI_SPELLBLADE Item cannot be used by the Spellblade class.
+27)  ANTI_RUNEGUARD  Item cannot be used by the Runeguard class.
+28)  ANTI_PALADIN    Item cannot be used by the Paladin class.
+29)  ANTI_THEURGE    Item cannot be used by the Theurge class.
 
 Wear Bitvector A bitvector (see section 2.4 on ‘Using Bitvectors’) with 
 the following values: 
