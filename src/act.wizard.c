@@ -2857,14 +2857,18 @@ ACMD(do_show)
 
   /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "LvL - Mu Cl Th Wa\r\n----------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "LvL - Mu Cl Th Wa Sb Rg Pa Tg\r\n----------------------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d\r\n", j, 
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d\r\n", j, 
 				base_attack_bonus(CLASS_MAGIC_USER, j),
 				base_attack_bonus(CLASS_CLERIC, j),
 				base_attack_bonus(CLASS_THIEF, j),
-				base_attack_bonus(CLASS_WARRIOR, j));
+				base_attack_bonus(CLASS_WARRIOR, j),
+				base_attack_bonus(CLASS_SPELLBLADE, j),
+				base_attack_bonus(CLASS_RUNEGUARD, j),
+				base_attack_bonus(CLASS_PALADIN, j),
+				base_attack_bonus(CLASS_THEURGE, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -2875,6 +2879,8 @@ ACMD(do_show)
 
   /* show experience tables */
   case 12:
+    /* Of the hybrids, the theurge pays what a magic user does, and the others
+     * what a warrior does. */
     len = strlcpy(buf, "LvL - Mu     Cl     Th     Wa\r\n--------------------------\r\n", sizeof(buf));
 
     for (i = 1; i < LVL_IMMORT; i++) { 

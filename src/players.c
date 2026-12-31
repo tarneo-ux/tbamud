@@ -547,6 +547,12 @@ int load_char(const char *name, struct char_data *ch)
 	  strlcpy(GET_PASSWD(ch), line, sizeof(GET_PASSWD(ch)));
 	}
 	else if (!strcmp(tag, "Plyd"))	ch->player.time.played	= atoi(line);
+	else if (!strcmp(tag, "Powr")) {
+	  long when;
+
+	  if (sscanf(line, "%d %ld", &i, &when) == 2 && i >= 0 && i < NUM_TIMED_POWERS)
+	    GET_LAST_POWER(ch, i) = when;
+	}
 	else if (!strcmp(tag, "PfIn"))	POOFIN(ch)		= strdup(line);
 	else if (!strcmp(tag, "PfOt"))	POOFOUT(ch)		= strdup(line);
         else if (!strcmp(tag, "Pref")) {
@@ -828,6 +834,9 @@ void save_char(struct char_data * ch)
     fprintf(fl, "SWnd: %ld\n", (long) GET_LAST_SECOND_WIND(ch));
   if (GET_LAST_VANISH(ch))
     fprintf(fl, "SVan: %ld\n", (long) GET_LAST_VANISH(ch));
+  for (i = 0; i < NUM_TIMED_POWERS; i++)
+    if (GET_LAST_POWER(ch, i))
+      fprintf(fl, "Powr: %d %ld\n", i, (long) GET_LAST_POWER(ch, i));
   if (GET_STAT_POINTS_USED(ch))	fprintf(fl, "StPt: %d\n", GET_STAT_POINTS_USED(ch));
   if (GET_HUMAN_SCORE(ch)    != PFDEF_HUMANSCORE)	fprintf(fl, "RcSc: %d\n", GET_HUMAN_SCORE(ch));
   if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));

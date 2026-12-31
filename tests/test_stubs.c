@@ -551,6 +551,16 @@ STUB_ACMD(do_zpurge)
 STUB_ACMD(do_zreset)
 STUB_ACMD(do_zunlock)
 
+/* hybrid.c */
+STUB_ACMD(do_imbue)
+STUB_ACMD(do_discharge)
+STUB_ACMD(do_rune)
+STUB_ACMD(do_shatter)
+STUB_ACMD(do_strike)
+STUB_ACMD(do_lay)
+STUB_ACMD(do_aegis)
+STUB_ACMD(do_twincast)
+
 #undef STUB_ACMD
 
 /* =========================================================
@@ -803,3 +813,42 @@ __attribute__((weak)) bool use_teleporter(struct char_data *ch, char *argument)
 
 __attribute__((weak))
 void warn_newbie_items(struct char_data *ch) { (void)ch; }
+
+/* hybrid.c */
+__attribute__((weak)) void announce_class_powers(struct char_data *ch, int level) { (void)ch; (void)level; }
+__attribute__((weak)) size_t list_class_powers(struct char_data *ch, char *buf, size_t len, size_t size)
+{ (void)ch; (void)buf; (void)size; return len; }
+__attribute__((weak)) void end_hybrid_rounds(struct char_data *ch) { (void)ch; }
+__attribute__((weak)) int hybrid_spell_mana(int spellnum, int level) { (void)spellnum; (void)level; return 0; }
+__attribute__((weak)) bool hybrid_spell_fails(struct char_data *ch, struct char_data *victim, int spellnum)
+{ (void)ch; (void)victim; (void)spellnum; return FALSE; }
+__attribute__((weak)) void hybrid_spell(struct char_data *ch, int spellnum, int level)
+{ (void)ch; (void)spellnum; (void)level; }
+__attribute__((weak)) int hybrid_blow_damage(struct char_data *ch, struct char_data *victim, int *elements)
+{ (void)ch; (void)victim; *elements = 0; return 0; }
+__attribute__((weak)) void hybrid_blow_effects(struct char_data *ch, struct char_data *victim, int elements)
+{ (void)ch; (void)victim; (void)elements; }
+__attribute__((weak)) bool is_rune(int spellnum) { (void)spellnum; return FALSE; }
+__attribute__((weak)) void remove_runes(struct char_data *ch) { (void)ch; }
+__attribute__((weak)) int warding_percent(int level) { (void)level; return 100; }
+__attribute__((weak)) void answer_with_runes(struct char_data *victim, struct char_data *attacker)
+{ (void)victim; (void)attacker; }
+__attribute__((weak)) bool in_haven(struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool last_rune_holds(struct char_data *ch, int dam) { (void)ch; (void)dam; return FALSE; }
+__attribute__((weak)) int aura_save_bonus(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int aegis_share(struct char_data *victim, int dam) { (void)victim; return dam; }
+__attribute__((weak)) bool is_divine_spell(int spellnum) { (void)spellnum; return FALSE; }
+__attribute__((weak)) int confluence_mana(struct char_data *ch, int spellnum, int mana)
+{ (void)ch; (void)spellnum; return mana; }
+__attribute__((weak)) int confluence_damage(struct char_data *ch, int spellnum, int dam)
+{ (void)ch; (void)spellnum; return dam; }
+__attribute__((weak)) int cast_rounds(struct char_data *ch, int spellnum) { (void)ch; (void)spellnum; return 1; }
+__attribute__((weak)) int burn_mana(struct char_data *ch, struct char_data *victim, int level)
+{ (void)ch; (void)victim; (void)level; return 0; }
+__attribute__((weak)) bool out_of_mana(struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) void end_sanctuary(struct char_data *ch, struct char_data *victim) { (void)ch; (void)victim; }
+
+/* comm.c */
+__attribute__((weak)) void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,
+    void *vict_obj, struct char_data *to)
+{ (void)orig; (void)ch; (void)obj; (void)vict_obj; (void)to; }

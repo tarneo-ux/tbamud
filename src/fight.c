@@ -23,6 +23,7 @@
 #include "act.h"
 #include "class.h"
 #include "race.h"
+#include "hybrid.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -822,10 +823,12 @@ int resisted_damage(struct char_data *victim, int dam, int damage_type)
 
 /* The damage left after a monster's tough hide has stopped its part of a weapon
  * or a fighting skill, and toughness from items has taken off its points, down to
- * 1 at the least. Turning undead is no blow. */
+ * 1 at the least. Turning undead is no blow, and neither is the magic that comes out
+ * of a weapon or a rune. */
 static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktype)
 {
-  bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD;
+  bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD &&
+    attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER;
 
   if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
@@ -843,7 +846,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct char_data *looter;
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
-  bool last_stand, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
+  bool last_stand, last_rune, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
   int damage_type = attack_damage_type(ch, attacktype);
   int wound, shield; /* What gets through a shield, and what the shield had. */
@@ -929,6 +932,9 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* A sanctuary blocks part of the damage, down to 1 at the least. */
   if (dam >= 2)
     dam = MAX(1, dam * (100 - sanctuary_percent(victim)) / 100);
+  /* A rune of haven adds nothing to one. */
+  if (dam >= 2 && !sanctuary_percent(victim) && in_haven(victim))
+    dam = MAX(1, dam * (100 - HAVEN_PERCENT) / 100);
 
   dam = resisted_damage(victim, dam, damage_type);
   dam = reduce_weapon_damage(victim, dam, attacktype);
@@ -939,6 +945,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE)
     dam = MIN(dam, 100 + spell_power(ch, attacktype));
   dam = MAX(dam, 0);
+  if (ch != victim)
+    dam = aegis_share(victim, dam);
   shield = shield_points(victim);
   if (attacktype == SPELL_POWER_WORD_KILL && dam > 0) {
     /* No shield or sanctuary keeps this word out. */
@@ -947,7 +955,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   } else
     wound = shield_absorb(victim, dam);
   last_stand = race_last_stand(victim, wound);
-  if (last_stand)
+  last_rune = !last_stand && last_rune_holds(victim, wound);
+  if (last_stand || last_rune)
     GET_HIT(victim) = 1;
   else
     GET_HIT(victim) -= wound;
@@ -1009,6 +1018,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     send_to_char(victim, "%sThat should have felled you, but you refuse to go down!%s\r\n",
       CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
     act("$n should have fallen, but refuses to go down!", TRUE, victim, 0, 0, TO_ROOM);
+  }
+
+  if (last_rune && !DEAD(victim)) {
+    send_to_char(victim, "%sThe rune over your heart flares, and holds you up!%s\r\n",
+      CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
+    act("A rune flares over $n's heart, and holds $m up!", TRUE, victim, 0, 0, TO_ROOM);
   }
 
   /* Use send_to_char -- act() doesn't send message if you are DEAD. */
@@ -1455,8 +1470,8 @@ static bool can_answer(struct char_data *victim, struct char_data *attacker)
     IN_ROOM(victim) == IN_ROOM(attacker);
 }
 
-/* Attacker has landed a blow on victim. An elemental shield and spirit guardians
- * hurt the attacker for it. This may kill the attacker. */
+/* Attacker has landed a blow on victim. An elemental shield, spirit guardians and
+ * runes hurt the attacker for it. This may kill the attacker. */
 void answer_blow(struct char_data *victim, struct char_data *attacker)
 {
   struct affected_type *shield;
@@ -1490,6 +1505,9 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
   if (can_answer(victim, attacker) && affected_by_spell(victim, SPELL_SPIRIT_GUARDIANS) &&
       (greater_guardians(victim) || !AFF_FLAGGED(victim, AFF_SANCTUARY)))
     damage(victim, attacker, dice(1, 8) + level / (greater_guardians(victim) ? 5 : 10), SPELL_SPIRIT_GUARDIANS);
+
+  if (can_answer(victim, attacker))
+    answer_with_runes(victim, attacker);
 }
 
 static void attack(struct char_data *ch, struct char_data *victim, int type, int penalty);
@@ -1558,7 +1576,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
   int i, num, size, times = 1, mastery = 0, mastery_bonus = 0, sharp_bonus = 0, enhanced = 0;
-  int ability_bonus = 0;
+  int ability_bonus = 0, elements = 0;
   int stab_mult = stab_multiplier(ch, type), defense = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
@@ -1691,6 +1709,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       ability_bonus = elemental_weapon_damage(ch, victim, wielded);
     if (is_bane_of(wielded, victim))
       ability_bonus += dice(2, 6);
+    ability_bonus += hybrid_blow_damage(ch, victim, &elements);
     dam += ability_bonus;
     if (defense_halves(defense))
       dam = MAX(1, dam / 2);
@@ -1719,6 +1738,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     if (dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim) &&
         wielded && wielded_weapon(ch) == wielded && wielded->poison_hits)
       poison_with_weapon(ch, victim, wielded);
+    hybrid_blow_effects(ch, victim, dam > 0 ? elements : 0);
   }
 
   /* check if the victim has a hitprcnt trigger */
@@ -1905,7 +1925,7 @@ static void regenerate(void)
   }
 }
 
-/* Give magic users with arcane focus some mana back for each round of a fight. */
+/* Give those with arcane focus some mana back for each round of a fight. */
 static void focus_mana(void)
 {
   struct char_data *ch;
@@ -1916,7 +1936,7 @@ static void focus_mana(void)
 }
 
 /* Bring everyone hampered by a feint, a dirty trick or a crippling strike a round
- * closer to getting over it. */
+ * closer to getting over it, and count down what hybrids wait for. */
 static void end_tricks(void)
 {
   struct char_data *ch;
@@ -1924,6 +1944,7 @@ static void end_tricks(void)
   for (ch = character_list; ch; ch = ch->next) {
     if (DEAD(ch) || IN_ROOM(ch) == NOWHERE)
       continue;
+    end_hybrid_rounds(ch);
     if (ch->char_specials.feinted && --ch->char_specials.feinted == 0) {
       send_to_char(ch, "You raise your guard again.\r\n");
       act("$n raises $s guard again.", TRUE, ch, 0, 0, TO_ROOM);

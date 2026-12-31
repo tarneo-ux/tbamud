@@ -477,6 +477,10 @@ const char *extra_bits[] = {
   "UNDEAD_BANE",
   "HUNGRY",
   "NEWBIE_ONLY",
+  "ANTI_SPELLBLADE",
+  "ANTI_RUNEGUARD",
+  "ANTI_PALADIN",
+  "ANTI_THEURGE",
   "\n"
 };
 

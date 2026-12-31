@@ -26,6 +26,7 @@
 #include "class.h"
 #include "handler.h"
 #include "race.h"
+#include "hybrid.h"
 
 /* Names first */
 const char *class_abbrevs[] = {
@@ -33,6 +34,10 @@ const char *class_abbrevs[] = {
   "Cl",
   "Th",
   "Wa",
+  "Sb",
+  "Rg",
+  "Pa",
+  "Tg",
   "\n"
 };
 
@@ -41,6 +46,10 @@ const char *pc_class_types[] = {
   "Cleric",
   "Thief",
   "Warrior",
+  "Spellblade",
+  "Runeguard",
+  "Paladin",
+  "Theurge",
   "\n"
 };
 
@@ -51,7 +60,12 @@ const char *class_menu =
 "  [\t(C\t)]leric\r\n"
 "  [\t(T\t)]hief\r\n"
 "  [\t(W\t)]arrior\r\n"
-"  [\t(M\t)]agic-user\r\n";
+"  [\t(M\t)]agic-user\r\n"
+"Hybrid classes, which do two jobs fairly well:\r\n"
+"  [\t(S\t)]pellblade (warrior and magic user, puts spells into a weapon)\r\n"
+"  [\t(R\t)]uneguard  (warrior and magic user, protects the others)\r\n"
+"  [\t(P\t)]aladin    (warrior and cleric, fights with holy power)\r\n"
+"  T[\t(H\t)]eurge    (magic user and cleric, harms and heals)\r\n";
 
 /* The code to interpret a class letter -- used in interpreter.c when a new
  * character is selecting a class and by 'set class' in act.wizard.c. */
@@ -64,6 +78,10 @@ int parse_class(char arg)
   case 'c': return CLASS_CLERIC;
   case 'w': return CLASS_WARRIOR;
   case 't': return CLASS_THIEF;
+  case 's': return CLASS_SPELLBLADE;
+  case 'r': return CLASS_RUNEGUARD;
+  case 'p': return CLASS_PALADIN;
+  case 'h': return CLASS_THEURGE;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -128,11 +146,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR */
-  { 75,		75,	85,	80	},	/* learned level */
-  { 15,		15,	15,	15	},	/* max per practice */
-  { 15,		15,	15,	15	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR */
+  { 75,		75,	85,	80,	80,	80,	80,	75	},	/* learned level */
+  { 15,		15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -150,6 +168,10 @@ struct guild_info_type guild_info[] = {
  { CLASS_CLERIC,        3004,    NORTH   },
  { CLASS_THIEF,         3027,    EAST   },
  { CLASS_WARRIOR,       3021,    EAST   },
+ { CLASS_SPELLBLADE,    3070,    NORTH   },
+ { CLASS_RUNEGUARD,     3070,    EAST   },
+ { CLASS_PALADIN,       3070,    WEST   },
+ { CLASS_THEURGE,       3070,    UP   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -174,15 +196,19 @@ int base_save_bonus(int class_num, int type, int level)
 
   switch (class_num) {
   case CLASS_WARRIOR:
+  case CLASS_RUNEGUARD:
+  case CLASS_PALADIN:
     good = (type == SAVING_FORT);
     break;
   case CLASS_THIEF:
+  case CLASS_SPELLBLADE:
     good = (type == SAVING_REFLEX);
     break;
   case CLASS_CLERIC:
     good = (type == SAVING_FORT || type == SAVING_WILL);
     break;
   case CLASS_MAGIC_USER:
+  case CLASS_THEURGE:
     good = (type == SAVING_WILL);
     break;
   default:
@@ -199,8 +225,8 @@ int base_save_bonus(int class_num, int type, int level)
  * medit_autoroll_stats), so these climb at close to the same pace. That keeps
  * the gap between the classes inside the range of a d20 at any level, and the
  * same formulas carry on past the current top level. Two warrior levels in
- * three give a point, against three in five for clerics and thieves and one in
- * two for magic users. */
+ * three give a point, against three in five for clerics, thieves and the three
+ * warrior hybrids, and one in two for magic users and theurges. */
 int base_attack_bonus(int class_num, int level)
 {
   if (level < 1)
@@ -211,8 +237,12 @@ int base_attack_bonus(int class_num, int level)
     return 1 + level * 2 / 3;
   case CLASS_CLERIC:
   case CLASS_THIEF:
+  case CLASS_SPELLBLADE:
+  case CLASS_RUNEGUARD:
+  case CLASS_PALADIN:
     return level * 3 / 5;
   case CLASS_MAGIC_USER:
+  case CLASS_THEURGE:
     return level / 2;
   default:
     log("SYSERR: Unknown class %d in base_attack_bonus.", class_num);
@@ -281,6 +311,38 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.intel = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_SPELLBLADE:
+    ch->real_abils.str = table[0];
+    ch->real_abils.intel = table[1];
+    ch->real_abils.dex = table[2];
+    ch->real_abils.con = table[3];
+    ch->real_abils.wis = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_RUNEGUARD:
+    ch->real_abils.con = table[0];
+    ch->real_abils.intel = table[1];
+    ch->real_abils.str = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.wis = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_PALADIN:
+    ch->real_abils.str = table[0];
+    ch->real_abils.wis = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.intel = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_THEURGE:
+    ch->real_abils.intel = table[0];
+    ch->real_abils.wis = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.str = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   }
   /* New scores hold no points from levels, so those can be spent again. */
   if (!IS_NPC(ch))
@@ -338,13 +400,13 @@ void do_start(struct char_data *ch)
     SET_BIT_AR(PLR_FLAGS(ch), PLR_SITEOK);
 }
 
-/* Practice sessions gained on reaching a new level. Thieves and warriors have
- * the long skill lists, and gain three however wise they are. Casters gain what
+/* Practice sessions gained on reaching a new level. Thieves, warriors and
+ * the warrior hybrids have the long skill lists, and gain three however wise they are. Casters gain what
  * their wisdom gives, but never fewer than two. Exposed so that anything reporting the number to a player reports
  * what levelling will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
-  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
     return MAX(2, wis_app[base_score(ch, APPLY_WIS)].bonus);
 
   return 3;
@@ -370,7 +432,9 @@ void advance_level(struct char_data *ch)
 
   /* The score that a caster's magic comes from adds mana at the rate that
    * Constitution adds hit points. */
-  mana_score = base_score(ch, IS_CLERIC(ch) ? APPLY_WIS : APPLY_INT);
+  mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) ? APPLY_WIS : APPLY_INT);
+  if (IS_THEURGE(ch))
+    mana_score = (mana_score + base_score(ch, APPLY_WIS)) / 2;
 
   switch (GET_CLASS(ch)) {
 
@@ -399,6 +463,34 @@ void advance_level(struct char_data *ch)
     add_mana = 0;
     add_move = rand_number(1, 3);
     break;
+
+  case CLASS_SPELLBLADE:
+    add_hp += rand_number(7, 12);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 2);
+    break;
+
+  case CLASS_RUNEGUARD:
+    add_hp += rand_number(9, 14);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 2);
+    break;
+
+  case CLASS_PALADIN:
+    add_hp += rand_number(8, 11);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 2);
+    break;
+
+  case CLASS_THEURGE:
+    add_hp += rand_number(4, 9);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
+    add_move = rand_number(0, 2);
+    break;
   }
 
   ch->points.max_hit += MAX(1, add_hp);
@@ -416,6 +508,7 @@ void advance_level(struct char_data *ch)
   }
 
   announce_race_spells(ch, GET_LEVEL(ch));
+  announce_class_powers(ch, GET_LEVEL(ch));
 
   if (GET_LEVEL(ch) < LVL_IMMORT && GET_LEVEL(ch) % LEVELS_PER_STAT_POINT == 0)
     send_to_char(ch, "You have gained a stat point!  Type 'improve' to use it.\r\n");
@@ -444,10 +537,39 @@ int backstab_mult(int level)
     return 20;	  /* immortals */
 }
 
+/* A hybrid class can use what a class it comes from can, so that no item needs a
+ * flag for it, unless the flag of the hybrid itself says otherwise. A spellblade
+ * swings a warrior's weapons in a thief's armor. */
+static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
+{
+  static const int own_flags[NUM_CLASSES] = { 0, 0, 0, 0,
+    ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE };
+
+  if (OBJ_FLAGGED(obj, own_flags[GET_CLASS(ch)]))
+    return TRUE;
+
+  /* Something that none of the first four classes can use was made for hybrids. */
+  if (OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) && OBJ_FLAGGED(obj, ITEM_ANTI_CLERIC) &&
+      OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) && OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR))
+    return FALSE;
+
+  switch (GET_CLASS(ch)) {
+  case CLASS_SPELLBLADE:
+    return OBJ_FLAGGED(obj, GET_OBJ_TYPE(obj) == ITEM_WEAPON ? ITEM_ANTI_WARRIOR : ITEM_ANTI_THIEF);
+  case CLASS_THEURGE:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER);
+  default:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR);
+  }
+}
+
 /* invalid_class is used by handler.c to determine if a piece of equipment is
  * usable by a particular class, based on the ITEM_ANTI_{class} bitvectors. */
 int invalid_class(struct char_data *ch, struct obj_data *obj)
 {
+  if (!IS_NPC(ch) && GET_CLASS(ch) >= CLASS_SPELLBLADE && GET_CLASS(ch) < NUM_CLASSES)
+    return barred_from_hybrid(ch, obj) ? TRUE : FALSE;
+
   if (OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) && IS_MAGIC_USER(ch))
     return TRUE;
 
@@ -617,6 +739,103 @@ void init_spell_levels(void)
   spell_level(SKILL_COUNTER_ATTACK, CLASS_WARRIOR, 28);
   spell_level(SKILL_SECOND_WIND, CLASS_WARRIOR, 31);
   spell_level(SKILL_EXECUTE, CLASS_WARRIOR, 40);
+
+  /* SPELLBLADES */
+  spell_level(SPELL_IMBUE_FIRE, CLASS_SPELLBLADE, 1);
+  spell_level(SKILL_KICK, CLASS_SPELLBLADE, 1);
+  spell_level(SPELL_DETECT_MAGIC, CLASS_SPELLBLADE, 3);
+  spell_level(SKILL_SLASHING, CLASS_SPELLBLADE, 5);
+  spell_level(SKILL_PIERCING, CLASS_SPELLBLADE, 5);
+  spell_level(SPELL_BURNING_HANDS, CLASS_SPELLBLADE, 7);
+  spell_level(SPELL_ARMOR, CLASS_SPELLBLADE, 8);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_SPELLBLADE, 9);
+  spell_level(SKILL_BANDAGE, CLASS_SPELLBLADE, 10);
+  spell_level(SKILL_MEDITATION, CLASS_SPELLBLADE, 10);
+  spell_level(SPELL_SHOCKING_GRASP, CLASS_SPELLBLADE, 12);
+  spell_level(SPELL_IMBUE_ICE, CLASS_SPELLBLADE, 14);
+  spell_level(SKILL_PARRY, CLASS_SPELLBLADE, 16);
+  spell_level(SPELL_LIGHTNING_BOLT, CLASS_SPELLBLADE, 18);
+  spell_level(SPELL_IMBUE_LIGHTNING, CLASS_SPELLBLADE, 20);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_SPELLBLADE, 22);
+  spell_level(SPELL_MAGIC_ARMOR, CLASS_SPELLBLADE, 24);
+  spell_level(SKILL_DISCHARGE, CLASS_SPELLBLADE, 27);
+  spell_level(SPELL_MIRROR_IMAGE, CLASS_SPELLBLADE, 30);
+  spell_level(SPELL_ENCHANT_WEAPON, CLASS_SPELLBLADE, 34);
+  spell_level(SKILL_ARCANE_FOCUS, CLASS_SPELLBLADE, 36);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_SPELLBLADE, 39);
+  spell_level(SPELL_HASTE, CLASS_SPELLBLADE, 42);
+
+  /* RUNEGUARDS */
+  spell_level(SPELL_RUNE_WARDING, CLASS_RUNEGUARD, 1);
+  spell_level(SPELL_DETECT_MAGIC, CLASS_RUNEGUARD, 3);
+  spell_level(SKILL_RESCUE, CLASS_RUNEGUARD, 4);
+  spell_level(SKILL_BLUDGEONING, CLASS_RUNEGUARD, 6);
+  spell_level(SKILL_SLASHING, CLASS_RUNEGUARD, 6);
+  spell_level(SKILL_SHIELD_BLOCK, CLASS_RUNEGUARD, 8);
+  spell_level(SKILL_BANDAGE, CLASS_RUNEGUARD, 8);
+  spell_level(SPELL_RUNE_SPITE, CLASS_RUNEGUARD, 10);
+  spell_level(SPELL_ARMOR, CLASS_RUNEGUARD, 11);
+  spell_level(SKILL_MEDITATION, CLASS_RUNEGUARD, 11);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_RUNEGUARD, 13);
+  spell_level(SKILL_BASH, CLASS_RUNEGUARD, 16);
+  spell_level(SKILL_TAUNT, CLASS_RUNEGUARD, 18);
+  spell_level(SPELL_RUNE_HAVEN, CLASS_RUNEGUARD, 20);
+  spell_level(SPELL_MAGIC_ARMOR, CLASS_RUNEGUARD, 22);
+  spell_level(SKILL_PARRY, CLASS_RUNEGUARD, 24);
+  spell_level(SPELL_RUNE_SEALING, CLASS_RUNEGUARD, 30);
+  spell_level(SKILL_SECOND_WIND, CLASS_RUNEGUARD, 33);
+  spell_level(SPELL_ARCANE_ARMOR, CLASS_RUNEGUARD, 36);
+  spell_level(SKILL_SHATTER, CLASS_RUNEGUARD, 39);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_RUNEGUARD, 42);
+
+  /* PALADINS */
+  spell_level(SPELL_HOLY_STRIKE, CLASS_PALADIN, 1);
+  spell_level(SKILL_RESCUE, CLASS_PALADIN, 4);
+  spell_level(SKILL_BLUDGEONING, CLASS_PALADIN, 5);
+  spell_level(SKILL_SLASHING, CLASS_PALADIN, 5);
+  spell_level(SKILL_BANDAGE, CLASS_PALADIN, 7);
+  spell_level(SKILL_SHIELD_BLOCK, CLASS_PALADIN, 10);
+  spell_level(SKILL_MEDITATION, CLASS_PALADIN, 10);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_PALADIN, 11);
+  spell_level(SPELL_ARMOR, CLASS_PALADIN, 12);
+  spell_level(SPELL_BLESS, CLASS_PALADIN, 13);
+  spell_level(SPELL_PROT_FROM_EVIL, CLASS_PALADIN, 15);
+  spell_level(SKILL_TAUNT, CLASS_PALADIN, 19);
+  spell_level(SKILL_PARRY, CLASS_PALADIN, 20);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_PALADIN, 26);
+  spell_level(SPELL_SMITE, CLASS_PALADIN, 27);
+  spell_level(SKILL_TURN_UNDEAD, CLASS_PALADIN, 37);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_PALADIN, 40);
+  spell_level(SPELL_SANCTUARY, CLASS_PALADIN, 43);
+
+  /* THEURGES */
+  spell_level(SPELL_MAGIC_MISSILE, CLASS_THEURGE, 1);
+  spell_level(SPELL_CURE_LIGHT, CLASS_THEURGE, 1);
+  spell_level(SPELL_DETECT_MAGIC, CLASS_THEURGE, 3);
+  spell_level(SPELL_ARMOR, CLASS_THEURGE, 5);
+  spell_level(SKILL_MEDITATION, CLASS_THEURGE, 5);
+  spell_level(SPELL_BLESS, CLASS_THEURGE, 7);
+  spell_level(SPELL_BURNING_HANDS, CLASS_THEURGE, 8);
+  spell_level(SKILL_BANDAGE, CLASS_THEURGE, 8);
+  spell_level(SPELL_CURE_CRITIC, CLASS_THEURGE, 10);
+  spell_level(SPELL_LIGHTNING_BOLT, CLASS_THEURGE, 13);
+  spell_level(SPELL_REMOVE_POISON, CLASS_THEURGE, 15);
+  spell_level(SPELL_WORD_OF_RECALL, CLASS_THEURGE, 15);
+  spell_level(SPELL_SMITE, CLASS_THEURGE, 17);
+  spell_level(SPELL_FIREBALL, CLASS_THEURGE, 19);
+  spell_level(SPELL_MAGIC_ARMOR, CLASS_THEURGE, 20);
+  spell_level(SPELL_SANCTUARY, CLASS_THEURGE, 21);
+  spell_level(SPELL_MANA_SHIELD, CLASS_THEURGE, 22);
+  spell_level(SPELL_HEAL, CLASS_THEURGE, 23);
+  spell_level(SPELL_ICE_STORM, CLASS_THEURGE, 27);
+  spell_level(SPELL_UNRAVEL, CLASS_THEURGE, 30);
+  spell_level(SKILL_ARCANE_FOCUS, CLASS_THEURGE, 32);
+  spell_level(SPELL_SPIRIT_GUARDIANS, CLASS_THEURGE, 33);
+  spell_level(SPELL_MANABURN, CLASS_THEURGE, 35);
+  spell_level(SPELL_ARCANE_ARMOR, CLASS_THEURGE, 38);
+  spell_level(SPELL_POWER_WORD_PAIN, CLASS_THEURGE, 39);
+  spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_THEURGE, 42);
+  spell_level(SPELL_SLOW, CLASS_THEURGE, 43);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -666,6 +885,12 @@ int level_exp(int chclass, int level)
       exp += next_level_exp(n);
     return exp;
   }
+
+  /* A hybrid pays what one of the classes it comes from does. */
+  if (chclass == CLASS_THEURGE)
+    chclass = CLASS_MAGIC_USER;
+  else if (chclass == CLASS_SPELLBLADE || chclass == CLASS_RUNEGUARD || chclass == CLASS_PALADIN)
+    chclass = CLASS_WARRIOR;
 
   /* Exp required for normal mortals is below */
   switch (chclass) {
@@ -734,6 +959,41 @@ int level_exp(int chclass, int level)
   return 123456;
 }
 
+/* A hybrid class earns a new title every five levels, the same for everyone. */
+static const char *hybrid_title(int chclass, int level)
+{
+  static const char *titles[][(LVL_IMMORT - 1) / 5] = {
+    { /* Spellblade */
+      "the Spark Bearer", "the Ember Duelist",
+      "the Frost Fencer", "the Runed Blade",
+      "the Storm Fencer", "the Spell Duelist",
+      "the Mirror Dancer", "the Master of Three Edges",
+      "the Tempest Blade", "the Archon of Blades" },
+    { /* Runeguard */
+      "the Chisel Bearer", "the Rune Carver",
+      "the Wardsmith", "the Shield of Signs",
+      "the Keeper of Havens", "the Sealer",
+      "the Wall of Runes", "the Breaker of Runes",
+      "the Bastion", "the Last Ward" },
+    { /* Paladin */
+      "the Squire", "the Oathsworn",
+      "the Lamp Bearer", "the Defender",
+      "the Crusader", "the Champion",
+      "the Dawn Knight", "the Lion of the Temple",
+      "the Holy Avenger", "the Undimmed" },
+    { /* Theurge */
+      "the Asker of Questions", "the Student of Both Books",
+      "the Celebrant", "the Hierophant",
+      "the Mystic", "the Unraveler",
+      "the Burner of Veils", "the Keeper of Mysteries",
+      "the Voice of Two Worlds", "the Theurge Supreme" },
+  };
+
+  if (level >= LVL_IMMORT)
+    return "the Immortal";
+  return titles[chclass - CLASS_SPELLBLADE][(level - 1) / 5];
+}
+
 /* Default titles of male characters. */
 const char *title_male(int chclass, int level)
 {
@@ -741,6 +1001,9 @@ const char *title_male(int chclass, int level)
     return "the Man";
   if (level == LVL_IMPL)
     return "the Implementor";
+
+  if (chclass >= CLASS_SPELLBLADE && chclass < NUM_CLASSES)
+    return hybrid_title(chclass, level);
 
   switch (chclass) {
 
@@ -881,6 +1144,9 @@ const char *title_female(int chclass, int level)
     return "the Woman";
   if (level == LVL_IMPL)
     return "the Implementress";
+
+  if (chclass >= CLASS_SPELLBLADE && chclass < NUM_CLASSES)
+    return hybrid_title(chclass, level);
 
   switch (chclass) {
 

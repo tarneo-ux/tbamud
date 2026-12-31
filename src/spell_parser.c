@@ -21,6 +21,7 @@
 #include "fight.h"  /* for hit() */
 #include "quest.h"
 #include "race.h"
+#include "hybrid.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -102,11 +103,11 @@ bool knows_spell(struct char_data *ch, int spellnum)
 }
 
 /* Monsters above level 30 have more hit points for their level (see
- * medit_autoroll_stats). A magic user has only spells to fight with, so their
- * mana goes further, by 5% a level up to level 40. */
+ * medit_autoroll_stats). A magic user or theurge has only spells to fight with, so
+ * their mana goes further, by 5% a level up to level 40. */
 static int high_mage_cost(struct char_data *ch, int cost)
 {
-  if (IS_NPC(ch) || !IS_MAGIC_USER(ch) || GET_LEVEL(ch) <= 30)
+  if ((!IS_MAGIC_USER(ch) && !IS_THEURGE(ch)) || GET_LEVEL(ch) <= 30)
     return cost;
 
   return cost * 100 / (100 + 5 * MIN(10, GET_LEVEL(ch) - 30));
@@ -122,13 +123,15 @@ int mag_manacost(struct char_data *ch, int spellnum) {
   /* What a shield absorbs follows from its mana, so it never gets cheaper. */
   if (is_shield_spell(spellnum))
     return race_mana_cost(ch, shield_mana(spellnum, GET_LEVEL(ch)));
+  if ((cost = hybrid_spell_mana(spellnum, GET_LEVEL(ch))) > 0)
+    return race_mana_cost(ch, cost);
 
   cost = race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
   SINFO.mana_min));
 
   /* Mirror images do a shield's work, and don't get cheaper either. */
-  return spellnum == SPELL_MIRROR_IMAGE ? cost : high_mage_cost(ch, cost);
+  return spellnum == SPELL_MIRROR_IMAGE ? cost : confluence_mana(ch, spellnum, high_mage_cost(ch, cost));
 }
 
 static char *obfuscate_spell(const char *unobfuscated) {
@@ -354,6 +357,9 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
       MANUAL_SPELL(spell_teleport)
       ;
       break;
+    default:
+      hybrid_spell(caster, spellnum, level);
+      break;
     }
 
   return (1);
@@ -565,6 +571,10 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
     }
     return (0);
   }
+  if (out_of_mana(ch)) {
+    act("$n reaches for a spell, but has no mana left to cast it.", TRUE, ch, 0, 0, TO_ROOM);
+    return (0);
+  }
   if (AFF_FLAGGED(ch, AFF_CHARM) && (ch->master == tch)) {
     send_to_char(ch, "You are afraid you might hurt your master!\r\n");
     return (0);
@@ -590,15 +600,61 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
   return result;
 }
 
+/* Whether ch can cast a spell. Tells ch if not. */
+static bool check_spell_known(struct char_data *ch, int spellnum)
+{
+  if (knows_spell(ch, spellnum))
+    return TRUE;
+  if (!spell_in_reach(ch, spellnum))
+    send_to_char(ch, "You do not know that spell!\r\n");
+  else
+    send_to_char(ch, "You have not learned that spell yet.\r\n");
+  return FALSE;
+}
+
+/* Cast a spell on a target that has been found, if ch knows it and has the mana.
+ * Takes the mana and a round of ch's time. Returns whether the spell went off. */
+bool cast_known_spell(struct char_data *ch, struct char_data *tch,
+    struct obj_data *tobj, int spellnum)
+{
+  int mana, cast, rounds;
+
+  if (!check_spell_known(ch, spellnum))
+    return FALSE;
+
+  mana = mag_manacost(ch, spellnum);
+  if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT)) {
+    send_to_char(ch, "You haven't the energy to cast that spell!\r\n");
+    return FALSE;
+  }
+
+  /* A spell that cannot work costs nothing. */
+  if ((tch && power_word_fails(ch, tch, spellnum, GET_LEVEL(ch))) || hybrid_spell_fails(ch, tch, spellnum))
+    return FALSE;
+
+  /* cast spell returns 1 on success; subtract mana & set waitstate */
+  ch->char_specials.casting_divine = is_divine_spell(spellnum);
+  cast = cast_spell(ch, tch, tobj, spellnum);
+  ch->char_specials.casting_divine = FALSE;
+  if (!cast)
+    return FALSE;
+
+  if ((rounds = cast_rounds(ch, spellnum)) > 0)
+    WAIT_STATE(ch, rounds * PULSE_VIOLENCE);
+  if (mana > 0)
+    GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+  return TRUE;
+}
+
 /* do_cast is the entry point for PC-casted spells.  It parses the arguments,
- * determines the spell number and finds a target, checks for sufficient mana
- * and subtracts it, and passes control to cast_spell(). A spell the caster
- * knows always works: mana is the only limit. */
+ * determines the spell number and finds a target, and leaves the rest to
+ * cast_known_spell(). A spell the caster knows always works: mana is the only
+ * limit. */
 ACMD(do_cast) {
   struct char_data *tch = NULL;
   struct obj_data *tobj = NULL;
   char *s, *t;
-  int number, mana, spellnum, i, target = 0;
+  int number, spellnum, i, target = 0;
 
   if (IS_NPC(ch))
     return;
@@ -627,13 +683,8 @@ ACMD(do_cast) {
     send_to_char(ch, "Cast what?!?\r\n");
     return;
   }
-  if (!knows_spell(ch, spellnum)) {
-    if (!spell_in_reach(ch, spellnum))
-      send_to_char(ch, "You do not know that spell!\r\n");
-    else
-      send_to_char(ch, "You have not learned that spell yet.\r\n");
+  if (!check_spell_known(ch, spellnum))
     return;
-  }
   /* Find the target */
   if (t != NULL) {
     char arg[MAX_INPUT_LENGTH];
@@ -709,22 +760,7 @@ ACMD(do_cast) {
     send_to_char(ch, "Cannot find the target of your spell!\r\n");
     return;
   }
-  mana = mag_manacost(ch, spellnum);
-  if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT)) {
-    send_to_char(ch, "You haven't the energy to cast that spell!\r\n");
-    return;
-  }
-
-  /* A power word that cannot work costs nothing. */
-  if (tch && power_word_fails(ch, tch, spellnum, GET_LEVEL(ch)))
-    return;
-
-  /* cast spell returns 1 on success; subtract mana & set waitstate */
-  if (cast_spell(ch, tch, tobj, spellnum)) {
-    WAIT_STATE(ch, PULSE_VIOLENCE);
-    if (mana > 0)
-      GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
-  }
+  cast_known_spell(ch, tch, tobj, spellnum);
 }
 
 /* Learn every spell in a scroll that ch's class and level allow, and use the
@@ -1221,6 +1257,38 @@ void mag_assign_spells(void) {
   spello(SPELL_POWER_WORD_KILL, "power word kill", 120, 100, 10, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
 
+  /* hybrid_spell_mana() has what the imbue, rune and strike spells cost, but
+   * shield_mana() what the rune of warding does. */
+  spello(SPELL_IMBUE_FIRE, "imbue fire", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_IMBUE_ICE, "imbue ice", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_IMBUE_LIGHTNING, "imbue lightning", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_RUNE_WARDING, "rune of warding", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, "Your rune of warding fades.");
+
+  spello(SPELL_RUNE_SPITE, "rune of spite", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, "Your rune of spite fades.");
+
+  spello(SPELL_RUNE_HAVEN, "rune of haven", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, "Your rune of haven fades.");
+
+  spello(SPELL_RUNE_SEALING, "rune of sealing", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, "Your rune of sealing fades.");
+
+  spello(SPELL_HOLY_STRIKE, "holy strike", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_MANUAL, NULL);
+
+  spello(SPELL_UNRAVEL, "unravel", 50, 35, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_MANABURN, "manaburn", 45, 30, 1, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/
@@ -1286,5 +1354,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_TWO_WEAPON, "two-weapon fighting");
   skillo(SKILL_ARCANE_FOCUS, "arcane focus");
   skillo(SKILL_TURN_UNDEAD, "turn undead");
+  skillo(SKILL_DISCHARGE, "discharge");
+  skillo(SKILL_SHATTER, "shatter");
 }
 

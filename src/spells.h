@@ -123,8 +123,19 @@
 #define SPELL_POWER_WORD_PAIN        78
 #define SPELL_POWER_WORD_STUN        79
 #define SPELL_POWER_WORD_KILL        80
+/* Only hybrid classes learn these. The code counts on each group being in order. */
+#define SPELL_IMBUE_FIRE             81
+#define SPELL_IMBUE_ICE              82
+#define SPELL_IMBUE_LIGHTNING        83
+#define SPELL_RUNE_WARDING           84
+#define SPELL_RUNE_SPITE             85
+#define SPELL_RUNE_HAVEN             86
+#define SPELL_RUNE_SEALING           87
+#define SPELL_HOLY_STRIKE            88
+#define SPELL_UNRAVEL                89
+#define SPELL_MANABURN               90
 /** Total Number of defined spells */
-#define NUM_SPELLS                   80
+#define NUM_SPELLS                   90
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -174,6 +185,8 @@
 #define SKILL_TWO_WEAPON            172
 #define SKILL_ARCANE_FOCUS          173
 #define SKILL_TURN_UNDEAD           174
+#define SKILL_DISCHARGE             175
+#define SKILL_SHATTER               176
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -378,6 +391,8 @@ void	mag_objectmagic(struct char_data *ch, struct obj_data *obj,
 			char *argument);
 
 int	cast_spell(struct char_data *ch, struct char_data *tch,
+  struct obj_data *tobj, int spellnum);
+bool	cast_known_spell(struct char_data *ch, struct char_data *tch,
   struct obj_data *tobj, int spellnum);
 
 /* other prototypes */

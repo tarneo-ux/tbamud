@@ -677,6 +677,8 @@ do                                                              \
 #define GET_LAST_SECOND_WIND(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_second_wind))
 /** How many points from levels ch has put into ability scores. */
 #define GET_STAT_POINTS_USED(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.stat_points_used))
+/** When ch last used one of the TIMED_ powers of the hybrid classes. */
+#define GET_LAST_POWER(ch, i)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_power[i]))
 /** When ch last vanished. */
 #define GET_LAST_VANISH(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_vanish))
 /** Get channel history i for ch. */
@@ -968,6 +970,21 @@ do                                                              \
 /** 1 if ch is warrior class, 0 if not. */
 #define IS_WARRIOR(ch)		(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_WARRIOR))
+/** The mana a monster has for each of its levels. Manaburn burns up to 1.5 for each
+ * level of the caster, so two casts use up what a monster of that level has. */
+#define MOB_MANA_PER_LEVEL  2
+/** 1 if ch is a spellblade, 0 if not. */
+#define IS_SPELLBLADE(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_SPELLBLADE))
+/** 1 if ch is a runeguard, 0 if not. */
+#define IS_RUNEGUARD(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_RUNEGUARD))
+/** 1 if ch is a paladin, 0 if not. */
+#define IS_PALADIN(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_PALADIN))
+/** 1 if ch is a theurge, 0 if not. */
+#define IS_THEURGE(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_THEURGE))
 
 /** Defines if ch is outdoors or not. */
 #define OUTSIDE(ch) (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))

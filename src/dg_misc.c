@@ -21,6 +21,7 @@
 #include "spells.h"
 #include "constants.h"
 #include "fight.h"
+#include "hybrid.h"
 
 
 /* copied from spell_parser.c: */
@@ -139,7 +140,9 @@ void do_dg_cast(void *go, struct script_data *sc, trig_data *trig, int type, cha
     caster->in_room = real_room(caster_room->number);
     call_magic(caster, tch, tobj, spellnum, DG_SPELL_LEVEL, CAST_SPELL);
     extract_char(caster);
-  } else
+  } else if (out_of_mana(caster))
+    act("$n reaches for a spell, but has no mana left to cast it.", TRUE, caster, 0, 0, TO_ROOM);
+  else
     call_magic(caster, tch, tobj, spellnum, GET_LEVEL(caster), CAST_SPELL);
 }
 

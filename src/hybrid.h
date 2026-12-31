@@ -1,0 +1,94 @@
+/**
+* @file hybrid.h
+* The abilities that only the hybrid classes have: the spellblade, runeguard,
+* paladin and theurge.
+*
+* Part of the core tbaMUD source code distribution, which is a derivative
+* of, and continuation of, CircleMUD.
+*/
+#ifndef _HYBRID_H_
+#define _HYBRID_H_
+
+/* What a rune of haven takes off the damage, in percent. */
+#define HAVEN_PERCENT  10
+
+/* Powers that come with a class and a level, with nothing to learn. */
+#define POWER_FOUR_IMBUED_HITS  0
+#define POWER_FIVE_IMBUED_HITS  1
+#define POWER_TWIN_IMBUE        2
+#define POWER_STRONG_WARDING    3
+#define POWER_TWO_RUNES         4
+#define POWER_STRONGEST_WARDING 5
+#define POWER_THREE_RUNES       6
+#define POWER_LAST_RUNE         7
+#define POWER_LAY_ON_HANDS      8
+#define POWER_AURA              9
+#define POWER_RADIANCE         10
+#define POWER_STRONG_AURA      11
+#define POWER_AEGIS            12
+#define POWER_CONFLUENCE       13
+#define POWER_TWINCAST         14
+#define NUM_CLASS_POWERS       15
+
+/* The elements in a spellblade's weapon: char_specials.imbued. */
+#define IMBUED_FIRE       (1 << 0)
+#define IMBUED_ICE        (1 << 1)
+#define IMBUED_LIGHTNING  (1 << 2)
+
+/* The runes that are active on someone: active_runes(). */
+#define RUNE_BIT_WARDING  (1 << 0)
+#define RUNE_BIT_SPITE    (1 << 1)
+#define RUNE_BIT_HAVEN    (1 << 2)
+#define RUNE_BIT_SEALING  (1 << 3)
+
+/* Powers in general */
+bool has_power(struct char_data *ch, int power);
+void announce_class_powers(struct char_data *ch, int level);
+size_t list_class_powers(struct char_data *ch, char *buf, size_t len, size_t size);
+void show_hybrid_score(struct char_data *ch);
+void end_hybrid_rounds(struct char_data *ch);
+int timed_power_wait(struct char_data *ch, int timed);
+
+/* Casting */
+int hybrid_spell_mana(int spellnum, int level);
+bool hybrid_spell_fails(struct char_data *ch, struct char_data *victim, int spellnum);
+void hybrid_spell(struct char_data *ch, int spellnum, int level);
+
+/* The spellblade and the paladin: what a blow that lands adds */
+int hybrid_blow_damage(struct char_data *ch, struct char_data *victim, int *elements);
+void hybrid_blow_effects(struct char_data *ch, struct char_data *victim, int elements);
+int imbued_hits(int level);
+
+/* The runeguard */
+bool is_rune(int spellnum);
+void remove_runes(struct char_data *ch);
+int active_runes(struct char_data *ch);
+int rune_limit(struct char_data *ch);
+int warding_percent(int level);
+void answer_with_runes(struct char_data *victim, struct char_data *attacker);
+bool in_haven(struct char_data *ch);
+bool last_rune_holds(struct char_data *ch, int dam);
+
+/* The paladin */
+int aura_save_bonus(struct char_data *ch);
+int aegis_share(struct char_data *victim, int dam);
+
+/* The theurge */
+bool is_divine_spell(int spellnum);
+int confluence_mana(struct char_data *ch, int spellnum, int mana);
+int confluence_damage(struct char_data *ch, int spellnum, int dam);
+int cast_rounds(struct char_data *ch, int spellnum);
+int burn_mana(struct char_data *ch, struct char_data *victim, int level);
+bool out_of_mana(struct char_data *ch);
+void end_sanctuary(struct char_data *ch, struct char_data *victim);
+
+ACMD(do_imbue);
+ACMD(do_discharge);
+ACMD(do_rune);
+ACMD(do_shatter);
+ACMD(do_strike);
+ACMD(do_lay);
+ACMD(do_aegis);
+ACMD(do_twincast);
+
+#endif /* _HYBRID_H_ */

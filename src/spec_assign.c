@@ -79,6 +79,10 @@ void assign_mobiles(void)
   ASSIGNMOB(3021, guild);
   ASSIGNMOB(3022, guild);
   ASSIGNMOB(3023, guild);
+  ASSIGNMOB(3031, guild);
+  ASSIGNMOB(3032, guild);
+  ASSIGNMOB(3033, guild);
+  ASSIGNMOB(3034, guild);
   ASSIGNMOB(5400, guild);
   ASSIGNMOB(5401, guild);
   ASSIGNMOB(5402, guild);

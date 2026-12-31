@@ -1031,9 +1031,15 @@ Inside The East Gate Of Midgaard~
    Two small towers stand on either side of the heavy eastern gate, joined by
 a footbridge high above it.  Farmers wait here in the mornings with their
 carts, and gossip while the guards poke at the hay.  Main Street leads west,
-and the Water Shop is to the south.
+the Water Shop is to the south, and a house with four different doorposts
+stands to the north.
 ~
 30 0 0 0 0 1
+D0
+The House of Crossed Paths.
+~
+~
+0 -1 3070
 D1
 The eastern gate, and the plains beyond it.
 ~
@@ -1690,6 +1696,123 @@ E
 gate archway arch~
    The stones of the arch are laid in black and white squares.  You try
 walking around it, and find that you would rather not.
+~
+S
+#3070
+The House Of Crossed Paths~
+   This hall was built by people who couldn't choose, and it shows.  One wall
+is a fencing salon, one is a mason's yard, one is a chapel, and the stairs
+belong to a library.  A door leads north under crossed sabers, one east under
+a carved stone, and one west under a painted sun.  A staircase spirals up
+between two lamps, one white and one blue.  The street is to the south.
+~
+30 8 0 0 0 0
+D0
+A sword salon, and the smell of something burning.
+~
+~
+0 -1 3071
+D1
+A mason's yard, with the sound of chisels.
+~
+~
+0 -1 3072
+D2
+The eastern gate, and the noise of the street.
+~
+~
+0 -1 3041
+D3
+A small, bright chapel.
+~
+~
+0 -1 3073
+D4
+The stairs go up between the lamps.
+~
+~
+0 -1 3074
+E
+lamp lamps~
+   The blue one flickers when you think, and the white one when you hope.
+~
+E
+saber sabers stone sun~
+   Each door has its own sign: crossed sabers for the spellblades, a carved
+stone for the runeguards, and a painted sun for the paladins.  The theurges
+upstairs have two lamps, because they couldn't agree on one.
+~
+S
+#3071
+The Spellblades' Salon~
+   Chalk circles cover the floor of this long, narrow room.  Half of them are
+for footwork and half of them are for spells, and it is best not to mix them
+up.  Scorch marks run along the walls at the height of a good lunge.  The hall
+is to the south.
+~
+30 12 0 0 0 0
+D2
+The hall.
+~
+~
+0 -1 3070
+E
+circle circles chalk~
+   This one is for footwork.  Probably.
+~
+S
+#3072
+The Runeguards' Yard~
+   Slabs of stone and unfinished shields lean against the walls of this small
+covered yard.  Each is cut with the same few runes, over and over, and each a
+little better than the last.  Some of them hum.  The hall is to the west.
+~
+30 12 0 0 0 0
+D3
+The hall.
+~
+~
+0 -1 3070
+E
+rune runes slab slabs shield shields~
+   Warding, spite, haven and sealing.  The oldest slab has only one rune on
+it, and nobody will tell you what it is for.
+~
+S
+#3073
+The Paladins' Chapel~
+   Light falls through a round window over a plain altar, and it keeps
+falling after dark.  A rack of swords stands where the candles should be.
+Somebody has swept the floor, and is ready to do it again.  The hall is to
+the east.
+~
+30 12 0 0 0 0
+D1
+The hall.
+~
+~
+0 -1 3070
+E
+altar window rack swords~
+   There is no name on the altar.  It says only: 'Stand in front.'
+~
+S
+#3074
+The Theurges' Library~
+   The shelves on the left hold spellbooks and those on the right hold books
+of prayer.  In the middle, somebody has given up and made a pile.  Two desks
+have been pushed together under the slanted roof, and their two lamps make a
+single light.  The stairs lead down to the hall.
+~
+30 12 0 0 0 0
+D5
+The stairs down to the hall.
+~
+~
+0 -1 3070
+E
+pile book books shelf shelves~
+   The book on top is half sermon and half recipe for lightning.
 ~
 S
 $~

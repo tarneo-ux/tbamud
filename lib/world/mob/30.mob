@@ -327,6 +327,81 @@ SpellReduction: 20
 WeaponReduction: 30
 E
 T 3003
+#3031
+guildmasters master spellblade~
+the spellblades' guildmaster~
+Your guildmaster is balancing a burning saber on one finger.
+~
+   He is lean, quick and slightly singed.  When he talks, he forgets that the
+saber is on fire, and so do you until it goes past your ear.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 1
+SpellReduction: 20
+WeaponReduction: 30
+E
+#3032
+guildmasters master runeguard~
+the runeguards' guildmaster~
+Your guildmaster is carving a rune into a shield without looking at it.
+~
+   She is as broad as a door, and about as easy to move.  Every inch of her
+shield is carved, and she remembers what each of the marks was for.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+#3033
+guildmasters master paladin~
+the paladins' guildmaster~
+Your guildmaster is sweeping the floor in full armor.
+~
+   Her armor is polished, but the dents have been left in.  She looks at you as
+if you were about to do something good.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+#3034
+guildmasters master theurge~
+the theurges' guildmaster~
+Your guildmaster is arguing with himself, and losing.
+~
+   He wears a priest's collar over a wizard's robe.  A white light and a blue
+one circle his head, and now and then they bump into each other.
+~
+59419 0 0 0 16 0 0 0 1000 E
+53 -1 -22 10d10+5225 12d8+106
+530 337080
+8 8 1
+WeaponReduction: 45
+E
+#3035
+gatekeeper keeper guildguard~
+the gatekeeper~
+A gatekeeper is sitting between the doors with four keys on a ring.
+~
+   She trained with all four of the guilds here and finished with none of them.
+She knows at a glance which door is yours.
+~
+256010 0 0 0 80 0 0 0 800 E
+53 -1 -21 10d10+4565 10d8+105
+530 280900
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+T 3028
 #3040
 bartender~
 the bartender~

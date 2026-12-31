@@ -151,8 +151,12 @@
 #define CLASS_CLERIC      1    /**< PC Class Cleric */
 #define CLASS_THIEF       2    /**< PC Class Thief */
 #define CLASS_WARRIOR     3    /**< PC Class Warrior */
+#define CLASS_SPELLBLADE  4    /**< PC Class Spellblade: warrior and magic user */
+#define CLASS_RUNEGUARD   5    /**< PC Class Runeguard: warrior and magic user */
+#define CLASS_PALADIN     6    /**< PC Class Paladin: warrior and cleric */
+#define CLASS_THEURGE     7    /**< PC Class Theurge: magic user and cleric */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  4
+#define NUM_CLASSES	  8
 
 /* A player's race and kind. Player files store these numbers, so add new ones
  * at the end. race.c has what each one does. */
@@ -476,8 +480,12 @@
 #define ITEM_UNDEAD_BANE      22   /**< Weapon hits the undead better and harder */
 #define ITEM_HUNGRY           23   /**< Wearer heals half as fast */
 #define ITEM_NEWBIE           24   /**< Dissolves at NEWBIE_LEVEL_LIMIT */
+#define ITEM_ANTI_SPELLBLADE  25   /**< Not usable by spellblades */
+#define ITEM_ANTI_RUNEGUARD   26   /**< Not usable by runeguards */
+#define ITEM_ANTI_PALADIN     27   /**< Not usable by paladins */
+#define ITEM_ANTI_THEURGE     28   /**< Not usable by theurges */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    25
+#define NUM_ITEM_FLAGS    29
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -1041,6 +1049,16 @@ struct char_special_data
   ubyte regen_points; /**< What it heals each round. */
   ubyte poison_rounds; /**< Rounds of damage left from poison. */
   long poisoned_by; /**< Script id of whoever poisoned them; 0 for no one. */
+  ubyte imbued;     /**< IMBUED_ bits: the elements in a spellblade's weapon. */
+  ubyte imbued_hits; /**< Hits left before they are used up. */
+  ubyte discharge_wait; /**< Rounds until the next discharge. */
+  bool holy_strike; /**< A paladin's next blow that lands is a holy strike. */
+  ubyte after_arcane; /**< Rounds left for a theurge's cheaper divine spell. */
+  ubyte after_divine; /**< Rounds left for a theurge's stronger arcane spell. */
+  bool casting_divine; /**< The spell being cast is a divine one. */
+  ubyte twincast;   /**< TWINCAST_ state of a theurge. */
+  ubyte aegis_rounds; /**< Rounds left with a paladin taking half the damage. */
+  long aegis_by;    /**< Script id of that paladin. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -1048,6 +1066,14 @@ struct char_special_data
 
   struct char_special_data_saved saved; /**< Constants saved for PCs. */
 };
+
+/* Powers of the hybrid classes that need time between uses. The numbers are in the
+ * player files. */
+#define TIMED_LAY_ON_HANDS  0
+#define TIMED_AEGIS         1
+#define TIMED_TWINCAST      2
+#define TIMED_LAST_RUNE     3
+#define NUM_TIMED_POWERS    4
 
 /** Data only needed by PCs, and needs to be saved to disk. */
 struct player_special_data_saved
@@ -1077,6 +1103,7 @@ struct player_special_data_saved
   time_t   last_second_wind;    /**< When a warrior last used their second wind */
   int      stat_points_used;    /**< Points from levels already put into ability scores */
   time_t   last_vanish;         /**< When a thief last vanished from a fight */
+  time_t   last_power[NUM_TIMED_POWERS]; /**< When each TIMED_ power of a hybrid class was last used */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
   zone_vnum *visited_zones;     /**< Every zone the player has been in */
   int      num_visited_zones;   /**< Number of zones in visited_zones */

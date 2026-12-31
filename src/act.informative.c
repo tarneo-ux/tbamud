@@ -26,6 +26,7 @@
 #include "oasis.h"
 #include "class.h"
 #include "race.h"
+#include "hybrid.h"
 #include "fight.h"
 #include "modify.h"
 #include "asciimap.h"
@@ -1063,6 +1064,8 @@ ACMD(do_score)
     else
       send_to_char(ch, "You are ready to vanish.\r\n");
   }
+
+  show_hybrid_score(ch);
 
   switch (GET_POS(ch)) {
   case POS_DEAD:

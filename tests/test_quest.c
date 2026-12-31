@@ -19,6 +19,7 @@
 #include "act.h"
 #include "quest.h"
 #include "comm.h"
+#include "hybrid.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -5785,6 +5786,390 @@ static void test_undead_bane_works_only_on_the_undead(void)
   unequip_char(ch, WEAR_WIELD);
 }
 
+/* ---- The hybrid classes ---- */
+
+static struct char_data *new_hybrid(int chclass, int level)
+{
+  struct char_data *ch = new_fighter(level);
+  int spellnum;
+
+  mag_assign_spells();
+  for (spellnum = 1; spellnum <= NUM_SPELLS; spellnum++) {
+    spell_info[spellnum].min_level[chclass] = 1;
+    SET_SKILL(ch, spellnum, 100);
+  }
+  SET_SKILL(ch, SKILL_DISCHARGE, 101);
+  SET_SKILL(ch, SKILL_SHATTER, 101);
+  GET_CLASS(ch) = chclass;
+  GET_MAX_MANA(ch) = 1000;
+  GET_MANA(ch) = 1000;
+  return ch;
+}
+
+static void carry_shield(struct char_data *ch)
+{
+  struct obj_data *shield = create_obj();
+
+  IN_ROOM(shield) = NOWHERE;
+  GET_OBJ_TYPE(shield) = ITEM_ARMOR;
+  equip_char(ch, shield, WEAR_SHIELD);
+}
+
+/* Command functions change their argument. */
+static void run(void (*command)(struct char_data *, char *, int, int), struct char_data *ch, const char *text)
+{
+  char argument[MAX_INPUT_LENGTH];
+
+  strlcpy(argument, text, sizeof(argument));
+  command(ch, argument, 0, 0);
+}
+
+static void test_imbued_hits_add_elemental_damage_and_run_out(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_SPELLBLADE, 10);
+  struct char_data *mob = new_opponent();
+  int elements, i, dam, mana = GET_MANA(ch);
+
+  /* Nothing happens, for free, without a weapon or with a shield. */
+  run(do_imbue, ch, "fire");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.imbued_hits);
+  arm(ch, TYPE_SLASH, 0);
+  carry_shield(ch);
+  run(do_imbue, ch, "fire");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.imbued_hits);
+  TEST_ASSERT_EQUAL_INT(mana, GET_MANA(ch));
+
+  unequip_char(ch, WEAR_SHIELD);
+  run(do_imbue, ch, "fire");
+  TEST_ASSERT_EQUAL_INT(3, ch->char_specials.imbued_hits);
+  TEST_ASSERT_EQUAL_INT(mana - 10, GET_MANA(ch));
+  for (i = 0; i < 3; i++) {
+    dam = hybrid_blow_damage(ch, mob, &elements);
+    TEST_ASSERT_TRUE(dam >= 2 && dam <= 9);
+    TEST_ASSERT_EQUAL_INT(IMBUED_FIRE, elements);
+  }
+  TEST_ASSERT_EQUAL_INT(0, hybrid_blow_damage(ch, mob, &elements));
+  TEST_ASSERT_EQUAL_INT(0, elements);
+}
+
+static void test_twin_imbue_holds_two_elements_from_level_46(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_SPELLBLADE, 45);
+
+  arm(ch, TYPE_SLASH, 0);
+  run(do_imbue, ch, "ice lightning");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.imbued);
+  GET_LEVEL(ch) = 46;
+  run(do_imbue, ch, "ice lightning");
+  TEST_ASSERT_EQUAL_INT(IMBUED_ICE | IMBUED_LIGHTNING, ch->char_specials.imbued);
+  TEST_ASSERT_EQUAL_INT(5, ch->char_specials.imbued_hits);
+  TEST_ASSERT_EQUAL_INT(1000 - 2 * 28, GET_MANA(ch));
+}
+
+static void test_discharge_spends_every_imbued_hit(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_SPELLBLADE, 30);
+  struct char_data *mob = new_opponent();
+
+  arm(ch, TYPE_SLASH, 0);
+  set_fighting(ch, mob);
+  run(do_discharge, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  run(do_imbue, ch, "fire");
+  run(do_discharge, ch, "");
+  /* 4 hits of 1d8 + 3, twice. */
+  TEST_ASSERT_TRUE(hurt(mob) >= 32 && hurt(mob) <= 88);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.imbued_hits);
+
+  /* The next one has to wait for three rounds. */
+  GET_HIT(mob) = GET_MAX_HIT(mob);
+  run(do_imbue, ch, "fire");
+  run(do_discharge, ch, "");
+  TEST_ASSERT_EQUAL_INT(4, ch->char_specials.imbued_hits);
+  end_hybrid_rounds(ch);
+  end_hybrid_rounds(ch);
+  end_hybrid_rounds(ch);
+  run(do_discharge, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.imbued_hits);
+  end_fight(ch, mob);
+}
+
+static void test_runes_need_a_shield_and_keep_to_a_limit(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 30);
+
+  run(do_rune, ch, "warding");
+  TEST_ASSERT_NULL(ch->affected);
+  carry_shield(ch);
+  run(do_rune, ch, "warding");
+  TEST_ASSERT_EQUAL_INT(RUNE_BIT_WARDING, active_runes(ch));
+  TEST_ASSERT_EQUAL_INT((10 + 30) * 125 / 100, shield_points(ch));
+  TEST_ASSERT_EQUAL_INT(1000 - 40, GET_MANA(ch));
+  run(do_rune, ch, "spite");
+  TEST_ASSERT_EQUAL_INT(RUNE_BIT_WARDING | RUNE_BIT_SPITE, active_runes(ch));
+  /* Two at level 30, so the oldest goes. */
+  run(do_rune, ch, "haven");
+  TEST_ASSERT_EQUAL_INT(RUNE_BIT_SPITE | RUNE_BIT_HAVEN, active_runes(ch));
+  GET_LEVEL(ch) = 45;
+  run(do_rune, ch, "warding");
+  TEST_ASSERT_EQUAL_INT(RUNE_BIT_WARDING | RUNE_BIT_SPITE | RUNE_BIT_HAVEN, active_runes(ch));
+
+  /* They sleep while the shield is off. */
+  unequip_char(ch, WEAR_SHIELD);
+  TEST_ASSERT_EQUAL_INT(0, active_runes(ch));
+  TEST_ASSERT_EQUAL_INT(0, shield_points(ch));
+  TEST_ASSERT_EQUAL_INT(20, shield_absorb(ch, 20));
+  carry_shield(ch);
+  TEST_ASSERT_EQUAL_INT((10 + 45) * 150 / 100, shield_points(ch));
+}
+
+static void test_another_shield_and_runes_replace_each_other(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 30);
+
+  carry_shield(ch);
+  run(do_rune, ch, "spite");
+  mag_affects(30, ch, ch, SPELL_FIRE_SHIELD, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(0, active_runes(ch));
+  TEST_ASSERT_TRUE(affected_by_spell(ch, SPELL_FIRE_SHIELD));
+  run(do_rune, ch, "haven");
+  TEST_ASSERT_FALSE(affected_by_spell(ch, SPELL_FIRE_SHIELD));
+  TEST_ASSERT_EQUAL_INT(RUNE_BIT_HAVEN, active_runes(ch));
+}
+
+static void test_a_rune_of_haven_protects_the_group_in_the_room(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 30);
+  struct char_data *friend = new_fighter(30);
+  struct char_data *mob = new_opponent();
+
+  carry_shield(ch);
+  run(do_rune, ch, "haven");
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(50, hurt(friend));
+  join_group(friend, create_group(ch));
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(50 + 45, hurt(friend));
+  char_from_room(friend);
+  char_to_room(friend, HALL);
+  TEST_ASSERT_FALSE(in_haven(friend));
+  TEST_ASSERT_TRUE(in_haven(ch));
+  end_fight(ch, mob);
+}
+
+static void test_a_rune_of_spite_answers_a_blow(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 30);
+  struct char_data *mob = new_opponent();
+
+  carry_shield(ch);
+  run(do_rune, ch, "spite");
+  set_fighting(ch, mob);
+  answer_blow(ch, mob);
+  TEST_ASSERT_TRUE(hurt(mob) >= 4 && hurt(mob) <= 7);
+  end_fight(ch, mob);
+}
+
+static void test_shatter_hits_every_enemy_and_draws_them(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 40);
+  struct char_data *friend = new_fighter(40);
+  struct char_data *one = new_opponent(), *two = new_opponent(), *idle = new_opponent();
+
+  join_group(friend, create_group(ch));
+  carry_shield(ch);
+  set_fighting(one, ch);
+  set_fighting(two, friend);
+  run(do_shatter, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, hurt(one));
+  run(do_rune, ch, "spite");
+  run(do_rune, ch, "haven");
+  run(do_shatter, ch, "");
+  /* Two runes of 3d6 + 20. */
+  TEST_ASSERT_TRUE(hurt(one) >= 46 && hurt(one) <= 76);
+  TEST_ASSERT_TRUE(hurt(two) >= 46 && hurt(two) <= 76);
+  TEST_ASSERT_EQUAL_INT(0, hurt(idle));
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(two));
+  TEST_ASSERT_EQUAL_INT(0, active_runes(ch));
+  end_fight(ch, one);
+  end_fight(friend, two);
+}
+
+static void test_the_last_rune_holds_once(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_RUNEGUARD, 48);
+  struct char_data *mob = new_opponent();
+
+  GET_HIT(ch) = 20;
+  damage(mob, ch, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(1, GET_HIT(ch));
+  TEST_ASSERT_TRUE(timed_power_wait(ch, TIMED_LAST_RUNE) > 29 * 60);
+  damage(mob, ch, 5, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(-4, GET_HIT(ch));
+  end_fight(ch, mob);
+}
+
+static void test_holy_strike_adds_to_one_blow_unless_evil(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_PALADIN, 20);
+  struct char_data *mob = new_opponent();
+  int dam, elements;
+
+  GET_ALIGNMENT(ch) = -1000;
+  run(do_strike, ch, "");
+  TEST_ASSERT_FALSE(ch->char_specials.holy_strike);
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  GET_ALIGNMENT(ch) = 0;
+  run(do_strike, ch, "");
+  TEST_ASSERT_TRUE(ch->char_specials.holy_strike);
+  TEST_ASSERT_EQUAL_INT(1000 - 15, GET_MANA(ch));
+  dam = hybrid_blow_damage(ch, mob, &elements);
+  TEST_ASSERT_TRUE(dam >= 6 && dam <= 13);
+  TEST_ASSERT_EQUAL_INT(0, hybrid_blow_damage(ch, mob, &elements));
+
+  /* Radiance comes at level 35, and does more to the undead. */
+  GET_LEVEL(ch) = 35;
+  dam = hybrid_blow_damage(ch, mob, &elements);
+  TEST_ASSERT_TRUE(dam >= 1 && dam <= 4);
+  SET_BIT_AR(MOB_FLAGS(mob), MOB_UNDEAD);
+  dam = hybrid_blow_damage(ch, mob, &elements);
+  TEST_ASSERT_TRUE(dam >= 2 && dam <= 8);
+}
+
+static void test_lay_on_hands_heals_every_five_minutes(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_PALADIN, 20);
+  struct char_data *mob = new_opponent();
+
+  run(do_lay, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, timed_power_wait(ch, TIMED_LAY_ON_HANDS));
+  GET_HIT(ch) -= 100;
+  run(do_lay, ch, "");
+  TEST_ASSERT_EQUAL_INT(30, hurt(ch));
+  run(do_lay, ch, "");
+  TEST_ASSERT_EQUAL_INT(30, hurt(ch));
+  GET_LAST_POWER(ch, TIMED_LAY_ON_HANDS) -= 5 * 60;
+  run(do_lay, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+}
+
+static void test_the_aura_helps_the_group_to_resist(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_PALADIN, 16);
+  struct char_data *friend = new_fighter(20);
+  int before = save_bonus(friend, SAVING_WILL);
+
+  join_group(friend, create_group(ch));
+  TEST_ASSERT_EQUAL_INT(before, save_bonus(friend, SAVING_WILL));
+  GET_LEVEL(ch) = 17;
+  TEST_ASSERT_EQUAL_INT(before + 2, save_bonus(friend, SAVING_WILL));
+  GET_LEVEL(ch) = 40;
+  TEST_ASSERT_EQUAL_INT(before + 3, save_bonus(friend, SAVING_WILL));
+}
+
+static void test_the_aegis_takes_half_but_never_kills_the_paladin(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_PALADIN, 46);
+  struct char_data *friend = new_fighter(40);
+  struct char_data *mob = new_opponent();
+
+  friend->char_specials.aegis_rounds = 3;
+  friend->char_specials.aegis_by = char_script_id(ch);
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(25, hurt(friend));
+  TEST_ASSERT_EQUAL_INT(25, hurt(ch));
+  GET_HIT(ch) = 6;
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(25 + 45, hurt(friend));
+  TEST_ASSERT_EQUAL_INT(1, GET_HIT(ch));
+  end_hybrid_rounds(friend);
+  end_hybrid_rounds(friend);
+  end_hybrid_rounds(friend);
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(25 + 45 + 50, hurt(friend));
+  end_fight(friend, mob);
+}
+
+static void test_confluence_rewards_going_back_and_forth(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_THEURGE, 20);
+  int heal = mag_manacost(ch, SPELL_HEAL), bolt = mag_manacost(ch, SPELL_LIGHTNING_BOLT);
+
+  cast_rounds(ch, SPELL_LIGHTNING_BOLT);
+  TEST_ASSERT_EQUAL_INT(heal * 2 / 3, mag_manacost(ch, SPELL_HEAL));
+  TEST_ASSERT_EQUAL_INT(bolt, mag_manacost(ch, SPELL_LIGHTNING_BOLT));
+  TEST_ASSERT_EQUAL_INT(100, confluence_damage(ch, SPELL_LIGHTNING_BOLT, 100));
+  cast_rounds(ch, SPELL_HEAL);
+  TEST_ASSERT_EQUAL_INT(heal, mag_manacost(ch, SPELL_HEAL));
+  TEST_ASSERT_EQUAL_INT(135, confluence_damage(ch, SPELL_LIGHTNING_BOLT, 100));
+  TEST_ASSERT_EQUAL_INT(100, confluence_damage(ch, SPELL_SMITE, 100));
+  end_hybrid_rounds(ch);
+  end_hybrid_rounds(ch);
+  TEST_ASSERT_EQUAL_INT(135, confluence_damage(ch, SPELL_LIGHTNING_BOLT, 100));
+  end_hybrid_rounds(ch);
+  TEST_ASSERT_EQUAL_INT(100, confluence_damage(ch, SPELL_LIGHTNING_BOLT, 100));
+}
+
+static void test_twincast_needs_one_spell_of_each_kind(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_THEURGE, 45);
+
+  TEST_ASSERT_EQUAL_INT(1, cast_rounds(ch, SPELL_HEAL));
+  run(do_twincast, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, cast_rounds(ch, SPELL_HEAL));
+  TEST_ASSERT_EQUAL_INT(1, cast_rounds(ch, SPELL_LIGHTNING_BOLT));
+  TEST_ASSERT_EQUAL_INT(1, cast_rounds(ch, SPELL_HEAL));
+
+  /* It takes three minutes to get ready again. */
+  run(do_twincast, ch, "");
+  TEST_ASSERT_EQUAL_INT(1, cast_rounds(ch, SPELL_HEAL));
+  GET_LAST_POWER(ch, TIMED_TWINCAST) -= 3 * 60;
+  run(do_twincast, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, cast_rounds(ch, SPELL_LIGHTNING_BOLT));
+  TEST_ASSERT_EQUAL_INT(2, cast_rounds(ch, SPELL_LIGHTNING_BOLT));
+}
+
+static void test_two_manaburns_silence_a_monster(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_THEURGE, 40);
+  struct char_data *mob = new_opponent();
+  int mana;
+
+  GET_LEVEL(mob) = 45;
+  GET_MAX_MANA(mob) = GET_MANA(mob) = 45 * MOB_MANA_PER_LEVEL;
+  GET_SAVE(mob, SAVING_WILL) = -100;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MANABURN));
+  TEST_ASSERT_EQUAL_INT(90 - 60, GET_MANA(mob));
+  TEST_ASSERT_TRUE(hurt(mob) >= 60 && hurt(mob) <= 100);
+  TEST_ASSERT_FALSE(out_of_mana(mob));
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MANABURN));
+  TEST_ASSERT_EQUAL_INT(0, GET_MANA(mob));
+  TEST_ASSERT_TRUE(out_of_mana(mob));
+
+  /* A silenced monster casts nothing, and there is nothing left to burn. */
+  TEST_ASSERT_EQUAL_INT(0, cast_spell(mob, ch, NULL, SPELL_MAGIC_MISSILE));
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  mana = GET_MANA(ch);
+  TEST_ASSERT_FALSE(cast_known_spell(ch, mob, NULL, SPELL_MANABURN));
+  TEST_ASSERT_EQUAL_INT(mana, GET_MANA(ch));
+  end_fight(ch, mob);
+}
+
+static void test_unravel_ends_a_sanctuary_that_a_monster_was_made_with(void)
+{
+  struct char_data *ch = new_hybrid(CLASS_THEURGE, 40);
+  struct char_data *mob = new_opponent();
+
+  SET_BIT_AR(GET_INNATE_AFF(mob), AFF_SANCTUARY);
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_SANCTUARY);
+  GET_SAVE(mob, SAVING_WILL) = -100;
+  while (AFF_FLAGGED(mob, AFF_SANCTUARY) && hurt(mob) < 5000)
+    mag_damage(40, ch, mob, SPELL_UNRAVEL, SAVING_WILL);
+  TEST_ASSERT_FALSE(AFF_FLAGGED(mob, AFF_SANCTUARY));
+  end_fight(ch, mob);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -6045,5 +6430,22 @@ int main(void)
   RUN_TEST(test_elemental_weapons_add_a_die_that_can_be_resisted);
   RUN_TEST(test_keen_weapons_threaten_on_one_more_number);
   RUN_TEST(test_undead_bane_works_only_on_the_undead);
+  RUN_TEST(test_imbued_hits_add_elemental_damage_and_run_out);
+  RUN_TEST(test_twin_imbue_holds_two_elements_from_level_46);
+  RUN_TEST(test_discharge_spends_every_imbued_hit);
+  RUN_TEST(test_runes_need_a_shield_and_keep_to_a_limit);
+  RUN_TEST(test_another_shield_and_runes_replace_each_other);
+  RUN_TEST(test_a_rune_of_haven_protects_the_group_in_the_room);
+  RUN_TEST(test_a_rune_of_spite_answers_a_blow);
+  RUN_TEST(test_shatter_hits_every_enemy_and_draws_them);
+  RUN_TEST(test_the_last_rune_holds_once);
+  RUN_TEST(test_holy_strike_adds_to_one_blow_unless_evil);
+  RUN_TEST(test_lay_on_hands_heals_every_five_minutes);
+  RUN_TEST(test_the_aura_helps_the_group_to_resist);
+  RUN_TEST(test_the_aegis_takes_half_but_never_kills_the_paladin);
+  RUN_TEST(test_confluence_rewards_going_back_and_forth);
+  RUN_TEST(test_twincast_needs_one_spell_of_each_kind);
+  RUN_TEST(test_two_manaburns_silence_a_monster);
+  RUN_TEST(test_unravel_ends_a_sanctuary_that_a_monster_was_made_with);
   return UNITY_END();
 }
