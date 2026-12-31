@@ -104,6 +104,18 @@ int mana_gain(struct char_data *ch)
   return (gain);
 }
 
+/* Whether anything ch wears, wields or holds is hungry. Several hungry items are no
+ * worse than one. */
+static bool feeds_hungry_item(struct char_data *ch)
+{
+  int i;
+
+  for (i = 0; i < NUM_WEARS; i++)
+    if (GET_EQ(ch, i) && OBJ_FLAGGED(GET_EQ(ch, i), ITEM_HUNGRY))
+      return TRUE;
+  return FALSE;
+}
+
 /* Hitpoint gain pr. game hour */
 int hit_gain(struct char_data *ch)
 {
@@ -142,6 +154,9 @@ int hit_gain(struct char_data *ch)
   }
 
   gain += apply_bonus(ch, APPLY_HIT_REGEN);
+
+  if (feeds_hungry_item(ch))
+    gain /= 2;
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;

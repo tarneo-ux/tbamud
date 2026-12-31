@@ -63,21 +63,21 @@ a pair of iron boots~
 A pair of iron boots has been left here.~
 ~
 9 0 0 0 0 ag 0 0 0 0 0 0 0
-8 0 0 0
+5 0 0 0
 6 800 200 25 0
 E
 boots iron~
    They're too heavy to run in.  That's why they're here.
 ~
 A
-13 10
+36 1
 #5205
 greaves iron~
 a set of iron greaves~
 A set of iron greaves lies here, unattended.~
 ~
 9 0 0 0 0 af 0 0 0 0 0 0 0
-10 0 0 0
+5 0 0 0
 10 540 21 25 0
 E
 greaves iron~
@@ -85,14 +85,14 @@ greaves iron~
 whole class.  'GET WELL SOON, KARIM.'
 ~
 A
-13 10
+36 1
 #5206
 girth iron~
 an iron girth~
 A small iron girth lies at your feet.~
 ~
 9 0 0 0 0 al 0 0 0 0 0 0 0
-8 0 0 0
+5 0 0 0
 6 420 60 25 0
 E
 girth iron~
@@ -100,7 +100,7 @@ girth iron~
 for the harvest feast.  He never got to sit down in it.
 ~
 A
-13 15
+36 1
 #5207
 plate breast iron~
 a battered iron breast plate~

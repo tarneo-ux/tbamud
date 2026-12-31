@@ -468,8 +468,15 @@
 #define ITEM_ANTI_WARRIOR     15   /**< Not usable by warriors */
 #define ITEM_NOSELL           16   /**< Shopkeepers won't touch it */
 #define ITEM_QUEST            17   /**< Item is a quest item         */
+/* Special abilities of items. Each has an entry in ability_info[]. */
+#define ITEM_FLAMING          18   /**< Weapon does 1d6 fire damage more */
+#define ITEM_FROST            19   /**< Weapon does 1d6 cold damage more */
+#define ITEM_SHOCK            20   /**< Weapon does 1d6 lightning damage more */
+#define ITEM_KEEN             21   /**< Weapon threatens criticals more often */
+#define ITEM_UNDEAD_BANE      22   /**< Weapon hits the undead better and harder */
+#define ITEM_HUNGRY           23   /**< Wearer heals half as fast */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    18
+#define NUM_ITEM_FLAGS    24
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/

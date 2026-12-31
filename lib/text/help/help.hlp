@@ -2595,11 +2595,13 @@ times (x2), three times (x3) or four times (x4).
    20/x4             Picks and scythes
 
    Mastery of your weapon makes its critical hits better.  See @RHELP MASTERY@n.
+A keen weapon threatens a critical hit on one more number, and critical guard on
+your equipment can turn one that hits you into a normal hit.
 
    Monsters can land critical hits on you too.  A backstab is never a critical
 hit, since it already multiplies your damage.
 
-See also: DAMROLL, HITROLL, BACKSTAB, MASTERY
+See also: DAMROLL, HITROLL, BACKSTAB, MASTERY, ITEM-ABILITIES, ITEM-BONUSES
 #0
 DARKNESS
 
@@ -4561,7 +4563,33 @@ it: spell power 10%, the other powers 15% and resistances 25%, all from level
 10; regeneration 10, from level 5; toughness 2 and defense 5%, from level 15;
 critical guard 50%, from level 20.
 
-See also: SCORE, IDENTIFY, OEDIT-APPLIES-MENU, STANDARDS
+See also: SCORE, IDENTIFY, ITEM-ABILITIES, OEDIT-APPLIES-MENU, STANDARDS
+#0
+ITEM-ABILITIES ABILITIES FLAMING FROST SHOCK KEEN BANE UNDEAD-BANE UNDEAD_BANE HUNGRY-ITEMS
+
+   A few items have a special ability.  SCORE and the identify spell tell you what
+it does.
+
+   Flaming       Each hit with this weapon does 1d6 more damage, by fire.
+   Frost         The same, by cold.
+   Shock         The same, by lightning.
+   Keen          Critical hits with this weapon come on one more number of the
+                 die: on 19 and 20, say, where it would have been only 20.
+   Undead bane   This weapon hits the undead better: +2 to hit, and 2d6 more
+                 damage.
+   Hungry        A hungry item is stronger than others of its level, but you
+                 heal half as fast while you wear, wield or hold it.  Healing
+                 spells and potions still work as well as ever.  Two hungry
+                 items are no worse than one.
+
+   Critical hits do not multiply the extra damage.  Someone who resists fire, cold
+or lightning takes less of that kind.  For keen, see CRITICAL.
+
+   For builders: these are extra flags in the item editor.  Give an item one at
+most, from item level 15, or 20 for undead bane.  An ability takes the place of
+some of the item's other bonuses.
+
+See also: ITEM-BONUSES, SCORE, IDENTIFY, OEDIT-FLAGS
 #0
 IDLE VOID LIMBO
 
@@ -6685,6 +6713,14 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 16)  ANTI_WARRIOR    Item cannot be used by the Warrior class.
 17)  NOSELL          Shopkeepers will not buy or sell the item.
 18)  QUEST_ITEM      Shopkeepers will only accept questpoints for this item.
+19)  FLAMING         Each hit does 1d6 more damage, by fire. Weapons only.
+20)  FROST           Each hit does 1d6 more damage, by cold. Weapons only.
+21)  SHOCK           The same, by lightning. Weapons only.
+22)  KEEN            Critical hits on one more number. Weapons only.
+23)  UNDEAD_BANE     +2 to hit and 2d6 damage to the undead. Weapons only.
+24)  HUNGRY          Whoever uses the item heals half as fast.
+
+   An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages

@@ -1015,6 +1015,22 @@ static void test_item_regeneration_adds_to_each_tick(void)
     TEST_ASSERT_EQUAL_INT(mana + 20, mana_gain(&ch));
 }
 
+static void test_hungry_items_halve_healing(void)
+{
+    struct obj_data one, two;
+    int hit = hit_gain(&ch), mana = mana_gain(&ch);
+
+    memset(&one, 0, sizeof(one));
+    SET_BIT_AR(GET_OBJ_EXTRA(&one), ITEM_HUNGRY);
+    two = one;
+    GET_EQ(&ch, WEAR_HEAD) = &one;
+    TEST_ASSERT_EQUAL_INT(hit / 2, hit_gain(&ch));
+    GET_EQ(&ch, WEAR_WIELD) = &two;
+    TEST_ASSERT_EQUAL_INT(hit / 2, hit_gain(&ch));
+    TEST_ASSERT_EQUAL_INT(mana, mana_gain(&ch));
+    GET_EQ(&ch, WEAR_HEAD) = GET_EQ(&ch, WEAR_WIELD) = NULL;
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -1065,5 +1081,6 @@ int main(void)
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
     RUN_TEST(test_item_regeneration_adds_to_each_tick);
+    RUN_TEST(test_hungry_items_halve_healing);
     return UNITY_END();
 }

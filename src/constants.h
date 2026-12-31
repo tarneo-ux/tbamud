@@ -43,6 +43,16 @@ struct bonus_info_type {
 };
 extern const struct bonus_info_type bonus_info[NUM_BONUS_APPLIES];
 int apply_bonus(const struct char_data *ch, int apply);
+/** The special abilities that items can have, as an extra flag. */
+struct ability_info_type {
+  int flag;          /**< ITEM_ flag. */
+  bool weapon;       /**< Whether it only works on a weapon. */
+  int first_level;   /**< The lowest level of an item that should have it. */
+  const char *text;  /**< What it does, for identify and score. */
+};
+#define NUM_ABILITIES  6
+extern const struct ability_info_type ability_info[NUM_ABILITIES];
+bool item_has_ability(const struct obj_data *obj, int ability);
 const char *apply_unit(int apply);
 extern const char *container_bits[];
 extern const char *drinks[];
