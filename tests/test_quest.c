@@ -5615,6 +5615,84 @@ static void test_defense_bonus_needs_the_skill(void)
   stop_fighting(mob);
 }
 
+/* A weapon's element adds 1 to 6 to its 10, and a critical hit does not double it. */
+static void test_elemental_weapons_add_a_die_that_can_be_resisted(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  struct obj_data *weapon = arm(ch, TYPE_SLASH, CRIT_20_X2);
+  int i, dealt, resist, base, most[2] = { 0, 0 };
+
+  SET_BIT_AR(GET_OBJ_EXTRA(weapon), ITEM_FROST);
+  for (resist = 0; resist < 2; resist++) {
+    SET_BONUS(mob, APPLY_RESIST_COLD, resist ? 50 : 0);
+    for (i = 0; i < 500; i++) {
+      GET_HIT(mob) = 30000;
+      hit(ch, mob, TYPE_UNDEFINED);
+      if (!(dealt = 30000 - GET_HIT(mob)))
+        continue;
+      base = dealt >= 20 ? 20 : 10;
+      TEST_ASSERT_TRUE(dealt >= base + 1 && dealt <= base + 6);
+      most[resist] = MAX(most[resist], dealt - base);
+    }
+  }
+  TEST_ASSERT_EQUAL_INT(6, most[0]);
+  TEST_ASSERT_EQUAL_INT(3, most[1]);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_keen_weapons_threaten_on_one_more_number(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, roll, seen = 0;
+
+  SET_BIT_AR(GET_OBJ_EXTRA(arm(ch, TYPE_SLASH, CRIT_19_X2)), ITEM_KEEN);
+  for (i = 0; i < 600; i++) {
+    GET_HIT(mob) = 30000;
+    read_debug_text(ch, NRM);
+    hit(ch, mob, TYPE_UNDEFINED);
+    stop_reading_debug_text();
+    TEST_ASSERT_EQUAL_INT(1, sscanf(strstr(debug_text, "You roll "), "You roll %d", &roll));
+    TEST_ASSERT_EQUAL_INT(roll >= 18, strstr(debug_text, "To confirm") != NULL);
+    seen += roll == 18;
+  }
+  TEST_ASSERT_TRUE(seen > 0);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_undead_bane_works_only_on_the_undead(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, dealt, undead, base, roll, bonus, plain = 0;
+
+  SET_BIT_AR(GET_OBJ_EXTRA(arm(ch, TYPE_SLASH, CRIT_20_X2)), ITEM_UNDEAD_BANE);
+  for (undead = 0; undead < 2; undead++) {
+    if (undead)
+      SET_BIT_AR(MOB_FLAGS(mob), MOB_UNDEAD);
+    for (i = 0; i < 300; i++) {
+      GET_HIT(mob) = 30000;
+      read_debug_text(ch, NRM);
+      hit(ch, mob, TYPE_UNDEFINED);
+      stop_reading_debug_text();
+      TEST_ASSERT_EQUAL_INT(2, sscanf(strstr(debug_text, "You roll "), "You roll %d%d", &roll, &bonus));
+      if (!undead)
+        plain = bonus;
+      TEST_ASSERT_EQUAL_INT(plain + (undead ? 2 : 0), bonus);
+      if (!(dealt = 30000 - GET_HIT(mob)))
+        continue;
+      if (undead)
+        TEST_ASSERT_TRUE(dealt >= 12 && dealt <= 32);
+      else {
+        base = dealt >= 20 ? 20 : 10;
+        TEST_ASSERT_EQUAL_INT(base, dealt);
+      }
+    }
+  }
+  unequip_char(ch, WEAR_WIELD);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -5868,5 +5946,8 @@ int main(void)
   RUN_TEST(test_toughness_takes_points_off_weapon_hits);
   RUN_TEST(test_critical_guard_turns_critical_hits_into_normal_ones);
   RUN_TEST(test_defense_bonus_needs_the_skill);
+  RUN_TEST(test_elemental_weapons_add_a_die_that_can_be_resisted);
+  RUN_TEST(test_keen_weapons_threaten_on_one_more_number);
+  RUN_TEST(test_undead_bane_works_only_on_the_undead);
   return UNITY_END();
 }

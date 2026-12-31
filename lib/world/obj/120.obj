@@ -288,7 +288,7 @@ thunderbolt jupiter~
 Jupiter's Thunderbolt~
 Jupiter's Thunderbolt has been left here.~
 ~
-5 bgkmn 0 0 0 an 0 0 0 0 0 0 0
+5 bgkmnu 0 0 0 an 0 0 0 0 0 0 0
 0 4 6 6
 22 1000 250 34 0
 E
@@ -298,9 +298,9 @@ to throw it as if you'd meant it.  He'd had it in his hand on the fourteenth.
 He'd put it down again.
 ~
 A
-18 3
+18 2
 A
-19 3
+19 1
 #12021
 loincloth red mars~
 a red loincloth~
@@ -341,7 +341,7 @@ a pair of winged sandals~
 Mercury's winged sandals have been left here.~
 ~
 9 al 0 0 0 ag 0 0 0 0 0 0 0
-8 0 0 0
+5 0 0 0
 14 750 130 26 0
 E
 sandals winged mercury~
@@ -349,9 +349,9 @@ sandals winged mercury~
 'Letter!'
 ~
 A
-2 1
+14 10
 A
-14 25
+37 2
 #12024
 scroll dark gray~
 a dark gray scroll~
@@ -577,5 +577,5 @@ that, and it's no help at all from the front.
 A
 4 1
 A
-6 4
+6 3
 $~

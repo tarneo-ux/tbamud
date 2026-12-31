@@ -1290,6 +1290,44 @@ static bool skill_works(struct char_data *ch, int skill)
   return !IS_NPC(ch) && rand_number(1, 101) <= GET_SKILL(ch, skill);
 }
 
+/* Whether weapon is the bane of what victim is. */
+#define BANE_HIT_BONUS  2
+
+static bool is_bane_of(struct obj_data *weapon, struct char_data *victim)
+{
+  return weapon && OBJ_FLAGGED(weapon, ITEM_UNDEAD_BANE) && IS_NPC(victim) && MOB_FLAGGED(victim, MOB_UNDEAD);
+}
+
+/* What a flaming, frost or shock weapon adds to a hit on victim, less what victim
+ * resists. */
+static int elemental_weapon_damage(struct char_data *ch, struct char_data *victim, struct obj_data *weapon)
+{
+  static const struct {
+    int flag, damage_type;
+    const char *to_char, *to_vict;  /* For the hardest hits. */
+  } elements[] = {
+    { ITEM_FLAMING, DAMAGE_FIRE,
+      "Flames leap from $p to $N!", "Flames leap from $p to you!" },
+    { ITEM_FROST, DAMAGE_COLD,
+      "The cold of $p bites into $N!", "The cold of $p bites into you!" },
+    { ITEM_SHOCK, DAMAGE_LIGHTNING,
+      "Lightning jumps from $p to $N!", "Lightning jumps from $p to you!" }
+  };
+  int i, roll, dam = 0;
+
+  for (i = 0; i < (int) (sizeof(elements) / sizeof(elements[0])); i++) {
+    if (!OBJ_FLAGGED(weapon, elements[i].flag))
+      continue;
+    roll = dice(1, 6);
+    dam += resisted_damage(victim, roll, elements[i].damage_type);
+    if (roll == 6) {
+      act(elements[i].to_char, FALSE, ch, weapon, victim, TO_CHAR);
+      act(elements[i].to_vict, FALSE, ch, weapon, victim, TO_VICT | TO_SLEEP);
+    }
+  }
+  return dam;
+}
+
 /* What a critical hit does besides damage, for someone who has mastered the
  * weapon. Piercing instead makes critical hits likelier. */
 static void mastery_critical(struct char_data *ch, struct char_data *victim, int mastery)
@@ -1509,6 +1547,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   const struct crit_type *crit;
   int w_type, victim_ac, bonus, dam, diceroll, confirm = 0;
   int i, num, size, times = 1, mastery = 0, mastery_bonus = 0, sharp_bonus = 0, enhanced = 0;
+  int ability_bonus = 0;
   int stab_mult = stab_multiplier(ch, type), defense = 0;
   bool debug = CONFIG_DEBUG_MODE >= NRM;
 
@@ -1543,6 +1582,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
   /* The attack roll is a d20 plus this, and has to reach the armor class. */
   bonus = attack_bonus(ch) - penalty;
+  if (is_bane_of(wielded, victim))
+    bonus += BANE_HIT_BONUS;
   victim_ac = compute_armor_class(victim);
 
   /* roll the die and take your chances... */
@@ -1561,7 +1602,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   if (dam && wielded && skill_works(ch, SKILL_ENHANCED_DAMAGE))
     enhanced = enhanced_damage(GET_LEVEL(ch));
   if (dam && !stab_mult &&
-      diceroll >= crit->threat - (mastery == SKILL_PIERCING ? 1 : 0)) {
+      diceroll >= crit->threat - (mastery == SKILL_PIERCING ? 1 : 0) -
+        (wielded && OBJ_FLAGGED(wielded, ITEM_KEEN) ? 1 : 0)) {
     confirm = rand_number(1, 20);
     if (!AWAKE(victim) || attack_roll_hits(confirm, bonus, victim_ac))
       times = crit->multiplier;
@@ -1633,18 +1675,24 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       sharp_bonus = wielded->sharp_bonus;
       dam += sharp_bonus;
     }
+    /* So do the abilities of the weapon. */
+    if (wielded)
+      ability_bonus = elemental_weapon_damage(ch, victim, wielded);
+    if (is_bane_of(wielded, victim))
+      ability_bonus += dice(2, 6);
+    dam += ability_bonus;
     if (defense_halves(defense))
       dam = MAX(1, dam / 2);
     if (ch->char_specials.crippled)
       dam = MAX(1, dam * 3 / 4);
 
     if (debug) {
-      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d%s: %d]\tn\r\n",
+      send_to_char(ch, "\t2[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d, ability %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, enhanced, defense_halves(defense) ? ", halved" : "", dam);
-      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d%s: %d]\tn\r\n",
+        mastery_bonus, sharp_bonus, enhanced, ability_bonus, defense_halves(defense) ? ", halved" : "", dam);
+      send_to_char(victim, "\t3[Damage %dd%d%+d, times %d, mastery %+d, edge %+d, enhanced %+d, ability %+d%s: %d]\tn\r\n",
         num, size, damage_bonus(ch), stab_mult ? stab_mult : times,
-        mastery_bonus, sharp_bonus, enhanced, defense_halves(defense) ? ", halved" : "", dam);
+        mastery_bonus, sharp_bonus, enhanced, ability_bonus, defense_halves(defense) ? ", halved" : "", dam);
     }
 
     landing_critical = times > 1;

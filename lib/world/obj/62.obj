@@ -75,17 +75,16 @@ Starkblade knife dagger blade~
 Starkblade~
 A knife hums with eternal energy here.~
 ~
-5 bp 0 0 0 an 0 0 0 0 0 0 0
+5 bpx 0 0 0 an 0 0 0 0 0 0 0
 1 3 6 3
 1 1000 200 15 0
 E
 starkblade knife dagger blade~
    It is a thin, odd knife with a sapphire in the pommel.  It hums, always on
 the same high note, and it stings your hand a little.  It was made for a
-healer.  The blade is so sharp that you can't see the edge.
+healer, and it's hungry.  While you hold it, your cuts take their time to
+close.  The blade is so sharp that you can't see the edge.
 ~
 A
 12 10
-A
-13 -20
 $~

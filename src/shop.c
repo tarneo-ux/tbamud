@@ -1729,6 +1729,9 @@ bool shopping_identify(char *arg, struct char_data *ch, struct char_data *keeper
           break;
       }
 
+      for (i = 0; i < NUM_ABILITIES; i++)
+        if (item_has_ability(obj, i))
+          send_to_char(ch, "Ability: %s\r\n", ability_info[i].text);
       found = 0;
       send_to_char(ch, "Affections:");
       for (i = 0; i < MAX_OBJ_AFFECT; i++)

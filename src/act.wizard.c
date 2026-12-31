@@ -3914,6 +3914,24 @@ ACMD (do_zcheck)
                           bonus->name, GET_OBJ_LEVEL(obj), bonus->first_level);
       }
 
+      for (affs = 0, j = 0; j < NUM_ABILITIES; j++) {
+        if (!OBJ_FLAGGED(obj, ability_info[j].flag))
+          continue;
+        affs++;
+        if (ability_info[j].weapon && GET_OBJ_TYPE(obj) != ITEM_WEAPON && (found=1))
+          len += snprintf(buf + len, sizeof(buf) - len,
+                          "- is %s, which only works on a weapon.\r\n",
+                          extra_bits[ability_info[j].flag]);
+        if (GET_OBJ_LEVEL(obj) < ability_info[j].first_level && (found=1))
+          len += snprintf(buf + len, sizeof(buf) - len,
+                          "- is %s at item level %d (from level %d).\r\n",
+                          extra_bits[ability_info[j].flag], GET_OBJ_LEVEL(obj),
+                          ability_info[j].first_level);
+      }
+      if (affs > 1 && (found=1))
+        len += snprintf(buf + len, sizeof(buf) - len,
+                          "- has %d special abilities (limit 1).\r\n", affs);
+
       /*check for out of range affections. */
       for (j=0;j<MAX_OBJ_AFFECT;j++)
         if (obj->affected[j].location < FIRST_BONUS_APPLY &&

@@ -470,6 +470,12 @@ const char *extra_bits[] = {
   "ANTI_WARRIOR",
   "NO_SELL",
   "QUEST_ITEM",
+  "FLAMING",
+  "FROST",
+  "SHOCK",
+  "KEEN",
+  "UNDEAD_BANE",
+  "HUNGRY",
   "\n"
 };
 
@@ -536,6 +542,24 @@ const struct bonus_info_type bonus_info[NUM_BONUS_APPLIES] = {
   { "defense",                  TRUE,  10,  5, 15 },
   { "critical guard",           TRUE,  75, 50, 20 }
 };
+
+/** The special abilities of items. An item should have one at most. */
+const struct ability_info_type ability_info[NUM_ABILITIES] = {
+  { ITEM_FLAMING,     TRUE,  15, "Each hit does 1d6 more damage, by fire." },
+  { ITEM_FROST,       TRUE,  15, "Each hit does 1d6 more damage, by cold." },
+  { ITEM_SHOCK,       TRUE,  15, "Each hit does 1d6 more damage, by lightning." },
+  { ITEM_KEEN,        TRUE,  15, "Critical hits come on one more number of the die." },
+  { ITEM_UNDEAD_BANE, TRUE,  20, "Against the undead: +2 to hit, and 2d6 more damage." },
+  { ITEM_HUNGRY,      FALSE, 15, "You heal half as fast while you use it." }
+};
+
+/** Whether obj has a working ability.
+ * @param ability An index into ability_info[]. */
+bool item_has_ability(const struct obj_data *obj, int ability)
+{
+  return OBJ_FLAGGED(obj, ability_info[ability].flag) &&
+    (!ability_info[ability].weapon || GET_OBJ_TYPE(obj) == ITEM_WEAPON);
+}
 
 /** What a bonus from items comes to for ch, from nothing up to its limit.
  * @param apply An APPLY_ location from FIRST_BONUS_APPLY on. */

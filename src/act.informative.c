@@ -173,6 +173,15 @@ static void show_obj_modifiers(struct obj_data *obj, struct char_data *ch)
   if (OBJ_FLAGGED(obj, ITEM_HUM))
     send_to_char(ch, " ..It emits a faint humming sound!");
 
+  if (OBJ_FLAGGED(obj, ITEM_FLAMING))
+    send_to_char(ch, " ..It is wreathed in flames!");
+
+  if (OBJ_FLAGGED(obj, ITEM_FROST))
+    send_to_char(ch, " ..It is white with frost!");
+
+  if (OBJ_FLAGGED(obj, ITEM_SHOCK))
+    send_to_char(ch, " ..It crackles with lightning!");
+
   if (obj->sharp_hits)
     send_to_char(ch, " ..It has a keen edge!");
 
@@ -966,6 +975,12 @@ ACMD(do_score)
   }
   if (size)
     send_to_char(ch, ".\r\n");
+
+  for (num = 0; num < NUM_WEARS; num++)
+    for (size = 0; size < NUM_ABILITIES; size++)
+      if (GET_EQ(ch, num) && item_has_ability(GET_EQ(ch, num), size))
+        send_to_char(ch, "%c%s: %s\r\n", UPPER(*GET_EQ(ch, num)->short_description),
+          GET_EQ(ch, num)->short_description + 1, ability_info[size].text);
 
   send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
       GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));

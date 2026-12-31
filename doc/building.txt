@@ -1047,6 +1047,13 @@ but has no substantive effect otherwise. The flags have the following values:
 15)  ANTI_THIEF      Item cannot be used by the Thief class.
 16)  ANTI_WARRIOR    Item cannot be used by the Warrior class.
 17)  NOSELL          Shopkeepers will not buy or sell the item.
+18)  QUEST_ITEM      Shopkeepers will only accept questpoints for this item.
+19)  FLAMING         Each hit does 1d6 more damage, by fire. Weapons only.
+20)  FROST           Each hit does 1d6 more damage, by cold. Weapons only.
+21)  SHOCK           The same, by lightning. Weapons only.
+22)  KEEN            Critical hits on one more number. Weapons only.
+23)  UNDEAD_BANE     +2 to hit and 2d6 damage to the undead. Weapons only.
+24)  HUNGRY          Whoever uses the item heals half as fast.
 
 Wear Bitvector A bitvector (see section 2.4 on ‘Using Bitvectors’) with 
 the following values: 

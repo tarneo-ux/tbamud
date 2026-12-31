@@ -357,6 +357,9 @@ ASPELL(spell_identify)
       send_to_char(ch, "AC-apply is %d\r\n", GET_OBJ_VAL(obj, 0));
       break;
     }
+    for (i = 0; i < NUM_ABILITIES; i++)
+      if (item_has_ability(obj, i))
+        send_to_char(ch, "Ability: %s\r\n", ability_info[i].text);
     found = FALSE;
     for (i = 0; i < MAX_OBJ_AFFECT; i++) {
       if ((obj->affected[i].location != APPLY_NONE) &&
