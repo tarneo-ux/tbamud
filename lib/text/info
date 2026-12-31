@@ -7,11 +7,12 @@ Classes, skills, and guilds:
 
 When you enter the game the first time, you are asked to select a race and a
 kind of that race. See HELP RACES. Then you are asked to select a class; either
-THIEF, WARRIOR, CLERIC, or MAGIC user. Characters belonging to each of these
-classes have their own qualities, abilities, and handicaps.
+THIEF, WARRIOR, CLERIC, or MAGIC user, or one of the four hybrids: SPELLBLADE,
+RUNEGUARD, PALADIN, or THEURGE. Characters belonging to each of these classes
+have their own qualities, abilities, and handicaps.
    It is not unusual that people belonging to different classes, by joining
 their efforts and combining their skills, find their chances of survival and
-progress greatly improved. Indeed, a team consisting of members from all four
+progress greatly improved. Indeed, a team consisting of members from several
 classes can be an extremely powerful unit; capable of opening doors without
 keys, creating food supplies out of nothing, and destroying an enemy in
 several different ways. It is not advisable for a new player to offend the
@@ -21,7 +22,7 @@ In order to learn the tricks of your specific trade, you need to find your
 GUILD, which may take a little exploring. However, you can usually find a 
 guild in any reasonably populated city. Once you've found it, you need to
 look up your guildmaster. Magic users and clerics LEARN spells there for gold,
-and thieves and warriors PRACTICE their skills.
+thieves and warriors PRACTICE their skills, and hybrids do both.
 
 Equipment:
 
@@ -45,6 +46,6 @@ General hints:
  See help on the group command.
  See help on the consider command.
  See help on resting.
- See help on your class (magic user, cleric, warrior or thief). 
+ See help on your class (magic user, cleric, warrior, thief or a hybrid). 
  
  See Also: HELP

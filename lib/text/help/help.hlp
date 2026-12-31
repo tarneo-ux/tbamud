@@ -2076,13 +2076,24 @@ See also: RACES
 #0
 CLASSES
 
-   There are 4 classes on Lasting Darklight. See the help files on each for
+   There are 8 classes on Lasting Darklight.  See the help files on each for
 details.
+
+   The first four do one thing very well:
 
 WARRIOR
 MAGIC USER
 CLERIC
 THIEF
+
+   The four hybrids do two things fairly well:
+
+SPELLBLADE     Warrior and magic user.  Puts spells into a weapon.
+RUNEGUARD      Warrior and magic user.  Protects the others with runes.
+PALADIN        Warrior and cleric.  Fights with holy power.
+THEURGE        Magic user and cleric.  Harms and heals.
+
+See also: HYBRIDS, PRACTICE, SPELLS, SKILLS
 
 #0
 CLEAR CLS
@@ -2288,6 +2299,10 @@ BACKSTAB CIRCLE TRICK VANISH     - Thief battle skills.
 FEINT                            - A battle skill for warriors and thieves.
 POISON-BLADE TREAT-POISON        - Poison, and what to do about it.
 EXTRA-ATTACKS MASTERY DEFENSES   - Skills that work by themselves.
+IMBUE DISCHARGE                  - Battle skills of the spellblade.
+RUNES SHATTER                    - Battle skills of the runeguard.
+HOLY-STRIKE LAY AEGIS            - Battle skills of the paladin.
+CONFLUENCE TWINCAST              - Magic of the theurge.
 CLEAVE COUNTER-ATTACK
 ENHANCED-DAMAGE CRIPPLING-STRIKE
 TWO-WEAPON-FIGHTING              - More skills that work by themselves.
@@ -4580,7 +4595,9 @@ See also: ITEM-BONUSES, SCORE, IDENTIFY, OEDIT-FLAGS
 KIND-SOUL ILLUSIONS NEWBIE_ONLY NEWBIEITEMS
 
    The kind soul in the Midgaard Donation Room, east of the temple, gives every
-character below level 10 a weapon and a piece of body armor made for their class.
+character below level 10 a weapon and a piece of armor made for their class.  For
+a runeguard that is a shield, because runes need one, and for all others it is
+body armor.
 Both are about twice as strong as what you will find for yourself.
 
    They are illusions.  When you reach level 10 they dissolve into dust, whether
@@ -4589,7 +4606,7 @@ and nobody of level 10 or higher can use them.  If you lose one before then, go
 back to the kind soul and she will give you another.
 
    Have something real ready by then.  The weapon shop and the armory in Midgaard
-sell a weapon and body armor for each class that you can use from level 7.
+sell a weapon and armor for each class that you can use from level 7.
 
    For builders: NEWBIE_ONLY is an extra flag in the item editor.  Give such an
 item NO_SELL and NO_DONATE too, and an item level of 9 or lower.
@@ -4838,7 +4855,7 @@ Armor is little help against a kick, which ignores 80% of it.
 
 See also: BASH, RESCUE
 #0
-KILL HIT FIGHT ATTACK SLAY BATTLES STRIKE CHOP VIOLENCE
+KILL HIT FIGHT ATTACK SLAY BATTLES CHOP VIOLENCE
 
 Usage: kill [target]
        hit [target]
@@ -5468,7 +5485,7 @@ cast the spell you must rest until you gain enough points to cast.  Sleeping is
 faster than resting, and meditating is faster still.  The more mana you can
 have, the more comes back each game hour.
 
-See also: SPELLS, MEDITATE
+See also: SPELLS, MEDITATE, MONSTER-MANA
 #0
 MASTERY SLASHING PIERCING BLUDGEONING SLASHING-MASTERY PIERCING-MASTERY BLUDGEONING-MASTERY
 
@@ -6726,9 +6743,18 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 23)  UNDEAD_BANE     +2 to hit and 2d6 damage to the undead. Weapons only.
 24)  HUNGRY          Whoever uses the item heals half as fast.
 25)  NEWBIE_ONLY     The item dissolves when its owner reaches level 10.
+26)  ANTI_SPELLBLADE Item cannot be used by the Spellblade class.
+27)  ANTI_RUNEGUARD  Item cannot be used by the Runeguard class.
+28)  ANTI_PALADIN    Item cannot be used by the Paladin class.
+29)  ANTI_THEURGE    Item cannot be used by the Theurge class.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 For 25, see HELP NEWBIE_ONLY.
+
+   Besides 26 to 29, the hybrid classes follow 13 to 16.  Spellblades can use the
+weapons of a warrior and the rest of a thief's items, runeguards and paladins
+the items of a warrior, and theurges those of a magic user.  An item that has
+all of 13 to 16 is for hybrids only, so 26 to 29 alone decide who can use it.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -7620,16 +7646,20 @@ Usage: practice [skill name]
 Guildmasters teach the spells and skills of your class.  They can be found in
 guilds throughout the realms, and you learn more as you gain levels.
 
-Spells: Magic users and clerics learn a spell once and then know it for good.
+Spells: Magic users, clerics and all hybrids learn a spell once and then know it
+        for good.
         A guildmaster charges 50 gold coins for each level of the spell.
         Spells of level 1 are free.  You can also learn a spell from a scroll
         or a book.  See @RHELP STUDY@n.
 Skills: Every class has skills, and gets better at one by practicing it.  Each
         practice uses up one practice session and adds 15%.  Thieves and
-        warriors earn three sessions a level.  Magic users and clerics earn
-        two or more, depending on their wisdom.
+        warriors earn three sessions a level, and so do spellblades,
+        runeguards and paladins.  Magic users, clerics and theurges earn two
+        or more, depending on their wisdom.
         A skill can fail, and its percentage is the chance that it works.
-        Thieves can reach 85%, warriors 80%, and magic users and clerics 75%.
+        Thieves can reach 85%, warriors, spellblades, runeguards and paladins
+        80%, and magic users, clerics and theurges 75%.
+Powers: Hybrids also get powers at certain levels, with nothing to learn.
 
 If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
@@ -9276,12 +9306,14 @@ resist energy drain, magic missile, shocking grasp or the power words.
                               smite and summon
 
    Your saves are shown in your score.  They grow with your level, fastest for
-the ones your class is good at: Fortitude for warriors, Reflex for thieves, 
-Will for magic users, and Fortitude and Will for clerics.  The ability above,
+the ones your class is good at: Fortitude for warriors, runeguards and paladins,
+Reflex for thieves and spellblades, Will for magic users and theurges, and
+Fortitude and Will for clerics.  The ability above,
 the bless spell and some items change them too.
 
    The difficulty of a spell is 10, plus half the level it is cast at, plus the
-caster's bonus for Intelligence (magic users) or Wisdom (clerics).
+caster's bonus for Intelligence (magic users, spellblades and runeguards) or
+Wisdom (clerics and paladins).  Theurges use the one that goes with the spell.
 
 See also: BLESS, SCORE, STATS
 #0
@@ -9997,6 +10029,23 @@ SKILLS
 |                    |                    | Two-weapon    38   |                    |
 -------------------------------------------------------------------------------------
 
+| Spellblade   level | Runeguard    level | Paladin      level | Theurge      level |
+-------------------------------------------------------------------------------------
+| Kick             1 | Rescue           4 | Rescue           4 | Meditation       5 |
+| Piercing         5 | Bludgeoning      6 | Bludgeoning      5 | Bandage          8 |
+| Slashing         5 | Slashing         6 | Slashing         5 | Arcane focus    32 |
+| Second attack    9 | Bandage          8 | Bandage          7 |                    |
+| Bandage         10 | Shield block     8 | Meditation      10 |                    |
+| Meditation      10 | Meditation      11 | Shield block    10 |                    |
+| Parry           16 | Second attack   13 | Second attack   11 |                    |
+| Third attack    22 | Bash            16 | Taunt           19 |                    |
+| Discharge       27 | Taunt           18 | Parry           20 |                    |
+| Arcane focus    36 | Parry           24 | Third attack    26 |                    |
+| Counterattack   39 | Second wind     33 | Turn undead     37 |                    |
+|                    | Shatter         39 | Counterattack   40 |                    |
+|                    | Counterattack   42 |                    |                    |
+-------------------------------------------------------------------------------------
+
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
 is second backstab, enhanced dmg is enhanced damage, crippling is crippling
 strike, and two-weapon is two-weapon fighting.
@@ -10007,7 +10056,8 @@ See also: PRACTICE, SPELLS, EXTRA-ATTACKS, MASTERY, WHIRLWIND, KICK, BASH,
 BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
 SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL, ENHANCED-DAMAGE, TAUNT,
 FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE, DIRTY-TRICK,
-CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING, ARCANE-FOCUS, TURN-UNDEAD
+CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING, ARCANE-FOCUS, TURN-UNDEAD,
+DISCHARGE, SHATTER, HYBRIDS
 
 #0
 SKILLSET SETSKILL
@@ -10263,7 +10313,10 @@ SPELLS
 71) mirror image         72) slow                 73) haste                
 74) disintegrate         75) holy word            76) magic armor          
 77) arcane armor         78) power word pain      79) power word stun      
-80) power word kill      
+80) power word kill      81) imbue fire           82) imbue ice            
+83) imbue lightning      84) rune of warding      85) rune of spite        
+86) rune of haven        87) rune of sealing      88) holy strike          
+89) unravel              90) manaburn             
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -10313,7 +10366,37 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Disintegrate        42   |   Power Word Kill     47   |
 ----------------------------------------------------------
 
-See also: LEARN, STUDY, CAST, SKILLS
+The hybrid classes:
+
+| Spellblade   level | Runeguard    level | Paladin      level | Theurge      level |
+-------------------------------------------------------------------------------------
+| Imbue Fire       1 | Rune of Warding  1 | Holy Strike      1 | Cure Light       1 |
+| Detect Magic     3 | Detect Magic     3 | Armor           12 | Magic Missile    1 |
+| Burning Hands    7 | Rune of Spite   10 | Bless           13 | Detect Magic     3 |
+| Armor            8 | Armor           11 | Prot. from Evil 15 | Armor            5 |
+| Shocking Grasp  12 | Rune of Haven   20 | Smite           27 | Bless            7 |
+| Imbue Ice       14 | Magic Armor     22 | Sanctuary       43 | Burning Hands    8 |
+| Lightning Bolt  18 | Rune of Sealing 30 |                    | Cure Critic     10 |
+| Imbue Lightning 20 | Arcane Armor    36 |                    | Lightning Bolt  13 |
+| Magic Armor     24 |                    |                    | Remove Poison   15 |
+| Mirror Image    30 |                    |                    | Word of Recall  15 |
+| Enchant Weapon  34 |                    |                    | Smite           17 |
+| Haste           42 |                    |                    | Fireball        19 |
+|                    |                    |                    | Magic Armor     20 |
+|                    |                    |                    | Sanctuary       21 |
+|                    |                    |                    | Mana Shield     22 |
+|                    |                    |                    | Heal            23 |
+|                    |                    |                    | Ice Storm       27 |
+|                    |                    |                    | Unravel         30 |
+|                    |                    |                    | Sp. Guardians   33 |
+|                    |                    |                    | Manaburn        35 |
+|                    |                    |                    | Arcane Armor    38 |
+|                    |                    |                    | Power Word Pain 39 |
+|                    |                    |                    | Gr. Mana Shield 42 |
+|                    |                    |                    | Slow            43 |
+-------------------------------------------------------------------------------------
+
+See also: LEARN, STUDY, CAST, SKILLS, HYBRIDS
 #0
 STUDY
 
@@ -10478,8 +10561,9 @@ With the name of a stat, it uses one point to raise that stat by 1, up to 25.
 You can't take a point back.  The name needs at least three letters.
 
    Constitution gives more hit points at each level you gain from then on.  In
-the same way, Intelligence gives a magic user more mana, and Wisdom gives a
-cleric more mana.  They add none for the levels you already have.  Gear and
+the same way, Intelligence gives magic users, spellblades and runeguards more
+mana, and Wisdom gives clerics and paladins more.  A theurge's mana goes by the
+average of the two.  They add none for the levels you already have.  Gear and
 spells never change what you gain at a new level.
 
 > improve str
@@ -14110,7 +14194,8 @@ Lists the people currently in the game.  Some people may be invisible.
 Command-line options can be used to limit the listing.  The parameters
 can be specified on the command-line in any order.
 
--c : List names of people of the following classes: Cleric, Warrior, Mage, Thief.
+-c : List names of people of the following classes: Cleric, Warrior, Mage, Thief,
+     Spellblade, Runeguard, Paladin, tHeurge.  One letter for each class.
 -g : List names of people who are grouped.
 -k : List names of people who are flagged as killers or thieves.
 -l : List names of group leaders.
@@ -15088,4 +15173,306 @@ zlock - Locks one or all zones. Type zlock for usage.
 zunlock - Locks one or all zones. Type zunlock for usage. 
 
 #51
+HYBRIDS HYBRID HYBRID-CLASSES
+
+   A hybrid class does two jobs fairly well, and has a few tricks that no other
+class has.  Alone, a hybrid does less damage than a magic user or thief and
+stands less than a warrior.
+
+SPELLBLADE     Warrior and magic user.  Puts spells into a weapon.
+RUNEGUARD      Warrior and magic user.  Protects the others with runes.
+PALADIN        Warrior and cleric.  Fights with holy power.
+THEURGE        Magic user and cleric.  Harms and heals.
+
+   Their guildmasters are in the House of Crossed Paths, north of the east gate
+of Midgaard.  Hybrids have spells to learn, skills to practice, and powers that
+come by themselves at certain levels.  Practice lists all three, and score shows
+which powers are ready.  The levels at which hybrids learn the spells and skills
+of other classes are in @RHELP SPELLS@n and @RHELP SKILLS@n.
+
+See also: CLASSES, PRACTICE, KIND-SOUL
+#0
+SPELLBLADE
+
+   Spellblades fight with a weapon in one hand and the other hand free for magic.
+They pour fire, ice or lightning into the weapon, and it comes out with the next
+blows.  They cannot do that while they use a shield.  Their mana comes from
+Intelligence.
+
+   Level 1    Imbue fire
+   Level 14   Imbue ice
+   Level 20   Imbue lightning, and a fourth imbued hit
+   Level 27   Discharge
+   Level 40   A fifth imbued hit
+   Level 46   Two elements at once
+
+   They also learn some armor and attack spells of magic users, and haste at
+level 42.
+
+See also: IMBUE, DISCHARGE, SPELLS, SKILLS, HYBRIDS
+#0
+RUNEGUARD
+
+   Runeguards carve runes into a shield, and stand between their friends and
+whatever wants to eat them.  The runes work only while the shield is on.  Their
+mana comes from Intelligence.
+
+   Level 1    Rune of warding
+   Level 10   Rune of spite
+   Level 20   Rune of haven, and stronger warding
+   Level 26   Two runes at once
+   Level 30   Rune of sealing
+   Level 39   Shatter
+   Level 40   Strongest warding
+   Level 45   Three runes at once
+   Level 48   Last rune
+
+   They also learn rescue, taunt and bash, and the armor spells of magic users.
+
+See also: RUNES, SHATTER, LAST-RUNE, SPELLS, SKILLS, HYBRIDS
+#0
+PALADIN PALADINS
+
+   Paladins fight with a weapon and a holy light that comes with it.  They have
+one strong healing touch, and their presence makes a group harder to charm,
+curse and burn.  Their mana comes from Wisdom.
+
+   Level 1    Holy strike
+   Level 3    Lay on hands
+   Level 17   Aura of resolve: +2 to the group's saving throws
+   Level 35   Radiance: holy damage with every blow
+   Level 40   The aura gives +3
+   Level 46   Aegis
+
+   Holy strike, lay on hands and radiance do not work for a paladin who is evil.
+
+See also: HOLY-STRIKE, LAY, AURA-OF-RESOLVE, RADIANCE, AEGIS, SPELLS, SKILLS,
+HYBRIDS
+#0
+THEURGE THEURGES
+
+   Theurges learn from the spellbooks of magic users and the prayers of clerics.
+Neither book is complete, and theurges are as frail as magic users.  What they
+have is confluence: each kind of magic makes the next spell of the other kind
+better.  Their mana comes from the average of Intelligence and Wisdom.
+
+   Level 10   Confluence
+   Level 30   Unravel
+   Level 35   Manaburn
+   Level 45   Twincast
+
+   Above level 30 their damage spells grow stronger and their spells cost less,
+as for magic users.
+
+See also: CONFLUENCE, UNRAVEL, MANABURN, TWINCAST, SPELLS, SKILLS, HYBRIDS
+#0
+IMBUE IMBUE-FIRE IMBUE-ICE IMBUE-LIGHTNING IMBUED
+
+Usage       : imbue <fire | ice | lightning>
+              imbue <element> <element>        from level 46
+Accumulative: No.  A new element replaces the old one.
+Duration    : 3 hits, 4 from level 20 and 5 from level 40
+Level       : Spellblade level 1 (fire), 14 (ice) and 20 (lightning).
+Mana        : 5 + half your level for each element
+
+Put a spell into the weapon you wield.  Your next hits do extra damage of that
+kind.  A miss does not use one up.
+
+  Fire          1d8 + a tenth of your level
+  Ice           1d6 + a tenth of your level, 10% chance to slow for 2 rounds
+  Lightning     1d6 + a tenth of your level, 10% chance to daze for a round,
+                unless a Fortitude save prevents it
+
+From level 46 you can put two elements into the weapon at once.  Each hit then
+does the damage of both.
+
+You need a weapon, and you can't use a shield.  The spell does not last when you
+leave the game.  "cast 'imbue fire'" does the same as "imbue fire".
+
+See also: DISCHARGE, DAMAGE-TYPES, SPELLBLADE
+#0
+DISCHARGE
+
+Usage: discharge [target]
+
+Let every hit that is left in your imbued weapon out at once.  It does twice the
+damage that those hits would have added, up to 100, and tough hides do not stop
+it.  If you fail, the spell stays in the weapon.
+
+You can't type another command for a round, and you can discharge your weapon
+once every 3 rounds.
+
+Spellblades learn discharge at level 27.
+
+See also: IMBUE, SPELLBLADE, SKILLS, PRACTICE
+#0
+RUNES RUNE RUNE-OF-WARDING RUNE-OF-SPITE RUNE-OF-HAVEN RUNE-OF-SEALING WARDING SPITE HAVEN SEALING
+
+Usage       : rune <warding | spite | haven | sealing>
+Accumulative: No
+Duration    : 8 hours
+Level       : Runeguard level 1 (warding), 10 (spite), 20 (haven) and 30
+              (sealing).
+Mana        : 10 + your level
+
+Carve a rune into your shield.  The runes do nothing while you have no shield on.
+
+  Warding    Absorbs 10 + your level damage, a quarter more from level 20 and
+             half more from level 40
+  Spite      Whoever lands a blow on you takes 1d4 + a tenth of your level
+  Haven      You and your group in the same room take 10% less damage.  It adds
+             nothing to a sanctuary
+  Sealing    Whoever lands a blow on you has a 12% chance to be slowed for 2
+             rounds
+
+You can carry one rune, two from level 26 and three from level 45.  One more, and
+the oldest fades.  Runes and other shield spells replace each other.
+
+See also: SHATTER, LAST-RUNE, MANA-SHIELD, RUNEGUARD
+#0
+SHATTER
+
+Usage: shatter
+
+Break all of your runes at once.  For each one, every enemy in the room who
+fights you or your group takes 3d6 plus half your level.  Then they all turn on
+you.  If you fail, the runes stay whole.
+
+You can't type another command for a round.
+
+Runeguards learn shatter at level 39.
+
+See also: RUNES, TAUNT, RUNEGUARD, SKILLS, PRACTICE
+#0
+LAST-RUNE LASTRUNE
+
+At level 48 a runeguard carves one last rune, over the heart.  A blow that would
+bring you down leaves you with 1 hit point instead.  It works by itself, once
+every 30 minutes, and needs no shield.
+
+See also: RUNES, RUNEGUARD, SCORE
+#0
+HOLY-STRIKE HOLYSTRIKE STRIKE
+
+Usage       : strike [target]
+Level       : Paladin level 1.
+Mana        : 5 + half your level
+Damage      : 1d8 + a quarter of your level, half more to the undead
+
+Call holy light for your next blow that lands.  It waits if you miss.  With the
+name of a target, it also starts the fight.
+
+It takes a round, but you keep fighting meanwhile.  It does not work while you
+are evil.  "cast 'holy strike'" does the same as "strike".
+
+See also: RADIANCE, PALADIN, SPELLS
+#0
+LAY LAY-ON-HANDS LAYONHANDS
+
+Usage: lay [player or pet]
+
+Heal yourself or someone else in the room.  It heals 10 plus three times your
+level, costs no mana, and can be used once every 5 minutes.  It does not work
+while you are evil.
+
+Paladins can lay on hands from level 3.
+
+See also: PALADIN, CURE-CRITIC
+#0
+AURA-OF-RESOLVE RESOLVE AURA
+
+From level 17, a paladin and the group in the same room get +2 to all saving
+throws, and +3 from level 40.  It works by itself.  Two paladins give no more
+than one.
+
+See also: PALADIN, SAVING-THROWS, GROUP
+#0
+RADIANCE
+
+From level 35, each blow a paladin lands does 1d4 more damage, and 2d4 more to
+the undead.  It works by itself, but not while the paladin is evil.
+
+See also: HOLY-STRIKE, PALADIN
+#0
+AEGIS
+
+Usage: aegis <player or pet>
+
+For 3 rounds you take half of all damage meant for a friend in the same room.  It
+never takes your last hit point.  You can do this once every 5 minutes.
+
+Paladins can do this from level 46.
+
+See also: RESCUE, PALADIN
+#0
+CONFLUENCE
+
+From level 10, each kind of a theurge's magic feeds the other, for 2 rounds:
+
+   After an arcane spell, your divine spells cost a third less mana.
+   After a divine spell, your next arcane damage spell does 35% more damage.
+
+   The divine spells are cure light, bless, cure critic, remove poison, word of
+recall, smite, sanctuary, heal, spirit guardians and power word pain.  All other
+spells of a theurge are arcane, armor too.  It works by itself: cast one of each
+in turn.
+
+See also: TWINCAST, THEURGE, SPELLS
+#0
+TWINCAST
+
+Usage: twincast
+
+Your next two spells go off in the same round, if one is arcane and the other
+divine.  Two of the same kind take the time of two spells.  You can do this once
+every 3 minutes, and it takes no time by itself.
+
+Theurges can twincast from level 45.
+
+See also: CONFLUENCE, THEURGE
+#0
+UNRAVEL
+
+Usage       : cast 'unravel' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Theurge level 30.
+Save        : Will for half damage.
+Damage      : 10d8, or 15d8 to the undead, and more with your level.
+
+Pull a victim apart, thread by thread.  If the victim fails to save, it also ends
+a sanctuary, even one that a monster was born with.
+
+See also: SANCTUARY, MANABURN, THEURGE, SPELLS
+#0
+MANABURN MANA-BURN SILENCE
+
+Usage       : cast 'manaburn' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Theurge level 35.
+Save        : Will for half damage.  The mana burns all the same.
+Damage      : 1 for each point of mana burned, and more with your level.
+
+Set the victim's mana on fire.  It burns 1.5 mana for each of your levels, if the
+victim has that much.
+
+A monster whose mana is gone can't cast spells, and gets none back while it
+fights.  Two manaburns are enough for most monsters.  Then there is nothing left
+to burn, and the spell costs you nothing if you try.
+
+See also: MONSTER-MANA, UNRAVEL, THEURGE, SPELLS
+#0
+MONSTER-MANA MOB-MANA MONSTERMANA
+
+   Every monster has 2 mana for each of its levels, and at least 10.  Spells cost
+a monster nothing, but one without any mana can't cast at all.  Only manaburn
+takes a monster's mana away, and it comes back after the fight.  Breath weapons
+are not spells, and don't need mana.
+
+   For builders: this covers dg_cast in a monster's triggers and the spells of
+special procedures.  There is no flag to set.
+
+See also: MANABURN, MANA
+#0
 $~
