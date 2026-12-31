@@ -139,7 +139,7 @@ sword rune~
 the rune sword~
 A strange sword lies here.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
+5 u 0 0 0 an 0 0 0 0 0 0 0
 1 4 8 3
 10 500 0 43 0
 E
@@ -148,9 +148,7 @@ sword rune~
 blade.
 ~
 A
-18 2
-A
-19 2
+18 1
 #29910
 key gold golden~
 a beautiful golden key~
@@ -254,7 +252,7 @@ avenger holy sword~
 the Holy Avenger~
 A beautiful sword glowing white is floating upright here.~
 ~
-5 akl 0 0 0 an 0 0 0 0 0 0 0
+5 aklw 0 0 0 an 0 0 0 0 0 0 0
 1 5 7 3
 10 800 0 43 0
 E
@@ -267,8 +265,6 @@ A
 18 2
 A
 19 1
-A
-13 30
 #29917
 mace obsidian~
 an obsidian mace~
@@ -302,9 +298,9 @@ staff ebony priestess~
 A
 3 3
 A
-12 50
-A
 13 30
+A
+25 10
 #29919
 gloves ringer bell~
 the bell ringer's gloves~
@@ -340,7 +336,7 @@ A
 A
 4 2
 A
-12 40
+29 8
 #29921
 veil white~
 a white veil~
@@ -412,7 +408,7 @@ A
 A
 13 30
 A
-14 30
+37 2
 #29925
 robe grey wraith~
 a wraith's grey robe~
@@ -426,7 +422,9 @@ robe grey wraith~
    Small sparks run through the cloth when you touch it.
 ~
 A
-12 40
+12 10
 A
 13 50
+A
+28 9
 $~

@@ -7,7 +7,9 @@ A red steel breastplate lies discarded on the ground.~
 8 0 0 0
 11 100 0 33 0
 A
-13 40
+13 20
+A
+36 1
 #30901
 plate face red steel~
 a red steel face plate~
@@ -152,9 +154,9 @@ An etched staff has been left on the ground.~
 A
 3 3
 A
-12 30
-A
 13 -10
+A
+28 9
 #30913
 rune thumb~
 a glowing thumb rune~
@@ -164,9 +166,11 @@ A glowing thumb rune lies on the ground.~
 0 0 0 0
 3 103 0 34 0
 A
-12 30
+12 10
 A
 13 20
+A
+28 6
 #30914
 harness leather~
 a leather harness~
@@ -220,9 +224,9 @@ A small, glowing purple shield lies on the ground.~
 10 0 0 0
 6 1000 0 33 0
 A
-12 30
-A
 13 30
+A
+25 6
 #30920
 beer keg beer~
 a keg of beer~
@@ -284,11 +288,9 @@ blade titanium~
 a titanium blade~
 A beautiful titanium blade has been somehow left behind.~
 ~
-5 a 0 0 0 an 0 0 0 0 0 0 0
+5 as 0 0 0 an 0 0 0 0 0 0 0
 1 4 6 3
 10 500 0 35 0
-A
-18 2
 A
 13 -20
 #30926
@@ -332,13 +334,9 @@ hammer forgeman's~
 a forgeman's hammer~
 A huge forgeman's hammer lies on the ground.~
 ~
-5 0 0 0 0 an 0 0 0 0 0 0 0
+5 s 0 0 0 an 0 0 0 0 0 0 0
 0 3 6 7
 14 100 0 34 0
-A
-1 2
-A
-19 1
 #30930
 guard brass eye~
 a brass eye guard~
@@ -404,7 +402,9 @@ A pair of red chainmail leggings lie on the ground.~
 10 0 0 0
 9 1000 0 35 0
 A
-13 30
+13 10
+A
+36 1
 #30936
 spoon large wooden~
 a large wooden spoon~
