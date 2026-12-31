@@ -1661,6 +1661,8 @@ bool shopping_identify(char *arg, struct char_data *ch, struct char_data *keeper
   send_to_char(ch, "Can be worn on: %s\r\n", buf);
   if (GET_OBJ_MIN_LEVEL(obj) > 1)
     send_to_char(ch, "Level needed: %d\r\n", GET_OBJ_MIN_LEVEL(obj));
+  if (OBJ_FLAGGED(obj, ITEM_NEWBIE))
+    send_to_char(ch, "Newbie only: levels 1 to %d\r\n", NEWBIE_LEVEL_LIMIT - 1);
 
       switch (GET_OBJ_TYPE(obj)) {
         case ITEM_LIGHT:

@@ -623,6 +623,122 @@ potion lesser antidote vial~
    The label reads 'For stings, bites and bad meals.  May not be enough for
 worse.'
 ~
+#3063
+longsword sword veteran~
+a veteran's longsword~
+A longsword with a worn grip is lying here, its edges a little blurred.~
+~
+5 dgqmnoy 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+5 1 0 1 0
+E
+longsword sword veteran~
+   The grip is worn to the shape of a hand, and it might as well be yours.
+If you look at the blade for too long, you can see the floor through it.
+~
+A
+18 1
+A
+19 2
+#3064
+breastplate breast plate veteran~
+a veteran's breast plate~
+A polished breast plate is standing here, casting no shadow.~
+~
+9 dgqmnoy 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+20 1 0 1 0
+E
+breastplate breast plate veteran~
+   Every dent has been hammered out with care.  It weighs less than it should,
+and it casts no shadow.
+~
+A
+13 5
+#3065
+mace temple~
+a temple mace~
+A temple mace is lying here, glimmering faintly.~
+~
+5 dgqmopy 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 7
+5 1 0 1 0
+E
+mace temple~
+   The head is cast in the shape of a lamp.  It glimmers, and now and then it
+is not quite there.
+~
+A
+4 1
+A
+12 15
+#3066
+vestments set temple~
+a set of temple vestments~
+A set of temple vestments is folded here.~
+~
+9 dgqmopy 0 0 0 ad 0 0 0 0 0 0 0
+6 0 0 0
+8 1 0 1 0
+E
+vestments set temple~
+   Someone has mended these many times, in thread that doesn't quite match.
+The cloth feels like warm air.
+~
+A
+12 10
+#3067
+dagger thin whisper-thin whisper~
+a whisper-thin dagger~
+A very thin dagger is lying here.~
+~
+5 dgqmnpy 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 11
+1 1 0 1 0
+E
+dagger thin whisper-thin whisper~
+   From the side, the blade is hard to see.  From the front, it is not there
+at all.
+~
+A
+18 1
+A
+19 2
+#3068
+jerkin shadow stitched shadow-stitched~
+a shadow-stitched jerkin~
+A dark jerkin is lying here, darker than the floor around it.~
+~
+9 dgqmnpy 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+6 1 0 1 0
+E
+jerkin shadow stitched shadow-stitched~
+   The seams are sewn with something that isn't thread.  They move a little
+when the light does.
+~
+A
+2 1
+A
+13 3
+#3069
+staff rune cut rune-cut~
+a rune-cut staff~
+A staff cut with small runes is leaning here.~
+~
+5 dgqnopy 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 1 0 1 0
+E
+staff rune cut rune-cut~
+   The runes all say the same thing: 'For now.'  They are warm to the touch.
+~
+A
+3 1
+A
+18 1
+A
+12 30
 #3070
 gauntlets bronze~
 a pair of bronze gauntlets~
@@ -639,6 +755,49 @@ A pair of leather gloves is lying on the ground.~
 9 0 0 0 0 ah 0 0 0 0 0 0 0
 3 0 0 0
 3 75 10 0 0
+#3072
+robe star stitched star-stitched~
+a star-stitched robe~
+A dark blue robe is folded here, with small lights moving in it.~
+~
+9 dgqnopy 0 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+4 1 0 1 0
+E
+robe star stitched star-stitched~
+   Small stars are stitched into the cloth.  They are never in the same place
+twice.
+~
+A
+12 15
+#3073
+breastplate breast plate soldier~
+a soldier's breast plate~
+A plain steel breast plate is standing here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+30 400 0 15 0
+E
+breastplate breast plate soldier~
+   It is plain, solid and made to be sold by the dozen.  A number is stamped
+inside the collar.
+~
+#3074
+vestments set pilgrim~
+a set of pilgrim's vestments~
+A set of pilgrim's vestments is folded here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+10 400 0 15 0
+E
+vestments set pilgrim~
+   The cloth is thick enough to turn a blade, and there is a prayer sewn into
+the hem.
+~
+A
+12 8
 #3075
 helmet bronze~
 a bronze helmet~
@@ -655,6 +814,36 @@ A leather cap is lying on the ground.~
 9 0 0 0 0 ae 0 0 0 0 0 0 0
 3 0 0 0
 3 150 10 0 0
+#3077
+jerkin cutpurse~
+a cutpurse's jerkin~
+A soft leather jerkin is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+8 400 0 15 0
+E
+jerkin cutpurse~
+   The leather has been softened until it makes no sound.  It has more pockets
+than anyone could need honestly.
+~
+A
+2 1
+#3078
+robe apprentice~
+an apprentice's robe~
+An ink-stained robe is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+3 0 0 0
+5 400 0 15 0
+E
+robe apprentice~
+   Someone has spilled ink on both sleeves and tried to make it look like a
+pattern.
+~
+A
+12 13
 #3080
 leggings bronze~
 a pair of bronze leggings~
@@ -769,6 +958,69 @@ leather wristguard~
 supportive.  It is laced with some leather string to loosen and tighten to
 almost any size.
 ~
+#3090
+longsword sword soldier~
+a soldier's longsword~
+A plain, sharp longsword is lying here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+6 500 0 15 0
+E
+longsword sword soldier~
+   It is a plain blade with a good edge.  A number is stamped below the
+guard.
+~
+A
+19 1
+#3091
+mace pilgrim~
+a pilgrim's mace~
+A short iron mace is lying here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 10 7
+6 500 0 15 0
+E
+mace pilgrim~
+   A prayer for the road is scratched into the haft, and a second one, for
+whoever gets hit.
+~
+A
+4 1
+A
+12 10
+#3092
+dagger cutpurse~
+a cutpurse's dagger~
+A narrow, blackened dagger is lying here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 11
+2 500 0 15 0
+E
+dagger cutpurse~
+   The blade has been blackened with soot so that it doesn't catch the light.
+~
+A
+18 1
+#3093
+staff apprentice~
+an apprentice's staff~
+A straight wooden staff is leaning here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 500 0 15 0
+E
+staff apprentice~
+   The wood is straight and new.  Someone has carved a list of spells into it,
+and crossed out two.
+~
+A
+3 1
+A
+12 20
 #3096
 boards social bulletin gen_boards~
 a social bulletin board~

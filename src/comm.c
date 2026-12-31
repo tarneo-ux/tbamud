@@ -1055,6 +1055,7 @@ void game_loop(socket_t local_mother_desc)
 void heartbeat(int heart_pulse)
 {
   static int mins_since_crashsave = 0;
+  struct descriptor_data *d;
 
   event_process();
 
@@ -1064,6 +1065,9 @@ void heartbeat(int heart_pulse)
   if (!(heart_pulse % PASSES_PER_SEC)) {    /* EVERY second */
     msdp_update();
     next_tick--;
+    for (d = descriptor_list; d; d = d->next)
+      if (STATE(d) == CON_PLAYING && (d->original || d->character))
+        dissolve_newbie_items(d->original ? d->original : d->character);
   }
 
   if (!(heart_pulse % PULSE_ZONE))

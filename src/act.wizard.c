@@ -664,6 +664,8 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
   send_to_char(ch, "Weight: %d, Value: %d, Cost/day: %d, Timer: %d, Item level: %d, Level needed: %d\r\n",
      GET_OBJ_WEIGHT(j), GET_OBJ_COST(j), GET_OBJ_RENT(j), GET_OBJ_TIMER(j), GET_OBJ_LEVEL(j),
      GET_OBJ_MIN_LEVEL(j));
+  if (OBJ_FLAGGED(j, ITEM_NEWBIE))
+    send_to_char(ch, "Newbie only: levels 1 to %d\r\n", NEWBIE_LEVEL_LIMIT - 1);
 
   send_to_char(ch, "In room: %d (%s), ", GET_ROOM_VNUM(IN_ROOM(j)),
 	IN_ROOM(j) == NOWHERE ? "Nowhere" : world[IN_ROOM(j)].name);

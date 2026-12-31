@@ -19,11 +19,21 @@ qst_rnum total_quests = 0;
 struct message_list fight_messages[MAX_MESSAGES];
 
 /* class.c is not linked; keep level thresholds unreachable unless tested. */
+static int exp_per_level = 0;
+
 int level_exp(int chclass, int level)
 {
   (void)chclass;
-  (void)level;
-  return INT_MAX;
+  return exp_per_level ? level * exp_per_level : INT_MAX;
+}
+
+/* handler.c is not linked. */
+static int newbie_warnings = 0;
+
+void warn_newbie_items(struct char_data *ch)
+{
+  (void)ch;
+  newbie_warnings++;
 }
 
 void advance_level(struct char_data *ch)
@@ -150,6 +160,35 @@ void tearDown(void)
   }
   aquest_table = NULL;
   total_quests = 0;
+}
+
+/* The warning comes on reaching the last newbie level, not before, and not when
+ * a big gain jumps past it. */
+static void test_newbie_warning_comes_at_level_nine(void)
+{
+  exp_per_level = 100;
+  newbie_warnings = 0;
+  reset_char_pc(&pc, &pc_specials, 7, 700);
+
+  gain_exp(&pc, 100);
+  TEST_ASSERT_EQUAL_INT(8, GET_LEVEL(&pc));
+  TEST_ASSERT_EQUAL_INT(0, newbie_warnings);
+  gain_exp(&pc, 100);
+  TEST_ASSERT_EQUAL_INT(9, GET_LEVEL(&pc));
+  TEST_ASSERT_EQUAL_INT(1, newbie_warnings);
+  gain_exp(&pc, 50);
+  gain_exp(&pc, 50);
+  TEST_ASSERT_EQUAL_INT(10, GET_LEVEL(&pc));
+  TEST_ASSERT_EQUAL_INT(1, newbie_warnings);
+
+  reset_char_pc(&pc, &pc_specials, 8, 800);
+  gain_exp_regardless(&pc, 100);
+  TEST_ASSERT_EQUAL_INT(2, newbie_warnings);
+  reset_char_pc(&pc, &pc_specials, 7, 700);
+  gain_exp(&pc, 400);
+  TEST_ASSERT_EQUAL_INT(11, GET_LEVEL(&pc));
+  TEST_ASSERT_EQUAL_INT(2, newbie_warnings);
+  exp_per_level = 0;
 }
 
 /* =========================================================
@@ -467,6 +506,7 @@ static void test_negative_quest_exp_is_ignored_during_and_outside_happy_hour(voi
 int main(void)
 {
   UNITY_BEGIN();
+  RUN_TEST(test_newbie_warning_comes_at_level_nine);
 
   RUN_TEST(test_apply_happy_hour_exp_bonus_inactive);
   RUN_TEST(test_apply_happy_hour_exp_bonus_active_exact_and_bounds);
