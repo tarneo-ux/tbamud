@@ -81,6 +81,24 @@ static void update_old_levels(struct char_data *ch)
     GET_EXP(ch) = MAX(GET_EXP(ch), level_exp(GET_CLASS(ch), GET_LEVEL(ch)));
 }
 
+/* The level table that saved exp belongs to. Raise it when level_exp() changes, so
+ * that everyone saved before then goes through update_old_exp() once. */
+#define EXP_TABLE 2
+
+/* Bring the exp of a character saved with an older level table in line with the
+ * table of today. Nobody changes level, or gains more than one with the next kill. */
+static void update_old_exp(struct char_data *ch)
+{
+  int level = GET_LEVEL(ch);
+
+  if (level < 1 || level > LVL_IMPL)
+    return;
+
+  GET_EXP(ch) = MAX(GET_EXP(ch), level_exp(GET_CLASS(ch), level));
+  if (level < LVL_IMMORT)
+    GET_EXP(ch) = MIN(GET_EXP(ch), level_exp(GET_CLASS(ch), level + 1) - 1);
+}
+
 /* New version to build player index for ASCII Player Files. Generate index
  * table for the player file. */
 void build_player_index(void)
@@ -326,6 +344,7 @@ int load_char(const char *name, struct char_data *ch)
 {
   int id, i;
   bool has_top_level = FALSE;
+  int exp_table = 0;
   FILE *fl;
   char filename[40];
   char buf2[128], line[MAX_INPUT_LENGTH + 1], tag[6];
@@ -456,6 +475,7 @@ int load_char(const char *name, struct char_data *ch)
 
       case 'E':
 	     if (!strcmp(tag, "Exp "))	GET_EXP(ch)		= atoi(line);
+	else if (!strcmp(tag, "ExpT"))	exp_table		= atoi(line);
 	break;
 
       case 'F':
@@ -620,6 +640,8 @@ int load_char(const char *name, struct char_data *ch)
 
   if (!has_top_level)
     update_old_levels(ch);
+  if (exp_table < EXP_TABLE)
+    update_old_exp(ch);
 
   affect_total(ch);
 
@@ -811,6 +833,7 @@ void save_char(struct char_data * ch)
   if (GET_LAST_STAND(ch)     != PFDEF_LASTSTAND)	fprintf(fl, "RcLs: %ld\n", (long)GET_LAST_STAND(ch));
   if (GET_LEVEL(ch)	   != PFDEF_LEVEL)	fprintf(fl, "Levl: %d\n", GET_LEVEL(ch));
   fprintf(fl, "TopL: %d\n", LVL_IMMORT - 1);
+  fprintf(fl, "ExpT: %d\n", EXP_TABLE);
 
   fprintf(fl, "Id  : %ld\n", GET_IDNUM(ch));
   fprintf(fl, "Brth: %ld\n", (long)ch->player.time.birth);

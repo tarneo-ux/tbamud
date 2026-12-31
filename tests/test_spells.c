@@ -290,7 +290,7 @@ static void test_attack_skill_levels(void)
   static const int levels[][3] = {
     { SKILL_SECOND_ATTACK, CLASS_WARRIOR, 6 }, { SKILL_SECOND_ATTACK, CLASS_THIEF, 9 },
     { SKILL_SECOND_ATTACK, CLASS_CLERIC, 16 }, { SKILL_THIRD_ATTACK, CLASS_WARRIOR, 14 },
-    { SKILL_THIRD_ATTACK, CLASS_THIEF, 24 }, { SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24 },
+    { SKILL_THIRD_ATTACK, CLASS_THIEF, 19 }, { SKILL_FOURTH_ATTACK, CLASS_WARRIOR, 24 },
     { SKILL_SLASHING, CLASS_WARRIOR, 4 }, { SKILL_PIERCING, CLASS_WARRIOR, 4 },
     { SKILL_BLUDGEONING, CLASS_WARRIOR, 4 }, { SKILL_PIERCING, CLASS_THIEF, 13 },
     { SKILL_BLUDGEONING, CLASS_CLERIC, 6 },
@@ -305,10 +305,10 @@ static void test_attack_skill_levels(void)
     { SKILL_SHARPEN_BLADE, CLASS_WARRIOR, 5 }, { SKILL_SHARPEN_BLADE, CLASS_THIEF, 8 },
     { SKILL_ARCANE_LORE, CLASS_MAGIC_USER, 6 }, { SKILL_SCRIBE_SCROLL, CLASS_MAGIC_USER, 15 },
     { SKILL_ENHANCED_DAMAGE, CLASS_WARRIOR, 15 }, { SKILL_TAUNT, CLASS_WARRIOR, 18 },
-    { SKILL_FEINT, CLASS_WARRIOR, 22 }, { SKILL_FEINT, CLASS_THIEF, 26 },
+    { SKILL_FEINT, CLASS_WARRIOR, 22 }, { SKILL_FEINT, CLASS_THIEF, 20 },
     { SKILL_CLEAVE, CLASS_WARRIOR, 26 }, { SKILL_COUNTER_ATTACK, CLASS_WARRIOR, 28 },
     { SKILL_COUNTER_ATTACK, CLASS_THIEF, 32 }, { SKILL_SECOND_WIND, CLASS_WARRIOR, 31 },
-    { SKILL_EXECUTE, CLASS_WARRIOR, 40 }, { SKILL_DIRTY_TRICK, CLASS_THIEF, 22 },
+    { SKILL_EXECUTE, CLASS_WARRIOR, 40 }, { SKILL_DIRTY_TRICK, CLASS_THIEF, 20 },
     { SKILL_CRIPPLING_STRIKE, CLASS_THIEF, 28 }, { SKILL_VANISH, CLASS_THIEF, 35 },
     { SKILL_TWO_WEAPON, CLASS_THIEF, 38 }, { SPELL_MIRROR_IMAGE, CLASS_MAGIC_USER, 18 },
     { SPELL_SLOW, CLASS_MAGIC_USER, 26 }, { SKILL_ARCANE_FOCUS, CLASS_MAGIC_USER, 31 },
@@ -341,13 +341,14 @@ static void test_sessions_earned_each_level(void)
 
 static void test_meditating_doubles_the_mana_of_resting(void)
 {
-  int resting;
+  int resting, share = 10;  /* 5% of the maximum comes back whatever you do */
 
+  GET_MAX_MANA(&student) = 200;
   GET_COND(&student, HUNGER) = GET_COND(&student, THIRST) = 24;
   GET_POS(&student) = POS_RESTING;
   resting = mana_gain(&student);
   student.char_specials.meditating = TRUE;
-  TEST_ASSERT_EQUAL_INT(2 * resting, mana_gain(&student));
+  TEST_ASSERT_EQUAL_INT(2 * (resting - share) + share, mana_gain(&student));
 
   /* The mark means nothing once up. */
   GET_POS(&student) = POS_STANDING;

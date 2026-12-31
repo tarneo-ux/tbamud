@@ -219,20 +219,20 @@ void test_level_exp_immortal_level(void)
                                  level_exp(CLASS_MAGIC_USER, LVL_IMMORT + 1));
 }
 
-/* Above level 30 every class pays 700 times the level squared for the next. */
-void test_level_exp_above_level_30(void)
+/* From level 8 every class pays the same for the next level. */
+void test_level_exp_from_level_8(void)
 {
     int class_num, level;
 
     for (class_num = 0; class_num < NUM_CLASSES; class_num++) {
-        for (level = 30; level < LVL_IMMORT; level++)
-            TEST_ASSERT_EQUAL_INT(700 * level * level,
+        for (level = 8; level < LVL_IMMORT; level++)
+            TEST_ASSERT_EQUAL_INT((level < 20 ? 1150 : level < 30 ? 800 : 1100) * level * level,
                                   level_exp(class_num, level + 1) - level_exp(class_num, level));
         for (level = 0; level < LVL_IMPL; level++)
             TEST_ASSERT_LESS_THAN_INT(level_exp(class_num, level + 1), level_exp(class_num, level));
     }
-    TEST_ASSERT_EQUAL_INT(7400000, level_exp(CLASS_WARRIOR, 30));
-    TEST_ASSERT_EQUAL_INT(29709000, level_exp(CLASS_WARRIOR, 50));
+    TEST_ASSERT_EQUAL_INT(7672500, level_exp(CLASS_WARRIOR, 30));
+    TEST_ASSERT_EQUAL_INT(42729500, level_exp(CLASS_WARRIOR, 50));
 }
 
 /* =========================================================
@@ -281,7 +281,7 @@ int main(void)
     RUN_TEST(test_level_exp_warrior_level_1);
     RUN_TEST(test_level_exp_invalid_level_returns_zero);
     RUN_TEST(test_level_exp_immortal_level);
-    RUN_TEST(test_level_exp_above_level_30);
+    RUN_TEST(test_level_exp_from_level_8);
 
     return UNITY_END();
 }
