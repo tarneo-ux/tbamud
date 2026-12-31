@@ -955,6 +955,18 @@ ACMD(do_score)
   send_to_char(ch, "Your saving throws are Fortitude %+d, Reflex %+d and Will %+d.\r\n",
       save_bonus(ch, SAVING_FORT), save_bonus(ch, SAVING_REFLEX), save_bonus(ch, SAVING_WILL));
 
+  /* Three to a line. Resistances have their own lines further down. */
+  for (num = FIRST_BONUS_APPLY, size = 0; num < NUM_APPLIES; num++) {
+    if ((num >= APPLY_RESIST_FIRE && num <= APPLY_RESIST_POISON) || !apply_bonus(ch, num))
+      continue;
+    send_to_char(ch, "%s%s %+d%s%s", !size ? "Your items give you " : size % 3 ? ", " : ",\r\n  ",
+      bonus_info[num - FIRST_BONUS_APPLY].name, apply_bonus(ch, num), apply_unit(num),
+      apply_bonus(ch, num) == bonus_info[num - FIRST_BONUS_APPLY].limit ? " (the most)" : "");
+    size++;
+  }
+  if (size)
+    send_to_char(ch, ".\r\n");
+
   send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
       GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));
 
@@ -1013,6 +1025,9 @@ ACMD(do_score)
     if (resists_damage(ch, num))
       send_to_char(ch, "You take half damage from %s%s.\r\n",
         damage_types[num], num == DAMAGE_DEATH ? " magic" : "");
+    else if (damage_resistance(ch, num))
+      send_to_char(ch, "You take %d%% less damage from %s.\r\n",
+        damage_resistance(ch, num), damage_types[num]);
   if (race_breath(ch)) {
     if ((num = breath_wait(ch)) > 0)
       send_to_char(ch, "Your breath weapon will be ready in %d second%s.\r\n", num, num == 1 ? "" : "s");

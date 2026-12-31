@@ -326,6 +326,8 @@ int mag_manacost(struct char_data *ch, int spellnum);
 int faerie_fire_penalty(int level);
 int armor_spell_bonus(int level);
 int spell_damage_type(int spellnum);
+int spell_power(struct char_data *ch, int spellnum);
+int add_healing_power(struct char_data *ch, int healing);
 
 int spell_learn_cost(struct char_data *ch, int spellnum);
 

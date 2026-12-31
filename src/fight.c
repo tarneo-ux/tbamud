@@ -792,23 +792,42 @@ static int sanctuary_percent(struct char_data *ch)
   return AFF_FLAGGED(ch, AFF_SANCTUARY) ? 30 : 0;
 }
 
-/* The damage left for someone who may resist its type. Resisting halves it, down
- * to 1 at the least. Healing scripts pass a negative number, which stays. */
+/* The percentage of a type of damage that ch resists. Items do not add to the half
+ * that a race or a spell gives. */
+int damage_resistance(struct char_data *ch, int damage_type)
+{
+  if (resists_damage(ch, damage_type))
+    return 50;
+
+  switch (damage_type) {
+  case DAMAGE_FIRE:      return apply_bonus(ch, APPLY_RESIST_FIRE);
+  case DAMAGE_COLD:      return apply_bonus(ch, APPLY_RESIST_COLD);
+  case DAMAGE_LIGHTNING: return apply_bonus(ch, APPLY_RESIST_LIGHTNING);
+  case DAMAGE_POISON:    return apply_bonus(ch, APPLY_RESIST_POISON);
+  }
+  return 0;
+}
+
+/* The damage left for someone who may resist its type, down to 1 at the least.
+ * Healing scripts pass a negative number, which stays. */
 int resisted_damage(struct char_data *victim, int dam, int damage_type)
 {
-  return dam >= 2 && resists_damage(victim, damage_type) ? dam / 2 : dam;
+  return dam >= 2 ? MAX(1, dam * (100 - damage_resistance(victim, damage_type)) / 100) : dam;
 }
 
 /* The damage left after a monster's tough hide has stopped its part of a weapon
- * or a fighting skill, down to 1 at the least. Turning undead is no blow. */
+ * or a fighting skill, and toughness from items has taken off its points, down to
+ * 1 at the least. Turning undead is no blow. */
 static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktype)
 {
   bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD;
 
-  if (dam < 2 || !IS_NPC(victim) || !(IS_WEAPON(attacktype) || skill))
+  if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
 
-  return MAX(1, dam - dam * victim->mob_specials.weapon_reduction / 100);
+  if (IS_NPC(victim))
+    dam -= dam * victim->mob_specials.weapon_reduction / 100;
+  return MAX(1, dam - apply_bonus(victim, APPLY_TOUGHNESS));
 }
 
 static int apply_damage(struct char_data *ch, struct char_data *victim, int dam, int attacktype, int count)
@@ -909,10 +928,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   dam = resisted_damage(victim, dam, damage_type);
   dam = reduce_weapon_damage(victim, dam, attacktype);
 
-  /* Spells and skills stop at 100. Weapon hits do not, so that the limit never
-   * cuts a critical hit short, and neither does an execution. */
+  /* Spells and skills stop at 100, or higher for a spell with power from items.
+   * Weapon hits do not, so that the limit never cuts a critical hit short, and
+   * neither does an execution. */
   if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE)
-    dam = MIN(dam, 100);
+    dam = MIN(dam, 100 + spell_power(ch, attacktype));
   dam = MAX(dam, 0);
   shield = shield_points(victim);
   wound = shield_absorb(victim, dam);
@@ -1316,7 +1336,7 @@ static int stab_multiplier(struct char_data *ch, int type)
   }
 }
 
-/* One chance to meet a blow, of skill / divisor percent. */
+/* One chance to meet a blow, of skill / divisor percent and the defense bonus. */
 static bool defense_works(struct char_data *ch, struct char_data *victim, int skill, int divisor)
 {
   int chance = GET_SKILL(victim, skill) / divisor, roll;
@@ -1324,6 +1344,7 @@ static bool defense_works(struct char_data *ch, struct char_data *victim, int sk
   if (!chance)
     return FALSE;
 
+  chance += apply_bonus(victim, APPLY_DEFENSE);
   roll = rand_number(1, 100);
   if (CONFIG_DEBUG_MODE >= NRM) {
     send_to_char(ch, "\t2[%s rolls %d for %s, and needs %d or less: %s]\tn\r\n",
@@ -1344,6 +1365,8 @@ static int dodge(struct char_data *ch, struct char_data *victim)
   if (!halve)
     return 0;
 
+  avoid += apply_bonus(victim, APPLY_DEFENSE);
+  halve += apply_bonus(victim, APPLY_DEFENSE);
   roll = rand_number(1, 100);
   result = roll <= avoid ? SKILL_DODGE : roll <= halve ? PARTIAL_DODGE : 0;
   if (CONFIG_DEBUG_MODE >= NRM) {
@@ -1575,6 +1598,12 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     defense_used = defense;
     damage(ch, victim, 0, w_type);
   } else {
+    if (times > 1 && rand_number(1, 100) <= apply_bonus(victim, APPLY_CRIT_GUARD)) {
+      times = 1;
+      act("$N's equipment turns your critical hit into a normal one!", FALSE, ch, 0, victim, TO_CHAR);
+      act("Your equipment turns $n's critical hit into a normal one!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    }
+
     /* okay, we know the guy has been hit.  now calculate damage: the dice,
      * plus Strength and damroll. A critical hit rolls and adds it all again. */
     damage_dice(ch, &num, &size);

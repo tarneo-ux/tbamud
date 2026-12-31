@@ -5468,6 +5468,153 @@ static void test_lightning_breath_hits_one_monster(void)
   breath_weapon = 0;
 }
 
+#define SET_BONUS(ch, apply, value)  ((ch)->points.bonuses[(apply) - FIRST_BONUS_APPLY] = (value))
+
+static void test_spell_power_adds_to_the_power_of_one_kind(void)
+{
+  struct char_data *ch = new_fighter(20);
+
+  TEST_ASSERT_EQUAL_INT(0, spell_power(ch, SPELL_FIREBALL));
+  SET_BONUS(ch, APPLY_SPELL_POWER, 10);
+  SET_BONUS(ch, APPLY_FIRE_POWER, 15);
+  TEST_ASSERT_EQUAL_INT(25, spell_power(ch, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(10, spell_power(ch, SPELL_ICE_STORM));
+  TEST_ASSERT_EQUAL_INT(10, spell_power(ch, SPELL_MAGIC_MISSILE));
+  TEST_ASSERT_EQUAL_INT(0, spell_power(ch, SPELL_FIRE_BREATH));
+  TEST_ASSERT_EQUAL_INT(0, spell_power(ch, TYPE_HIT));
+  SET_BONUS(ch, APPLY_SPELL_POWER, 20);
+  SET_BONUS(ch, APPLY_FIRE_POWER, 30);
+  TEST_ASSERT_EQUAL_INT(40, spell_power(ch, SPELL_FIREBALL));
+}
+
+static void test_spell_power_raises_the_most_a_spell_does(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(100, damage(ch, mob, 200, SPELL_HARM));
+  SET_BONUS(ch, APPLY_SPELL_POWER, 20);
+  TEST_ASSERT_EQUAL_INT(120, damage(ch, mob, 200, SPELL_HARM));
+  TEST_ASSERT_EQUAL_INT(100, damage(ch, mob, 200, SKILL_KICK));
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
+static void test_spell_power_raises_spell_damage(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, dam;
+
+  /* Earthquake rolls 2d8 + 20: 22 to 36, and 26 to 43 with 20% more. */
+  SET_BONUS(ch, APPLY_SPELL_POWER, 20);
+  for (i = 0; i < 200; i++) {
+    dam = mag_damage(20, ch, mob, SPELL_EARTHQUAKE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam >= 26 && dam <= 43);
+  }
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
+static void test_healing_power_raises_healing(void)
+{
+  struct char_data *ch = new_fighter(50);
+
+  SET_BONUS(ch, APPLY_HEALING_POWER, 30);
+  TEST_ASSERT_EQUAL_INT(130, add_healing_power(ch, 100));
+
+  GET_HIT(ch) = 100;
+  mag_points(50, ch, ch, SPELL_HEAL, SAVING_NONE);
+  TEST_ASSERT_TRUE(GET_HIT(ch) >= 100 + 133 && GET_HIT(ch) <= 100 + 161);
+
+  /* A greater regeneration heals 16 a round at level 50. */
+  GET_HIT(ch) = 100;
+  mag_affects(50, ch, ch, SPELL_GREATER_REGENERATION, SAVING_WILL);
+  perform_violence();
+  TEST_ASSERT_EQUAL_INT(120, GET_HIT(ch));
+}
+
+static void test_items_resist_damage_but_do_not_add_to_a_half(void)
+{
+  struct char_data *ch = new_fighter(50);
+
+  SET_BONUS(ch, APPLY_RESIST_COLD, 25);
+  TEST_ASSERT_EQUAL_INT(75, resisted_damage(ch, 100, DAMAGE_COLD));
+  TEST_ASSERT_EQUAL_INT(100, resisted_damage(ch, 100, DAMAGE_FIRE));
+  TEST_ASSERT_EQUAL_INT(1, resisted_damage(ch, 1, DAMAGE_COLD));
+  TEST_ASSERT_EQUAL_INT(-10, resisted_damage(ch, -10, DAMAGE_COLD));
+  SET_BONUS(ch, APPLY_RESIST_COLD, 80);
+  TEST_ASSERT_EQUAL_INT(50, resisted_damage(ch, 100, DAMAGE_COLD));
+  mag_affects(50, ch, ch, SPELL_PROT_FROM_ELEMENTS, SAVING_WILL);
+  TEST_ASSERT_EQUAL_INT(50, resisted_damage(ch, 100, DAMAGE_COLD));
+  TEST_ASSERT_EQUAL_INT(50, resisted_damage(ch, 100, DAMAGE_FIRE));
+}
+
+static void test_toughness_takes_points_off_weapon_hits(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+
+  SET_BONUS(mob, APPLY_TOUGHNESS, 3);
+  TEST_ASSERT_EQUAL_INT(47, damage(ch, mob, 50, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(47, damage(ch, mob, 50, SKILL_KICK));
+  TEST_ASSERT_EQUAL_INT(1, damage(ch, mob, 2, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(0, damage(ch, mob, 0, TYPE_HIT));
+  TEST_ASSERT_EQUAL_INT(50, damage(ch, mob, 50, SPELL_HARM));
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
+/* Hit someone who guards against critical hits, and count both kinds. The weapon
+ * does exactly 10, and 20 with a critical hit. */
+static void test_critical_guard_turns_critical_hits_into_normal_ones(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int guard, i, before, criticals[2] = { 0, 0 };
+
+  arm(ch, TYPE_SLASH, CRIT_18_X2);
+  for (guard = 0; guard < 2; guard++) {
+    SET_BONUS(mob, APPLY_CRIT_GUARD, guard ? 75 : 0);
+    for (i = 0; i < 2000; i++) {
+      GET_HIT(mob) = 30000;
+      before = GET_HIT(mob);
+      hit(ch, mob, TYPE_UNDEFINED);
+      if (before - GET_HIT(mob) >= 20)
+        criticals[guard]++;
+    }
+  }
+  TEST_ASSERT_TRUE(criticals[0] > 200);
+  TEST_ASSERT_INT_WITHIN(criticals[0] / 8, criticals[0] / 4, criticals[1]);
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
+/* The bonus helps a defense that ch knows, and gives none to anyone else. */
+static void test_defense_bonus_needs_the_skill(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int skilled, i, stopped[2] = { 0, 0 };
+
+  GET_HITROLL(mob) = 100;
+  SET_BONUS(ch, APPLY_DEFENSE, 10);
+  for (skilled = 0; skilled < 2; skilled++) {
+    SET_SKILL(ch, SKILL_EVADE, skilled ? 50 : 0);
+    for (i = 0; i < 2000; i++) {
+      GET_HIT(ch) = 30000;
+      hit(mob, ch, TYPE_UNDEFINED);
+      if (GET_HIT(ch) == 30000)
+        stopped[skilled]++;
+    }
+  }
+  /* One hit in 20 misses anyway. Evade works 10% of the time, and 20% with it. */
+  TEST_ASSERT_INT_WITHIN(50, 100, stopped[0]);
+  TEST_ASSERT_INT_WITHIN(90, 480, stopped[1]);
+  stop_fighting(ch);
+  stop_fighting(mob);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -5713,5 +5860,13 @@ int main(void)
   RUN_TEST(test_a_resisted_type_does_half_damage);
   RUN_TEST(test_fire_breath_hits_every_monster_and_then_rests);
   RUN_TEST(test_lightning_breath_hits_one_monster);
+  RUN_TEST(test_spell_power_adds_to_the_power_of_one_kind);
+  RUN_TEST(test_spell_power_raises_the_most_a_spell_does);
+  RUN_TEST(test_spell_power_raises_spell_damage);
+  RUN_TEST(test_healing_power_raises_healing);
+  RUN_TEST(test_items_resist_damage_but_do_not_add_to_a_half);
+  RUN_TEST(test_toughness_takes_points_off_weapon_hits);
+  RUN_TEST(test_critical_guard_turns_critical_hits_into_normal_ones);
+  RUN_TEST(test_defense_bonus_needs_the_skill);
   return UNITY_END();
 }

@@ -183,7 +183,8 @@ test_lists: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
 # test_handler — covers innate-affect handling in src/handler.c
 # ---------------------------------------------------------------------------
 test_handler: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
-              $(SRCDIR)/handler.c $(SRCDIR)/lists.c test_handler.c
+              $(SRCDIR)/handler.c $(SRCDIR)/lists.c \
+              $(SRCDIR)/constants.c test_handler.c
 	$(COMPILE) -o $@ $^ $(LIBS)
 
 # ---------------------------------------------------------------------------

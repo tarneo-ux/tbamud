@@ -1005,6 +1005,16 @@ void test_breath_weapons(void)
     TEST_ASSERT_EQUAL_INT(0, breath_wait(&ch));
 }
 
+static void test_item_regeneration_adds_to_each_tick(void)
+{
+    int hit = hit_gain(&ch), mana = mana_gain(&ch);
+
+    ch.points.bonuses[APPLY_HIT_REGEN - FIRST_BONUS_APPLY] = 8;
+    ch.points.bonuses[APPLY_MANA_REGEN - FIRST_BONUS_APPLY] = 30; /* above the limit */
+    TEST_ASSERT_EQUAL_INT(hit + 8, hit_gain(&ch));
+    TEST_ASSERT_EQUAL_INT(mana + 20, mana_gain(&ch));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -1054,5 +1064,6 @@ int main(void)
     RUN_TEST(test_shield_protects_only_the_caster);
     RUN_TEST(test_strength_does_not_add_up);
     RUN_TEST(test_faerie_fire_obeys_the_player_killing_rule);
+    RUN_TEST(test_item_regeneration_adds_to_each_tick);
     return UNITY_END();
 }

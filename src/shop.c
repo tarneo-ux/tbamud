@@ -1734,7 +1734,8 @@ bool shopping_identify(char *arg, struct char_data *ch, struct char_data *keeper
       for (i = 0; i < MAX_OBJ_AFFECT; i++)
         if (obj->affected[i].modifier) {
           sprinttype(obj->affected[i].location, apply_types, buf, sizeof(buf));
-          send_to_char(ch, "%s %+d to %s", found++ ? "," : "", obj->affected[i].modifier, buf);
+          send_to_char(ch, "%s %+d%s to %s", found++ ? "," : "", obj->affected[i].modifier,
+            apply_unit(obj->affected[i].location), buf);
         }
       if (!found)
         send_to_char(ch, " None");

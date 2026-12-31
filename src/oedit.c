@@ -368,8 +368,9 @@ static void oedit_disp_prompt_apply_menu(struct descriptor_data *d)
   for (counter = 0; counter < MAX_OBJ_AFFECT; counter++) {
     if (OLC_OBJ(d)->affected[counter].modifier) {
       sprinttype(OLC_OBJ(d)->affected[counter].location, apply_types, apply_buf, sizeof(apply_buf));
-      write_to_output(d, " %s%d%s) %+d to %s\r\n", grn, counter + 1, nrm,
-	      OLC_OBJ(d)->affected[counter].modifier, apply_buf);
+      write_to_output(d, " %s%d%s) %+d%s to %s\r\n", grn, counter + 1, nrm,
+	      OLC_OBJ(d)->affected[counter].modifier,
+	      apply_unit(OLC_OBJ(d)->affected[counter].location), apply_buf);
     } else {
       write_to_output(d, " %s%d%s) None.\r\n", grn, counter + 1, nrm);
     }
@@ -1262,8 +1263,8 @@ void oedit_parse(struct descriptor_data *d, char *arg)
       /* add in check here if already applied.. deny builders another */
       if (GET_LEVEL(d->character) < LVL_IMPL) {
         for (counter = 0; counter < MAX_OBJ_AFFECT; counter++) {
-          if (OLC_OBJ(d)->affected[counter].location == number) {
-            write_to_output(d, "Object already has that apply.");
+          if (counter != OLC_VAL(d) && OLC_OBJ(d)->affected[counter].location == number - 1) {
+            write_to_output(d, "Object already has that apply.\r\nEnter apply type (0 is no apply) : ");
             return;
           }
         }

@@ -495,8 +495,25 @@
 #define APPLY_SAVING_FORT      20	/**< Apply to Fortitude saves	*/
 #define APPLY_SAVING_REFLEX    21	/**< Apply to Reflex saves	*/
 #define APPLY_SAVING_WILL      22	/**< Apply to Will saves		*/
-/** Total number of applies */
-#define NUM_APPLIES   23
+/* Bonuses that items give. Each has an entry in bonus_info[]. */
+#define APPLY_SPELL_POWER      23	/**< Percent more damage from spells */
+#define APPLY_FIRE_POWER       24	/**< The same for fire spells	*/
+#define APPLY_COLD_POWER       25	/**< The same for cold spells	*/
+#define APPLY_LIGHTNING_POWER  26	/**< The same for lightning spells */
+#define APPLY_HEALING_POWER    27	/**< Percent more from healing spells */
+#define APPLY_RESIST_FIRE      28	/**< Percent less fire damage	*/
+#define APPLY_RESIST_COLD      29	/**< Percent less cold damage	*/
+#define APPLY_RESIST_LIGHTNING 30	/**< Percent less lightning damage */
+#define APPLY_RESIST_POISON    31	/**< Percent less poison damage	*/
+#define APPLY_HIT_REGEN        32	/**< Hit points back each tick	*/
+#define APPLY_MANA_REGEN       33	/**< Mana back each tick	*/
+#define APPLY_TOUGHNESS        34	/**< Damage off each weapon hit	*/
+#define APPLY_DEFENSE          35	/**< Percent more chance to dodge, parry, evade or block */
+#define APPLY_CRIT_GUARD       36	/**< Percent of critical hits turned into normal ones */
+#define FIRST_BONUS_APPLY      APPLY_SPELL_POWER
+/** How many of the applies are in bonus_info[]. */
+#define NUM_BONUS_APPLIES      (NUM_APPLIES - FIRST_BONUS_APPLY)
+#define NUM_APPLIES   37
 
 /* Equals the total number of SAVING_* defines in spells.h */
 #define NUM_OF_SAVING_THROWS  3
@@ -970,6 +987,7 @@ struct char_point_data
 
   sbyte hitroll;   /**< Bonus or penalty to the attack roll; all of a monster's but Strength */
   sbyte damroll;   /**< Any bonus or penalty to the damage roll */
+  sh_int bonuses[NUM_BONUS_APPLIES]; /**< Sums without limits; read them with apply_bonus() */
 };
 
 /** char_special_data_saved: specials which both a PC and an NPC have in

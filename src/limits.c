@@ -12,6 +12,7 @@
 #include "sysdep.h"
 #include "structs.h"
 #include "utils.h"
+#include "constants.h"
 #include "spells.h"
 #include "comm.h"
 #include "db.h"
@@ -95,6 +96,8 @@ int mana_gain(struct char_data *ch)
       gain /= 4;
   }
 
+  gain += apply_bonus(ch, APPLY_MANA_REGEN);
+
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;
 
@@ -137,6 +140,8 @@ int hit_gain(struct char_data *ch)
     if ((GET_COND(ch, HUNGER) == 0) || (GET_COND(ch, THIRST) == 0))
       gain /= 4;
   }
+
+  gain += apply_bonus(ch, APPLY_HIT_REGEN);
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;

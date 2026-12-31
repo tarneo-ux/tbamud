@@ -4528,6 +4528,41 @@ Used to determine important information about a player, mob, or an object.
 See Also: SHOP-IDENTIFY
 
 #0
+ITEM-BONUSES BONUSES SPELL-POWER SPELL_POWER FIRE-POWER FIRE_POWER COLD-POWER COLD_POWER LIGHTNING-POWER HEALING-POWER RESISTANCES RESIST_FIRE HIT_REGEN MANA_REGEN TOUGHNESS DEFENSE-BONUS CRITICAL-GUARD CRITICAL_GUARD
+
+   Some items give a bonus of their own while you wear, wield or hold them.  The
+same bonus from several items adds up, to the most in this table.  SCORE lists
+what you have.
+
+   Bonus             What it does                                       Most
+   Spell power       Your damage spells do more damage                   20%
+   Fire power        Your fire spells do more damage                     30%
+   Cold power        Your cold spells do more damage                     30%
+   Lightning power   Your lightning spells do more damage                30%
+   Healing power     Your healing spells heal more                       30%
+   Resistance        You take less fire, cold, lightning or poison
+                     damage; there is one for each                       50%
+   Hit regeneration  Hit points back each tick                            20
+   Mana regeneration Mana back each tick                                  20
+   Toughness         Points off every weapon hit you take                  5
+   Defense           A better chance to dodge, evade, block or parry,
+                     if you know the skill                               10%
+   Critical guard    The chance that a critical hit on you becomes a
+                     normal one                                          75%
+
+   Fire, cold and lightning power add to spell power, up to 40% together.  A
+spell with power from items can also do more than 100 damage.
+
+   A race or a spell that halves a kind of damage does not add up with
+resistance to it.  Only the better one counts.
+
+   For builders, the most one item should have, and the lowest item level for
+it: spell power 10%, the other powers 15% and resistances 25%, all from level
+10; regeneration 10, from level 5; toughness 2 and defense 5%, from level 15;
+critical guard 50%, from level 20.
+
+See also: SCORE, IDENTIFY, OEDIT-APPLIES-MENU, STANDARDS
+#0
 IDLE VOID LIMBO
 
    If you are idle for an extended amount of time you will be pulled into the
@@ -5147,6 +5182,9 @@ OBJECT STANDARDS:
 |Hitroll & Damroll             |    5   |   -5    |
 |Saving_throws^                |    2   |   -2    |
 |Weapon Damage                 |   50   |    1    |
+|Spell, Fire, Cold, Lightning, |                  |
+|  Healing power, Resistances, | See ITEM-BONUSES |
+|  Regeneration, Toughness ... |                  |
 |==================================================
 ^Each point adds 1 to a d20 roll. Positive benefits the player.
 #10 points are worth 1 armor class. Positive benefits the player.
@@ -6555,8 +6593,24 @@ applies. Suggested object standards are displayed at the end of each apply
 21)  SAVING_FORT        Apply to Fortitude saves. positive is better.
 22)  SAVING_REFLEX      Apply to Reflex saves. positive is better.
 23)  SAVING_WILL        Apply to Will saves. positive is better.
+24)  SPELL_POWER        Percent more damage from spells.
+25)  FIRE_POWER         Percent more damage from fire spells.
+26)  COLD_POWER         Percent more damage from cold spells.
+27)  LIGHTNING_POWER    Percent more damage from lightning spells.
+28)  HEALING_POWER      Percent more from healing spells.
+29)  RESIST_FIRE        Percent less fire damage taken.
+30)  RESIST_COLD        Percent less cold damage taken.
+31)  RESIST_LIGHTNING   Percent less lightning damage taken.
+32)  RESIST_POISON      Percent less poison damage taken.
+33)  HIT_REGEN          Hit points back each tick.
+34)  MANA_REGEN         Mana back each tick.
+35)  TOUGHNESS          Damage taken off every weapon hit.
+36)  DEFENSE            Percent more chance to dodge, evade, block or parry.
+37)  CRITICAL_GUARD     Percent of critical hits turned into normal ones.
 
-See also: STANDARDS
+See HELP ITEM-BONUSES for what 24 to 37 do and how high they go.
+
+See also: STANDARDS, ITEM-BONUSES
 #51
 OEDIT-COST OEDIT-COST/DAY OEDIT-TIMER OBJECT-TIMER TIMERS COST-DAY
   
@@ -9203,7 +9257,9 @@ mana, movement points, armor class, alignment, experience points, how long
 you've been playing, and your level. Your money can be viewed with the 
 'gold' command.
 
-See also: ARMOR-CLASS, EXPERIENCE, GOLD
+It also lists the bonuses that your items give you, such as spell power.
+
+See also: ARMOR-CLASS, EXPERIENCE, GOLD, ITEM-BONUSES
 #0
 SCOUT SCOUTING
 

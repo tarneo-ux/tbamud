@@ -760,7 +760,8 @@ static void do_stat_object(struct char_data *ch, struct obj_data *j)
   for (i = 0; i < MAX_OBJ_AFFECT; i++)
     if (j->affected[i].modifier) {
       sprinttype(j->affected[i].location, apply_types, buf, sizeof(buf));
-      send_to_char(ch, "%s %+d to %s", found++ ? "," : "", j->affected[i].modifier, buf);
+      send_to_char(ch, "%s %+d%s to %s", found++ ? "," : "", j->affected[i].modifier,
+        apply_unit(j->affected[i].location), buf);
     }
   if (!found)
     send_to_char(ch, " None");
@@ -863,6 +864,13 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
 	  save_bonus(k, SAVING_FORT), GET_SAVE(k, SAVING_FORT),
 	  save_bonus(k, SAVING_REFLEX), GET_SAVE(k, SAVING_REFLEX),
 	  save_bonus(k, SAVING_WILL), GET_SAVE(k, SAVING_WILL));
+
+  for (i = 0, i2 = 0; i < NUM_BONUS_APPLIES; i++)
+    if (k->points.bonuses[i])
+      send_to_char(ch, "%s%s [%d%s]", i2++ ? ", " : "Item bonuses: ", bonus_info[i].name,
+        k->points.bonuses[i], bonus_info[i].percent ? "%" : "");
+  if (i2)
+    send_to_char(ch, "\r\n");
 
   sprinttype(GET_POS(k), position_types, buf, sizeof(buf));
   send_to_char(ch, "Pos: %s, Fighting: %s", buf, FIGHTING(k) ? GET_NAME(FIGHTING(k)) : "Nobody");
@@ -3889,9 +3897,27 @@ ACMD (do_zcheck)
                           "- has %d affects (limit %d).\r\n",
                              affs, MAX_AFFECTS_ALLOWED);
 
+      /* The bonuses of bonus_info[] have their own limits. */
+      for (j = 0; j < MAX_OBJ_AFFECT; j++) {
+        const struct bonus_info_type *bonus;
+
+        if (obj->affected[j].location < FIRST_BONUS_APPLY)
+          continue;
+        bonus = &bonus_info[obj->affected[j].location - FIRST_BONUS_APPLY];
+        if (abs(obj->affected[j].modifier) > bonus->item_limit && (found=1))
+          len += snprintf(buf + len, sizeof(buf) - len,
+                          "- %s is %d (limit %d).\r\n",
+                          bonus->name, obj->affected[j].modifier, bonus->item_limit);
+        if (GET_OBJ_LEVEL(obj) < bonus->first_level && (found=1))
+          len += snprintf(buf + len, sizeof(buf) - len,
+                          "- has %s at item level %d (from level %d).\r\n",
+                          bonus->name, GET_OBJ_LEVEL(obj), bonus->first_level);
+      }
+
       /*check for out of range affections. */
       for (j=0;j<MAX_OBJ_AFFECT;j++)
-        if (zaffs[(int)obj->affected[j].location].max_aff != -99 && /* only care if a range is set */
+        if (obj->affected[j].location < FIRST_BONUS_APPLY &&
+            zaffs[(int)obj->affected[j].location].max_aff != -99 && /* only care if a range is set */
             (obj->affected[j].modifier > zaffs[(int)obj->affected[j].location].max_aff ||
              obj->affected[j].modifier < zaffs[(int)obj->affected[j].location].min_aff ||
              zaffs[(int)obj->affected[j].location].min_aff == zaffs[(int)obj->affected[j].location].max_aff) && (found=1))
