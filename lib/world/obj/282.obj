@@ -3,15 +3,15 @@ gothic kris obsidian demonic blade~
 the gothic kris~
 A demonic blade of obsidian lies on the ground.~
 ~
-5 jlmn 0 0 0 an 0 0 0 0 0 0 0
+5 jlmnv 0 0 0 an 0 0 0 0 0 0 0
 1 4 7 11
 5 900 0 46 0
 A
 18 2
 A
-19 2
+19 1
 A
-13 30
+13 20
 #28201
 crown emerald~
 an emerald crown~
@@ -25,7 +25,7 @@ A
 A
 4 3
 A
-12 50
+25 10
 #28202
 armplates glowing arm armor~
 a set of glowing armplates~
@@ -37,9 +37,9 @@ An armplate glows here.~
 A
 1 2
 A
-19 1
-A
 13 40
+A
+38 25
 #28203
 belt jeweled~
 a jeweled belt~
@@ -73,7 +73,7 @@ flail bone~
 a bone flail~
 A heavy flail made of bones lies here.~
 ~
-5 mop 0 0 0 an 0 0 0 0 0 0 0
+5 mops 0 0 0 an 0 0 0 0 0 0 0
 0 5 7 7
 9 800 0 45 0
 E
@@ -81,11 +81,9 @@ flail bone~
    The head is the fist of something very large, still clenched.
 ~
 A
-18 2
+18 1
 A
-19 1
-A
-4 3
+4 2
 #28206
 breastplate hide balrog~
 a balrog hide breastplate~
@@ -101,9 +99,9 @@ breastplate hide balrog~
 A
 5 2
 A
-1 1
+13 40
 A
-13 50
+30 15
 #28207
 helm horned black~
 a horned black helm~
@@ -119,9 +117,9 @@ helm horned black~
 A
 1 2
 A
-18 1
-A
 13 40
+A
+38 25
 #28208
 shackle iron rusted~
 a rusted iron shackle~
@@ -244,7 +242,7 @@ leggings scale black~
 A
 5 2
 A
-12 30
-A
 13 50
+A
+30 25
 $~

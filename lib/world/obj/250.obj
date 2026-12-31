@@ -3,7 +3,7 @@ pixie sword~
 a very tiny sword~
 A very petite sword lies here on the ground, you almost didn't see it.~
 ~
-5 k 0 0 0 an 0 0 0 0 0 0 0
+5 ku 0 0 0 an 0 0 0 0 0 0 0
 1 2 6 11
 1 10 1 31
 E
@@ -12,9 +12,7 @@ sword pixie~
 you aren't sure how well a weapon this small would serve you.
 ~
 A
-18 2
-A
-19 1
+18 1
 A
 14 10
 #25001
@@ -148,7 +146,9 @@ It is all you can do to look away.
 A
 13 30
 A
-12 30
+12 20
+A
+35 4
 #25010
 white dragon scale breast plate~
 a white dragonscale breast plate~
@@ -163,9 +163,11 @@ white dragon scale breast plate~
 fashioned from the breast of a real dragon, minutes after it was slain.
 ~
 A
-13 30
+13 20
 A
 24 -2
+A
+31 10
 #25011
 copper dragon scale breast plate~
 a copper dragonscale breast plate~
@@ -288,7 +290,7 @@ flame wisp dragon fyre fire~
 dragon.
 ~
 A
-19 2
+26 6
 #25019
 helm dragon~
 a white dragon scale helm~
@@ -335,9 +337,9 @@ the one who owns it, it is also rumored to completely destroy the person
 physically.
 ~
 A
-12 50
-A
 3 3
 A
 13 -20
+A
+25 10
 $~

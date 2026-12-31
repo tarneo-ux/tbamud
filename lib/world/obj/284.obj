@@ -143,7 +143,9 @@ A leathery, red scaled hide sits here in a heap.~
 A
 1 2
 A
-13 60
+13 40
+A
+36 2
 #28415
 bone scrimshaw cameo~
 a scrimshaw cameo~
@@ -186,13 +188,13 @@ ghenna dragon claw~
 a dragon's claw~
 The severed claw of a maroon colored beast squirms in the dirth here.~
 ~
-5 gmn 0 0 0 an 0 0 0 0 0 0 0
+5 gmnv 0 0 0 an 0 0 0 0 0 0 0
 1 5 8 3
 10 1000 0 50 0
 A
 18 2
 A
-19 3
+19 2
 A
 13 30
 #28419
@@ -230,11 +232,11 @@ Something lies here, shimmering in spectral colors.~
 2 0 0 0
 3 1000 0 49 0
 A
-3 2
-A
-12 50
+12 30
 A
 13 40
+A
+25 8
 #28422
 ghenna baggy purple pants~
 baggy purple pants~
@@ -294,7 +296,9 @@ Some slick, shiny chrome glints in the sunlight.~
 A
 5 2
 A
-13 60
+13 50
+A
+36 1
 #28426
 chrome sleeves~
 chrome sleeves~
@@ -320,7 +324,9 @@ Some slick, shiny chrome lies glinting in the sunlight.~
 A
 5 2
 A
-13 60
+13 50
+A
+36 1
 #28428
 vermillion cloak~
 a vermillion cloak~
@@ -360,9 +366,9 @@ Some slick, shiny chrome glints in the sunlight.~
 A
 1 2
 A
-18 1
-A
 13 50
+A
+36 1
 #28431
 ghenna footlocker~
 the footlocker~
@@ -422,9 +428,9 @@ scepter black suzerain~
 A
 3 3
 A
-12 60
+13 50
 A
-13 40
+26 15
 #28437
 star morning knight~
 the Death Knight's morning star~
@@ -456,11 +462,11 @@ robe desert wind~
    It feels warm and dry, and sand runs out of its folds without end.
 ~
 A
-3 2
-A
 12 60
 A
-13 60
+13 50
+A
+30 20
 #28439
 gloves snakeskin~
 a pair of snakeskin gloves~
@@ -474,11 +480,11 @@ gloves snakeskin~
    The skin is shed, not cut.  There is a lot of it in the bedroom upstairs.
 ~
 A
-3 2
-A
 12 40
 A
 13 40
+A
+33 10
 #28440
 bracers mourning tattered~
 the bracers of mourning~
@@ -510,9 +516,11 @@ lantern barrow pale~
    The flame gives no heat, and it leans toward the nearest grave.
 ~
 A
-12 50
+12 40
 A
 13 30
+A
+27 6
 #28442
 breastplate chrome~
 a chrome breastplate~
@@ -622,13 +630,11 @@ ghenna light bow~
 a light mahogany bow~
 A thin bow hewn from mahogany lies here.~
 ~
-5 afk 0 0 0 an 0 0 0 0 0 0 0
+5 afkv 0 0 0 an 0 0 0 0 0 0 0
 3 4 8 11
 3 700 0 48 0
 A
 2 2
-A
-18 1
 A
 19 1
 #28495
@@ -660,7 +666,9 @@ gelatinous skin~
 A
 5 2
 A
-13 60
+13 20
+A
+34 8
 #28497
 ghenna gelatinous leggings~
 gelatinous leggings~
@@ -674,11 +682,11 @@ gelatinous leggings~
    Looks like slimy red gelatin...  Pretty gross.
 ~
 A
-4 2
-A
 5 2
 A
 13 50
+A
+34 4
 #28498
 ghenna skull~
 a skull~
