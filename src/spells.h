@@ -63,7 +63,7 @@
 #define SPELL_DETECT_INVIS           19 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_DETECT_MAGIC           20 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_DETECT_POISON          21 /* Reserved Skill[] DO NOT CHANGE */
-#define SPELL_DISPEL_EVIL            22 /* Reserved Skill[] DO NOT CHANGE */
+#define SPELL_SMITE                  22 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_EARTHQUAKE             23 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_ENCHANT_WEAPON         24 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_ENERGY_DRAIN           25 /* Reserved Skill[] DO NOT CHANGE */
@@ -87,7 +87,8 @@
 #define SPELL_REMOVE_POISON          43 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_SENSE_LIFE             44 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_ANIMATE_DEAD           45 /* Reserved Skill[] DO NOT CHANGE */
-#define SPELL_DISPEL_GOOD            46 /* Reserved Skill[] DO NOT CHANGE */
+/* 46 was dispel good, before it became part of smite. */
+#define OLD_SPELL_DISPEL_GOOD        46 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_GROUP_ARMOR            47 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_GROUP_HEAL             48 /* Reserved Skill[] DO NOT CHANGE */
 #define SPELL_GROUP_RECALL           49 /* Reserved Skill[] DO NOT CHANGE */
@@ -119,8 +120,11 @@
 #define SPELL_HOLY_WORD              75
 #define SPELL_MAGIC_ARMOR            76
 #define SPELL_ARCANE_ARMOR           77
+#define SPELL_POWER_WORD_PAIN        78
+#define SPELL_POWER_WORD_STUN        79
+#define SPELL_POWER_WORD_KILL        80
 /** Total Number of defined spells */
-#define NUM_SPELLS                   77
+#define NUM_SPELLS                   80
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -320,6 +324,8 @@ bool greater_guardians(struct char_data *ch);
 int shield_absorb(struct char_data *ch, int dam);
 bool is_elemental_shield(int spellnum);
 int mirror_image_count(int level);
+int power_word_kill_limit(int level);
+bool power_word_fails(struct char_data *ch, struct char_data *victim, int spellnum, int level);
 int mirror_images(struct char_data *ch);
 bool image_takes_blow(struct char_data *ch);
 int mag_manacost(struct char_data *ch, int spellnum);

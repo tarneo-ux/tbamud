@@ -4862,6 +4862,98 @@ static void test_holy_word_dazes_weaker_monsters(void)
   end_fight(ch, strong);
 }
 
+static void test_smite_spares_only_the_same_side(void)
+{
+  static const int sides[] = { -1000, 0, 1000 };
+  struct char_data *ch = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i, j, dam;
+
+  for (i = 0; i < 3; i++)
+    for (j = 0; j < 3; j++) {
+      GET_ALIGNMENT(ch) = sides[i];
+      GET_ALIGNMENT(mob) = sides[j];
+      dam = mag_damage(20, ch, mob, SPELL_SMITE, SAVING_NONE);
+      if (i == j && sides[i])
+        TEST_ASSERT_EQUAL_INT(0, dam);
+      else
+        TEST_ASSERT_TRUE(dam >= 12 && dam <= 54);
+      TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+    }
+  end_fight(ch, mob);
+
+  /* A potion works on anyone. */
+  TEST_ASSERT_TRUE(mag_damage(20, ch, ch, SPELL_SMITE, SAVING_NONE) >= 12);
+}
+
+static void test_power_word_pain_hurts_for_five_rounds(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+  int round, dam;
+
+  mag_affects(50, ch, mob, SPELL_POWER_WORD_PAIN, SAVING_NONE);
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(mob));
+  dam = mob->char_specials.pain_damage;
+  TEST_ASSERT_TRUE(dam >= 7 && dam <= 17);
+  end_fight(ch, mob);
+  for (round = 1; round <= 7; round++) {
+    perform_violence();
+    TEST_ASSERT_EQUAL_INT(dam * MIN(round, 5), hurt(mob));
+  }
+
+  /* The caster gets the experience of a kill. */
+  mag_affects(50, ch, mob, SPELL_POWER_WORD_PAIN, SAVING_NONE);
+  end_fight(ch, mob);
+  GET_HIT(mob) = 1;
+  mob->char_specials.pain_damage = 17;
+  exp_gainer = NULL;
+  perform_violence();
+  TEST_ASSERT_TRUE(DEAD(mob));
+  TEST_ASSERT_EQUAL_PTR(ch, exp_gainer);
+}
+
+static void test_power_word_stun_takes_two_rounds_and_waits_ten(void)
+{
+  struct char_data *ch = new_fighter(41);
+  struct char_data *mob = new_opponent();
+  int round;
+
+  GET_LEVEL(mob) = 10;
+  mag_affects(41, ch, mob, SPELL_POWER_WORD_STUN, SAVING_NONE);
+  for (round = 1; round <= 12; round++) {
+    TEST_ASSERT_TRUE(power_word_fails(ch, mob, SPELL_POWER_WORD_STUN, 41));
+    mag_affects(41, ch, mob, SPELL_POWER_WORD_STUN, SAVING_NONE);
+    read_debug_text(mob, NRM);
+    perform_violence();
+    stop_reading_debug_text();
+    TEST_ASSERT_EQUAL_INT(round > 2 ? 1 : 0, times_in_debug_text("[You roll "));
+  }
+  TEST_ASSERT_FALSE(power_word_fails(ch, mob, SPELL_POWER_WORD_STUN, 41));
+  mag_affects(41, ch, mob, SPELL_POWER_WORD_STUN, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(2, mob->char_specials.stunned);
+  end_fight(ch, mob);
+}
+
+static void test_power_word_kill_needs_a_weak_victim(void)
+{
+  struct char_data *ch = new_fighter(50);
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(150, power_word_kill_limit(50));
+  GET_HIT(mob) = 151;
+  TEST_ASSERT_TRUE(power_word_fails(ch, mob, SPELL_POWER_WORD_KILL, 50));
+  TEST_ASSERT_EQUAL_INT(0, mag_damage(50, ch, mob, SPELL_POWER_WORD_KILL, SAVING_NONE));
+  TEST_ASSERT_EQUAL_INT(151, GET_HIT(mob));
+
+  /* More than the usual limit of 100, and in spite of any protection. */
+  GET_HIT(mob) = 150;
+  mag_affects(50, mob, mob, SPELL_GREATER_SANCTUARY, SAVING_NONE);
+  mag_affects(50, mob, mob, SPELL_GREATER_MANA_SHIELD, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(-1, mag_damage(50, ch, mob, SPELL_POWER_WORD_KILL, SAVING_NONE));
+  TEST_ASSERT_TRUE(DEAD(mob));
+}
+
 static void test_turned_undead_flee_or_are_hurt(void)
 {
   char nobody[] = "";
@@ -5841,6 +5933,10 @@ int main(void)
   RUN_TEST(test_disintegrate_does_at_most_100);
   RUN_TEST(test_holy_word_dazes_weaker_monsters);
   RUN_TEST(test_turned_undead_flee_or_are_hurt);
+  RUN_TEST(test_smite_spares_only_the_same_side);
+  RUN_TEST(test_power_word_pain_hurts_for_five_rounds);
+  RUN_TEST(test_power_word_stun_takes_two_rounds_and_waits_ten);
+  RUN_TEST(test_power_word_kill_needs_a_weak_victim);
   RUN_TEST(test_no_second_backstab_on_the_dead);
   RUN_TEST(test_circle_does_double_damage_in_a_fight);
   RUN_TEST(test_circle_needs_a_fight_and_a_piercing_weapon);

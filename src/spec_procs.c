@@ -489,7 +489,7 @@ SPECIAL(magic_user)
     if (IS_EVIL(ch))
       cast_spell(ch, vict, NULL, SPELL_ENERGY_DRAIN);
     else if (IS_GOOD(ch))
-      cast_spell(ch, vict, NULL, SPELL_DISPEL_EVIL);
+      cast_spell(ch, vict, NULL, SPELL_SMITE);
   }
 
   if (rand_number(0, 4))

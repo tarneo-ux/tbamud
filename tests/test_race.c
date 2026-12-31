@@ -18,6 +18,9 @@
 #include "race.h"
 #include "spells.h"
 
+/* The names of spells for debug mode, from spell_parser.c. */
+struct spell_info_type spell_info[TOP_SPELL_DEFINE + 1];
+
 extern FILE *logfile;
 
 static struct char_data ch;

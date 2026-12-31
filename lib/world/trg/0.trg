@@ -1825,11 +1825,7 @@ if %self.hitp% > 0
       dg_cast 'poison' %actor%
     break
     case 16
-      if %actor.align% > 0
-        dg_cast 'dispel good' %actor%
-      else
-        dg_cast 'dispel evil' %actor%
-      end
+      dg_cast 'smite' %actor%
     break
     default
       * Senile magi "almost" kills himself.

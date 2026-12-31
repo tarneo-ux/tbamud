@@ -191,21 +191,21 @@ Your spray of colors turn into butterflies as $N frowns.
 Your frown is enough to turn $n's color spray into little butterflies.
 The air is filled with butterflies as $N frowns at $n's color spray.
 
-* dispel evil 22
+* smite 22
 M
 22
-$N is dissolved by your goodness.
-$n dissolves you, you regret having been so evil, and die...
-$n completely dissolves $N!
-$N is unaffected by your goodness!
-$n thinks that $e is really good, and tries to dispel you.
-$N laughs at $n as $e tries to dispel $M!
-$N shivers and suffers from $S evilness!
-$n makes your soul hurt and suffer!
-$n makes $N's evil spirit shiver and suffer!
-Did you really expect $M to suffer?
-$n unfruitfully tries to dispel you.
-$n is stupid...
+You smite $N, who falls dead!
+$n smites you, and you fall dead!
+$n smites $N, who falls dead!
+You try to smite $N, but nothing happens.
+$n tries to smite you, but nothing happens.
+$n tries to smite $N, but nothing happens.
+You smite $N with the power of your god!
+$n smites you with the power of $s god!
+$n smites $N with the power of $s god!
+Your god cannot touch $N.
+$n's god cannot touch you.
+$n's god cannot touch $N.
 
 * earthquake 23
 M
@@ -319,22 +319,6 @@ You shockingly realize you can't shock $N...
 These puny creatures are shocking at times...
 The atmosphere gets loaded as $n tries to shock $N!
 
-* dispel good 46
-M
-46
-$N is dissolved by your evil.
-$n dissolves you -- the price paid for leading a good life -- you die...
-$n completely dissolves $N!
-$N is unaffected by your evil!
-$n thinks that $e is really evil, and tries to dispel you.
-$N laughs at $n as $e tries to dispel $M!
-$N shivers and suffers from $S goodness!
-$n makes your soul hurt and suffer!
-$n makes $N's good spirit shiver and suffer!
-Did you really expect $M to suffer?
-$n unfruitfully tries to dispel you.
-$n is stupid...
-
 * backstab 131
 M
 131
@@ -430,6 +414,38 @@ $N stands $S ground, and $n's holy light burns $M!
 Your holy light does nothing to $N.
 $n's holy light does nothing to you.
 $n's holy light does nothing to $N.
+
+* power word pain 78
+M
+78
+#
+The pain is too much, and you die.
+$N screams in pain one last time, and dies.
+#
+pain miss victim - should never see.
+pain miss room - should never see.
+#
+Pain burns through your body!
+$N writhes in pain!
+#
+You feel no pain.
+$N feels no pain.
+
+* power word kill 80
+M
+80
+You speak a word of power, and $N drops dead!
+$n speaks a word of power, and your heart stops!
+$n speaks a word of power, and $N drops dead!
+You speak a word of power, but $N lives on.
+$n speaks a word of power, but you live on.
+$n speaks a word of power, but $N lives on.
+You speak a word of power, and $N barely lives!
+$n speaks a word of power, and you barely live!
+$n speaks a word of power, and $N barely lives!
+Your word of power does nothing to $N.
+$n's word of power does nothing to you.
+$n's word of power does nothing to $N.
 
 * counter attack 166
 M
