@@ -33,6 +33,17 @@ extern const char *item_types[];
 extern const char *wear_bits[];
 extern const char *extra_bits[];
 extern const char *apply_types[];
+/** What a bonus from items is called, and its limits. */
+struct bonus_info_type {
+  const char *name;
+  bool percent;     /**< Whether it is a percentage. */
+  int limit;        /**< The most that counts for one character. */
+  int item_limit;   /**< The most one item should have, for zcheck. */
+  int first_level;  /**< The lowest level of an item that should have it. */
+};
+extern const struct bonus_info_type bonus_info[NUM_BONUS_APPLIES];
+int apply_bonus(const struct char_data *ch, int apply);
+const char *apply_unit(int apply);
 extern const char *container_bits[];
 extern const char *drinks[];
 extern const char *drinknames[];

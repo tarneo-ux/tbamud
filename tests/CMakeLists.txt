@@ -125,6 +125,7 @@ add_mud_test(test_handler
     ${MUD_SRCDIR}/lists.c
     ${MUD_SRCDIR}/utils.c
     ${MUD_SRCDIR}/random.c
+    ${MUD_SRCDIR}/constants.c
     ${CMAKE_CURRENT_SOURCE_DIR}/test_handler.c
 )
 

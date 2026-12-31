@@ -366,7 +366,8 @@ ASPELL(spell_identify)
 	  found = TRUE;
 	}
 	sprinttype(obj->affected[i].location, apply_types, bitbuf, sizeof(bitbuf));
-	send_to_char(ch, "   Affects: %s By %d\r\n", bitbuf, obj->affected[i].modifier);
+	send_to_char(ch, "   Affects: %s By %d%s\r\n", bitbuf, obj->affected[i].modifier,
+	    apply_unit(obj->affected[i].location));
       }
     }
   } else if (victim) {		/* victim */

@@ -577,6 +577,33 @@ int spell_damage_type(int spellnum)
   return DAMAGE_NONE;
 }
 
+/* How many percent more damage a spell of ch's does, from items. The power over one
+ * kind of damage adds to the power over all spells, up to a limit for both. Breath
+ * weapons and skills are not spells. */
+#define MAX_SPELL_POWER  40
+
+int spell_power(struct char_data *ch, int spellnum)
+{
+  int power;
+
+  if (spellnum < 1 || spellnum > MAX_SPELLS)
+    return 0;
+
+  power = apply_bonus(ch, APPLY_SPELL_POWER);
+  switch (spell_damage_type(spellnum)) {
+  case DAMAGE_FIRE:      power += apply_bonus(ch, APPLY_FIRE_POWER); break;
+  case DAMAGE_COLD:      power += apply_bonus(ch, APPLY_COLD_POWER); break;
+  case DAMAGE_LIGHTNING: power += apply_bonus(ch, APPLY_LIGHTNING_POWER); break;
+  }
+  return MIN(power, MAX_SPELL_POWER);
+}
+
+/* What a healing spell of ch's gives back, with the healing power from items. */
+int add_healing_power(struct char_data *ch, int healing)
+{
+  return healing + healing * apply_bonus(ch, APPLY_HEALING_POWER) / 100;
+}
+
 /* The dice a damage spell rolls. */
 struct spell_dice {
   int rolls;  /* How many times the dice are rolled: once per magic missile. */
@@ -636,6 +663,23 @@ static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, 
     snprintf(buf + len, size - len, ", raised to %d by level %d", grown, level);
 
   return grown;
+}
+
+/* Add the spell power of ch's items to a spell's damage, and to the description of
+ * the roll in buf. */
+static int add_spell_power(struct char_data *ch, int spellnum, int dam, char *buf, size_t size)
+{
+  int power = spell_power(ch, spellnum);
+  size_t len = strlen(buf);
+
+  if (!power)
+    return dam;
+
+  dam += dam * power / 100;
+  if (len < size)
+    snprintf(buf + len, size - len, ", raised by %d%% to %d", power, dam);
+
+  return dam;
 }
 
 /* Take off the part of a spell's damage that a monster shrugs off, and add it to
@@ -797,6 +841,7 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   if (roll.rolls > 0) {
     dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
     dam = add_mage_growth(level, ch, dam, rolled, sizeof(rolled));
+    dam = add_spell_power(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
   }
 
@@ -1308,7 +1353,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
 
   case SPELL_LESSER_REGENERATION:
   case SPELL_GREATER_REGENERATION:
-    start_regeneration(ch, victim, regeneration_points(spellnum, level));
+    start_regeneration(ch, victim, add_healing_power(ch, regeneration_points(spellnum, level)));
     return;
 
   case SPELL_PROT_FROM_ELEMENTS:
@@ -1871,6 +1916,8 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
     send_to_char(victim, "A warm feeling floods your body.\r\n");
     break;
   }
+  if (ch)
+    healing = add_healing_power(ch, healing);
   old_position = GET_POS(victim);
   GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing);
   GET_MOVE(victim) = MIN(GET_MAX_MOVE(victim), GET_MOVE(victim) + move);

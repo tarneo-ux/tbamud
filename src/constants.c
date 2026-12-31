@@ -500,8 +500,58 @@ const char *apply_types[] = {
   "SAVING_FORT",
   "SAVING_REFLEX",
   "SAVING_WILL",
+  "SPELL_POWER",
+  "FIRE_POWER",
+  "COLD_POWER",
+  "LIGHTNING_POWER",
+  "HEALING_POWER",
+  "RESIST_FIRE",
+  "RESIST_COLD",
+  "RESIST_LIGHTNING",
+  "RESIST_POISON",
+  "HIT_REGEN",
+  "MANA_REGEN",
+  "TOUGHNESS",
+  "DEFENSE",
+  "CRITICAL_GUARD",
   "\n"
 };
+
+/** The bonuses that items give, from FIRST_BONUS_APPLY on.
+ * @pre Must be in the same order as the defines. */
+const struct bonus_info_type bonus_info[NUM_BONUS_APPLIES] = {
+  /* name, percent, limit, item limit, first level */
+  { "spell power",              TRUE,  20, 10, 10 },
+  { "fire power",               TRUE,  30, 15, 10 },
+  { "cold power",               TRUE,  30, 15, 10 },
+  { "lightning power",          TRUE,  30, 15, 10 },
+  { "healing power",            TRUE,  30, 15, 10 },
+  { "fire resistance",          TRUE,  50, 25, 10 },
+  { "cold resistance",          TRUE,  50, 25, 10 },
+  { "lightning resistance",     TRUE,  50, 25, 10 },
+  { "poison resistance",        TRUE,  50, 25, 10 },
+  { "hit point regeneration",   FALSE, 20, 10,  5 },
+  { "mana regeneration",        FALSE, 20, 10,  5 },
+  { "toughness",                FALSE,  5,  2, 15 },
+  { "defense",                  TRUE,  10,  5, 15 },
+  { "critical guard",           TRUE,  75, 50, 20 }
+};
+
+/** What a bonus from items comes to for ch, from nothing up to its limit.
+ * @param apply An APPLY_ location from FIRST_BONUS_APPLY on. */
+int apply_bonus(const struct char_data *ch, int apply)
+{
+  int i = apply - FIRST_BONUS_APPLY;
+
+  return MAX(0, MIN(ch->points.bonuses[i], bonus_info[i].limit));
+}
+
+/** What to write behind the number of an apply: a percent sign, or nothing. */
+const char *apply_unit(int apply)
+{
+  return apply >= FIRST_BONUS_APPLY && apply < NUM_APPLIES &&
+    bonus_info[apply - FIRST_BONUS_APPLY].percent ? "%" : "";
+}
 
 /** Describes the closure mechanism for a container.
  * @pre Must be in the same order as the defines.

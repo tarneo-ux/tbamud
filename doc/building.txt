@@ -1262,6 +1262,20 @@ the following numbers:
 22   SAVING_PETRI       Apply to Fortitude saves. The game writes 20 instead.
 23   SAVING_BREATH      Apply to Reflex saves. negative is better.
 24   SAVING_SPELL       Apply to Will saves. negative is better.
+25   SPELL_POWER        Percent more damage from spells.
+26   FIRE_POWER         Percent more damage from fire spells.
+27   COLD_POWER         Percent more damage from cold spells.
+28   LIGHTNING_POWER    Percent more damage from lightning spells.
+29   HEALING_POWER      Percent more from healing spells.
+30   RESIST_FIRE        Percent less fire damage taken.
+31   RESIST_COLD        Percent less cold damage taken.
+32   RESIST_LIGHTNING   Percent less lightning damage taken.
+33   RESIST_POISON      Percent less poison damage taken.
+34   HIT_REGEN          Hit points back each tick.
+35   MANA_REGEN         Mana back each tick.
+36   TOUGHNESS          Damage taken off every weapon hit.
+37   DEFENSE            Percent more chance to dodge, evade, block or parry.
+38   CRITICAL_GUARD     Percent of critical hits turned into normal ones.
 
 Value The number used to modify the Location. 
 

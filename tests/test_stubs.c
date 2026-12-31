@@ -677,6 +677,9 @@ __attribute__((weak)) void affect_total(struct char_data *ch)
 __attribute__((weak)) const char *skill_name(int num) { (void)num; return "a spell"; }
 
 __attribute__((weak)) const char *damage_types[] = { "none", "\n" };
+__attribute__((weak)) int apply_bonus(const struct char_data *ch, int apply)
+{ (void)ch; (void)apply; return 0; }
+__attribute__((weak)) const char *apply_unit(int apply) { (void)apply; return ""; }
 __attribute__((weak)) int spell_damage_type(int spellnum) { (void)spellnum; return 0; }
 __attribute__((weak)) int attack_damage_type(struct char_data *ch, int attacktype)
 { (void)ch; (void)attacktype; return 0; }

@@ -12,6 +12,7 @@
 #include "sysdep.h"
 #include "structs.h"
 #include "utils.h"
+#include "constants.h"
 #include "comm.h"
 #include "db.h"
 #include "handler.h"
@@ -201,6 +202,10 @@ static void aff_apply_modify(struct char_data *ch, byte loc, sbyte mod, char *ms
     break;
 
   default:
+    if (loc >= FIRST_BONUS_APPLY && loc < NUM_APPLIES) {
+      ch->points.bonuses[loc - FIRST_BONUS_APPLY] += mod;
+      break;
+    }
     log("SYSERR: Unknown apply adjust %d attempt (%s, affect_modify).", loc, __FILE__);
     break;
 

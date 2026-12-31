@@ -15,6 +15,7 @@
 #include "sysdep.h"
 #include "structs.h"
 #include "utils.h"
+#include "constants.h"
 #include "handler.h"
 #include "spells.h"
 
@@ -183,6 +184,39 @@ static void test_other_flags_on_the_same_affect_still_drop(void)
     TEST_ASSERT_FALSE(AFF_FLAGGED(&ch, AFF_DETECT_INVIS));
 }
 
+/* Bonuses from items add up, count to a limit, and go away with the item. */
+static void test_item_bonuses_add_up_to_a_limit(void)
+{
+    struct obj_data one, two;
+
+    memset(&one, 0, sizeof(one));
+    IN_ROOM(&one) = NOWHERE;
+    one.worn_on = NOWHERE;
+    one.affected[0].location = APPLY_SPELL_POWER;
+    one.affected[0].modifier = 12;
+    one.affected[1].location = APPLY_CRIT_GUARD;
+    one.affected[1].modifier = -25;
+    two = one;
+
+    equip_char(&ch, &one, WEAR_BODY);
+    TEST_ASSERT_EQUAL_INT(12, apply_bonus(&ch, APPLY_SPELL_POWER));
+    TEST_ASSERT_EQUAL_INT(0, apply_bonus(&ch, APPLY_CRIT_GUARD));
+    TEST_ASSERT_EQUAL_INT(0, apply_bonus(&ch, APPLY_FIRE_POWER));
+
+    equip_char(&ch, &two, WEAR_HEAD);
+    TEST_ASSERT_EQUAL_INT(20, apply_bonus(&ch, APPLY_SPELL_POWER));
+
+    /* What was above the limit is not lost. */
+    unequip_char(&ch, WEAR_BODY);
+    TEST_ASSERT_EQUAL_INT(12, apply_bonus(&ch, APPLY_SPELL_POWER));
+    unequip_char(&ch, WEAR_HEAD);
+    TEST_ASSERT_EQUAL_INT(0, apply_bonus(&ch, APPLY_SPELL_POWER));
+
+    TEST_ASSERT_EQUAL_STRING("%", apply_unit(APPLY_SPELL_POWER));
+    TEST_ASSERT_EQUAL_STRING("", apply_unit(APPLY_TOUGHNESS));
+    TEST_ASSERT_EQUAL_STRING("", apply_unit(APPLY_STR));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -195,6 +229,7 @@ int main(void)
     RUN_TEST(test_innate_hide_is_still_removed);
     RUN_TEST(test_player_flags_are_never_innate);
     RUN_TEST(test_other_flags_on_the_same_affect_still_drop);
+    RUN_TEST(test_item_bonuses_add_up_to_a_limit);
 
     return UNITY_END();
 }

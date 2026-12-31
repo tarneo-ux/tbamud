@@ -568,18 +568,25 @@ do                                                              \
 #define FILE_APPLY_SAVING_PETRI   22
 #define FILE_APPLY_SAVING_BREATH  23
 #define FILE_APPLY_SAVING_SPELL   24
-/** The APPLY_ location for a location read from a file. */
+/** After the stock numbers come the bonuses of bonus_info[]. */
+#define FILE_FIRST_BONUS_APPLY    25
+/** The APPLY_ location for a location read from a file. An unknown one becomes
+ * APPLY_NONE, because the location is an index into apply_types[]. */
 #define APPLY_FROM_FILE(file_loc) \
   ((file_loc) == FILE_APPLY_SAVING_PARA   ? APPLY_SAVING_FORT : \
    (file_loc) == FILE_APPLY_SAVING_PETRI  ? APPLY_SAVING_FORT : \
    (file_loc) == FILE_APPLY_SAVING_BREATH ? APPLY_SAVING_REFLEX : \
    (file_loc) == FILE_APPLY_SAVING_ROD    ? APPLY_SAVING_WILL : \
-   (file_loc) == FILE_APPLY_SAVING_SPELL  ? APPLY_SAVING_WILL : (file_loc))
+   (file_loc) == FILE_APPLY_SAVING_SPELL  ? APPLY_SAVING_WILL : \
+   (file_loc) < 0 || (file_loc) >= FILE_FIRST_BONUS_APPLY + NUM_BONUS_APPLIES ? APPLY_NONE : \
+   (file_loc) >= FILE_FIRST_BONUS_APPLY ? \
+     (file_loc) - FILE_FIRST_BONUS_APPLY + FIRST_BONUS_APPLY : (file_loc))
 /** The location to write to a file for an APPLY_ location. */
 #define APPLY_TO_FILE(loc) \
   ((loc) == APPLY_SAVING_FORT   ? FILE_APPLY_SAVING_PARA : \
    (loc) == APPLY_SAVING_REFLEX ? FILE_APPLY_SAVING_BREATH : \
-   (loc) == APPLY_SAVING_WILL   ? FILE_APPLY_SAVING_SPELL : (loc))
+   (loc) == APPLY_SAVING_WILL   ? FILE_APPLY_SAVING_SPELL : \
+   (loc) >= FIRST_BONUS_APPLY   ? (loc) - FIRST_BONUS_APPLY + FILE_FIRST_BONUS_APPLY : (loc))
 /** @} */
 /** Current hit points (health) of ch. */
 #define GET_HIT(ch)	  ((ch)->points.hit)
