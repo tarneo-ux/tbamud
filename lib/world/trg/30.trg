@@ -255,13 +255,14 @@ end
 Kind Soul Gives Newbie Equipment~
 0 g 100
 ~
-* Below level 10, each class gets a weapon and a body piece of its own.  Both are
+* Below level 10, each class gets a weapon and a piece of armor of its own.  Both are
 * newbie-only: they dissolve at level 10 (NEWBIE_LEVEL_LIMIT in utils.h).
 if %actor.is_pc% && %actor.level% < 10
   wait 2 sec
   if !%actor% || %actor.room% != %self.room% || %actor.level% > 9
     halt
   end
+  set place body
   if %actor.class% == Warrior
     set weapon 3063
     set armor 3064
@@ -271,6 +272,20 @@ if %actor.is_pc% && %actor.level% < 10
   elseif %actor.class% == Thief
     set weapon 3067
     set armor 3068
+  elseif %actor.class% == Spellblade
+    set weapon 3016
+    set armor 3017
+  elseif %actor.class% == Runeguard
+    * A shield instead of armor, because runes need one.
+    set weapon 3018
+    set armor 3019
+    set place shield
+  elseif %actor.class% == Paladin
+    set weapon 3047
+    set armor 3048
+  elseif %actor.class% == Theurge
+    set weapon 3049
+    set armor 3079
   else
     set weapon 3069
     set armor 3072
@@ -284,7 +299,7 @@ if %actor.is_pc% && %actor.level% < 10
     %send% %actor% The kind soul gives you %self.lastloaded.shortdesc%.
   end
   if !%actor.has_item(%armor%)%
-    %load% obj %armor% %actor% body
+    %load% obj %armor% %actor% %place%
     %send% %actor% The kind soul gives you %self.lastloaded.shortdesc%.
   end
   wait 1 sec
@@ -489,6 +504,28 @@ switch %random.3%
     say You will not age a day. That used to be the selling point.
   break
 done
+~
+#3028
+Crossed Paths Guildguard - 3035~
+0 q 100
+~
+* Check which door the player goes for, and which class it belongs to.
+if %direction% == north
+  set class Spellblade
+elseif %direction% == east
+  set class Runeguard
+elseif %direction% == west
+  set class Paladin
+elseif %direction% == up
+  set class Theurge
+else
+  halt
+end
+if %actor.class% != %class%
+  return 0
+  %send% %actor% The gatekeeper shakes %self.hisher% head at you, and blocks your way.
+  %echoaround% %actor% The gatekeeper shakes %self.hisher% head at %actor.name%, and blocks %actor.hisher% way.
+end
 ~
 #3099
 Test~

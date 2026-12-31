@@ -1744,9 +1744,9 @@ if %cmd.mudcommand% == look || %cmd.mudcommand% == examine
     else
       set align with a purity of goodness
     end
-    if %actor.class% == Cleric
+    if (%actor.class% == Cleric) || (%actor.class% == Paladin)
       set class healer
-    elseif %actor.class% == Warrior
+    elseif (%actor.class% == Warrior) || (%actor.class% == Spellblade) || (%actor.class% == Runeguard)
       set class fighter
     elseif %actor.class% == Thief
       set class sneaker

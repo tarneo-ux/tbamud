@@ -223,4 +223,127 @@ E
 elm tree~
    The fresh young leaves of the elm tree wave gently in the wind.
 ~
+#3118
+saber fencer~
+a fencer's saber~
+A light, curved saber is lying here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+4 500 0 15 0
+E
+saber fencer~
+   It is a practical blade.  The guard is open on one side, to leave room for
+a hand that is busy with something else.
+~
+A
+18 1
+A
+12 8
+#3119
+coat fencer~
+a fencer's coat~
+A quilted coat with short tails is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+7 400 0 15 0
+E
+coat fencer~
+   The quilting is thick over the heart and thin at the elbows.
+~
+A
+12 8
+#3120
+warhammer hammer mason~
+a mason's warhammer~
+A heavy square-headed hammer is lying here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 7
+8 500 0 15 0
+E
+warhammer hammer mason~
+   It has built more walls than it has broken, but it is learning.
+~
+A
+19 1
+A
+12 5
+#3121
+shield mason~
+a mason's shield~
+A thick wooden shield with an iron rim is leaning here.~
+~
+9 0 0 0 0 aj 0 0 0 0 0 0 0
+8 0 0 0
+10 400 0 15 0
+E
+shield mason~
+   The face has been planed flat, so that it is easy to carve.
+~
+A
+17 -8
+#3122
+longsword sword squire~
+a squire's longsword~
+A clean, plain longsword is lying here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+6 500 0 15 0
+E
+longsword sword squire~
+   Somebody has polished it every day for years, and was told to.
+~
+A
+18 1
+A
+12 5
+#3123
+breastplate breast plate squire~
+a squire's breastplate~
+A breastplate is standing here, polished to a shine.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+7 0 0 0
+22 400 0 15 0
+E
+breastplate breast plate squire~
+   You can see your face in it.  There is a dent just where your nose is.
+~
+A
+12 5
+#3124
+staff seminarian~
+a seminarian's staff~
+A staff with a book rest nailed to it is leaning here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 500 0 15 0
+E
+staff seminarian~
+   The book rest holds either a prayer book or a spellbook.  There are marks
+of an argument about which.
+~
+A
+4 1
+A
+12 20
+#3125
+robe seminarian~
+a seminarian's robe~
+A grey robe is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+3 0 0 0
+5 400 0 15 0
+E
+robe seminarian~
+   It used to be black, or it used to be white.  Nobody at the seminary could
+agree.
+~
+A
+12 13
 $~
