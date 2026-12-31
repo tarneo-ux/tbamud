@@ -1269,7 +1269,7 @@ ACMD(do_taunt)
   struct char_data *vict = NULL;
   int i;
   bool dazed;
-  ubyte slowed;
+  ubyte slowed, stunned;
 
   one_argument(argument, arg);
   if (!IS_NPC(ch) && GET_SKILL(ch, SKILL_TAUNT) && GET_POS(ch) >= POS_FIGHTING) {
@@ -1300,12 +1300,14 @@ ACMD(do_taunt)
   act("You taunt $N, who turns on you!", FALSE, ch, 0, vict, TO_CHAR);
   act("$n taunts $N, who turns on $m!", FALSE, ch, 0, vict, TO_NOTVICT);
 
-  /* It stays as dazed or slow as it was. */
+  /* It stays as dazed, stunned or slow as it was. */
   dazed = vict->char_specials.dazed;
+  stunned = vict->char_specials.stunned;
   slowed = vict->char_specials.slowed;
   stop_fighting(vict);
   set_fighting(vict, ch);
   vict->char_specials.dazed = dazed;
+  vict->char_specials.stunned = stunned;
   vict->char_specials.slowed = slowed;
   if (!FIGHTING(ch))
     set_fighting(ch, vict);

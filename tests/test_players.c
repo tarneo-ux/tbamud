@@ -766,6 +766,27 @@ static void test_old_levels_move_up_once(void)
   TEST_ASSERT_EQUAL_INT(32, player_table[2].level);
 }
 
+static void test_dispel_good_becomes_smite(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  FILE *fl;
+
+  write_player("adam", "Levl: 20\nTopL: 50\nSkil:\n22 40\n46 90\n47 70\n0 0\n", 20);
+  write_player("beth", "Levl: 20\nTopL: 50\nSkil:\n22 100\n47 70\n0 0\n", 20);
+  TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
+  fprintf(fl, "~\n");
+  fclose(fl);
+  build_player_index();
+
+  load_player("adam", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(90, GET_SKILL(&ch, SPELL_SMITE));
+  TEST_ASSERT_EQUAL_INT(0, GET_SKILL(&ch, OLD_SPELL_DISPEL_GOOD));
+  TEST_ASSERT_EQUAL_INT(70, GET_SKILL(&ch, 47));
+  load_player("beth", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(100, GET_SKILL(&ch, SPELL_SMITE));
+}
+
 int main(void)
 {
   char cwd[4096], scratch[4096];
@@ -802,6 +823,7 @@ int main(void)
   RUN_TEST(test_clean_pfiles_empties_table_when_all_removed);
   RUN_TEST(test_clean_pfiles_handles_missing_index);
   RUN_TEST(test_old_levels_move_up_once);
+  RUN_TEST(test_dispel_good_becomes_smite);
   RUN_TEST(test_old_exp_is_fitted_to_the_level_once);
   RUN_TEST(test_empty_index_closes_file_and_allows_saving_first_player);
   RUN_TEST(test_failed_fprintf_preserves_existing_index_and_retries);

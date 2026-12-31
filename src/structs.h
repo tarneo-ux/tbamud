@@ -1022,6 +1022,11 @@ struct char_special_data
   bool meditating;  /**< Rest is meditation; see IS_MEDITATING(). */
   time_t bandaged;  /**< When a bandage last healed them; 0 for never. */
   bool dazed;       /**< Loses the next round of attacks. */
+  ubyte stunned;    /**< Rounds of attacks still to lose to a power word. */
+  ubyte stun_ward;  /**< Rounds left in which that power word cannot stun again. */
+  ubyte pain_rounds; /**< Rounds of damage left from a power word. */
+  ubyte pain_damage; /**< The damage of each of those rounds. */
+  long pained_by;   /**< Script id of whoever spoke that word; 0 for no one. */
   ubyte slowed;     /**< Rounds left without extra attacks. */
   ubyte bleeding;   /**< Rounds of bleeding left from a slashing critical hit. */
   long bled_by;     /**< Id number of the player who caused the bleeding. */

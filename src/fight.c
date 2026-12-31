@@ -70,6 +70,9 @@ static int defense_used = 0;
 #define PARTIAL_DODGE (MAX_SKILLS + 1)
 #define MIRROR_IMAGE_STRUCK (MAX_SKILLS + 2)
 
+/* The hit points at which update_pos() finds someone dead. */
+#define KILLED_AT (-11)
+
 /* Whoever put the poison in the victim that is about to be hurt by it. The
  * victim damages itself, so that poison starts no fight, but the kill is theirs. */
 static struct char_data *poisoner = NULL;
@@ -244,6 +247,7 @@ void stop_fighting(struct char_data *ch)
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
   ch->char_specials.dazed = FALSE;
+  ch->char_specials.stunned = 0;
   ch->char_specials.slowed = 0;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
@@ -365,6 +369,7 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   ch->char_specials.death_in_progress = TRUE;
   ch->char_specials.bleeding = 0;
   ch->char_specials.poison_rounds = 0;
+  ch->char_specials.pain_rounds = 0;
   ch->char_specials.regen_rounds = 0;
   if (apply_death_penalty) {
     gain_exp(ch, -(GET_EXP(ch) / 2));
@@ -935,7 +940,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     dam = MIN(dam, 100 + spell_power(ch, attacktype));
   dam = MAX(dam, 0);
   shield = shield_points(victim);
-  wound = shield_absorb(victim, dam);
+  if (attacktype == SPELL_POWER_WORD_KILL && dam > 0) {
+    /* No shield or sanctuary keeps this word out. */
+    dam = MAX(1, GET_HIT(victim) - KILLED_AT);
+    wound = dam;
+  } else
+    wound = shield_absorb(victim, dam);
   last_stand = race_last_stand(victim, wound);
   if (last_stand)
     GET_HIT(victim) = 1;
@@ -1505,7 +1515,8 @@ static void counter_attack(struct char_data *victim, struct char_data *attacker)
   int num, size;
 
   if (IS_NPC(victim) || !can_answer(victim, attacker) || GET_POS(victim) < POS_FIGHTING ||
-      victim->char_specials.dazed || !defense_works(attacker, victim, SKILL_COUNTER_ATTACK, 8))
+      victim->char_specials.dazed || victim->char_specials.stunned ||
+      !defense_works(attacker, victim, SKILL_COUNTER_ATTACK, 8))
     return;
 
   damage_dice(victim, &num, &size);
@@ -1827,14 +1838,15 @@ static void bleed(void)
   }
 }
 
-/* Whoever poisoned ch, or ch if they are gone or it was nobody's doing. */
-static struct char_data *poisoner_of(struct char_data *ch)
+/* Whoever has the given script id, for lasting harm they did to ch. It is ch if
+ * they are gone or it was nobody's doing. */
+static struct char_data *harmer_of(struct char_data *ch, long id)
 {
   struct char_data *who;
 
-  if (!ch->char_specials.poisoned_by)
+  if (!id)
     return ch;
-  who = find_char(ch->char_specials.poisoned_by);
+  who = find_char(id);
   return who && !DEAD(who) && IN_ROOM(who) != NOWHERE ? who : ch;
 }
 
@@ -1853,8 +1865,23 @@ static void poison_everyone(void)
       continue;
     }
     victim->char_specials.poison_rounds--;
-    poisoner = poisoner_of(victim);
+    poisoner = harmer_of(victim, victim->char_specials.poisoned_by);
     damage(victim, victim, roll_poison_damage(victim), SPELL_POISON);
+  }
+}
+
+/* Take a round of pain from everyone a power word still hurts. */
+static void pain_everyone(void)
+{
+  struct char_data *victim, *next;
+
+  for (victim = character_list; victim; victim = next) {
+    next = victim->next;
+    if (!victim->char_specials.pain_rounds || DEAD(victim) || IN_ROOM(victim) == NOWHERE)
+      continue;
+    victim->char_specials.pain_rounds--;
+    poisoner = harmer_of(victim, victim->char_specials.pained_by);
+    damage(victim, victim, victim->char_specials.pain_damage, SPELL_POWER_WORD_PAIN);
   }
 }
 
@@ -1901,6 +1928,8 @@ static void end_tricks(void)
       send_to_char(ch, "You raise your guard again.\r\n");
       act("$n raises $s guard again.", TRUE, ch, 0, 0, TO_ROOM);
     }
+    if (ch->char_specials.stun_ward)
+      ch->char_specials.stun_ward--;
     if (ch->char_specials.blinded && --ch->char_specials.blinded == 0) {
       send_to_char(ch, "You blink the sand out of your eyes.\r\n");
       act("$n blinks the sand out of $s eyes.", TRUE, ch, 0, 0, TO_ROOM);
@@ -1920,6 +1949,7 @@ void perform_violence(void)
 
   bleed();
   poison_everyone();
+  pain_everyone();
   regenerate();
   focus_mana();
   pick_up_weapons();
@@ -1969,6 +1999,13 @@ void perform_violence(void)
       
         do_assist(tch, GET_NAME(ch), 0, 0);				  
       }
+    }
+
+    if (ch->char_specials.stunned) {
+      ch->char_specials.stunned--;
+      send_to_char(ch, "You are stunned, and can't attack!\r\n");
+      act("$n is stunned, and can't attack!", TRUE, ch, 0, 0, TO_ROOM);
+      continue;
     }
 
     if (ch->char_specials.dazed) {

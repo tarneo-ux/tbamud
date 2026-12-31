@@ -715,6 +715,10 @@ ACMD(do_cast) {
     return;
   }
 
+  /* A power word that cannot work costs nothing. */
+  if (tch && power_word_fails(ch, tch, spellnum, GET_LEVEL(ch)))
+    return;
+
   /* cast spell returns 1 on success; subtract mana & set waitstate */
   if (cast_spell(ch, tch, tobj, spellnum)) {
     WAIT_STATE(ch, PULSE_VIOLENCE);
@@ -1040,10 +1044,7 @@ void mag_assign_spells(void) {
   TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM, FALSE, MAG_MANUAL,
       "The detect poison wears off.");
 
-  spello(SPELL_DISPEL_EVIL, "dispel evil", 40, 25, 3, POS_FIGHTING,
-  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
-
-  spello(SPELL_DISPEL_GOOD, "dispel good", 40, 25, 3, POS_FIGHTING,
+  spello(SPELL_SMITE, "smite", 40, 25, 3, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
 
   spello(SPELL_EARTHQUAKE, "earthquake", 50, 35, 3, POS_FIGHTING,
@@ -1210,6 +1211,15 @@ void mag_assign_spells(void) {
 
   spello(SPELL_ARCANE_ARMOR, "arcane armor", 75, 50, 3, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_SELF_ONLY, FALSE, MAG_AFFECTS, "Your arcane armor fades away.");
+
+  spello(SPELL_POWER_WORD_PAIN, "power word pain", 60, 45, 2, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_POWER_WORD_STUN, "power word stun", 90, 75, 3, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_AFFECTS, NULL);
+
+  spello(SPELL_POWER_WORD_KILL, "power word kill", 120, 100, 10, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT, TRUE, MAG_DAMAGE, NULL);
 
   /* NON-castable spells should appear below here. */
 

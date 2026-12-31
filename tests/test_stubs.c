@@ -743,6 +743,8 @@ __attribute__((weak)) int shield_points(struct char_data *ch)
     return 0;
 }
 
+__attribute__((weak)) bool power_word_fails(struct char_data *ch, struct char_data *victim, int spellnum, int level)
+{ (void)ch; (void)victim; (void)spellnum; (void)level; return FALSE; }
 __attribute__((weak)) int mirror_images(struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) bool image_takes_blow(struct char_data *ch) { (void)ch; return FALSE; }
 

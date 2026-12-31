@@ -326,7 +326,8 @@ void test_spells_have_damage_types(void)
     TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_MAGIC_MISSILE));
     TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_COLOR_SPRAY));
     TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_EARTHQUAKE));
-    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_DISPEL_EVIL));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_NONE, spell_damage_type(SPELL_SMITE));
+    TEST_ASSERT_EQUAL_INT(DAMAGE_DEATH, spell_damage_type(SPELL_POWER_WORD_KILL));
 }
 
 void test_a_monsters_type_counts_only_without_a_weapon(void)

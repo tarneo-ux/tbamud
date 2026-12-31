@@ -68,11 +68,7 @@ switch %actor.level%
     dg_cast 'poison' %actor%
   break
   case 16
-    if %actor.align% > 0
-      dg_cast 'dispel good' %actor%
-    else
-      dg_cast 'dispel evil' %actor%
-    end
+    dg_cast 'smite' %actor%
  break
   case 17
   case 18

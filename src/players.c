@@ -1180,6 +1180,11 @@ static void load_skills(FILE *fl, struct char_data *ch)
       break;
     if (sscanf(line, "%d %d", &num, &num2) != 2)
       break;
+    /* Whoever knew dispel good knows smite. */
+    if (num == OLD_SPELL_DISPEL_GOOD) {
+      GET_SKILL(ch, SPELL_SMITE) = MAX(GET_SKILL(ch, SPELL_SMITE), num2);
+      continue;
+    }
     /* num indexes skills[MAX_SKILLS + 1] and arrives straight out of the
      * file, so it has to be inside the array before it is written to. */
     if (num > 0 && num <= MAX_SKILLS)

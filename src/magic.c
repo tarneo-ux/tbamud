@@ -40,6 +40,9 @@ int spell_save_type(int spellnum)
   case SPELL_ENERGY_DRAIN:
   case SPELL_ICE_STORM:
   case SPELL_MAGIC_MISSILE:
+  case SPELL_POWER_WORD_PAIN:
+  case SPELL_POWER_WORD_STUN:
+  case SPELL_POWER_WORD_KILL:
   case SPELL_SCORCHING_RAY:
   case SPELL_SHOCKING_GRASP:
     return SAVING_NONE;
@@ -287,6 +290,13 @@ bool weaken_poison(struct char_data *ch, int levels)
   return TRUE;
 }
 
+/* Who to thank for harm that ch does to victim over some rounds: a script id, or 0
+ * for no one. The stand-in that casts for a script is gone right after. */
+static long lasting_harm_id(struct char_data *ch, struct char_data *victim)
+{
+  return ch == victim || (IS_NPC(ch) && GET_MOB_VNUM(ch) == DG_CASTER_PROXY) ? 0 : char_script_id(ch);
+}
+
 /* Someone of the given level tries to poison victim, who can resist with a
  * Fortitude save against dc. ch is who did it, and gets the credit if it kills.
  * That is victim for poison that is nobody's doing. */
@@ -303,9 +313,7 @@ int poison_char(struct char_data *ch, struct char_data *victim, int level, int d
 
   set_poison(victim, strength, dc, poisons[strength].hours);
   victim->char_specials.poison_rounds = poisons[strength].rounds;
-  /* The stand-in that casts for a script is gone right after. */
-  victim->char_specials.poisoned_by =
-    ch == victim || (IS_NPC(ch) && GET_MOB_VNUM(ch) == DG_CASTER_PROXY) ? 0 : char_script_id(ch);
+  victim->char_specials.poisoned_by = lasting_harm_id(ch, victim);
 
   act(poisons[strength].to_vict, FALSE, victim, 0, 0, TO_CHAR);
   act(poisons[strength].to_room, TRUE, victim, 0, 0, TO_ROOM);
@@ -568,6 +576,7 @@ int spell_damage_type(int spellnum)
     return DAMAGE_POISON;
   case SPELL_ENERGY_DRAIN:
   case SPELL_HARM:
+  case SPELL_POWER_WORD_KILL:
     return DAMAGE_DEATH;
   case SPELL_SPIRIT_GUARDIANS:
   case SPELL_HOLY_WORD:
@@ -719,6 +728,26 @@ static void show_spell_damage(struct char_data *ch, struct char_data *victim, in
     skill_name(spellnum), count, rolled, attack, save_result, type);
 }
 
+/* The most hit points someone can have left for power word kill to work. */
+int power_word_kill_limit(int level)
+{
+  return 3 * level;
+}
+
+/* Tell ch if a power word can do nothing to victim right now. */
+bool power_word_fails(struct char_data *ch, struct char_data *victim, int spellnum, int level)
+{
+  if (spellnum == SPELL_POWER_WORD_KILL && GET_HIT(victim) > power_word_kill_limit(level)) {
+    act("$N is still too strong for that word.", FALSE, ch, 0, victim, TO_CHAR);
+    return TRUE;
+  }
+  if (spellnum == SPELL_POWER_WORD_STUN && victim->char_specials.stun_ward) {
+    act("$N is still braced against that word.", FALSE, ch, 0, victim, TO_CHAR);
+    return TRUE;
+  }
+  return FALSE;
+}
+
 /* Do the damage of one hit of a spell: hit number hit out of hits. */
 static int spell_damage_hit(int level, struct char_data *ch, struct char_data *victim,
 			    int spellnum, int savetype, int hit, int hits)
@@ -761,31 +790,20 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
       roll = one_roll(7, 6, 7);
     break;
     /* Mostly clerics */
-  case SPELL_DISPEL_EVIL:
-    roll = one_roll(6, 8, 6);
-    if (IS_EVIL(ch)) {
-      victim = ch;
-      roll.rolls = 0;
-      dam = GET_HIT(ch) - 1;
-      snprintf(rolled, sizeof(rolled), "all but 1 hit point = %d", dam);
-    } else if (IS_GOOD(victim)) {
-      act("The gods protect $N.", FALSE, ch, 0, victim, TO_CHAR);
+  case SPELL_SMITE:
+    /* It spares whoever serves the same side. A potion hurts anyone who drinks it. */
+    if (ch != victim && ((IS_GOOD(ch) && IS_GOOD(victim)) || (IS_EVIL(ch) && IS_EVIL(victim)))) {
+      act("You and $N serve the same side, and nothing happens.", FALSE, ch, 0, victim, TO_CHAR);
       return (0);
     }
-    break;
-  case SPELL_DISPEL_GOOD:
     roll = one_roll(6, 8, 6);
-    if (IS_GOOD(ch)) {
-      victim = ch;
-      roll.rolls = 0;
-      dam = GET_HIT(ch) - 1;
-      snprintf(rolled, sizeof(rolled), "all but 1 hit point = %d", dam);
-    } else if (IS_EVIL(victim)) {
-      act("The gods protect $N.", FALSE, ch, 0, victim, TO_CHAR);
-      return (0);
-    }
     break;
 
+  case SPELL_POWER_WORD_KILL:
+    if (power_word_fails(ch, victim, spellnum, level))
+      return (0);
+    /* damage() makes this enough, whatever protects the victim. */
+    return damage(ch, victim, MAX(1, GET_HIT(victim)), spellnum);
 
   case SPELL_CALL_LIGHTNING:
     roll = one_roll(7, 8, 7);
@@ -1070,6 +1088,42 @@ static void provoke(struct char_data *ch, struct char_data *victim)
     set_fighting(victim, ch);
 }
 
+/* Whether ch may cast a spell on victim that does harm in another way than by
+ * damage at once, which has its own checks. Tells ch if not. */
+static bool may_hinder(struct char_data *ch, struct char_data *victim)
+{
+  if (!pk_allowed(ch, victim)) {
+    send_to_char(ch, "Player killing is not permitted.\r\n");
+    return FALSE;
+  }
+  if (shopkeeper_is_protected(victim) || MOB_FLAGGED(victim, MOB_NOKILL)) {
+    send_to_char(ch, "This mob is protected.\r\n");
+    return FALSE;
+  }
+  return TRUE;
+}
+
+/* Power word pain hurts for this many rounds. */
+#define PAIN_WORD_ROUNDS 5
+/* Power word stun takes this many rounds away, and after that cannot work on the
+ * same victim for this many more. */
+#define STUN_WORD_ROUNDS 2
+#define STUN_WARD_ROUNDS 10
+
+/* The damage power word pain does each round. */
+static int pain_word_damage(int level, struct char_data *ch, struct char_data *victim)
+{
+  struct spell_dice roll = one_roll(2, 6, level / 10);
+  char rolled[256] = "";
+  int dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
+
+  dam = add_spell_power(ch, SPELL_POWER_WORD_PAIN, dam, rolled, sizeof(rolled));
+  dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
+  if (CONFIG_DEBUG_MODE >= NRM)
+    show_spell_damage(ch, victim, SPELL_POWER_WORD_PAIN, rolled, "no save", 1, 1);
+  return MAX(1, MIN(dam, 100));
+}
+
 /* How long the slow spell keeps someone from making extra attacks. */
 #define SLOW_SPELL_ROUNDS 5
 
@@ -1274,14 +1328,8 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     return;
 
   case SPELL_SLOW:
-    if (!pk_allowed(ch, victim)) {
-      send_to_char(ch, "Player killing is not permitted.\r\n");
+    if (!may_hinder(ch, victim))
       return;
-    }
-    if (shopkeeper_is_protected(victim) || MOB_FLAGGED(victim, MOB_NOKILL)) {
-      send_to_char(ch, "This mob is protected.\r\n");
-      return;
-    }
     provoke(ch, victim);
     if (mag_savingthrow(ch, victim, savetype, level)) {
       act("$N shrugs off your spell.", FALSE, ch, 0, victim, TO_CHAR);
@@ -1292,6 +1340,29 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     act("$N slows down as if wading through mud!", FALSE, ch, 0, victim, TO_CHAR);
     act("You slow down as if wading through mud!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
     act("$N slows down as if wading through mud!", FALSE, ch, 0, victim, TO_NOTVICT);
+    return;
+
+  case SPELL_POWER_WORD_PAIN:
+    if (!may_hinder(ch, victim))
+      return;
+    provoke(ch, victim);
+    victim->char_specials.pain_damage = pain_word_damage(level, ch, victim);
+    victim->char_specials.pain_rounds = PAIN_WORD_ROUNDS;
+    victim->char_specials.pained_by = lasting_harm_id(ch, victim);
+    act("You speak a word of power, and $N writhes in pain!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n speaks a word of power, and pain fills your body!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n speaks a word of power, and $N writhes in pain!", FALSE, ch, 0, victim, TO_NOTVICT);
+    return;
+
+  case SPELL_POWER_WORD_STUN:
+    if (!may_hinder(ch, victim) || power_word_fails(ch, victim, spellnum, level))
+      return;
+    provoke(ch, victim);
+    victim->char_specials.stunned = STUN_WORD_ROUNDS;
+    victim->char_specials.stun_ward = STUN_WORD_ROUNDS + STUN_WARD_ROUNDS;
+    act("You speak a word of power, and $N stands stunned!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n speaks a word of power, and you stand stunned!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
+    act("$n speaks a word of power, and $N stands stunned!", FALSE, ch, 0, victim, TO_NOTVICT);
     return;
 
   case SPELL_HASTE:

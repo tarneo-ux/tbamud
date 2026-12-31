@@ -257,10 +257,10 @@ Mob Fight - generic heal self~
 dg_cast 'heal'
 ~
 #319
-Mob Fight - generic dispel evil~
+Mob Fight - generic smite~
 0 k 10
 ~
-dg_cast 'dispel evil' %actor%
+dg_cast 'smite' %actor%
 ~
 #320
 Mob Fight - generic disarm~
@@ -303,10 +303,10 @@ Mob Fight - generic curse~
 dg_cast 'curse' %actor%
 ~
 #325
-Mob Fight - generic dispel good~
+Mob Fight - generic smite (same as 319)~
 0 k 10
 ~
-dg_cast 'dispel good' %actor%
+dg_cast 'smite' %actor%
 ~
 #326
 Mob Fight - generic burning hands~

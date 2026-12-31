@@ -2814,7 +2814,7 @@ it.
   Lightning   shocking grasp, lightning bolt, call lightning, chain lightning,
               storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
-  Death       energy drain, harm
+  Death       energy drain, harm, power word kill
   Holy        spirit guardians, holy word, turn undead
 
 A few monsters hurt with a type too, such as a burning zombie, a frost demon or
@@ -2986,37 +2986,23 @@ when done type /fi to format with indent.
 See also: TEXT-EDITOR
 
 #51
-DISPEL-EVIL
+SMITE DISPEL-EVIL DISPEL-GOOD DISPEL
 
-Usage       : cast 'dispel evil' <victim>
+Usage       : cast 'smite' <victim>
 Accumulative: -
 Duration    : Instantaneous
 Level       : Cleric level 14.
-Save        : Special
+Save        : Will for half damage.
+Damage      : 6d8 plus 6.
 
-This spell will only affect evil creatures.  An evil person of level
-equal or less than caster will suffer 100 damage points.
+Strike someone who does not serve your side.  If you are good, it hurts evil and
+neutral victims.  If you are evil, it hurts good and neutral ones.  If you are
+neutral, it hurts everyone.
 
-If the victim is higher level than caster, the spell will inflict
-(caster_level)d4 damage points, with a Will save for half damage.
+It takes the place of the old spells dispel evil and dispel good.  If you knew
+either of them, you know smite.
 
-See also: DISPEL-GOOD
-#0
-DISPEL-GOOD
-
-Usage       : cast 'dispel good' <victim>
-Accumulative: -
-Duration    : Instantaneous
-Level       : Cleric level 14.
-Save        : Special
-
-This spell will only affect good creatures.  A good person of level
-equal or less than caster will suffer 100 damage points.
-
-If the victim is higher level than caster, the spell will inflict
-(caster_level)d4 damage points, with a Will save for half damage.
-
-See also: DISPEL-EVIL
+See also: HARM, ALIGNMENT
 #0
 DISPLAYS PROMPTS HIT-PNT-DISPLAY
 
@@ -4244,9 +4230,9 @@ Level       : Cleric level 19.
 Save        : Will for half damage.
 Damage type : Death.
 
-This spell removes all but 1d4 hitpoints from the victim.  The
-maximum number of damage points is 100.  It is not possible to
-kill using this spell (but almost).
+Harm does 8d8 plus 8 damage to one victim.
+
+See also: SMITE, POWER-WORDS
 #0
 HAS_ITEM ACTOR.HAS_ITEM %ACTOR.HAS_ITEM% TRIG_HAS_ITEM 
 
@@ -4833,7 +4819,7 @@ Armor is little help against a kick, which ignores 80% of it.
 
 See also: BASH, RESCUE
 #0
-KILL HIT FIGHT ATTACK SLAY BATTLES SMITE STRIKE CHOP VIOLENCE
+KILL HIT FIGHT ATTACK SLAY BATTLES STRIKE CHOP VIOLENCE
 
 Usage: kill [target]
        hit [target]
@@ -6175,7 +6161,7 @@ Message List:
 1 ) [6  ] 1, call lightning       31) [399] 2, Unknown           
 2 ) [8  ] 1, chill touch          32) [33 ] 1, poison            
 3 ) [10 ] 1, color spray          33) [202] 1, !UNUSED!          
-4 ) [22 ] 1, dispel evil          34) [203] 1, !UNUSED!          
+4 ) [22 ] 1, smite                34) [203] 1, !UNUSED!          
 5 ) [23 ] 1, earthquake           35) [204] 1, !UNUSED!          
 6 ) [25 ] 1, energy drain         36) [205] 1, !UNUSED!          
 7 ) [26 ] 1, fireball             37) [206] 1, !UNUSED!      
@@ -9120,6 +9106,30 @@ A thin green ray eats away at one victim.
 
 See also: CHAIN-LIGHTNING, SPELLS
 #0
+POWER-WORD-PAIN POWER-WORD-STUN POWER-WORD-KILL POWER-WORDS POWERWORD
+
+Usage       : cast 'power word pain' <victim>
+              cast 'power word stun' <victim>
+              cast 'power word kill' <victim>
+Accumulative: No
+Level       : Cleric level 31 (pain), 41 (stun) and 47 (kill).
+Save        : None.  Nobody resists a word of power.
+
+Pain  Hurts the victim for 5 rounds.  Each round does 2d6 damage plus a tenth of
+      your level, rolled once when you cast it.  Casting it again starts the 5
+      rounds over.
+
+Stun  The victim loses its next 2 rounds of attacks.  After that, the word can't
+      stun the same victim for 10 rounds.
+
+Kill  Kills a victim who has no more hit points left than 3 times your level.
+      No shield or sanctuary helps.  On anyone stronger it does nothing.
+
+If stun or kill can't work on the victim yet, you are told so, and lose neither
+mana nor time.
+
+See also: HARM, HOLY-WORD, SPELLS
+#0
 HOLY-WORD HOLYWORD
 
 Usage       : cast 'holy word'
@@ -9236,13 +9246,13 @@ SAVES SAVING-THROWS SAVING_ROLLS ROLLS FORTITUDE REFLEX WILL
 one of your three saving throws.  If the total is at least the difficulty of 
 the spell, you resist it.  A roll of 1 always fails, and a roll of 20 always 
 saves.  Damage spells still do half damage to someone who saves.  Nothing can
-resist energy drain, magic missile or shocking grasp.
+resist energy drain, magic missile, shocking grasp or the power words.
 
    Fortitude   Constitution   Blindness, chill touch and poison
    Reflex      Dexterity      Burning hands, call lightning, earthquake, 
                               fireball and lightning bolt
-   Will        Wisdom         Charm person, color spray, curse, dispel evil,
-                              dispel good, harm, sleep and summon
+   Will        Wisdom         Charm person, color spray, curse, harm, sleep,
+                              smite and summon
 
    Your saves are shown in your score.  They grow with your level, fastest for
 the ones your class is good at: Fortitude for warriors, Reflex for thieves, 
@@ -10212,7 +10222,7 @@ SPELLS
 13) create water         14) cure blind           15) cure critic          
 16) cure light           17) curse                18) detect alignment     
 19) detect invisibility  20) detect magic         21) detect poison        
-22) dispel evil          23) earthquake           24) enchant weapon       
+22) smite                23) earthquake           24) enchant weapon       
 25) energy drain         26) fireball             27) harm                 
 28) heal                 29) invisibility         30) lightning bolt       
 31) locate object        32) magic missile        33) poison               
@@ -10220,7 +10230,7 @@ SPELLS
 37) shocking grasp       38) sleep                39) strength             
 40) summon               41) !UNUSED!             42) word of recall       
 43) remove poison        44) sense life           45) animate dead         
-46) dispel good          47) group armor          48) group heal           
+46) !UNUSED!             47) group armor          48) group heal           
 49) group recall         50) infravision          51) waterwalk            
 52) identify             53) fly                  54) darkness             
 55) scorching ray        56) ice storm            57) flame strike         
@@ -10231,7 +10241,8 @@ SPELLS
 70) protection from elements
 71) mirror image         72) slow                 73) haste                
 74) disintegrate         75) holy word            76) magic armor          
-77) arcane armor         
+77) arcane armor         78) power word pain      79) power word stun      
+80) power word kill      
 
 #51
 SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
@@ -10260,25 +10271,25 @@ SPELLS MAGICS SPELLBOOKS TOMBS SPELL-LEVELS SPELLS-STOCK SPELLLIST
 | Curse               14   |   Word of Recall      12   |
 | Poison              14   |   Darkness            12   |
 | Fireball            15   |   Waterwalk           13   |
-| Charm Person        16   |   Dispel Evil         14   |
-| Magic Armor         17   |   Dispel Good         14   |
-| Mirror Image        18   |   Sanctuary           15   |
-| Ice Storm           19   |   Call Lightning      15   |
-| Identify            20   |   Heal                16   |
-| Mana Shield         20   |   Sense Life          18   |
-| Teleport            21   |   Lesser Regen.       18   |
-| Fly                 22   |   Harm                19   |
-| Fire Shield         23   |   Group Recall        20   |
-| Chain Lightning     24   |   Flame Strike        21   |
-| Enchant Weapon      26   |   Group Heal          22   |
-| Slow                26   |   Spirit Guardians    24   |
-| Ice Shield          27   |   Prot. from Elements 25   |
-| Clone               30   |   Remove Curse        26   |
+| Charm Person        16   |   Smite               14   |
+| Magic Armor         17   |   Sanctuary           15   |
+| Mirror Image        18   |   Call Lightning      15   |
+| Ice Storm           19   |   Heal                16   |
+| Identify            20   |   Sense Life          18   |
+| Mana Shield         20   |   Lesser Regen.       18   |
+| Teleport            21   |   Harm                19   |
+| Fly                 22   |   Group Recall        20   |
+| Fire Shield         23   |   Flame Strike        21   |
+| Chain Lightning     24   |   Group Heal          22   |
+| Enchant Weapon      26   |   Spirit Guardians    24   |
+| Slow                26   |   Prot. from Elements 25   |
+| Ice Shield          27   |   Remove Curse        26   |
+| Clone               30   |   Power Word Pain     31   |
 | Storm Shield        32   |   Greater Sanctuary   35   |
 | Arcane Armor        33   |   Greater Regen.      38   |
-| Haste               34   |   Holy Word           44   |
-| Greater Mana Shield 35   |                            |
-| Disintegrate        42   |                            |
+| Haste               34   |   Power Word Stun     41   |
+| Greater Mana Shield 35   |   Holy Word           44   |
+| Disintegrate        42   |   Power Word Kill     47   |
 ----------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS
