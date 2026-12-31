@@ -236,6 +236,38 @@ void test_level_exp_from_level_8(void)
 }
 
 /* =========================================================
+ * The hybrid classes
+ * ========================================================= */
+
+void test_parse_class_hybrids(void)
+{
+    TEST_ASSERT_EQUAL_INT(CLASS_SPELLBLADE, parse_class('s'));
+    TEST_ASSERT_EQUAL_INT(CLASS_RUNEGUARD, parse_class('r'));
+    TEST_ASSERT_EQUAL_INT(CLASS_PALADIN, parse_class('p'));
+    TEST_ASSERT_EQUAL_INT(CLASS_THEURGE, parse_class('h'));
+}
+
+/* Items made before there were hybrids name only the four first classes, so each
+ * hybrid can use what either of its parents can, and its own flag keeps it out. */
+void test_hybrids_have_their_own_item_flags(void)
+{
+    struct char_data ch;
+    struct player_special_data player;
+    struct obj_data obj;
+
+    memset(&ch, 0, sizeof(ch));
+    memset(&player, 0, sizeof(player));
+    memset(&obj, 0, sizeof(obj));
+    ch.player_specials = &player;
+    GET_CLASS(&ch) = CLASS_SPELLBLADE;
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_SPELLBLADE);
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_PALADIN;
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+}
+
+/* =========================================================
  * main
  * ========================================================= */
 
@@ -283,5 +315,7 @@ int main(void)
     RUN_TEST(test_level_exp_immortal_level);
     RUN_TEST(test_level_exp_from_level_8);
 
+    RUN_TEST(test_parse_class_hybrids);
+    RUN_TEST(test_hybrids_have_their_own_item_flags);
     return UNITY_END();
 }

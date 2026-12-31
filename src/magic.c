@@ -21,6 +21,7 @@
 #include "dg_scripts.h"
 #include "class.h"
 #include "race.h"
+#include "hybrid.h"
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
@@ -30,6 +31,7 @@
 /* local file scope function prototypes */
 static int mag_materials(struct char_data *ch, IDXTYPE item0, IDXTYPE item1, IDXTYPE item2, int extract, int verbose);
 static void perform_mag_groups(int level, struct char_data *ch, struct char_data *tch, int spellnum, int savetype);
+static bool may_hinder(struct char_data *ch, struct char_data *victim);
 
 
 /* The saving throw that resists a spell, as in 3.5 where the spell allows one
@@ -72,7 +74,7 @@ int spell_save_type(int spellnum)
  * or poor at a save, so half its level counts for all three. */
 int save_bonus(struct char_data *ch, int type)
 {
-  int bonus = GET_SAVE(ch, type) + race_save_bonus(ch, type);
+  int bonus = GET_SAVE(ch, type) + race_save_bonus(ch, type) + aura_save_bonus(ch);
 
   if (IS_NPC(ch))
     bonus += GET_LEVEL(ch) / 2;
@@ -90,16 +92,19 @@ int save_bonus(struct char_data *ch, int type)
 }
 
 /* The number a saving throw has to reach against a spell ch casts at the given
- * level. Magic users cast with Intelligence and clerics with Wisdom. Anyone
+ * level. Magic users, spellblades and runeguards cast with Intelligence, clerics and
+ * paladins with Wisdom, and theurges with the one that goes with the spell. Anyone
  * else, such as a monster or a warrior with a wand, uses the better one. */
 int spell_save_dc(struct char_data *ch, int level)
 {
   int ability = MAX(GET_INT(ch), GET_WIS(ch));
 
-  if (IS_MAGIC_USER(ch))
+  if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch))
     ability = GET_INT(ch);
-  else if (IS_CLERIC(ch))
+  else if (IS_CLERIC(ch) || IS_PALADIN(ch))
     ability = GET_WIS(ch);
+  else if (IS_THEURGE(ch))
+    ability = ch->char_specials.casting_divine ? GET_WIS(ch) : GET_INT(ch);
 
   return 10 + level / 2 + ABILITY_MOD(ability);
 }
@@ -652,8 +657,8 @@ static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t si
   return total;
 }
 
-/* Magic users learn almost no stronger damage spell after level 30, so above it
- * their damage spells grow by this many tenths of a percent for each level. */
+/* Magic users and theurges learn almost no stronger damage spell after level 30, so
+ * above it their damage spells grow by this many tenths of a percent for each level. */
 #define MAGE_GROWTH_LEVEL  30
 #define MAGE_GROWTH_RATE   35
 
@@ -664,7 +669,7 @@ static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, 
   int grown;
   size_t len = strlen(buf);
 
-  if (IS_NPC(ch) || !IS_MAGIC_USER(ch) || level <= MAGE_GROWTH_LEVEL)
+  if ((!IS_MAGIC_USER(ch) && !IS_THEURGE(ch)) || level <= MAGE_GROWTH_LEVEL)
     return dam;
 
   grown = dam + dam * (level - MAGE_GROWTH_LEVEL) * MAGE_GROWTH_RATE / 1000;
@@ -672,6 +677,18 @@ static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, 
     snprintf(buf + len, size - len, ", raised to %d by level %d", grown, level);
 
   return grown;
+}
+
+/* Add what confluence gives a theurge's spell to its damage, and to the description of
+ * the roll in buf. */
+static int add_confluence(struct char_data *ch, int spellnum, int dam, char *buf, size_t size)
+{
+  int raised = confluence_damage(ch, spellnum, dam);
+  size_t len = strlen(buf);
+
+  if (raised != dam && len < size)
+    snprintf(buf + len, size - len, ", raised to %d by confluence", raised);
+  return raised;
 }
 
 /* Add the spell power of ch's items to a spell's damage, and to the description of
@@ -753,6 +770,7 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
 			    int spellnum, int savetype, int hit, int hits)
 {
   int dam = 0, dealt, hit_before;
+  bool saved = FALSE;
   struct spell_dice roll = { 0, 0, 0, 0 };
   char rolled[256] = "", save_result[64] = "no save";
 
@@ -821,6 +839,19 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     roll = one_roll(20, 6, 0);
     break;
 
+  case SPELL_UNRAVEL:
+    /* It also ends a sanctuary, below. */
+    roll = one_roll(IS_NPC(victim) && MOB_FLAGGED(victim, MOB_UNDEAD) ? 15 : 10, 8, 0);
+    break;
+
+  case SPELL_MANABURN:
+    if (hybrid_spell_fails(ch, victim, spellnum) || (ch != victim && !may_hinder(ch, victim)))
+      return (0);
+    /* The mana burns whether victim resists or not. */
+    dam = burn_mana(ch, victim, level);
+    snprintf(rolled, sizeof(rolled), "%d mana burned", dam);
+    break;
+
     /* Multitarget spells: the damage of one hit */
   case SPELL_SCORCHING_RAY:
     roll = one_roll(2, 6, 1);
@@ -856,16 +887,18 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   if (HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) && !spell_attack_hits(ch, victim, spellnum))
     return damage(ch, victim, 0, spellnum);
 
-  if (roll.rolls > 0) {
+  if (roll.rolls > 0)
     dam = roll_spell_damage(&roll, rolled, sizeof(rolled));
+  if (dam > 0) {
     dam = add_mage_growth(level, ch, dam, rolled, sizeof(rolled));
+    dam = add_confluence(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = add_spell_power(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
   }
 
   /* divide damage by two if victim makes his saving throw */
   if (savetype != SAVING_NONE) {
-    if (mag_savingthrow(ch, victim, savetype, level)) {
+    if ((saved = mag_savingthrow(ch, victim, savetype, level))) {
       dam /= 2;
       snprintf(save_result, sizeof(save_result), "save halves it to %d", dam);
     } else
@@ -878,6 +911,9 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   /* and finally, inflict the damage */
   hit_before = GET_HIT(victim);
   dealt = damage_with_count(ch, victim, dam, spellnum, MAX(1, roll.rolls));
+
+  if (spellnum == SPELL_UNRAVEL && !saved && dealt > 0 && !DEAD(victim))
+    end_sanctuary(ch, victim);
 
   /* Energy drain gives the caster half of what it took, which is never more than
    * the hit points the victim had left. A killing blow answers -1. */
@@ -946,7 +982,10 @@ static const struct {
   { SPELL_ICE_SHIELD,          20, 10, 75,
     "Jagged ice forms around you.", "Jagged ice forms around $n." },
   { SPELL_STORM_SHIELD,        25, 10, 75,
-    "A crackling storm whirls up around you.", "A crackling storm whirls up around $n." }
+    "A crackling storm whirls up around you.", "A crackling storm whirls up around $n." },
+  /* warding_percent() has the percentage of this one. */
+  { SPELL_RUNE_WARDING,        10, 10, 0,
+    "You carve a rune of warding, and it hums.", "The rune on $n's shield hums." }
 };
 #define NUM_SHIELDS  ((int) (sizeof(shields) / sizeof(shields[0])))
 #define SHIELD_HOURS 8
@@ -987,7 +1026,8 @@ int shield_strength(int spellnum, int level)
 {
   int i = find_shield(spellnum);
 
-  return i < 0 ? 0 : (shields[i].base_points + level) * shields[i].percent / 100;
+  return i < 0 ? 0 : (shields[i].base_points + level) *
+    (spellnum == SPELL_RUNE_WARDING ? warding_percent(level) : shields[i].percent) / 100;
 }
 
 /* The shield on ch, or NULL. Its modifier is the temporary hit points left, or
@@ -1002,11 +1042,17 @@ struct affected_type *shield_affect(struct char_data *ch)
   return NULL;
 }
 
+/* A rune of warding does nothing while there is no shield to hold it. */
+static bool rune_is_down(struct char_data *ch, struct affected_type *af)
+{
+  return af->spell == SPELL_RUNE_WARDING && !GET_EQ(ch, WEAR_SHIELD);
+}
+
 int shield_points(struct char_data *ch)
 {
   struct affected_type *af = shield_affect(ch);
 
-  return af && af->spell != SPELL_MIRROR_IMAGE ? af->modifier : 0;
+  return af && af->spell != SPELL_MIRROR_IMAGE && !rune_is_down(ch, af) ? af->modifier : 0;
 }
 
 /* How many copies of the caster mirror image makes. */
@@ -1046,7 +1092,7 @@ int shield_absorb(struct char_data *ch, int dam)
   struct affected_type *af = shield_affect(ch);
   int absorbed;
 
-  if (!af || dam <= 0 || af->spell == SPELL_MIRROR_IMAGE)
+  if (!af || dam <= 0 || af->spell == SPELL_MIRROR_IMAGE || rune_is_down(ch, af))
     return dam;
 
   absorbed = MIN(dam, af->modifier);
@@ -1056,13 +1102,16 @@ int shield_absorb(struct char_data *ch, int dam)
   return dam - absorbed;
 }
 
-/* Put a shield or mirror images on ch, in place of any others. */
+/* Put a shield or mirror images on ch, in place of any others. Runes count as a
+ * shield, but go together with each other. */
 static void replace_shield(struct char_data *ch, int spellnum, int modifier)
 {
   struct affected_type af, *old;
 
   while ((old = shield_affect(ch)))
     affect_remove(ch, old);
+  if (!is_rune(spellnum))
+    remove_runes(ch);
 
   new_affect(&af);
   af.spell = spellnum;
@@ -1511,6 +1560,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
   case SPELL_FIRE_SHIELD:
   case SPELL_ICE_SHIELD:
   case SPELL_STORM_SHIELD:
+  case SPELL_RUNE_WARDING:
     /* A scroll can be pointed at someone else. */
     if (victim != ch)
       send_to_char(ch, "That spell can only protect the one who casts it.\r\n");

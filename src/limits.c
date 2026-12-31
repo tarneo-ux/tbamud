@@ -70,6 +70,9 @@ int mana_gain(struct char_data *ch)
   int gain;
 
   if (IS_NPC(ch)) {
+    /* Mana that was burned away stays away until the fight is over. */
+    if (FIGHTING(ch))
+      return 0;
     /* Neat and fast */
     gain = GET_LEVEL(ch);
   } else {
@@ -94,8 +97,10 @@ int mana_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
       gain *= 2;
+    else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch))
+      gain += gain / 2;
 
     gain += GET_MAX_MANA(ch) * PERCENT_GAIN / 100;
 
@@ -151,7 +156,7 @@ int hit_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch))
+    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
       gain /= 2;	/* Ouch. */
 
     gain += GET_MAX_HIT(ch) * PERCENT_GAIN / 100;

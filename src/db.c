@@ -2739,6 +2739,8 @@ struct char_data *read_mobile(mob_vnum nr, int type) /* and mob_rnum */
     mob->points.max_hit = rand_number(mob->points.hit, mob->points.mana);
 
   mob->points.hit = mob->points.max_hit;
+  /* The file has no mana for monsters: its field is the size of the hit dice. */
+  mob->points.max_mana = MAX(10, MOB_MANA_PER_LEVEL * GET_LEVEL(mob));
   mob->points.mana = mob->points.max_mana;
   mob->points.move = mob->points.max_move;
 

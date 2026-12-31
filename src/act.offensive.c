@@ -991,7 +991,7 @@ ACMD(do_treat)
 
 /* Whom ch is fighting here: the one named in the argument, or else the one ch
  * attacks. Tells ch if there is nobody, and returns NULL. */
-static struct char_data *find_opponent(struct char_data *ch, char *argument, const char *what)
+struct char_data *find_opponent(struct char_data *ch, char *argument, const char *what)
 {
   char arg[MAX_INPUT_LENGTH];
   struct char_data *vict;
@@ -1261,6 +1261,19 @@ static bool can_be_taunted(struct char_data *ch, struct char_data *vict)
     (!IS_NPC(FIGHTING(vict)) || is_player_pet(FIGHTING(vict)));
 }
 
+/* Make vict attack ch. It stays as dazed, stunned or slow as it was. */
+void draw_attack(struct char_data *vict, struct char_data *ch)
+{
+  bool dazed = vict->char_specials.dazed;
+  ubyte stunned = vict->char_specials.stunned, slowed = vict->char_specials.slowed;
+
+  stop_fighting(vict);
+  set_fighting(vict, ch);
+  vict->char_specials.dazed = dazed;
+  vict->char_specials.stunned = stunned;
+  vict->char_specials.slowed = slowed;
+}
+
 /* Make a monster attack ch instead of a friend. Taunt is also a social, which is
  * what everyone else gets, and a warrior with no such monster to taunt. */
 ACMD(do_taunt)
@@ -1268,8 +1281,6 @@ ACMD(do_taunt)
   char arg[MAX_INPUT_LENGTH];
   struct char_data *vict = NULL;
   int i;
-  bool dazed;
-  ubyte slowed, stunned;
 
   one_argument(argument, arg);
   if (!IS_NPC(ch) && GET_SKILL(ch, SKILL_TAUNT) && GET_POS(ch) >= POS_FIGHTING) {
@@ -1300,15 +1311,7 @@ ACMD(do_taunt)
   act("You taunt $N, who turns on you!", FALSE, ch, 0, vict, TO_CHAR);
   act("$n taunts $N, who turns on $m!", FALSE, ch, 0, vict, TO_NOTVICT);
 
-  /* It stays as dazed, stunned or slow as it was. */
-  dazed = vict->char_specials.dazed;
-  stunned = vict->char_specials.stunned;
-  slowed = vict->char_specials.slowed;
-  stop_fighting(vict);
-  set_fighting(vict, ch);
-  vict->char_specials.dazed = dazed;
-  vict->char_specials.stunned = stunned;
-  vict->char_specials.slowed = slowed;
+  draw_attack(vict, ch);
   if (!FIGHTING(ch))
     set_fighting(ch, vict);
 }

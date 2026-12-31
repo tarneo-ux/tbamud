@@ -25,6 +25,7 @@
 #include "spec_procs.h"
 #include "class.h"
 #include "race.h"
+#include "hybrid.h"
 #include "fight.h"
 #include "modify.h"
 
@@ -166,6 +167,8 @@ void list_skills(struct char_data *ch)
     if (len < sizeof(buf2))
       len = list_known(ch, TRUE, buf2, len, sizeof(buf2));
   }
+
+  len = list_class_powers(ch, buf2, len, sizeof(buf2));
 
   for (i = 0; (spell = race_spell(ch, i)) != 0 && len < sizeof(buf2); i++) {
     if (i == 0)

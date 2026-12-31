@@ -1118,3 +1118,82 @@ $N stands unharmed in your lightning.
 $n's lightning washes over you without effect.
 $N stands unharmed in $n's lightning.
 
+* rune of spite 85
+M
+85
+The rune on your shield flares, and $N falls dead!
+The rune on $n's shield flares, and you fall dead!
+The rune on $n's shield flares, and $N falls dead!
+The rune on your shield flares at $N without effect.
+The rune on $n's shield flares at you without effect.
+The rune on $n's shield flares at $N without effect.
+The rune on your shield bites back at $N!
+The rune on $n's shield bites back at you!
+The rune on $n's shield bites back at $N!
+The rune on your shield does nothing to $N.
+The rune on $n's shield does nothing to you.
+The rune on $n's shield does nothing to $N.
+
+* unravel 89
+M
+89
+You unravel $N, and nothing is left to hold $M together!
+$n unravels you, and nothing is left to hold you together!
+$n unravels $N, and nothing is left to hold $M together!
+You pull at the threads of $N, but they hold.
+$n pulls at the threads that hold you together, but they stay whole.
+$n pulls at the threads of $N, but they hold.
+You unravel $N, thread by thread!
+$n unravels you, thread by thread!
+$n unravels $N, thread by thread!
+You find no thread to pull on $N.
+$n finds no thread to pull on you.
+$n finds no thread to pull on $N.
+
+* manaburn 90
+M
+90
+You set $N's mana on fire, and it burns $M to ash!
+$n sets your mana on fire, and it burns you to ash!
+$n sets $N's mana on fire, and it burns $M to ash!
+You reach for $N's mana, but it won't catch fire.
+$n reaches for your mana, but it won't catch fire.
+$n reaches for $N's mana, but it won't catch fire.
+$N's mana goes up in flames, and $E burns with it!
+$n sets your mana on fire, and you burn with it!
+$N's mana goes up in flames, and $E burns with it!
+$N's mana is beyond your reach.
+$n reaches for your mana in vain.
+$n reaches for $N's mana in vain.
+
+* discharge 175
+M
+175
+You discharge your weapon into $N, and $E falls dead!
+$n discharges $s weapon into you, and everything goes dark!
+$n discharges $s weapon into $N, and $E falls dead!
+You swing to discharge your weapon, but $N slips away.
+$n swings a glowing weapon at you, but you slip away.
+$n swings a glowing weapon at $N, but $E slips away.
+You discharge your weapon into $N in one blinding strike!
+$n discharges $s weapon into you in one blinding strike!
+$n discharges $s weapon into $N in one blinding strike!
+Your weapon's magic washes over $N without effect.
+The magic of $n's weapon washes over you without effect.
+The magic of $n's weapon washes over $N without effect.
+
+* shatter 176
+M
+176
+A shard of your rune strikes $N dead!
+A shard of $n's rune strikes you dead!
+A shard of $n's rune strikes $N dead!
+A shard of your rune flies past $N.
+A shard of $n's rune flies past you.
+A shard of $n's rune flies past $N.
+A shard of your rune tears into $N!
+A shard of $n's rune tears into you!
+A shard of $n's rune tears into $N!
+A shard of your rune breaks on $N without effect.
+A shard of $n's rune breaks on you without effect.
+A shard of $n's rune breaks on $N without effect.

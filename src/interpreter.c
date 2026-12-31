@@ -28,6 +28,7 @@
 #include "ban.h"
 #include "class.h"
 #include "race.h"
+#include "hybrid.h"
 #include "graph.h"
 #include "hedit.h"
 #include "house.h"
@@ -85,6 +86,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "advance"  , "adv"     , POS_DEAD    , do_advance  , LVL_GRGOD, 0 },
   { "aedit"    , "aed"     , POS_DEAD    , do_oasis_aedit, LVL_GOD, 0 },
   { "alias"    , "ali"     , POS_DEAD    , do_alias    , 0, 0 },
+  { "aegis"    , "aeg"    , POS_FIGHTING, do_aegis    , 1, 0 },
   { "afk"      , "afk"     , POS_DEAD    , do_gen_tog  , 0, SCMD_AFK },
   { "areas"    , "are"     , POS_DEAD    , do_areas    , 0, 0 },
   { "assist"   , "as"      , POS_FIGHTING, do_assist   , 1, 0 },
@@ -135,6 +137,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "diagnose" , "diag"    , POS_RESTING , do_diagnose , 0, 0 },
   { "dig"      , "dig"     , POS_DEAD    , do_dig      , LVL_BUILDER, 0 },
   { "disarm"   , "disa"    , POS_FIGHTING, do_disarm   , 1, 0 },
+  { "discharge", "disc"   , POS_FIGHTING, do_discharge, 1, 0 },
   { "display"  , "disp"    , POS_DEAD    , do_display  , 0, 0 },
   { "donate"   , "don"     , POS_RESTING , do_drop     , 0, SCMD_DONATE },
   { "drink"    , "dri"     , POS_RESTING , do_drink    , 0, SCMD_DRINK },
@@ -190,6 +193,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "inventory", "i"       , POS_DEAD    , do_inventory, 0, 0 },
   { "identify" , "id"      , POS_STANDING, do_not_here , 1, 0 },
   { "idea"     , "ide"      , POS_DEAD    , do_ibt      , 0, SCMD_IDEA },
+  { "imbue"    , "imb"    , POS_FIGHTING, do_imbue    , 1, 0 },
   { "imotd"    , "imo"     , POS_DEAD    , do_gen_ps   , LVL_IMMORT, SCMD_IMOTD },
   { "immlist"  , "imm"     , POS_DEAD    , do_gen_ps   , 0, SCMD_IMMLIST },
   { "improve"  , "impr"    , POS_RESTING , do_improve  , 1, 0 },
@@ -203,6 +207,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "look"     , "l"       , POS_RESTING , do_look     , 0, SCMD_LOOK },
   { "last"     , "last"    , POS_DEAD    , do_last     , LVL_GOD, 0 },
+  { "lay"      , "lay"    , POS_FIGHTING, do_lay      , 1, 0 },
   { "leave"    , "lea"     , POS_STANDING, do_leave    , 0, 0 },
   { "learn"    , "lear"    , POS_RESTING , do_practice , 1, 0 },
   { "levels"   , "lev"     , POS_DEAD    , do_levels   , 0, 0 },
@@ -294,6 +299,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "scribe"   , "scr"     , POS_STANDING, do_scribe   , 1, 0 },
   { "sit"      , "si"      , POS_RESTING , do_sit      , 0, 0 },
   { "'"        , "'"       , POS_RESTING , do_say      , 0, 0 },
+  { "rune"     , "run"    , POS_FIGHTING, do_rune     , 1, 0 },
   { "save"     , "sav"     , POS_SLEEPING, do_save     , 0, 0 },
   { "saveall"  , "saveall" , POS_DEAD    , do_saveall  , LVL_BUILDER, 0},
   { "secondwind", "sec"    , POS_FIGHTING, do_second_wind, 1, 0 },
@@ -302,6 +308,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "send"     , "send"    , POS_SLEEPING, do_send     , LVL_GOD, 0 },
   { "set"      , "set"     , POS_DEAD    , do_set      , LVL_IMMORT, 0 },
   { "sharpen"  , "sha"     , POS_RESTING , do_sharpen  , 1, 0 },
+  { "shatter"  , "shat"   , POS_FIGHTING, do_shatter  , 1, 0 },
   { "shout"    , "sho"     , POS_RESTING , do_gen_comm , 0, SCMD_SHOUT },
   { "show"     , "show"    , POS_DEAD    , do_show     , LVL_IMMORT, 0 },
   { "shutdow"  , "shutdow" , POS_DEAD    , do_shutdown , LVL_IMPL, 0 },
@@ -317,6 +324,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "stand"    , "st"      , POS_RESTING , do_stand    , 0, 0 },
   { "stat"     , "stat"    , POS_DEAD    , do_stat     , LVL_IMMORT, 0 },
   { "steal"    , "ste"     , POS_STANDING, do_steal    , 1, 0 },
+  { "strike"   , "str"    , POS_FIGHTING, do_strike   , 1, 0 },
   { "study"    , "stu"     , POS_RESTING , do_study    , 1, 0 },
   { "switch"   , "switch"  , POS_DEAD    , do_switch   , LVL_GOD, 0 },
 
@@ -336,6 +344,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "trick"    , "tri"     , POS_FIGHTING, do_trick    , 1, 0 },
   { "trigedit" , "trigedit", POS_DEAD    , do_oasis_trigedit, LVL_BUILDER, 0 },
   { "turn"     , "tur"     , POS_FIGHTING, do_turn     , 1, 0 },
+  { "twincast" , "twin"   , POS_FIGHTING, do_twincast , 1, 0 },
   { "typo"     , "typo"    , POS_DEAD    , do_ibt      , 0, SCMD_TYPO },
   { "tlist"    , "tlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_TLIST },
   { "tcopy"    , "tcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_TRIGEDIT },

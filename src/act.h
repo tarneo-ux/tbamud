@@ -174,6 +174,8 @@ extern const char *cmd_door[];
 /*****************************************************************************
  * Begin Functions and defines for act.offensive.c
  ****************************************************************************/
+struct char_data *find_opponent(struct char_data *ch, char *argument, const char *what);
+void draw_attack(struct char_data *vict, struct char_data *ch);
 /* Functions with subcommands */
 /* do_hit */
 ACMD(do_hit);
