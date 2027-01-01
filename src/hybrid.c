@@ -181,43 +181,26 @@ static const char *element_names[] = { "fire", "ice", "lightning" };
 /* The lines that SCORE adds for a hybrid. */
 void show_hybrid_score(struct char_data *ch)
 {
-  static const char *rune_names[] = { "warding", "spite", "haven", "sealing" };
-  int i, wait, runes = active_runes(ch);
-  bool found = FALSE;
+  char buf[MAX_INPUT_LENGTH] = "", name[32];
+  int i;
 
   if (ch->char_specials.imbued_hits) {
-    send_to_char(ch, "Your weapon holds %d hit%s of", ch->char_specials.imbued_hits,
-      ch->char_specials.imbued_hits == 1 ? "" : "s");
     for (i = 0; i < NUM_ELEMENTS; i++)
-      if (ch->char_specials.imbued & (1 << i)) {
-        send_to_char(ch, "%s %s", found ? " and" : "", element_names[i]);
-        found = TRUE;
-      }
-    send_to_char(ch, ".\r\n");
+      if (ch->char_specials.imbued & (1 << i))
+        snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "%s%s", *buf ? " and " : "", element_names[i]);
+    score_line(ch, "Weapon", "Holds %d hit%s of %s", ch->char_specials.imbued_hits,
+      ch->char_specials.imbued_hits == 1 ? "" : "s", buf);
   }
   if (ch->char_specials.holy_strike)
-    send_to_char(ch, "Your next blow will be a holy strike.\r\n");
-  if (runes) {
-    send_to_char(ch, "Your runes are");
-    for (found = FALSE, i = 0; i < 4; i++)
-      if (runes & (1 << i)) {
-        send_to_char(ch, "%s %s", found ? "," : "", rune_names[i]);
-        found = TRUE;
-      }
-    send_to_char(ch, ".\r\n");
-  }
+    score_line(ch, "Holy strike", "Comes with your next blow");
   if (ch->char_specials.twincast)
-    send_to_char(ch, "You are ready to twincast.\r\n");
+    score_line(ch, "Twin spells", "You are ready to cast two spells at once");
 
-  for (i = 0; i < NUM_TIMED_POWERS; i++) {
-    if (!has_power(ch, timed_powers[i].power))
-      continue;
-    if ((wait = timed_power_wait(ch, i)) > 0)
-      send_to_char(ch, "Your power of %s will be ready in %d second%s.\r\n", timed_powers[i].name,
-        wait, wait == 1 ? "" : "s");
-    else
-      send_to_char(ch, "Your power of %s is ready.\r\n", timed_powers[i].name);
-  }
+  for (i = 0; i < NUM_TIMED_POWERS; i++)
+    if (has_power(ch, timed_powers[i].power)) {
+      strlcpy(name, timed_powers[i].name, sizeof(name));
+      score_ready(ch, CAP(name), timed_power_wait(ch, i));
+    }
 }
 
 /* ------------------------------------------------------------------------

@@ -294,6 +294,13 @@ __attribute__((weak))
 void look_at_room(struct char_data *ch, int ignore_brief)
 { (void)ch; (void)ignore_brief; }
 
+__attribute__((weak))
+void score_line(struct char_data *ch, const char *label, const char *format, ...)
+{ (void)ch; (void)label; (void)format; }
+__attribute__((weak))
+void score_ready(struct char_data *ch, const char *label, int seconds)
+{ (void)ch; (void)label; (void)seconds; }
+
 /* ---------- protocol.c ---------- */
 __attribute__((weak))
 void MXPSendTag(descriptor_t *apDescriptor, const char *apTag)

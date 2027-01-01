@@ -98,6 +98,9 @@ ACMD(do_scan);
 ACMD(do_scout);
 ACMD(do_lore);
 ACMD(do_score);
+void score_line(struct char_data *ch, const char *label, const char *format, ...)
+  __attribute__ ((format (printf, 3, 4)));
+void score_ready(struct char_data *ch, const char *label, int seconds);
 ACMD(do_time);
 ACMD(do_toggle);
 ACMD(do_users);
