@@ -346,4 +346,139 @@ agree.
 ~
 A
 12 13
+#3126
+saber thirsting~
+a thirsting saber~
+A saber with a dark groove down its blade is lying here.~
+~
+5 dgqmnopyzABCE 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+5 1 0 1 0
+E
+saber thirsting~
+   The groove is bone dry, however often the blade is used.  When you hold it
+still, it leans a little toward whoever is nearest.
+~
+A
+18 1
+A
+19 1
+A
+12 10
+#3127
+hauberk blood dark blood-dark~
+a blood-dark hauberk~
+A dark red hauberk is standing here with nobody in it.~
+~
+9 dgqmnopyzABCE 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+20 1 0 1 0
+E
+hauberk blood dark blood-dark~
+   It was not painted.  It fits you as if it had been waiting, and it is warmer
+than it ought to be.
+~
+A
+13 4
+A
+12 5
+#3128
+maul gravekeeper~
+a gravekeeper's maul~
+A long-handled maul is standing here, head down.~
+~
+5 dgqmnopyzABCD 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 7
+7 1 0 1 0
+E
+maul gravekeeper~
+   It has driven a great many stakes, and not all of them were for fences.  The
+head stays clean, whatever it has been used for.
+~
+A
+18 1
+A
+19 1
+A
+12 10
+#3129
+breastplate breast plate candle lit candle-lit~
+a candle-lit breastplate~
+A gray breastplate is standing here, with a small light behind its chest.~
+~
+9 dgqmnopyzABCD 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+20 1 0 1 0
+E
+breastplate breast plate candle lit candle-lit~
+   A candle flame is etched over the heart.  It flickers when something dead is
+near, and steadies when that has been seen to.
+~
+A
+13 4
+A
+12 5
+#3130
+saber butcher~
+a butcher's saber~
+A broad, heavy saber is lying here.~
+~
+5 n 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 3
+6 500 0 15 0
+E
+saber butcher~
+   It was made for work, not for show, and the edge is the only part that
+anyone has taken care of.
+~
+A
+19 1
+A
+12 5
+#3131
+hauberk oxblood~
+an oxblood hauberk~
+A hauberk of dark red leather and steel is standing here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+25 400 0 15 0
+E
+hauberk oxblood~
+   The leather has been dyed a deep red.  The armorer recommends the color to
+customers who would rather not do much washing.
+~
+A
+12 5
+#3132
+maul sexton~
+a sexton's maul~
+A plain iron maul with a long handle is lying here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 2 6 7
+8 500 0 15 0
+E
+maul sexton~
+   It is good for posts, lids, and whatever comes up from under them.
+~
+A
+19 1
+A
+12 5
+#3133
+breastplate breast plate sexton~
+a sexton's breastplate~
+A dull gray breastplate is standing here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+8 0 0 0
+25 400 0 15 0
+E
+breastplate breast plate sexton~
+   Somebody has scratched a short prayer inside the collar, where the wearer can
+read it and nobody else can.
+~
+A
+12 5
 $~

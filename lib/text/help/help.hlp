@@ -1923,7 +1923,10 @@ by themselves at the levels on the race pages, with no guildmaster or scroll.
 You cast them like any other spell, whatever your class. They always cost their
 full mana, unless your class learns the same spell. Type PRACTICE to see yours.
 
-See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, CLASSES, SCORE
+   Vampires and the unbound are races too, but only for those who REMORT.
+
+See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, VAMPIRE, UNBOUND,
+CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
 
@@ -2093,7 +2096,12 @@ RUNEGUARD      Warrior and magic user.  Protects the others with runes.
 PALADIN        Warrior and cleric.  Fights with holy power.
 THEURGE        Magic user and cleric.  Harms and heals.
 
-See also: HYBRIDS, PRACTICE, SPELLS, SKILLS
+   Two more are only for those who begin again at level 50:
+
+REAVER         A warrior whose blows drink life.
+GRAVEWARDEN    A warrior who makes the ground holy.
+
+See also: HYBRIDS, REMORT, PRACTICE, SPELLS, SKILLS
 
 #0
 CLEAR CLS
@@ -2303,6 +2311,8 @@ IMBUE DISCHARGE                  - Battle skills of the spellblade.
 RUNES SHATTER                    - Battle skills of the runeguard.
 HOLY-STRIKE LAY AEGIS            - Battle skills of the paladin.
 CONFLUENCE TWINCAST              - Magic of the theurge.
+SIPHON BLOODPRICE HARROW GLUT    - Battle skills of the reaver.
+HALLOW VIGIL                     - Battle skills of the gravewarden.
 CLEAVE COUNTER-ATTACK
 ENHANCED-DAMAGE CRIPPLING-STRIKE
 TWO-WEAPON-FIGHTING              - More skills that work by themselves.
@@ -6747,14 +6757,18 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 27)  ANTI_RUNEGUARD  Item cannot be used by the Runeguard class.
 28)  ANTI_PALADIN    Item cannot be used by the Paladin class.
 29)  ANTI_THEURGE    Item cannot be used by the Theurge class.
+30)  ANTI_REAVER     Item cannot be used by the Reaver class.
+31)  ANTI_GRAVEWARDEN  Item cannot be used by the Gravewarden class.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 For 25, see HELP NEWBIE_ONLY.
 
-   Besides 26 to 29, the hybrid classes follow 13 to 16.  Spellblades can use the
+   Besides 26 to 31, the other classes follow 13 to 16.  Spellblades can use the
 weapons of a warrior and the rest of a thief's items, runeguards and paladins
-the items of a warrior, and theurges those of a magic user.  An item that has
-all of 13 to 16 is for hybrids only, so 26 to 29 alone decide who can use it.
+the items of a warrior, and theurges those of a magic user.  Reavers and
+gravewardens use the items of a warrior, apart from shields.  An item that has
+all of 13 to 16 is for none of the first four classes, so 26 to 31 alone decide
+who can use it.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -7659,7 +7673,8 @@ Skills: Every class has skills, and gets better at one by practicing it.  Each
         A skill can fail, and its percentage is the chance that it works.
         Thieves can reach 85%, warriors, spellblades, runeguards and paladins
         80%, and magic users, clerics and theurges 75%.
-Powers: Hybrids also get powers at certain levels, with nothing to learn.
+Powers: Hybrids, reavers and gravewardens also get powers at certain levels,
+        with nothing to learn.  The last two practice as spellblades do.
 
 If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
@@ -9306,14 +9321,15 @@ resist energy drain, magic missile, shocking grasp or the power words.
                               smite and summon
 
    Your saves are shown in your score.  They grow with your level, fastest for
-the ones your class is good at: Fortitude for warriors, runeguards and paladins,
-Reflex for thieves and spellblades, Will for magic users and theurges, and
-Fortitude and Will for clerics.  The ability above,
-the bless spell and some items change them too.
+the ones your class is good at: Fortitude for warriors, runeguards, paladins,
+reavers and gravewardens, Reflex for thieves and spellblades, Will for magic
+users and theurges, and Fortitude and Will for clerics.  The ability above, the
+bless spell and some items change them too.
 
    The difficulty of a spell is 10, plus half the level it is cast at, plus the
-caster's bonus for Intelligence (magic users, spellblades and runeguards) or
-Wisdom (clerics and paladins).  Theurges use the one that goes with the spell.
+caster's bonus for Intelligence (magic users, spellblades, runeguards and
+reavers) or Wisdom (clerics, paladins and gravewardens).  Theurges use the one
+that goes with the spell.
 
 See also: BLESS, SCORE, STATS
 #0
@@ -10059,6 +10075,24 @@ SKILLS
 |                    | Counterattack   42 |                    |                    |
 -------------------------------------------------------------------------------------
 
+For those who have begun again (see @RHELP REMORT@n):
+
+| Reaver       level | Gravewarden  level |
+-------------------------------------------
+| Kick             1 | Rescue           4 |
+| Bludgeoning      5 | Bludgeoning      6 |
+| Piercing         5 | Slashing         6 |
+| Slashing         5 | Bandage          8 |
+| Second attack    8 | Second attack    9 |
+| Parry           13 | Meditation      10 |
+| Enhanced damage 16 | Bash            14 |
+| Third attack    23 | Parry           17 |
+| Disarm          30 | Third attack    23 |
+| Counterattack   35 | Turn undead     30 |
+| Execute         42 | Second wind     35 |
+|                    | Counterattack   38 |
+-------------------------------------------
+
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
 is second backstab, enhanced dmg is enhanced damage, crippling is crippling
 strike, and two-weapon is two-weapon fighting.
@@ -10070,7 +10104,7 @@ BACKSTAB, CIRCLE, DISARM, DEFENSES, TREAT-POISON, POISON-BLADE,
 SCOUT, SHARPEN-BLADE, ARCANE-LORE, SCRIBE-SCROLL, ENHANCED-DAMAGE, TAUNT,
 FEINT, CLEAVE, COUNTER-ATTACK, SECOND-WIND, EXECUTE, DIRTY-TRICK,
 CRIPPLING-STRIKE, VANISH, TWO-WEAPON-FIGHTING, ARCANE-FOCUS, TURN-UNDEAD,
-DISCHARGE, SHATTER, HYBRIDS
+DISCHARGE, SHATTER, HYBRIDS, REMORT
 
 #0
 SKILLSET SETSKILL
@@ -10408,6 +10442,14 @@ The hybrid classes:
 |                    |                    |                    | Gr. Mana Shield 42 |
 |                    |                    |                    | Slow            43 |
 -------------------------------------------------------------------------------------
+
+For those who have begun again (see @RHELP REMORT@n):
+
+| Reaver       level | Gravewarden  level |
+-------------------------------------------
+| Curse           21 | Bless           15 |
+|                    | Smite           20 |
+-------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS, HYBRIDS
 #0
@@ -12853,7 +12895,7 @@ Tutorial Example Quest Offer - M14  --> Trigger 1 attached to mob 14.
 No Recall - R10                      --> Trigger 1201 attached to room 10.
 
 #51
-TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING REMORTS RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC IMC
+TRIGEDIT-OBJ-ACT TRANSLATE SEARCH PEEK OOC OUT-OF-CHARACTER DUALWIELD DUAL-WIELD SINGING RECLASS SWIMMING COMPARE IEDIT LANGUAGES PERCENT-LOADING PERCENTAGE-LOADING CLONES CLONING ZCLONE BERSERK CLANS MUSIC IMC
 
    Not implemented.
    Translation engine: http://babelfish.yahoo.com/
@@ -14208,7 +14250,8 @@ Command-line options can be used to limit the listing.  The parameters
 can be specified on the command-line in any order.
 
 -c : List names of people of the following classes: Cleric, Warrior, Mage, Thief,
-     Spellblade, Runeguard, Paladin, tHeurge.  One letter for each class.
+     Spellblade, Runeguard, Paladin, tHeurge, rEaver, Gravewarden.  One letter
+     for each class.
 -g : List names of people who are grouped.
 -k : List names of people who are flagged as killers or thieves.
 -l : List names of group leaders.
@@ -15487,5 +15530,252 @@ are not spells, and don't need mana.
 special procedures.  There is no flag to set.
 
 See also: MANABURN, MANA
+#0
+REMORT REMORTING REMORTS BEGIN-AGAIN DARKLIGHT-CHOICE
+
+Usage: remort
+       remort begin
+
+   At level 50 you have gone as far as a mortal can.  Go to the far edge of
+Ghenna, past the slimey footpath and east of a small clearing, where the
+darklight is brightest.  There you can give in to it, or rise beyond it.  On
+either path you begin again at level 1, as a race and a class that nobody else
+can choose.
+
+   YIELDED     Vampire, Reaver
+   ASCENDED    Unbound, Gravewarden
+
+   "remort" tells you about both paths.  "remort begin" asks who you will be:
+your path, your race, your class, which ability score goes where, and what you
+remember.  Nothing happens until you type your own name at the end.  You can
+type "cancel" at any time before that.
+
+You lose, for good:
+  Your levels, skills, spells and practice sessions.
+  Everything you wear and carry, and all your gold, bank included.
+  Your house and everything in it.
+  Your race and class.  Score still shows what you were in your first life.
+
+You keep:
+  Your name, settings, aliases and mail.
+  Your alignment, your quests and your quest points.
+  The places that the teleporter can take you to.
+  One skill and one spell.  See @RHELP REMEMBERED@n.
+
+   From then on you gain 10% less experience.  You can remort again at level 50,
+on either path.  That costs the same, and the 10% does not grow.
+
+   The ability scores are 16, 14, 13, 12, 10 and 9 for everyone, before what the
+race adds.  The kind soul in the temple of Midgaard has a weapon and armor for
+you.
+
+See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, UNBOUND, REAVER, GRAVEWARDEN,
+KIND-SOUL
+#0
+REMEMBERED REMEMBER REMEMBERING
+
+   When you remort, you choose one skill and one spell of your old class to
+remember.  They come back by themselves, at the level where your old class learned
+them and as well as you knew them.  If your old class has no spells, you remember
+two skills instead.
+
+   It has to be something that you know, and that your old class learns by level
+30.  These can't be remembered:
+
+   Extra attacks, two-weapon fighting, second backstab, cleave and haste
+   Healing spells and regeneration
+   Sanctuaries, armor spells and dodge
+   Shield block, runes and shatter, because no remort class uses a shield
+   The powers of reavers and gravewardens
+
+   If you remort again, you can keep what you carry or swap it for something that
+your last class knows.  You never have more than two.
+
+See also: REMORT
+#0
+YIELDED YIELD FEED
+
+   The yielded stopped fighting the darklight, and let it in.
+
+Feed
+  A kill of your own gives back 20% of your hit points and mana.  A monster more
+  than 5 levels below you gives nothing.
+Kinship
+  The undead never attack you first.  They do fight back.
+Price
+  You recover hit points and mana half as fast by resting.
+  Bandages do nothing for you, except keep you from dying.
+
+   It has nothing to do with your alignment.
+
+See also: REMORT, ASCENDED, VAMPIRE, REAVER
+#0
+ASCENDED ASCEND DEFIANCE
+
+   The ascended walked through the darklight, and it found nothing to hold.
+
+Defiance
+  Below half of your hit points, you deal 20% more damage and take 20% less.
+Watchfulness
+  You see the undead coming, even if they are hidden or invisible.
+Price
+  Every undead up to 5 levels above you attacks you on sight.
+
+   It has nothing to do with your alignment.
+
+See also: REMORT, YIELDED, UNBOUND, GRAVEWARDEN
+#0
+VAMPIRE VAMPIRES
+
+   Vampires let the darklight in, and it stayed.  Only the yielded can be one.
+
+  +2 Strength, +2 Dexterity.
+  Every blow that you land heals you for 10% of its damage.  It does not add to
+  siphon: the one that heals more counts.
+  Immune to poison, and never hungry.
+  Sees in any darkness.
+  Outdoors by day, you lose 2 from attacks and saving throws, and your blows do
+  not heal you.  Siphon still does.
+  Spells: darkness at level 8, charm person at 18.
+
+See also: REMORT, YIELDED, RACES
+#0
+UNBOUND THE-UNBOUND
+
+   The unbound came back by will alone, and nothing has a hold on them any more.
+Only the ascended can be one.
+
+  +2 Dexterity, +2 Wisdom.
+  +1 to all three saving throws.
+  Can't be put to sleep by magic, charmed or slowed.
+  Protective spells last half as long on you: armor, sanctuaries, protection
+  spells, spirit guardians, shields and mirror images.
+  Spells: detect invisibility at level 5, word of recall at 15.
+
+See also: REMORT, ASCENDED, RACES
+#0
+REAVER REAVERS
+
+   Reavers feed on the darklight, and risk becoming it.  They fight like a
+warrior, and every blow gives them back some of the life it spills.  They can use
+what a warrior can, but no shields.  Their mana comes from Intelligence.  Only the
+yielded can be one.
+
+   Level 1    Siphon
+   Level 9    Blood price
+   Level 16   Harrow
+   Level 25   Siphon heals for 12%
+   Level 40   Siphon heals for 15%, and harrow for all of its damage
+   Level 45   Glut
+
+   They learn no more than three attacks a round.  Their guildmaster is below the
+House of Crossed Paths, north of the east gate of Midgaard.
+
+See also: SIPHON, BLOODPRICE, HARROW, GLUT, SKILLS, SPELLS, REMORT
+#0
+SIPHON
+
+   The blows of a reaver heal the reaver for 10% of their damage, 12% from level
+25 and 15% from level 40.  Each also gives back 1 mana.  It works by itself, for
+hits with a weapon and for execute.
+
+   It heals twice as much while you have less than half of your hit points, or
+have paid a blood price, and three times as much during a glut.  Only the best of
+these counts.
+
+See also: BLOODPRICE, GLUT, VAMPIRE, REAVER
+#0
+BLOODPRICE BLOOD-PRICE
+
+Usage: bloodprice
+
+Give up 5% of your hit points.  For 3 rounds, your blows do 25% more damage and
+your siphon heals twice as much.  It costs no mana and takes no time.
+
+Reavers can do this from level 9.
+
+See also: SIPHON, REAVER
+#0
+HARROW
+
+Usage       : harrow [target]
+Level       : Reaver level 16.
+Mana        : 15
+Damage      : 3d8 plus your level, by death magic
+
+Tear the life out of one enemy, and keep half of it for yourself.  From level 40
+you keep all of it.  It never misses, and tough hides do not stop it.  It can also
+start a fight.
+
+You can't type another command for a round, and you can harrow once every 3
+rounds.
+
+See also: SIPHON, DAMAGE-TYPES, REAVER
+#0
+GLUT
+
+Usage: glut
+
+For 5 rounds your siphon heals three times as much, and it can take you up to 20%
+above your most hit points.  You can't type another command for a round.  You can
+do this once every 5 minutes.
+
+Reavers can do this from level 45.
+
+See also: SIPHON, REAVER
+#0
+GRAVEWARDEN GRAVEWARDENS GRAVE-WARDEN
+
+   Gravewardens answer the darklight by laying its dead to rest.  They fight like
+a warrior, and they make the ground under them holy and hold it.  They can use
+what a warrior can, but no shields.  Their mana comes from Wisdom.  Only the
+ascended can be one.
+
+   Level 1    Hallow
+   Level 12   Last rites
+   Level 25   Stand vigil
+   Level 35   Last rites heal for 20%
+   Level 40   Sanctum
+   Level 45   Final rest
+
+   They learn no more than three attacks a round.  Their guildmaster is below the
+House of Crossed Paths, north of the east gate of Midgaard.
+
+See also: HALLOW, VIGIL, SKILLS, SPELLS, REMORT
+#0
+HALLOW LAST-RITES SANCTUM FINAL-REST
+
+Usage       : hallow
+Duration    : 10 rounds
+Level       : Gravewarden level 1.
+Mana        : 5 + a fifth of your level
+Damage      : 1d8 + a quarter of your level, half more to the undead
+
+Make the ground you stand on holy.  Each round it burns every enemy in the room
+who fights you or your group.  It only works while you stay there.  You can't type
+another command for a round.
+
+More comes by itself with your level:
+
+  12  Last rites    A kill there heals you and your group in the room for 15%, and
+                    for 20% from level 35.  A monster more than 5 levels below
+                    the gravewarden gives nothing.
+  40  Sanctum       You and your group take 20% less damage there.  It adds
+                    nothing to a sanctuary or a rune of haven.
+  45  Final rest    Undead 10 or more levels below you are destroyed at once.
+
+See also: VIGIL, TURN-UNDEAD, GRAVEWARDEN
+#0
+VIGIL STAND-VIGIL
+
+Usage: vigil
+
+Every enemy in the room who fights you or your group turns on you.  For 5 rounds
+you take 25% less damage.  You can't type another command for a round.  You can do
+this once every 3 minutes.
+
+Gravewardens can do this from level 25.
+
+See also: RESCUE, HALLOW, GRAVEWARDEN
 #0
 $~

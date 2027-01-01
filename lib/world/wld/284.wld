@@ -1759,7 +1759,8 @@ A small clearing.~
    There is virtually none of that ectoplasmic crap here.  This clearing
 consists of red clay dirt, with a few boulders lying around you.  Apparently it
 is a primitive pathway of some sort, for to the South you can see what appears
-to be the mouth of a cave.
+to be the mouth of a cave.  To the east, past the last of the boulders, the
+world seems to run out.
 ~
 284 1 0 0 0 1
 D0
@@ -1767,6 +1768,11 @@ Too dark to tell.
 ~
 ~
 0 0 28482
+D1
+Something shines there, and your shadow points toward it.
+~
+~
+0 -1 28000
 D2
 The mouth of a small cave.~
 ~

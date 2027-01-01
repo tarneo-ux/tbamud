@@ -1704,7 +1704,8 @@ The House Of Crossed Paths~
 is a fencing salon, one is a mason's yard, one is a chapel, and the stairs
 belong to a library.  A door leads north under crossed sabers, one east under
 a carved stone, and one west under a painted sun.  A staircase spirals up
-between two lamps, one white and one blue.  The street is to the south.
+between two lamps, one white and one blue.  Another goes down, with no lamp at
+all.  The street is to the south.
 ~
 30 8 0 0 0 0
 D0
@@ -1732,6 +1733,11 @@ The stairs go up between the lamps.
 ~
 ~
 0 -1 3074
+D5
+The stairs go down into the dark.  Somebody is down there.
+~
+~
+0 -1 3075
 E
 lamp lamps~
    The blue one flickers when you think, and the white one when you hope.
@@ -1813,6 +1819,72 @@ The stairs down to the hall.
 E
 pile book books shelf shelves~
    The book on top is half sermon and half recipe for lightning.
+~
+S
+#3075
+The Landing Below~
+   The stairs end on a small stone landing that is not on any plan of the
+house.  Those who come here have chosen once already, and did not choose what
+the house had to offer.  The west door stands open on red light.  The east door
+is shut, and a candle burns in front of it.
+~
+30 8 0 0 0 0
+D1
+The door with the candle.
+~
+~
+0 -1 3077
+D3
+The open door, and red light behind it.
+~
+~
+0 -1 3076
+D4
+The stairs back up to the hall.
+~
+~
+0 -1 3070
+E
+candle~
+   It has burned for a long time, and it is no shorter.
+~
+S
+#3076
+The Reavers' Cellar~
+   Somebody has hung red glass over the only lamp, or perhaps that is not
+glass.  Weapons line the walls, all of them clean and none of them resting
+quite where it was put.  The floor slopes toward a drain in the middle.  The
+landing is to the east.
+~
+30 12 0 0 0 0
+D1
+The landing.
+~
+~
+0 -1 3075
+E
+drain floor~
+   You can hear something drip, a long way down.  You find that you are
+listening to it.
+~
+S
+#3077
+The Gravewardens' Crypt~
+   Names are cut into the walls of this low, quiet vault, from the floor to
+the ceiling.  Each has a candle stub under it, and all of them are lit.  Spades
+and mauls lean in the corner, and they have seen the same amount of use.  The
+landing is to the west.
+~
+30 12 0 0 0 0
+D3
+The landing.
+~
+~
+0 -1 3075
+E
+name names wall walls candle candles~
+   There is a blank space at the end of the last row.  It is the right length
+for your name.
 ~
 S
 $~
