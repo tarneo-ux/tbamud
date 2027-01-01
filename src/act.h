@@ -263,6 +263,7 @@ ACMD(do_use);
 /* Functions without subcommands */
 ACMD(do_display);
 ACMD(do_improve);
+sbyte *real_score(struct char_data *ch, int apply);
 ACMD(do_group);
 ACMD(do_happyhour);
 ACMD(do_hide);

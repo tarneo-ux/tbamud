@@ -370,6 +370,7 @@ STUB_ACMD(do_treat)
 STUB_ACMD(do_ban)
 STUB_ACMD(do_bandage)
 STUB_ACMD(do_bash)
+STUB_ACMD(do_bloodprice)
 STUB_ACMD(do_cast)
 STUB_ACMD(do_changelog)
 STUB_ACMD(do_checkloadstatus)
@@ -403,12 +404,15 @@ STUB_ACMD(do_gen_ps)
 STUB_ACMD(do_gen_tog)
 STUB_ACMD(do_get)
 STUB_ACMD(do_give)
+STUB_ACMD(do_glut)
 STUB_ACMD(do_gold)
 STUB_ACMD(do_goto)
 STUB_ACMD(do_grab)
 STUB_ACMD(do_group)
 STUB_ACMD(do_gsay)
+STUB_ACMD(do_hallow)
 STUB_ACMD(do_happyhour)
+STUB_ACMD(do_harrow)
 STUB_ACMD(do_hcontrol)
 STUB_ACMD(do_help)
 STUB_ACMD(do_helpcheck)
@@ -481,6 +485,7 @@ STUB_ACMD(do_quest)
 STUB_ACMD(do_quit)
 STUB_ACMD(do_reboot)
 STUB_ACMD(do_recent)
+STUB_ACMD(do_remort)
 STUB_ACMD(do_remove)
 STUB_ACMD(do_reply)
 STUB_ACMD(do_report)
@@ -533,6 +538,7 @@ STUB_ACMD(do_unfollow)
 STUB_ACMD(do_use)
 STUB_ACMD(do_users)
 STUB_ACMD(do_vdelete)
+STUB_ACMD(do_vigil)
 STUB_ACMD(do_visible)
 STUB_ACMD(do_vnum)
 STUB_ACMD(do_vstat)
@@ -822,6 +828,14 @@ __attribute__((weak))
 void warn_newbie_items(struct char_data *ch) { (void)ch; }
 
 /* hybrid.c */
+__attribute__((weak)) void recall_abilities(struct char_data *ch, int level) { (void)ch; (void)level; }
+__attribute__((weak)) void remort_cancel(struct descriptor_data *d) { (void)d; }
+__attribute__((weak)) void remort_parse(struct descriptor_data *d, char *arg) { (void)d; (void)arg; }
+__attribute__((weak)) bool is_remort_class(int chclass) { return chclass >= CLASS_REAVER; }
+__attribute__((weak)) bool race_is_unbound(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool race_is_undying(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) int race_blood_percent(const struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) int race_spell_hours(const struct char_data *ch, int hours) { (void)ch; return hours; }
 __attribute__((weak)) void announce_class_powers(struct char_data *ch, int level) { (void)ch; (void)level; }
 __attribute__((weak)) size_t list_class_powers(struct char_data *ch, char *buf, size_t len, size_t size)
 { (void)ch; (void)buf; (void)size; return len; }

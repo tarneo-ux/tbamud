@@ -27,6 +27,8 @@
 #include "class.h"
 #include "race.h"
 #include "hybrid.h"
+#include "darklight.h"
+#include "remort.h"
 #include "fight.h"
 #include "modify.h"
 #include "asciimap.h"
@@ -1372,6 +1374,8 @@ ACMD(do_score)
     GET_ALIGNMENT(ch), GET_AGE(ch),
     age(ch)->month == 0 && age(ch)->day == 0 ? " (it's your birthday today)" : "");
 
+  show_remort_score(ch);
+
   score_points(ch, "Hit points", QGRN, GET_HIT(ch), GET_MAX_HIT(ch));
   score_points(ch, "Mana", QBBLU, GET_MANA(ch), GET_MAX_MANA(ch));
   score_points(ch, "Movement", QYEL, GET_MOVE(ch), GET_MAX_MOVE(ch));
@@ -1418,6 +1422,7 @@ ACMD(do_score)
   if (GET_SKILL(ch, SKILL_VANISH))
     score_ready(ch, "Vanish", vanish_wait(ch));
   show_hybrid_score(ch);
+  show_darklight_score(ch);
   score_condition(ch);
 
   score_heading(ch, "Progress");

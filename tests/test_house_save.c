@@ -29,7 +29,7 @@ long get_id_by_name(const char *name) { return !strcmp(name, "owner") ? 1 : -1; 
 /* The other hcontrol subcommands share the command handler. */
 char *get_name_by_id(long id) { return NULL; }
 obj_save_data *objsave_parse_objects(FILE *fp) { return NULL; }
-void extract_obj(struct obj_data *obj) {}
+void extract_obj(struct obj_data *obj) { rooms[0].contents = obj->next_content; }
 obj_rnum real_object(obj_vnum vnum) { return NOTHING; }
 struct obj_data *read_object(obj_vnum vnum, int type) { return NULL; }
 
@@ -203,6 +203,36 @@ static void test_hcontrol_build_rejects_disabled_diagonal_exit(void)
   CONFIG_DIAGONAL_DIRS = NO;
 }
 
+static void test_a_remort_takes_the_house(void)
+{
+  static struct room_direction_data ne, sw;
+  static struct obj_data chair;
+  char command[] = "build 3000 northeast owner";
+
+  memset(&ne, 0, sizeof(ne));
+  memset(&sw, 0, sizeof(sw));
+  ne.to_room = 1;
+  sw.to_room = 0;
+  rooms[0].dir_option[NORTHEAST] = &ne;
+  rooms[1].dir_option[SOUTHWEST] = &sw;
+  CONFIG_DIAGONAL_DIRS = YES;
+  do_hcontrol(NULL, command, 0, 0);
+  CONFIG_DIAGONAL_DIRS = NO;
+  rooms[0].contents = &chair;
+  TEST_ASSERT_EQUAL_INT(1, House_count_owned(1));
+  TEST_ASSERT_EQUAL_INT(0, House_count_owned(2));
+
+  House_clear_owned(2);
+  TEST_ASSERT_TRUE(ROOM_FLAGGED(0, ROOM_HOUSE));
+  TEST_ASSERT_NOT_NULL(rooms[0].contents);
+  House_clear_owned(1);
+  TEST_ASSERT_FALSE(ROOM_FLAGGED(0, ROOM_HOUSE));
+  TEST_ASSERT_FALSE(ROOM_FLAGGED(1, ROOM_ATRIUM));
+  TEST_ASSERT_NULL(rooms[0].contents);
+  TEST_ASSERT_EQUAL_INT(0, House_count_owned(1));
+  remove(HCONTROL_FILE);
+}
+
 int main(void)
 {
   char scratch[] = "/tmp/tbamud-house-XXXXXX";
@@ -217,6 +247,7 @@ int main(void)
   RUN_TEST(test_new_house_retries_after_its_first_save_fails);
   RUN_TEST(test_failed_install_keeps_house_dirty_and_removes_temp);
   RUN_TEST(test_hcontrol_build_rejects_disabled_diagonal_exit);
+  RUN_TEST(test_a_remort_takes_the_house);
   result = UNITY_END();
   if (rmdir("house") || rmdir("etc") || chdir("/") || rmdir(scratch))
     return 1;

@@ -83,6 +83,7 @@
 #include "ibt.h" /* for free_ibt_lists */
 #include "class.h" /* for level_exp, in the MSDP experience variables */
 #include "race.h"
+#include "remort.h"
 #include "mud_event.h"
 
 #ifndef INVALID_SOCKET
@@ -2167,6 +2168,7 @@ void close_socket(struct descriptor_data *d)
   REMOVE_FROM_LIST(d, descriptor_list, next);
   CLOSE_SOCKET(d->descriptor);
   flush_queues(d);
+  remort_cancel(d);
 
   /* Forget snooping */
   if (d->snooping)

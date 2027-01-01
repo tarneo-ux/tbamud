@@ -33,6 +33,7 @@
 /* Menus and names. */
 void show_race_menu(struct descriptor_data *d);
 void show_race_kind_menu(struct descriptor_data *d, int family);
+void show_race(struct descriptor_data *d, int race);
 void show_human_score_menu(struct descriptor_data *d);
 int parse_race_family(const char *arg);
 int parse_race_kind(int family, const char *arg);
@@ -67,6 +68,10 @@ int race_spell(const struct char_data *ch, int num);
 void announce_race_spells(struct char_data *ch, int level);
 bool race_resists(const struct char_data *ch, int damage_type);
 bool race_resists_sleep(const struct char_data *ch);
+bool race_is_unbound(const struct char_data *ch);
+bool race_is_undying(const struct char_data *ch);
+int race_blood_percent(const struct char_data *ch);
+int race_spell_hours(const struct char_data *ch, int hours);
 bool race_last_stand(struct char_data *ch, int dam);
 int race_breath(const struct char_data *ch);
 int breath_dice(int level);

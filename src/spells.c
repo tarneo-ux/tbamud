@@ -21,6 +21,7 @@
 #include "dg_scripts.h"
 #include "act.h"
 #include "fight.h"
+#include "race.h"
 
 
 
@@ -261,7 +262,7 @@ ASPELL(spell_charm)
     send_to_char(ch, "You fail because SUMMON protection is on!\r\n");
   else if (AFF_FLAGGED(victim, AFF_SANCTUARY))
     send_to_char(ch, "Your victim is protected by sanctuary!\r\n");
-  else if (MOB_FLAGGED(victim, MOB_NOCHARM))
+  else if (MOB_FLAGGED(victim, MOB_NOCHARM) || race_is_unbound(victim))
     send_to_char(ch, "Your victim resists!\r\n");
   else if (AFF_FLAGGED(ch, AFF_CHARM))
     send_to_char(ch, "You can't have any followers of your own!\r\n");

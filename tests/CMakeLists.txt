@@ -225,6 +225,29 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         target_link_libraries(test_race PRIVATE ${CRYPT_LIBRARY})
     endif()
 
+    # test_remort.c includes remort.c to follow its dialog, with section GC to
+    # discard the rest.
+    add_mud_test(test_remort
+        ${MUD_SRCDIR}/utils.c
+        ${MUD_SRCDIR}/random.c
+        ${MUD_SRCDIR}/race.c
+        ${MUD_SRCDIR}/handler.c
+        ${MUD_SRCDIR}/lists.c
+        ${MUD_SRCDIR}/class.c
+        ${MUD_SRCDIR}/constants.c
+        ${MUD_SRCDIR}/interpreter.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_remort.c
+    )
+    target_compile_options(test_remort PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        set_property(TARGET test_remort APPEND_STRING PROPERTY LINK_FLAGS " -Wl,-dead_strip")
+    else()
+        set_property(TARGET test_remort APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+    endif()
+    if(CRYPT_LIBRARY)
+        target_link_libraries(test_remort PRIVATE ${CRYPT_LIBRARY})
+    endif()
+
     # test_flight.c includes act.movement.c and links act.item.c + interpreter.c
     # with section GC to discard unrelated command handlers.
     add_mud_test(test_flight
@@ -433,6 +456,8 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/interpreter.c
         ${MUD_SRCDIR}/dg_mobcmd.c
         ${MUD_SRCDIR}/hybrid.c
+        ${MUD_SRCDIR}/darklight.c
+        ${MUD_SRCDIR}/remort.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_quest.c
     )
     target_include_directories(test_quest PRIVATE ${TEST_INCLUDES})

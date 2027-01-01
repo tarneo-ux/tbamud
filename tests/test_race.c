@@ -89,6 +89,8 @@ void test_each_kind_changes_its_scores(void)
     check_scores(RACE_BLUE_DRAGONBORN, 16, 12, 14, 14, 14);
     check_scores(RACE_WHITE_DRAGONBORN, 16, 12, 14, 14, 14);
     check_scores(RACE_GREEN_DRAGONBORN, 16, 12, 14, 14, 14);
+    check_scores(RACE_VAMPIRE, 16, 16, 14, 14, 14);
+    check_scores(RACE_UNBOUND, 14, 16, 14, 14, 16);
 }
 
 void test_human_raises_the_score_they_choose(void)
@@ -1049,6 +1051,92 @@ static void test_a_share_of_hit_points_and_mana_comes_back(void)
     TEST_ASSERT_EQUAL_INT(mana + 30, mana_gain(&ch));
 }
 
+void test_vampires_suffer_in_daylight(void)
+{
+    int night_attack, night_save;
+
+    GET_RACE(&ch) = RACE_VAMPIRE;
+    night_attack = attack_bonus(&ch);
+    night_save = race_save_bonus(&ch, SAVING_WILL);
+    TEST_ASSERT_EQUAL_INT(10, race_blood_percent(&ch));
+    weather_info.sunlight = SUN_LIGHT;
+    TEST_ASSERT_EQUAL_INT(night_attack - 2, attack_bonus(&ch));
+    TEST_ASSERT_EQUAL_INT(night_save - 2, race_save_bonus(&ch, SAVING_WILL));
+    TEST_ASSERT_EQUAL_INT(0, race_blood_percent(&ch));
+    SET_BIT_AR(rooms[0].room_flags, ROOM_INDOORS);
+    TEST_ASSERT_EQUAL_INT(night_attack, attack_bonus(&ch));
+    TEST_ASSERT_EQUAL_INT(10, race_blood_percent(&ch));
+}
+
+void test_vampires_need_no_food_and_fear_no_poison(void)
+{
+    GET_RACE(&ch) = RACE_VAMPIRE;
+    GET_COND(&ch, HUNGER) = GET_COND(&ch, THIRST) = 24;
+    gain_condition(&ch, HUNGER, -1);
+    gain_condition(&ch, THIRST, -1);
+    TEST_ASSERT_EQUAL_INT(24, GET_COND(&ch, HUNGER));
+    TEST_ASSERT_EQUAL_INT(23, GET_COND(&ch, THIRST));
+    TEST_ASSERT_TRUE(race_is_undying(&ch));
+    GET_RACE(&ch) = RACE_UNBOUND;
+    TEST_ASSERT_FALSE(race_is_undying(&ch));
+}
+
+void test_the_unbound_cannot_be_held(void)
+{
+    GET_RACE(&ch) = RACE_UNBOUND;
+    TEST_ASSERT_TRUE(race_is_unbound(&ch));
+    TEST_ASSERT_TRUE(race_resists_sleep(&ch));
+    TEST_ASSERT_EQUAL_INT(1, race_save_bonus(&ch, SAVING_FORT));
+    TEST_ASSERT_EQUAL_INT(1, race_save_bonus(&ch, SAVING_REFLEX));
+    TEST_ASSERT_EQUAL_INT(1, race_save_bonus(&ch, SAVING_WILL));
+    /* Protective spells last half as long, but at least an hour. */
+    TEST_ASSERT_EQUAL_INT(12, race_spell_hours(&ch, 24));
+    TEST_ASSERT_EQUAL_INT(1, race_spell_hours(&ch, 1));
+    GET_RACE(&ch) = RACE_HIGH_ELF;
+    TEST_ASSERT_FALSE(race_is_unbound(&ch));
+    TEST_ASSERT_EQUAL_INT(24, race_spell_hours(&ch, 24));
+}
+
+/* A new character can't pick the races of those who remort. */
+void test_remort_races_are_not_on_the_menus(void)
+{
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("vampire"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("unbound"));
+}
+
+void test_those_who_remorted_gain_less_experience(void)
+{
+    int saved = CONFIG_MAX_EXP_GAIN;
+
+    CONFIG_MAX_EXP_GAIN = 1000000;
+    GET_RACE(&ch) = RACE_VAMPIRE;
+    TEST_ASSERT_EQUAL_INT(1000, calculate_exp_gain(&ch, 1000));
+    GET_REMORTS(&ch) = 1;
+    TEST_ASSERT_EQUAL_INT(900, calculate_exp_gain(&ch, 1000));
+    TEST_ASSERT_EQUAL_INT(1, calculate_exp_gain(&ch, 1));
+    /* The same after another remort. */
+    GET_REMORTS(&ch) = 3;
+    TEST_ASSERT_EQUAL_INT(900, calculate_exp_gain(&ch, 1000));
+    CONFIG_MAX_EXP_GAIN = saved;
+}
+
+/* The price for what a kill gives them. */
+void test_the_yielded_recover_half_as_fast(void)
+{
+    int hit, mana;
+
+    GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = 400;
+    GET_COND(&ch, HUNGER) = GET_COND(&ch, THIRST) = 24;
+    hit = hit_gain(&ch);
+    mana = mana_gain(&ch);
+    TEST_ASSERT_TRUE(hit > 1 && mana > 1);
+    GET_PATH(&ch) = PATH_YIELDED;
+    TEST_ASSERT_EQUAL_INT(hit / 2, hit_gain(&ch));
+    TEST_ASSERT_EQUAL_INT(mana / 2, mana_gain(&ch));
+    GET_PATH(&ch) = PATH_ASCENDED;
+    TEST_ASSERT_EQUAL_INT(hit, hit_gain(&ch));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -1102,5 +1190,11 @@ int main(void)
     RUN_TEST(test_hungry_items_halve_healing);
     RUN_TEST(test_a_share_of_hit_points_and_mana_comes_back);
 
+    RUN_TEST(test_vampires_suffer_in_daylight);
+    RUN_TEST(test_vampires_need_no_food_and_fear_no_poison);
+    RUN_TEST(test_the_unbound_cannot_be_held);
+    RUN_TEST(test_remort_races_are_not_on_the_menus);
+    RUN_TEST(test_those_who_remorted_gain_less_experience);
+    RUN_TEST(test_the_yielded_recover_half_as_fast);
     return UNITY_END();
 }

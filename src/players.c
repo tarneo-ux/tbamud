@@ -44,6 +44,8 @@ static void load_skills(FILE *fl, struct char_data *ch);
 static void load_quests(FILE *fl, struct char_data *ch);
 static void load_HMVS(struct char_data *ch, const char *line, int mode);
 static void write_aliases_ascii(FILE *file, struct char_data *ch);
+static void load_remort(const char *line, struct char_data *ch);
+static void load_remembered(const char *line, struct char_data *ch);
 static void read_aliases_ascii(FILE *file, struct char_data *ch, int count);
 
 /* TRUE if the player file was written since there were 50 mortal levels. */
@@ -372,6 +374,12 @@ int load_char(const char *name, struct char_data *ch)
     GET_RACE(ch) = PFDEF_RACE;
     GET_HUMAN_SCORE(ch) = PFDEF_HUMANSCORE;
     GET_STAT_POINTS_USED(ch) = 0;
+    GET_PATH(ch) = PATH_NONE;
+    GET_REMORTS(ch) = 0;
+    GET_FIRST_RACE(ch) = RACE_NONE;
+    GET_FIRST_CLASS(ch) = 0;
+    for (i = 0; i < NUM_REMEMBERED; i++)
+      GET_REMEMBERED(ch, i).num = GET_REMEMBERED(ch, i).level = GET_REMEMBERED(ch, i).learned = 0;
     GET_LAST_STAND(ch) = PFDEF_LASTSTAND;
     GET_LEVEL(ch) = PFDEF_LEVEL;
     GET_HEIGHT(ch) = PFDEF_HEIGHT;
@@ -588,6 +596,8 @@ int load_char(const char *name, struct char_data *ch)
 	  GET_HUMAN_SCORE(ch) = i >= APPLY_STR && i <= APPLY_CHA ? i : PFDEF_HUMANSCORE;
 	}
 	else if (!strcmp(tag, "RcLs"))	GET_LAST_STAND(ch)	= atol(line);
+	else if (!strcmp(tag, "Rmrt"))	load_remort(line, ch);
+	else if (!strcmp(tag, "RmAb"))	load_remembered(line, ch);
 	else if (!strcmp(tag, "Room"))	GET_LOADROOM(ch)	= atoi(line);
 	break;
 
@@ -834,6 +844,13 @@ void save_char(struct char_data * ch)
     fprintf(fl, "SWnd: %ld\n", (long) GET_LAST_SECOND_WIND(ch));
   if (GET_LAST_VANISH(ch))
     fprintf(fl, "SVan: %ld\n", (long) GET_LAST_VANISH(ch));
+  if (GET_REMORTS(ch) > 0) {
+    fprintf(fl, "Rmrt: %d %d %d %d\n", GET_PATH(ch), GET_REMORTS(ch), GET_FIRST_RACE(ch), GET_FIRST_CLASS(ch));
+    for (i = 0; i < NUM_REMEMBERED; i++)
+      if (GET_REMEMBERED(ch, i).num)
+        fprintf(fl, "RmAb: %d %d %d %d\n", i, GET_REMEMBERED(ch, i).num, GET_REMEMBERED(ch, i).level,
+          GET_REMEMBERED(ch, i).learned);
+  }
   for (i = 0; i < NUM_TIMED_POWERS; i++)
     if (GET_LAST_POWER(ch, i))
       fprintf(fl, "Powr: %d %ld\n", i, (long) GET_LAST_POWER(ch, i));
@@ -1272,6 +1289,36 @@ static void write_aliases_ascii(FILE *file, struct char_data *ch)
                   temp->alias,
                   temp->replacement,
                   temp->type);
+}
+
+/* The path of someone who has remorted, how often they have, and the race and class
+ * of their first life. A line that makes no sense counts for nothing. */
+static void load_remort(const char *line, struct char_data *ch)
+{
+  int path, remorts, race, chclass;
+
+  if (sscanf(line, "%d %d %d %d", &path, &remorts, &race, &chclass) != 4 || path <= PATH_NONE ||
+      path >= NUM_PATHS || remorts < 1 || race < RACE_NONE || race >= NUM_RACES ||
+      chclass < 0 || chclass >= NUM_CLASSES) {
+    log("SYSERR: Bad remort line in the player file of %s: %s", GET_NAME(ch), line);
+    return;
+  }
+  GET_PATH(ch) = path;
+  GET_REMORTS(ch) = remorts;
+  GET_FIRST_RACE(ch) = race;
+  GET_FIRST_CLASS(ch) = chclass;
+}
+
+/* A skill or spell from an earlier life: its place, number, level and percentage. */
+static void load_remembered(const char *line, struct char_data *ch)
+{
+  struct remembered_ability memory;
+  int place;
+
+  if (sscanf(line, "%d %d %d %d", &place, &memory.num, &memory.level, &memory.learned) == 4 &&
+      place >= 0 && place < NUM_REMEMBERED && memory.num > 0 && memory.num <= MAX_SKILLS &&
+      memory.level > 0 && memory.level < LVL_IMMORT)
+    GET_REMEMBERED(ch, place) = memory;
 }
 
 static void read_aliases_ascii(FILE *file, struct char_data *ch, int count)

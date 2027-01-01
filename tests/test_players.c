@@ -787,6 +787,41 @@ static void test_dispel_good_becomes_smite(void)
   TEST_ASSERT_EQUAL_INT(100, GET_SKILL(&ch, SPELL_SMITE));
 }
 
+static void test_an_earlier_life_is_saved(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  FILE *fl;
+
+  write_player("adam", "Levl: 20\nTopL: 50\nRmrt: 1 2 9 7\nRmAb: 0 138 4 88\nRmAb: 1 32 16 70\n", 20);
+  write_player("beth", "Levl: 20\nTopL: 50\nRmrt: 7 1 9 7\nRmAb: 5 138 4 88\nRmAb: 0 99999 4 88\n", 20);
+  write_player("cara", "Levl: 20\nTopL: 50\n", 20);
+  TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
+  fprintf(fl, "~\n");
+  fclose(fl);
+  build_player_index();
+
+  load_player("adam", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(PATH_YIELDED, GET_PATH(&ch));
+  TEST_ASSERT_EQUAL_INT(2, GET_REMORTS(&ch));
+  TEST_ASSERT_EQUAL_INT(9, GET_FIRST_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(7, GET_FIRST_CLASS(&ch));
+  TEST_ASSERT_EQUAL_INT(138, GET_REMEMBERED(&ch, 0).num);
+  TEST_ASSERT_EQUAL_INT(4, GET_REMEMBERED(&ch, 0).level);
+  TEST_ASSERT_EQUAL_INT(88, GET_REMEMBERED(&ch, 0).learned);
+  TEST_ASSERT_EQUAL_INT(32, GET_REMEMBERED(&ch, 1).num);
+
+  /* Nonsense counts for nothing. */
+  load_player("beth", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(PATH_NONE, GET_PATH(&ch));
+  TEST_ASSERT_EQUAL_INT(0, GET_REMORTS(&ch));
+  TEST_ASSERT_EQUAL_INT(0, GET_REMEMBERED(&ch, 0).num);
+
+  load_player("cara", &ch, &specials);
+  TEST_ASSERT_EQUAL_INT(0, GET_REMORTS(&ch));
+  TEST_ASSERT_EQUAL_INT(PATH_NONE, GET_PATH(&ch));
+}
+
 int main(void)
 {
   char cwd[4096], scratch[4096];
@@ -824,6 +859,7 @@ int main(void)
   RUN_TEST(test_clean_pfiles_handles_missing_index);
   RUN_TEST(test_old_levels_move_up_once);
   RUN_TEST(test_dispel_good_becomes_smite);
+  RUN_TEST(test_an_earlier_life_is_saved);
   RUN_TEST(test_old_exp_is_fitted_to_the_level_once);
   RUN_TEST(test_empty_index_closes_file_and_allows_saving_first_player);
   RUN_TEST(test_failed_fprintf_preserves_existing_index_and_retries);

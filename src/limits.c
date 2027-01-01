@@ -99,7 +99,8 @@ int mana_gain(struct char_data *ch)
 
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
       gain *= 2;
-    else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch))
+    else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch) ||
+        IS_REAVER(ch) || IS_GRAVEWARDEN(ch))
       gain += gain / 2;
 
     gain += GET_MAX_MANA(ch) * PERCENT_GAIN / 100;
@@ -109,6 +110,10 @@ int mana_gain(struct char_data *ch)
   }
 
   gain += apply_bonus(ch, APPLY_MANA_REGEN);
+
+  /* The price for what a kill gives them. */
+  if (IS_YIELDED(ch))
+    gain /= 2;
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;
@@ -168,6 +173,9 @@ int hit_gain(struct char_data *ch)
   }
 
   gain += apply_bonus(ch, APPLY_HIT_REGEN);
+
+  if (IS_YIELDED(ch))
+    gain /= 2;
 
   if (feeds_hungry_item(ch))
     gain /= 2;
@@ -346,6 +354,12 @@ void gain_condition(struct char_data *ch, int condition, int value)
   if (IS_NPC(ch) || GET_COND(ch, condition) == -1)	/* No change */
     return;
 
+  /* Food does nothing for a vampire, who does not need any. */
+  if (condition == HUNGER && race_is_undying(ch)) {
+    GET_COND(ch, HUNGER) = 24;
+    return;
+  }
+
   intoxicated = (GET_COND(ch, DRUNK) > 0);
 
   GET_COND(ch, condition) += value;
@@ -440,7 +454,7 @@ void point_update(void)
       GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
       /* Poison from anyone does its damage in poison_everyone(), round by round.
        * A script's has nothing but the flag. */
-      if (AFF_FLAGGED(i, AFF_POISON) && !affected_by_spell(i, SPELL_POISON))
+      if (AFF_FLAGGED(i, AFF_POISON) && !race_is_undying(i) && !affected_by_spell(i, SPELL_POISON))
 	if (damage(i, i, 2, SPELL_POISON) == -1)
 	  continue;	/* Oops, they died. -gg 6/24/98 */
       if (GET_POS(i) <= POS_STUNNED)

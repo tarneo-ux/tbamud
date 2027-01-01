@@ -20,6 +20,7 @@
 #include "quest.h"
 #include "comm.h"
 #include "hybrid.h"
+#include "darklight.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -6170,6 +6171,389 @@ static void test_unravel_ends_a_sanctuary_that_a_monster_was_made_with(void)
   end_fight(ch, mob);
 }
 
+/* ---- The two paths, the reaver and the gravewarden ---- */
+
+static struct char_data *new_remort(int path, int chclass, int level)
+{
+  struct char_data *ch = new_fighter(level);
+
+  GET_PATH(ch) = path;
+  GET_REMORTS(ch) = 1;
+  GET_CLASS(ch) = chclass;
+  GET_MAX_MANA(ch) = GET_MANA(ch) = 1000;
+  return ch;
+}
+
+static struct char_data *new_undead(int level)
+{
+  struct char_data *mob = new_opponent();
+
+  SET_BIT_AR(MOB_FLAGS(mob), MOB_UNDEAD);
+  GET_LEVEL(mob) = level;
+  return mob;
+}
+
+static void test_the_undead_know_who_yielded_and_who_ascended(void)
+{
+  struct char_data *plain = new_fighter(20);
+  struct char_data *yielded = new_remort(PATH_YIELDED, CLASS_REAVER, 20);
+  struct char_data *ascended = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 20);
+  struct char_data *living = new_opponent();
+  struct char_data *undead = new_undead(25);
+
+  TEST_ASSERT_EQUAL_INT(0, undead_attitude(living, yielded));
+  TEST_ASSERT_EQUAL_INT(0, undead_attitude(living, ascended));
+  TEST_ASSERT_EQUAL_INT(0, undead_attitude(undead, plain));
+  TEST_ASSERT_EQUAL_INT(-1, undead_attitude(undead, yielded));
+  TEST_ASSERT_EQUAL_INT(1, undead_attitude(undead, ascended));
+  GET_LEVEL(undead) = 26;
+  TEST_ASSERT_EQUAL_INT(0, undead_attitude(undead, ascended));
+}
+
+static void test_the_ascended_are_stronger_below_half_health(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 20);
+  struct char_data *yielded = new_remort(PATH_YIELDED, CLASS_REAVER, 20);
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(100, darklight_damage(ch, mob, 100));
+  TEST_ASSERT_EQUAL_INT(100, darklight_damage(mob, ch, 100));
+  GET_HIT(ch) = GET_MAX_HIT(ch) / 2 - 1;
+  GET_HIT(yielded) = 1;
+  TEST_ASSERT_EQUAL_INT(120, darklight_damage(ch, mob, 100));
+  TEST_ASSERT_EQUAL_INT(80, darklight_damage(mob, ch, 100));
+  TEST_ASSERT_EQUAL_INT(100, darklight_damage(yielded, mob, 100));
+  TEST_ASSERT_EQUAL_INT(1, darklight_damage(mob, ch, 1));
+  /* Healing scripts pass a negative number. */
+  TEST_ASSERT_EQUAL_INT(-50, darklight_damage(mob, ch, -50));
+}
+
+static void test_the_yielded_feed_on_their_own_kills(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 20);
+  struct char_data *plain = new_fighter(20);
+  struct char_data *mob = new_opponent();
+
+  GET_LEVEL(mob) = 15;
+  GET_HIT(ch) = GET_HIT(plain) = 1000;
+  GET_MANA(ch) = 100;
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(1000 + 6000, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(100 + 200, GET_MANA(ch));
+  darklight_kill(plain, mob);
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(plain));
+
+  /* Nothing more than five levels below is worth it. */
+  GET_LEVEL(mob) = 14;
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(7000, GET_HIT(ch));
+
+  /* Never past the most. */
+  GET_LEVEL(mob) = 20;
+  GET_HIT(ch) = GET_MAX_HIT(ch) - 5;
+  GET_MANA(ch) = GET_MAX_MANA(ch) - 5;
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(GET_MAX_HIT(ch), GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(GET_MAX_MANA(ch), GET_MANA(ch));
+}
+
+static void test_a_killing_blow_feeds_the_yielded(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 1);
+  struct char_data *mob = earthquake_target(GUARD, 10);
+
+  GET_LEVEL(mob) = 1;
+  GET_HIT(ch) = 1000;
+  TEST_ASSERT_EQUAL_INT(-1, damage(ch, mob, 100, SPELL_FIREBALL));
+  TEST_ASSERT_EQUAL_INT(7000, GET_HIT(ch));
+}
+
+static void test_bandages_only_keep_the_yielded_from_dying(void)
+{
+  struct char_data *ch = new_fighter(20);
+  struct char_data *yielded = new_remort(PATH_YIELDED, CLASS_REAVER, 20);
+
+  yielded->player.name = "yielded";
+  SET_SKILL(ch, SKILL_BANDAGE, 101);
+  GET_HIT(yielded) = 100;
+  run(do_bandage, ch, "yielded");
+  TEST_ASSERT_EQUAL_INT(100, GET_HIT(yielded));
+
+  GET_HIT(yielded) = -5;
+  GET_POS(yielded) = POS_INCAP;
+  run(do_bandage, ch, "yielded");
+  TEST_ASSERT_TRUE(GET_HIT(yielded) >= 0 && GET_HIT(yielded) <= 1);
+}
+
+static void test_siphon_heals_part_of_each_blow(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 1);
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(10, blood_percent(ch));
+  GET_LEVEL(ch) = 25;
+  TEST_ASSERT_EQUAL_INT(12, blood_percent(ch));
+  GET_LEVEL(ch) = 40;
+  TEST_ASSERT_EQUAL_INT(15, blood_percent(ch));
+
+  /* Twice as much below half health or for a blood price, but not both, and three
+   * times as much while glutting. */
+  GET_HIT(ch) = 100;
+  TEST_ASSERT_EQUAL_INT(30, blood_percent(ch));
+  ch->char_specials.blood_price = 1;
+  TEST_ASSERT_EQUAL_INT(30, blood_percent(ch));
+  GET_HIT(ch) = GET_MAX_HIT(ch);
+  TEST_ASSERT_EQUAL_INT(30, blood_percent(ch));
+  ch->char_specials.glut_rounds = 1;
+  TEST_ASSERT_EQUAL_INT(45, blood_percent(ch));
+  ch->char_specials.blood_price = ch->char_specials.glut_rounds = 0;
+
+  GET_HIT(ch) = 20000;
+  GET_MANA(ch) = 10;
+  damage(ch, mob, 100, TYPE_SLASH);
+  TEST_ASSERT_EQUAL_INT(20015, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(11, GET_MANA(ch));
+  /* A spell is not a blow. */
+  damage(ch, mob, 100, SPELL_FIREBALL);
+  TEST_ASSERT_EQUAL_INT(20015, GET_HIT(ch));
+  end_fight(ch, mob);
+
+  GET_CLASS(ch) = CLASS_WARRIOR;
+  TEST_ASSERT_EQUAL_INT(0, blood_percent(ch));
+}
+
+static void test_glut_heals_past_the_most_health(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 45);
+  int i;
+
+  GET_HIT(ch) = GET_MAX_HIT(ch) = 10000;
+  draw_blood(ch, 1000);
+  TEST_ASSERT_EQUAL_INT(10000, GET_HIT(ch));
+  run(do_glut, ch, "");
+  TEST_ASSERT_EQUAL_INT(5, ch->char_specials.glut_rounds);
+  draw_blood(ch, 1000);
+  TEST_ASSERT_EQUAL_INT(10450, GET_HIT(ch));
+  for (i = 0; i < 30; i++)
+    draw_blood(ch, 1000);
+  TEST_ASSERT_EQUAL_INT(12000, GET_HIT(ch));
+
+  /* It ends after five rounds, and has to wait. */
+  for (i = 0; i < 5; i++)
+    end_darklight_rounds(ch);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.glut_rounds);
+  run(do_glut, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.glut_rounds);
+}
+
+static void test_a_blood_price_buys_three_rounds(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 8);
+  int i;
+
+  run(do_bloodprice, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  GET_LEVEL(ch) = 9;
+  run(do_bloodprice, ch, "");
+  TEST_ASSERT_EQUAL_INT(1500, hurt(ch));
+  TEST_ASSERT_EQUAL_INT(25, blood_price_damage(ch, 100));
+  /* Once at a time. */
+  run(do_bloodprice, ch, "");
+  TEST_ASSERT_EQUAL_INT(1500, hurt(ch));
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+  TEST_ASSERT_EQUAL_INT(0, blood_price_damage(ch, 100));
+
+  /* It never kills. */
+  GET_HIT(ch) = 1500;
+  run(do_bloodprice, ch, "");
+  TEST_ASSERT_EQUAL_INT(1500, GET_HIT(ch));
+}
+
+static void test_harrow_keeps_part_of_what_it_takes(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 30);
+  struct char_data *mob = new_opponent();
+  int i, dam;
+
+  GET_HIT(ch) = 20000;
+  run(do_harrow, ch, "guard");
+  dam = hurt(mob);
+  TEST_ASSERT_TRUE(dam >= 33 && dam <= 54);
+  TEST_ASSERT_EQUAL_INT(20000 + dam / 2, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(985, GET_MANA(ch));
+
+  /* Not again for three rounds. */
+  run(do_harrow, ch, "");
+  TEST_ASSERT_EQUAL_INT(dam, hurt(mob));
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+
+  /* All of it from level 40. */
+  GET_LEVEL(ch) = 40;
+  GET_HIT(ch) = 20000;
+  GET_HIT(mob) = GET_MAX_HIT(mob);
+  run(do_harrow, ch, "");
+  TEST_ASSERT_TRUE(hurt(mob) > 0);
+  TEST_ASSERT_EQUAL_INT(20000 + hurt(mob), GET_HIT(ch));
+  end_fight(ch, mob);
+}
+
+static void test_a_killing_harrow_heals_only_what_was_left(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_REAVER, 40);
+  struct char_data *mob = earthquake_target(GUARD, 7);
+
+  GET_POS(mob) = POS_STANDING;
+  GET_HIT(ch) = 20000;
+  run(do_harrow, ch, "guard");
+  TEST_ASSERT_TRUE(DEAD(mob));
+  /* Level 0 is too far below for a feed. */
+  TEST_ASSERT_EQUAL_INT(20007, GET_HIT(ch));
+}
+
+static void test_hallowed_ground_burns_enemies_and_the_undead_more(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 20);
+  struct char_data *mob = new_opponent();
+  struct char_data *undead = new_undead(20);
+  struct char_data *bystander = new_opponent();
+  int i;
+
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  set_fighting(undead, ch);
+  burn_on_hallowed_ground();
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  run(do_hallow, ch, "");
+  TEST_ASSERT_EQUAL_INT(991, GET_MANA(ch));
+  burn_on_hallowed_ground();
+  TEST_ASSERT_TRUE(hurt(mob) >= 6 && hurt(mob) <= 13);
+  TEST_ASSERT_TRUE(hurt(undead) >= 9 && hurt(undead) <= 19);
+  TEST_ASSERT_EQUAL_INT(0, hurt(bystander));
+
+  /* Only where it was hallowed, and for ten rounds. */
+  GET_HIT(mob) = GET_MAX_HIT(mob);
+  ch->char_specials.hallow_room = 3002;
+  burn_on_hallowed_ground();
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  ch->char_specials.hallow_room = 3001;
+  for (i = 0; i < 10; i++)
+    end_darklight_rounds(ch);
+  burn_on_hallowed_ground();
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  end_fight(undead, mob);
+  end_fight(ch, mob);
+}
+
+static void test_final_rest_ends_lesser_undead(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 45);
+  struct char_data *lesser = new_undead(35);
+  struct char_data *equal = new_undead(36);
+  struct char_data *living = new_opponent();
+
+  GET_LEVEL(living) = 10;
+  set_fighting(lesser, ch);
+  set_fighting(equal, ch);
+  set_fighting(living, ch);
+  run(do_hallow, ch, "");
+  burn_on_hallowed_ground();
+  TEST_ASSERT_TRUE(DEAD(lesser));
+  TEST_ASSERT_TRUE(hurt(equal) > 0 && hurt(equal) < 50);
+  TEST_ASSERT_TRUE(hurt(living) > 0 && hurt(living) < 50);
+  end_fight(equal, living);
+  end_fight(ch, living);
+}
+
+static void test_last_rites_heal_the_group_in_the_room(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 12);
+  struct char_data *friend = new_fighter(12);
+  struct char_data *away = new_fighter(12);
+  struct char_data *mob = new_opponent();
+
+  GET_LEVEL(mob) = 12;
+  GET_HIT(ch) = GET_HIT(friend) = GET_HIT(away) = 1000;
+  join_group(friend, create_group(ch));
+  join_group(away, GROUP(ch));
+  char_from_room(away);
+  char_to_room(away, HALL);
+  darklight_kill(friend, mob);
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(friend));
+
+  run(do_hallow, ch, "");
+  darklight_kill(friend, mob);
+  TEST_ASSERT_EQUAL_INT(1000 + 4500, GET_HIT(friend));
+  TEST_ASSERT_EQUAL_INT(1000 + 4500, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(away));
+
+  GET_LEVEL(ch) = 35;
+  darklight_kill(friend, mob);
+  TEST_ASSERT_EQUAL_INT(5500, GET_HIT(friend));
+  GET_LEVEL(mob) = 30;
+  darklight_kill(friend, mob);
+  TEST_ASSERT_EQUAL_INT(5500 + 6000, GET_HIT(friend));
+}
+
+static void test_a_sanctum_shelters_the_group(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 39);
+  struct char_data *friend = new_fighter(39);
+  struct char_data *mob = new_opponent();
+
+  run(do_hallow, ch, "");
+  join_group(friend, create_group(ch));
+  damage(mob, friend, 100, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(100, hurt(friend));
+  GET_LEVEL(ch) = 40;
+  GET_HIT(friend) = GET_MAX_HIT(friend);
+  damage(mob, friend, 100, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(80, hurt(friend));
+
+  /* Nothing on top of a sanctuary. */
+  GET_HIT(friend) = GET_MAX_HIT(friend);
+  ch->char_specials.hallow_rounds = 0;
+  SET_BIT_AR(AFF_FLAGS(friend), AFF_SANCTUARY);
+  damage(mob, friend, 100, TYPE_HIT);
+  {
+    int alone = hurt(friend);
+
+    GET_HIT(friend) = GET_MAX_HIT(friend);
+    ch->char_specials.hallow_rounds = 5;
+    damage(mob, friend, 100, TYPE_HIT);
+    TEST_ASSERT_EQUAL_INT(alone, hurt(friend));
+  }
+  end_fight(friend, mob);
+}
+
+static void test_a_vigil_draws_the_groups_enemies(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_GRAVEWARDEN, 25);
+  struct char_data *friend = new_fighter(25);
+  struct char_data *mob = new_opponent();
+  struct char_data *other = new_opponent();
+
+  /* No use, and no wait, without an enemy. */
+  run(do_vigil, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.vigil_rounds);
+
+  join_group(friend, create_group(ch));
+  set_fighting(mob, friend);
+  set_fighting(friend, mob);
+  run(do_vigil, ch, "");
+  TEST_ASSERT_EQUAL_INT(5, ch->char_specials.vigil_rounds);
+  TEST_ASSERT_EQUAL_PTR(ch, FIGHTING(mob));
+  TEST_ASSERT_NULL(FIGHTING(other));
+  damage(mob, ch, 100, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(75, hurt(ch));
+  end_darklight(ch);
+  run(do_vigil, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.vigil_rounds);
+  end_fight(ch, mob);
+  end_fight(friend, other);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -6447,5 +6831,20 @@ int main(void)
   RUN_TEST(test_twincast_needs_one_spell_of_each_kind);
   RUN_TEST(test_two_manaburns_silence_a_monster);
   RUN_TEST(test_unravel_ends_a_sanctuary_that_a_monster_was_made_with);
+  RUN_TEST(test_the_undead_know_who_yielded_and_who_ascended);
+  RUN_TEST(test_the_ascended_are_stronger_below_half_health);
+  RUN_TEST(test_the_yielded_feed_on_their_own_kills);
+  RUN_TEST(test_a_killing_blow_feeds_the_yielded);
+  RUN_TEST(test_bandages_only_keep_the_yielded_from_dying);
+  RUN_TEST(test_siphon_heals_part_of_each_blow);
+  RUN_TEST(test_glut_heals_past_the_most_health);
+  RUN_TEST(test_a_blood_price_buys_three_rounds);
+  RUN_TEST(test_harrow_keeps_part_of_what_it_takes);
+  RUN_TEST(test_a_killing_harrow_heals_only_what_was_left);
+  RUN_TEST(test_hallowed_ground_burns_enemies_and_the_undead_more);
+  RUN_TEST(test_final_rest_ends_lesser_undead);
+  RUN_TEST(test_last_rites_heal_the_group_in_the_room);
+  RUN_TEST(test_a_sanctum_shelters_the_group);
+  RUN_TEST(test_a_vigil_draws_the_groups_enemies);
   return UNITY_END();
 }

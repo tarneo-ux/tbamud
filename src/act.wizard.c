@@ -28,6 +28,7 @@
 #include "genzon.h" /* for real_zone_by_thing */
 #include "class.h"
 #include "race.h"
+#include "remort.h"
 #include "spec_procs.h"
 #include "genolc.h"
 #include "genobj.h"
@@ -803,6 +804,16 @@ static void do_stat_character(struct char_data *ch, struct char_data *k)
   send_to_char(ch, "%s%s, Lev: [%s%2d%s], XP: [%s%7d%s], Align: [%4d]\r\n",
 	IS_NPC(k) ? "Mobile" : "Class: ", IS_NPC(k) ? "" : buf, CCYEL(ch, C_NRM), GET_LEVEL(k), CCNRM(ch, C_NRM),
 	CCYEL(ch, C_NRM), GET_EXP(k), CCNRM(ch, C_NRM), GET_ALIGNMENT(k));
+
+  if (!IS_NPC(k) && GET_REMORTS(k) > 0) {
+    send_to_char(ch, "Path: %s, Remorts: %d, First: %s %s, Remembers:", path_name(GET_PATH(k)), GET_REMORTS(k),
+      race_name(GET_FIRST_RACE(k)), pc_class_types[GET_FIRST_CLASS(k)]);
+    for (i = 0; i < NUM_REMEMBERED; i++)
+      if (GET_REMEMBERED(k, i).num)
+        send_to_char(ch, " [%s, level %d, %d%%]", skill_name(GET_REMEMBERED(k, i).num),
+          GET_REMEMBERED(k, i).level, GET_REMEMBERED(k, i).learned);
+    send_to_char(ch, "\r\n");
+  }
 
   if (!IS_NPC(k)) {
     char buf1[64], buf2[64];
@@ -2857,10 +2868,10 @@ ACMD(do_show)
 
   /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "LvL - Mu Cl Th Wa Sb Rg Pa Tg\r\n----------------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "LvL - Mu Cl Th Wa Sb Rg Pa Tg Re Gw\r\n-----------------------------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d\r\n", j, 
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d\r\n", j,
 				base_attack_bonus(CLASS_MAGIC_USER, j),
 				base_attack_bonus(CLASS_CLERIC, j),
 				base_attack_bonus(CLASS_THIEF, j),
@@ -2868,7 +2879,9 @@ ACMD(do_show)
 				base_attack_bonus(CLASS_SPELLBLADE, j),
 				base_attack_bonus(CLASS_RUNEGUARD, j),
 				base_attack_bonus(CLASS_PALADIN, j),
-				base_attack_bonus(CLASS_THEURGE, j));
+				base_attack_bonus(CLASS_THEURGE, j),
+				base_attack_bonus(CLASS_REAVER, j),
+				base_attack_bonus(CLASS_GRAVEWARDEN, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;
@@ -2879,8 +2892,8 @@ ACMD(do_show)
 
   /* show experience tables */
   case 12:
-    /* Of the hybrids, the theurge pays what a magic user does, and the others
-     * what a warrior does. */
+    /* Of the hybrids, the theurge pays what a magic user does. The others, and the
+     * remort classes, pay what a warrior does. */
     len = strlcpy(buf, "LvL - Mu     Cl     Th     Wa\r\n--------------------------\r\n", sizeof(buf));
 
     for (i = 1; i < LVL_IMMORT; i++) { 

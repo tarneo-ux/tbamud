@@ -36,7 +36,7 @@ static const char *how_good(int percent);
 static void npc_steal(struct char_data *ch, struct char_data *victim);
 
 /* Special procedures for mobiles. */
-static int spell_sort_info[MAX_SKILLS + 1];
+int spell_sort_info[MAX_SKILLS + 1];
 
 
 
@@ -134,7 +134,7 @@ static size_t list_known(struct char_data *ch, bool spells, char *buf, size_t le
 
   for (sortpos = 1; sortpos <= MAX_SKILLS; sortpos++) {
     i = spell_sort_info[sortpos];
-    if (is_spell(i) != spells || GET_LEVEL(ch) < spell_info[i].min_level[(int) GET_CLASS(ch)])
+    if (is_spell(i) != spells || GET_LEVEL(ch) < ability_level(ch, i))
       continue;
     describe_skill(ch, i, state, sizeof(state));
     ret = snprintf(buf + len, size - len, "%-20s %s\r\n", spell_info[i].name, state);
@@ -164,8 +164,11 @@ void list_skills(struct char_data *ch)
     if (len < sizeof(buf2))
       len += snprintf(buf2 + len, sizeof(buf2) - len,
 	"\r\nYour class can learn these spells at your level:\r\n");
+    start = len;
     if (len < sizeof(buf2))
       len = list_known(ch, TRUE, buf2, len, sizeof(buf2));
+    if (len == start && len < sizeof(buf2))
+      len += snprintf(buf2 + len, sizeof(buf2) - len, "None yet.\r\n");
   }
 
   len = list_class_powers(ch, buf2, len, sizeof(buf2));
@@ -249,7 +252,7 @@ SPECIAL(guild)
   skill_num = find_skill_num(argument);
 
   if (skill_num < 1 ||
-      GET_LEVEL(ch) < spell_info[skill_num].min_level[(int) GET_CLASS(ch)]) {
+      GET_LEVEL(ch) < ability_level(ch, skill_num)) {
     send_to_char(ch, "You do not know of that %s.\r\n", SPLSKL(ch));
     return (TRUE);
   }

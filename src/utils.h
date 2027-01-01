@@ -91,6 +91,7 @@ int count_non_protocol_chars(char * str);
 char *right_trim_whitespace(const char *string);
 void remove_from_string(char *string, const char *to_remove);
 int apply_happy_hour_exp_bonus(int gain);
+bool	senses_undead(const struct char_data *sub, const struct char_data *obj);
 int calculate_exp_gain(const struct char_data *ch, int gain);
 /* In race.c. Declared here for the macros below and for utils.c. */
 bool race_sees_in_dark(const struct char_data *ch, room_rnum room);
@@ -679,6 +680,15 @@ do                                                              \
 #define GET_STAT_POINTS_USED(ch) CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.stat_points_used))
 /** When ch last used one of the TIMED_ powers of the hybrid classes. */
 #define GET_LAST_POWER(ch, i)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_power[i]))
+/** How ch has answered the darklight: a PATH_ number. */
+#define GET_PATH(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.path))
+/** Times ch has begun again at level 1. See remort.c. */
+#define GET_REMORTS(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remorts))
+/** The race and class of ch's first life, once they have remorted. */
+#define GET_FIRST_RACE(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.first_race))
+#define GET_FIRST_CLASS(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.first_class))
+/** One of the abilities ch remembers from an earlier life. */
+#define GET_REMEMBERED(ch, i)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remembered[i]))
 /** When ch last vanished. */
 #define GET_LAST_VANISH(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_vanish))
 /** Get channel history i for ch. */
@@ -764,7 +774,7 @@ do                                                              \
 #define IS_IN_OLC(d)   ((STATE(d) >= FIRST_OLC_STATE) && (STATE(d) <= LAST_OLC_STATE))
 
 /** Defines whether d is playing or not. */
-#define IS_PLAYING(d)   (IS_IN_OLC(d) || STATE(d) == CON_PLAYING)
+#define IS_PLAYING(d)   (IS_IN_OLC(d) || STATE(d) == CON_PLAYING || STATE(d) == CON_REMORT)
 
 /** Defines if it is ok to send a message to ch. */
 #define SENDOK(ch)	(((ch)->desc || SCRIPT_CHECK((ch), MTRIG_ACT)) && \
@@ -866,7 +876,7 @@ do                                                              \
 
 /** Defines if sub character can see the invisible obj character. */
 #define INVIS_OK(sub, obj) \
- (AFF_FLAGGED((obj), AFF_OUTLINED) || \
+ (AFF_FLAGGED((obj), AFF_OUTLINED) || senses_undead((sub), (obj)) || \
  ((!AFF_FLAGGED((obj),AFF_INVISIBLE) || AFF_FLAGGED(sub,AFF_DETECT_INVIS)) && \
  (!AFF_FLAGGED((obj), AFF_HIDE) || AFF_FLAGGED(sub, AFF_SENSE_LIFE))))
 
@@ -985,6 +995,19 @@ do                                                              \
 /** 1 if ch is a theurge, 0 if not. */
 #define IS_THEURGE(ch)		(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_THEURGE))
+
+/** 1 if ch is a reaver, 0 if not. */
+#define IS_REAVER(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_REAVER))
+/** 1 if ch is a gravewarden, 0 if not. */
+#define IS_GRAVEWARDEN(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_GRAVEWARDEN))
+/** 1 if ch gave in to the darklight, 0 if not. */
+#define IS_YIELDED(ch)		(!IS_NPC(ch) && GET_PATH(ch) == PATH_YIELDED)
+/** 1 if ch rose beyond the darklight, 0 if not. */
+#define IS_ASCENDED(ch)		(!IS_NPC(ch) && GET_PATH(ch) == PATH_ASCENDED)
+/** 1 if ch is an undead monster, 0 if not. */
+#define IS_UNDEAD(ch)		(IS_NPC(ch) && MOB_FLAGGED((ch), MOB_UNDEAD))
 
 /** Defines if ch is outdoors or not. */
 #define OUTSIDE(ch) (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_INDOORS))

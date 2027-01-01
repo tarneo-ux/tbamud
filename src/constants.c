@@ -343,6 +343,7 @@ const char *connected_types[] = {
   "Select race kind",
   "Select score",
   "Select score",
+  "Remorting",
   "\n"
 };
 
@@ -481,6 +482,8 @@ const char *extra_bits[] = {
   "ANTI_RUNEGUARD",
   "ANTI_PALADIN",
   "ANTI_THEURGE",
+  "ANTI_REAVER",
+  "ANTI_GRAVEWARDEN",
   "\n"
 };
 

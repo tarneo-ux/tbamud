@@ -28,6 +28,7 @@
 #include "dg_scripts.h"
 #include "quest.h"
 #include "hybrid.h"
+#include "race.h"
 
 /* The states of char_specials.twincast. */
 #define TWINCAST_READY         1  /* The next spell takes no time. */
@@ -67,7 +68,19 @@ static const struct {
   { CLASS_PALADIN, 40, "stronger aura", "Your resolve now gives your group +3 to saving throws." },
   { CLASS_PALADIN, 46, "aegis", "You can now be the aegis of a friend.  See HELP AEGIS." },
   { CLASS_THEURGE, 10, "confluence", "Your two kinds of magic begin to feed each other.  See HELP CONFLUENCE." },
-  { CLASS_THEURGE, 45, "twincast", "You can now cast two spells in one round.  See HELP TWINCAST." }
+  { CLASS_THEURGE, 45, "twincast", "You can now cast two spells in one round.  See HELP TWINCAST." },
+  { CLASS_REAVER, 1, "siphon", "Your blows drink in the life they spill." },
+  { CLASS_REAVER, 9, "blood price", "You can now pay for harder blows in blood.  See HELP BLOODPRICE." },
+  { CLASS_REAVER, 16, "harrow", "You can now tear the life out of an enemy.  See HELP HARROW." },
+  { CLASS_REAVER, 25, "stronger siphon", "Your siphon now heals you for 12% of the damage you do." },
+  { CLASS_REAVER, 40, "strongest siphon", "Your siphon now heals you for 15% of the damage you do, and harrow for all of it." },
+  { CLASS_REAVER, 45, "glut", "You can now gorge yourself on a fight.  See HELP GLUT." },
+  { CLASS_GRAVEWARDEN, 1, "hallow", "You can make the ground holy.  See HELP HALLOW." },
+  { CLASS_GRAVEWARDEN, 12, "last rites", "A kill on ground you have hallowed now heals your whole group." },
+  { CLASS_GRAVEWARDEN, 25, "stand vigil", "You can now draw every enemy to yourself.  See HELP VIGIL." },
+  { CLASS_GRAVEWARDEN, 35, "stronger last rites", "Your last rites now heal your group for 20%." },
+  { CLASS_GRAVEWARDEN, 40, "sanctum", "Ground you have hallowed now shelters your group." },
+  { CLASS_GRAVEWARDEN, 45, "final rest", "Ground you have hallowed now lays lesser undead to rest at once." }
 };
 
 bool has_power(struct char_data *ch, int power)
@@ -113,7 +126,9 @@ static const struct {
   { POWER_LAY_ON_HANDS, 5 * 60, "lay on hands" },
   { POWER_AEGIS, 5 * 60, "aegis" },
   { POWER_TWINCAST, 3 * 60, "twincast" },
-  { POWER_LAST_RUNE, 30 * 60, "last rune" }
+  { POWER_LAST_RUNE, 30 * 60, "last rune" },
+  { POWER_GLUT, 5 * 60, "glut" },
+  { POWER_VIGIL, 3 * 60, "stand vigil" }
 };
 
 /* The seconds until ch can use a TIMED_ power again, or 0. */
@@ -125,7 +140,7 @@ int timed_power_wait(struct char_data *ch, int timed)
 }
 
 /* Whether ch has a TIMED_ power and can use it now. Tells ch if not. */
-static bool timed_power_ready(struct char_data *ch, int timed)
+bool timed_power_ready(struct char_data *ch, int timed)
 {
   int wait;
 
@@ -395,7 +410,7 @@ void answer_with_runes(struct char_data *victim, struct char_data *attacker)
 {
   int runes = active_runes(victim);
 
-  if ((runes & RUNE_BIT_SEALING) && rand_number(1, 100) <= SEALING_CHANCE) {
+  if ((runes & RUNE_BIT_SEALING) && !race_is_unbound(attacker) && rand_number(1, 100) <= SEALING_CHANCE) {
     act("Your rune of sealing slows $N down!", FALSE, victim, 0, attacker, TO_CHAR);
     act("A cold rune on $n's shield slows you down!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
     act("A cold rune on $n's shield slows $N down!", FALSE, victim, 0, attacker, TO_NOTVICT);
@@ -438,8 +453,15 @@ bool last_rune_holds(struct char_data *ch, int dam)
   return TRUE;
 }
 
+/* Whether ch has learned a spell of the hybrids, in this life or an earlier one. A
+ * scroll is not enough. */
+bool has_hybrid_spell(struct char_data *ch, int spellnum)
+{
+  return !IS_NPC(ch) && knows_spell(ch, spellnum);
+}
+
 /* Whether tch is an enemy that fights ch or ch's group. */
-static bool fights_group_of(struct char_data *tch, struct char_data *ch)
+bool fights_group_of(struct char_data *tch, struct char_data *ch)
 {
   struct char_data *target = FIGHTING(tch);
 
@@ -530,13 +552,13 @@ int hybrid_blow_damage(struct char_data *ch, struct char_data *victim, int *elem
   int dam = 0, strike;
 
   *elements = 0;
-  if (IS_SPELLBLADE(ch) && ch->char_specials.imbued_hits && weapon_of(ch) && !GET_EQ(ch, WEAR_SHIELD)) {
+  if (!IS_NPC(ch) && ch->char_specials.imbued_hits && weapon_of(ch) && !GET_EQ(ch, WEAR_SHIELD)) {
     *elements = ch->char_specials.imbued;
     ch->char_specials.imbued_hits--;
     dam += element_roll(ch, victim, *elements);
   }
 
-  if (IS_PALADIN(ch) && !IS_EVIL(ch)) {
+  if (!IS_NPC(ch) && !IS_EVIL(ch)) {
     if (ch->char_specials.holy_strike) {
       ch->char_specials.holy_strike = FALSE;
       strike = dice(1, 8) + GET_LEVEL(ch) / 4;
@@ -558,7 +580,7 @@ void hybrid_blow_effects(struct char_data *ch, struct char_data *victim, int ele
     return;
 
   if (!DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim)) {
-    if ((elements & IMBUED_ICE) && rand_number(1, 100) <= ELEMENT_CHANCE) {
+    if ((elements & IMBUED_ICE) && !race_is_unbound(victim) && rand_number(1, 100) <= ELEMENT_CHANCE) {
       act("The cold in your weapon slows $N down!", FALSE, ch, 0, victim, TO_CHAR);
       act("The cold in $n's weapon slows you down!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
       act("The cold in $n's weapon slows $N down!", FALSE, ch, 0, victim, TO_NOTVICT);
@@ -586,7 +608,8 @@ ACMD(do_imbue)
   char arg[MAX_INPUT_LENGTH];
   int i, chosen[2], num = 0, first;
 
-  if (IS_NPC(ch) || !IS_SPELLBLADE(ch)) {
+  if (!has_hybrid_spell(ch, SPELL_IMBUE_FIRE) && !has_hybrid_spell(ch, SPELL_IMBUE_ICE) &&
+      !has_hybrid_spell(ch, SPELL_IMBUE_LIGHTNING)) {
     send_to_char(ch, "You have no idea how.\r\n");
     return;
   }
@@ -701,7 +724,7 @@ ACMD(do_strike)
   char arg[MAX_INPUT_LENGTH];
   struct char_data *vict = NULL;
 
-  if (IS_NPC(ch) || !IS_PALADIN(ch)) {
+  if (!has_hybrid_spell(ch, SPELL_HOLY_STRIKE)) {
     send_to_char(ch, "You have no idea how.\r\n");
     return;
   }
@@ -980,11 +1003,11 @@ void hybrid_spell(struct char_data *ch, int spellnum, int level)
   case SPELL_IMBUE_FIRE:
   case SPELL_IMBUE_ICE:
   case SPELL_IMBUE_LIGHTNING:
-    if (IS_SPELLBLADE(ch))
+    if (has_hybrid_spell(ch, spellnum))
       imbue_weapon(ch, spellnum - SPELL_IMBUE_FIRE, level);
     break;
   case SPELL_HOLY_STRIKE:
-    if (IS_PALADIN(ch)) {
+    if (has_hybrid_spell(ch, spellnum)) {
       ch->char_specials.holy_strike = TRUE;
       send_to_char(ch, "Holy light gathers for your next blow.\r\n");
       act("Holy light gathers around $n's hands.", TRUE, ch, 0, 0, TO_ROOM);
