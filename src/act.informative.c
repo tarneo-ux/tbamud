@@ -929,244 +929,502 @@ ACMD(do_gold)
     send_to_char(ch, "You have %d gold coins.\r\n", GET_GOLD(ch));
 }
 
+/* The score screen */
+#define SCORE_WIDTH   78  /* Columns it may use. */
+#define SCORE_INDENT  16  /* Where the text behind a label starts. */
+#define SCORE_BAR     30  /* Characters inside a bar. */
+
+/* The length of a color code at s, or 0 if there is none. */
+static int color_code_length(const char *s)
+{
+  const char *end = NULL;
+
+  if (*s == '\x1B')
+    end = strchr(s, 'm');
+  else if (*s == '\t' && s[1] == '[')
+    end = strchr(s, ']');
+  else if (*s == '\t' && s[1])
+    end = s + 1;
+  return end ? (int) (end - s) + 1 : 0;
+}
+
+/** Show a label of the score screen with text behind it. Text that is too long
+ * goes on in the next line, below where it started.
+ * @param label What to call it, or "" to go on with the label above. */
+void score_line(struct char_data *ch, const char *label, const char *format, ...)
+{
+  char text[MAX_STRING_LENGTH / 4], out[MAX_STRING_LENGTH / 2];
+  const char *s, *word;
+  size_t len;
+  int column = SCORE_INDENT, width, code;
+  va_list args;
+
+  va_start(args, format);
+  vsnprintf(text, sizeof(text), format, args);
+  va_end(args);
+
+  len = snprintf(out, sizeof(out), "  %-*s", SCORE_INDENT - 2, label);
+  for (s = text; *s; s = word) {
+    /* A word, with the spaces in front of it. */
+    for (word = s, width = 0; *word == ' '; word++)
+      width++;
+    while (*word && *word != ' ')
+      if ((code = color_code_length(word)))
+        word += code;
+      else {
+        word++;
+        width++;
+      }
+    if (column + width > SCORE_WIDTH && column > SCORE_INDENT) {
+      for (; *s == ' '; s++)
+        width--;
+      len += snprintf(out + len, sizeof(out) - len, "\r\n%*s", SCORE_INDENT, "");
+      column = SCORE_INDENT;
+    }
+    if (len + (word - s) + SCORE_INDENT + 8 >= sizeof(out))
+      break;
+    memcpy(out + len, s, word - s);
+    len += word - s;
+    out[len] = '\0';
+    column += width;
+  }
+  send_to_char(ch, "%s%s\r\n", out, QNRM);
+}
+
+/** Show on the score screen when a power can be used again. */
+void score_ready(struct char_data *ch, const char *label, int seconds)
+{
+  if (seconds > 0)
+    score_line(ch, label, "Ready in %d second%s", seconds, seconds == 1 ? "" : "s");
+  else
+    score_line(ch, label, "%sReady", QGRN);
+}
+
+static void score_heading(struct char_data *ch, const char *title)
+{
+  char line[SCORE_WIDTH + 1];
+  int len = SCORE_WIDTH - strlen(title) - 1;
+
+  memset(line, '-', len);
+  line[len] = '\0';
+  send_to_char(ch, "\r\n%s%s%s %s\r\n", QCYN, title, QNRM, line);
+}
+
+/* Two labels with short values in one line. */
+static void score_pair(struct char_data *ch, const char *label, const char *color,
+  const char *value, const char *label2, const char *value2)
+{
+  send_to_char(ch, "  %-14s%s%-22s%s  %-16s%s%s%s\r\n", label, color, value, QNRM,
+    label2, QBWHT, value2, QNRM);
+}
+
+/* The part of a bar that is full. It looks empty or full only if it is. */
+static int bar_fill(int now, int most)
+{
+  if (now <= 0 || most <= 0)
+    return 0;
+  if (now >= most)
+    return SCORE_BAR;
+  return MAX(1, (int) ((long long) now * SCORE_BAR / most));
+}
+
+static void score_bar(struct char_data *ch, const char *label, const char *color, int now, int most)
+{
+  static const char full[] = "##############################", empty[] = "------------------------------";
+  int fill = bar_fill(now, most);
+
+  send_to_char(ch, "  %-14s[%s%.*s%s%.*s]", label, color, fill, full, QNRM, SCORE_BAR - fill, empty);
+}
+
+static void score_points(struct char_data *ch, const char *label, const char *color, int now, int most)
+{
+  score_bar(ch, label, color, now, most);
+  send_to_char(ch, "  %s%4d%s / %d\r\n", color, now, QNRM, most);
+}
+
+/* Write a number with commas into buf. */
+static const char *with_commas(int number, char *buf, size_t size)
+{
+  char digits[16];
+  size_t len = 0;
+  int i, count = snprintf(digits, sizeof(digits), "%u", number < 0 ? 0U - number : (unsigned) number);
+
+  *buf = '\0';
+  if (number < 0)
+    len = snprintf(buf, size, "-");
+  for (i = 0; i < count && len + 2 < size; i++)
+    len += snprintf(buf + len, size - len, "%c%s", digits[i],
+      (count - i) % 3 == 1 && i < count - 1 ? "," : "");
+  return buf;
+}
+
+/* Add to a list with commas between its entries. */
+static void list_add(char *list, size_t size, const char *format, ...) __attribute__ ((format (printf, 3, 4)));
+static void list_add(char *list, size_t size, const char *format, ...)
+{
+  size_t len = strlen(list);
+  va_list args;
+
+  if (len)
+    len += snprintf(list + len, size - len, ", ");
+  if (len >= size)
+    return;
+  va_start(args, format);
+  vsnprintf(list + len, size - len, format, args);
+  va_end(args);
+}
+
+/* What to call a bonus from a spell, behind its number. */
+static const char *affect_bonus_name(int location)
+{
+  switch (location) {
+  case APPLY_AGE:           return "years of age";
+  case APPLY_CHAR_WEIGHT:   return "weight";
+  case APPLY_CHAR_HEIGHT:   return "height";
+  case APPLY_MANA:          return "mana";
+  case APPLY_HIT:           return "hit points";
+  case APPLY_MOVE:          return "movement";
+  case APPLY_HITROLL:       return "to hit";
+  case APPLY_DAMROLL:       return "damage";
+  case APPLY_SAVING_FORT:   return "Fortitude";
+  case APPLY_SAVING_REFLEX: return "Reflex";
+  case APPLY_SAVING_WILL:   return "Will";
+  case APPLY_STR:
+  case APPLY_DEX:
+  case APPLY_INT:
+  case APPLY_WIS:
+  case APPLY_CON:
+  case APPLY_CHA:           return score_name(location);
+  }
+  return location >= FIRST_BONUS_APPLY && location < NUM_APPLIES ?
+    bonus_info[location - FIRST_BONUS_APPLY].name : NULL;
+}
+
+/* Whether two affects are parts of the same spell. Scripts share one number for all
+ * that they do, so those also have to end together. */
+static bool same_spell(const struct affected_type *a, const struct affected_type *b)
+{
+  return a->spell == b->spell && (a->spell != SPELL_DG_AFFECT || a->duration == b->duration);
+}
+
+/* What the spell that af belongs to changes, for score. */
+static void describe_affect(struct char_data *ch, struct affected_type *af, char *buf, size_t size)
+{
+  struct affected_type *part;
+  const char *name;
+  int saves[3] = { 0, 0, 0 }, i;
+  bool one_bonus;
+
+  *buf = '\0';
+  for (part = af; part; part = part->next)
+    if (same_spell(part, af) && part->location >= APPLY_SAVING_FORT && part->location <= APPLY_SAVING_WILL)
+      saves[part->location - APPLY_SAVING_FORT] += part->modifier;
+  one_bonus = saves[0] && saves[0] == saves[1] && saves[0] == saves[2];
+
+  for (part = af; part; part = part->next) {
+    if (!same_spell(part, af) || !part->modifier)
+      continue;
+    if (part->location == APPLY_AC) {
+      /* Ten armor points are one armor class. */
+      if (part->modifier % 10)
+        list_add(buf, size, "%+d armor points", part->modifier);
+      else
+        list_add(buf, size, "%+d armor class", part->modifier / 10);
+    } else if (one_bonus && part->location >= APPLY_SAVING_FORT && part->location <= APPLY_SAVING_WILL)
+      continue;
+    else if ((name = affect_bonus_name(part->location)))
+      list_add(buf, size, "%+d%s %s", part->modifier, apply_unit(part->location), name);
+  }
+  if (one_bonus)
+    list_add(buf, size, "%+d to saving throws", saves[0]);
+
+  if (is_rune(af->spell) && !GET_EQ(ch, WEAR_SHIELD))
+    list_add(buf, size, "needs a shield to work");
+  else if (af == shield_affect(ch)) {
+    if (af->spell == SPELL_MIRROR_IMAGE)
+      list_add(buf, size, "%d image%s left", af->modifier, af->modifier == 1 ? "" : "s");
+    else
+      list_add(buf, size, "absorbs %d more damage", af->modifier);
+  }
+
+  /* The list of affects counts down to 0, and ends one hour after that. */
+  if (af->duration >= 0) {
+    i = af->duration + 1;
+    list_add(buf, size, "%d hour%s left", i, i == 1 ? "" : "s");
+  }
+}
+
+static void score_spells(struct char_data *ch)
+{
+  struct affected_type *af, *before;
+  char buf[MAX_STRING_LENGTH / 8], name[64];
+  bool found = FALSE;
+
+  for (af = ch->affected; af; af = af->next) {
+    /* Someone who tries to sneak is not told whether it worked. */
+    if (af->spell == SKILL_SNEAK)
+      continue;
+    for (before = ch->affected; before != af && !same_spell(before, af); before = before->next)
+      ;
+    if (before != af)
+      continue;
+    describe_affect(ch, af, buf, sizeof(buf));
+    strlcpy(name, af->spell == SPELL_DG_AFFECT ? "other magic" : skill_name(af->spell), sizeof(name));
+    score_line(ch, found ? "" : "Spells", "%s%s%s", CAP(name), *buf ? ": " : "", buf);
+    found = TRUE;
+  }
+}
+
+/* Whether a flag is on ch without a spell that score already lists. */
+static bool flag_without_spell(struct char_data *ch, int flag)
+{
+  struct affected_type *af;
+
+  if (!AFF_FLAGGED(ch, flag))
+    return FALSE;
+  for (af = ch->affected; af; af = af->next)
+    if (IS_SET_AR(af->bitvector, flag))
+      return FALSE;
+  return TRUE;
+}
+
+static void score_condition(struct char_data *ch)
+{
+  char buf[MAX_STRING_LENGTH / 8] = "";
+  const char *bad = QBRED, *nrm = QNRM;
+
+  switch (GET_POS(ch)) {
+  case POS_DEAD:
+    list_add(buf, sizeof(buf), "%sDead%s", bad, nrm);
+    break;
+  case POS_MORTALLYW:
+    list_add(buf, sizeof(buf), "%sMortally wounded, and in need of help%s", bad, nrm);
+    break;
+  case POS_INCAP:
+    list_add(buf, sizeof(buf), "%sIncapacitated, and slowly fading away%s", bad, nrm);
+    break;
+  case POS_STUNNED:
+    list_add(buf, sizeof(buf), "%sStunned, and unable to move%s", bad, nrm);
+    break;
+  case POS_SLEEPING:
+    list_add(buf, sizeof(buf), "Sleeping");
+    break;
+  case POS_RESTING:
+    list_add(buf, sizeof(buf), "%s", IS_MEDITATING(ch) ? "Meditating" : "Resting");
+    break;
+  case POS_SITTING:
+    if (SITTING(ch))
+      list_add(buf, sizeof(buf), "Sitting upon %s", SITTING(ch)->short_description);
+    else
+      list_add(buf, sizeof(buf), "Sitting");
+    break;
+  case POS_FIGHTING:
+    list_add(buf, sizeof(buf), "Fighting %s", FIGHTING(ch) ? PERS(FIGHTING(ch), ch) : "thin air");
+    break;
+  case POS_STANDING:
+    list_add(buf, sizeof(buf), "Standing");
+    break;
+  default:
+    list_add(buf, sizeof(buf), "Floating");
+    break;
+  }
+
+  if (GET_COND(ch, HUNGER) == 0)
+    list_add(buf, sizeof(buf), "%shungry%s", bad, nrm);
+  if (GET_COND(ch, THIRST) == 0)
+    list_add(buf, sizeof(buf), "%sthirsty%s", bad, nrm);
+  if (GET_COND(ch, DRUNK) > 10)
+    list_add(buf, sizeof(buf), "%sdrunk%s", bad, nrm);
+  if (AFF_FLAGGED(ch, AFF_POISON))
+    list_add(buf, sizeof(buf), "%spoisoned (%s)%s", bad, poison_level_name(poison_level(ch)), nrm);
+  if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
+    list_add(buf, sizeof(buf), "%sblind%s", bad, nrm);
+  if (AFF_FLAGGED(ch, AFF_CHARM))
+    list_add(buf, sizeof(buf), "%scharmed%s", bad, nrm);
+  if (AFF_FLAGGED(ch, AFF_OUTLINED))
+    list_add(buf, sizeof(buf), "%soutlined by pale light, so anyone can see you%s", bad, nrm);
+  if (weakened_by_daylight(ch))
+    list_add(buf, sizeof(buf), "%sdaylight weakens your attacks and saving throws%s", bad, nrm);
+  if (ch->char_specials.regen_rounds)
+    list_add(buf, sizeof(buf), "wounds closing by themselves");
+  if (flag_without_spell(ch, AFF_INVISIBLE))
+    list_add(buf, sizeof(buf), "invisible");
+  if (flag_without_spell(ch, AFF_SANCTUARY))
+    list_add(buf, sizeof(buf), "protected by sanctuary");
+  if (flag_without_spell(ch, AFF_DETECT_INVIS))
+    list_add(buf, sizeof(buf), "sees invisible things");
+  if (flag_without_spell(ch, AFF_INFRAVISION))
+    list_add(buf, sizeof(buf), "sees in the dark");
+  if (PRF_FLAGGED(ch, PRF_SUMMONABLE))
+    list_add(buf, sizeof(buf), "other players can summon you");
+
+  score_line(ch, "Condition", "%s", buf);
+}
+
+static void score_resistances(struct char_data *ch)
+{
+  char buf[MAX_INPUT_LENGTH] = "";
+  int i, percent;
+
+  for (i = DAMAGE_NONE + 1; i < NUM_DAMAGE_TYPES; i++)
+    if ((percent = resists_damage(ch, i) ? 50 : damage_resistance(ch, i)))
+      list_add(buf, sizeof(buf), "%d%% less %s damage", percent,
+        i == DAMAGE_DEATH ? "death magic" : damage_types[i]);
+  if (*buf)
+    score_line(ch, "Resistances", "%s", CAP(buf));
+}
+
+static void score_items(struct char_data *ch)
+{
+  char buf[MAX_STRING_LENGTH / 8] = "";
+  struct obj_data *obj;
+  const char *label = "From items", *name, *end;
+  int i, j;
+
+  for (i = FIRST_BONUS_APPLY; i < NUM_APPLIES; i++) {
+    /* Resistances have their own line. */
+    if ((i >= APPLY_RESIST_FIRE && i <= APPLY_RESIST_POISON) || !apply_bonus(ch, i))
+      continue;
+    /* "Regen" will do here, so that both kinds fit in one line. */
+    name = bonus_info[i - FIRST_BONUS_APPLY].name;
+    end = strstr(name, "eneration");
+    list_add(buf, sizeof(buf), "%.*s %+d%s%s", (int) (end ? end - name : strlen(name)), name,
+      apply_bonus(ch, i), apply_unit(i),
+      apply_bonus(ch, i) == bonus_info[i - FIRST_BONUS_APPLY].limit ? " (the most)" : "");
+  }
+  if (*buf) {
+    score_line(ch, label, "%s", CAP(buf));
+    label = "";
+  }
+
+  for (i = 0; i < NUM_WEARS; i++)
+    for (j = 0; (obj = GET_EQ(ch, i)) && j < NUM_ABILITIES; j++)
+      if (item_has_ability(obj, j)) {
+        strlcpy(buf, obj->short_description, sizeof(buf));
+        score_line(ch, label, "%s%s: %s", CAP(buf), QNRM, ability_info[j].text);
+        label = "";
+      }
+}
+
+static void score_progress(struct char_data *ch)
+{
+  struct time_info_data playing = *real_time_passed((time(0) - ch->player.time.logon) +
+    ch->player.time.played, 0);
+  qst_rnum rnum;
+  char buf[64], buf2[64];
+
+  snprintf(buf2, sizeof(buf2), "%d", GET_QUESTPOINTS(ch));
+  score_pair(ch, "Gold", QYEL, with_commas(GET_GOLD(ch), buf, sizeof(buf)), "Quest points", buf2);
+  snprintf(buf2, sizeof(buf2), "%d day%s, %d hour%s", playing.day, playing.day == 1 ? "" : "s",
+    playing.hours, playing.hours == 1 ? "" : "s");
+  score_pair(ch, "Experience", QBWHT, with_commas(GET_EXP(ch), buf, sizeof(buf)), "Time played", buf2);
+
+  if (GET_QUEST(ch) == NOTHING) {
+    score_line(ch, "Quests", "%d done, none in progress", GET_NUM_QUESTS(ch));
+    return;
+  }
+
+  /* GET_QUEST() holding something is not the same as it still resolving.
+   * delete_quest() does not clear the vnum from the players who are on
+   * that quest, so this has to survive real_quest() answering NOTHING
+   * rather than read aquest_table[NOTHING].  Every other reader of
+   * GET_QUEST() already tests this -- quest_progress(), quest_quit() and
+   * autoquest_trigger_check() all do.  Saying so rather than clearing it
+   * here: the quest commands clear the stale vnum the next time one of
+   * them is used, and score reports state, it does not repair it. */
+  rnum = real_quest(GET_QUEST(ch));
+  *buf = '\0';
+  if (PRF_FLAGGED(ch, PRF_SHOWVNUMS))
+    snprintf(buf, sizeof(buf), " [%d]", GET_QUEST(ch));
+  if (rnum == NOTHING)
+    score_line(ch, "Quests", "%d done, and your current one no longer exists%s", GET_NUM_QUESTS(ch), buf);
+  else
+    score_line(ch, "Quests", "%d done, now on: %s%s%s", GET_NUM_QUESTS(ch), QST_NAME(rnum), QNRM, buf);
+}
+
+static void score_immortal(struct char_data *ch)
+{
+  char buf[MAX_INPUT_LENGTH];
+
+  score_heading(ch, "Immortal");
+  score_line(ch, "Poofin", "%s %s", GET_NAME(ch), POOFIN(ch) ? POOFIN(ch) : "appears with an ear-splitting bang.");
+  score_line(ch, "Poofout", "%s %s", GET_NAME(ch), POOFOUT(ch) ? POOFOUT(ch) : "disappears in a puff of smoke.");
+  if (GET_LEVEL(ch) >= LVL_BUILDER) {
+    sprint_olc_access(ch, buf, sizeof(buf));
+    score_line(ch, "OLC access", "%s", buf);
+  }
+}
+
 ACMD(do_score)
 {
-  struct time_info_data playing_time;
-  struct affected_type *shield;
-  char class_name[64];
-  int num, size;
+  static const int scores[] = { APPLY_STR, APPLY_DEX, APPLY_CON, APPLY_INT, APPLY_WIS, APPLY_CHA };
+  const int now[] = { GET_STR(ch), GET_DEX(ch), GET_CON(ch), GET_INT(ch), GET_WIS(ch), GET_CHA(ch) };
+  char buf[MAX_INPUT_LENGTH], buf2[64];
+  int i, size, start, needed;
 
   if (IS_NPC(ch))
     return;
 
-  send_to_char(ch, "You are %d years old.", GET_AGE(ch));
+  sprinttype(GET_CLASS(ch), pc_class_types, buf, sizeof(buf));
+  send_to_char(ch, "%s%s%s %s%s\r\n", QBWHT, GET_NAME(ch), QNRM, GET_TITLE(ch) ? GET_TITLE(ch) : "", QNRM);
+  send_to_char(ch, "Level %s%d%s %s %s, %s (%d), age %d%s\r\n\r\n", QBWHT, GET_LEVEL(ch), QNRM,
+    race_name(GET_RACE(ch)), buf, IS_GOOD(ch) ? "good" : IS_EVIL(ch) ? "evil" : "neutral",
+    GET_ALIGNMENT(ch), GET_AGE(ch),
+    age(ch)->month == 0 && age(ch)->day == 0 ? " (it's your birthday today)" : "");
 
-  if (age(ch)->month == 0 && age(ch)->day == 0)
-    send_to_char(ch, "  It's your birthday today.\r\n");
-  else
-    send_to_char(ch, "\r\n");
-
-  send_to_char(ch, "You have %d(%d) hit, %d(%d) mana and %d(%d) movement points.\r\n",
-      GET_HIT(ch), GET_MAX_HIT(ch), GET_MANA(ch), GET_MAX_MANA(ch),
-      GET_MOVE(ch), GET_MAX_MOVE(ch));
-  if (mirror_images(ch))
-    send_to_char(ch, "You have %d mirror image%s left.\r\n", mirror_images(ch), mirror_images(ch) == 1 ? "" : "s");
-  else if ((shield = shield_affect(ch)))
-    send_to_char(ch, "Your %s will absorb %d more damage.\r\n",
-        skill_name(shield->spell), shield->modifier);
-
-  send_to_char(ch, "Your armor class is %d, your attack bonus is %+d, and your alignment is %d.\r\n",
-      compute_armor_class(ch), attack_bonus(ch), GET_ALIGNMENT(ch));
-
-  damage_dice(ch, &num, &size);
-  send_to_char(ch, "Each hit does %dd%d%+d damage, with critical hits on %s.\r\n",
-      num, size, damage_bonus(ch), char_crit_type(ch)->name);
-
-  send_to_char(ch, "Your saving throws are Fortitude %+d, Reflex %+d and Will %+d.\r\n",
-      save_bonus(ch, SAVING_FORT), save_bonus(ch, SAVING_REFLEX), save_bonus(ch, SAVING_WILL));
-
-  /* Three to a line. Resistances have their own lines further down. */
-  for (num = FIRST_BONUS_APPLY, size = 0; num < NUM_APPLIES; num++) {
-    if ((num >= APPLY_RESIST_FIRE && num <= APPLY_RESIST_POISON) || !apply_bonus(ch, num))
-      continue;
-    send_to_char(ch, "%s%s %+d%s%s", !size ? "Your items give you " : size % 3 ? ", " : ",\r\n  ",
-      bonus_info[num - FIRST_BONUS_APPLY].name, apply_bonus(ch, num), apply_unit(num),
-      apply_bonus(ch, num) == bonus_info[num - FIRST_BONUS_APPLY].limit ? " (the most)" : "");
-    size++;
-  }
-  if (size)
-    send_to_char(ch, ".\r\n");
-
-  for (num = 0; num < NUM_WEARS; num++)
-    for (size = 0; size < NUM_ABILITIES; size++)
-      if (GET_EQ(ch, num) && item_has_ability(GET_EQ(ch, num), size))
-        send_to_char(ch, "%c%s: %s\r\n", UPPER(*GET_EQ(ch, num)->short_description),
-          GET_EQ(ch, num)->short_description + 1, ability_info[size].text);
-
-  send_to_char(ch, "You have %d exp, %d gold coins, and %d questpoints.\r\n",
-      GET_EXP(ch), GET_GOLD(ch), GET_QUESTPOINTS(ch));
-
-  if (GET_LEVEL(ch) < LVL_IMMORT)
-    send_to_char(ch, "You need %d exp to reach your next level.\r\n",
-    level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1) - GET_EXP(ch));
-
-  if ((num = stat_points_left(ch)) > 0)
-    send_to_char(ch, "You have %d stat point%s to use.  Type 'improve'.\r\n", num, num == 1 ? "" : "s");
-
-  send_to_char(ch, "You have earned %d quest points.\r\n", GET_QUESTPOINTS(ch));
-  send_to_char(ch, "You have completed %d quest%s, ",
-       GET_NUM_QUESTS(ch),
-       GET_NUM_QUESTS(ch) == 1 ? "" : "s");
-  if (GET_QUEST(ch) == NOTHING)
-    send_to_char(ch, "and you are not on a quest at the moment.\r\n");
-  else
-  {
-    qst_rnum rnum = real_quest(GET_QUEST(ch));
-
-    /* GET_QUEST() holding something is not the same as it still resolving.
-     * delete_quest() does not clear the vnum from the players who are on
-     * that quest, so this has to survive real_quest() answering NOTHING
-     * rather than read aquest_table[NOTHING].  Every other reader of
-     * GET_QUEST() already tests this -- quest_progress(), quest_quit() and
-     * autoquest_trigger_check() all do -- and score was the one that did
-     * not.  Saying so rather than clearing it here: the quest commands
-     * clear the stale vnum the next time one of them is used, and score
-     * reports state, it does not repair it. */
-    if (rnum == NOTHING)
-      send_to_char(ch, "and your current quest no longer exists");
-    else
-      send_to_char(ch, "and your current quest is: %s", QST_NAME(rnum));
-
-    if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_SHOWVNUMS))
-        send_to_char(ch, " [%d]\r\n", GET_QUEST(ch));
-    else
-        send_to_char(ch, "\r\n");
+  score_points(ch, "Hit points", QGRN, GET_HIT(ch), GET_MAX_HIT(ch));
+  score_points(ch, "Mana", QBBLU, GET_MANA(ch), GET_MAX_MANA(ch));
+  score_points(ch, "Movement", QYEL, GET_MOVE(ch), GET_MAX_MOVE(ch));
+  if (GET_LEVEL(ch) < LVL_IMMORT) {
+    start = level_exp(GET_CLASS(ch), GET_LEVEL(ch));
+    needed = level_exp(GET_CLASS(ch), GET_LEVEL(ch) + 1);
+    i = MAX(0, MIN(GET_EXP(ch), needed) - start);
+    score_bar(ch, "Experience", QCYN, i, needed - start);
+    send_to_char(ch, "  %s%3d%%%s   %s to level %d\r\n", QCYN,
+      needed > start ? (int) (100LL * i / (needed - start)) : 100, QNRM,
+      with_commas(MAX(0, needed - GET_EXP(ch)), buf, sizeof(buf)), GET_LEVEL(ch) + 1);
   }
 
-  playing_time = *real_time_passed((time(0) - ch->player.time.logon) +
-                  ch->player.time.played, 0);
-  send_to_char(ch, "You have been playing for %d day%s and %d hour%s.\r\n",
-     playing_time.day, playing_time.day == 1 ? "" : "s",
-     playing_time.hours, playing_time.hours == 1 ? "" : "s");
-
-  send_to_char(ch, "This ranks you as %s %s (level %d).\r\n",
-      GET_NAME(ch), GET_TITLE(ch), GET_LEVEL(ch));
-
-  sprinttype(GET_CLASS(ch), pc_class_types, class_name, sizeof(class_name));
-  send_to_char(ch, "Your race is %s and your class is %s.\r\n",
-      race_name(GET_RACE(ch)), class_name);
-  if (weakened_by_daylight(ch))
-    send_to_char(ch, "The daylight weakens your attacks and your saving throws.\r\n");
-  for (num = DAMAGE_NONE + 1; num < NUM_DAMAGE_TYPES; num++)
-    if (resists_damage(ch, num))
-      send_to_char(ch, "You take half damage from %s%s.\r\n",
-        damage_types[num], num == DAMAGE_DEATH ? " magic" : "");
-    else if (damage_resistance(ch, num))
-      send_to_char(ch, "You take %d%% less damage from %s.\r\n",
-        damage_resistance(ch, num), damage_types[num]);
-  if (race_breath(ch)) {
-    if ((num = breath_wait(ch)) > 0)
-      send_to_char(ch, "Your breath weapon will be ready in %d second%s.\r\n", num, num == 1 ? "" : "s");
-    else
-      send_to_char(ch, "Your breath weapon is ready.\r\n");
+  score_heading(ch, "Abilities");
+  for (i = 0; i < 6; i++) {
+    snprintf(buf, sizeof(buf), "%.3s", score_name(scores[i]));
+    send_to_char(ch, "%s%s %s%2d%s %+d", i ? "    " : "  ", CAP(buf), QBWHT, now[i], QNRM, ABILITY_MOD(now[i]));
   }
+  send_to_char(ch, "\r\n");
+  if ((i = stat_points_left(ch)) > 0)
+    send_to_char(ch, "  %sYou have %d stat point%s to use.  Type 'improve'.%s\r\n", QBYEL, i, i == 1 ? "" : "s", QNRM);
 
-  if (GET_SKILL(ch, SKILL_SECOND_WIND)) {
-    if ((num = second_wind_wait(ch)) > 0)
-      send_to_char(ch, "Your second wind will be ready in %d second%s.\r\n", num, num == 1 ? "" : "s");
-    else
-      send_to_char(ch, "Your second wind is ready.\r\n");
-  }
+  score_heading(ch, "Attack and defense");
+  snprintf(buf, sizeof(buf), "%+d", attack_bonus(ch));
+  snprintf(buf2, sizeof(buf2), "%d", compute_armor_class(ch));
+  score_pair(ch, "Attack bonus", QBWHT, buf, "Armor class", buf2);
+  damage_dice(ch, &i, &size);
+  snprintf(buf, sizeof(buf), "%dd%d%+d", i, size, damage_bonus(ch));
+  snprintf(buf2, sizeof(buf2), "%+d", save_bonus(ch, SAVING_FORT));
+  score_pair(ch, "Damage", QBWHT, buf, "Fortitude", buf2);
+  snprintf(buf2, sizeof(buf2), "%+d", save_bonus(ch, SAVING_REFLEX));
+  score_pair(ch, "Critical hit", QBWHT, char_crit_type(ch)->name, "Reflex", buf2);
+  snprintf(buf2, sizeof(buf2), "%+d", save_bonus(ch, SAVING_WILL));
+  score_pair(ch, "", "", "", "Will", buf2);
+  score_resistances(ch);
 
-  if (GET_SKILL(ch, SKILL_VANISH)) {
-    if ((num = vanish_wait(ch)) > 0)
-      send_to_char(ch, "You can vanish again in %d second%s.\r\n", num, num == 1 ? "" : "s");
-    else
-      send_to_char(ch, "You are ready to vanish.\r\n");
-  }
-
+  score_heading(ch, "Effects and powers");
+  score_spells(ch);
+  score_items(ch);
+  if (race_breath(ch))
+    score_ready(ch, "Breath weapon", breath_wait(ch));
+  if (GET_SKILL(ch, SKILL_SECOND_WIND))
+    score_ready(ch, "Second wind", second_wind_wait(ch));
+  if (GET_SKILL(ch, SKILL_VANISH))
+    score_ready(ch, "Vanish", vanish_wait(ch));
   show_hybrid_score(ch);
+  score_condition(ch);
 
-  switch (GET_POS(ch)) {
-  case POS_DEAD:
-    send_to_char(ch, "You are DEAD!\r\n");
-    break;
-  case POS_MORTALLYW:
-    send_to_char(ch, "You are mortally wounded!  You should seek help!\r\n");
-    break;
-  case POS_INCAP:
-    send_to_char(ch, "You are incapacitated, slowly fading away...\r\n");
-    break;
-  case POS_STUNNED:
-    send_to_char(ch, "You are stunned!  You can't move!\r\n");
-    break;
-  case POS_SLEEPING:
-    send_to_char(ch, "You are sleeping.\r\n");
-    break;
-  case POS_RESTING:
-    send_to_char(ch, "You are %s.\r\n", IS_MEDITATING(ch) ? "meditating" : "resting");
-    break;
-  case POS_SITTING:
-    if (!SITTING(ch))
-      send_to_char(ch, "You are sitting.\r\n");
-    else {
-      struct obj_data *furniture = SITTING(ch);
-      send_to_char(ch, "You are sitting upon %s.\r\n", furniture->short_description);
-    }
-    break;
-  case POS_FIGHTING:
-    send_to_char(ch, "You are fighting %s.\r\n", FIGHTING(ch) ? PERS(FIGHTING(ch), ch) : "thin air");
-    break;
-  case POS_STANDING:
-    send_to_char(ch, "You are standing.\r\n");
-    break;
-  default:
-    send_to_char(ch, "You are floating.\r\n");
-    break;
-  }
+  score_heading(ch, "Progress");
+  score_progress(ch);
 
-  if (GET_COND(ch, DRUNK) > 10)
-    send_to_char(ch, "You are intoxicated.\r\n");
-
-  if (GET_COND(ch, HUNGER) == 0)
-    send_to_char(ch, "You are hungry.\r\n");
-
-  if (GET_COND(ch, THIRST) == 0)
-    send_to_char(ch, "You are thirsty.\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_BLIND) && GET_LEVEL(ch) < LVL_IMMORT)
-    send_to_char(ch, "You have been blinded!\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_INVISIBLE))
-    send_to_char(ch, "You are invisible.\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_DETECT_INVIS))
-    send_to_char(ch, "You are sensitive to the presence of invisible things.\r\n");
-
-  if (affected_by_spell(ch, SPELL_GREATER_SANCTUARY))
-    send_to_char(ch, "You are protected by Greater Sanctuary.\r\n");
-  else if (AFF_FLAGGED(ch, AFF_SANCTUARY))
-    send_to_char(ch, "You are protected by Sanctuary.\r\n");
-
-  if (ch->char_specials.regen_rounds)
-    send_to_char(ch, "Your wounds are closing by themselves.\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_POISON))
-    send_to_char(ch, "You are poisoned! The poison is %s.\r\n", poison_level_name(poison_level(ch)));
-
-  if (AFF_FLAGGED(ch, AFF_CHARM))
-    send_to_char(ch, "You have been charmed!\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_OUTLINED))
-    send_to_char(ch, "Pale light outlines you, so anyone can see you.\r\n");
-
-  if (armor_affect(ch))
-    send_to_char(ch, "You feel protected.\r\n");
-
-  if (AFF_FLAGGED(ch, AFF_INFRAVISION))
-    send_to_char(ch, "Your eyes are glowing red.\r\n");
-
-  if (PRF_FLAGGED(ch, PRF_SUMMONABLE))
-    send_to_char(ch, "You are summonable by other players.\r\n");
-
-  if (GET_LEVEL(ch) >= LVL_IMMORT) {
-    if (POOFIN(ch))
-      send_to_char(ch, "%sPOOFIN:  %s%s %s%s\r\n", QYEL, QCYN, GET_NAME(ch), POOFIN(ch), QNRM);
-    else
-      send_to_char(ch, "%sPOOFIN:  %s%s appears with an ear-splitting bang.%s\r\n", QYEL, QCYN, GET_NAME(ch), QNRM);
-
-    if (POOFOUT(ch))
-      send_to_char(ch, "%sPOOFOUT: %s%s %s%s\r\n", QYEL, QCYN, GET_NAME(ch), POOFOUT(ch), QNRM);
-    else
-      send_to_char(ch, "%sPOOFOUT: %s%s disappears in a puff of smoke.%s\r\n", QYEL, QCYN, GET_NAME(ch), QNRM);
-
-    if (GET_LEVEL(ch) >= LVL_BUILDER) {
-      char olcbuf[MAX_INPUT_LENGTH];
-
-      sprint_olc_access(ch, olcbuf, sizeof(olcbuf));
-      send_to_char(ch, "Your OLC access: [%s%s%s]\r\n", CCCYN(ch, C_NRM), olcbuf, CCNRM(ch, C_NRM));
-    }
-  }
+  if (GET_LEVEL(ch) >= LVL_IMMORT)
+    score_immortal(ch);
 }
 
 ACMD(do_inventory)

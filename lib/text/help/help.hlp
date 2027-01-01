@@ -9352,14 +9352,27 @@ SCORE
 
 Usage: score
 
-Provides useful information on your status such as age, hit points,
-mana, movement points, armor class, alignment, experience points, how long
-you've been playing, and your level. Your money can be viewed with the 
-'gold' command.
+Shows your character on one screen:
 
-It also lists the bonuses that your items give you, such as spell power.
+  The top              Your level, race, class, alignment and age.  The bars show
+                       your hit points, mana and movement, and how far you are
+                       to the next level.
+  Abilities            Your six scores as they are now, with gear and spells,
+                       and the bonus or penalty each gives.  IMPROVE shows them
+                       without gear and spells.  Strength counts for less on
+                       attack rolls than on damage, and dexterity counts for
+                       less in armor class than in Reflex saves.
+  Attack and defense   Your attack bonus, damage and critical hits, armor class,
+                       saving throws, and what you resist.
+  Effects and powers   The spells on you, what they change and how many hours
+                       they have left, what your items give you, when you can use
+                       your powers again, and the condition you are in.
+  Progress             Gold, experience, quests and time played.
 
-See also: ARMOR-CLASS, EXPERIENCE, GOLD, ITEM-BONUSES
+An hour of the game takes 75 seconds.
+
+See also: ALIGNMENT, ARMOR-CLASS, EXPERIENCE, GOLD, IMPROVE, ITEM-BONUSES,
+SAVING-THROWS
 #0
 SCOUT SCOUTING
 
