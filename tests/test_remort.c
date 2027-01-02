@@ -185,7 +185,7 @@ static void test_a_path_keeps_to_its_own_races_and_classes(void)
   say("yield");
   say("unbound");
   TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
-  say("3");
+  say("4");
   TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
   say("aasimar");
   TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
@@ -258,6 +258,64 @@ static void test_both_paths_lead_to_the_balance(void)
   TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_INT)]);
   TEST_ASSERT_EQUAL_INT(14, desc.remort->scores[score_index(APPLY_WIS)]);
   say("cancel");
+}
+
+static void test_birth_decides_the_neutral_races(void)
+{
+  say("begin");
+  say("yield");
+  say("ironwrought");
+  TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
+  say("3");
+  TEST_ASSERT_EQUAL_INT(RACE_HALF_TROLL, desc.remort->race);
+  say("monk");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  say("cancel");
+
+  GET_RACE(&ch) = RACE_WOOD_ELF;
+  say("begin");
+  say("ascend");
+  say("half-troll");
+  TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
+  say("glasswrought");
+  TEST_ASSERT_EQUAL_INT(RACE_GLASSWROUGHT, desc.remort->race);
+  say("cancel");
+
+  /* It is the first life that counts, and not the last one. */
+  GET_RACE(&ch) = RACE_VAMPIRE;
+  GET_REMORTS(&ch) = 1;
+  GET_FIRST_RACE(&ch) = RACE_BLUE_DRAGONBORN;
+  say("begin");
+  say("yield");
+  say("dragonsouled");
+  TEST_ASSERT_EQUAL_INT(RACE_DRAGONSOULED, desc.remort->race);
+  say("cancel");
+}
+
+static void test_a_dragonsouled_chooses_a_score(void)
+{
+  GET_RACE(&ch) = RACE_RED_DRAGONBORN;
+  say("begin");
+  say("yield");
+  say("dragonsouled");
+  say("warlock");
+  TEST_ASSERT_EQUAL_INT(STEP_RAISE, desc.remort->step);
+  say("con");
+  TEST_ASSERT_EQUAL_INT(STEP_RAISE, desc.remort->step);
+  say("int");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(2, chosen_bonus(&ch, desc.remort, APPLY_INT));
+  TEST_ASSERT_EQUAL_INT(2, chosen_bonus(&ch, desc.remort, APPLY_CON));
+  TEST_ASSERT_EQUAL_INT(RACE_RED_DRAGONBORN, GET_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(APPLY_NONE, GET_HUMAN_SCORE(&ch));
+  say("done");
+  say("none");
+  say("none");
+  say("hero");
+  TEST_ASSERT_EQUAL_INT(RACE_DRAGONSOULED, GET_RACE(&ch));
+  TEST_ASSERT_EQUAL_INT(APPLY_INT, GET_HUMAN_SCORE(&ch));
+  TEST_ASSERT_EQUAL_INT(18, GET_INT(&ch));
+  TEST_ASSERT_EQUAL_INT(16, GET_CON(&ch));
 }
 
 static void become_gravewarden(void)
@@ -398,6 +456,8 @@ int main(void)
   RUN_TEST(test_the_hunters_want_dexterity_first);
   RUN_TEST(test_the_casters_want_what_their_mana_comes_from);
   RUN_TEST(test_both_paths_lead_to_the_balance);
+  RUN_TEST(test_birth_decides_the_neutral_races);
+  RUN_TEST(test_a_dragonsouled_chooses_a_score);
   RUN_TEST(test_remort_starts_over);
   RUN_TEST(test_memories_come_back_at_their_level);
   RUN_TEST(test_a_second_remort_keeps_or_swaps);

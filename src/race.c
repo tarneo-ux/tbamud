@@ -46,6 +46,11 @@ struct race_info {
 
 #define RACE_SCORE_CHANGE  2
 
+/* What the three kinds of wrought have in common. */
+#define WROUGHT_TEXT \
+    "     Immune to poison and sleep spells, and never hungry or thirsty. Healing\r\n" \
+    "     spells restore 25% less, and lightning does 25% more damage."
+
 static const struct race_family_info families[NUM_RACE_FAMILIES] = {
   { "Human",    "Learns 5% faster. Half-elves and half-orcs are kinds of human." },
   { "Elf",      "+2 Will, immune to sleep spells, and sees outdoors at night." },
@@ -140,7 +145,30 @@ static const struct race_info races[NUM_RACES] = {
     "     daylight, once every 2 minutes. Takes half damage from death magic: energy\r\n"
     "     drain and harm. Always glows, which lights the way but makes you 20% worse\r\n"
     "     at sneaking and hiding.",
-    DAMAGE_DEATH, APPLY_INT }
+    DAMAGE_DEATH, APPLY_INT },
+  { "Dragonsouled", -1, APPLY_CON, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Constitution, and +2 to a score you choose.\r\n"
+    "     Immune to the element you were born with, and breathes it with two more\r\n"
+    "     dice. Takes 25% more damage from cold if that is fire or lightning, and\r\n"
+    "     from fire if it is cold or poison." },
+  { "Half-Troll", -1, APPLY_CON, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Constitution, +2 Strength. In a fight, heals 1% of their\r\n"
+    "     hit points every 3 rounds. Takes 25% more damage from fire, which also stops\r\n"
+    "     the healing for 3 rounds.",
+    DAMAGE_NONE, APPLY_STR },
+  { "Ironwrought", -1, APPLY_CON, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "made of plate and rivets. +2 Constitution, +2 Strength.\r\n"
+    "     1 better armor class, and can't be bashed down.\r\n" WROUGHT_TEXT,
+    DAMAGE_NONE, APPLY_STR },
+  { "Bonewrought", -1, APPLY_CON, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "made of carved bone and wire. +2 Constitution, +2 Dexterity.\r\n"
+    "     10% better at sneaking and hiding. The first blow that would land in a\r\n"
+    "     fight goes right through.\r\n" WROUGHT_TEXT,
+    DAMAGE_NONE, APPLY_DEX },
+  { "Glasswrought", -1, APPLY_INT, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "blown glass with a light inside. +2 Intelligence, +2 Wisdom.\r\n"
+    "     10% more mana at each level, and spells cost 10% less.\r\n" WROUGHT_TEXT,
+    DAMAGE_NONE, APPLY_WIS }
 };
 
 /* The spells each kind learns by itself, in the order it learns them. Indexed
@@ -170,8 +198,27 @@ static const struct {
   { { SPELL_DARKNESS, 8 }, { SPELL_CHARM, 18 } },  /* Vampire */
   { { SPELL_DETECT_INVIS, 5 }, { SPELL_WORD_OF_RECALL, 15 } },  /* Unbound */
   { { SPELL_SENSE_LIFE, 8 }, { SPELL_CURSE, 18 } },  /* Revenant */
-  { { SPELL_CURE_LIGHT, 5 }, { SPELL_REMOVE_CURSE, 18 } }  /* Aasimar */
+  { { SPELL_CURE_LIGHT, 5 }, { SPELL_REMOVE_CURSE, 18 } },  /* Aasimar */
+  { { SPELL_BURNING_HANDS, 8 }, { SPELL_FLY, 25 } },  /* Dragonsouled: see spell_of_race() */
+  { { SPELL_STRENGTH, 8 }, { SPELL_EARTHQUAKE, 20 } },  /* Half-Troll */
+  { { SPELL_STRENGTH, 8 }, { SPELL_DETECT_INVIS, 15 } },  /* Ironwrought */
+  { { SPELL_INVISIBLE, 8 }, { SPELL_SENSE_LIFE, 15 } },  /* Bonewrought */
+  { { SPELL_DETECT_MAGIC, 5 }, { SPELL_MIRROR_IMAGE, 20 } }  /* Glasswrought */
 };
+
+/* What a dragonsouled has from the dragonborn they were. The first is for anyone who
+ * became one without ever being a dragonborn, which takes an immortal. */
+static const struct dragon_blood {
+  int race;
+  int immune, weak;     /* DAMAGE_ types. */
+  int breath, spell;
+} bloods[] = {
+  { RACE_RED_DRAGONBORN,   DAMAGE_FIRE,      DAMAGE_COLD, SPELL_FIRE_BREATH,      SPELL_BURNING_HANDS },
+  { RACE_BLUE_DRAGONBORN,  DAMAGE_LIGHTNING, DAMAGE_COLD, SPELL_LIGHTNING_BREATH, SPELL_SHOCKING_GRASP },
+  { RACE_WHITE_DRAGONBORN, DAMAGE_COLD,      DAMAGE_FIRE, SPELL_FROST_BREATH,     SPELL_CHILL_TOUCH },
+  { RACE_GREEN_DRAGONBORN, DAMAGE_POISON,    DAMAGE_FIRE, SPELL_POISON_BREATH,    SPELL_POISON }
+};
+#define NUM_BLOODS ((int) (sizeof(bloods) / sizeof(bloods[0])))
 
 /* The scores a human can raise, in menu order. */
 static const struct {
@@ -200,6 +247,28 @@ static bool is_race(const struct char_data *ch, int race)
   return !IS_NPC(ch) && GET_RACE(ch) == race;
 }
 
+static bool is_wrought(const struct char_data *ch)
+{
+  return is_race(ch, RACE_IRONWROUGHT) || is_race(ch, RACE_BONEWROUGHT) || is_race(ch, RACE_GLASSWROUGHT);
+}
+
+/* The race ch was in their first life, which may be this one. */
+int first_race(const struct char_data *ch)
+{
+  return GET_REMORTS(ch) > 0 ? GET_FIRST_RACE(ch) : GET_RACE(ch);
+}
+
+/* What runs in the veins of someone who is a dragonsouled, or is about to be. */
+static const struct dragon_blood *blood_of(const struct char_data *ch)
+{
+  int i;
+
+  for (i = 0; i < NUM_BLOODS; i++)
+    if (bloods[i].race == first_race(ch))
+      return &bloods[i];
+  return &bloods[0];
+}
+
 const char *race_name(int race)
 {
   return races[race > RACE_NONE && race < NUM_RACES ? race : RACE_NONE].name;
@@ -220,6 +289,12 @@ void show_race_menu(struct descriptor_data *d)
   write_to_output(d, "\r\nRace: ");
 }
 
+/* The num'th spell that ch would have as the given race, or 0. */
+static int spell_of_race(const struct char_data *ch, int race, int num)
+{
+  return race == RACE_DRAGONSOULED && num == 0 ? blood_of(ch)->spell : race_spells[race][num].spell;
+}
+
 /* The menu line for the spells of a kind, if it has any. */
 static void show_menu_spells(struct descriptor_data *d, int race)
 {
@@ -227,7 +302,7 @@ static void show_menu_spells(struct descriptor_data *d, int race)
 
   for (i = 0; i < MAX_RACE_SPELLS && race_spells[race][i].spell; i++)
     write_to_output(d, "%s%s at level %d", i ? ", " : "     Spells: ",
-      skill_name(race_spells[race][i].spell), race_spells[race][i].level);
+      skill_name(spell_of_race(d->character, race, i)), race_spells[race][i].level);
   if (i)
     write_to_output(d, ".\r\n");
 }
@@ -352,7 +427,7 @@ int race_score_bonus(const struct char_data *ch, int apply)
   if (apply == APPLY_NONE)
     return 0;
   if (apply == race->raised || apply == race->also_raised ||
-      (is_race(ch, RACE_HUMAN) && apply == GET_HUMAN_SCORE(ch)))
+      ((is_race(ch, RACE_HUMAN) || is_race(ch, RACE_DRAGONSOULED)) && apply == GET_HUMAN_SCORE(ch)))
     return RACE_SCORE_CHANGE;
   if (apply == race->lowered)
     return -RACE_SCORE_CHANGE;
@@ -463,13 +538,19 @@ int race_attack_bonus(const struct char_data *ch)
 
 int race_armor_bonus(const struct char_data *ch)
 {
-  return is_race(ch, RACE_MOUNTAIN_DWARF) ? 1 : 0;
+  return is_race(ch, RACE_MOUNTAIN_DWARF) || is_race(ch, RACE_IRONWROUGHT) ? 1 : 0;
 }
 
 /* Extra hit points for gaining any level. */
 int race_level_hit_points(const struct char_data *ch)
 {
   return is_race(ch, RACE_HILL_DWARF) ? 1 : 0;
+}
+
+/* The mana ch gains at a level, when it would be the given number for anyone else. */
+int race_level_mana(const struct char_data *ch, int mana)
+{
+  return is_race(ch, RACE_GLASSWROUGHT) ? (mana * 11 + 5) / 10 : mana;
 }
 
 /* Extra practice sessions for reaching the given level. */
@@ -480,7 +561,8 @@ int race_level_practices(const struct char_data *ch, int level)
 
 int race_skill_bonus(const struct char_data *ch, int skill)
 {
-  if (is_race(ch, RACE_LIGHTFOOT_HALFLING) && (skill == SKILL_SNEAK || skill == SKILL_HIDE))
+  if ((is_race(ch, RACE_LIGHTFOOT_HALFLING) || is_race(ch, RACE_BONEWROUGHT)) &&
+      (skill == SKILL_SNEAK || skill == SKILL_HIDE))
     return 10;
   if (is_race(ch, RACE_WOOD_ELF) &&
       (skill == SKILL_SNEAK || skill == SKILL_HIDE || skill == SKILL_TRACK))
@@ -493,7 +575,7 @@ int race_skill_bonus(const struct char_data *ch, int skill)
 /* What ch pays for a spell that costs anyone else the given mana. */
 int race_mana_cost(const struct char_data *ch, int mana)
 {
-  return is_race(ch, RACE_HIGH_ELF) ? (mana * 9 + 5) / 10 : mana;
+  return is_race(ch, RACE_HIGH_ELF) || is_race(ch, RACE_GLASSWROUGHT) ? (mana * 9 + 5) / 10 : mana;
 }
 
 /* Twice the movement ch loses in the given sector. Doubled so that half of an
@@ -515,6 +597,8 @@ int race_hit_gain(const struct char_data *ch, int gain)
 /* The chance, in percent, that a bash knocks vict down. */
 int race_bash_chance(const struct char_data *vict, int chance)
 {
+  if (is_race(vict, RACE_IRONWROUGHT))
+    return 0;
   return race_of(vict)->family == RACE_FAMILY_DWARF ? chance / 2 : chance;
 }
 
@@ -531,7 +615,7 @@ int race_spell(const struct char_data *ch, int num)
 
   if (race <= RACE_NONE || race >= NUM_RACES || num < 0 || num >= MAX_RACE_SPELLS)
     return 0;
-  return race_spells[race][num].spell;
+  return spell_of_race(ch, race, num);
 }
 
 /* The level ch's race learns the given spell at, or 0 if it never does. */
@@ -570,9 +654,74 @@ bool race_resists(const struct char_data *ch, int damage_type)
   return damage_type != DAMAGE_NONE && race_of(ch)->resists == damage_type;
 }
 
+/* Whether damage of the given type does nothing to ch. */
+bool race_is_immune(const struct char_data *ch, int damage_type)
+{
+  if (damage_type == DAMAGE_NONE)
+    return FALSE;
+  if (is_race(ch, RACE_DRAGONSOULED))
+    return blood_of(ch)->immune == damage_type;
+  return damage_type == DAMAGE_POISON && (is_race(ch, RACE_VAMPIRE) || is_wrought(ch));
+}
+
+/* Whether ch takes more damage of the given type: RACE_WEAKNESS percent more. */
+bool race_is_weak_to(const struct char_data *ch, int damage_type)
+{
+  if (damage_type == DAMAGE_NONE)
+    return FALSE;
+  if (is_race(ch, RACE_DRAGONSOULED))
+    return blood_of(ch)->weak == damage_type;
+  if (is_race(ch, RACE_HALF_TROLL))
+    return damage_type == DAMAGE_FIRE;
+  return is_wrought(ch) && damage_type == DAMAGE_LIGHTNING;
+}
+
+/* A round has gone by. Whether the wounds of ch, a half-troll, close a little now. That
+ * happens every few rounds of a fight, unless fire has touched them. */
+bool race_closes_wounds(struct char_data *ch)
+{
+  struct char_special_data *s = &ch->char_specials;
+
+  if (s->seared) {
+    if (--s->seared == 0 && FIGHTING(ch))
+      send_to_char(ch, "Your flesh begins to grow again.\r\n");
+    return FALSE;
+  }
+  if (!is_race(ch, RACE_HALF_TROLL) || !FIGHTING(ch)) {
+    s->troll_rounds = 0;
+    return FALSE;
+  }
+  if (++s->troll_rounds < TROLL_ROUNDS)
+    return FALSE;
+  s->troll_rounds = 0;
+  return TRUE;
+}
+
+/* Fire has hurt ch. */
+void race_feels_fire(struct char_data *ch)
+{
+  if (!is_race(ch, RACE_HALF_TROLL))
+    return;
+  if (!ch->char_specials.seared)
+    send_to_char(ch, "The fire sears your wounds, and they stop closing.\r\n");
+  /* The round that is going on does not count. */
+  ch->char_specials.seared = SEARED_ROUNDS + 1;
+  ch->char_specials.troll_rounds = 0;
+}
+
+/* Whether a blow that would land goes through the gaps in ch instead. That is the first
+ * one of each fight for a bonewrought. stop_fighting() gets them ready for the next. */
+bool race_lets_blow_through(struct char_data *ch)
+{
+  if (!is_race(ch, RACE_BONEWROUGHT) || ch->char_specials.first_blow)
+    return FALSE;
+  ch->char_specials.first_blow = TRUE;
+  return TRUE;
+}
+
 bool race_resists_sleep(const struct char_data *ch)
 {
-  return is_race(ch, RACE_HALF_ELF) || is_race(ch, RACE_UNBOUND) || is_race(ch, RACE_REVENANT) ||
+  return is_wrought(ch) || is_race(ch, RACE_HALF_ELF) || is_race(ch, RACE_UNBOUND) || is_race(ch, RACE_REVENANT) ||
     race_of(ch)->family == RACE_FAMILY_ELF;
 }
 
@@ -582,10 +731,14 @@ bool race_is_unbound(const struct char_data *ch)
   return is_race(ch, RACE_UNBOUND);
 }
 
-/* Whether ch is immune to poison, and needs no food. */
-bool race_is_undying(const struct char_data *ch)
+bool race_needs_no_food(const struct char_data *ch)
 {
-  return is_race(ch, RACE_VAMPIRE);
+  return is_race(ch, RACE_VAMPIRE) || is_wrought(ch);
+}
+
+bool race_needs_no_drink(const struct char_data *ch)
+{
+  return is_wrought(ch);
 }
 
 /* What part of a weapon's damage heals ch by race, in percent. */
@@ -610,7 +763,7 @@ bool race_has_daylight(const struct char_data *ch)
  * given number. */
 int race_healing(const struct char_data *ch, int healing)
 {
-  return is_race(ch, RACE_REVENANT) && healing > 1 ? MAX(1, healing * 3 / 4) : healing;
+  return (is_race(ch, RACE_REVENANT) || is_wrought(ch)) && healing > 1 ? MAX(1, healing * 3 / 4) : healing;
 }
 
 /* Called before ch loses dam hit points. If they hold on instead of dropping, which
@@ -641,6 +794,7 @@ int race_breath(const struct char_data *ch)
   case RACE_BLUE_DRAGONBORN:  return SPELL_LIGHTNING_BREATH;
   case RACE_WHITE_DRAGONBORN: return SPELL_FROST_BREATH;
   case RACE_GREEN_DRAGONBORN: return SPELL_POISON_BREATH;
+  case RACE_DRAGONSOULED:     return blood_of(ch)->breath;
   default:                    return 0;
   }
 }
@@ -649,6 +803,12 @@ int race_breath(const struct char_data *ch)
 int breath_dice(int level)
 {
   return 2 + level / 5;
+}
+
+/* And how many ch's own rolls. */
+int race_breath_dice(const struct char_data *ch)
+{
+  return breath_dice(GET_LEVEL(ch)) + (is_race(ch, RACE_DRAGONSOULED) ? 2 : 0);
 }
 
 /* The seconds until ch can use their breath weapon again. */

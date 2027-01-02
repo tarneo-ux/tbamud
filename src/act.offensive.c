@@ -514,7 +514,7 @@ ACMD(do_whirlwind)
 /* Do the damage of ch's breath weapon to one enemy. */
 static void breathe_on(struct char_data *ch, struct char_data *vict, int breath)
 {
-  int num = breath_dice(GET_LEVEL(ch));
+  int num = race_breath_dice(ch);
   int size = breath == SPELL_LIGHTNING_BREATH ? 8 : 6;
   int dc = 10 + GET_LEVEL(ch) / 2 + ABILITY_MOD(GET_CON(ch));
   int rolled = dice(num, size), dam = rolled;

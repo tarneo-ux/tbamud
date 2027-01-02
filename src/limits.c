@@ -353,9 +353,9 @@ void gain_condition(struct char_data *ch, int condition, int value)
   if (IS_NPC(ch) || GET_COND(ch, condition) == -1)	/* No change */
     return;
 
-  /* Food does nothing for a vampire, who does not need any. */
-  if (condition == HUNGER && race_is_undying(ch)) {
-    GET_COND(ch, HUNGER) = 24;
+  /* Food does nothing for those who do not need any. */
+  if ((condition == HUNGER && race_needs_no_food(ch)) || (condition == THIRST && race_needs_no_drink(ch))) {
+    GET_COND(ch, condition) = 24;
     return;
   }
 
@@ -453,7 +453,7 @@ void point_update(void)
       GET_MOVE(i) = MIN(GET_MOVE(i) + move_gain(i), GET_MAX_MOVE(i));
       /* Poison from anyone does its damage in poison_everyone(), round by round.
        * A script's has nothing but the flag. */
-      if (AFF_FLAGGED(i, AFF_POISON) && !race_is_undying(i) && !affected_by_spell(i, SPELL_POISON))
+      if (AFF_FLAGGED(i, AFF_POISON) && !race_is_immune(i, DAMAGE_POISON) && !affected_by_spell(i, SPELL_POISON))
 	if (damage(i, i, 2, SPELL_POISON) == -1)
 	  continue;	/* Oops, they died. -gg 6/24/98 */
       if (GET_POS(i) <= POS_STUNNED)

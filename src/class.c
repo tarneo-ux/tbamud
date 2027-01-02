@@ -659,7 +659,7 @@ void advance_level(struct char_data *ch)
   ch->points.max_move += MAX(1, add_move);
 
   if (GET_LEVEL(ch) > 1)
-    ch->points.max_mana += add_mana;
+    ch->points.max_mana += race_level_mana(ch, add_mana);
 
   GET_PRACTICES(ch) += practices_per_level(ch) + race_level_practices(ch, GET_LEVEL(ch));
 

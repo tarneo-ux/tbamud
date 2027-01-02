@@ -23,6 +23,7 @@ struct remort_choice
 {
   int step;                 /**< Which question has been asked */
   int path, race, chclass;
+  int raised;               /**< The APPLY_ score that a dragonsouled adds to, or none */
   int scores[6];            /**< Before what the race adds. See remort.c */
   struct remembered_ability remembered[NUM_REMEMBERED];
 };

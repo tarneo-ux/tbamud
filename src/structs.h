@@ -199,7 +199,12 @@
 #define RACE_UNBOUND             19
 #define RACE_REVENANT            20
 #define RACE_AASIMAR             21
-#define NUM_RACES                22
+#define RACE_DRAGONSOULED        22
+#define RACE_HALF_TROLL          23
+#define RACE_IRONWROUGHT         24
+#define RACE_BONEWROUGHT         25
+#define RACE_GLASSWROUGHT        26
+#define NUM_RACES                27
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -1126,6 +1131,9 @@ struct char_special_data
   ubyte puppet_wait; /**< Rounds until a psion can make the next puppet. */
   ubyte puppet_rounds; /**< Rounds left of being a puppet. */
   long puppet_of;   /**< Script id of the psion who holds the strings. */
+  ubyte troll_rounds; /**< Rounds since a half-troll's wounds last closed. */
+  ubyte seared;     /**< Rounds left that fire keeps them open. */
+  bool first_blow;  /**< A bonewrought has let the first blow of this fight through. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */

@@ -69,6 +69,21 @@ static const struct {
       CLASS_UNDEFINED } }
 };
 
+/* Three more races are open on both paths, but each only to some: what someone becomes
+ * goes by what they were born as. */
+static const struct {
+  int family;                     /* Of the first race. */
+  int races[MAX_CHOICES];
+} birth_races[] = {
+  { RACE_FAMILY_HUMAN,      { RACE_HALF_TROLL, RACE_NONE } },
+  { RACE_FAMILY_DRAGONBORN, { RACE_DRAGONSOULED, RACE_NONE } },
+  { RACE_FAMILY_ELF,        { RACE_IRONWROUGHT, RACE_BONEWROUGHT, RACE_GLASSWROUGHT, RACE_NONE } },
+  { RACE_FAMILY_DWARF,      { RACE_IRONWROUGHT, RACE_BONEWROUGHT, RACE_GLASSWROUGHT, RACE_NONE } },
+  { RACE_FAMILY_HALFLING,   { RACE_IRONWROUGHT, RACE_BONEWROUGHT, RACE_GLASSWROUGHT, RACE_NONE } },
+  { RACE_FAMILY_TIEFLING,   { RACE_IRONWROUGHT, RACE_BONEWROUGHT, RACE_GLASSWROUGHT, RACE_NONE } }
+};
+#define NUM_BIRTH_RACES ((int) (sizeof(birth_races) / sizeof(birth_races[0])))
+
 const char *path_name(int path)
 {
   return paths[path > PATH_NONE && path < NUM_PATHS ? path : PATH_NONE].name;
@@ -161,14 +176,16 @@ static void suggest_scores(struct remort_choice *choice)
     choice->scores[score_index(wanted[i])] = score_values[i];
 }
 
-/* What a race adds to a score, for someone who is not of that race yet. */
-static int bonus_of_race(struct char_data *ch, int race, int apply)
+/* What the race that ch has chosen adds to a score, though they are not of it yet. */
+static int chosen_bonus(struct char_data *ch, const struct remort_choice *choice, int apply)
 {
-  int bonus, old = GET_RACE(ch);
+  int bonus, race = GET_RACE(ch), raised = GET_HUMAN_SCORE(ch);
 
-  GET_RACE(ch) = race;
+  GET_RACE(ch) = choice->race;
+  GET_HUMAN_SCORE(ch) = choice->raised;
   bonus = race_score_bonus(ch, apply);
-  GET_RACE(ch) = old;
+  GET_RACE(ch) = race;
+  GET_HUMAN_SCORE(ch) = raised;
   return bonus;
 }
 
@@ -180,7 +197,7 @@ static void show_scores(struct descriptor_data *d)
   write_to_output(d, "\r\n");
   for (i = 0; i < 6; i++) {
     write_to_output(d, "  %-13s %2d", score_name(score_order[i]), choice->scores[i]);
-    if ((bonus = bonus_of_race(d->character, choice->race, score_order[i])))
+    if ((bonus = chosen_bonus(d->character, choice, score_order[i])))
       write_to_output(d, " %+d = %d", bonus, choice->scores[i] + bonus);
     write_to_output(d, "\r\n");
   }
@@ -458,6 +475,7 @@ void remort_character(struct char_data *ch, const struct remort_choice *choice)
   GET_PATH(ch) = choice->path;
   GET_RACE(ch) = choice->race;
   GET_CLASS(ch) = choice->chclass;
+  GET_HUMAN_SCORE(ch) = choice->raised;
   for (i = 0; i < NUM_REMEMBERED; i++)
     GET_REMEMBERED(ch, i) = choice->remembered[i];
   for (i = 0; i < 6; i++)
@@ -481,7 +499,7 @@ void remort_character(struct char_data *ch, const struct remort_choice *choice)
  * The dialog
  * ------------------------------------------------------------------------ */
 
-enum { STEP_PATH, STEP_RACE, STEP_CLASS, STEP_SCORES, STEP_SKILL, STEP_SPELL, STEP_CONFIRM };
+enum { STEP_PATH, STEP_RACE, STEP_CLASS, STEP_RAISE, STEP_SCORES, STEP_SKILL, STEP_SPELL, STEP_CONFIRM };
 
 /* Can ch remort now? If not, they are told why. */
 static bool can_remort(struct char_data *ch)
@@ -562,13 +580,33 @@ ACMD(do_remort)
     "Will you yield to the darklight, or ascend beyond it? (\t(yield\t)/\t(ascend\t)) ");
 }
 
+/* List what someone can choose from, and return how many of them belong to their path
+ * alone. The list ends as those in paths do. */
+static int list_choices(struct descriptor_data *d, bool classes, int list[MAX_CHOICES])
+{
+  const int *own = classes ? paths[d->remort->path].classes : paths[d->remort->path].races;
+  int i, j, num = 0, count, none = classes ? CLASS_UNDEFINED : RACE_NONE;
+
+  for (i = 0; i < MAX_CHOICES; i++)
+    list[i] = none;
+  for (i = 0; i < MAX_CHOICES && own[i] != none; i++)
+    list[num++] = own[i];
+  count = num;
+  for (i = 0; i < NUM_BIRTH_RACES && !classes; i++)
+    if (birth_races[i].family == race_family(first_race(d->character)))
+      for (j = 0; birth_races[i].races[j] != none && num < MAX_CHOICES; j++)
+        list[num++] = birth_races[i].races[j];
+  return count;
+}
+
 static void show_choices(struct descriptor_data *d, bool classes)
 {
-  const int *list = classes ? paths[d->remort->path].classes : paths[d->remort->path].races;
-  int i;
+  int list[MAX_CHOICES], i, own = list_choices(d, classes, list);
 
   write_to_output(d, "\r\n%s of the %s:\r\n\r\n", classes ? "Classes" : "Races", path_name(d->remort->path));
   for (i = 0; i < MAX_CHOICES && list[i] != (classes ? CLASS_UNDEFINED : RACE_NONE); i++) {
+    if (i == own && !classes)
+      write_to_output(d, "\r\nAnd on either path, for someone who was born as you were:\r\n\r\n");
     write_to_output(d, "  \t(%d\t)) ", i + 1);
     if (classes)
       write_to_output(d, "%s: %s\r\n", pc_class_types[list[i]], class_text(list[i]));
@@ -581,9 +619,9 @@ static void show_choices(struct descriptor_data *d, bool classes)
 /* The race or class that arg names, by its number on the list or its name. */
 static int parse_choice(struct descriptor_data *d, const char *arg, bool classes)
 {
-  const int *list = classes ? paths[d->remort->path].classes : paths[d->remort->path].races;
-  int i, none = classes ? CLASS_UNDEFINED : RACE_NONE, num = is_number(arg) ? atoi(arg) : 0;
+  int list[MAX_CHOICES], i, none = classes ? CLASS_UNDEFINED : RACE_NONE, num = is_number(arg) ? atoi(arg) : 0;
 
+  list_choices(d, classes, list);
   for (i = 0; i < MAX_CHOICES && list[i] != none; i++)
     if (num == i + 1 || (*arg && is_abbrev(arg, classes ? pc_class_types[list[i]] : race_name(list[i]))))
       return list[i];
@@ -595,6 +633,16 @@ static void ask_scores(struct descriptor_data *d)
   d->remort->step = STEP_SCORES;
   show_scores(d);
   write_to_output(d, "\r\nType two scores to swap them, such as 'swap str con', or 'done': ");
+}
+
+/* The scores as the class would have them, to begin with. */
+static void suggest_and_ask(struct descriptor_data *d)
+{
+  const char *name = pc_class_types[d->remort->chclass];
+
+  suggest_scores(d->remort);
+  write_to_output(d, "\r\nThese are your ability scores, arranged as %s %s would want them.\r\n", AN(name), name);
+  ask_scores(d);
 }
 
 static void ask_confirmation(struct descriptor_data *d)
@@ -703,10 +751,23 @@ void remort_parse(struct descriptor_data *d, char *arg)
       return;
     }
     choice->chclass = i;
-    suggest_scores(choice);
-    write_to_output(d, "\r\nThese are your ability scores, arranged as %s %s would want them.\r\n",
-      AN(pc_class_types[i]), pc_class_types[i]);
-    ask_scores(d);
+    if (choice->race == RACE_DRAGONSOULED) {
+      choice->step = STEP_RAISE;
+      write_to_output(d, "\r\nThe dragon in you adds 2 to one more score than Constitution.\r\n"
+        "Which one? (\t(str\t), \t(dex\t), \t(int\t), \t(wis\t) or \t(cha\t)) ");
+      return;
+    }
+    suggest_and_ask(d);
+    return;
+
+  case STEP_RAISE:
+    i = is_number(arg) ? APPLY_NONE : parse_human_score(arg);
+    if (i == APPLY_NONE || i == APPLY_CON) {
+      write_to_output(d, "Type str, dex, int, wis or cha: ");
+      return;
+    }
+    choice->raised = i;
+    suggest_and_ask(d);
     return;
 
   case STEP_SCORES:

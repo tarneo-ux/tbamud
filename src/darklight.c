@@ -483,6 +483,8 @@ void end_darklight_rounds(struct char_data *ch)
     send_to_char(ch, "Your vigil ends.\r\n");
   if (s->hallow_rounds && --s->hallow_rounds == 0)
     send_to_char(ch, "The light in the ground you hallowed fades.\r\n");
+  if (race_closes_wounds(ch))
+    restore_health(ch, 1, "Your wounds grow shut.");
   end_hunter_rounds(ch);
   end_caster_rounds(ch);
   end_balance_rounds(ch);

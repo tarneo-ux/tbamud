@@ -93,6 +93,11 @@ void test_each_kind_changes_its_scores(void)
     check_scores(RACE_UNBOUND, 14, 16, 14, 14, 16);
     check_scores(RACE_REVENANT, 16, 14, 16, 14, 14);
     check_scores(RACE_AASIMAR, 14, 14, 14, 16, 16);
+    check_scores(RACE_DRAGONSOULED, 14, 14, 16, 14, 14);
+    check_scores(RACE_HALF_TROLL, 16, 14, 16, 14, 14);
+    check_scores(RACE_IRONWROUGHT, 16, 14, 16, 14, 14);
+    check_scores(RACE_BONEWROUGHT, 14, 16, 16, 14, 14);
+    check_scores(RACE_GLASSWROUGHT, 14, 14, 14, 16, 16);
 }
 
 void test_human_raises_the_score_they_choose(void)
@@ -1021,17 +1026,19 @@ void test_resistances(void)
     check_resistance(RACE_GREEN_DRAGONBORN, DAMAGE_POISON);
 }
 
-/* A dragonborn breathes the element they resist. */
+/* A dragonborn breathes the element they resist, and a dragonsouled the one that
+ * does nothing to them. */
 void test_breath_weapons(void)
 {
     int race;
 
     for (race = RACE_NONE; race < NUM_RACES; race++) {
         GET_RACE(&ch) = race;
-        TEST_ASSERT_EQUAL_INT_MESSAGE(race_family(race) == RACE_FAMILY_DRAGONBORN,
+        TEST_ASSERT_EQUAL_INT_MESSAGE(race_family(race) == RACE_FAMILY_DRAGONBORN || race == RACE_DRAGONSOULED,
             race_breath(&ch) != 0, race_name(race));
         if (race_breath(&ch))
-            TEST_ASSERT_TRUE_MESSAGE(race_resists(&ch, spell_damage_type(race_breath(&ch))), race_name(race));
+            TEST_ASSERT_TRUE_MESSAGE(race_resists(&ch, spell_damage_type(race_breath(&ch))) ||
+                race_is_immune(&ch, spell_damage_type(race_breath(&ch))), race_name(race));
     }
     TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_FIRE_BREATH));
     TEST_ASSERT_EQUAL_INT(SAVING_REFLEX, spell_save_type(SPELL_LIGHTNING_BREATH));
@@ -1117,9 +1124,12 @@ void test_vampires_need_no_food_and_fear_no_poison(void)
     gain_condition(&ch, THIRST, -1);
     TEST_ASSERT_EQUAL_INT(24, GET_COND(&ch, HUNGER));
     TEST_ASSERT_EQUAL_INT(23, GET_COND(&ch, THIRST));
-    TEST_ASSERT_TRUE(race_is_undying(&ch));
+    TEST_ASSERT_TRUE(race_is_immune(&ch, DAMAGE_POISON));
+    TEST_ASSERT_TRUE(race_needs_no_food(&ch));
+    TEST_ASSERT_FALSE(race_needs_no_drink(&ch));
     GET_RACE(&ch) = RACE_UNBOUND;
-    TEST_ASSERT_FALSE(race_is_undying(&ch));
+    TEST_ASSERT_FALSE(race_is_immune(&ch, DAMAGE_POISON));
+    TEST_ASSERT_FALSE(race_needs_no_food(&ch));
 }
 
 void test_the_unbound_cannot_be_held(void)
@@ -1186,6 +1196,74 @@ void test_the_yielded_recover_half_as_fast(void)
     TEST_ASSERT_EQUAL_INT(hit, hit_gain(&ch));
 }
 
+void test_a_dragonsouled_follows_the_blood_they_were_born_with(void)
+{
+    GET_RACE(&ch) = RACE_DRAGONSOULED;
+    GET_REMORTS(&ch) = 1;
+    GET_FIRST_RACE(&ch) = RACE_WHITE_DRAGONBORN;
+    GET_LEVEL(&ch) = 25;
+    TEST_ASSERT_EQUAL_INT(SPELL_FROST_BREATH, race_breath(&ch));
+    TEST_ASSERT_EQUAL_INT(breath_dice(25) + 2, race_breath_dice(&ch));
+    TEST_ASSERT_TRUE(race_knows_spell(&ch, SPELL_CHILL_TOUCH));
+    TEST_ASSERT_TRUE(race_knows_spell(&ch, SPELL_FLY));
+    TEST_ASSERT_FALSE(race_knows_spell(&ch, SPELL_BURNING_HANDS));
+    TEST_ASSERT_EQUAL_INT(0, resisted_damage(&ch, 100, DAMAGE_COLD));
+    TEST_ASSERT_EQUAL_INT(125, resisted_damage(&ch, 100, DAMAGE_FIRE));
+    TEST_ASSERT_EQUAL_INT(100, resisted_damage(&ch, 100, DAMAGE_POISON));
+    GET_FIRST_RACE(&ch) = RACE_GREEN_DRAGONBORN;
+    TEST_ASSERT_TRUE(race_is_immune(&ch, DAMAGE_POISON));
+    TEST_ASSERT_EQUAL_INT(SPELL_POISON_BREATH, race_breath(&ch));
+    /* The second score is a choice. */
+    GET_HUMAN_SCORE(&ch) = APPLY_INT;
+    TEST_ASSERT_EQUAL_INT(2, race_score_bonus(&ch, APPLY_INT));
+    TEST_ASSERT_EQUAL_INT(2, race_score_bonus(&ch, APPLY_CON));
+    TEST_ASSERT_EQUAL_INT(0, race_score_bonus(&ch, APPLY_STR));
+    TEST_ASSERT_FALSE(needs_human_score(&ch));
+}
+
+void test_the_wounds_of_a_half_troll_close_until_fire_touches_them(void)
+{
+    struct char_data foe;
+    int i;
+
+    memset(&foe, 0, sizeof(foe));
+    GET_RACE(&ch) = RACE_HALF_TROLL;
+    for (i = 0; i < 9; i++)
+        TEST_ASSERT_FALSE(race_closes_wounds(&ch));    /* Not outside a fight. */
+    FIGHTING(&ch) = &foe;
+    TEST_ASSERT_FALSE(race_closes_wounds(&ch));
+    TEST_ASSERT_FALSE(race_closes_wounds(&ch));
+    TEST_ASSERT_TRUE(race_closes_wounds(&ch));
+    TEST_ASSERT_FALSE(race_closes_wounds(&ch));
+
+    TEST_ASSERT_EQUAL_INT(125, resisted_damage(&ch, 100, DAMAGE_FIRE));
+    for (i = 0; i < SEARED_ROUNDS + 1 + TROLL_ROUNDS - 1; i++)
+        TEST_ASSERT_FALSE(race_closes_wounds(&ch));
+    TEST_ASSERT_TRUE(race_closes_wounds(&ch));
+    FIGHTING(&ch) = NULL;
+}
+
+void test_what_the_wrought_are_made_of(void)
+{
+    int race;
+
+    for (race = RACE_IRONWROUGHT; race <= RACE_GLASSWROUGHT; race++) {
+        GET_RACE(&ch) = race;
+        TEST_ASSERT_TRUE(race_is_immune(&ch, DAMAGE_POISON));
+        TEST_ASSERT_TRUE(race_resists_sleep(&ch));
+        TEST_ASSERT_TRUE(race_needs_no_food(&ch) && race_needs_no_drink(&ch));
+        TEST_ASSERT_EQUAL_INT(75, race_healing(&ch, 100));
+        TEST_ASSERT_EQUAL_INT(125, resisted_damage(&ch, 100, DAMAGE_LIGHTNING));
+        TEST_ASSERT_EQUAL_INT(race == RACE_IRONWROUGHT ? 0 : 80, race_bash_chance(&ch, 80));
+        TEST_ASSERT_EQUAL_INT(race == RACE_IRONWROUGHT, race_armor_bonus(&ch));
+        TEST_ASSERT_EQUAL_INT(race == RACE_BONEWROUGHT ? 10 : 0, race_skill_bonus(&ch, SKILL_HIDE));
+        TEST_ASSERT_EQUAL_INT(race == RACE_GLASSWROUGHT ? 45 : 50, race_mana_cost(&ch, 50));
+        TEST_ASSERT_EQUAL_INT(race == RACE_GLASSWROUGHT ? 11 : 10, race_level_mana(&ch, 10));
+        TEST_ASSERT_EQUAL_INT(race == RACE_BONEWROUGHT, race_lets_blow_through(&ch));
+        TEST_ASSERT_FALSE(race_lets_blow_through(&ch));
+    }
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -1248,5 +1326,8 @@ int main(void)
     RUN_TEST(test_remort_races_are_not_on_the_menus);
     RUN_TEST(test_those_who_remorted_gain_less_experience);
     RUN_TEST(test_the_yielded_recover_half_as_fast);
+    RUN_TEST(test_a_dragonsouled_follows_the_blood_they_were_born_with);
+    RUN_TEST(test_the_wounds_of_a_half_troll_close_until_fire_touches_them);
+    RUN_TEST(test_what_the_wrought_are_made_of);
     return UNITY_END();
 }
