@@ -1265,15 +1265,17 @@ static void score_condition(struct char_data *ch)
 
 static void score_resistances(struct char_data *ch)
 {
-  char buf[MAX_INPUT_LENGTH] = "";
+  char buf[MAX_INPUT_LENGTH] = "", weak[MAX_INPUT_LENGTH] = "";
   int i, percent;
 
   for (i = DAMAGE_NONE + 1; i < NUM_DAMAGE_TYPES; i++)
-    if ((percent = resists_damage(ch, i) ? 50 : damage_resistance(ch, i)))
-      list_add(buf, sizeof(buf), "%d%% less %s damage", percent,
-        i == DAMAGE_DEATH ? "death magic" : damage_types[i]);
+    if ((percent = damage_resistance(ch, i)))
+      list_add(percent > 0 ? buf : weak, sizeof(buf), "%d%% %s %s damage", abs(percent),
+        percent > 0 ? "less" : "more", i == DAMAGE_DEATH ? "death magic" : damage_types[i]);
   if (*buf)
     score_line(ch, "Resistances", "%s", CAP(buf));
+  if (*weak)
+    score_line(ch, "Weaknesses", "%s", CAP(weak));
 }
 
 static void score_items(struct char_data *ch)

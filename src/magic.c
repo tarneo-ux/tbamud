@@ -316,7 +316,7 @@ int poison_char(struct char_data *ch, struct char_data *victim, int level, int d
 {
   int strength = poison_strength(level), current = poison_level(victim);
 
-  if (race_is_undying(victim))
+  if (race_is_immune(victim, DAMAGE_POISON))
     return POISON_NO_EFFECT;
   /* Poisons do not add up. The same one can be given again once the first has
    * done its damage. */

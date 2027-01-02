@@ -76,6 +76,7 @@ static int defense_used = 0;
 #define MIRROR_IMAGE_STRUCK (MAX_SKILLS + 2)
 #define SHROUDED (MAX_SKILLS + 3)
 #define TURNED_ASIDE (MAX_SKILLS + 4)
+#define WENT_THROUGH (MAX_SKILLS + 5)
 
 /* The hit points at which update_pos() finds someone dead. */
 #define KILLED_AT (-11)
@@ -256,6 +257,7 @@ void stop_fighting(struct char_data *ch)
   ch->char_specials.dazed = FALSE;
   ch->char_specials.stunned = 0;
   ch->char_specials.slowed = 0;
+  ch->char_specials.first_blow = FALSE;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
   clear_pet_combat_if_idle(opponent);
@@ -780,6 +782,11 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
     act("You move one hand, and $n's blow goes past you!", FALSE, ch, 0, victim, TO_VICT);
     act("$N moves one hand, and $n's blow goes past $M!", FALSE, ch, 0, victim, TO_NOTVICT);
     break;
+  case WENT_THROUGH:
+    act("Your blow goes between $N's ribs, and out the other side!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n's blow goes between your ribs, and out the other side!", FALSE, ch, 0, victim, TO_VICT);
+    act("$n's blow goes between $N's ribs, and out the other side!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
   case MIRROR_IMAGE_STRUCK:
     act("You strike a mirror image of $N, which bursts!", FALSE, ch, 0, victim, TO_CHAR);
     act("$n strikes one of your mirror images, which bursts!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
@@ -818,12 +825,10 @@ static int sanctuary_percent(struct char_data *ch)
   return AFF_FLAGGED(ch, AFF_SANCTUARY) ? 30 : 0;
 }
 
-/* The percentage of a type of damage that ch resists. Items do not add to the half
- * that a race or a spell gives. */
-int damage_resistance(struct char_data *ch, int damage_type)
+/* The same for everything but a weakness. Items do not add to the half that a race or
+ * a spell gives. */
+static int plain_resistance(struct char_data *ch, int damage_type)
 {
-  if (damage_type == DAMAGE_POISON && race_is_undying(ch))
-    return 100;
   if (resists_damage(ch, damage_type))
     return 50;
 
@@ -836,14 +841,25 @@ int damage_resistance(struct char_data *ch, int damage_type)
   return 0;
 }
 
+/* The percentage of a type of damage that ch resists. It is below 0 for someone who
+ * takes more. */
+int damage_resistance(struct char_data *ch, int damage_type)
+{
+  if (race_is_immune(ch, damage_type))
+    return 100;
+  return plain_resistance(ch, damage_type) - (race_is_weak_to(ch, damage_type) ? RACE_WEAKNESS : 0);
+}
+
 /* The damage left for someone who may resist its type, down to 1 at the least,
- * or 0 for someone who is immune. Healing scripts pass a negative number, which stays. */
+ * or 0 for someone who is immune. Fire leaves its mark on a half-troll here. Healing scripts pass a negative number, which stays. */
 int resisted_damage(struct char_data *victim, int dam, int damage_type)
 {
   int percent = damage_resistance(victim, damage_type);
 
   if (dam > 0 && percent >= 100)
     return 0;
+  if (dam > 0 && damage_type == DAMAGE_FIRE)
+    race_feels_fire(victim);
   return dam >= 2 ? MAX(1, dam * (100 - percent) / 100) : dam;
 }
 
@@ -1722,6 +1738,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     defense = SHROUDED;
   if (dam && !stab_mult && !defense && stillness_turns_blow(victim))
     defense = TURNED_ASIDE;
+  if (dam && !stab_mult && !defense && race_lets_blow_through(victim))
+    defense = WENT_THROUGH;
   if (dam && (!defense || defense_halves(defense)) && image_takes_blow(victim))
     defense = MIRROR_IMAGE_STRUCK;
   if (defense && !defense_halves(defense))

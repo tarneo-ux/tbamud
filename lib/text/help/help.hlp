@@ -1923,11 +1923,11 @@ by themselves at the levels on the race pages, with no guildmaster or scroll.
 You cast them like any other spell, whatever your class. They always cost their
 full mana, unless your class learns the same spell. Type PRACTICE to see yours.
 
-   Vampires, revenants, aasimar and the unbound are races too, but only for those
-who REMORT.
+   Vampires, revenants, aasimar, the unbound, half-trolls, the dragonsouled and the
+wrought are races too, but only for those who REMORT.
 
 See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, VAMPIRE, REVENANT,
-AASIMAR, UNBOUND, CLASSES, SCORE
+AASIMAR, UNBOUND, HALF-TROLL, DRAGONSOULED, WROUGHT, CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
 
@@ -2049,7 +2049,8 @@ ready.
   White   cold          d6     Fortitude
   Green   poison        d6     Fortitude
 
-You roll 2 dice at level 1, and 1 more at every fifth level.  The save has to
+You roll 2 dice at level 1, and 1 more at every fifth level.  The dragonsouled
+breathe the element they were born with, and roll 2 dice more.  The save has to
 reach 10 + half your level + your Constitution modifier.
 
 Blue breathes at one enemy: the one you name, or the one you are fighting.
@@ -2059,7 +2060,7 @@ fighting you.  All of them will attack you, so look around before you use it!
 
 Players, their pets and monsters that nobody may attack are safe.
 
-See also: DRAGONBORN, DAMAGE-TYPES
+See also: DRAGONBORN, DRAGONSOULED, DAMAGE-TYPES
 #0
 HALFLING HALFLINGS LIGHTFOOT DEEP-HALFLING
 
@@ -2875,7 +2876,19 @@ These races resist a type:
 
 A dragonborn's breath weapon has the same type that they resist.
 
-See also: TIEFLING, DRAGONBORN, REVENANT, AASIMAR, BREATH
+Vampires and the wrought are immune to poison, and the dragonsouled to the type that
+they breathe.
+
+These races take 25% more damage from a type:
+
+  Fire        Half-Troll, White and Green Dragonsouled
+  Cold        Red and Blue Dragonsouled
+  Lightning   Wrought
+
+What you resist by a spell or an item is taken off that.
+
+See also: TIEFLING, DRAGONBORN, REVENANT, AASIMAR, HALF-TROLL, DRAGONSOULED, WROUGHT,
+BREATH
 #0
 DETECT-POISON
 
@@ -15608,7 +15621,14 @@ can choose.
                Races                Classes
    YIELDED     Vampire, Revenant    Reaver, Nightblade, Warlock
    ASCENDED    Unbound, Aasimar     Gravewarden, Inquisitor, Dawncaller
-   EITHER                           Monk, Psion
+   EITHER      By your birth        Monk, Psion
+
+   Three more races are open on either path, and what you were born as decides which
+one.  It is the race of your very first life that counts:
+
+   Human of any kind                          Half-Troll
+   Dragonborn of any kind                     Dragonsouled
+   Elf, dwarf, halfling or tiefling           Wrought, of iron, bone or glass
 
    "remort" tells you about both paths.  "remort begin" asks who you will be:
 your path, your race, your class, which ability score goes where, and what you
@@ -15636,7 +15656,7 @@ you.
 
 See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, REVENANT, UNBOUND, AASIMAR,
 REAVER, NIGHTBLADE, WARLOCK, GRAVEWARDEN, INQUISITOR, DAWNCALLER, MONK, PSION,
-THE-BALANCE, KIND-SOUL
+THE-BALANCE, HALF-TROLL, DRAGONSOULED, WROUGHT, KIND-SOUL
 #0
 REMEMBERED REMEMBER REMEMBERING
 
@@ -16431,5 +16451,69 @@ time, and you can do this once every 10 minutes.
 Psions can do this from level 47.
 
 See also: THIRD-THOUGHT, THOUGHT, PSION
+#0
+HALF-TROLL HALFTROLL HALF-TROLLS
+
+   The flesh of a half-troll won't stop growing back.  Only those who were born
+human can be one, half-elves and half-orcs included.  They can take either path.
+
+  +2 Constitution, +2 Strength.
+  In a fight, your wounds close by themselves: 1% of your hit points every 3
+  rounds.
+  Takes 25% more damage from fire, which also stops the healing for 3 rounds.
+  Spells: strength at level 8, earthquake at 20.
+
+See also: REMORT, RACES, DAMAGE-TYPES
+#0
+DRAGONSOULED DRAGONSOUL DRAGON-SOULED
+
+   The dragonsouled were born with the body of a dragon, and now the soul has woken
+up too.  Only those who were born dragonborn can be one.  They can take either
+path.
+
+  +2 Constitution, and +2 to another score that you choose when you remort.
+  Breathes the element you were born with, with two more dice than a dragonborn.
+  Immune to that element.
+  Takes 25% more damage from the element that goes against it.
+  Spells: one of your element at level 8, and fly at 25.
+
+  Born as     Immune to and breathes    Weak to    First spell
+  Red         Fire                      Cold       Burning hands
+  Blue        Lightning                 Cold       Shocking grasp
+  White       Cold                      Fire       Chill touch
+  Green       Poison                    Fire       Poison
+
+See also: BREATH, REMORT, RACES, DAMAGE-TYPES
+#0
+WROUGHT IRONWROUGHT BONEWROUGHT GLASSWROUGHT
+
+   The darklight keeps flesh that should have ended.  The wrought left it none to
+keep: they had a new body made, and moved in.  Only those who were born as an elf,
+a dwarf, a halfling or a tiefling can be one.  They can take either path, and choose
+what they are made of.
+
+All wrought
+  Immune to poison and to sleep spells, and never hungry or thirsty.
+  Healing spells and potions restore 25% less.
+  Takes 25% more damage from lightning.
+
+Ironwrought, of plate and rivets
+  +2 Constitution, +2 Strength.
+  1 better armor class, and can't be bashed down.
+  Spells: strength at level 8, detect invisibility at 15.
+
+Bonewrought, of carved bone and wire
+  +2 Constitution, +2 Dexterity.
+  +10% to sneak and hide.
+  The first blow that would land on you in a fight goes right through you.  A stab
+  in the back does not.
+  Spells: invisibility at level 8, sense life at 15.
+
+Glasswrought, of blown glass with a light inside
+  +2 Intelligence, +2 Wisdom.
+  10% more mana at each level, and spells cost 10% less.
+  Spells: detect magic at level 5, mirror image at 20.
+
+See also: REMORT, RACES, DAMAGE-TYPES
 #0
 $~

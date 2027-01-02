@@ -831,6 +831,7 @@ __attribute__((weak)) int race_healing(const struct char_data *ch, int healing) 
 __attribute__((weak)) long char_script_id(struct char_data *ch) { return ch->script_id; }
 __attribute__((weak)) int race_breath(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int breath_dice(int level) { (void)level; return 0; }
+__attribute__((weak)) int race_breath_dice(const struct char_data *ch) { return breath_dice(GET_LEVEL(ch)); }
 __attribute__((weak)) int breath_wait(const struct char_data *ch) { (void)ch; return 0; }
 
 /* teleport.c */
@@ -853,7 +854,14 @@ __attribute__((weak)) void remort_cancel(struct descriptor_data *d) { (void)d; }
 __attribute__((weak)) void remort_parse(struct descriptor_data *d, char *arg) { (void)d; (void)arg; }
 __attribute__((weak)) bool is_remort_class(int chclass) { return chclass >= CLASS_REAVER; }
 __attribute__((weak)) bool race_is_unbound(const struct char_data *ch) { (void)ch; return FALSE; }
-__attribute__((weak)) bool race_is_undying(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool race_needs_no_food(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool race_needs_no_drink(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool race_is_immune(const struct char_data *ch, int type) { (void)ch; (void)type; return FALSE; }
+__attribute__((weak)) bool race_is_weak_to(const struct char_data *ch, int type) { (void)ch; (void)type; return FALSE; }
+__attribute__((weak)) bool race_closes_wounds(struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) void race_feels_fire(struct char_data *ch) { (void)ch; }
+__attribute__((weak)) bool race_lets_blow_through(struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) int race_level_mana(const struct char_data *ch, int mana) { (void)ch; return mana; }
 __attribute__((weak)) int race_blood_percent(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int race_spell_hours(const struct char_data *ch, int hours) { (void)ch; return hours; }
 __attribute__((weak)) void announce_class_powers(struct char_data *ch, int level) { (void)ch; (void)level; }
