@@ -31,7 +31,6 @@
 /* local file scope function prototypes */
 static int mag_materials(struct char_data *ch, IDXTYPE item0, IDXTYPE item1, IDXTYPE item2, int extract, int verbose);
 static void perform_mag_groups(int level, struct char_data *ch, struct char_data *tch, int spellnum, int savetype);
-static bool may_hinder(struct char_data *ch, struct char_data *victim);
 
 
 /* The saving throw that resists a spell, as in 3.5 where the spell allows one
@@ -101,7 +100,7 @@ int spell_save_dc(struct char_data *ch, int level)
 
   if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch))
     ability = GET_INT(ch);
-  else if (IS_CLERIC(ch) || IS_PALADIN(ch))
+  else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch))
     ability = GET_WIS(ch);
   else if (IS_THEURGE(ch))
     ability = ch->char_specials.casting_divine ? GET_WIS(ch) : GET_INT(ch);
@@ -309,6 +308,8 @@ int poison_char(struct char_data *ch, struct char_data *victim, int level, int d
 {
   int strength = poison_strength(level), current = poison_level(victim);
 
+  if (race_is_undying(victim))
+    return POISON_NO_EFFECT;
   /* Poisons do not add up. The same one can be given again once the first has
    * done its damage. */
   if (strength < current || (strength == current && victim->char_specials.poison_rounds))
@@ -582,10 +583,13 @@ int spell_damage_type(int spellnum)
   case SPELL_ENERGY_DRAIN:
   case SPELL_HARM:
   case SPELL_POWER_WORD_KILL:
+  case SKILL_HARROW:
     return DAMAGE_DEATH;
   case SPELL_SPIRIT_GUARDIANS:
   case SPELL_HOLY_WORD:
   case SKILL_TURN_UNDEAD:
+  case SKILL_HALLOW:
+  case SKILL_FINAL_REST:
     return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
@@ -1115,7 +1119,7 @@ static void replace_shield(struct char_data *ch, int spellnum, int modifier)
 
   new_affect(&af);
   af.spell = spellnum;
-  af.duration = SHIELD_HOURS;
+  af.duration = race_spell_hours(ch, SHIELD_HOURS);
   af.modifier = modifier;
   affect_to_char(ch, &af);
 }
@@ -1139,7 +1143,7 @@ static void provoke(struct char_data *ch, struct char_data *victim)
 
 /* Whether ch may cast a spell on victim that does harm in another way than by
  * damage at once, which has its own checks. Tells ch if not. */
-static bool may_hinder(struct char_data *ch, struct char_data *victim)
+bool may_hinder(struct char_data *ch, struct char_data *victim)
 {
   if (!pk_allowed(ch, victim)) {
     send_to_char(ch, "Player killing is not permitted.\r\n");
@@ -1171,6 +1175,24 @@ static int pain_word_damage(int level, struct char_data *ch, struct char_data *v
   if (CONFIG_DEBUG_MODE >= NRM)
     show_spell_damage(ch, victim, SPELL_POWER_WORD_PAIN, rolled, "no save", 1, 1);
   return MAX(1, MIN(dam, 100));
+}
+
+/* The affects that keep their bearer from harm. They do not last as long on everyone.
+ * Shields and mirror images are not among them: replace_shield() has those. */
+static bool is_protective_affect(int spellnum)
+{
+  switch (spellnum) {
+  case SPELL_ARMOR:
+  case SPELL_MAGIC_ARMOR:
+  case SPELL_ARCANE_ARMOR:
+  case SPELL_PROT_FROM_EVIL:
+  case SPELL_PROT_FROM_ELEMENTS:
+  case SPELL_SANCTUARY:
+  case SPELL_GREATER_SANCTUARY:
+  case SPELL_SPIRIT_GUARDIANS:
+    return TRUE;
+  }
+  return FALSE;
 }
 
 /* How long the slow spell keeps someone from making extra attacks. */
@@ -1380,6 +1402,11 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     if (!may_hinder(ch, victim))
       return;
     provoke(ch, victim);
+    if (race_is_unbound(victim)) {
+      act("Nothing can slow $N down.", FALSE, ch, 0, victim, TO_CHAR);
+      act("$n's spell finds nothing in you to hold on to.", FALSE, ch, 0, victim, TO_VICT);
+      return;
+    }
     if (mag_savingthrow(ch, victim, savetype, level)) {
       act("$N shrugs off your spell.", FALSE, ch, 0, victim, TO_CHAR);
       act("$n's spell drags at you, but you shrug it off.", FALSE, ch, 0, victim, TO_VICT);
@@ -1632,6 +1659,10 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     send_to_char(ch, "%s", CONFIG_NOEFFECT);
     return;
   }
+
+  if (is_protective_affect(spellnum))
+    for (i = 0; i < MAX_SPELL_AFFECTS; i++)
+      af[i].duration = race_spell_hours(victim, af[i].duration);
 
   for (i = 0; i < MAX_SPELL_AFFECTS; i++)
     if (af[i].bitvector[0] || af[i].bitvector[1] ||

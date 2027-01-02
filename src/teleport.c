@@ -74,7 +74,7 @@ static const struct teleport_place {
   { "ankou", 26600, { 266, NOWHERE, NOWHERE }, TRUE },
   { "hearthdown", 27700, { 277, NOWHERE, NOWHERE }, TRUE },
   { "kerjim", 28200, { 282, NOWHERE, NOWHERE }, TRUE },
-  { "ghenna", 28400, { 284, NOWHERE, NOWHERE }, TRUE },
+  { "ghenna", 28400, { 284, 280, NOWHERE }, TRUE },
   { "cathedral", 29900, { 299, NOWHERE, NOWHERE }, TRUE },
   { "baron", 30800, { 308, NOWHERE, NOWHERE }, TRUE },
   { "westlawn", 30900, { 309, NOWHERE, NOWHERE }, TRUE },

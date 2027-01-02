@@ -68,16 +68,29 @@ bool is_spell(int num)
   return num > 0 && num <= MAX_SPELLS && spell_info[num].name != unused_spellname;
 }
 
+/* The level at which ch gets a skill or spell: through their class, or sooner if they
+ * remember it from an earlier life. */
+int ability_level(struct char_data *ch, int num)
+{
+  int i, level = spell_info[num].min_level[(int) GET_CLASS(ch)];
+
+  if (!IS_NPC(ch))
+    for (i = 0; i < NUM_REMEMBERED; i++)
+      if (GET_REMEMBERED(ch, i).num == num)
+        level = MIN(level, GET_REMEMBERED(ch, i).level);
+  return level;
+}
+
 /* Whether ch's class gets this spell, and ch is high enough level for it. */
 bool spell_in_reach(struct char_data *ch, int spellnum)
 {
-  return is_spell(spellnum) && GET_LEVEL(ch) >= SINFO.min_level[(int) GET_CLASS(ch)];
+  return is_spell(spellnum) && GET_LEVEL(ch) >= ability_level(ch, spellnum);
 }
 
 /* What a guildmaster charges ch to learn a spell, in gold. */
 int spell_learn_cost(struct char_data *ch, int spellnum)
 {
-  int level = SINFO.min_level[(int) GET_CLASS(ch)];
+  int level = ability_level(ch, spellnum);
 
   return level <= 1 ? 0 : level * SPELL_COST_PER_LEVEL;
 }
@@ -127,7 +140,7 @@ int mag_manacost(struct char_data *ch, int spellnum) {
     return race_mana_cost(ch, cost);
 
   cost = race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
-      (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
+      (GET_LEVEL(ch) - ability_level(ch, spellnum))),
   SINFO.mana_min));
 
   /* Mirror images do a shield's work, and don't get cheaper either. */
@@ -795,13 +808,13 @@ ACMD(do_study)
   for (i = 1; i <= 3; i++) {
     spellnum = GET_OBJ_VAL(scroll, i);
 
-    if (!is_spell(spellnum) || SINFO.min_level[(int) GET_CLASS(ch)] >= LVL_IMMORT)
+    if (!is_spell(spellnum) || ability_level(ch, spellnum) >= LVL_IMMORT)
       continue;
     if (GET_SKILL(ch, spellnum) > 0)
       known++;
     else if (!spell_in_reach(ch, spellnum)) {
       send_to_char(ch, "You need to be level %d to learn '%s'.\r\n",
-        SINFO.min_level[(int) GET_CLASS(ch)], skill_name(spellnum));
+        ability_level(ch, spellnum), skill_name(spellnum));
       too_hard++;
     } else {
       learn_spell(ch, spellnum);
@@ -863,7 +876,7 @@ ACMD(do_scribe)
     return;
   }
 
-  level = SINFO.min_level[(int) GET_CLASS(ch)];
+  level = ability_level(ch, spellnum);
   mana = mag_manacost(ch, spellnum);
   gold = level * SCRIBE_COST_PER_LEVEL;
 
@@ -1356,5 +1369,10 @@ void mag_assign_spells(void) {
   skillo(SKILL_TURN_UNDEAD, "turn undead");
   skillo(SKILL_DISCHARGE, "discharge");
   skillo(SKILL_SHATTER, "shatter");
+
+  /* Powers of the remort classes, which nobody practices. */
+  skillo(SKILL_HARROW, "harrow");
+  skillo(SKILL_HALLOW, "hallow");
+  skillo(SKILL_FINAL_REST, "final rest");
 }
 

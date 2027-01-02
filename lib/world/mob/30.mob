@@ -402,6 +402,52 @@ SpellReduction: 20
 WeaponReduction: 30
 E
 T 3028
+#3036
+guildmasters master reaver~
+the reavers' guildmaster~
+Your guildmaster looks up at the sound of your heartbeat.
+~
+   He is pale and very polite, and he keeps his hands where you can see them.
+The saber at his side has no scabbard.  He says that it sulks in one.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 1
+SpellReduction: 20
+WeaponReduction: 30
+E
+#3037
+guildmasters master gravewarden~
+the gravewardens' guildmaster~
+Your guildmaster is trimming a candle, and does not look up.
+~
+   Her armor is the gray of old stone, and there is earth under her fingernails.
+She knows every name on these walls, and how each of them was laid to rest.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+#3038
+watcher doorkeeper keeper guildguard~
+the silent doorkeeper~
+Someone in a gray hood is standing between the two doors.
+~
+   You can't see a face under the hood, only two eyes: one red, and one the
+color of candlelight.  They have looked into the same thing as you.
+~
+256010 0 0 0 80 0 0 0 800 E
+53 -1 -21 10d10+4565 10d8+105
+530 280900
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+T 3029
 #3040
 bartender~
 the bartender~

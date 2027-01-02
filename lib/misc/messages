@@ -1197,3 +1197,51 @@ A shard of $n's rune tears into $N!
 A shard of your rune breaks on $N without effect.
 A shard of $n's rune breaks on you without effect.
 A shard of $n's rune breaks on $N without effect.
+
+* harrow 177
+M
+177
+You tear the last of the life out of $N!
+$n tears the last of the life out of you!
+$n tears the last of the life out of $N!
+You reach for $N's life, and close your hand on nothing.
+$n reaches for your life, and misses it.
+$n reaches for $N's life, and misses it.
+You harrow $N, and something comes away in your grip!
+$n harrows you, and something in you tears loose!
+$n harrows $N, and something pale comes away!
+You reach for $N's life, but there is nothing you can take.
+$n reaches for your life, but can't get a hold on it.
+$n reaches for $N's life, but can't get a hold on it.
+
+* hallow 178
+M
+178
+The holy ground closes over $N, and $E is still!
+The ground that $n hallowed closes over you, and everything is quiet!
+The holy ground closes over $N, and $E is still!
+The holy ground flickers under $N.
+The holy ground flickers under you.
+The holy ground flickers under $N.
+The holy ground burns $N!
+The ground that $n hallowed burns you!
+The holy ground burns $N!
+The holy ground does nothing to $N.
+The holy ground does nothing to you.
+The holy ground does nothing to $N.
+
+* final rest 179
+M
+179
+The holy ground opens for $N, and $E finally rests.
+The ground that $n hallowed opens for you, and you finally rest.
+The holy ground opens for $N, and $E finally rests.
+The holy ground calls $N, but $E does not listen.
+The holy ground calls you, but you do not listen.
+The holy ground calls $N, but $E does not listen.
+The holy ground pulls at $N!
+The ground that $n hallowed pulls at you!
+The holy ground pulls at $N!
+The holy ground calls $N, but $E does not listen.
+The holy ground calls you, but you do not listen.
+The holy ground calls $N, but $E does not listen.

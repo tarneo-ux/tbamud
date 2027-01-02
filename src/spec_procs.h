@@ -33,6 +33,8 @@ const char *get_spec_func_name(SPECIAL(*func));
  * Begin Functions and defines for spec_procs.c 
  ****************************************************************************/
 /* Utility functions */
+/** Every skill and spell number, by name, from index 1. */
+extern int spell_sort_info[];
 void sort_spells(void);
 void list_skills(struct char_data *ch);
 int practice_gain_percent(struct char_data *ch);

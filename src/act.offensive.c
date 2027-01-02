@@ -753,6 +753,13 @@ ACMD(do_bandage)
       act("You can't bandage $N in the middle of a fight!", FALSE, ch, 0, vict, TO_CHAR);
       return;
     }
+    if (IS_YIELDED(vict)) {
+      if (vict == ch)
+        send_to_char(ch, "No bandage closes a wound of yours.  Only a kill does.\r\n");
+      else
+        act("No bandage closes $N's wounds.", FALSE, ch, 0, vict, TO_CHAR);
+      return;
+    }
     if (too_soon) {
       if (vict == ch)
         send_to_char(ch, "Your wounds were bandaged only a moment ago.\r\n");
@@ -792,7 +799,8 @@ ACMD(do_bandage)
   old_position = GET_POS(vict);
   if (dying)
     GET_HIT(vict) = 0;
-  if (!too_soon) {
+  /* It keeps someone who gave in to the darklight from dying, and no more. */
+  if (!too_soon && !IS_YIELDED(vict)) {
     GET_HIT(vict) = MIN(GET_MAX_HIT(vict), GET_HIT(vict) + dice(1, 8) + GET_LEVEL(ch));
     vict->char_specials.bandaged = now;
   }

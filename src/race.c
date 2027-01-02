@@ -41,6 +41,7 @@ struct race_info {
   int exp_bonus;        /* Percent. */
   const char *text;     /* The rest of its menu entry. */
   int resists;          /* The DAMAGE_ type it takes half of, if any. */
+  int also_raised;      /* A second score that gains the same, or none. */
 };
 
 #define RACE_SCORE_CHANGE  2
@@ -54,7 +55,8 @@ static const struct race_family_info families[NUM_RACE_FAMILIES] = {
   { "Dragonborn", "+1 Fortitude, resists one element, and breathes it." }
 };
 
-/* Indexed by the RACE_ numbers, which player files store. */
+/* Indexed by the RACE_ numbers, which player files store. A race without a family
+ * is not on the menus for a new character: remort.c offers the last ones. */
 static const struct race_info races[NUM_RACES] = {
   { "None", -1, APPLY_NONE, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0, "" },
   { "Human", RACE_FAMILY_HUMAN, APPLY_NONE, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 10,
@@ -115,7 +117,18 @@ static const struct race_info races[NUM_RACES] = {
   { "Green Dragonborn", RACE_FAMILY_DRAGONBORN, APPLY_STR, APPLY_DEX, 1, 0, 0, SIGHT_NORMAL, 0,
     "+2 Strength, -2 Dexterity.\r\n"
     "     Takes half damage from poison, and breathes it on every enemy in the room.",
-    DAMAGE_POISON }
+    DAMAGE_POISON },
+  { "Vampire", -1, APPLY_STR, APPLY_NONE, 0, 0, 0, SIGHT_DARK, 0,
+    "+2 Strength, +2 Dexterity. Sees in the dark.\r\n"
+    "     Every blow heals you for 10% of its damage. Immune to poison, and never\r\n"
+    "     hungry. Outdoors by day, loses 2 from attacks and saving throws, and blows\r\n"
+    "     do not heal.",
+    DAMAGE_NONE, APPLY_DEX },
+  { "Unbound", -1, APPLY_DEX, APPLY_NONE, 1, 1, 1, SIGHT_NORMAL, 0,
+    "+2 Dexterity, +2 Wisdom. +1 to all three saving throws.\r\n"
+    "     Can never be slept, charmed or slowed. Protective spells last half as long\r\n"
+    "     on you.",
+    DAMAGE_NONE, APPLY_WIS }
 };
 
 /* The spells each kind learns by itself, in the order it learns them. Indexed
@@ -141,7 +154,9 @@ static const struct {
   { { SPELL_BURNING_HANDS, 10 } },  /* Red Dragonborn */
   { { SPELL_SHOCKING_GRASP, 10 } },  /* Blue Dragonborn */
   { { SPELL_CHILL_TOUCH, 10 } },  /* White Dragonborn */
-  { { SPELL_POISON, 15 } }  /* Green Dragonborn */
+  { { SPELL_POISON, 15 } },  /* Green Dragonborn */
+  { { SPELL_DARKNESS, 8 }, { SPELL_CHARM, 18 } },  /* Vampire */
+  { { SPELL_DETECT_INVIS, 5 }, { SPELL_WORD_OF_RECALL, 15 } }  /* Unbound */
 };
 
 /* The scores a human can raise, in menu order. */
@@ -215,6 +230,13 @@ void show_race_kind_menu(struct descriptor_data *d, int family)
       show_menu_spells(d, race);
     }
   write_to_output(d, "  \t(0\t)) Go back and pick another race.\r\n\r\nKind: ");
+}
+
+/* What a race is like, as the menus say it. */
+void show_race(struct descriptor_data *d, int race)
+{
+  write_to_output(d, "%s: %s\r\n", races[race].name, races[race].text);
+  show_menu_spells(d, race);
 }
 
 void show_human_score_menu(struct descriptor_data *d)
@@ -315,7 +337,8 @@ int race_score_bonus(const struct char_data *ch, int apply)
 
   if (apply == APPLY_NONE)
     return 0;
-  if (apply == race->raised || (is_race(ch, RACE_HUMAN) && apply == GET_HUMAN_SCORE(ch)))
+  if (apply == race->raised || apply == race->also_raised ||
+      (is_race(ch, RACE_HUMAN) && apply == GET_HUMAN_SCORE(ch)))
     return RACE_SCORE_CHANGE;
   if (apply == race->lowered)
     return -RACE_SCORE_CHANGE;
@@ -372,8 +395,9 @@ int race_save_bonus(const struct char_data *ch, int type)
 {
   const struct race_info *race = race_of(ch);
 
+  /* Vampires have no bonuses to lose, and daylight is worse for them. */
   if (weakened_by_daylight(ch))
-    return 0;
+    return is_race(ch, RACE_VAMPIRE) ? -2 : 0;
 
   switch (type) {
   case SAVING_FORT:   return race->fort;
@@ -404,13 +428,13 @@ int race_exp_bonus(const struct char_data *ch)
   return race_of(ch)->exp_bonus;
 }
 
-/* Is ch a drow out in the sun? A darkness spell marks its room as dark, which
+/* Is ch a drow or a vampire out in the sun? A darkness spell marks its room as dark, which
  * shelters them. */
 bool weakened_by_daylight(const struct char_data *ch)
 {
   room_rnum room = IN_ROOM(ch);
 
-  return is_race(ch, RACE_DROW) && VALID_ROOM_RNUM(room) &&
+  return (is_race(ch, RACE_DROW) || is_race(ch, RACE_VAMPIRE)) && VALID_ROOM_RNUM(room) &&
     (weather_info.sunlight == SUN_RISE || weather_info.sunlight == SUN_LIGHT) &&
     SECT(room) != SECT_INSIDE &&
     !ROOM_FLAGGED(room, ROOM_INDOORS) && !ROOM_FLAGGED(room, ROOM_DARK);
@@ -418,7 +442,9 @@ bool weakened_by_daylight(const struct char_data *ch)
 
 int race_attack_bonus(const struct char_data *ch)
 {
-  return weakened_by_daylight(ch) ? -1 : 0;
+  if (!weakened_by_daylight(ch))
+    return 0;
+  return is_race(ch, RACE_VAMPIRE) ? -2 : -1;
 }
 
 int race_armor_bonus(const struct char_data *ch)
@@ -530,7 +556,32 @@ bool race_resists(const struct char_data *ch, int damage_type)
 
 bool race_resists_sleep(const struct char_data *ch)
 {
-  return is_race(ch, RACE_HALF_ELF) || race_of(ch)->family == RACE_FAMILY_ELF;
+  return is_race(ch, RACE_HALF_ELF) || is_race(ch, RACE_UNBOUND) ||
+    race_of(ch)->family == RACE_FAMILY_ELF;
+}
+
+/* Whether nothing can charm ch or slow them down. */
+bool race_is_unbound(const struct char_data *ch)
+{
+  return is_race(ch, RACE_UNBOUND);
+}
+
+/* Whether ch is immune to poison, and needs no food. */
+bool race_is_undying(const struct char_data *ch)
+{
+  return is_race(ch, RACE_VAMPIRE);
+}
+
+/* What part of a weapon's damage heals ch by race, in percent. */
+int race_blood_percent(const struct char_data *ch)
+{
+  return is_race(ch, RACE_VAMPIRE) && !weakened_by_daylight(ch) ? 10 : 0;
+}
+
+/* How long a protective spell that would last the given hours lasts on ch. */
+int race_spell_hours(const struct char_data *ch, int hours)
+{
+  return is_race(ch, RACE_UNBOUND) && hours > 1 ? hours / 2 : hours;
 }
 
 /* Called before ch loses dam hit points. TRUE if they hold on at 1 hit point

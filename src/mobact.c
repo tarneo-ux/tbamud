@@ -21,6 +21,7 @@
 #include "act.h"
 #include "graph.h"
 #include "fight.h"
+#include "darklight.h"
 
 
 /* local file scope only function prototypes */
@@ -41,6 +42,10 @@ void assign_mobact_command_indices(void)
 /* Whether ch is the kind of monster that attacks anyone like vict. */
 static bool is_aggressive_to(struct char_data *ch, struct char_data *vict)
 {
+  int darklight = undead_attitude(ch, vict);
+
+  if (darklight)
+    return darklight > 0;
   return MOB_FLAGGED(ch, MOB_AGGRESSIVE) ||
     (MOB_FLAGGED(ch, MOB_AGGR_EVIL) && IS_EVIL(vict)) ||
     (MOB_FLAGGED(ch, MOB_AGGR_NEUTRAL) && IS_NEUTRAL(vict)) ||

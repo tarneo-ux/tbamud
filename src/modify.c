@@ -489,7 +489,7 @@ ACMD(do_skillset)
     send_to_char(ch, "You can't set NPC skills.\r\n");
     return;
   }
-  if ((spell_info[skill].min_level[(pc)] >= LVL_IMMORT) && (pl < LVL_IMMORT)) {
+  if ((ability_level(vict, skill) >= LVL_IMMORT) && (pl < LVL_IMMORT)) {
     int c, learners = 0;
 
     /* min_level is LVL_IMMORT both for a skill no mortal may learn and for
@@ -512,9 +512,9 @@ ACMD(do_skillset)
                        pc_class_types[c], spell_info[skill].min_level[c]);
     }
     return;
-  } else if (spell_info[skill].min_level[(pc)] > pl) {
+  } else if (ability_level(vict, skill) > pl) {
     send_to_char(ch, "%s is a level %d %s.\r\n", GET_NAME(vict), pl, pc_class_types[pc]);
-    send_to_char(ch, "The minimum level for %s is %d for the %s class.\r\n", spell_info[skill].name, spell_info[skill].min_level[(pc)], pc_class_types[pc]);
+    send_to_char(ch, "The minimum level for %s is %d for the %s class.\r\n", spell_info[skill].name, ability_level(vict, skill), pc_class_types[pc]);
     /* Deliberate: an immortal may set a skill the character has not
      * levelled into.  Say so, rather than leaving two lines that read
      * like a refusal in front of a change that happened anyway. */

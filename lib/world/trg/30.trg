@@ -286,6 +286,12 @@ if %actor.is_pc% && %actor.level% < 10
   elseif %actor.class% == Theurge
     set weapon 3049
     set armor 3079
+  elseif %actor.class% == Reaver
+    set weapon 3126
+    set armor 3127
+  elseif %actor.class% == Gravewarden
+    set weapon 3128
+    set armor 3129
   else
     set weapon 3069
     set armor 3072
@@ -525,6 +531,24 @@ if %actor.class% != %class%
   return 0
   %send% %actor% The gatekeeper shakes %self.hisher% head at you, and blocks your way.
   %echoaround% %actor% The gatekeeper shakes %self.hisher% head at %actor.name%, and blocks %actor.hisher% way.
+end
+~
+#3029
+Landing Below Guildguard - 3038~
+0 q 100
+~
+* Check which door the player goes for, and which class it belongs to.
+if %direction% == west
+  set class Reaver
+elseif %direction% == east
+  set class Gravewarden
+else
+  halt
+end
+if %actor.class% != %class%
+  return 0
+  %send% %actor% The silent doorkeeper raises a hand, and you find that you have stopped.
+  %echoaround% %actor% The silent doorkeeper raises a hand, and %actor.name% stops short.
 end
 ~
 #3099

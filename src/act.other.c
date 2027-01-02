@@ -343,7 +343,7 @@ ACMD(do_title)
 }
 
 /* The field of real_abils that holds an APPLY_ score. */
-static sbyte *real_score(struct char_data *ch, int apply)
+sbyte *real_score(struct char_data *ch, int apply)
 {
   switch (apply) {
   case APPLY_STR: return &ch->real_abils.str;

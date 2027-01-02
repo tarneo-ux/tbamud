@@ -1794,8 +1794,21 @@ int apply_happy_hour_exp_bonus(int gain)
   return gain;
 }
 
+/* Someone who has risen beyond the darklight sees the undead coming, however well
+ * they hide. */
+bool senses_undead(const struct char_data *sub, const struct char_data *obj)
+{
+  return IS_ASCENDED(sub) && IS_UNDEAD(obj);
+}
+
+/* What someone who has remorted loses of all experience, in percent, however often
+ * they have. */
+#define REMORT_EXP_PENALTY  10
+
 int calculate_exp_gain(const struct char_data *ch, int gain)
 {
+  int bonus;
+
   if (!IS_NPC(ch) && (GET_LEVEL(ch) < 1 || GET_LEVEL(ch) >= LVL_IMMORT))
     return 0;
 
@@ -1803,7 +1816,11 @@ int calculate_exp_gain(const struct char_data *ch, int gain)
     return gain;
 
   gain = apply_happy_hour_exp_bonus(gain);
-  gain += (int) (((long long) gain * race_exp_bonus(ch) + 50) / 100);
+  bonus = race_exp_bonus(ch);
+  if (!IS_NPC(ch) && GET_REMORTS(ch) > 0)
+    bonus -= REMORT_EXP_PENALTY;
+  /* The smallest gain stays 1. */
+  gain = MAX(1, (int) (((long long) gain * (100 + bonus) + 50) / 100));
   if (!IS_NPC(ch))
     gain = MIN(MAX(0, CONFIG_MAX_EXP_GAIN), gain);
 

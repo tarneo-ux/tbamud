@@ -16,6 +16,8 @@
 /* Functions available through class.c */
 int backstab_mult(int level);
 void do_start(struct char_data *ch);
+void begin_first_level(struct char_data *ch);
+bool is_remort_class(int chclass);
 /* find_class_bitvector(): the bit a letter naming no class contributes.  No
  * real class uses it, so a bad letter matches nobody. */
 #define CLASS_BIT_UNKNOWN ((bitvector_t)1 << 31)

@@ -27,6 +27,7 @@
 #include "handler.h"
 #include "race.h"
 #include "hybrid.h"
+#include "remort.h"
 
 /* Names first */
 const char *class_abbrevs[] = {
@@ -38,6 +39,8 @@ const char *class_abbrevs[] = {
   "Rg",
   "Pa",
   "Tg",
+  "Re",
+  "Gw",
   "\n"
 };
 
@@ -50,10 +53,13 @@ const char *pc_class_types[] = {
   "Runeguard",
   "Paladin",
   "Theurge",
+  "Reaver",
+  "Gravewarden",
   "\n"
 };
 
-/* The menu for choosing a class in interpreter.c: */
+/* The menu for choosing a class in interpreter.c. The remort classes are not on it:
+ * remort.c offers those. */
 const char *class_menu =
 "\r\n"
 "Select a class:\r\n"
@@ -82,8 +88,16 @@ int parse_class(char arg)
   case 'r': return CLASS_RUNEGUARD;
   case 'p': return CLASS_PALADIN;
   case 'h': return CLASS_THEURGE;
+  case 'e': return CLASS_REAVER;
+  case 'g': return CLASS_GRAVEWARDEN;
   default:  return CLASS_UNDEFINED;
   }
+}
+
+/* Whether a class is only for those who remort. */
+bool is_remort_class(int chclass)
+{
+  return chclass == CLASS_REAVER || chclass == CLASS_GRAVEWARDEN;
 }
 
 /* bitvectors (i.e., powers of two) for each class, mainly for use in do_who
@@ -146,11 +160,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR */
-  { 75,		75,	85,	80,	80,	80,	80,	75	},	/* learned level */
-  { 15,		15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
-  { 15,		15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA */
+  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80	},	/* learned level */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -172,6 +186,8 @@ struct guild_info_type guild_info[] = {
  { CLASS_RUNEGUARD,     3070,    EAST   },
  { CLASS_PALADIN,       3070,    WEST   },
  { CLASS_THEURGE,       3070,    UP   },
+ { CLASS_REAVER,        3075,    WEST   },
+ { CLASS_GRAVEWARDEN,   3075,    EAST   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -198,6 +214,8 @@ int base_save_bonus(int class_num, int type, int level)
   case CLASS_WARRIOR:
   case CLASS_RUNEGUARD:
   case CLASS_PALADIN:
+  case CLASS_REAVER:
+  case CLASS_GRAVEWARDEN:
     good = (type == SAVING_FORT);
     break;
   case CLASS_THIEF:
@@ -224,9 +242,10 @@ int base_save_bonus(int class_num, int type, int level)
  * Monster armor class climbs by about 3 points every 5 levels (see
  * medit_autoroll_stats), so these climb at close to the same pace. That keeps
  * the gap between the classes inside the range of a d20 at any level, and the
- * same formulas carry on past the current top level. Two warrior levels in
- * three give a point, against three in five for clerics, thieves and the three
- * warrior hybrids, and one in two for magic users and theurges. */
+ * same formulas carry on past the current top level. Two levels in three
+ * give warriors and the remort classes a point, against three in five for
+ * clerics, thieves and the three warrior hybrids, and one in two for magic
+ * users and theurges. */
 int base_attack_bonus(int class_num, int level)
 {
   if (level < 1)
@@ -234,6 +253,8 @@ int base_attack_bonus(int class_num, int level)
 
   switch (class_num) {
   case CLASS_WARRIOR:
+  case CLASS_REAVER:
+  case CLASS_GRAVEWARDEN:
     return 1 + level * 2 / 3;
   case CLASS_CLERIC:
   case CLASS_THIEF:
@@ -343,6 +364,22 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.str = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_REAVER:
+    ch->real_abils.str = table[0];
+    ch->real_abils.con = table[1];
+    ch->real_abils.intel = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.wis = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_GRAVEWARDEN:
+    ch->real_abils.str = table[0];
+    ch->real_abils.con = table[1];
+    ch->real_abils.wis = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.intel = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   }
   /* New scores hold no points from levels, so those can be spent again. */
   if (!IS_NPC(ch))
@@ -355,11 +392,17 @@ void roll_real_abils(struct char_data *ch)
 /* Some initializations for characters, including initial skills */
 void do_start(struct char_data *ch)
 {
+  roll_real_abils(ch);
+  begin_first_level(ch);
+}
+
+/* The same for someone who has their ability scores already. */
+void begin_first_level(struct char_data *ch)
+{
   GET_LEVEL(ch) = 1;
   GET_EXP(ch) = 1;
 
   set_title(ch, NULL);
-  roll_real_abils(ch);
 
   GET_MAX_HIT(ch)  = 10;
   GET_MAX_MANA(ch) = 100;
@@ -400,10 +443,11 @@ void do_start(struct char_data *ch)
     SET_BIT_AR(PLR_FLAGS(ch), PLR_SITEOK);
 }
 
-/* Practice sessions gained on reaching a new level. Thieves, warriors and
- * the warrior hybrids have the long skill lists, and gain three however wise they are. Casters gain what
- * their wisdom gives, but never fewer than two. Exposed so that anything reporting the number to a player reports
- * what levelling will actually give them. */
+/* Practice sessions gained on reaching a new level. Thieves, warriors, the warrior
+ * hybrids and the remort classes have the long skill lists, and gain three however
+ * wise they are. Casters gain what their wisdom gives, but never fewer than two.
+ * Exposed so that anything reporting the number to a player reports what levelling
+ * will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
   if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
@@ -432,7 +476,7 @@ void advance_level(struct char_data *ch)
 
   /* The score that a caster's magic comes from adds mana at the rate that
    * Constitution adds hit points. */
-  mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) ? APPLY_WIS : APPLY_INT);
+  mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) ? APPLY_WIS : APPLY_INT);
   if (IS_THEURGE(ch))
     mana_score = (mana_score + base_score(ch, APPLY_WIS)) / 2;
 
@@ -491,6 +535,14 @@ void advance_level(struct char_data *ch)
     add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
     add_move = rand_number(0, 2);
     break;
+
+  case CLASS_REAVER:
+  case CLASS_GRAVEWARDEN:
+    add_hp += rand_number(10, 15);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 3);
+    break;
   }
 
   ch->points.max_hit += MAX(1, add_hp);
@@ -509,6 +561,7 @@ void advance_level(struct char_data *ch)
 
   announce_race_spells(ch, GET_LEVEL(ch));
   announce_class_powers(ch, GET_LEVEL(ch));
+  recall_abilities(ch, GET_LEVEL(ch));
 
   if (GET_LEVEL(ch) < LVL_IMMORT && GET_LEVEL(ch) % LEVELS_PER_STAT_POINT == 0)
     send_to_char(ch, "You have gained a stat point!  Type 'improve' to use it.\r\n");
@@ -539,13 +592,17 @@ int backstab_mult(int level)
 
 /* A hybrid class can use what a class it comes from can, so that no item needs a
  * flag for it, unless the flag of the hybrid itself says otherwise. A spellblade
- * swings a warrior's weapons in a thief's armor. */
+ * swings a warrior's weapons in a thief's armor. The remort classes use what a
+ * warrior can, but fight without a shield. */
 static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
 {
   static const int own_flags[NUM_CLASSES] = { 0, 0, 0, 0,
-    ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE };
+    ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE,
+    ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN };
 
   if (OBJ_FLAGGED(obj, own_flags[GET_CLASS(ch)]))
+    return TRUE;
+  if (is_remort_class(GET_CLASS(ch)) && CAN_WEAR(obj, ITEM_WEAR_SHIELD))
     return TRUE;
 
   /* Something that none of the first four classes can use was made for hybrids. */
@@ -836,6 +893,36 @@ void init_spell_levels(void)
   spell_level(SPELL_POWER_WORD_PAIN, CLASS_THEURGE, 39);
   spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_THEURGE, 42);
   spell_level(SPELL_SLOW, CLASS_THEURGE, 43);
+
+  /* REAVER: hybrid.c has the powers that come with a level. */
+  spell_level(SKILL_KICK, CLASS_REAVER, 1);
+  spell_level(SKILL_SLASHING, CLASS_REAVER, 5);
+  spell_level(SKILL_PIERCING, CLASS_REAVER, 5);
+  spell_level(SKILL_BLUDGEONING, CLASS_REAVER, 5);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_REAVER, 8);
+  spell_level(SKILL_PARRY, CLASS_REAVER, 13);
+  spell_level(SKILL_ENHANCED_DAMAGE, CLASS_REAVER, 16);
+  spell_level(SPELL_CURSE, CLASS_REAVER, 21);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_REAVER, 23);
+  spell_level(SKILL_DISARM, CLASS_REAVER, 30);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_REAVER, 35);
+  spell_level(SKILL_EXECUTE, CLASS_REAVER, 42);
+
+  /* GRAVEWARDEN: the same. */
+  spell_level(SKILL_RESCUE, CLASS_GRAVEWARDEN, 4);
+  spell_level(SKILL_SLASHING, CLASS_GRAVEWARDEN, 6);
+  spell_level(SKILL_BLUDGEONING, CLASS_GRAVEWARDEN, 6);
+  spell_level(SKILL_BANDAGE, CLASS_GRAVEWARDEN, 8);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_GRAVEWARDEN, 9);
+  spell_level(SKILL_MEDITATION, CLASS_GRAVEWARDEN, 10);
+  spell_level(SKILL_BASH, CLASS_GRAVEWARDEN, 14);
+  spell_level(SPELL_BLESS, CLASS_GRAVEWARDEN, 15);
+  spell_level(SKILL_PARRY, CLASS_GRAVEWARDEN, 17);
+  spell_level(SPELL_SMITE, CLASS_GRAVEWARDEN, 20);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_GRAVEWARDEN, 23);
+  spell_level(SKILL_TURN_UNDEAD, CLASS_GRAVEWARDEN, 30);
+  spell_level(SKILL_SECOND_WIND, CLASS_GRAVEWARDEN, 35);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_GRAVEWARDEN, 38);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -889,7 +976,8 @@ int level_exp(int chclass, int level)
   /* A hybrid pays what one of the classes it comes from does. */
   if (chclass == CLASS_THEURGE)
     chclass = CLASS_MAGIC_USER;
-  else if (chclass == CLASS_SPELLBLADE || chclass == CLASS_RUNEGUARD || chclass == CLASS_PALADIN)
+  else if (chclass == CLASS_SPELLBLADE || chclass == CLASS_RUNEGUARD || chclass == CLASS_PALADIN ||
+      is_remort_class(chclass))
     chclass = CLASS_WARRIOR;
 
   /* Exp required for normal mortals is below */
@@ -987,6 +1075,18 @@ static const char *hybrid_title(int chclass, int level)
       "the Mystic", "the Unraveler",
       "the Burner of Veils", "the Keeper of Mysteries",
       "the Voice of Two Worlds", "the Theurge Supreme" },
+    { /* Reaver */
+      "the Newly Thirsting", "the Blood Debtor",
+      "the Red Hand", "the Harrower",
+      "the Unsated", "the Gatherer of Breath",
+      "the Hollow Blade", "the Feast of Crows",
+      "the Devourer", "the Darklight's Hunger" },
+    { /* Gravewarden */
+      "the Candle Lighter", "the Mourner",
+      "the Keeper of the Gate", "the Speaker of Rites",
+      "the Warden of Stones", "the Vigilant",
+      "the Layer of Ghosts", "the Quiet Bell",
+      "the Hallowed", "the Last Watch" },
   };
 
   if (level >= LVL_IMMORT)

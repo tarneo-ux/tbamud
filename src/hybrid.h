@@ -28,7 +28,20 @@
 #define POWER_AEGIS            12
 #define POWER_CONFLUENCE       13
 #define POWER_TWINCAST         14
-#define NUM_CLASS_POWERS       15
+/* Those of the remort classes. darklight.c has what they do. */
+#define POWER_SIPHON           15
+#define POWER_BLOOD_PRICE      16
+#define POWER_HARROW           17
+#define POWER_STRONG_SIPHON    18
+#define POWER_STRONGEST_SIPHON 19
+#define POWER_GLUT             20
+#define POWER_HALLOW           21
+#define POWER_LAST_RITES       22
+#define POWER_VIGIL            23
+#define POWER_STRONG_RITES     24
+#define POWER_SANCTUM          25
+#define POWER_FINAL_REST       26
+#define NUM_CLASS_POWERS       27
 
 /* The elements in a spellblade's weapon: char_specials.imbued. */
 #define IMBUED_FIRE       (1 << 0)
@@ -48,6 +61,9 @@ size_t list_class_powers(struct char_data *ch, char *buf, size_t len, size_t siz
 void show_hybrid_score(struct char_data *ch);
 void end_hybrid_rounds(struct char_data *ch);
 int timed_power_wait(struct char_data *ch, int timed);
+bool timed_power_ready(struct char_data *ch, int timed);
+bool fights_group_of(struct char_data *tch, struct char_data *ch);
+bool has_hybrid_spell(struct char_data *ch, int spellnum);
 
 /* Casting */
 int hybrid_spell_mana(int spellnum, int level);

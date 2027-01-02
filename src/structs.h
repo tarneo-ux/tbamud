@@ -155,8 +155,18 @@
 #define CLASS_RUNEGUARD   5    /**< PC Class Runeguard: warrior and magic user */
 #define CLASS_PALADIN     6    /**< PC Class Paladin: warrior and cleric */
 #define CLASS_THEURGE     7    /**< PC Class Theurge: magic user and cleric */
+/* Only for those who remort. Each belongs to one of the paths below. */
+#define CLASS_REAVER      8    /**< PC Class Reaver: warrior and draining magic */
+#define CLASS_GRAVEWARDEN 9    /**< PC Class Gravewarden: warrior and cleric */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  8
+#define NUM_CLASSES	  10
+
+/* How a character who remorted has answered the darklight. Player files store
+ * these numbers. remort.c has the choice, and darklight.c what comes of it. */
+#define PATH_NONE         0    /**< Has never remorted */
+#define PATH_YIELDED      1    /**< Gave in to it */
+#define PATH_ASCENDED     2    /**< Rose beyond it */
+#define NUM_PATHS         3
 
 /* A player's race and kind. Player files store these numbers, so add new ones
  * at the end. race.c has what each one does. */
@@ -178,7 +188,10 @@
 #define RACE_BLUE_DRAGONBORN     15
 #define RACE_WHITE_DRAGONBORN    16
 #define RACE_GREEN_DRAGONBORN    17
-#define NUM_RACES                18
+/* Only for those who remort: */
+#define RACE_VAMPIRE             18
+#define RACE_UNBOUND             19
+#define NUM_RACES                20
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -362,6 +375,7 @@
 #define CON_QRACE_KIND   34 /**< Choose a kind of that race */
 #define CON_QSCORE       35 /**< New human choosing a score to raise */
 #define CON_QSCORE_LOGIN 36 /**< The same, for a character from before races */
+#define CON_REMORT       37 /**< In the game, choosing what to remort as */
 
 /* OLC States range - used by IS_IN_OLC and IS_PLAYING */
 #define FIRST_OLC_STATE CON_OEDIT     /**< The first CON_ state that is an OLC */
@@ -484,8 +498,10 @@
 #define ITEM_ANTI_RUNEGUARD   26   /**< Not usable by runeguards */
 #define ITEM_ANTI_PALADIN     27   /**< Not usable by paladins */
 #define ITEM_ANTI_THEURGE     28   /**< Not usable by theurges */
+#define ITEM_ANTI_REAVER      29   /**< Not usable by reavers */
+#define ITEM_ANTI_GRAVEWARDEN 30   /**< Not usable by gravewardens */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    29
+#define NUM_ITEM_FLAGS    31
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -1059,6 +1075,12 @@ struct char_special_data
   ubyte twincast;   /**< TWINCAST_ state of a theurge. */
   ubyte aegis_rounds; /**< Rounds left with a paladin taking half the damage. */
   long aegis_by;    /**< Script id of that paladin. */
+  ubyte blood_price; /**< Rounds left of a reaver's stronger blows. */
+  ubyte harrow_wait; /**< Rounds until the next harrow. */
+  ubyte glut_rounds; /**< Rounds left of a reaver's glut. */
+  ubyte hallow_rounds; /**< Rounds left of the ground a gravewarden hallowed. */
+  room_vnum hallow_room; /**< Where that ground is. */
+  ubyte vigil_rounds; /**< Rounds left of a gravewarden standing vigil. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -1067,13 +1089,25 @@ struct char_special_data
   struct char_special_data_saved saved; /**< Constants saved for PCs. */
 };
 
-/* Powers of the hybrid classes that need time between uses. The numbers are in the
+/* Powers of the hybrid and remort classes that need time between uses. The numbers are in the
  * player files. */
 #define TIMED_LAY_ON_HANDS  0
 #define TIMED_AEGIS         1
 #define TIMED_TWINCAST      2
 #define TIMED_LAST_RUNE     3
-#define NUM_TIMED_POWERS    4
+#define TIMED_GLUT          4
+#define TIMED_VIGIL         5
+#define NUM_TIMED_POWERS    6
+
+/** A skill or spell that someone who remorted brought from an earlier life. */
+struct remembered_ability
+{
+  int num;       /**< SKILL_ or SPELL_ number, or 0 for none. */
+  int level;     /**< The level it comes back at, the same as it was learned at. */
+  int learned;   /**< How well they knew it, in percent. */
+};
+/** The most of those that anyone carries. */
+#define NUM_REMEMBERED      2
 
 /** Data only needed by PCs, and needs to be saved to disk. */
 struct player_special_data_saved
@@ -1105,6 +1139,11 @@ struct player_special_data_saved
   time_t   last_vanish;         /**< When a thief last vanished from a fight */
   time_t   last_power[NUM_TIMED_POWERS]; /**< When each TIMED_ power of a hybrid class was last used */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
+  sbyte    path;                /**< PATH_ number: the answer to the darklight */
+  int      remorts;             /**< Times begun again at level 1 */
+  int      first_race;          /**< RACE_ of the first life, once remorted */
+  int      first_class;         /**< CLASS_ of the first life, once remorted */
+  struct remembered_ability remembered[NUM_REMEMBERED]; /**< From earlier lives */
   zone_vnum *visited_zones;     /**< Every zone the player has been in */
   int      num_visited_zones;   /**< Number of zones in visited_zones */
 };
@@ -1263,6 +1302,7 @@ struct descriptor_data
   struct descriptor_data *snoop_by; /**< And who is snooping this char	*/
   struct descriptor_data *next;     /**< link to next descriptor		*/
   struct oasis_olc_data *olc;       /**< OLC info */
+  struct remort_choice *remort;     /**< Choices made so far in CON_REMORT */
   zone_vnum zdelete_zone;   /**< zone zdelete reported, awaiting confirmation */
   int zdelete_armed;        /**< and whether that report is still standing */
   protocol_t *pProtocol;    /**< Kavir plugin */

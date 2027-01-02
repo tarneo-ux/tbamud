@@ -24,6 +24,7 @@
 #include "class.h"
 #include "race.h"
 #include "hybrid.h"
+#include "darklight.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -372,6 +373,7 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   ch->char_specials.poison_rounds = 0;
   ch->char_specials.pain_rounds = 0;
   ch->char_specials.regen_rounds = 0;
+  end_darklight(ch);
   if (apply_death_penalty) {
     gain_exp(ch, -(GET_EXP(ch) / 2));
     if (!IS_NPC(ch)) {
@@ -802,6 +804,8 @@ static int sanctuary_percent(struct char_data *ch)
  * that a race or a spell gives. */
 int damage_resistance(struct char_data *ch, int damage_type)
 {
+  if (damage_type == DAMAGE_POISON && race_is_undying(ch))
+    return 100;
   if (resists_damage(ch, damage_type))
     return 50;
 
@@ -814,11 +818,15 @@ int damage_resistance(struct char_data *ch, int damage_type)
   return 0;
 }
 
-/* The damage left for someone who may resist its type, down to 1 at the least.
- * Healing scripts pass a negative number, which stays. */
+/* The damage left for someone who may resist its type, down to 1 at the least,
+ * or 0 for someone who is immune. Healing scripts pass a negative number, which stays. */
 int resisted_damage(struct char_data *victim, int dam, int damage_type)
 {
-  return dam >= 2 ? MAX(1, dam * (100 - damage_resistance(victim, damage_type)) / 100) : dam;
+  int percent = damage_resistance(victim, damage_type);
+
+  if (dam > 0 && percent >= 100)
+    return 0;
+  return dam >= 2 ? MAX(1, dam * (100 - percent) / 100) : dam;
 }
 
 /* The damage left after a monster's tough hide has stopped its part of a weapon
@@ -828,7 +836,8 @@ int resisted_damage(struct char_data *victim, int dam, int damage_type)
 static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktype)
 {
   bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD &&
-    attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER;
+    attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER && attacktype != SKILL_HARROW &&
+    attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST;
 
   if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
@@ -932,9 +941,13 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* A sanctuary blocks part of the damage, down to 1 at the least. */
   if (dam >= 2)
     dam = MAX(1, dam * (100 - sanctuary_percent(victim)) / 100);
-  /* A rune of haven adds nothing to one. */
-  if (dam >= 2 && !sanctuary_percent(victim) && in_haven(victim))
-    dam = MAX(1, dam * (100 - HAVEN_PERCENT) / 100);
+  /* A rune of haven and a gravewarden's sanctum add nothing to one, or to each other. */
+  if (dam >= 2 && !sanctuary_percent(victim)) {
+    if (in_sanctum(victim))
+      dam = MAX(1, dam * (100 - SANCTUM_PERCENT) / 100);
+    else if (in_haven(victim))
+      dam = MAX(1, dam * (100 - HAVEN_PERCENT) / 100);
+  }
 
   dam = resisted_damage(victim, dam, damage_type);
   dam = reduce_weapon_damage(victim, dam, attacktype);
@@ -945,11 +958,13 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE)
     dam = MIN(dam, 100 + spell_power(ch, attacktype));
   dam = MAX(dam, 0);
-  if (ch != victim)
+  if (ch != victim) {
+    dam = darklight_damage(ch, victim, dam);
     dam = aegis_share(victim, dam);
+  }
   shield = shield_points(victim);
-  if (attacktype == SPELL_POWER_WORD_KILL && dam > 0) {
-    /* No shield or sanctuary keeps this word out. */
+  if ((attacktype == SPELL_POWER_WORD_KILL || attacktype == SKILL_FINAL_REST) && dam > 0) {
+    /* No shield or sanctuary keeps these out. */
     dam = MAX(1, GET_HIT(victim) - KILLED_AT);
     wound = dam;
   } else
@@ -973,6 +988,9 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   /* Gain exp for the hit */
   if (killer != victim)
     gain_exp(killer, GET_LEVEL(victim) * wound);
+
+  if (ch != victim && (IS_WEAPON(attacktype) || attacktype == SKILL_EXECUTE))
+    draw_blood(ch, wound);
 
   if (critical && dam > 0) {
     act("\tYYou land a critical hit!\tn", FALSE, ch, 0, victim, TO_CHAR);
@@ -1107,6 +1125,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
       if (MOB_FLAGGED(killer, MOB_MEMORY))
 	forget(killer, victim);
     }
+    if (killer != victim)
+      darklight_kill(killer, victim);
     /* Cant determine GET_GOLD on corpse, so do now and store */
     if (IS_NPC(victim)) {
       if ((IS_HAPPYHOUR) && (IS_HAPPYGOLD))
@@ -1485,7 +1505,7 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
     /* Damage can set off scripts, which may end the spell. */
     spellnum = shield->spell;
     if (damage(victim, attacker, dice(1, 6) + level / 5, spellnum) > 0 && can_answer(victim, attacker)) {
-      if (spellnum == SPELL_ICE_SHIELD && rand_number(1, 100) <= 12) {
+      if (spellnum == SPELL_ICE_SHIELD && !race_is_unbound(attacker) && rand_number(1, 100) <= 12) {
         act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_CHAR);
         act("The cold slows you down!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
         act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_NOTVICT);
@@ -1711,6 +1731,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       ability_bonus += dice(2, 6);
     ability_bonus += hybrid_blow_damage(ch, victim, &elements);
     dam += ability_bonus;
+    dam += blood_price_damage(ch, dam);
     if (defense_halves(defense))
       dam = MAX(1, dam / 2);
     if (ch->char_specials.crippled)
@@ -1945,6 +1966,7 @@ static void end_tricks(void)
     if (DEAD(ch) || IN_ROOM(ch) == NOWHERE)
       continue;
     end_hybrid_rounds(ch);
+    end_darklight_rounds(ch);
     if (ch->char_specials.feinted && --ch->char_specials.feinted == 0) {
       send_to_char(ch, "You raise your guard again.\r\n");
       act("$n raises $s guard again.", TRUE, ch, 0, 0, TO_ROOM);
@@ -1971,6 +1993,7 @@ void perform_violence(void)
   bleed();
   poison_everyone();
   pain_everyone();
+  burn_on_hallowed_ground();
   regenerate();
   focus_mana();
   pick_up_weapons();

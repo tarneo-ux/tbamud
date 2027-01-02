@@ -29,6 +29,8 @@
 #include "class.h"
 #include "race.h"
 #include "hybrid.h"
+#include "darklight.h"
+#include "remort.h"
 #include "graph.h"
 #include "hedit.h"
 #include "house.h"
@@ -111,6 +113,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "bash"     , "bas"     , POS_FIGHTING, do_bash     , 1, 0 },
   { "breath"   , "brea"    , POS_FIGHTING, do_breath   , 0, 0 },
   { "brief"    , "br"      , POS_DEAD    , do_gen_tog  , 0, SCMD_BRIEF },
+  { "bloodprice", "blood"  , POS_FIGHTING, do_bloodprice, 1, 0 },
   { "buildwalk", "buildwalk", POS_STANDING, do_gen_tog , LVL_BUILDER, SCMD_BUILDWALK },
   { "buy"      , "bu"      , POS_STANDING, do_not_here , 0, 0 },
   { "bug"      , "bug"     , POS_DEAD    , do_ibt      , 0, SCMD_BUG },
@@ -174,6 +177,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "grats"    , "grat"    , POS_SLEEPING, do_gen_comm , 0, SCMD_GRATZ },
   { "gsay"     , "gsay"    , POS_SLEEPING, do_gsay     , 0, 0 },
   { "gtell"    , "gt"      , POS_SLEEPING, do_gsay     , 0, 0 },
+  { "glut"     , "glu"     , POS_FIGHTING, do_glut     , 1, 0 },
 
   { "help"     , "h"       , POS_DEAD    , do_help     , 0, 0 },
   { "happyhour", "ha"      , POS_DEAD    , do_happyhour, 0, 0 },
@@ -189,6 +193,8 @@ cpp_extern const struct command_info cmd_info[] = {
   { "holler"   , "holler"  , POS_RESTING , do_gen_comm , 1, SCMD_HOLLER },
   { "holylight", "holy"    , POS_DEAD    , do_gen_tog  , LVL_IMMORT, SCMD_HOLYLIGHT },
   { "house"    , "house"   , POS_RESTING , do_house    , 0, 0 },
+  { "hallow"   , "hall"    , POS_FIGHTING, do_hallow   , 1, 0 },
+  { "harrow"   , "harr"    , POS_FIGHTING, do_harrow   , 1, 0 },
 
   { "inventory", "i"       , POS_DEAD    , do_inventory, 0, 0 },
   { "identify" , "id"      , POS_STANDING, do_not_here , 1, 0 },
@@ -279,6 +285,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "receive"  , "rece"    , POS_STANDING, do_not_here , 1, 0 },
   { "recent"   , "recent"  , POS_DEAD    , do_recent   , LVL_IMMORT, 0 },
   { "remove"   , "rem"     , POS_RESTING , do_remove   , 0, 0 },
+  { "remort"   , "remort"  , POS_STANDING, do_remort   , 1, 0 },
   { "rent"     , "rent"    , POS_STANDING, do_not_here , 1, 0 },
   { "report"   , "repo"    , POS_RESTING , do_report   , 0, 0 },
   { "reroll"   , "rero"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_REROLL },
@@ -362,6 +369,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "vanish"   , "van"     , POS_FIGHTING, do_vanish   , 1, 0 },
   { "version"  , "ver"     , POS_DEAD    , do_gen_ps   , 0, SCMD_VERSION },
   { "visible"  , "vis"     , POS_RESTING , do_visible  , 1, 0 },
+  { "vigil"    , "vig"     , POS_FIGHTING, do_vigil    , 1, 0 },
   { "vnum"     , "vnum"    , POS_DEAD    , do_vnum     , LVL_IMMORT, 0 },
   { "vstat"    , "vstat"   , POS_DEAD    , do_vstat    , LVL_IMMORT, 0 },
   { "vdelete"  , "vdelete" , POS_DEAD    , do_vdelete  , LVL_BUILDER, 0 },
@@ -1497,12 +1505,13 @@ void nanny(struct descriptor_data *d, char *arg)
     { CON_PREFEDIT, prefedit_parse },
     { CON_IBTEDIT, ibtedit_parse },
     { CON_MSGEDIT, msgedit_parse },
+    { CON_REMORT, remort_parse },
     { -1, NULL }
   };
 
   skip_spaces(&arg);
 
-  /* Quick check for the OLC states. */
+  /* Quick check for the OLC states, and the dialog for remorting. */
   for (player_i = 0; olc_functions[player_i].state >= 0; player_i++)
     if (STATE(d) == olc_functions[player_i].state) {
       (*olc_functions[player_i].func)(d, arg);
@@ -1801,7 +1810,7 @@ void nanny(struct descriptor_data *d, char *arg)
 
   case CON_QCLASS:
     load_result = parse_class(*arg);
-    if (load_result == CLASS_UNDEFINED) {
+    if (load_result == CLASS_UNDEFINED || is_remort_class(load_result)) {
       write_to_output(d, "\r\nThat's not a class.\r\nClass: ");
       return;
     }
