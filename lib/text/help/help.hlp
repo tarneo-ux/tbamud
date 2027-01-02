@@ -1923,10 +1923,11 @@ by themselves at the levels on the race pages, with no guildmaster or scroll.
 You cast them like any other spell, whatever your class. They always cost their
 full mana, unless your class learns the same spell. Type PRACTICE to see yours.
 
-   Vampires and the unbound are races too, but only for those who REMORT.
+   Vampires, revenants, aasimar and the unbound are races too, but only for those
+who REMORT.
 
-See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, VAMPIRE, UNBOUND,
-CLASSES, SCORE
+See also: HUMAN, ELF, DWARF, HALFLING, TIEFLING, DRAGONBORN, VAMPIRE, REVENANT,
+AASIMAR, UNBOUND, CLASSES, SCORE
 #0
 HUMAN HUMANS HALF-ELF HALFELF HALF-ORC HALFORC
 
@@ -2096,10 +2097,12 @@ RUNEGUARD      Warrior and magic user.  Protects the others with runes.
 PALADIN        Warrior and cleric.  Fights with holy power.
 THEURGE        Magic user and cleric.  Harms and heals.
 
-   Two more are only for those who begin again at level 50:
+   Four more are only for those who begin again at level 50:
 
 REAVER         A warrior whose blows drink life.
+NIGHTBLADE     A thief who stabs from one shadow after another.
 GRAVEWARDEN    A warrior who makes the ground holy.
+INQUISITOR     A thief who marks one enemy at a time for judgment.
 
 See also: HYBRIDS, REMORT, PRACTICE, SPELLS, SKILLS
 
@@ -2313,6 +2316,8 @@ HOLY-STRIKE LAY AEGIS            - Battle skills of the paladin.
 CONFLUENCE TWINCAST              - Magic of the theurge.
 SIPHON BLOODPRICE HARROW GLUT    - Battle skills of the reaver.
 HALLOW VIGIL                     - Battle skills of the gravewarden.
+SHADOWSTEP SHROUD ECLIPSE        - Battle skills of the nightblade.
+MARK REVEAL CENSURE VERDICT      - Battle skills of the inquisitor.
 CLEAVE COUNTER-ATTACK
 ENHANCED-DAMAGE CRIPPLING-STRIKE
 TWO-WEAPON-FIGHTING              - More skills that work by themselves.
@@ -2839,8 +2844,8 @@ it.
   Lightning   shocking grasp, lightning bolt, call lightning, chain lightning,
               storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
-  Death       energy drain, harm, power word kill
-  Holy        spirit guardians, holy word, turn undead
+  Death       energy drain, harm, power word kill, harrow
+  Holy        spirit guardians, holy word, turn undead, hallow, daylight
 
 A few monsters hurt with a type too, such as a burning zombie, a frost demon or
 a wraith.  That goes for their own attacks, not for a weapon they carry.
@@ -2855,11 +2860,11 @@ These races resist a type:
   Cold        White Dragonborn
   Lightning   Blue Dragonborn
   Poison      Abyssal Tiefling, Green Dragonborn
-  Death       Grave Tiefling
+  Death       Grave Tiefling, Revenant, Aasimar
 
 A dragonborn's breath weapon has the same type that they resist.
 
-See also: TIEFLING, DRAGONBORN, BREATH
+See also: TIEFLING, DRAGONBORN, REVENANT, AASIMAR, BREATH
 #0
 DETECT-POISON
 
@@ -6759,16 +6764,18 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 29)  ANTI_THEURGE    Item cannot be used by the Theurge class.
 30)  ANTI_REAVER     Item cannot be used by the Reaver class.
 31)  ANTI_GRAVEWARDEN  Item cannot be used by the Gravewarden class.
+32)  ANTI_NIGHTBLADE Item cannot be used by the Nightblade class.
+33)  ANTI_INQUISITOR Item cannot be used by the Inquisitor class.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 For 25, see HELP NEWBIE_ONLY.
 
-   Besides 26 to 31, the other classes follow 13 to 16.  Spellblades can use the
+   Besides 26 to 33, the other classes follow 13 to 16.  Spellblades can use the
 weapons of a warrior and the rest of a thief's items, runeguards and paladins
 the items of a warrior, and theurges those of a magic user.  Reavers and
-gravewardens use the items of a warrior, apart from shields.  An item that has
-all of 13 to 16 is for none of the first four classes, so 26 to 31 alone decide
-who can use it.
+gravewardens use the items of a warrior, and nightblades and inquisitors those of
+a thief, apart from shields.  An item that has all of 13 to 16 is for none of the
+first four classes, so 26 to 33 alone decide who can use it.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -7671,10 +7678,12 @@ Skills: Every class has skills, and gets better at one by practicing it.  Each
         runeguards and paladins.  Magic users, clerics and theurges earn two
         or more, depending on their wisdom.
         A skill can fail, and its percentage is the chance that it works.
-        Thieves can reach 85%, warriors, spellblades, runeguards and paladins
-        80%, and magic users, clerics and theurges 75%.
-Powers: Hybrids, reavers and gravewardens also get powers at certain levels,
-        with nothing to learn.  The last two practice as spellblades do.
+        Thieves, nightblades and inquisitors can reach 85%, warriors,
+        spellblades, runeguards and paladins 80%, and magic users, clerics and
+        theurges 75%.
+Powers: Hybrids and the classes of those who remort also get powers at certain
+        levels, with nothing to learn.  Reavers and gravewardens practice as
+        spellblades do, and nightblades and inquisitors as thieves do.
 
 If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
@@ -9322,14 +9331,15 @@ resist energy drain, magic missile, shocking grasp or the power words.
 
    Your saves are shown in your score.  They grow with your level, fastest for
 the ones your class is good at: Fortitude for warriors, runeguards, paladins,
-reavers and gravewardens, Reflex for thieves and spellblades, Will for magic
-users and theurges, and Fortitude and Will for clerics.  The ability above, the
+reavers and gravewardens, Reflex for thieves, spellblades, nightblades and
+inquisitors, Will for magic users and theurges, and Fortitude and Will for
+clerics.  The ability above, the
 bless spell and some items change them too.
 
    The difficulty of a spell is 10, plus half the level it is cast at, plus the
 caster's bonus for Intelligence (magic users, spellblades, runeguards and
-reavers) or Wisdom (clerics, paladins and gravewardens).  Theurges use the one
-that goes with the spell.
+reavers) or Wisdom (clerics, paladins, gravewardens and inquisitors).  Theurges
+use the one that goes with the spell.
 
 See also: BLESS, SCORE, STATS
 #0
@@ -10077,21 +10087,21 @@ SKILLS
 
 For those who have begun again (see @RHELP REMORT@n):
 
-| Reaver       level | Gravewarden  level |
--------------------------------------------
-| Kick             1 | Rescue           4 |
-| Bludgeoning      5 | Bludgeoning      6 |
-| Piercing         5 | Slashing         6 |
-| Slashing         5 | Bandage          8 |
-| Second attack    8 | Second attack    9 |
-| Parry           13 | Meditation      10 |
-| Enhanced damage 16 | Bash            14 |
-| Third attack    23 | Parry           17 |
-| Disarm          30 | Third attack    23 |
-| Counterattack   35 | Turn undead     30 |
-| Execute         42 | Second wind     35 |
-|                    | Counterattack   38 |
--------------------------------------------
+| Reaver       level | Gravewarden  level | Nightblade   level | Inquisitor   level |
+-------------------------------------------------------------------------------------
+| Kick             1 | Rescue           4 | Sneak            1 | Sneak            2 |
+| Bludgeoning      5 | Bludgeoning      6 | Hide             2 | Track            4 |
+| Piercing         5 | Slashing         6 | Backstab         3 | Bludgeoning      6 |
+| Slashing         5 | Bandage          8 | Circle           7 | Piercing         6 |
+| Second attack    8 | Second attack    9 | Dodge            8 | Scout            7 |
+| Parry           13 | Meditation      10 | Second attack    9 | Dodge            8 |
+| Enhanced damage 16 | Bash            14 | Piercing        12 | Second attack    9 |
+| Third attack    23 | Parry           17 | Evade           16 | Meditation      12 |
+| Disarm          30 | Third attack    23 | Third attack    20 | Evade           16 |
+| Counterattack   35 | Turn undead     30 | Crippling       30 | Third attack    20 |
+| Execute         42 | Second wind     35 | Vanish          35 | Counterattack   36 |
+|                    | Counterattack   38 |                    |                    |
+-------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
 is second backstab, enhanced dmg is enhanced damage, crippling is crippling
@@ -10445,11 +10455,11 @@ The hybrid classes:
 
 For those who have begun again (see @RHELP REMORT@n):
 
-| Reaver       level | Gravewarden  level |
--------------------------------------------
-| Curse           21 | Bless           15 |
-|                    | Smite           20 |
--------------------------------------------
+| Reaver       level | Gravewarden  level | Nightblade   level | Inquisitor   level |
+-------------------------------------------------------------------------------------
+| Curse           21 | Bless           15 |                    | Bless           14 |
+|                    | Smite           20 |                    | Smite           18 |
+-------------------------------------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS, HYBRIDS
 #0
@@ -11136,7 +11146,7 @@ again to turn protection back on.
 
 See also: TOGGLE
 #0
-SUNRISE SUNSET DAYLIGHT NIGHTTIME DAWN DUSK 
+SUNRISE SUNSET NIGHTTIME DAWN DUSK 
 
 If you are outdoors you will see weather messages for the following times:
 
@@ -15542,8 +15552,9 @@ darklight is brightest.  There you can give in to it, or rise beyond it.  On
 either path you begin again at level 1, as a race and a class that nobody else
 can choose.
 
-   YIELDED     Vampire, Reaver
-   ASCENDED    Unbound, Gravewarden
+               Races                Classes
+   YIELDED     Vampire, Revenant    Reaver, Nightblade
+   ASCENDED    Unbound, Aasimar     Gravewarden, Inquisitor
 
    "remort" tells you about both paths.  "remort begin" asks who you will be:
 your path, your race, your class, which ability score goes where, and what you
@@ -15569,8 +15580,8 @@ on either path.  That costs the same, and the 10% does not grow.
 race adds.  The kind soul in the temple of Midgaard has a weapon and armor for
 you.
 
-See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, UNBOUND, REAVER, GRAVEWARDEN,
-KIND-SOUL
+See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, REVENANT, UNBOUND, AASIMAR,
+REAVER, NIGHTBLADE, GRAVEWARDEN, INQUISITOR, KIND-SOUL
 #0
 REMEMBERED REMEMBER REMEMBERING
 
@@ -15586,7 +15597,7 @@ two skills instead.
    Healing spells and regeneration
    Sanctuaries, armor spells and dodge
    Shield block, runes and shatter, because no remort class uses a shield
-   The powers of reavers and gravewardens
+   The powers of the remort classes
 
    If you remort again, you can keep what you carry or swap it for something that
 your last class knows.  You never have more than two.
@@ -15608,7 +15619,7 @@ Price
 
    It has nothing to do with your alignment.
 
-See also: REMORT, ASCENDED, VAMPIRE, REAVER
+See also: REMORT, ASCENDED, VAMPIRE, REVENANT, REAVER, NIGHTBLADE
 #0
 ASCENDED ASCEND DEFIANCE
 
@@ -15623,7 +15634,7 @@ Price
 
    It has nothing to do with your alignment.
 
-See also: REMORT, YIELDED, UNBOUND, GRAVEWARDEN
+See also: REMORT, YIELDED, UNBOUND, AASIMAR, GRAVEWARDEN, INQUISITOR
 #0
 VAMPIRE VAMPIRES
 
@@ -15640,6 +15651,21 @@ VAMPIRE VAMPIRES
 
 See also: REMORT, YIELDED, RACES
 #0
+REVENANT REVENANTS
+
+   Revenants died fighting the darklight, and did not stop.  Only the yielded can
+be one.
+
+  +2 Constitution, +2 Strength.
+  A blow that should kill you leaves you with a quarter of your hit points
+  instead.  This works once every 30 minutes.
+  Immune to sleep spells.
+  Takes half damage from death magic, such as energy drain and harm.
+  Healing spells and potions restore 25% less.
+  Spells: sense life at level 8, curse at 18.
+
+See also: REMORT, YIELDED, RACES, DAMAGE-TYPES
+#0
 UNBOUND THE-UNBOUND
 
    The unbound came back by will alone, and nothing has a hold on them any more.
@@ -15653,6 +15679,35 @@ Only the ascended can be one.
   Spells: detect invisibility at level 5, word of recall at 15.
 
 See also: REMORT, ASCENDED, RACES
+#0
+AASIMAR AASIMARS
+
+   Some of the light beyond the darklight came back with an aasimar.  Only the
+ascended can be one.
+
+  +2 Wisdom, +2 Intelligence.
+  Daylight burns every enemy in the room.  See @RHELP DAYLIGHT@n.
+  Takes half damage from death magic, such as energy drain and harm.
+  Always glows.  You can see in the dark, but you are 20% worse at sneaking and
+  hiding.
+  Spells: cure light at level 5, remove curse at 18.
+
+See also: REMORT, ASCENDED, RACES, DAMAGE-TYPES
+#0
+DAYLIGHT
+
+Usage       : daylight
+Race        : Aasimar
+Damage      : 2d6, and 1d6 more at every fifth level, by holy light
+
+Stop holding back the light in you.  It burns every monster in the room, even one
+that is not fighting you, and the undead half as much again.  There is no saving
+throw against it.  It leaves players, pets and shopkeepers alone.
+
+You can't type another command for a round.  You can do this once every 2 minutes,
+and it costs no mana.  Your score shows when it is ready.
+
+See also: AASIMAR, DAMAGE-TYPES, BREATH, SUNRISE
 #0
 REAVER REAVERS
 
@@ -15777,5 +15832,144 @@ this once every 3 minutes.
 Gravewardens can do this from level 25.
 
 See also: RESCUE, HALLOW, GRAVEWARDEN
+#0
+NIGHTBLADE NIGHTBLADES NIGHT-BLADE
+
+   Nightblades gave themselves to the dark, and it hides them.  They fight like a
+thief, but they can stab someone in the back again and again in the middle of a
+fight.  They can use what a thief can, but no shields.  Their mana comes from
+Intelligence.  Only the yielded can be one.
+
+   Level 5    Shadowstep
+   Level 15   Shroud
+   Level 25   Umbral edge: each blow does 1d6 more damage, by death magic
+   Level 40   Shadowstep every 3 rounds
+   Level 45   Eclipse
+
+   They learn no more than three attacks a round.  Their guildmaster is below the
+House of Crossed Paths, north of the east gate of Midgaard.
+
+See also: SHADOWSTEP, SHROUD, ECLIPSE, BACKSTAB, CIRCLE, SKILLS, REMORT
+#0
+SHADOWSTEP SHADOW-STEP
+
+Usage       : shadowstep [target]
+Level       : Nightblade level 5.
+Mana        : 5 + a fifth of your level
+Damage      : 2 times a normal hit, 3 times from level 25
+
+Slip behind an enemy in the middle of a fight, and stab them in the back.  You
+need a piercing weapon, and there is no defense against it, but you can miss.
+
+You can't type another command for a round.  You can shadowstep once every 4
+rounds, or every 3 from level 40, and every round during an eclipse.
+
+See also: BACKSTAB, CIRCLE, ECLIPSE, CRIPPLING-STRIKE, NIGHTBLADE
+#0
+SHROUD
+
+Usage: shroud
+
+Wrap yourself in shadow for 3 rounds.  A quarter of the blows that would have hit
+you miss.  It costs 15 mana, and you can't type another command for a round.  You
+can do this once every 2 minutes.
+
+Nightblades can do this from level 15.
+
+See also: DEFENSES, NIGHTBLADE
+#0
+ECLIPSE
+
+Usage: eclipse
+
+Put out the light in the room for 4 rounds.  Enemies there get -4 to hit you and
+your group, and you can shadowstep every round.  It costs 30 mana,
+and you can't type another command for a round.  You can do this once every 5
+minutes.
+
+Nightblades can do this from level 45.
+
+See also: SHADOWSTEP, NIGHTBLADE
+#0
+INQUISITOR INQUISITORS
+
+   Inquisitors came through the darklight with a list of names.  They hunt one
+enemy at a time, and do not let go.  They can use what a thief can, but no
+shields.  Their mana comes from Wisdom.  Only the ascended can be one.
+
+   Level 1    Mark
+   Level 10   Reveal and solace
+   Level 22   Censure
+   Level 32   Verdict
+   Level 40   Your mark does 2d6
+   Level 45   Relentless
+
+   They learn no more than three attacks a round.  Their guildmaster is below the
+House of Crossed Paths, north of the east gate of Midgaard.
+
+See also: MARK, REVEAL, CENSURE, VERDICT, SKILLS, SPELLS, REMORT
+#0
+MARK SOLACE RELENTLESS
+
+Usage       : mark [target]
+Duration    : Until the target dies, or you mark another
+Level       : Inquisitor level 1.
+Mana        : 5 + a fifth of your level
+Damage      : 1d6 + a tenth of your level with each of your blows
+
+Mark one enemy for judgment.  Every blow you land on them does more damage, by
+holy light, and they can't hide or vanish while you are there.  If you are not
+fighting yet, you attack at once.  You can't type another command for a round.
+
+More comes by itself with your level:
+
+  10  Solace        When the one you marked dies, you get back 10% of your hit
+                    points, whoever made the kill.  A monster more than 5 levels
+                    below you gives nothing.
+  40  Stronger mark Each blow does 2d6 instead of 1d6.
+  45  Relentless    When the one you marked dies, your mark jumps to another who
+                    fights you or your group, and you get a free attack on them.
+
+See also: CENSURE, VERDICT, INQUISITOR
+#0
+REVEAL
+
+Usage: reveal
+
+Fill the room with light.  Everyone who hides there or is invisible can be seen
+again, except you and your group, and so can invisible things.  It also shows you
+the hidden ways out.  It costs 10 mana, and you can't type another command for a
+round.
+
+Inquisitors can do this from level 10.
+
+See also: HIDE, INQUISITOR
+#0
+CENSURE
+
+Usage       : censure
+Duration    : 2 rounds
+Level       : Inquisitor level 22.
+Save        : Will
+Mana        : 15
+
+Forbid the one you marked to cast spells.  Breath weapons are not spells.  You
+can't type another command for a round, and you can censure once every 4 rounds.
+
+See also: MARK, MANABURN, SAVING-THROWS, INQUISITOR
+#0
+VERDICT
+
+Usage       : verdict
+Level       : Inquisitor level 32.
+Mana        : 15
+Damage      : 5 times a normal hit
+
+Strike the one you marked, once they have less than a quarter of their hit points
+left.  There is no defense against it, but you can miss.
+
+You can't type another command for a round.  You can do this once every 3 rounds.
+
+See also: MARK, EXECUTE, INQUISITOR
 #0
 $~

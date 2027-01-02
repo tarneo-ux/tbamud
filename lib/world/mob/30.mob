@@ -435,7 +435,7 @@ E
 #3038
 watcher doorkeeper keeper guildguard~
 the silent doorkeeper~
-Someone in a gray hood is standing between the two doors.
+Someone in a gray hood is standing in the middle of the landing.
 ~
    You can't see a face under the hood, only two eyes: one red, and one the
 color of candlelight.  They have looked into the same thing as you.
@@ -448,6 +448,21 @@ SpellReduction: 20
 WeaponReduction: 30
 E
 T 3029
+#3039
+guildmasters master nightblade~
+the nightblades' guildmaster~
+There is a shadow on the far wall, and nobody in front of it.
+~
+   You can see a long coat, two gloved hands and a smile.  She was behind you when
+you came in, and she would like you to know it.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
 #3040
 bartender~
 the bartender~
@@ -545,6 +560,21 @@ rag, and the glass is getting worse.
 33 9 -9 6d6+418 5d5+5
 330 108900
 8 8 1
+E
+#3047
+guildmasters master inquisitor~
+the inquisitors' guildmaster~
+Your guildmaster is reading a list of names, and looks for yours first.
+~
+   He has the patience of someone who has never lost a trail.  A lantern stands at
+his elbow, and it throws its light wherever he looks.
+~
+59419 0 0 0 0 0 0 0 1000 E
+53 -1 -22 10d10+5995 12d8+111
+530 337080
+8 8 1
+SpellReduction: 20
+WeaponReduction: 30
 E
 #3059
 keeper peacekeeper~
