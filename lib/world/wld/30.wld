@@ -1828,7 +1828,8 @@ house.  Those who come here have chosen once already, and did not choose what
 the house had to offer.  The west door stands open on red light.  The east door
 is shut, and a candle burns in front of it.  To the north there is no door, only
 a place where the lamps do not reach.  A plain white door to the south has an
-open eye painted on it.
+open eye painted on it.  The stairs go on down from here, and the air that comes
+up is warm.
 ~
 30 8 0 0 0 0
 D0
@@ -1856,6 +1857,11 @@ The stairs back up to the hall.
 ~
 ~
 0 -1 3070
+D5
+More stairs, and two kinds of light at the bottom.
+~
+~
+0 -1 3080
 E
 candle~
    It has burned for a long time, and it is no shorter.
@@ -1947,6 +1953,86 @@ The last ledger is still open, and the ink is wet.
 E
 desk chair~
    The chair faces the desk.  It is not meant for the one who asks the questions.
+~
+S
+#3080
+The Lowest Landing~
+   The stairs stop here, far deeper than any cellar has a reason to be.  The air
+is warm.  Black flames flicker behind an iron grille to the west, and they make
+the wall around them darker.  Behind the archway to the east, it looks exactly
+like a clear morning.
+~
+30 8 0 0 0 0
+D1
+Daylight, this far down.
+~
+~
+0 -1 3082
+D3
+The iron grille stands open.
+~
+~
+0 -1 3081
+D4
+The stairs back up to the landing.
+~
+~
+0 -1 3075
+E
+grille flame flames~
+   The flames lean toward you, as if they wanted to hear your name.
+~
+E
+archway morning~
+   You can smell wet grass.  There is no grass.
+~
+S
+#3081
+The Warlocks' Counting House~
+   A black fire burns in the hearth, and does not use up any wood.  The rest of
+the room is a counting house: a long counter, a pair of scales, and a wall of
+small locked drawers with a name on each.  A chair is waiting for whoever comes
+next.  The landing is to the east.
+~
+30 12 0 0 0 0
+D1
+The landing.
+~
+~
+0 -1 3080
+E
+drawer drawers name names wall~
+   Something knocks from the inside of one of them, quite politely.
+~
+E
+scales counter~
+   One pan is empty.  It hangs lower than the other.
+~
+E
+fire hearth~
+   You hold out your hands to it, and your shadow does not do the same.
+~
+S
+#3082
+The Dawncallers' Terrace~
+   You are far below the ground, on a stone terrace with the sun just coming up
+in front of it.  Dew lies on the flagstones and on a ring of plain benches.  The
+light never gets any higher, and never any weaker.  The landing is to the west.
+~
+30 8 0 0 0 0
+D3
+The landing.
+~
+~
+0 -1 3080
+E
+sun sunrise light~
+   It is always the same minute of the morning here: the first one.
+~
+E
+bench benches dew~
+   Each bench faces east.  There are small brass plates on them, for friends who
+were called back, and a few for those who were not.
 ~
 S
 $~

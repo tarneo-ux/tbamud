@@ -1277,3 +1277,67 @@ $n's light burns $N!
 Your light does nothing to $N.
 $n's light does nothing to you.
 $n's light does nothing to $N.
+
+* darkfire 91
+M
+91
+Your darkfire closes over $N, and there is nothing left to light!
+$n's darkfire closes over you, and there is nothing left to light!
+$n's darkfire closes over $N, and there is nothing left to light!
+Your darkfire finds nothing of $N to burn.
+$n's darkfire finds nothing of you to burn.
+$n's darkfire finds nothing of $N to burn.
+Black flames crawl over $N!
+Black flames crawl from $n's hand all over you!
+Black flames crawl from $n's hand all over $N!
+Black flames crawl over $N, and do nothing.
+Black flames crawl over you, and do nothing.
+Black flames crawl over $N, and do nothing.
+
+* sunlance 92
+M
+92
+Your sunlance goes straight through $N, and the day goes on without $M!
+$n's sunlance goes straight through you, and the day goes on without you!
+$n's sunlance goes straight through $N, and the day goes on without $M!
+Your sunlance passes $N by.
+$n's sunlance passes you by.
+$n's sunlance passes $N by.
+You drive a lance of sunlight into $N!
+$n drives a lance of sunlight into you!
+$n drives a lance of sunlight into $N!
+Your sunlance breaks on $N, and does nothing.
+$n's sunlance breaks on you, and does nothing.
+$n's sunlance breaks on $N, and does nothing.
+
+* daybreak 182
+M
+182
+$N does not live to see the day!
+You do not live to see the day!
+$N does not live to see the day!
+$N is out of the sun in time.
+You are out of the sun in time.
+$N is out of the sun in time.
+Your dawn burns $N!
+$n's dawn burns you!
+$n's dawn burns $N!
+Your dawn rises on $N, and does nothing.
+$n's dawn rises on you, and does nothing.
+$n's dawn rises on $N, and does nothing.
+
+* debt 183
+M
+183
+$N pays what $E owes, and has nothing left!
+You pay what you owe, and have nothing left!
+$N pays what $E owes, and has nothing left!
+$N owes nothing.
+You owe nothing.
+$N owes nothing.
+Your debt falls due, and $N pays for every wound again!
+$n's debt falls due, and you pay for every wound again!
+$n's debt falls due, and $N pays for every wound again!
+Your debt falls due, and $N pays nothing.
+$n's debt falls due, and you pay nothing.
+$n's debt falls due, and $N pays nothing.

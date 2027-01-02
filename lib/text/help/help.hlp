@@ -2097,12 +2097,14 @@ RUNEGUARD      Warrior and magic user.  Protects the others with runes.
 PALADIN        Warrior and cleric.  Fights with holy power.
 THEURGE        Magic user and cleric.  Harms and heals.
 
-   Four more are only for those who begin again at level 50:
+   Six more are only for those who begin again at level 50:
 
 REAVER         A warrior whose blows drink life.
 NIGHTBLADE     A thief who stabs from one shadow after another.
+WARLOCK        A caster who pays the darklight for stronger fire.
 GRAVEWARDEN    A warrior who makes the ground holy.
 INQUISITOR     A thief who marks one enemy at a time for judgment.
+DAWNCALLER     A caster who burns enemies and heals friends with one light.
 
 See also: HYBRIDS, REMORT, PRACTICE, SPELLS, SKILLS
 
@@ -2318,6 +2320,8 @@ SIPHON BLOODPRICE HARROW GLUT    - Battle skills of the reaver.
 HALLOW VIGIL                     - Battle skills of the gravewarden.
 SHADOWSTEP SHROUD ECLIPSE        - Battle skills of the nightblade.
 MARK REVEAL CENSURE VERDICT      - Battle skills of the inquisitor.
+BARGAIN PACT DEBT LAST-BARGAIN   - Powers of the warlock.
+DAYBREAK NOON MORNING            - Powers of the dawncaller.
 CLEAVE COUNTER-ATTACK
 ENHANCED-DAMAGE CRIPPLING-STRIKE
 TWO-WEAPON-FIGHTING              - More skills that work by themselves.
@@ -2845,7 +2849,10 @@ it.
               storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
   Death       energy drain, harm, power word kill, harrow
-  Holy        spirit guardians, holy word, turn undead, hallow, daylight
+  Holy        spirit guardians, holy word, turn undead, hallow, daylight, sunlance,
+              daybreak
+
+Darkfire is fire or death, whichever its victim resists less.
 
 A few monsters hurt with a type too, such as a burning zombie, a frost demon or
 a wraith.  That goes for their own attacks, not for a weapon they carry.
@@ -6766,16 +6773,19 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 31)  ANTI_GRAVEWARDEN  Item cannot be used by the Gravewarden class.
 32)  ANTI_NIGHTBLADE Item cannot be used by the Nightblade class.
 33)  ANTI_INQUISITOR Item cannot be used by the Inquisitor class.
+34)  ANTI_WARLOCK    Item cannot be used by the Warlock class.
+35)  ANTI_DAWNCALLER Item cannot be used by the Dawncaller class.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 For 25, see HELP NEWBIE_ONLY.
 
-   Besides 26 to 33, the other classes follow 13 to 16.  Spellblades can use the
+   Besides 26 to 35, the other classes follow 13 to 16.  Spellblades can use the
 weapons of a warrior and the rest of a thief's items, runeguards and paladins
 the items of a warrior, and theurges those of a magic user.  Reavers and
 gravewardens use the items of a warrior, and nightblades and inquisitors those of
-a thief, apart from shields.  An item that has all of 13 to 16 is for none of the
-first four classes, so 26 to 33 alone decide who can use it.
+a thief, and warlocks and dawncallers those of a magic user, apart from shields.
+An item that has all of 13 to 16 is for none of the first four classes, so 26 to
+35 alone decide who can use it.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -7679,11 +7689,12 @@ Skills: Every class has skills, and gets better at one by practicing it.  Each
         or more, depending on their wisdom.
         A skill can fail, and its percentage is the chance that it works.
         Thieves, nightblades and inquisitors can reach 85%, warriors,
-        spellblades, runeguards and paladins 80%, and magic users, clerics and
-        theurges 75%.
+        spellblades, runeguards and paladins 80%, and magic users, clerics,
+        theurges, warlocks and dawncallers 75%.
 Powers: Hybrids and the classes of those who remort also get powers at certain
         levels, with nothing to learn.  Reavers and gravewardens practice as
-        spellblades do, and nightblades and inquisitors as thieves do.
+        spellblades do, nightblades and inquisitors as thieves do, and warlocks
+        and dawncallers as theurges do.
 
 If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
@@ -9332,14 +9343,15 @@ resist energy drain, magic missile, shocking grasp or the power words.
    Your saves are shown in your score.  They grow with your level, fastest for
 the ones your class is good at: Fortitude for warriors, runeguards, paladins,
 reavers and gravewardens, Reflex for thieves, spellblades, nightblades and
-inquisitors, Will for magic users and theurges, and Fortitude and Will for
-clerics.  The ability above, the
-bless spell and some items change them too.
+inquisitors, Will for magic users, theurges, warlocks and dawncallers, and
+Fortitude and Will for clerics.  The ability above, the bless spell and some items
+change them too.
 
    The difficulty of a spell is 10, plus half the level it is cast at, plus the
 caster's bonus for Intelligence (magic users, spellblades, runeguards and
-reavers) or Wisdom (clerics, paladins, gravewardens and inquisitors).  Theurges
-use the one that goes with the spell.
+warlocks) or Wisdom (clerics, paladins, gravewardens, inquisitors and
+dawncallers).  Theurges use the one that goes with the spell, and everyone else
+the better of the two.
 
 See also: BLESS, SCORE, STATS
 #0
@@ -10103,6 +10115,14 @@ For those who have begun again (see @RHELP REMORT@n):
 |                    | Counterattack   38 |                    |                    |
 -------------------------------------------------------------------------------------
 
+| Warlock      level | Dawncaller   level |
+-------------------------------------------
+| Meditation       3 | Meditation       4 |
+| Arcane lore      6 | Bandage          8 |
+| Evade           12 | Evade           14 |
+| Arcane focus    31 | Arcane focus    31 |
+-------------------------------------------
+
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
 is second backstab, enhanced dmg is enhanced damage, crippling is crippling
 strike, and two-weapon is two-weapon fighting.
@@ -10461,6 +10481,25 @@ For those who have begun again (see @RHELP REMORT@n):
 |                    | Smite           20 |                    | Smite           18 |
 -------------------------------------------------------------------------------------
 
+| Warlock      level | Dawncaller   level |
+-------------------------------------------
+| Darkfire         1 | Sunlance         1 |
+| L. Mana Shield   5 | First Light      3 |
+| Blindness        9 | Cure Blindness   4 |
+| Darkness        13 | Armor            5 |
+| Curse           14 | L. Mana Shield   5 |
+| Energy Drain    16 | Bless            7 |
+| Mirror Image    18 | Remove Poison   10 |
+| Mana Shield     20 | Detect Invis.   12 |
+| Power Word Pain 33 | Word of Recall  15 |
+| Gr. Mana Shield 36 | Sanctuary       17 |
+|                    | Mana Shield     20 |
+|                    | Heal            24 |
+|                    | Remove Curse    26 |
+|                    | Gr. Mana Shield 36 |
+|                    | Holy Word       44 |
+-------------------------------------------
+
 See also: LEARN, STUDY, CAST, SKILLS, HYBRIDS
 #0
 STUDY
@@ -10627,7 +10666,8 @@ You can't take a point back.  The name needs at least three letters.
 
    Constitution gives more hit points at each level you gain from then on.  In
 the same way, Intelligence gives magic users, spellblades and runeguards more
-mana, and Wisdom gives clerics and paladins more.  A theurge's mana goes by the
+mana, and Wisdom gives clerics and paladins more.  Warlocks go by Intelligence and
+dawncallers by Wisdom.  A theurge's mana goes by the
 average of the two.  They add none for the levels you already have.  Gear and
 spells never change what you gain at a new level.
 
@@ -14260,8 +14300,8 @@ Command-line options can be used to limit the listing.  The parameters
 can be specified on the command-line in any order.
 
 -c : List names of people of the following classes: Cleric, Warrior, Mage, Thief,
-     Spellblade, Runeguard, Paladin, tHeurge, rEaver, Gravewarden.  One letter
-     for each class.
+     Spellblade, Runeguard, Paladin, tHeurge, rEaver, Gravewarden, Nightblade,
+     Inquisitor, warLock, Dawncaller.  One letter for each class.
 -g : List names of people who are grouped.
 -k : List names of people who are flagged as killers or thieves.
 -l : List names of group leaders.
@@ -15553,8 +15593,8 @@ either path you begin again at level 1, as a race and a class that nobody else
 can choose.
 
                Races                Classes
-   YIELDED     Vampire, Revenant    Reaver, Nightblade
-   ASCENDED    Unbound, Aasimar     Gravewarden, Inquisitor
+   YIELDED     Vampire, Revenant    Reaver, Nightblade, Warlock
+   ASCENDED    Unbound, Aasimar     Gravewarden, Inquisitor, Dawncaller
 
    "remort" tells you about both paths.  "remort begin" asks who you will be:
 your path, your race, your class, which ability score goes where, and what you
@@ -15581,7 +15621,7 @@ race adds.  The kind soul in the temple of Midgaard has a weapon and armor for
 you.
 
 See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, REVENANT, UNBOUND, AASIMAR,
-REAVER, NIGHTBLADE, GRAVEWARDEN, INQUISITOR, KIND-SOUL
+REAVER, NIGHTBLADE, WARLOCK, GRAVEWARDEN, INQUISITOR, DAWNCALLER, KIND-SOUL
 #0
 REMEMBERED REMEMBER REMEMBERING
 
@@ -15619,7 +15659,7 @@ Price
 
    It has nothing to do with your alignment.
 
-See also: REMORT, ASCENDED, VAMPIRE, REVENANT, REAVER, NIGHTBLADE
+See also: REMORT, ASCENDED, VAMPIRE, REVENANT, REAVER, NIGHTBLADE, WARLOCK
 #0
 ASCENDED ASCEND DEFIANCE
 
@@ -15634,7 +15674,8 @@ Price
 
    It has nothing to do with your alignment.
 
-See also: REMORT, YIELDED, UNBOUND, AASIMAR, GRAVEWARDEN, INQUISITOR
+See also: REMORT, YIELDED, UNBOUND, AASIMAR, GRAVEWARDEN, INQUISITOR,
+DAWNCALLER
 #0
 VAMPIRE VAMPIRES
 
@@ -15971,5 +16012,186 @@ left.  There is no defense against it, but you can miss.
 You can't type another command for a round.  You can do this once every 3 rounds.
 
 See also: MARK, EXECUTE, INQUISITOR
+#0
+WARLOCK WARLOCKS
+
+   Warlocks looked at what the darklight had to offer, and asked for the price.
+They throw a fire that burns shadows, and they can always pay for one more spell,
+one way or another.  They can use what a magic user can, but no shields.  Their
+mana comes from Intelligence.  Only the yielded can be one.
+
+   Level 1    Darkfire
+   Level 8    Bargain
+   Level 20   Pact: one of three, until you remort
+   Level 30   Deeper darkfire: it heals you for 15% of its damage
+   Level 35   Debt
+   Level 47   Last bargain
+
+   Above level 30 their damage spells grow stronger and their spells cost less, as
+those of a magic user do.  Their guildmaster is below the House of Crossed Paths,
+north of the east gate of Midgaard: two flights of stairs down.
+
+See also: DARKFIRE, BARGAIN, PACT, DEBT, LAST-BARGAIN, SPELLS, SKILLS, REMORT
+#0
+DARKFIRE DARK-FIRE DEEPER-DARKFIRE
+
+Usage       : cast 'darkfire' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Warlock level 1.
+Mana        : 4 + a third of your level, and less above level 30
+Save        : None, and it never misses.
+Damage      : 2d6 + half your level, 1d6 more for every 3 and a half levels, and
+              more above level 30
+
+Black flames that burn as fire or as death, whichever the victim resists less.
+
+From level 30, darkfire gives you back 15% of its damage in hit points.  A pact
+can add to this.
+
+See also: PACT, DAMAGE-TYPES, WARLOCK, SPELLS
+#0
+BARGAIN
+
+   From level 8, a warlock who runs out of mana pays for spells with health: 1 hit
+point for every 2 mana that is missing.  It works by itself, and it never takes
+your last hit point.  You can't cast if you don't have enough of both.
+
+See also: DARKFIRE, LAST-BARGAIN, WARLOCK
+#0
+PACT PACTS HUNGER-PACT CHAINS-PACT RUIN-PACT
+
+Usage: pact
+       pact <name> forever
+
+   At level 20 the darklight offers a warlock one of three pacts.  Each one changes
+your darkfire:
+
+   Hunger   It gives you back another 15% of its damage in hit points.
+   Chains   It has a 33% chance to slow its target for 2 rounds.
+   Ruin     It has a 20% chance to do double damage.
+
+   Pact on its own lists them, or tells you which one you have sworn.  You keep it
+until you remort, and nothing else can change it.
+
+See also: DARKFIRE, WARLOCK, REMORT
+#0
+DEBT DEBTS
+
+Usage       : debt [target]
+Duration    : 5 rounds
+Level       : Warlock level 35.
+Mana        : 20
+Damage      : A quarter of all that the target loses in that time
+
+Open an account in the name of an enemy.  Every wound goes on it, whoever deals it.
+When the time is up, the target pays a quarter of the sum at once, and no armor or
+sanctuary helps against that.  You have to be in the same room to collect.
+
+It takes no time.  You can do this once every 10 rounds, and nobody can have two
+debts at once.  If you are not fighting yet, it starts the fight.
+
+See also: DARKFIRE, LAST-BARGAIN, WARLOCK
+#0
+LAST-BARGAIN LASTBARGAIN
+
+Usage: lastbargain
+
+Your next spell that does damage costs nothing and does double damage.  Then you
+drop to half of your hit points, unless you have less already.  A pact of ruin does
+not double it again.  It takes no time, and you can do this once every 30 minutes.
+
+Warlocks can do this from level 47.
+
+See also: BARGAIN, DEBT, WARLOCK
+#0
+DAWNCALLER DAWNCALLERS DAWN-CALLER
+
+   Dawncallers saw the darklight pretend to be the morning, and learned to bring
+the real one.  The same light burns their enemies and heals their friends.  They
+can use what a magic user can, but no shields.  Their mana comes from Wisdom.
+Only the ascended can be one.
+
+   Level 1    Sunlance
+   Level 3    First light
+   Level 20   Daybreak
+   Level 35   High noon
+   Level 47   Morning comes
+
+   Above level 30 their damage spells grow stronger and most of their spells cost
+less, as those of a magic user do.  Their guildmaster is below the House of Crossed
+Paths, north of the east gate of Midgaard: two flights of stairs down.
+
+See also: SUNLANCE, FIRST-LIGHT, DAYBREAK, NOON, MORNING, SPELLS, SKILLS, REMORT
+#0
+SUNLANCE SUN-LANCE
+
+Usage       : cast 'sunlance' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Dawncaller level 1.
+Mana        : 5 + half your level, and less above level 30
+Save        : None, and it never misses.
+Damage      : 2d6 + half your level, 1d6 more for every 4 levels, and more above
+              level 30.  Half as much again to the undead.
+
+A spear of sunlight, as holy damage.
+
+See also: DAYBREAK, DAMAGE-TYPES, DAWNCALLER, SPELLS
+#0
+FIRST-LIGHT FIRSTLIGHT
+
+Usage       : cast 'first light' [target]
+Accumulative: -
+Duration    : Instantaneous
+Level       : Dawncaller level 3.
+Mana        : 8 + three fifths of your level
+
+Heal yourself or a friend in the room for 2d8 plus twice your level.  Everyone else
+in your group who is there, you included, gets a quarter of that.
+
+See also: HEAL, DAYBREAK, GROUP, DAWNCALLER, SPELLS
+#0
+DAYBREAK DAY-BREAK
+
+   From level 20, a dawncaller's spells bring the day closer.  Every fifth spell in
+a fight costs no mana, and brings the dawn: each enemy who fights your group takes
+2d6 holy damage, 1d6 more for every 5 levels, and your group gets back 10% of its
+hit points.  The undead burn half as much again.
+
+   It works by itself, and any spell counts, healing too.  Outside a fight, only a
+spell that attacks someone does.  Score shows how many are left.
+
+See also: SUNLANCE, FIRST-LIGHT, NOON, DAWNCALLER
+#0
+NOON HIGH-NOON HIGHNOON
+
+Usage: noon
+
+Put the sun right overhead for 3 rounds.  Enemies in the room get -2 to hit you and
+your group, and each of you gets back 5% of your hit points every round.  It only
+works while you are in that room.  It costs 30 mana, and you can't type another
+command for a round.  You can do this once every 5 minutes.
+
+Dawncallers can do this from level 35.
+
+See also: DAYBREAK, DAWNCALLER
+#0
+MORNING MORNING-COMES MORNINGCOMES
+
+Usage: morning <friend>
+       morning
+
+Call back a friend who has died in the last 2 minutes.  Go to the place where they
+died, and wait until they are back in the game.  Then call them.  If they type
+"morning", they come to you, with at least half of their hit points and all of the
+experience that the death cost them.
+
+It costs 50 mana, and you can do this once every hour.  The hour starts when they
+come, so an offer that nobody takes up costs you nothing but a round.
+
+Dawncallers can do this from level 47.
+
+See also: DAYBREAK, NOON, DAWNCALLER
 #0
 $~
