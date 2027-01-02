@@ -1744,6 +1744,7 @@ move()          - The movement points of the actor. Subfield adjusts.
 name            - The actor's name (the short description for mobs).
 next_in_room    - The next mob/player in the room as a variable (id) nice to 
                   use for loops, or an empty return @RTSTAT 23@n
+path            - How the actor answered the darklight: Yielded, Ascended or None.
 pos()           - %actor.pos% returns position. Subfield modifies. Sleeping,
                   resting, sitting, fighting, standing. @RTSTAT 1399, 20997@n     
 prac()          - The actor's number of practices. Subfield adjusts.
@@ -15695,6 +15696,9 @@ Price
    Monks and psions have half of this.  See @RHELP THE-BALANCE@n.
    It has nothing to do with your alignment.
 
+   People and monsters in Midgaard and Ghenna notice what you are, and some of
+them say so.
+
 See also: REMORT, ASCENDED, VAMPIRE, REVENANT, REAVER, NIGHTBLADE, WARLOCK
 #0
 ASCENDED ASCEND DEFIANCE
@@ -15710,6 +15714,9 @@ Price
 
    Monks and psions have half of this.  See @RHELP THE-BALANCE@n.
    It has nothing to do with your alignment.
+
+   People and monsters in Midgaard and Ghenna notice what you are, and some of
+them say so.
 
 See also: REMORT, YIELDED, UNBOUND, AASIMAR, GRAVEWARDEN, INQUISITOR,
 DAWNCALLER

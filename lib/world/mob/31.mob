@@ -13,6 +13,7 @@ sets a place for the customers who should not be coming in any more.
 8 8 2
 E
 T 3100
+T 3105
 #3101
 sexton~
 the Sexton~
@@ -28,6 +29,7 @@ but not until he has finished his tea.
 6 6 1
 E
 T 3101
+T 3106
 #3102
 chief guard~
 the Chief Guard~
@@ -101,6 +103,7 @@ asked him to read it again.
 8 8 1
 E
 T 3104
+T 3107
 #3120
 swan~
 the swan~

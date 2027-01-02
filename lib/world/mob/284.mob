@@ -13,6 +13,7 @@ He has heard tales of this city of evil, and has come here as a missionary.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28405
 #28401
 ghenna barrow wight~
 the barrow wight~
@@ -28,6 +29,7 @@ Flesh hangs from its wretched body, and it looks more dead than alive.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28401
 #28402
 ghenna banshee~
 the Banshee~
@@ -43,6 +45,7 @@ hair is wild and unkempt, and she is dressed in tattered rags.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28401
 #28403
 ghenna argos~
 the Argos~
@@ -149,6 +152,7 @@ shriveled rotting flesh, chillingly returns your gaze.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28402
 #28410
 ghenna deep dragon~
 the Deep Dragon~
@@ -195,6 +199,7 @@ pale complexion.  Though small, he appears to be very lithe and agile.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28406
 #28413
 ghenna efreeti genie~
 the Efreeti~
@@ -254,6 +259,7 @@ over his face...  He even has safety pins through his eyelids.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28404
 #28417
 ghenna citizen~
 a citizen of Ghenna~
@@ -269,6 +275,7 @@ city.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28403
 #28418
 ghenna avon lady~
 the Avon lady~
@@ -285,6 +292,7 @@ carries a heart shaped box made of crepe paper.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28407
 #28423
 ghenna swordmaster~
 the Ghenna Swordmaster~
@@ -301,6 +309,7 @@ stunning beauty, which sings through the air as he attacks you.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28408
 #28431
 ghenna wall foot~
 a claw toed foot protruding from the wall~
@@ -477,6 +486,7 @@ them from the face of the planet.
 SpellReduction: 20
 WeaponReduction: 30
 E
+T 28406
 #28489
 ghenna deep dragon dragonet~
 the Dragonet~

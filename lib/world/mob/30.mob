@@ -31,6 +31,7 @@ SpellReduction: 20
 WeaponReduction: 30
 E
 T 3018
+T 3033
 #3002
 grocer~
 the grocer~
@@ -195,6 +196,7 @@ WeaponReduction: 25
 E
 T 3016
 T 3025
+T 3031
 #3020
 master mage guildmasters~
 the mages' guildmaster~
@@ -225,6 +227,7 @@ a peaceful, loving look.  You notice that he is surrounded by a white aura.
 SpellReduction: 6
 WeaponReduction: 60
 E
+T 3034
 #3022
 guildmasters master beggar thief~
 the thieves' guildmaster~
@@ -479,6 +482,7 @@ not.
 WeaponReduction: 20
 E
 T 3026
+T 3035
 #3041
 waiter~
 the waiter~
@@ -662,6 +666,7 @@ A Peacekeeper is standing here, ready to jump in at the first sign of trouble.
 BareHandAttack: 10
 E
 T 3009
+T 3032
 #3060
 cityguard guard~
 the cityguard~
@@ -676,6 +681,7 @@ A cityguard stands here.
 WeaponReduction: 15
 E
 T 3009
+T 3032
 #3061
 janitor~
 the janitor~
@@ -705,6 +711,7 @@ hanging around his teeth.
 BareHandAttack: 4
 E
 T 3010
+T 3037
 #3063
 mercenary~
 the mercenary~
@@ -743,6 +750,7 @@ thanks you and tells you to be careful after dark.
 10 100
 8 8 2
 E
+T 3036
 #3066
 odif yltsaeb~
 the odif yltsaeb~
@@ -771,6 +779,7 @@ A cityguard is here, guarding the gate.
 WeaponReduction: 15
 E
 T 3009
+T 3032
 #3068
 green gelatinous blob oozing~
 the green gelatinous blob~
