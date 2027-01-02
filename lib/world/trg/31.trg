@@ -78,4 +78,84 @@ switch %random.3%
   break
 done
 ~
+#3105
+Cafe Owner Notices A Path - 3100~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  say Sit with Old Tom, love. You two will have plenty to talk about.
+else
+  say Sit anywhere, love. Only, don't say anything to Old Tom. He might listen to you.
+end
+~
+#3106
+Sexton Notices A Path - 3101~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.class% == Monk || %actor.class% == Psion
+  say One foot in and one foot out. I wouldn't know how deep to dig.
+elseif %actor.path% == Yielded
+  emote looks %actor.name% up and down.
+  say I won't measure you. You would only get up again.
+else
+  say If you have a minute, there is a fellow I keep burying. He might stay down if you asked.
+end
+~
+#3107
+Town Crier Notices A Path - 3106~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote runs a finger down his list of names, and stops.
+  say I have read you out already, %actor.name%. I did it very well.
+else
+  emote runs a finger down his list of names, and runs it down again.
+  say You were here, %actor.name%. Your name has gone from the page. That never happens.
+end
+~
 $~

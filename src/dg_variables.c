@@ -24,6 +24,7 @@
 #include "oasis.h"
 #include "class.h"
 #include "race.h"
+#include "remort.h"
 #include "quest.h"
 #include "act.h"
 #include "genobj.h"
@@ -945,6 +946,8 @@ void find_replacement(void *go, struct script_data *sc, trig_data *trig,
             }
             snprintf(str, slen, "%s", position_types[GET_POS(c)]);
           }
+          else if (!str_cmp(field, "path"))
+            snprintf(str, slen, "%s", !IS_NPC(c) && GET_PATH(c) != PATH_NONE ? path_name(GET_PATH(c)) : "None");
           else if (!str_cmp(field, "prac")) {
             if (subfield && *subfield) {
               int addition = atoi(subfield);

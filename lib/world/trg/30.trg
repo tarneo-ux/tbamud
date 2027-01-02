@@ -598,6 +598,185 @@ if %actor.class% != %class%
   %echoaround% %actor% The patient doorkeeper puts a foot across %actor.name%'s way.
 end
 ~
+#3031
+Kind Soul Notices A Path - 3012~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  say Oh, you are cold, dear. You let it in. Well, there is still soup, and it is still hot.
+else
+  say Look at you, dear. In one side and out the other. Sit down, there is soup.
+end
+~
+#3032
+City Watch Notices A Path - 3059, 60, 67~
+0 g 25
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote watches %actor.name% closely, with one hand on %self.hisher% weapon.
+  say We know what you are. Keep it outside the walls.
+else
+  emote stands up straighter, and salutes %actor.name%.
+  say The night shift goes quicker when one of you is in town.
+end
+~
+#3033
+Baker Notices A Path - 3001~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote moves so that the counter is between him and %actor.name%.
+  say I sell bread. If you eat something else now, I do not want to know.
+else
+  say Stand by the dough a moment, would you? It rises better with one of you in the room.
+end
+~
+#3034
+Priests' Guildmaster Notices A Path - 3021~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote stops praying, looks at %actor.name%, and starts again from the beginning. Louder.
+else
+  emote bows his head to %actor.name%.
+  say Thirty years I have asked for a sign. You might have knocked.
+end
+~
+#3035
+Bartender Notices A Path - 3040~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  say You pay like everyone else, and you leave the regulars with a pulse.
+else
+  say No glowing at the bar. People come in here to sit in the dark.
+end
+~
+#3036
+Beggar Notices A Path - 3065~
+0 g 100
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote picks up her cup, and holds it in both hands until %actor.name% looks away.
+else
+  say No, keep your coins. You mind the dark, I mind the corner, and we are even.
+end
+~
+#3037
+Fido Notices A Path - 3062~
+0 g 50
+~
+* What they make of how somebody answered the darklight.
+if %actor.path% == None
+  halt
+end
+* Once a day for each person: noticed lists the ids of those who came by today.
+if %today% != %time.day%
+  set today %time.day%
+  set noticed ,
+  global today
+end
+if %noticed% /= ,%actor.id%,
+  halt
+end
+set noticed %noticed%%actor.id%,
+global noticed
+if %actor.path% == Yielded
+  emote flattens its ears, and backs away from %actor.name%.
+else
+  emote wags its tail at %actor.name%, and drops something awful as a gift.
+end
+~
 #3099
 Test~
 2 b 1
