@@ -2080,7 +2080,7 @@ See also: RACES
 #0
 CLASSES
 
-   There are 8 classes on Lasting Darklight.  See the help files on each for
+   There are 16 classes on Lasting Darklight.  See the help files on each for
 details.
 
    The first four do one thing very well:
@@ -2097,7 +2097,7 @@ RUNEGUARD      Warrior and magic user.  Protects the others with runes.
 PALADIN        Warrior and cleric.  Fights with holy power.
 THEURGE        Magic user and cleric.  Harms and heals.
 
-   Six more are only for those who begin again at level 50:
+   Eight more are only for those who begin again at level 50:
 
 REAVER         A warrior whose blows drink life.
 NIGHTBLADE     A thief who stabs from one shadow after another.
@@ -2105,6 +2105,8 @@ WARLOCK        A caster who pays the darklight for stronger fire.
 GRAVEWARDEN    A warrior who makes the ground holy.
 INQUISITOR     A thief who marks one enemy at a time for judgment.
 DAWNCALLER     A caster who burns enemies and heals friends with one light.
+MONK           A fighter with bare hands, still between dark and light.
+PSION          A caster who fights with dark thoughts and light ones.
 
 See also: HYBRIDS, REMORT, PRACTICE, SPELLS, SKILLS
 
@@ -2322,6 +2324,8 @@ SHADOWSTEP SHROUD ECLIPSE        - Battle skills of the nightblade.
 MARK REVEAL CENSURE VERDICT      - Battle skills of the inquisitor.
 BARGAIN PACT DEBT LAST-BARGAIN   - Powers of the warlock.
 DAYBREAK NOON MORNING            - Powers of the dawncaller.
+PALM STILLNESS STILLPOINT        - Battle skills of the monk.
+THOUGHT PUPPET CLEARMIND         - Powers of the psion.
 CLEAVE COUNTER-ATTACK
 ENHANCED-DAMAGE CRIPPLING-STRIKE
 TWO-WEAPON-FIGHTING              - More skills that work by themselves.
@@ -2848,9 +2852,9 @@ it.
   Lightning   shocking grasp, lightning bolt, call lightning, chain lightning,
               storm shield
   Poison      poison, from a spell, a blade, a bite or a meal
-  Death       energy drain, harm, power word kill, harrow
+  Death       energy drain, harm, power word kill, harrow, dark palm
   Holy        spirit guardians, holy word, turn undead, hallow, daylight, sunlance,
-              daybreak
+              daybreak, light palm
 
 Darkfire is fire or death, whichever its victim resists less.
 
@@ -4619,7 +4623,7 @@ KIND-SOUL ILLUSIONS NEWBIE_ONLY NEWBIEITEMS
    The kind soul in the Midgaard Donation Room, east of the temple, gives every
 character below level 10 a weapon and a piece of armor made for their class.  For
 a runeguard that is a shield, because runes need one, and for all others it is
-body armor.
+body armor.  Monks get hand wraps in place of a weapon.
 Both are about twice as strong as what you will find for yourself.
 
    They are illusions.  When you reach level 10 they dissolve into dust, whether
@@ -6775,17 +6779,21 @@ OEDIT-EXTRA-FLAGS OEDIT-FLAGS OBJECT-FLAGS OBJECTFLAGS GLOW HUM NODROP NO_DROP N
 33)  ANTI_INQUISITOR Item cannot be used by the Inquisitor class.
 34)  ANTI_WARLOCK    Item cannot be used by the Warlock class.
 35)  ANTI_DAWNCALLER Item cannot be used by the Dawncaller class.
+36)  ANTI_MONK       Item cannot be used by the Monk class.
+37)  ANTI_PSION      Item cannot be used by the Psion class.
 
    An item should have at most one of 19 to 24.  See HELP ITEM-ABILITIES.
 For 25, see HELP NEWBIE_ONLY.
 
-   Besides 26 to 35, the other classes follow 13 to 16.  Spellblades can use the
+   Besides 26 to 37, the other classes follow 13 to 16.  Spellblades can use the
 weapons of a warrior and the rest of a thief's items, runeguards and paladins
 the items of a warrior, and theurges those of a magic user.  Reavers and
 gravewardens use the items of a warrior, and nightblades and inquisitors those of
 a thief, and warlocks and dawncallers those of a magic user, apart from shields.
+Monks use the items of a thief, but no shields and no weapons, and psions those
+of a magic user, but no shields.
 An item that has all of 13 to 16 is for none of the first four classes, so 26 to
-35 alone decide who can use it.
+37 alone decide who can use it.
 
    Always try to promote role-playing. The last thing you should do is have 
 Thieves running around wearing dangly bracelets making noise, Clerics and Mages
@@ -7688,13 +7696,13 @@ Skills: Every class has skills, and gets better at one by practicing it.  Each
         runeguards and paladins.  Magic users, clerics and theurges earn two
         or more, depending on their wisdom.
         A skill can fail, and its percentage is the chance that it works.
-        Thieves, nightblades and inquisitors can reach 85%, warriors,
+        Thieves, nightblades, inquisitors and monks can reach 85%, warriors,
         spellblades, runeguards and paladins 80%, and magic users, clerics,
-        theurges, warlocks and dawncallers 75%.
+        theurges, warlocks, dawncallers and psions 75%.
 Powers: Hybrids and the classes of those who remort also get powers at certain
         levels, with nothing to learn.  Reavers and gravewardens practice as
-        spellblades do, nightblades and inquisitors as thieves do, and warlocks
-        and dawncallers as theurges do.
+        spellblades do, nightblades, inquisitors and monks as thieves do, and
+        warlocks, dawncallers and psions as theurges do.
 
 If you type practice or learn on its own, you will get a list of the spells and
 skills open to you at your level.  For a spell it shows whether you know it and
@@ -9342,15 +9350,16 @@ resist energy drain, magic missile, shocking grasp or the power words.
 
    Your saves are shown in your score.  They grow with your level, fastest for
 the ones your class is good at: Fortitude for warriors, runeguards, paladins,
-reavers and gravewardens, Reflex for thieves, spellblades, nightblades and
-inquisitors, Will for magic users, theurges, warlocks and dawncallers, and
+reavers and gravewardens, Reflex for thieves, spellblades, nightblades,
+inquisitors and monks, Will for magic users, theurges, warlocks, dawncallers and
+psions, and
 Fortitude and Will for clerics.  The ability above, the bless spell and some items
 change them too.
 
    The difficulty of a spell is 10, plus half the level it is cast at, plus the
-caster's bonus for Intelligence (magic users, spellblades, runeguards and
-warlocks) or Wisdom (clerics, paladins, gravewardens, inquisitors and
-dawncallers).  Theurges use the one that goes with the spell, and everyone else
+caster's bonus for Intelligence (magic users, spellblades, runeguards, warlocks
+and psions) or Wisdom (clerics, paladins, gravewardens, inquisitors, dawncallers
+and monks).  Theurges use the one that goes with the spell, and everyone else
 the better of the two.
 
 See also: BLESS, SCORE, STATS
@@ -10115,13 +10124,17 @@ For those who have begun again (see @RHELP REMORT@n):
 |                    | Counterattack   38 |                    |                    |
 -------------------------------------------------------------------------------------
 
-| Warlock      level | Dawncaller   level |
--------------------------------------------
-| Meditation       3 | Meditation       4 |
-| Arcane lore      6 | Bandage          8 |
-| Evade           12 | Evade           14 |
-| Arcane focus    31 | Arcane focus    31 |
--------------------------------------------
+| Warlock      level | Dawncaller   level | Monk         level | Psion        level |
+--------------------------------------------------------------------------------------
+| Meditation       3 | Meditation       4 | Open hand         1 | Meditation        3 |
+| Arcane lore      6 | Bandage          8 | Meditation        3 | Evade            14 |
+| Evade           12 | Evade           14 | Dodge             7 |                    |
+| Arcane focus    31 | Arcane focus    31 | Second attack     9 |                    |
+|                    |                    | Evade            12 |                    |
+|                    |                    | Third attack     18 |                    |
+|                    |                    | Counterattack    26 |                    |
+|                    |                    | Fourth attack    35 |                    |
+--------------------------------------------------------------------------------------
 
 Slashing, piercing and bludgeoning are the three weapon masteries.  Second stab
 is second backstab, enhanced dmg is enhanced damage, crippling is crippling
@@ -10481,24 +10494,24 @@ For those who have begun again (see @RHELP REMORT@n):
 |                    | Smite           20 |                    | Smite           18 |
 -------------------------------------------------------------------------------------
 
-| Warlock      level | Dawncaller   level |
--------------------------------------------
-| Darkfire         1 | Sunlance         1 |
-| L. Mana Shield   5 | First Light      3 |
-| Blindness        9 | Cure Blindness   4 |
-| Darkness        13 | Armor            5 |
-| Curse           14 | L. Mana Shield   5 |
-| Energy Drain    16 | Bless            7 |
-| Mirror Image    18 | Remove Poison   10 |
-| Mana Shield     20 | Detect Invis.   12 |
-| Power Word Pain 33 | Word of Recall  15 |
-| Gr. Mana Shield 36 | Sanctuary       17 |
-|                    | Mana Shield     20 |
-|                    | Heal            24 |
-|                    | Remove Curse    26 |
-|                    | Gr. Mana Shield 36 |
-|                    | Holy Word       44 |
--------------------------------------------
+| Warlock      level | Dawncaller   level | Monk         level | Psion        level |
+--------------------------------------------------------------------------------------
+| Darkfire         1 | Sunlance         1 |                    | Mind Thrust       1 |
+| L. Mana Shield   5 | First Light      3 |                    | Detect Invis.     4 |
+| Blindness        9 | Cure Blindness   4 |                    | Sleep             8 |
+| Darkness        13 | Armor            5 |                    | Sense Life       10 |
+| Curse           14 | L. Mana Shield   5 |                    | Force Wall       12 |
+| Energy Drain    16 | Bless            7 |                    | Mirror Image     18 |
+| Mirror Image    18 | Remove Poison   10 |                    | Slow             24 |
+| Mana Shield     20 | Detect Invis.   12 |                    |                    |
+| Power Word Pain 33 | Word of Recall  15 |                    |                    |
+| Gr. Mana Shield 36 | Sanctuary       17 |                    |                    |
+|                    | Mana Shield     20 |                    |                    |
+|                    | Heal            24 |                    |                    |
+|                    | Remove Curse    26 |                    |                    |
+|                    | Gr. Mana Shield 36 |                    |                    |
+|                    | Holy Word       44 |                    |                    |
+--------------------------------------------------------------------------------------
 
 See also: LEARN, STUDY, CAST, SKILLS, HYBRIDS
 #0
@@ -10666,8 +10679,8 @@ You can't take a point back.  The name needs at least three letters.
 
    Constitution gives more hit points at each level you gain from then on.  In
 the same way, Intelligence gives magic users, spellblades and runeguards more
-mana, and Wisdom gives clerics and paladins more.  Warlocks go by Intelligence and
-dawncallers by Wisdom.  A theurge's mana goes by the
+mana, and Wisdom gives clerics and paladins more.  Warlocks and psions go by
+Intelligence, and dawncallers and monks by Wisdom.  A theurge's mana goes by the
 average of the two.  They add none for the levels you already have.  Gear and
 spells never change what you gain at a new level.
 
@@ -14301,7 +14314,7 @@ can be specified on the command-line in any order.
 
 -c : List names of people of the following classes: Cleric, Warrior, Mage, Thief,
      Spellblade, Runeguard, Paladin, tHeurge, rEaver, Gravewarden, Nightblade,
-     Inquisitor, warLock, Dawncaller.  One letter for each class.
+     Inquisitor, warLock, Dawncaller, monK, psiOn.  One letter for each class.
 -g : List names of people who are grouped.
 -k : List names of people who are flagged as killers or thieves.
 -l : List names of group leaders.
@@ -15595,6 +15608,7 @@ can choose.
                Races                Classes
    YIELDED     Vampire, Revenant    Reaver, Nightblade, Warlock
    ASCENDED    Unbound, Aasimar     Gravewarden, Inquisitor, Dawncaller
+   EITHER                           Monk, Psion
 
    "remort" tells you about both paths.  "remort begin" asks who you will be:
 your path, your race, your class, which ability score goes where, and what you
@@ -15621,7 +15635,8 @@ race adds.  The kind soul in the temple of Midgaard has a weapon and armor for
 you.
 
 See also: REMEMBERED, YIELDED, ASCENDED, VAMPIRE, REVENANT, UNBOUND, AASIMAR,
-REAVER, NIGHTBLADE, WARLOCK, GRAVEWARDEN, INQUISITOR, DAWNCALLER, KIND-SOUL
+REAVER, NIGHTBLADE, WARLOCK, GRAVEWARDEN, INQUISITOR, DAWNCALLER, MONK, PSION,
+THE-BALANCE, KIND-SOUL
 #0
 REMEMBERED REMEMBER REMEMBERING
 
@@ -15657,6 +15672,7 @@ Price
   You recover hit points and mana half as fast by resting.
   Bandages do nothing for you, except keep you from dying.
 
+   Monks and psions have half of this.  See @RHELP THE-BALANCE@n.
    It has nothing to do with your alignment.
 
 See also: REMORT, ASCENDED, VAMPIRE, REVENANT, REAVER, NIGHTBLADE, WARLOCK
@@ -15672,6 +15688,7 @@ Watchfulness
 Price
   Every undead up to 5 levels above you attacks you on sight.
 
+   Monks and psions have half of this.  See @RHELP THE-BALANCE@n.
    It has nothing to do with your alignment.
 
 See also: REMORT, YIELDED, UNBOUND, AASIMAR, GRAVEWARDEN, INQUISITOR,
@@ -16193,5 +16210,226 @@ come, so an offer that nobody takes up costs you nothing but a round.
 Dawncallers can do this from level 47.
 
 See also: DAYBREAK, NOON, DAWNCALLER
+#0
+THE-BALANCE BETWEEN-PATHS
+
+   Monks and psions can be yielded or ascended.  Whichever they chose, they turned
+back to look at the other path, and found a place to stand between the two.  They
+have half of what each path gives, and pay half the price of their own:
+
+Feed
+  A kill of your own gives back 10% of your hit points and mana.  A monster more
+  than 5 levels below you gives nothing.
+Defiance
+  Below half of your hit points, you deal 10% more damage and take 10% less.
+If you yielded
+  The undead never attack you first.
+  You recover hit points and mana 10% slower by resting.
+  Bandages do nothing for you, except keep you from dying.
+If you ascended
+  You see the undead coming, even if they are hidden or invisible.
+  Every undead up to your own level attacks you on sight.
+
+See also: MONK, PSION, YIELDED, ASCENDED, REMORT
+#0
+MONK MONKS
+
+   Monks looked for the point that the darklight turns around, and stood on it.
+They fight with bare hands: one palm takes life, the other burns, and between the
+two they are still.  They can wear what a thief can, but use no shields and no
+weapons of any kind.  Good gloves are worth looking for.  Their mana comes from
+Wisdom.  The yielded and the ascended can both be one.
+
+   Level 1    Open hand
+   Level 5    Dark palm and light palm
+   Level 15   Stillness
+   Level 22   Empty step: nothing can slow you or bash you down
+   Level 30   Quiet heart: stillness also ends a poison, a curse or a blindness
+   Level 47   Still point
+
+   Their guildmaster is below the House of Crossed Paths, north of the east gate of
+Midgaard: all the way down the stairs, and then north.
+
+See also: OPEN-HAND, PALM, STILLNESS, STILLPOINT, THE-BALANCE, SKILLS, REMORT
+#0
+OPEN-HAND OPENHAND BARE-HANDS UNARMED
+
+   A monk's bare hands do as much damage as a weapon, and more as they gain levels:
+
+   Level 1    1d6          Level 25   2d6
+   Level 10   1d8          Level 33   2d7
+   Level 18   1d10         Level 40   2d8
+
+   They add the bonus to damage of Strength or of Dexterity, whichever is better.
+Gloves with bonuses to hit and to damage are to a monk what a better weapon is to
+others.  The armourer in Midgaard sells some.  Better ones are somewhere else.
+
+   It works by itself.  Score shows your dice.
+
+See also: MONK, PALM, EXTRA-ATTACKS
+#0
+PALM PALMS DARK-PALM LIGHT-PALM DARKPALM LIGHTPALM
+
+Usage       : palm dark [target]
+              palm light [target]
+Level       : Monk level 5.
+Mana        : 8 + a third of your level
+Damage      : 1d6, 1d6 more for every 12 levels, and your bonus to damage
+
+Strike with one palm.  Neither ever misses.
+
+   Dark    Death damage, and half of it heals you.
+   Light   Holy damage, and half as much again to the undead.  Your target gets
+           -2 to hit for 2 rounds.
+
+You can do this every other round, with either one.  If you are not fighting yet,
+it starts the fight.  From level 15, one after the other brings stillness.
+
+See also: STILLNESS, DAMAGE-TYPES, MONK
+#0
+STILLNESS QUIET-HEART EMPTY-STEP
+
+   From level 15, a monk who strikes with one palm and then with the other is still
+for 3 rounds.  It doesn't matter which comes first.  While you are still, you have
+one more attack each round, and turn aside a quarter of the blows that would land.
+After that, it takes both palms again.  Score shows which one is next.
+
+   From level 30, each stillness also ends one thing that ails you: a poison, a
+curse or blindness, in that order.
+
+See also: PALM, STILLPOINT, MONK
+#0
+STILLPOINT STILL-POINT
+
+Usage: stillpoint
+
+The fight turns, and you are the point that it turns around.  For 3 rounds nothing
+can harm you, and every blow of yours lands.  You can't type another command for a
+round.  You can do this once every 10 minutes.
+
+Monks can do this from level 47.
+
+See also: STILLNESS, PALM, MONK
+#0
+PSION PSIONS
+
+   Psions let the darklight into their minds, listened to all of it, and answered.
+They fight with thoughts alone, dark ones and light ones, and the third kind that
+comes from turning between them.  They can use what a magic user can, but no
+shields.  Their mana comes from Intelligence.  The yielded and the ascended can
+both be one.
+
+   Level 1    Mind thrust
+   Level 5    Dark thought and light thought
+   Level 12   Force wall
+   Level 20   Third thought
+   Level 28   Foresight
+   Level 36   Puppet
+   Level 47   Clear mind
+
+   Above level 30 their mind thrust grows stronger and most of their spells cost
+less, as those of a magic user do.  Their guildmaster is below the House of Crossed
+Paths, north of the east gate of Midgaard: all the way down the stairs, and then
+south.
+
+See also: MIND-THRUST, THOUGHT, THIRD-THOUGHT, FORCE-WALL, FORESIGHT, PUPPET,
+CLEARMIND, THE-BALANCE, SPELLS, REMORT
+#0
+MIND-THRUST MINDTHRUST
+
+Usage       : cast 'mind thrust' <victim>
+Accumulative: -
+Duration    : Instantaneous
+Level       : Psion level 1.
+Mana        : 5 + a third of your level, and less above level 30
+Save        : Will for half damage.
+Damage      : 2d6 + half your level, 1d6 more for about every 3 levels, and more
+              above level 30
+
+Put a thought into someone's mind that doesn't belong there.  The damage has no
+type, so nothing resists it.
+
+See also: THOUGHT, THIRD-THOUGHT, SAVING-THROWS, PSION, SPELLS
+#0
+THOUGHT THOUGHTS DARK-THOUGHT LIGHT-THOUGHT
+
+Usage: thought dark
+       thought light
+
+Lean toward one side:
+
+   Dark    Your spells do 15% more damage.
+   Light   Your spells cost 20% less mana.
+
+It takes no time and costs nothing, and you stay that way until you turn.  Score
+shows which one it is.  Psions can do this from level 5, and from level 20 it pays
+to turn often.
+
+See also: THIRD-THOUGHT, MIND-THRUST, PSION
+#0
+THIRD-THOUGHT THIRDTHOUGHT
+
+   From level 20, a psion who turns from one thought to the other finds a third.
+Attack twice with your mind while you lean to one side, then turn.  Your next
+attack with your mind does 15% more damage, costs 20% less mana, and allows no
+saving throw.  Then it takes two more before you can turn for another.
+
+   Mind thrust, sleep, slow and puppet all count.  The game tells you when it is
+time to turn.
+
+See also: THOUGHT, MIND-THRUST, PUPPET, CLEARMIND, PSION
+#0
+FORCE-WALL FORCEWALL
+
+Usage       : cast 'force wall' [target]
+Accumulative: No.  A new wall replaces the old one.
+Duration    : Until it breaks, or wears off
+Level       : Psion level 12.
+Mana        : 10 + your level, and less above level 30
+
+Put a wall between someone and the world.  It takes 25 damage plus 5 for each of
+your levels before it breaks.  Around a friend it takes half of that.
+
+It counts as a shield, so it replaces mirror images, and the other way around.  It
+never replaces something better that a friend already has.
+
+See also: MANA-SHIELD, MIRROR-IMAGE, PSION, SPELLS
+#0
+FORESIGHT FORE-SIGHT
+
+   From level 28, a psion sees every blow a moment early, and lets the others know.
+You and everyone in your group who is in the room get +2 to hit and +2 to Reflex
+saves.  It works by itself.  A second psion adds nothing.
+
+See also: SAVING-THROWS, GROUP, PSION
+#0
+PUPPET PUPPETS STRINGS
+
+Usage       : puppet [target]
+Duration    : 3 rounds
+Level       : Psion level 36.
+Mana        : 30
+Save        : Will prevents it.
+
+Turn a monster against its own side.  There has to be another monster in the room
+that is fighting you or your group.  When it is over, the puppet goes for you.  You
+can do this once every 10 rounds.
+
+Some monsters have no strings to pull.  Nobody gets any experience for what a
+puppet kills.
+
+See also: THIRD-THOUGHT, CHARM-PERSON, PSION
+#0
+CLEARMIND CLEAR-MIND
+
+Usage: clearmind
+
+Let go of both thoughts at once.  For 3 rounds every attack with your mind is a
+third thought: 15% more damage, 20% less mana, and no saving throw.  It takes no
+time, and you can do this once every 10 minutes.
+
+Psions can do this from level 47.
+
+See also: THIRD-THOUGHT, THOUGHT, PSION
 #0
 $~

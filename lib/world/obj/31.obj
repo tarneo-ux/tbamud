@@ -351,7 +351,7 @@ saber thirsting~
 a thirsting saber~
 A saber with a dark groove down its blade is lying here.~
 ~
-5 dgqmnopyzABCEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 5 1 0 1 0
 E
@@ -370,7 +370,7 @@ hauberk blood dark blood-dark~
 a blood-dark hauberk~
 A dark red hauberk is standing here with nobody in it.~
 ~
-9 dgqmnopyzABCEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCEF abcde 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 20 1 0 1 0
 E
@@ -387,7 +387,7 @@ maul gravekeeper~
 a gravekeeper's maul~
 A long-handled maul is standing here, head down.~
 ~
-5 dgqmnopyzABCDF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 7 1 0 1 0
 E
@@ -406,7 +406,7 @@ breastplate breast plate candle lit candle-lit~
 a candle-lit breastplate~
 A gray breastplate is standing here, with a small light behind its chest.~
 ~
-9 dgqmnopyzABCDF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDF abcde 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 20 1 0 1 0
 E
@@ -486,7 +486,7 @@ dagger night bladed night-bladed~
 a night-bladed dagger~
 A dagger is lying here, or a gap in the floor of the same shape.~
 ~
-5 dgqmnopyzABCDE abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDE abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 11
 1 1 0 1 0
 E
@@ -505,7 +505,7 @@ jacket coat dusk colored dusk-colored~
 a dusk-colored jacket~
 A jacket is lying here, the color of the sky just after sunset.~
 ~
-9 dgqmnopyzABCDE abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDE abcde 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 6 1 0 1 0
 E
@@ -522,7 +522,7 @@ mace questioner~
 a questioner's mace~
 A short white mace is standing here on its head.~
 ~
-5 dgqmnopyzABCDEF bc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDEF bcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 5 1 0 1 0
 E
@@ -541,7 +541,7 @@ coat white seeker~
 a seeker's white coat~
 A long white coat is folded here, without a speck of dust on it.~
 ~
-9 dgqmnopyzABCDEF bc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDEF bcde 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 6 1 0 1 0
 E
@@ -619,7 +619,7 @@ staff charred~
 a charred staff~
 A blackened staff is lying here, still warm at one end.~
 ~
-5 dgqmnopyzABCDEF ac 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDEF acde 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 3 1 0 1 0
 E
@@ -638,7 +638,7 @@ robe signatory ink black ink-black~
 a signatory's robe~
 An ink-black robe is folded here.~
 ~
-9 dgqmnopyzABCDEF ac 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDEF acde 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 4 1 0 1 0
 E
@@ -653,7 +653,7 @@ staff dawn tipped dawn-tipped~
 a dawn-tipped staff~
 A pale staff is leaning here, pink at the tip like an early sky.~
 ~
-5 dgqmnopyzABCDEF ab 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDEF abde 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 3 1 0 1 0
 E
@@ -672,7 +672,7 @@ robe morning gray morning-gray~
 a morning-gray robe~
 A gray robe is folded here, with a thin gold hem.~
 ~
-9 dgqmnopyzABCDEF ab 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDEF abde 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 4 1 0 1 0
 E
@@ -744,4 +744,135 @@ robe bell ringer bell-ringer~
 ~
 A
 12 13
+#3150
+wraps hand gray ash-gray ash~
+a pair of ash-gray hand wraps~
+Two long strips of gray cloth are lying here, rolled up tight.~
+~
+9 dgqmnopyzABCDEF abce 0 0 ah 0 0 0 0 0 0 0
+2 0 0 0
+1 1 0 1 0
+E
+wraps hand gray ash-gray ash~
+   One end is black and the other is white.  However you wind them, the two never
+meet.
+~
+A
+18 1
+A
+12 15
+#3151
+tunic half dyed half-dyed~
+a half-dyed tunic~
+A plain tunic is folded here, dark on one side and pale on the other.~
+~
+9 dgqmnopyzABCDEF abce 0 0 ad 0 0 0 0 0 0 0
+5 0 0 0
+4 1 0 1 0
+E
+tunic half dyed half-dyed~
+   Somebody took it out of the vat halfway, and was happy with it.
+~
+A
+12 15
+#3152
+staff leaning~
+a leaning staff~
+A plain staff is standing here at an angle, and does not fall over.~
+~
+5 dgqmnopyzABCDEF abcd 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 1 0 1 0
+E
+staff leaning~
+   It leans to one side or the other, whichever you were not thinking of.
+~
+A
+3 1
+A
+18 1
+A
+12 30
+#3153
+robe gray seamless~
+a seamless gray robe~
+A gray robe is folded here.  It has no seams at all.~
+~
+9 dgqmnopyzABCDEF abcd 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+4 1 0 1 0
+E
+robe gray seamless~
+   You look for the place where it begins, and find the place where you stopped
+looking.
+~
+A
+12 15
+#3154
+wraps hand wrestler~
+a pair of wrestler's hand wraps~
+A pair of worn hand wraps is lying here.~
+~
+9 mnopzABCDEF abce 0 0 ah 0 0 0 0 0 0 0
+4 0 0 0
+1 500 0 10 0
+E
+wraps hand wrestler~
+   There are knots over the knuckles, and every one of them has been used.
+~
+A
+18 1
+A
+19 1
+#3155
+gloves fingerless still~
+a pair of fingerless gloves~
+A pair of gray gloves without fingers is lying here.~
+~
+9 mnopzABCDEF abce 0 0 ah 0 0 0 0 0 0 0
+5 0 0 0
+1 4000 0 22 0
+E
+gloves fingerless still~
+   They were sewn by someone who took their time.  Your hands stop shaking when you
+put them on.
+~
+A
+18 2
+A
+19 2
+#3156
+gloves forge forge-black black~
+a pair of forge-black gloves~
+A pair of thick black gloves is lying here, with a dull red shine.~
+~
+9 mnopzABCDEF abce 0 0 ah 0 0 0 0 0 0 0
+7 0 0 0
+2 6000 0 35 0
+E
+gloves forge forge-black black~
+   They were made to hold red iron, and then somebody hit people with them
+instead.
+~
+A
+18 3
+A
+19 3
+#3157
+gloves pale dark unmatched~
+a pair of unmatched gloves~
+One pale glove and one dark glove are lying here, palm to palm.~
+~
+9 mnopzABCDEF abce 0 0 ah 0 0 0 0 0 0 0
+8 0 0 0
+1 9000 0 45 0
+E
+gloves pale dark unmatched~
+   The pale one is cold, and the dark one is warm.  Hold them together, and you
+feel nothing at all.
+~
+A
+18 4
+A
+19 4
 $~
