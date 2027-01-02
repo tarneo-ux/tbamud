@@ -620,6 +620,34 @@ SpellReduction: 20
 WeaponReduction: 30
 E
 T 3030
+#3051
+guildmasters master monk~
+the monks' guildmaster~
+An old man is standing on one leg on the line between shadow and light.
+~
+   He is small, and his hands are large.  He has not moved since you came in, and
+he is not standing where he was.
+~
+59419 0 0 0 16 0 0 0 1000 E
+53 -1 -22 10d10+5225 12d8+106
+530 337080
+8 8 1
+WeaponReduction: 45
+E
+#3052
+guildmasters master psion~
+the psions' guildmaster~
+A woman with gray eyes is sitting here, and has already said hello.
+~
+   She never opens her mouth.  She nods now and then at something you were about to
+say.
+~
+59419 0 0 0 16 0 0 0 1000 E
+53 -1 -22 10d10+5225 12d8+106
+530 337080
+8 8 2
+WeaponReduction: 45
+E
 #3059
 keeper peacekeeper~
 the Peacekeeper~

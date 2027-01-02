@@ -263,6 +263,7 @@ if %actor.is_pc% && %actor.level% < 10
     halt
   end
   set place body
+  set grip wield
   if %actor.class% == Warrior
     set weapon 3063
     set armor 3064
@@ -304,6 +305,14 @@ if %actor.is_pc% && %actor.level% < 10
   elseif %actor.class% == Dawncaller
     set weapon 3144
     set armor 3145
+  elseif %actor.class% == Monk
+    * Gloves, because they fight with bare hands.
+    set weapon 3150
+    set grip hands
+    set armor 3151
+  elseif %actor.class% == Psion
+    set weapon 3152
+    set armor 3153
   else
     set weapon 3069
     set armor 3072
@@ -313,7 +322,7 @@ if %actor.is_pc% && %actor.level% < 10
   end
   say Let me see what I can find for you, %actor.name%.
   if !%actor.has_item(%weapon%)%
-    %load% obj %weapon% %actor% wield
+    %load% obj %weapon% %actor% %grip%
     %send% %actor% The kind soul gives you %self.lastloaded.shortdesc%.
   end
   if !%actor.has_item(%armor%)%
@@ -576,6 +585,10 @@ if %direction% == west
   set class Warlock
 elseif %direction% == east
   set class Dawncaller
+elseif %direction% == north
+  set class Monk
+elseif %direction% == south
+  set class Psion
 else
   halt
 end

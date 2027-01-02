@@ -23,6 +23,8 @@
 #include "darklight.h"
 #include "hunter.h"
 #include "caster.h"
+#include "balance.h"
+#include "constants.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -7166,6 +7168,389 @@ static void test_the_end_of_a_life_ends_what_casters_do(void)
   TEST_ASSERT_EQUAL_INT(0, ch->char_specials.last_bargain);
 }
 
+/* ---- The monk and the psion ---- */
+
+static void test_the_balance_has_half_of_each_path(void)
+{
+  static const int paths[] = { PATH_YIELDED, PATH_ASCENDED };
+  struct char_data *ch, *mob = new_undead(20), *above = new_undead(21);
+  int i;
+
+  for (i = 0; i < 2; i++) {
+    ch = new_remort(paths[i], CLASS_MONK, 20);
+    GET_HIT(ch) = 1000;
+    GET_MANA(ch) = 100;
+    TEST_ASSERT_EQUAL_INT(110, darklight_damage(ch, mob, 100));
+    TEST_ASSERT_EQUAL_INT(90, darklight_damage(mob, ch, 100));
+    darklight_kill(ch, mob);
+    TEST_ASSERT_EQUAL_INT(1000 + GET_MAX_HIT(ch) / 10, GET_HIT(ch));
+    TEST_ASSERT_EQUAL_INT(200, GET_MANA(ch));
+    GET_HIT(ch) = GET_MAX_HIT(ch) / 2;
+    TEST_ASSERT_EQUAL_INT(100, darklight_damage(ch, mob, 100));
+  }
+  /* Half of the price of their own path. */
+  TEST_ASSERT_EQUAL_INT(1, undead_attitude(mob, ch));
+  TEST_ASSERT_EQUAL_INT(0, undead_attitude(above, ch));
+  TEST_ASSERT_EQUAL_INT(100, yielded_gain(ch, 100));
+  ch = new_remort(PATH_YIELDED, CLASS_PSION, 20);
+  TEST_ASSERT_EQUAL_INT(-1, undead_attitude(mob, ch));
+  TEST_ASSERT_EQUAL_INT(90, yielded_gain(ch, 100));
+  GET_CLASS(ch) = CLASS_WARLOCK;
+  TEST_ASSERT_EQUAL_INT(50, yielded_gain(ch, 100));
+}
+
+static void test_the_open_hand_grows(void)
+{
+  static const int levels[] = { 1, 9, 10, 18, 25, 33, 40, 50 };
+  static const int dice[][2] = { { 1, 6 }, { 1, 6 }, { 1, 8 }, { 1, 10 }, { 2, 6 }, { 2, 7 }, { 2, 8 }, { 2, 8 } };
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_MONK, 1);
+  int i, num, size;
+
+  for (i = 0; i < 8; i++) {
+    GET_LEVEL(ch) = levels[i];
+    damage_dice(ch, &num, &size);
+    TEST_ASSERT_EQUAL_INT(dice[i][0], num);
+    TEST_ASSERT_EQUAL_INT(dice[i][1], size);
+  }
+  /* The better of Strength and Dexterity. */
+  ch->aff_abils.str = 10;
+  ch->aff_abils.dex = 18;
+  TEST_ASSERT_EQUAL_INT(str_app[18].todam, damage_bonus(ch));
+  ch->aff_abils.str = 20;
+  TEST_ASSERT_EQUAL_INT(str_app[20].todam, damage_bonus(ch));
+  GET_CLASS(ch) = CLASS_REAVER;
+  ch->aff_abils.str = 10;
+  TEST_ASSERT_EQUAL_INT(str_app[10].todam, damage_bonus(ch));
+  damage_dice(ch, &num, &size);
+  TEST_ASSERT_EQUAL_INT(3, size);
+}
+
+static void test_the_two_palms(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_MONK, 4);
+  struct char_data *mob = new_opponent();
+  int base = attack_bonus(mob);
+
+  run(do_palm, ch, "dark guard");
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  GET_LEVEL(ch) = 24;
+  run(do_palm, ch, "guard");
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  GET_HIT(ch) = 20000;
+  run(do_palm, ch, "dark guard");
+  TEST_ASSERT_TRUE(hurt(mob) >= 3 && hurt(mob) <= 18);
+  TEST_ASSERT_EQUAL_INT(20000 + hurt(mob) / 2, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(1000 - 16, GET_MANA(ch));
+  TEST_ASSERT_TRUE(FIGHTING(ch) == mob);
+  /* Every other round, whichever palm it is. */
+  run(do_palm, ch, "light");
+  TEST_ASSERT_EQUAL_INT(1000 - 16, GET_MANA(ch));
+  end_darklight_rounds(ch);
+  end_darklight_rounds(ch);
+  run(do_palm, ch, "light");
+  TEST_ASSERT_EQUAL_INT(1000 - 32, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(base - 2, attack_bonus(mob));
+  end_darklight_rounds(mob);
+  end_darklight_rounds(mob);
+  TEST_ASSERT_EQUAL_INT(base, attack_bonus(mob));
+  end_fight(ch, mob);
+}
+
+static void wait_for_palm(struct char_data *ch, const char *palm)
+{
+  while (ch->char_specials.palm_wait)
+    end_darklight_rounds(ch);
+  run(do_palm, ch, palm);
+}
+
+static void test_one_palm_after_the_other_makes_a_stillness(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_MONK, 14);
+  struct char_data *mob = new_opponent();
+  int i, turned = 0;
+
+  wait_for_palm(ch, "dark guard");
+  wait_for_palm(ch, "light");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.stillness);
+  end_balance(ch);
+  GET_LEVEL(ch) = 15;
+  /* The same one twice does nothing. */
+  wait_for_palm(ch, "dark");
+  wait_for_palm(ch, "dark");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.stillness);
+  wait_for_palm(ch, "light");
+  TEST_ASSERT_EQUAL_INT(3, ch->char_specials.stillness);
+  for (i = 0; i < 1000; i++)
+    turned += stillness_turns_blow(ch);
+  TEST_ASSERT_INT_WITHIN(60, 250, turned);
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+  TEST_ASSERT_FALSE(stillness_turns_blow(ch));
+  /* The next one takes both again. */
+  wait_for_palm(ch, "dark");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.stillness);
+  wait_for_palm(ch, "light");
+  TEST_ASSERT_EQUAL_INT(3, ch->char_specials.stillness);
+  end_fight(ch, mob);
+}
+
+static void test_stillness_adds_an_attack_and_turns_blows(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_MONK, 15);
+  struct char_data *mob = new_opponent();
+  int i, landed = 0, before;
+
+  GET_HITROLL(mob) = 100;
+  GET_DAMROLL(mob) = 10;
+  ch->char_specials.stillness = 3;
+  for (i = 0; i < 1000; i++) {
+    before = GET_HIT(ch) = GET_MAX_HIT(ch);
+    hit(mob, ch, TYPE_UNDEFINED);
+    landed += GET_HIT(ch) < before;
+  }
+  /* One in twenty misses anyway. */
+  TEST_ASSERT_INT_WITHIN(60, 712, landed);
+  end_fight(ch, mob);
+}
+
+static void test_a_quiet_heart_ends_one_thing_at_a_time(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_MONK, 30);
+  struct char_data *mob = new_opponent();
+  struct affected_type af;
+
+  new_affect(&af);
+  af.spell = SPELL_CURSE;
+  af.duration = 10;
+  affect_to_char(ch, &af);
+  af.spell = SPELL_BLINDNESS;
+  affect_to_char(ch, &af);
+  wait_for_palm(ch, "dark guard");
+  TEST_ASSERT_TRUE(affected_by_spell(ch, SPELL_CURSE));
+  wait_for_palm(ch, "light");
+  TEST_ASSERT_FALSE(affected_by_spell(ch, SPELL_CURSE));
+  TEST_ASSERT_TRUE(affected_by_spell(ch, SPELL_BLINDNESS));
+  wait_for_palm(ch, "light");
+  wait_for_palm(ch, "dark");
+  TEST_ASSERT_FALSE(affected_by_spell(ch, SPELL_BLINDNESS));
+  end_fight(ch, mob);
+}
+
+static void test_an_empty_step_cannot_be_slowed(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_MONK, 21);
+
+  TEST_ASSERT_FALSE(cant_be_slowed(ch));
+  GET_LEVEL(ch) = 22;
+  TEST_ASSERT_TRUE(cant_be_slowed(ch));
+}
+
+static void test_nothing_touches_the_still_point(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_MONK, 47);
+  struct char_data *mob = new_opponent();
+  int i, before;
+
+  GET_HITROLL(mob) = 100;
+  GET_HITROLL(ch) = -100;
+  run(do_stillpoint, ch, "");
+  for (i = 0; i < 50; i++) {
+    hit(mob, ch, TYPE_UNDEFINED);
+    damage(mob, ch, 50, SPELL_FIREBALL);
+    before = GET_HIT(mob);
+    hit(ch, mob, TYPE_UNDEFINED);
+    TEST_ASSERT_TRUE(GET_HIT(mob) < before);
+  }
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+  damage(mob, ch, 50, SPELL_FIREBALL);
+  TEST_ASSERT_EQUAL_INT(50, hurt(ch));
+  /* Once every ten minutes. */
+  run(do_stillpoint, ch, "");
+  TEST_ASSERT_FALSE(is_untouchable(ch));
+  end_fight(ch, mob);
+}
+
+static struct char_data *new_psion(int path, int level)
+{
+  struct char_data *ch = new_remort(path, CLASS_PSION, level);
+
+  mag_assign_spells();
+  spell_info[SPELL_MIND_THRUST].min_level[CLASS_PSION] = 1;
+  spell_info[SPELL_FORCE_WALL].min_level[CLASS_PSION] = 1;
+  SET_SKILL(ch, SPELL_MIND_THRUST, 100);
+  SET_SKILL(ch, SPELL_FORCE_WALL, 100);
+  return ch;
+}
+
+static void test_mind_thrust_and_the_two_thoughts(void)
+{
+  struct char_data *ch = new_psion(PATH_ASCENDED, 19);
+  struct char_data *mob = new_opponent();
+  int i, dam;
+
+  GET_SAVE(mob, SAVING_WILL) = -200;  /* Never but for a natural 20. */
+  TEST_ASSERT_EQUAL_INT(11, mag_manacost(ch, SPELL_MIND_THRUST));
+  for (i = 0; i < 100; i++) {
+    GET_HIT(mob) = GET_MAX_HIT(mob);
+    dam = mag_damage(19, ch, mob, SPELL_MIND_THRUST, spell_save_type(SPELL_MIND_THRUST));
+    TEST_ASSERT_TRUE(dam >= (7 + 9) / 2 && dam <= 42 + 9);
+  }
+  TEST_ASSERT_EQUAL_INT(SAVING_WILL, spell_save_type(SPELL_MIND_THRUST));
+  run(do_thought, ch, "light");
+  TEST_ASSERT_EQUAL_INT(9, mag_manacost(ch, SPELL_MIND_THRUST));
+  TEST_ASSERT_EQUAL_INT(100, thought_damage(ch, SPELL_MIND_THRUST, 100));
+  run(do_thought, ch, "dark");
+  TEST_ASSERT_EQUAL_INT(11, mag_manacost(ch, SPELL_MIND_THRUST));
+  TEST_ASSERT_EQUAL_INT(115, thought_damage(ch, SPELL_MIND_THRUST, 100));
+  /* Nothing below level 5. */
+  GET_LEVEL(ch) = 4;
+  TEST_ASSERT_EQUAL_INT(100, thought_damage(ch, SPELL_MIND_THRUST, 100));
+  end_fight(ch, mob);
+}
+
+static void test_a_third_thought_takes_two_powers_on_one_side(void)
+{
+  struct char_data *ch = new_psion(PATH_YIELDED, 20);
+  struct char_data *mob = new_opponent();
+  int mana;
+
+  GET_SAVE(mob, SAVING_WILL) = 200;
+  run(do_thought, ch, "dark");
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MIND_THRUST));
+  /* One is too few, and turning starts over. */
+  run(do_thought, ch, "light");
+  TEST_ASSERT_FALSE(ch->char_specials.third_thought);
+  run(do_thought, ch, "dark");
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MIND_THRUST));
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MIND_THRUST));
+  TEST_ASSERT_EQUAL_INT(2, ch->char_specials.same_side);
+  run(do_thought, ch, "light");
+  TEST_ASSERT_TRUE(ch->char_specials.third_thought);
+
+  /* A spell for a friend does not use it up. */
+  TEST_ASSERT_TRUE(cast_known_spell(ch, ch, NULL, SPELL_FORCE_WALL));
+  TEST_ASSERT_TRUE(ch->char_specials.third_thought);
+
+  /* Both at once: it is cheap, and no save helps. */
+  GET_HIT(mob) = GET_MAX_HIT(mob);
+  mana = GET_MANA(ch);
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_MIND_THRUST));
+  TEST_ASSERT_EQUAL_INT(mana - 9, GET_MANA(ch));
+  TEST_ASSERT_TRUE(hurt(mob) >= 18 * 115 / 100);
+  TEST_ASSERT_FALSE(ch->char_specials.third_thought);
+  TEST_ASSERT_FALSE(ch->char_specials.sure_thought);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.same_side);
+  end_fight(ch, mob);
+}
+
+static void test_a_third_thought_lets_nobody_resist(void)
+{
+  struct char_data *ch = new_psion(PATH_YIELDED, 47);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  GET_SAVE(mob, SAVING_WILL) = 200;
+  run(do_clearmind, ch, "");
+  for (i = 0; i < 3; i++) {
+    begin_psion_spell(ch, SPELL_MIND_THRUST);
+    TEST_ASSERT_FALSE(mag_savingthrow(ch, mob, SAVING_WILL, 47));
+    end_psion_spell(ch, SPELL_MIND_THRUST, TRUE);
+    end_darklight_rounds(ch);
+  }
+  begin_psion_spell(ch, SPELL_MIND_THRUST);
+  TEST_ASSERT_FALSE(ch->char_specials.sure_thought);
+  end_psion_spell(ch, SPELL_MIND_THRUST, TRUE);
+  /* Once every ten minutes. */
+  run(do_clearmind, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.clear_mind);
+}
+
+static void test_a_force_wall_is_half_as_strong_for_a_friend(void)
+{
+  struct char_data *ch = new_psion(PATH_ASCENDED, 20);
+  struct char_data *friend = new_fighter(20), *mob = new_opponent();
+
+  TEST_ASSERT_TRUE(cast_known_spell(ch, ch, NULL, SPELL_FORCE_WALL));
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(125, shield_points(ch));
+  TEST_ASSERT_TRUE(cast_known_spell(ch, friend, NULL, SPELL_FORCE_WALL));
+  TEST_ASSERT_EQUAL_INT(62, shield_points(friend));
+  damage(mob, friend, 50, TYPE_HIT);
+  TEST_ASSERT_EQUAL_INT(0, hurt(friend));
+  TEST_ASSERT_EQUAL_INT(12, shield_points(friend));
+  end_fight(friend, mob);
+}
+
+static void test_foresight_helps_the_group_in_the_room(void)
+{
+  struct char_data *ch = new_psion(PATH_ASCENDED, 27);
+  struct char_data *friend = new_fighter(20);
+  int attack = attack_bonus(friend), reflex = save_bonus(friend, SAVING_REFLEX), will = save_bonus(friend, SAVING_WILL);
+
+  join_group(friend, create_group(ch));
+  TEST_ASSERT_EQUAL_INT(attack, attack_bonus(friend));
+  GET_LEVEL(ch) = 28;
+  TEST_ASSERT_EQUAL_INT(attack + 2, attack_bonus(friend));
+  TEST_ASSERT_EQUAL_INT(reflex + 2, save_bonus(friend, SAVING_REFLEX));
+  TEST_ASSERT_EQUAL_INT(will, save_bonus(friend, SAVING_WILL));
+  leave_group(friend);
+  leave_group(ch);
+}
+
+static void test_a_puppet_turns_on_its_own_side(void)
+{
+  struct char_data *ch = new_psion(PATH_YIELDED, 36);
+  struct char_data *mob = new_opponent(), *other = new_opponent();
+  int i;
+
+  ch->script_id = 7001;
+  GET_SAVE(mob, SAVING_WILL) = -200;
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  /* It takes two. */
+  run(do_puppet, ch, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  set_fighting(other, ch);
+  SET_BIT_AR(MOB_FLAGS(mob), MOB_NOCHARM);
+  run(do_puppet, ch, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  REMOVE_BIT_AR(MOB_FLAGS(mob), MOB_NOCHARM);
+
+  ch->char_specials.third_thought = TRUE;  /* So that it can't resist. */
+  run(do_puppet, ch, "");
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  TEST_ASSERT_TRUE(FIGHTING(mob) == other);
+  TEST_ASSERT_TRUE(FIGHTING(ch) == mob);
+  for (i = 0; i < 2; i++)
+    end_darklight_rounds(mob);
+  TEST_ASSERT_TRUE(FIGHTING(mob) == other);
+  end_darklight_rounds(mob);
+  TEST_ASSERT_TRUE(FIGHTING(mob) == ch);
+  /* Once every ten rounds. */
+  run(do_puppet, ch, "");
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  stop_fighting(other);
+  end_fight(ch, mob);
+}
+
+static void test_the_end_of_a_life_ends_the_balance(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_MONK, 50);
+
+  ch->char_specials.stillness = ch->char_specials.still_point = ch->char_specials.dazzled = 3;
+  ch->char_specials.clear_mind = ch->char_specials.puppet_rounds = 3;
+  ch->char_specials.third_thought = TRUE;
+  end_darklight(ch);
+  TEST_ASSERT_FALSE(is_untouchable(ch));
+  TEST_ASSERT_FALSE(stillness_turns_blow(ch));
+  TEST_ASSERT_EQUAL_INT(0, dazzle_penalty(ch));
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.clear_mind);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.puppet_rounds);
+  TEST_ASSERT_FALSE(ch->char_specials.third_thought);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -7482,5 +7867,20 @@ int main(void)
   RUN_TEST(test_high_noon_blinds_enemies_and_heals_friends);
   RUN_TEST(test_morning_brings_back_a_friend_and_what_they_lost);
   RUN_TEST(test_the_end_of_a_life_ends_what_casters_do);
+  RUN_TEST(test_the_balance_has_half_of_each_path);
+  RUN_TEST(test_the_open_hand_grows);
+  RUN_TEST(test_the_two_palms);
+  RUN_TEST(test_one_palm_after_the_other_makes_a_stillness);
+  RUN_TEST(test_stillness_adds_an_attack_and_turns_blows);
+  RUN_TEST(test_a_quiet_heart_ends_one_thing_at_a_time);
+  RUN_TEST(test_an_empty_step_cannot_be_slowed);
+  RUN_TEST(test_nothing_touches_the_still_point);
+  RUN_TEST(test_mind_thrust_and_the_two_thoughts);
+  RUN_TEST(test_a_third_thought_takes_two_powers_on_one_side);
+  RUN_TEST(test_a_third_thought_lets_nobody_resist);
+  RUN_TEST(test_a_force_wall_is_half_as_strong_for_a_friend);
+  RUN_TEST(test_foresight_helps_the_group_in_the_room);
+  RUN_TEST(test_a_puppet_turns_on_its_own_side);
+  RUN_TEST(test_the_end_of_a_life_ends_the_balance);
   return UNITY_END();
 }

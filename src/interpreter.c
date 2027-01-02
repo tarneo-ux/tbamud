@@ -32,6 +32,7 @@
 #include "darklight.h"
 #include "hunter.h"
 #include "caster.h"
+#include "balance.h"
 #include "remort.h"
 #include "graph.h"
 #include "hedit.h"
@@ -129,6 +130,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "checkload", "checkl"  , POS_DEAD    , do_checkloadstatus, LVL_GOD, 0 },
   { "close"    , "cl"      , POS_SITTING , do_gen_door , 0, SCMD_CLOSE },
   { "clear"    , "cle"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
+  { "clearmind", "clearm"  , POS_FIGHTING, do_clearmind, 1, 0 },
   { "cls"      , "cls"     , POS_DEAD    , do_gen_ps   , 0, SCMD_CLEAR },
   { "consider" , "con"     , POS_RESTING , do_consider , 0, 0 },
   { "commands" , "com"     , POS_DEAD    , do_commands , 0, SCMD_COMMANDS },
@@ -270,6 +272,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "practice" , "pr"      , POS_RESTING , do_practice , 1, 0 },
   { "pact"     , "pac"     , POS_RESTING , do_pact     , 1, 0 },
   { "page"     , "pag"     , POS_DEAD    , do_page     , 1, 0 },
+  { "palm"     , "pal"     , POS_FIGHTING, do_palm     , 1, 0 },
   { "pardon"   , "pardon"  , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_PARDON },
   { "plist"    , "plist"   , POS_DEAD    , do_plist    , LVL_GOD, 0 },
   { "poison"   , "poi"     , POS_STANDING, do_poison   , 1, 0 },
@@ -277,6 +280,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "pour"     , "pour"    , POS_STANDING, do_pour     , 0, SCMD_POUR },
   { "prompt"   , "pro"     , POS_DEAD    , do_display  , 0, 0 },
   { "prefedit" , "pre"     , POS_DEAD    , do_oasis_prefedit , 0, 0 },
+  { "puppet"   , "pup"     , POS_FIGHTING, do_puppet   , 1, 0 },
   { "purge"    , "purge"   , POS_DEAD    , do_purge    , LVL_BUILDER, 0 },
 
   { "qedit"    , "qedit"   , POS_DEAD    , do_oasis_qedit, LVL_BUILDER, 0 },
@@ -345,6 +349,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "stand"    , "st"      , POS_RESTING , do_stand    , 0, 0 },
   { "stat"     , "stat"    , POS_DEAD    , do_stat     , LVL_IMMORT, 0 },
   { "steal"    , "ste"     , POS_STANDING, do_steal    , 1, 0 },
+  { "stillpoint", "sti"   , POS_FIGHTING, do_stillpoint, 1, 0 },
   { "strike"   , "str"    , POS_FIGHTING, do_strike   , 1, 0 },
   { "study"    , "stu"     , POS_RESTING , do_study    , 1, 0 },
   { "switch"   , "switch"  , POS_DEAD    , do_switch   , LVL_GOD, 0 },
@@ -356,6 +361,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "teleport" , "tele"    , POS_DEAD    , do_teleport , 0, 0 },
   { "tedit"    , "tedit"   , POS_DEAD    , do_tedit    , LVL_GOD, 0 },  /* XXX: Oasisify */
   { "thaw"     , "thaw"    , POS_DEAD    , do_wizutil  , LVL_GRGOD, SCMD_THAW },
+  { "thought"  , "tho"     , POS_RESTING , do_thought  , 1, 0 },
   { "title"    , "title"   , POS_DEAD    , do_title    , 0, 0 },
   { "time"     , "time"    , POS_DEAD    , do_time     , 0, 0 },
   { "toggle"   , "toggle"  , POS_DEAD    , do_toggle   , 0, 0 },

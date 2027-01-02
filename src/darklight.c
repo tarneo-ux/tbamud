@@ -30,6 +30,7 @@
 #include "darklight.h"
 #include "hunter.h"
 #include "caster.h"
+#include "balance.h"
 
 /* What a kill gives someone who yielded, in percent of their most. */
 #define FEED_PERCENT          20
@@ -38,6 +39,10 @@
 #define DEFIANCE_PERCENT      20
 /* How many levels above them the undead still attack. */
 #define HUNTED_LEVELS         5
+
+/* A monk and a psion have half of both, and pay less of the price of their own path: the
+ * undead attack them only up to their own level. */
+#define BALANCE_PERCENT       10
 
 #define BLOOD_PRICE_PERCENT   5   /* Of the most health, paid at once. */
 #define BLOOD_PRICE_ROUNDS    3
@@ -67,15 +72,33 @@ int undead_attitude(struct char_data *mob, struct char_data *vict)
     return 0;
   if (IS_YIELDED(vict))
     return -1;
-  if (IS_ASCENDED(vict) && GET_LEVEL(mob) <= GET_LEVEL(vict) + HUNTED_LEVELS &&
+  if (IS_ASCENDED(vict) && GET_LEVEL(mob) <= GET_LEVEL(vict) + (IS_BALANCED(vict) ? 0 : HUNTED_LEVELS) &&
       !MOB_FLAGGED(mob, MOB_NOKILL) && !shopkeeper_is_protected(mob) && !is_player_pet(mob))
     return 1;
   return 0;
 }
 
-static bool is_defiant(struct char_data *ch)
+/* What defiance gives ch right now, in percent of the damage they deal and take. */
+static int defiance_percent(struct char_data *ch)
 {
-  return IS_ASCENDED(ch) && GET_HIT(ch) < GET_MAX_HIT(ch) / 2;
+  if (GET_HIT(ch) >= GET_MAX_HIT(ch) / 2)
+    return 0;
+  return IS_BALANCED(ch) ? BALANCE_PERCENT : IS_ASCENDED(ch) ? DEFIANCE_PERCENT : 0;
+}
+
+/* What a kill gives ch, in percent of their most health and mana. */
+static int feed_percent(struct char_data *ch)
+{
+  return IS_BALANCED(ch) ? BALANCE_PERCENT : IS_YIELDED(ch) ? FEED_PERCENT : 0;
+}
+
+/* What is left of the health or mana that ch would recover by resting. That is the
+ * price for what a kill gives someone who yielded. */
+int yielded_gain(struct char_data *ch, int gain)
+{
+  if (!IS_YIELDED(ch))
+    return gain;
+  return IS_BALANCED(ch) ? gain * 9 / 10 : gain / 2;
 }
 
 /* The damage that ch does to victim, with what defiance and a vigil change. Down to
@@ -84,10 +107,8 @@ int darklight_damage(struct char_data *ch, struct char_data *victim, int dam)
 {
   if (dam < 2)
     return dam;
-  if (is_defiant(ch))
-    dam += dam * DEFIANCE_PERCENT / 100;
-  if (is_defiant(victim))
-    dam -= dam * DEFIANCE_PERCENT / 100;
+  dam += dam * defiance_percent(ch) / 100;
+  dam -= dam * defiance_percent(victim) / 100;
   if (victim->char_specials.vigil_rounds)
     dam -= dam * VIGIL_PERCENT / 100;
   return MAX(1, dam);
@@ -425,10 +446,11 @@ void darklight_kill(struct char_data *killer, struct char_data *victim)
   if (DEAD(killer))
     return;
 
-  if (IS_YIELDED(killer) && GET_LEVEL(victim) > GET_LEVEL(killer) - WORTHLESS_KILL_LEVELS) {
-    restore_health(killer, FEED_PERCENT, "You feed on the life that leaves your victim.");
+  if (feed_percent(killer) && GET_LEVEL(victim) > GET_LEVEL(killer) - WORTHLESS_KILL_LEVELS) {
+    restore_health(killer, feed_percent(killer), IS_BALANCED(killer) ? "Something goes out of your victim, and some of it comes to you." :
+      "You feed on the life that leaves your victim.");
     GET_MANA(killer) = MAX(GET_MANA(killer),
-      MIN(GET_MAX_MANA(killer), GET_MANA(killer) + GET_MAX_MANA(killer) * FEED_PERCENT / 100));
+      MIN(GET_MAX_MANA(killer), GET_MANA(killer) + GET_MAX_MANA(killer) * feed_percent(killer) / 100));
   }
 
   if (!(warden = hallowed_by(killer, IN_ROOM(victim), POWER_LAST_RITES)) ||
@@ -463,6 +485,7 @@ void end_darklight_rounds(struct char_data *ch)
     send_to_char(ch, "The light in the ground you hallowed fades.\r\n");
   end_hunter_rounds(ch);
   end_caster_rounds(ch);
+  end_balance_rounds(ch);
 }
 
 /* End whatever of this still goes on, for someone who dies or remorts. */
@@ -473,6 +496,7 @@ void end_darklight(struct char_data *ch)
   s->harrow_wait = s->blood_price = s->glut_rounds = s->vigil_rounds = s->hallow_rounds = 0;
   end_hunter(ch);
   end_caster(ch);
+  end_balance(ch);
 }
 
 /* The lines that SCORE adds. */
@@ -483,8 +507,8 @@ void show_darklight_score(struct char_data *ch)
 
   if (percent)
     score_line(ch, "Blows", "Heal you for %d%% of their damage", percent);
-  if (is_defiant(ch))
-    score_line(ch, "Defiance", "You deal %d%% more damage, and take %d%% less", DEFIANCE_PERCENT, DEFIANCE_PERCENT);
+  if (defiance_percent(ch))
+    score_line(ch, "Defiance", "You deal %d%% more damage, and take %d%% less", defiance_percent(ch), defiance_percent(ch));
   if (s->blood_price)
     score_line(ch, "Blood price", "%d more round%s", s->blood_price, s->blood_price == 1 ? "" : "s");
   if (s->glut_rounds)
@@ -496,4 +520,5 @@ void show_darklight_score(struct char_data *ch)
     score_line(ch, "Vigil", "%d more round%s", s->vigil_rounds, s->vigil_rounds == 1 ? "" : "s");
   show_hunter_score(ch);
   show_caster_score(ch);
+  show_balance_score(ch);
 }

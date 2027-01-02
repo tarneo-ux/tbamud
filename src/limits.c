@@ -20,6 +20,7 @@
 #include "interpreter.h"
 #include "dg_scripts.h"
 #include "class.h"
+#include "darklight.h"
 #include "race.h"
 #include "fight.h"
 #include "screen.h"
@@ -100,7 +101,7 @@ int mana_gain(struct char_data *ch)
     if (IS_MAGE(ch) || IS_CLERIC(ch))
       gain *= 2;
     else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch) ||
-        IS_REAVER(ch) || IS_GRAVEWARDEN(ch) || IS_NIGHTBLADE(ch) || IS_INQUISITOR(ch))
+        IS_REAVER(ch) || IS_GRAVEWARDEN(ch) || IS_NIGHTBLADE(ch) || IS_INQUISITOR(ch) || IS_MONK(ch))
       gain += gain / 2;
 
     gain += GET_MAX_MANA(ch) * PERCENT_GAIN / 100;
@@ -112,8 +113,7 @@ int mana_gain(struct char_data *ch)
   gain += apply_bonus(ch, APPLY_MANA_REGEN);
 
   /* The price for what a kill gives them. */
-  if (IS_YIELDED(ch))
-    gain /= 2;
+  gain = yielded_gain(ch, gain);
 
   if (AFF_FLAGGED(ch, AFF_POISON))
     gain /= 4;
@@ -174,8 +174,7 @@ int hit_gain(struct char_data *ch)
 
   gain += apply_bonus(ch, APPLY_HIT_REGEN);
 
-  if (IS_YIELDED(ch))
-    gain /= 2;
+  gain = yielded_gain(ch, gain);
 
   if (feeds_hungry_item(ch))
     gain /= 2;

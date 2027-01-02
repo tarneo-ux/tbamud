@@ -1016,8 +1016,17 @@ do                                                              \
 /** 1 if ch is a dawncaller, 0 if not. */
 #define IS_DAWNCALLER(ch)	(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_DAWNCALLER))
+/** 1 if ch is a monk, 0 if not. */
+#define IS_MONK(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_MONK))
+/** 1 if ch is a psion, 0 if not. */
+#define IS_PSION(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_PSION))
+/** 1 if ch stands between the two paths, with half of what each of them gives. */
+#define IS_BALANCED(ch)		(IS_MONK(ch) || IS_PSION(ch))
 /** 1 if ch has the magic of a magic user, and little else to fight with. */
-#define IS_MAGE(ch)		(IS_MAGIC_USER(ch) || IS_THEURGE(ch) || IS_WARLOCK(ch) || IS_DAWNCALLER(ch))
+#define IS_MAGE(ch)		(IS_MAGIC_USER(ch) || IS_THEURGE(ch) || IS_WARLOCK(ch) || IS_DAWNCALLER(ch) || \
+        IS_PSION(ch))
 /** 1 if ch gave in to the darklight, 0 if not. */
 #define IS_YIELDED(ch)		(!IS_NPC(ch) && GET_PATH(ch) == PATH_YIELDED)
 /** 1 if ch rose beyond the darklight, 0 if not. */

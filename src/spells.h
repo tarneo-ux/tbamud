@@ -137,8 +137,10 @@
 #define SPELL_DARKFIRE               91
 #define SPELL_SUNLANCE               92
 #define SPELL_FIRST_LIGHT            93
+#define SPELL_MIND_THRUST            94
+#define SPELL_FORCE_WALL             95
 /** Total Number of defined spells */
-#define NUM_SPELLS                   93
+#define NUM_SPELLS                   95
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -201,6 +203,9 @@
 /* A dawncaller's daybreak, and the end of a warlock's debt. */
 #define SKILL_DAYBREAK              182
 #define SKILL_DEBT                  183
+/* The two palms of a monk. */
+#define SKILL_DARK_PALM             184
+#define SKILL_LIGHT_PALM            185
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 

@@ -29,6 +29,7 @@
 #include "quest.h"
 #include "hybrid.h"
 #include "race.h"
+#include "balance.h"
 
 /* The states of char_specials.twincast. */
 #define TWINCAST_READY         1  /* The next spell takes no time. */
@@ -100,7 +101,18 @@ static const struct {
   { CLASS_WARLOCK, 47, "last bargain", "You have one last thing to offer the darklight.  See HELP LAST-BARGAIN." },
   { CLASS_DAWNCALLER, 20, "daybreak", "Every fifth spell you cast in a fight now brings the dawn.  See HELP DAYBREAK." },
   { CLASS_DAWNCALLER, 35, "high noon", "You can now put the sun right overhead.  See HELP NOON." },
-  { CLASS_DAWNCALLER, 47, "morning comes", "You can now call a friend back from death.  See HELP MORNING." }
+  { CLASS_DAWNCALLER, 47, "morning comes", "You can now call a friend back from death.  See HELP MORNING." },
+  { CLASS_MONK, 1, "open hand", "Your bare hands are weapons, and grow with you.  See HELP OPEN-HAND." },
+  { CLASS_MONK, 5, "dark palm and light palm", "You can now strike with a dark palm and a light palm.  See HELP PALM." },
+  { CLASS_MONK, 15, "stillness", "One palm after the other now makes you still.  See HELP STILLNESS." },
+  { CLASS_MONK, 22, "empty step", "Nothing can slow you or bash you down any more." },
+  { CLASS_MONK, 30, "quiet heart", "Your stillness now also ends a poison, a curse or a blindness." },
+  { CLASS_MONK, 47, "still point", "You can now be the point that a fight turns around.  See HELP STILLPOINT." },
+  { CLASS_PSION, 5, "dark thought and light thought", "You can now lean toward a dark or a light thought.  See HELP THOUGHT." },
+  { CLASS_PSION, 20, "third thought", "Turning from one thought to the other now makes a third.  See HELP THIRD-THOUGHT." },
+  { CLASS_PSION, 28, "foresight", "You now see blows coming, and tell your group: +2 to attack rolls and Reflex saves." },
+  { CLASS_PSION, 36, "puppet", "You can now turn a monster against its own side.  See HELP PUPPET." },
+  { CLASS_PSION, 47, "clear mind", "You can now clear your mind.  See HELP CLEARMIND." }
 };
 
 bool has_power(struct char_data *ch, int power)
@@ -153,7 +165,9 @@ static const struct {
   { POWER_ECLIPSE, 5 * 60, "eclipse" },
   { POWER_LAST_BARGAIN, 30 * 60, "last bargain" },
   { POWER_HIGH_NOON, 5 * 60, "high noon" },
-  { POWER_MORNING, 60 * 60, "morning comes" }
+  { POWER_MORNING, 60 * 60, "morning comes" },
+  { POWER_STILL_POINT, 10 * 60, "still point" },
+  { POWER_CLEAR_MIND, 10 * 60, "clear mind" }
 };
 
 /* The seconds until ch can use a TIMED_ power again, or 0. */
@@ -182,7 +196,7 @@ bool timed_power_ready(struct char_data *ch, int timed)
 }
 
 /* The member of ch's group in the same room, or ch, who has a power. */
-static struct char_data *power_nearby(struct char_data *ch, int power)
+struct char_data *power_nearby(struct char_data *ch, int power)
 {
   struct iterator_data iterator;
   struct char_data *tch, *found = NULL;
@@ -435,7 +449,7 @@ void answer_with_runes(struct char_data *victim, struct char_data *attacker)
 {
   int runes = active_runes(victim);
 
-  if ((runes & RUNE_BIT_SEALING) && !race_is_unbound(attacker) && rand_number(1, 100) <= SEALING_CHANCE) {
+  if ((runes & RUNE_BIT_SEALING) && !cant_be_slowed(attacker) && rand_number(1, 100) <= SEALING_CHANCE) {
     act("Your rune of sealing slows $N down!", FALSE, victim, 0, attacker, TO_CHAR);
     act("A cold rune on $n's shield slows you down!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
     act("A cold rune on $n's shield slows $N down!", FALSE, victim, 0, attacker, TO_NOTVICT);
@@ -605,7 +619,7 @@ void hybrid_blow_effects(struct char_data *ch, struct char_data *victim, int ele
     return;
 
   if (!DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim)) {
-    if ((elements & IMBUED_ICE) && !race_is_unbound(victim) && rand_number(1, 100) <= ELEMENT_CHANCE) {
+    if ((elements & IMBUED_ICE) && !cant_be_slowed(victim) && rand_number(1, 100) <= ELEMENT_CHANCE) {
       act("The cold in your weapon slows $N down!", FALSE, ch, 0, victim, TO_CHAR);
       act("The cold in $n's weapon slows you down!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
       act("The cold in $n's weapon slows $N down!", FALSE, ch, 0, victim, TO_NOTVICT);

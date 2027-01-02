@@ -45,6 +45,8 @@ const char *class_abbrevs[] = {
   "In",
   "Wl",
   "Dc",
+  "Mk",
+  "Ps",
   "\n"
 };
 
@@ -63,6 +65,8 @@ const char *pc_class_types[] = {
   "Inquisitor",
   "Warlock",
   "Dawncaller",
+  "Monk",
+  "Psion",
   "\n"
 };
 
@@ -102,6 +106,8 @@ int parse_class(char arg)
   case 'i': return CLASS_INQUISITOR;
   case 'l': return CLASS_WARLOCK;
   case 'd': return CLASS_DAWNCALLER;
+  case 'k': return CLASS_MONK;
+  case 'o': return CLASS_PSION;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -172,11 +178,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA	NIG	INQ	WLK	DAW */
-  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80,	85,	85,	75,	75	},	/* learned level */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL,	SPELL,	SPELL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA	NIG	INQ	WLK	DAW	MNK	PSI */
+  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80,	85,	85,	75,	75,	85,	75	},	/* learned level */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -204,6 +210,8 @@ struct guild_info_type guild_info[] = {
  { CLASS_INQUISITOR,    3075,    SOUTH   },
  { CLASS_WARLOCK,       3080,    WEST   },
  { CLASS_DAWNCALLER,    3080,    EAST   },
+ { CLASS_MONK,          3080,    NORTH  },
+ { CLASS_PSION,         3080,    SOUTH  },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -238,6 +246,7 @@ int base_save_bonus(int class_num, int type, int level)
   case CLASS_SPELLBLADE:
   case CLASS_NIGHTBLADE:
   case CLASS_INQUISITOR:
+  case CLASS_MONK:
     good = (type == SAVING_REFLEX);
     break;
   case CLASS_CLERIC:
@@ -247,6 +256,7 @@ int base_save_bonus(int class_num, int type, int level)
   case CLASS_THEURGE:
   case CLASS_WARLOCK:
   case CLASS_DAWNCALLER:
+  case CLASS_PSION:
     good = (type == SAVING_WILL);
     break;
   default:
@@ -263,9 +273,9 @@ int base_save_bonus(int class_num, int type, int level)
  * medit_autoroll_stats), so these climb at close to the same pace. That keeps
  * the gap between the classes inside the range of a d20 at any level, and the
  * same formulas carry on past the current top level. Two levels in three
- * give warriors and the remort classes that fight with weapons a point, against
+ * give warriors and the remort classes that fight hand to hand a point, against
  * three in five for clerics, thieves and the three warrior hybrids, and one in two
- * for magic users, theurges, warlocks and dawncallers. */
+ * for magic users, theurges, warlocks, dawncallers and psions. */
 int base_attack_bonus(int class_num, int level)
 {
   if (level < 1)
@@ -277,6 +287,7 @@ int base_attack_bonus(int class_num, int level)
   case CLASS_GRAVEWARDEN:
   case CLASS_NIGHTBLADE:
   case CLASS_INQUISITOR:
+  case CLASS_MONK:
     return 1 + level * 2 / 3;
   case CLASS_CLERIC:
   case CLASS_THIEF:
@@ -288,6 +299,7 @@ int base_attack_bonus(int class_num, int level)
   case CLASS_THEURGE:
   case CLASS_WARLOCK:
   case CLASS_DAWNCALLER:
+  case CLASS_PSION:
     return level / 2;
   default:
     log("SYSERR: Unknown class %d in base_attack_bonus.", class_num);
@@ -436,6 +448,22 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.str = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_MONK:
+    ch->real_abils.dex = table[0];
+    ch->real_abils.wis = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.str = table[3];
+    ch->real_abils.intel = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_PSION:
+    ch->real_abils.intel = table[0];
+    ch->real_abils.wis = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.str = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   }
   /* New scores hold no points from levels, so those can be spent again. */
   if (!IS_NPC(ch))
@@ -501,7 +529,8 @@ void begin_first_level(struct char_data *ch)
 
 /* Practice sessions gained on reaching a new level. Thieves, warriors, the warrior
  * hybrids and most remort classes have the long skill lists, and gain three however
- * wise they are. Casters, the warlock and the dawncaller among them, gain what their wisdom gives, but never fewer than two.
+ * wise they are. Casters, the warlock, the dawncaller and the psion among them,
+ * gain what their wisdom gives, but never fewer than two.
  * Exposed so that anything reporting the number to a player reports what levelling
  * will actually give them. */
 int practices_per_level(struct char_data *ch)
@@ -533,7 +562,7 @@ void advance_level(struct char_data *ch)
   /* The score that a caster's magic comes from adds mana at the rate that
    * Constitution adds hit points. */
   mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) ||
-    IS_INQUISITOR(ch) || IS_DAWNCALLER(ch) ? APPLY_WIS : APPLY_INT);
+    IS_INQUISITOR(ch) || IS_DAWNCALLER(ch) || IS_MONK(ch) ? APPLY_WIS : APPLY_INT);
   if (IS_THEURGE(ch))
     mana_score = (mana_score + base_score(ch, APPLY_WIS)) / 2;
 
@@ -610,6 +639,20 @@ void advance_level(struct char_data *ch)
     add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
     add_move = rand_number(1, 3);
     break;
+
+  case CLASS_MONK:
+    add_hp += rand_number(8, 12);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 3);
+    break;
+
+  case CLASS_PSION:
+    add_hp += rand_number(5, 10);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
+    add_move = rand_number(0, 2);
+    break;
   }
 
   ch->points.max_hit += MAX(1, add_hp);
@@ -660,18 +703,21 @@ int backstab_mult(int level)
 /* A hybrid class can use what a class it comes from can, so that no item needs a
  * flag for it, unless the flag of the hybrid itself says otherwise. A spellblade
  * swings a warrior's weapons in a thief's armor. The remort classes use what a
- * warrior can, or a thief in the case of the hunters and a magic user in that of the
- * casters, but fight without a shield. */
+ * warrior can, or a thief in the case of the hunters and the monk, and a magic user in
+ * that of the casters and the psion, but fight without a shield. A monk fights without
+ * a weapon as well. */
 static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
 {
   static const int own_flags[NUM_CLASSES] = { 0, 0, 0, 0,
     ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE,
     ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN, ITEM_ANTI_NIGHTBLADE, ITEM_ANTI_INQUISITOR,
-    ITEM_ANTI_WARLOCK, ITEM_ANTI_DAWNCALLER };
+    ITEM_ANTI_WARLOCK, ITEM_ANTI_DAWNCALLER, ITEM_ANTI_MONK, ITEM_ANTI_PSION };
 
   if (OBJ_FLAGGED(obj, own_flags[GET_CLASS(ch)]))
     return TRUE;
   if (is_remort_class(GET_CLASS(ch)) && CAN_WEAR(obj, ITEM_WEAR_SHIELD))
+    return TRUE;
+  if (IS_MONK(ch) && (GET_OBJ_TYPE(obj) == ITEM_WEAPON || CAN_WEAR(obj, ITEM_WEAR_WIELD)))
     return TRUE;
 
   /* Something that none of the first four classes can use was made for hybrids. */
@@ -686,9 +732,11 @@ static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
   case CLASS_THEURGE:
   case CLASS_WARLOCK:
   case CLASS_DAWNCALLER:
+  case CLASS_PSION:
     return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) != 0;
   case CLASS_NIGHTBLADE:
   case CLASS_INQUISITOR:
+  case CLASS_MONK:
     return OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) != 0;
   default:
     return OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR) != 0;
@@ -1063,6 +1111,26 @@ void init_spell_levels(void)
   spell_level(SKILL_ARCANE_FOCUS, CLASS_DAWNCALLER, 31);
   spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_DAWNCALLER, 36);
   spell_level(SPELL_HOLY_WORD, CLASS_DAWNCALLER, 44);
+
+  /* MONK: the powers in hybrid.c come on top of these. */
+  spell_level(SKILL_MEDITATION, CLASS_MONK, 3);
+  spell_level(SKILL_DODGE, CLASS_MONK, 7);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_MONK, 9);
+  spell_level(SKILL_EVADE, CLASS_MONK, 12);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_MONK, 18);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_MONK, 26);
+  spell_level(SKILL_FOURTH_ATTACK, CLASS_MONK, 35);
+
+  /* PSION: the same. */
+  spell_level(SPELL_MIND_THRUST, CLASS_PSION, 1);
+  spell_level(SKILL_MEDITATION, CLASS_PSION, 3);
+  spell_level(SPELL_DETECT_INVIS, CLASS_PSION, 4);
+  spell_level(SPELL_SLEEP, CLASS_PSION, 8);
+  spell_level(SPELL_SENSE_LIFE, CLASS_PSION, 10);
+  spell_level(SPELL_FORCE_WALL, CLASS_PSION, 12);
+  spell_level(SKILL_EVADE, CLASS_PSION, 14);
+  spell_level(SPELL_MIRROR_IMAGE, CLASS_PSION, 18);
+  spell_level(SPELL_SLOW, CLASS_PSION, 24);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -1114,7 +1182,8 @@ int level_exp(int chclass, int level)
   }
 
   /* A hybrid pays what one of the classes it comes from does. */
-  if (chclass == CLASS_THEURGE || chclass == CLASS_WARLOCK || chclass == CLASS_DAWNCALLER)
+  if (chclass == CLASS_THEURGE || chclass == CLASS_WARLOCK || chclass == CLASS_DAWNCALLER ||
+      chclass == CLASS_PSION)
     chclass = CLASS_MAGIC_USER;
   else if (chclass == CLASS_SPELLBLADE || chclass == CLASS_RUNEGUARD || chclass == CLASS_PALADIN ||
       is_remort_class(chclass))
@@ -1251,6 +1320,18 @@ static const char *hybrid_title(int chclass, int level)
       "the Caller", "the Spear of the Sun",
       "the Golden Hour", "the High Noon",
       "the Unsetting", "the Morning" },
+    { /* Monk */
+      "the Empty Handed", "the Listener",
+      "the Two Palms", "the Patient",
+      "the Still", "the Traceless",
+      "the Quiet Heart", "the Hand Between",
+      "the Unmoved", "the Still Point" },
+    { /* Psion */
+      "the Thoughtful", "the Questioner",
+      "the Divided", "the Builder of Walls",
+      "the Third Thinker", "the Foreseeing",
+      "the Puller of Strings", "the Loud Silence",
+      "the Unclouded", "the Clear Mind" },
   };
 
   if (level >= LVL_IMMORT)

@@ -1163,6 +1163,12 @@ void test_those_who_remorted_gain_less_experience(void)
     CONFIG_MAX_EXP_GAIN = saved;
 }
 
+/* Stands in for the one in darklight.c, which test_quest.c covers. */
+int yielded_gain(struct char_data *victim, int gain)
+{
+    return IS_YIELDED(victim) ? gain / 2 : gain;
+}
+
 /* The price for what a kill gives them. */
 void test_the_yielded_recover_half_as_fast(void)
 {

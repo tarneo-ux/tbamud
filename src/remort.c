@@ -57,14 +57,16 @@ static const struct {
     "  - The undead never attack you first.\r\n"
     "  - In exchange, you recover half as fast by resting, and bandages do nothing\r\n"
     "    for you.\r\n",
-    { RACE_VAMPIRE, RACE_REVENANT, RACE_NONE }, { CLASS_REAVER, CLASS_NIGHTBLADE, CLASS_WARLOCK, CLASS_UNDEFINED } },
+    { RACE_VAMPIRE, RACE_REVENANT, RACE_NONE }, { CLASS_REAVER, CLASS_NIGHTBLADE, CLASS_WARLOCK, CLASS_MONK, CLASS_PSION,
+      CLASS_UNDEFINED } },
   { "Ascended", "ascend",
     "You have fought it for so long that there is nothing left in you for it to\r\n"
     "hold.  Walk through it, and come out on the other side.\r\n"
     "  - Below half of your hit points, you deal 20% more damage and take 20% less.\r\n"
     "  - You see the undead coming, even if they are hidden.\r\n"
     "  - In exchange, every undead up to 5 levels above you attacks you on sight.\r\n",
-    { RACE_UNBOUND, RACE_AASIMAR, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_INQUISITOR, CLASS_DAWNCALLER, CLASS_UNDEFINED } }
+    { RACE_UNBOUND, RACE_AASIMAR, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_INQUISITOR, CLASS_DAWNCALLER, CLASS_MONK, CLASS_PSION,
+      CLASS_UNDEFINED } }
 };
 
 const char *path_name(int path)
@@ -95,6 +97,14 @@ static const char *class_text(int chclass)
     return "a caster who burns enemies and heals friends with the same light.  Gets\r\n"
       "     divine mana from Wisdom.  Wears and wields what a magic user can, but no\r\n"
       "     shields.";
+  case CLASS_MONK:
+    return "a fighter with bare hands, still between the dark and the light.  Has half\r\n"
+      "     of what each path gives, and pays less for it.  Gets mana from Wisdom.\r\n"
+      "     Wears what a thief can, but no weapons or shields.";
+  case CLASS_PSION:
+    return "a mind that turns between dark and light thoughts.  Has half of what each\r\n"
+      "     path gives, and pays less for it.  Gets mana from Intelligence.  Wears\r\n"
+      "     and wields what a magic user can, but no shields.";
   }
   return "";
 }
@@ -127,6 +137,8 @@ static void suggest_scores(struct remort_choice *choice)
   static const int inquisitor[6] = { APPLY_DEX, APPLY_STR, APPLY_CON, APPLY_WIS, APPLY_INT, APPLY_CHA };
   static const int warlock[6] = { APPLY_INT, APPLY_CON, APPLY_DEX, APPLY_WIS, APPLY_STR, APPLY_CHA };
   static const int dawncaller[6] = { APPLY_WIS, APPLY_INT, APPLY_CON, APPLY_DEX, APPLY_STR, APPLY_CHA };
+  static const int monk[6] = { APPLY_DEX, APPLY_WIS, APPLY_CON, APPLY_STR, APPLY_INT, APPLY_CHA };
+  static const int psion[6] = { APPLY_INT, APPLY_WIS, APPLY_CON, APPLY_DEX, APPLY_STR, APPLY_CHA };
   const int *wanted = reaver;
   int i;
 
@@ -140,6 +152,10 @@ static void suggest_scores(struct remort_choice *choice)
     wanted = warlock;
   else if (choice->chclass == CLASS_DAWNCALLER)
     wanted = dawncaller;
+  else if (choice->chclass == CLASS_MONK)
+    wanted = monk;
+  else if (choice->chclass == CLASS_PSION)
+    wanted = psion;
 
   for (i = 0; i < 6; i++)
     choice->scores[score_index(wanted[i])] = score_values[i];
@@ -214,6 +230,8 @@ static bool never_remembered(int num)
   case SPELL_DARKFIRE:
   case SPELL_SUNLANCE:
   case SPELL_FIRST_LIGHT:
+  case SPELL_MIND_THRUST:
+  case SPELL_FORCE_WALL:
     return TRUE;
   }
   return FALSE;

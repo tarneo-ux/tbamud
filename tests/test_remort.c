@@ -239,6 +239,27 @@ static void test_the_casters_want_what_their_mana_comes_from(void)
   say("cancel");
 }
 
+static void test_both_paths_lead_to_the_balance(void)
+{
+  say("begin");
+  say("yield");
+  say("revenant");
+  say("monk");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_DEX)]);
+  TEST_ASSERT_EQUAL_INT(14, desc.remort->scores[score_index(APPLY_WIS)]);
+  say("cancel");
+  say("begin");
+  say("ascend");
+  say("unbound");
+  say("psion");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(CLASS_PSION, desc.remort->chclass);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_INT)]);
+  TEST_ASSERT_EQUAL_INT(14, desc.remort->scores[score_index(APPLY_WIS)]);
+  say("cancel");
+}
+
 static void become_gravewarden(void)
 {
   say("begin");
@@ -376,6 +397,7 @@ int main(void)
   RUN_TEST(test_a_path_keeps_to_its_own_races_and_classes);
   RUN_TEST(test_the_hunters_want_dexterity_first);
   RUN_TEST(test_the_casters_want_what_their_mana_comes_from);
+  RUN_TEST(test_both_paths_lead_to_the_balance);
   RUN_TEST(test_remort_starts_over);
   RUN_TEST(test_memories_come_back_at_their_level);
   RUN_TEST(test_a_second_remort_keeps_or_swaps);

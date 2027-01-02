@@ -139,7 +139,7 @@ saber ember veined ember-veined~
 an ember-veined saber~
 A curved saber is lying here, with thin lines of light running through it.~
 ~
-5 dgqmnopyABCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyABCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 4 1 0 1 0
 E
@@ -156,7 +156,7 @@ coat duelist~
 a duelist's coat~
 A long, close-cut coat is folded here, and it does not wrinkle.~
 ~
-9 dgqmnopyABCDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyABCDEF abcde 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 6 1 0 1 0
 E
@@ -173,7 +173,7 @@ warhammer hammer chisel headed chisel-headed~
 a chisel-headed warhammer~
 A warhammer with a chisel for a back spike is lying here.~
 ~
-5 dgqmnopyzBCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzBCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 7 1 0 1 0
 E
@@ -190,7 +190,7 @@ shield rune cut rune-cut~
 a rune-cut shield~
 A round shield is leaning here, its face cut with empty grooves.~
 ~
-9 dgqmnopyzBCDEF abc 0 0 aj 0 0 0 0 0 0 0
+9 dgqmnopyzBCDEF abcde 0 0 aj 0 0 0 0 0 0 0
 10 0 0 0
 10 1 0 1 0
 E
@@ -514,7 +514,7 @@ longsword sword sunlit~
 a sunlit longsword~
 A longsword is lying here in a patch of sunlight that has no window.~
 ~
-5 dgqmnopyzACDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzACDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 5 1 0 1 0
 E
@@ -531,7 +531,7 @@ breastplate breast plate sunlit~
 a sunlit breastplate~
 A bright breastplate is standing here, warm to the touch.~
 ~
-9 dgqmnopyzACDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzACDEF abcde 0 0 ad 0 0 0 0 0 0 0
 7 0 0 0
 18 1 0 1 0
 E
@@ -548,7 +548,7 @@ staff crook two headed two-headed~
 a two-headed staff~
 A staff with a crook at one end and a crystal at the other is leaning here.~
 ~
-5 dgqmnopyzABDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 3 1 0 1 0
 E
@@ -749,7 +749,7 @@ longsword sword veteran~
 a veteran's longsword~
 A longsword with a worn grip is lying here, its edges a little blurred.~
 ~
-5 dgqmnoyzABCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnoyzABCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 5 1 0 1 0
 E
@@ -766,7 +766,7 @@ breastplate breast plate veteran~
 a veteran's breast plate~
 A polished breast plate is standing here, casting no shadow.~
 ~
-9 dgqmnoyzABCDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnoyzABCDEF abcde 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 20 1 0 1 0
 E
@@ -781,7 +781,7 @@ mace temple~
 a temple mace~
 A temple mace is lying here, glimmering faintly.~
 ~
-5 dgqmopyzABCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmopyzABCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 5 1 0 1 0
 E
@@ -798,7 +798,7 @@ vestments set temple~
 a set of temple vestments~
 A set of temple vestments is folded here.~
 ~
-9 dgqmopyzABCDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmopyzABCDEF abcde 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 8 1 0 1 0
 E
@@ -813,7 +813,7 @@ dagger thin whisper-thin whisper~
 a whisper-thin dagger~
 A very thin dagger is lying here.~
 ~
-5 dgqmnpyzABCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqmnpyzABCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 2 6 11
 1 1 0 1 0
 E
@@ -830,7 +830,7 @@ jerkin shadow stitched shadow-stitched~
 a shadow-stitched jerkin~
 A dark jerkin is lying here, darker than the floor around it.~
 ~
-9 dgqmnpyzABCDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnpyzABCDEF abcde 0 0 ad 0 0 0 0 0 0 0
 5 0 0 0
 6 1 0 1 0
 E
@@ -847,7 +847,7 @@ staff rune cut rune-cut~
 a rune-cut staff~
 A staff cut with small runes is leaning here.~
 ~
-5 dgqnopyzABCDEF abc 0 0 an 0 0 0 0 0 0 0
+5 dgqnopyzABCDEF abcde 0 0 an 0 0 0 0 0 0 0
 0 1 8 7
 3 1 0 1 0
 E
@@ -881,7 +881,7 @@ robe star stitched star-stitched~
 a star-stitched robe~
 A dark blue robe is folded here, with small lights moving in it.~
 ~
-9 dgqnopyzABCDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqnopyzABCDEF abcde 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 4 1 0 1 0
 E
@@ -970,7 +970,7 @@ robe half black white black-and-white~
 a black-and-white robe~
 A robe is folded here, half of it black and half of it white.~
 ~
-9 dgqmnopyzABDEF abc 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABDEF abcde 0 0 ad 0 0 0 0 0 0 0
 4 0 0 0
 4 1 0 1 0
 E

@@ -1960,14 +1960,25 @@ The Lowest Landing~
    The stairs stop here, far deeper than any cellar has a reason to be.  The air
 is warm.  Black flames flicker behind an iron grille to the west, and they make
 the wall around them darker.  Behind the archway to the east, it looks exactly
-like a clear morning.
+like a clear morning.  A narrow way goes on between the two to the north, and
+another to the south, and it is neither dark nor light in there.
 ~
 30 8 0 0 0 0
+D0
+A bare floor, and somebody standing on one leg.
+~
+~
+0 -1 3083
 D1
 Daylight, this far down.
 ~
 ~
 0 -1 3082
+D2
+A gray room.  You have the feeling that it was waiting for you to look.
+~
+~
+0 -1 3084
 D3
 The iron grille stands open.
 ~
@@ -2033,6 +2044,50 @@ E
 bench benches dew~
    Each bench faces east.  There are small brass plates on them, for friends who
 were called back, and a few for those who were not.
+~
+S
+#3083
+The Monks' Floor~
+   This is a wide room with a bare wooden floor, and nothing else.  One half of it
+lies in shadow, and the other half in light that comes from nowhere in particular.
+The boards are worn smooth along the line between the two.  The landing is to the
+south.
+~
+30 8 0 0 0 0
+D2
+The landing.
+~
+~
+0 -1 3080
+E
+line boards floor~
+   A great many feet have stood exactly here.
+~
+E
+shadow light~
+   You put one hand in each.  They feel the same.
+~
+S
+#3084
+The Psions' Gray Room~
+   Every wall of this room is the same gray, and so are the floor and the ceiling.
+There are cushions on the floor, and a table with two cups on it, one full and one
+empty.  It is so quiet that you hear yourself think, and a moment later you hear
+somebody else do it too.  The landing is to the north.
+~
+30 8 0 0 0 0
+D0
+The landing.
+~
+~
+0 -1 3080
+E
+cup cups table~
+   The full one is empty now, and the empty one is full.  Nothing moved.
+~
+E
+cushion cushions~
+   They are gray, and warmer than they should be.
 ~
 S
 $~
