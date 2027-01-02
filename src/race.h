@@ -23,8 +23,11 @@
 
 /* Real seconds between two uses of a half-orc's last stand. */
 #define LAST_STAND_WAIT       (15 * SECS_PER_REAL_MIN)
+/* And between two times a revenant gets up again. */
+#define REVENANT_WAIT         (30 * SECS_PER_REAL_MIN)
 
-/* Real seconds between two uses of a dragonborn's breath weapon. */
+/* Real seconds between two uses of a dragonborn's breath weapon or an aasimar's
+ * daylight. */
 #define BREATH_WAIT           (2 * SECS_PER_REAL_MIN)
 
 /* What the race and human score menus answer when the input names nothing. */
@@ -72,7 +75,9 @@ bool race_is_unbound(const struct char_data *ch);
 bool race_is_undying(const struct char_data *ch);
 int race_blood_percent(const struct char_data *ch);
 int race_spell_hours(const struct char_data *ch, int hours);
-bool race_last_stand(struct char_data *ch, int dam);
+int race_last_stand(struct char_data *ch, int dam);
+bool race_has_daylight(const struct char_data *ch);
+int race_healing(const struct char_data *ch, int healing);
 int race_breath(const struct char_data *ch);
 int breath_dice(int level);
 int breath_wait(const struct char_data *ch);

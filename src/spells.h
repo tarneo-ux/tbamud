@@ -187,11 +187,14 @@
 #define SKILL_TURN_UNDEAD           174
 #define SKILL_DISCHARGE             175
 #define SKILL_SHATTER               176
-/* Nobody practices these three: they are powers of the remort classes, and have a
+/* Nobody practices these: they are powers of the remort classes, and have a
  * number for the messages of their damage. */
 #define SKILL_HARROW                177
 #define SKILL_HALLOW                178
 #define SKILL_FINAL_REST            179
+#define SKILL_VERDICT               180
+/* An aasimar's daylight, for the same reason. */
+#define SKILL_DAYLIGHT              181
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -399,6 +402,7 @@ int	cast_spell(struct char_data *ch, struct char_data *tch,
   struct obj_data *tobj, int spellnum);
 int	ability_level(struct char_data *ch, int num);
 bool	may_hinder(struct char_data *ch, struct char_data *victim);
+void	provoke(struct char_data *ch, struct char_data *victim);
 bool	cast_known_spell(struct char_data *ch, struct char_data *tch,
   struct obj_data *tobj, int spellnum);
 

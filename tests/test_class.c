@@ -265,6 +265,51 @@ void test_hybrids_have_their_own_item_flags(void)
     TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
     GET_CLASS(&ch) = CLASS_PALADIN;
     TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+
+    /* What keeps a parent out keeps the hybrid out too. */
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_WARRIOR);
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_REAVER;
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_THEURGE;
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_MAGIC_USER);
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+}
+
+/* The nightblade and the inquisitor use what a thief can, apart from shields. Their
+ * flags are on both sides of the first 32. */
+void test_hunters_use_a_thiefs_items(void)
+{
+    static const int classes[] = { CLASS_NIGHTBLADE, CLASS_INQUISITOR };
+    static const int flags[] = { ITEM_ANTI_NIGHTBLADE, ITEM_ANTI_INQUISITOR };
+    struct char_data ch;
+    struct player_special_data player;
+    struct obj_data obj;
+    int i;
+
+    memset(&ch, 0, sizeof(ch));
+    memset(&player, 0, sizeof(player));
+    ch.player_specials = &player;
+    TEST_ASSERT_EQUAL_INT(CLASS_NIGHTBLADE, parse_class('n'));
+    TEST_ASSERT_EQUAL_INT(CLASS_INQUISITOR, parse_class('i'));
+    for (i = 0; i < 2; i++) {
+        memset(&obj, 0, sizeof(obj));
+        GET_CLASS(&ch) = classes[i];
+        TEST_ASSERT_TRUE(is_remort_class(classes[i]));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_WARRIOR);
+        TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), flags[1 - i]);
+        TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_THIEF);
+        TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+        memset(&obj, 0, sizeof(obj));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), flags[i]);
+        TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+        memset(&obj, 0, sizeof(obj));
+        SET_BIT_AR(GET_OBJ_WEAR(&obj), ITEM_WEAR_SHIELD);
+        TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    }
 }
 
 /* =========================================================
@@ -317,5 +362,6 @@ int main(void)
 
     RUN_TEST(test_parse_class_hybrids);
     RUN_TEST(test_hybrids_have_their_own_item_flags);
+    RUN_TEST(test_hunters_use_a_thiefs_items);
     return UNITY_END();
 }

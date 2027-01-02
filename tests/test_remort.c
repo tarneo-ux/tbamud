@@ -182,13 +182,38 @@ static void test_a_path_keeps_to_its_own_races_and_classes(void)
   say("yield");
   say("unbound");
   TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
-  say("2");
+  say("3");
+  TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
+  say("aasimar");
   TEST_ASSERT_EQUAL_INT(STEP_RACE, desc.remort->step);
   say("vampire");
   say("gravewarden");
   TEST_ASSERT_EQUAL_INT(STEP_CLASS, desc.remort->step);
+  say("inquisitor");
+  TEST_ASSERT_EQUAL_INT(STEP_CLASS, desc.remort->step);
   say("reaver");
   TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+}
+
+static void test_the_hunters_want_dexterity_first(void)
+{
+  say("begin");
+  say("yield");
+  say("revenant");
+  say("nightblade");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(RACE_REVENANT, desc.remort->race);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_DEX)]);
+  TEST_ASSERT_EQUAL_INT(12, desc.remort->scores[score_index(APPLY_INT)]);
+  say("cancel");
+  say("begin");
+  say("ascend");
+  say("aasimar");
+  say("inquisitor");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_DEX)]);
+  TEST_ASSERT_EQUAL_INT(12, desc.remort->scores[score_index(APPLY_WIS)]);
+  say("cancel");
 }
 
 static void become_gravewarden(void)
@@ -326,6 +351,7 @@ int main(void)
   RUN_TEST(test_remort_needs_the_last_level_and_the_place);
   RUN_TEST(test_cancelling_changes_nothing);
   RUN_TEST(test_a_path_keeps_to_its_own_races_and_classes);
+  RUN_TEST(test_the_hunters_want_dexterity_first);
   RUN_TEST(test_remort_starts_over);
   RUN_TEST(test_memories_come_back_at_their_level);
   RUN_TEST(test_a_second_remort_keeps_or_swaps);

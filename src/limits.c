@@ -100,7 +100,7 @@ int mana_gain(struct char_data *ch)
     if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
       gain *= 2;
     else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch) ||
-        IS_REAVER(ch) || IS_GRAVEWARDEN(ch))
+        IS_REAVER(ch) || IS_GRAVEWARDEN(ch) || IS_NIGHTBLADE(ch) || IS_INQUISITOR(ch))
       gain += gain / 2;
 
     gain += GET_MAX_MANA(ch) * PERCENT_GAIN / 100;

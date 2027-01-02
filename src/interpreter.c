@@ -30,6 +30,7 @@
 #include "race.h"
 #include "hybrid.h"
 #include "darklight.h"
+#include "hunter.h"
 #include "remort.h"
 #include "graph.h"
 #include "hedit.h"
@@ -120,6 +121,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "cast"     , "c"       , POS_SITTING , do_cast     , 1, 0 },
   { "cedit"    , "cedit"   , POS_DEAD    , do_oasis_cedit, LVL_IMPL, 0 },
+  { "censure"  , "cen"     , POS_FIGHTING, do_censure  , 1, 0 },
   { "changelog", "cha"     , POS_DEAD    , do_changelog, LVL_IMPL, 0 },
   { "check"    , "ch"      , POS_STANDING, do_not_here , 1, 0 },
   { "circle"   , "ci"      , POS_FIGHTING, do_circle   , 1, 0 },
@@ -134,6 +136,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "credits"  , "cred"    , POS_DEAD    , do_gen_ps   , 0, SCMD_CREDITS },
 
   { "date"     , "da"      , POS_DEAD    , do_date     , LVL_IMMORT, SCMD_DATE },
+  { "daylight" , "dayl"    , POS_FIGHTING, do_daylight , 1, 0 },
   { "dc"       , "dc"      , POS_DEAD    , do_dc       , LVL_GOD, 0 },
   { "deposit"  , "depo"    , POS_STANDING, do_not_here , 1, 0 },
   { "detach"   , "detach"  , POS_DEAD    , do_detach   , LVL_BUILDER, 0 },
@@ -148,6 +151,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "eat"      , "ea"      , POS_RESTING , do_eat      , 0, SCMD_EAT },
   { "echo"     , "ec"      , POS_SLEEPING, do_echo     , LVL_IMMORT, SCMD_ECHO },
+  { "eclipse"  , "ecl"     , POS_FIGHTING, do_eclipse  , 1, 0 },
   { "emote"    , "em"      , POS_RESTING , do_echo     , 0, SCMD_EMOTE },
   { ":"        , ":"       , POS_RESTING, do_echo      , 1, SCMD_EMOTE },
   { "enter"    , "ent"     , POS_STANDING, do_enter    , 0, 0 },
@@ -226,6 +230,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "motd"     , "motd"    , POS_DEAD    , do_gen_ps   , 0, SCMD_MOTD },
   { "mail"     , "mail"    , POS_STANDING, do_not_here , 1, 0 },
   { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
+  { "mark"     , "mar"     , POS_FIGHTING, do_mark     , 1, 0 },
   { "medit"    , "med"     , POS_DEAD    , do_oasis_medit, LVL_BUILDER, 0 },
   { "meditate" , "medita"  , POS_RESTING , do_meditate , 1, 0 },
   { "mlist"    , "mlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_MLIST },
@@ -295,6 +300,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "redit"    , "redit"   , POS_DEAD    , do_oasis_redit, LVL_BUILDER, 0 },
   { "rlist"    , "rlist"   , POS_DEAD    , do_oasis_list, LVL_BUILDER, SCMD_OASIS_RLIST },
   { "rcopy"    , "rcopy"   , POS_DEAD    , do_oasis_copy, LVL_GOD, CON_REDIT },
+  { "reveal"   , "rev"     , POS_FIGHTING, do_reveal   , 1, 0 },
   { "roomflags", "roomflags", POS_DEAD   , do_gen_tog  , LVL_IMMORT, SCMD_SHOWVNUMS },
 
   { "sacrifice", "sac"     , POS_RESTING , do_sac      , 0, 0 },
@@ -314,10 +320,12 @@ cpp_extern const struct command_info cmd_info[] = {
   { "sedit"    , "sedit"   , POS_DEAD    , do_oasis_sedit, LVL_BUILDER, 0 },
   { "send"     , "send"    , POS_SLEEPING, do_send     , LVL_GOD, 0 },
   { "set"      , "set"     , POS_DEAD    , do_set      , LVL_IMMORT, 0 },
+  { "shadowstep", "shad"   , POS_FIGHTING, do_shadowstep, 1, 0 },
   { "sharpen"  , "sha"     , POS_RESTING , do_sharpen  , 1, 0 },
   { "shatter"  , "shat"   , POS_FIGHTING, do_shatter  , 1, 0 },
   { "shout"    , "sho"     , POS_RESTING , do_gen_comm , 0, SCMD_SHOUT },
   { "show"     , "show"    , POS_DEAD    , do_show     , LVL_IMMORT, 0 },
+  { "shroud"   , "shr"     , POS_FIGHTING, do_shroud   , 1, 0 },
   { "shutdow"  , "shutdow" , POS_DEAD    , do_shutdown , LVL_IMPL, 0 },
   { "shutdown" , "shutdown", POS_DEAD    , do_shutdown , LVL_IMPL, SCMD_SHUTDOWN },
   { "sip"      , "sip"     , POS_RESTING , do_drink    , 0, SCMD_SIP },
@@ -373,6 +381,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "vnum"     , "vnum"    , POS_DEAD    , do_vnum     , LVL_IMMORT, 0 },
   { "vstat"    , "vstat"   , POS_DEAD    , do_vstat    , LVL_IMMORT, 0 },
   { "vdelete"  , "vdelete" , POS_DEAD    , do_vdelete  , LVL_BUILDER, 0 },
+  { "verdict"  , "verd"    , POS_FIGHTING, do_verdict  , 1, 0 },
 
   { "wake"     , "wake"    , POS_SLEEPING, do_wake     , 0, 0 },
   { "wear"     , "wea"     , POS_RESTING , do_wear     , 0, 0 },

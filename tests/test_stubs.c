@@ -413,6 +413,13 @@ STUB_ACMD(do_gsay)
 STUB_ACMD(do_hallow)
 STUB_ACMD(do_happyhour)
 STUB_ACMD(do_harrow)
+STUB_ACMD(do_shadowstep)
+STUB_ACMD(do_shroud)
+STUB_ACMD(do_eclipse)
+STUB_ACMD(do_mark)
+STUB_ACMD(do_reveal)
+STUB_ACMD(do_censure)
+STUB_ACMD(do_verdict)
 STUB_ACMD(do_hcontrol)
 STUB_ACMD(do_help)
 STUB_ACMD(do_helpcheck)
@@ -548,6 +555,7 @@ STUB_ACMD(do_weather)
 STUB_ACMD(do_where)
 STUB_ACMD(do_whirlwind)
 STUB_ACMD(do_breath)
+STUB_ACMD(do_daylight)
 STUB_ACMD(do_who)
 STUB_ACMD(do_whois)
 STUB_ACMD(do_wield)
@@ -804,11 +812,13 @@ __attribute__((weak)) void announce_race_spells(struct char_data *ch, int level)
 __attribute__((weak)) bool race_resists(const struct char_data *ch, int damage_type)
 { (void)ch; (void)damage_type; return FALSE; }
 __attribute__((weak)) bool race_resists_sleep(const struct char_data *ch) { (void)ch; return FALSE; }
-__attribute__((weak)) bool race_last_stand(struct char_data *ch, int dam)
-{ (void)ch; (void)dam; return FALSE; }
+__attribute__((weak)) int race_last_stand(struct char_data *ch, int dam)
+{ (void)ch; (void)dam; return 0; }
+__attribute__((weak)) bool race_has_daylight(const struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) int race_healing(const struct char_data *ch, int healing) { (void)ch; return healing; }
 
 /* dg_scripts.c */
-__attribute__((weak)) long char_script_id(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) long char_script_id(struct char_data *ch) { return ch->script_id; }
 __attribute__((weak)) int race_breath(const struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int breath_dice(int level) { (void)level; return 0; }
 __attribute__((weak)) int breath_wait(const struct char_data *ch) { (void)ch; return 0; }
@@ -855,6 +865,10 @@ __attribute__((weak)) int warding_percent(int level) { (void)level; return 100; 
 __attribute__((weak)) void answer_with_runes(struct char_data *victim, struct char_data *attacker)
 { (void)victim; (void)attacker; }
 __attribute__((weak)) bool in_haven(struct char_data *ch) { (void)ch; return FALSE; }
+/* hunter.c */
+__attribute__((weak)) bool censure_stops(struct char_data *ch) { (void)ch; return FALSE; }
+__attribute__((weak)) bool is_marked(struct char_data *vict) { (void)vict; return FALSE; }
+
 __attribute__((weak)) bool last_rune_holds(struct char_data *ch, int dam) { (void)ch; (void)dam; return FALSE; }
 __attribute__((weak)) int aura_save_bonus(struct char_data *ch) { (void)ch; return 0; }
 __attribute__((weak)) int aegis_share(struct char_data *victim, int dam) { (void)victim; return dam; }

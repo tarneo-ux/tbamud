@@ -41,6 +41,8 @@ const char *class_abbrevs[] = {
   "Tg",
   "Re",
   "Gw",
+  "Nb",
+  "In",
   "\n"
 };
 
@@ -55,6 +57,8 @@ const char *pc_class_types[] = {
   "Theurge",
   "Reaver",
   "Gravewarden",
+  "Nightblade",
+  "Inquisitor",
   "\n"
 };
 
@@ -90,6 +94,8 @@ int parse_class(char arg)
   case 'h': return CLASS_THEURGE;
   case 'e': return CLASS_REAVER;
   case 'g': return CLASS_GRAVEWARDEN;
+  case 'n': return CLASS_NIGHTBLADE;
+  case 'i': return CLASS_INQUISITOR;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -97,7 +103,7 @@ int parse_class(char arg)
 /* Whether a class is only for those who remort. */
 bool is_remort_class(int chclass)
 {
-  return chclass == CLASS_REAVER || chclass == CLASS_GRAVEWARDEN;
+  return chclass >= CLASS_REAVER && chclass < NUM_CLASSES;
 }
 
 /* bitvectors (i.e., powers of two) for each class, mainly for use in do_who
@@ -160,11 +166,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA */
-  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80	},	/* learned level */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA	NIG	INQ */
+  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80,	85,	85	},	/* learned level */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -188,6 +194,8 @@ struct guild_info_type guild_info[] = {
  { CLASS_THEURGE,       3070,    UP   },
  { CLASS_REAVER,        3075,    WEST   },
  { CLASS_GRAVEWARDEN,   3075,    EAST   },
+ { CLASS_NIGHTBLADE,    3075,    NORTH   },
+ { CLASS_INQUISITOR,    3075,    SOUTH   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -220,6 +228,8 @@ int base_save_bonus(int class_num, int type, int level)
     break;
   case CLASS_THIEF:
   case CLASS_SPELLBLADE:
+  case CLASS_NIGHTBLADE:
+  case CLASS_INQUISITOR:
     good = (type == SAVING_REFLEX);
     break;
   case CLASS_CLERIC:
@@ -255,6 +265,8 @@ int base_attack_bonus(int class_num, int level)
   case CLASS_WARRIOR:
   case CLASS_REAVER:
   case CLASS_GRAVEWARDEN:
+  case CLASS_NIGHTBLADE:
+  case CLASS_INQUISITOR:
     return 1 + level * 2 / 3;
   case CLASS_CLERIC:
   case CLASS_THIEF:
@@ -380,6 +392,22 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.intel = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_NIGHTBLADE:
+    ch->real_abils.dex = table[0];
+    ch->real_abils.str = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.intel = table[3];
+    ch->real_abils.wis = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_INQUISITOR:
+    ch->real_abils.dex = table[0];
+    ch->real_abils.str = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.wis = table[3];
+    ch->real_abils.intel = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   }
   /* New scores hold no points from levels, so those can be spent again. */
   if (!IS_NPC(ch))
@@ -476,7 +504,8 @@ void advance_level(struct char_data *ch)
 
   /* The score that a caster's magic comes from adds mana at the rate that
    * Constitution adds hit points. */
-  mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) ? APPLY_WIS : APPLY_INT);
+  mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) ||
+    IS_INQUISITOR(ch) ? APPLY_WIS : APPLY_INT);
   if (IS_THEURGE(ch))
     mana_score = (mana_score + base_score(ch, APPLY_WIS)) / 2;
 
@@ -543,6 +572,14 @@ void advance_level(struct char_data *ch)
     add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
     add_move = rand_number(1, 3);
     break;
+
+  case CLASS_NIGHTBLADE:
+  case CLASS_INQUISITOR:
+    add_hp += rand_number(7, 12);
+    add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
+    add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp) / 2;
+    add_move = rand_number(1, 3);
+    break;
   }
 
   ch->points.max_hit += MAX(1, add_hp);
@@ -593,12 +630,12 @@ int backstab_mult(int level)
 /* A hybrid class can use what a class it comes from can, so that no item needs a
  * flag for it, unless the flag of the hybrid itself says otherwise. A spellblade
  * swings a warrior's weapons in a thief's armor. The remort classes use what a
- * warrior can, but fight without a shield. */
+ * warrior can, or a thief in the case of the hunters, but fight without a shield. */
 static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
 {
   static const int own_flags[NUM_CLASSES] = { 0, 0, 0, 0,
     ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE,
-    ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN };
+    ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN, ITEM_ANTI_NIGHTBLADE, ITEM_ANTI_INQUISITOR };
 
   if (OBJ_FLAGGED(obj, own_flags[GET_CLASS(ch)]))
     return TRUE;
@@ -610,13 +647,17 @@ static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
       OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) && OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR))
     return FALSE;
 
+  /* A bool has no room for a flag itself, so this asks whether it is not 0. */
   switch (GET_CLASS(ch)) {
   case CLASS_SPELLBLADE:
-    return OBJ_FLAGGED(obj, GET_OBJ_TYPE(obj) == ITEM_WEAPON ? ITEM_ANTI_WARRIOR : ITEM_ANTI_THIEF);
+    return OBJ_FLAGGED(obj, GET_OBJ_TYPE(obj) == ITEM_WEAPON ? ITEM_ANTI_WARRIOR : ITEM_ANTI_THIEF) != 0;
   case CLASS_THEURGE:
-    return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER);
+    return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) != 0;
+  case CLASS_NIGHTBLADE:
+  case CLASS_INQUISITOR:
+    return OBJ_FLAGGED(obj, ITEM_ANTI_THIEF) != 0;
   default:
-    return OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR);
+    return OBJ_FLAGGED(obj, ITEM_ANTI_WARRIOR) != 0;
   }
 }
 
@@ -923,6 +964,34 @@ void init_spell_levels(void)
   spell_level(SKILL_TURN_UNDEAD, CLASS_GRAVEWARDEN, 30);
   spell_level(SKILL_SECOND_WIND, CLASS_GRAVEWARDEN, 35);
   spell_level(SKILL_COUNTER_ATTACK, CLASS_GRAVEWARDEN, 38);
+
+  /* NIGHTBLADE: the same. */
+  spell_level(SKILL_SNEAK, CLASS_NIGHTBLADE, 1);
+  spell_level(SKILL_HIDE, CLASS_NIGHTBLADE, 2);
+  spell_level(SKILL_BACKSTAB, CLASS_NIGHTBLADE, 3);
+  spell_level(SKILL_CIRCLE, CLASS_NIGHTBLADE, 7);
+  spell_level(SKILL_DODGE, CLASS_NIGHTBLADE, 8);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_NIGHTBLADE, 9);
+  spell_level(SKILL_PIERCING, CLASS_NIGHTBLADE, 12);
+  spell_level(SKILL_EVADE, CLASS_NIGHTBLADE, 16);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_NIGHTBLADE, 20);
+  spell_level(SKILL_CRIPPLING_STRIKE, CLASS_NIGHTBLADE, 30);
+  spell_level(SKILL_VANISH, CLASS_NIGHTBLADE, 35);
+
+  /* INQUISITOR: the same. */
+  spell_level(SKILL_SNEAK, CLASS_INQUISITOR, 2);
+  spell_level(SKILL_TRACK, CLASS_INQUISITOR, 4);
+  spell_level(SKILL_PIERCING, CLASS_INQUISITOR, 6);
+  spell_level(SKILL_BLUDGEONING, CLASS_INQUISITOR, 6);
+  spell_level(SKILL_SCOUT, CLASS_INQUISITOR, 7);
+  spell_level(SKILL_DODGE, CLASS_INQUISITOR, 8);
+  spell_level(SKILL_SECOND_ATTACK, CLASS_INQUISITOR, 9);
+  spell_level(SKILL_MEDITATION, CLASS_INQUISITOR, 12);
+  spell_level(SPELL_BLESS, CLASS_INQUISITOR, 14);
+  spell_level(SKILL_EVADE, CLASS_INQUISITOR, 16);
+  spell_level(SPELL_SMITE, CLASS_INQUISITOR, 18);
+  spell_level(SKILL_THIRD_ATTACK, CLASS_INQUISITOR, 20);
+  spell_level(SKILL_COUNTER_ATTACK, CLASS_INQUISITOR, 36);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -1087,6 +1156,18 @@ static const char *hybrid_title(int chclass, int level)
       "the Warden of Stones", "the Vigilant",
       "the Layer of Ghosts", "the Quiet Bell",
       "the Hallowed", "the Last Watch" },
+    { /* Nightblade */
+      "the Unlit", "the Step Behind",
+      "the Blade in the Dark", "the Shrouded",
+      "the Borrowed Shadow", "the Edge of Night",
+      "the Quiet Knife", "the Unseen Hand",
+      "the Devourer of Stars", "the Eclipse" },
+    { /* Inquisitor */
+      "the Questioner", "the Finder of Tracks",
+      "the Seeker", "the Opener of Eyes",
+      "the Silencer", "the Lantern Bearer",
+      "the Bringer of Verdicts", "the Unswerving",
+      "the Relentless", "the Last Judge" },
   };
 
   if (level >= LVL_IMMORT)

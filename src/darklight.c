@@ -28,11 +28,10 @@
 #include "race.h"
 #include "hybrid.h"
 #include "darklight.h"
+#include "hunter.h"
 
 /* What a kill gives someone who yielded, in percent of their most. */
 #define FEED_PERCENT          20
-/* Nothing this many levels below someone is worth a feed or last rites. */
-#define WORTHLESS_KILL_LEVELS 6
 
 /* What someone who ascended deals more, and takes less, below half health. */
 #define DEFIANCE_PERCENT      20
@@ -94,7 +93,7 @@ int darklight_damage(struct char_data *ch, struct char_data *victim, int dam)
 }
 
 /* Give ch back a percentage of their most health, and say so. */
-static void restore_health(struct char_data *ch, int percent, const char *text)
+void restore_health(struct char_data *ch, int percent, const char *text)
 {
   int healed = MIN(MAX(1, GET_MAX_HIT(ch) * percent / 100), GET_MAX_HIT(ch) - GET_HIT(ch));
 
@@ -177,7 +176,7 @@ ACMD(do_bloodprice)
 
 /* The one ch names, or fights, for an attack that can start a fight. Tells ch if
  * there is nobody, or if it can't be them. */
-static struct char_data *pick_victim(struct char_data *ch, char *argument, const char *what)
+struct char_data *pick_victim(struct char_data *ch, char *argument, const char *what)
 {
   char arg[MAX_INPUT_LENGTH];
   struct char_data *vict;
@@ -204,7 +203,7 @@ static struct char_data *pick_victim(struct char_data *ch, char *argument, const
 }
 
 /* Tells ch if the room allows no fighting. */
-static bool room_is_peaceful(struct char_data *ch)
+bool room_is_peaceful(struct char_data *ch)
 {
   if (!ROOM_FLAGGED(IN_ROOM(ch), ROOM_PEACEFUL))
     return FALSE;
@@ -419,7 +418,10 @@ void darklight_kill(struct char_data *killer, struct char_data *victim)
   struct char_data *tch, *warden;
   int percent;
 
-  if (!IS_NPC(victim) || is_player_pet_kill(victim) || DEAD(killer))
+  if (!IS_NPC(victim) || is_player_pet_kill(victim))
+    return;
+  mark_dies(victim);
+  if (DEAD(killer))
     return;
 
   if (IS_YIELDED(killer) && GET_LEVEL(victim) > GET_LEVEL(killer) - WORTHLESS_KILL_LEVELS) {
@@ -458,6 +460,7 @@ void end_darklight_rounds(struct char_data *ch)
     send_to_char(ch, "Your vigil ends.\r\n");
   if (s->hallow_rounds && --s->hallow_rounds == 0)
     send_to_char(ch, "The light in the ground you hallowed fades.\r\n");
+  end_hunter_rounds(ch);
 }
 
 /* End whatever of this still goes on, for someone who dies or remorts. */
@@ -466,6 +469,7 @@ void end_darklight(struct char_data *ch)
   struct char_special_data *s = &ch->char_specials;
 
   s->harrow_wait = s->blood_price = s->glut_rounds = s->vigil_rounds = s->hallow_rounds = 0;
+  end_hunter(ch);
 }
 
 /* The lines that SCORE adds. */
@@ -487,4 +491,5 @@ void show_darklight_score(struct char_data *ch)
       holds_ground(ch) ? "" : ", but not here");
   if (s->vigil_rounds)
     score_line(ch, "Vigil", "%d more round%s", s->vigil_rounds, s->vigil_rounds == 1 ? "" : "s");
+  show_hunter_score(ch);
 }

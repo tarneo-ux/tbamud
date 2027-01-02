@@ -1417,6 +1417,8 @@ ACMD(do_score)
   score_items(ch);
   if (race_breath(ch))
     score_ready(ch, "Breath weapon", breath_wait(ch));
+  if (race_has_daylight(ch))
+    score_ready(ch, "Daylight", breath_wait(ch));
   if (GET_SKILL(ch, SKILL_SECOND_WIND))
     score_ready(ch, "Second wind", second_wind_wait(ch));
   if (GET_SKILL(ch, SKILL_VANISH))

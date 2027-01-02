@@ -25,6 +25,7 @@
 #include "spec_procs.h"
 #include "class.h"
 #include "race.h"
+#include "hunter.h"
 #include "fight.h"
 #include "mail.h"  /* for has_mail() */
 #include "shop.h"
@@ -136,6 +137,10 @@ ACMD(do_hide)
 
   if (AFF_FLAGGED(ch, AFF_OUTLINED)) {
     send_to_char(ch, "You can't hide while pale light outlines you.\r\n");
+    return;
+  }
+  if (is_marked(ch)) {
+    send_to_char(ch, "You can't hide with that mark on you.\r\n");
     return;
   }
 

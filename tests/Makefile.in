@@ -238,6 +238,7 @@ test_quest: $(UNITY_SRC) $(STUBS_SRC) $(UTILS_SRC) \
             $(SRCDIR)/magic.c $(SRCDIR)/spell_parser.c $(SRCDIR)/dg_misc.c \
             $(SRCDIR)/act.movement.c $(SRCDIR)/act.offensive.c \
             $(SRCDIR)/interpreter.c $(SRCDIR)/dg_mobcmd.c $(SRCDIR)/hybrid.c $(SRCDIR)/darklight.c \
+            $(SRCDIR)/hunter.c \
             $(SRCDIR)/remort.c test_quest.c
 	$(COMPILE) -ffunction-sections -fdata-sections $(TRIGGER_GC_LDFLAGS) -o $@ $^ $(LIBS)
 

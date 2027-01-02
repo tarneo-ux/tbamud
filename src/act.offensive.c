@@ -22,6 +22,7 @@
 #include "mud_event.h"
 #include "quest.h"
 #include "race.h"
+#include "hunter.h"
 #include "constants.h"
 #include "shop.h"
 
@@ -129,7 +130,7 @@ ACMD(do_kill)
 }
 
 /* Whether ch wields something that can stab a back. */
-static bool wields_backstabber(struct char_data *ch)
+bool wields_backstabber(struct char_data *ch)
 {
   struct obj_data *weapon = GET_EQ(ch, WEAR_WIELD);
 
@@ -527,6 +528,53 @@ static void breathe_on(struct char_data *ch, struct char_data *vict, int breath)
       dam, damage_types[spell_damage_type(breath)]);
 
   damage(ch, vict, dam, breath);
+}
+
+/* An aasimar's daylight: holy light that burns whatever a fireball would hit, and the
+ * undead half as much again. */
+ACMD(do_daylight)
+{
+  struct char_data *tch, *next_tch;
+  room_rnum room = IN_ROOM(ch);
+  int wait, dam;
+
+  if (!race_has_daylight(ch)) {
+    send_to_char(ch, "You have no light of your own to give.\r\n");
+    return;
+  }
+  if (ROOM_FLAGGED(room, ROOM_PEACEFUL)) {
+    send_to_char(ch, "This room just has such a peaceful, easy feeling...\r\n");
+    return;
+  }
+  if ((wait = breath_wait(ch)) > 0) {
+    send_to_char(ch, "Your daylight will be ready in %d second%s.\r\n", wait, wait == 1 ? "" : "s");
+    return;
+  }
+  for (tch = world[room].people; tch; tch = tch->next_in_room)
+    if (!spared_by_area_attack(ch, tch, SKILL_DAYLIGHT))
+      break;
+  if (!tch) {
+    send_to_char(ch, "There is nobody here to burn.\r\n");
+    return;
+  }
+
+  GET_LAST_BREATH(ch) = time(0);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+  send_to_char(ch, "You stop holding back the light in you, and it is day!\r\n");
+  act("Light breaks out of $n, as bright as day!", FALSE, ch, 0, 0, TO_ROOM);
+
+  begin_rescue_action();
+  for (tch = world[room].people; tch; tch = next_tch) {
+    /* A script set off by the last victim can move or kill anyone here. */
+    if (DEAD(ch) || IN_ROOM(ch) != room || IN_ROOM(tch) != room)
+      break;
+    next_tch = tch->next_in_room;
+    if (DEAD(tch) || spared_by_area_attack(ch, tch, SKILL_DAYLIGHT))
+      continue;
+    dam = dice(breath_dice(GET_LEVEL(ch)), 6);
+    damage(ch, tch, IS_UNDEAD(tch) ? dam * 3 / 2 : dam, SKILL_DAYLIGHT);
+  }
+  end_rescue_action();
 }
 
 /* A dragonborn's breath weapon. Blue breathes a bolt at one enemy, and the
@@ -1237,6 +1285,10 @@ ACMD(do_vanish)
   }
   if (AFF_FLAGGED(ch, AFF_OUTLINED)) {
     send_to_char(ch, "You can't vanish while pale light outlines you.\r\n");
+    return;
+  }
+  if (is_marked(ch)) {
+    send_to_char(ch, "You can't vanish with that mark on you.\r\n");
     return;
   }
   if ((wait = vanish_wait(ch)) > 0) {

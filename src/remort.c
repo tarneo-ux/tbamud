@@ -56,14 +56,14 @@ static const struct {
     "  - The undead never attack you first.\r\n"
     "  - In exchange, you recover half as fast by resting, and bandages do nothing\r\n"
     "    for you.\r\n",
-    { RACE_VAMPIRE, RACE_NONE }, { CLASS_REAVER, CLASS_UNDEFINED } },
+    { RACE_VAMPIRE, RACE_REVENANT, RACE_NONE }, { CLASS_REAVER, CLASS_NIGHTBLADE, CLASS_UNDEFINED } },
   { "Ascended", "ascend",
     "You have fought it for so long that there is nothing left in you for it to\r\n"
     "hold.  Walk through it, and come out on the other side.\r\n"
     "  - Below half of your hit points, you deal 20% more damage and take 20% less.\r\n"
     "  - You see the undead coming, even if they are hidden.\r\n"
     "  - In exchange, every undead up to 5 levels above you attacks you on sight.\r\n",
-    { RACE_UNBOUND, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_UNDEFINED } }
+    { RACE_UNBOUND, RACE_AASIMAR, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_INQUISITOR, CLASS_UNDEFINED } }
 };
 
 const char *path_name(int path)
@@ -81,6 +81,12 @@ static const char *class_text(int chclass)
   case CLASS_GRAVEWARDEN:
     return "a warrior who makes the ground holy and holds it.  Gets divine mana\r\n"
       "     from Wisdom.  Wears and wields what a warrior can, but no shields.";
+  case CLASS_NIGHTBLADE:
+    return "a thief who steps from shadow to shadow, and stabs from each.  Gets arcane\r\n"
+      "     mana from Intelligence.  Wears and wields what a thief can, but no shields.";
+  case CLASS_INQUISITOR:
+    return "a thief who marks one enemy at a time, and lets nothing save it.  Gets\r\n"
+      "     divine mana from Wisdom.  Wears and wields what a thief can, but no shields.";
   }
   return "";
 }
@@ -109,8 +115,17 @@ static void suggest_scores(struct remort_choice *choice)
 {
   static const int reaver[6] = { APPLY_STR, APPLY_CON, APPLY_INT, APPLY_DEX, APPLY_WIS, APPLY_CHA };
   static const int gravewarden[6] = { APPLY_STR, APPLY_CON, APPLY_WIS, APPLY_DEX, APPLY_INT, APPLY_CHA };
-  const int *wanted = choice->chclass == CLASS_GRAVEWARDEN ? gravewarden : reaver;
+  static const int nightblade[6] = { APPLY_DEX, APPLY_STR, APPLY_CON, APPLY_INT, APPLY_WIS, APPLY_CHA };
+  static const int inquisitor[6] = { APPLY_DEX, APPLY_STR, APPLY_CON, APPLY_WIS, APPLY_INT, APPLY_CHA };
+  const int *wanted = reaver;
   int i;
+
+  if (choice->chclass == CLASS_GRAVEWARDEN)
+    wanted = gravewarden;
+  else if (choice->chclass == CLASS_NIGHTBLADE)
+    wanted = nightblade;
+  else if (choice->chclass == CLASS_INQUISITOR)
+    wanted = inquisitor;
 
   for (i = 0; i < 6; i++)
     choice->scores[score_index(wanted[i])] = score_values[i];
@@ -651,8 +666,8 @@ void remort_parse(struct descriptor_data *d, char *arg)
     }
     choice->chclass = i;
     suggest_scores(choice);
-    write_to_output(d, "\r\nThese are your ability scores, arranged as a %s would want them.\r\n",
-      pc_class_types[i]);
+    write_to_output(d, "\r\nThese are your ability scores, arranged as %s %s would want them.\r\n",
+      AN(pc_class_types[i]), pc_class_types[i]);
     ask_scores(d);
     return;
 

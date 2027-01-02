@@ -22,6 +22,7 @@
 #include "constants.h"
 #include "fight.h"
 #include "hybrid.h"
+#include "hunter.h"
 
 
 /* copied from spell_parser.c: */
@@ -63,6 +64,9 @@ void do_dg_cast(void *go, struct script_data *sc, trig_data *trig, int type, cha
       script_log("dg_do_cast: unknown trigger type!");
       return;
   }
+
+  if (caster && censure_stops(caster))
+    return;
 
   strcpy(orig_cmd, cmd);
   /* get: blank, spell name, target name */
