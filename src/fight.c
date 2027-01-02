@@ -25,6 +25,7 @@
 #include "race.h"
 #include "hybrid.h"
 #include "darklight.h"
+#include "hunter.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -71,6 +72,7 @@ static int defense_used = 0;
 /* A dodge that only halves a blow. SKILL_DODGE itself is one that avoids it. */
 #define PARTIAL_DODGE (MAX_SKILLS + 1)
 #define MIRROR_IMAGE_STRUCK (MAX_SKILLS + 2)
+#define SHROUDED (MAX_SKILLS + 3)
 
 /* The hit points at which update_pos() finds someone dead. */
 #define KILLED_AT (-11)
@@ -762,6 +764,11 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
     act("You parry, and turn aside half of $n's blow!", FALSE, ch, 0, victim, TO_VICT);
     act("$N parries, and turns aside half of $n's blow!", FALSE, ch, 0, victim, TO_NOTVICT);
     break;
+  case SHROUDED:
+    act("You strike at a shadow, and $N is not in it!", FALSE, ch, 0, victim, TO_CHAR);
+    act("$n strikes at a shadow, and you are not in it!", FALSE, ch, 0, victim, TO_VICT);
+    act("$n strikes at a shadow, and $N is not in it!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
   case MIRROR_IMAGE_STRUCK:
     act("You strike a mirror image of $N, which bursts!", FALSE, ch, 0, victim, TO_CHAR);
     act("$n strikes one of your mirror images, which bursts!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
@@ -837,7 +844,7 @@ static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktyp
 {
   bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD &&
     attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER && attacktype != SKILL_HARROW &&
-    attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST;
+    attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST && attacktype != SKILL_DAYLIGHT;
 
   if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
@@ -855,9 +862,10 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   struct char_data *looter;
   struct obj_data *corpse_obj;
   struct kill_witnesses *witnesses = NULL;
-  bool last_stand, last_rune, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
+  bool last_rune, attacker_was_pet, victim_was_pet, lethal_hit, critical = landing_critical;
   int defense = defense_used;
   int damage_type = attack_damage_type(ch, attacktype);
+  int last_stand; /* The hit points that someone holds on with, or 0. */
   int wound, shield; /* What gets through a shield, and what the shield had. */
   /* Who to thank or blame: ch, unless poison is doing the damage. */
   struct char_data *killer = poisoner ? poisoner : ch;
@@ -954,8 +962,8 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
 
   /* Spells and skills stop at 100, or higher for a spell with power from items.
    * Weapon hits do not, so that the limit never cuts a critical hit short, and
-   * neither does an execution. */
-  if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE)
+   * neither does an execution or a verdict. */
+  if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE && attacktype != SKILL_VERDICT)
     dam = MIN(dam, 100 + spell_power(ch, attacktype));
   dam = MAX(dam, 0);
   if (ch != victim) {
@@ -972,7 +980,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   last_stand = race_last_stand(victim, wound);
   last_rune = !last_stand && last_rune_holds(victim, wound);
   if (last_stand || last_rune)
-    GET_HIT(victim) = 1;
+    GET_HIT(victim) = MAX(1, last_stand);
   else
     GET_HIT(victim) -= wound;
   update_pos(victim);
@@ -989,7 +997,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (killer != victim)
     gain_exp(killer, GET_LEVEL(victim) * wound);
 
-  if (ch != victim && (IS_WEAPON(attacktype) || attacktype == SKILL_EXECUTE))
+  if (ch != victim && (IS_WEAPON(attacktype) || attacktype == SKILL_EXECUTE || attacktype == SKILL_VERDICT))
     draw_blood(ch, wound);
 
   if (critical && dam > 0) {
@@ -1032,7 +1040,11 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     }
   }
 
-  if (last_stand && !DEAD(victim)) {
+  if (last_stand > 1 && !DEAD(victim)) {
+    send_to_char(victim, "%sYou die.  Then you remember that you have done that before, and get on with it.%s\r\n",
+      CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
+    act("$n falls dead, and does not stop fighting!", TRUE, victim, 0, 0, TO_ROOM);
+  } else if (last_stand && !DEAD(victim)) {
     send_to_char(victim, "%sThat should have felled you, but you refuse to go down!%s\r\n",
       CCYEL(victim, C_SPR), CCNRM(victim, C_SPR));
     act("$n should have fallen, but refuses to go down!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1413,6 +1425,7 @@ static int stab_multiplier(struct char_data *ch, int type)
   case SKILL_CIRCLE:
     return CIRCLE_MULTIPLIER;
   case SKILL_EXECUTE:
+  case SKILL_VERDICT:
     return EXECUTE_MULTIPLIER;
   default:
     return 0;
@@ -1630,7 +1643,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     w_type = type == SKILL_SECOND_BACKSTAB ? SKILL_BACKSTAB : type;
 
   /* The attack roll is a d20 plus this, and has to reach the armor class. */
-  bonus = attack_bonus(ch) - penalty;
+  bonus = attack_bonus(ch) - penalty - eclipse_penalty(ch, victim);
   if (is_bane_of(wielded, victim))
     bonus += BANE_HIT_BONUS;
   victim_ac = compute_armor_class(victim);
@@ -1679,6 +1692,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   /* There is no defense against a stab in the back. */
   if (dam && !stab_mult)
     defense = meet_blow(ch, victim);
+  if (dam && !stab_mult && !defense && shroud_hides(victim))
+    defense = SHROUDED;
   if (dam && (!defense || defense_halves(defense)) && image_takes_blow(victim))
     defense = MIRROR_IMAGE_STRUCK;
   if (defense && !defense_halves(defense))
@@ -1729,7 +1744,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
       ability_bonus = elemental_weapon_damage(ch, victim, wielded);
     if (is_bane_of(wielded, victim))
       ability_bonus += dice(2, 6);
-    ability_bonus += hybrid_blow_damage(ch, victim, &elements);
+    ability_bonus += hybrid_blow_damage(ch, victim, &elements) + hunter_blow_damage(ch, victim);
     dam += ability_bonus;
     dam += blood_price_damage(ch, dam);
     if (defense_halves(defense))
@@ -1751,7 +1766,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     dam = damage(ch, victim, dam, w_type);
     if (times > 1 && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       mastery_critical(ch, victim, mastery);
-    if (stab_mult && type != SKILL_EXECUTE && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
+    if (stab_mult && type != SKILL_EXECUTE && type != SKILL_VERDICT && dam > 0 && !DEAD(victim) && IN_ROOM(ch) == IN_ROOM(victim))
       crippling_strike(ch, victim, type);
     if (sharp_bonus && dam > 0 && wielded_weapon(ch) == wielded &&
         wielded->sharp_hits && --wielded->sharp_hits == 0)
@@ -1994,6 +2009,7 @@ void perform_violence(void)
   poison_everyone();
   pain_everyone();
   burn_on_hallowed_ground();
+  relentless_strikes();
   regenerate();
   focus_mana();
   pick_up_weapons();

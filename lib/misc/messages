@@ -1245,3 +1245,35 @@ The holy ground pulls at $N!
 The holy ground calls $N, but $E does not listen.
 The holy ground calls you, but you do not listen.
 The holy ground calls $N, but $E does not listen.
+
+* verdict 180
+M
+180
+You pass judgment on $N, and $E falls!
+$n passes judgment on you, and you fall!
+$n passes judgment on $N, and $E falls!
+You raise your weapon to judge $N, but $E is gone from under it.
+$n raises $s weapon to judge you, and you get out from under it.
+$n raises $s weapon to judge $N, who gets out from under it.
+You find $N guilty, and bring your weapon down!
+$n finds you guilty, and brings $s weapon down!
+$n finds $N guilty, and brings $s weapon down!
+You pass judgment on $N, and nothing comes of it.
+$n passes judgment on you, and nothing comes of it.
+$n passes judgment on $N, and nothing comes of it.
+
+* daylight 181
+M
+181
+There is nothing left of $N but a shadow on the ground!
+There is nothing left of you but a shadow on the ground!
+There is nothing left of $N but a shadow on the ground!
+$N turns away from your light in time.
+You turn away from $n's light in time.
+$N turns away from $n's light in time.
+Your light burns $N!
+$n's light burns you!
+$n's light burns $N!
+Your light does nothing to $N.
+$n's light does nothing to you.
+$n's light does nothing to $N.

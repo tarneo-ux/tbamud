@@ -179,6 +179,7 @@ extern const char *cmd_door[];
  ****************************************************************************/
 struct char_data *find_opponent(struct char_data *ch, char *argument, const char *what);
 void draw_attack(struct char_data *vict, struct char_data *ch);
+bool wields_backstabber(struct char_data *ch);
 /* Functions with subcommands */
 /* do_hit */
 ACMD(do_hit);
@@ -208,6 +209,7 @@ ACMD(do_order);
 ACMD(do_rescue);
 ACMD(do_whirlwind);
 ACMD(do_breath);
+ACMD(do_daylight);
 ACMD(do_bandage);
 
 /*****************************************************************************

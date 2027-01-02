@@ -100,7 +100,7 @@ int spell_save_dc(struct char_data *ch, int level)
 
   if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch))
     ability = GET_INT(ch);
-  else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch))
+  else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) || IS_INQUISITOR(ch))
     ability = GET_WIS(ch);
   else if (IS_THEURGE(ch))
     ability = ch->char_specials.casting_divine ? GET_WIS(ch) : GET_INT(ch);
@@ -590,6 +590,7 @@ int spell_damage_type(int spellnum)
   case SKILL_TURN_UNDEAD:
   case SKILL_HALLOW:
   case SKILL_FINAL_REST:
+  case SKILL_DAYLIGHT:
     return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
@@ -956,6 +957,7 @@ int regeneration_points(int spellnum, int level)
  * one, and the same one starts over. */
 static void start_regeneration(struct char_data *ch, struct char_data *victim, int points)
 {
+  points = race_healing(victim, points);
   if (victim->char_specials.regen_rounds && victim->char_specials.regen_points > points) {
     send_to_char(ch, "A stronger spell is already at work there.\r\n");
     return;
@@ -1134,7 +1136,7 @@ static void raise_shield(struct char_data *ch, int spellnum, int level)
 }
 
 /* A monster attacks whoever cast an unfriendly spell on it. */
-static void provoke(struct char_data *ch, struct char_data *victim)
+void provoke(struct char_data *ch, struct char_data *victim)
 {
   if (IS_NPC(victim) && !FIGHTING(victim) && AWAKE(victim) &&
       !AFF_FLAGGED(victim, AFF_CHARM) && IN_ROOM(ch) == IN_ROOM(victim))
@@ -2070,6 +2072,7 @@ void mag_points(int level, struct char_data *ch, struct char_data *victim,
   }
   if (ch)
     healing = add_healing_power(ch, healing);
+  healing = race_healing(victim, healing);
   old_position = GET_POS(victim);
   GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + healing);
   GET_MOVE(victim) = MIN(GET_MAX_MOVE(victim), GET_MOVE(victim) + move);

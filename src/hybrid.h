@@ -41,7 +41,19 @@
 #define POWER_STRONG_RITES     24
 #define POWER_SANCTUM          25
 #define POWER_FINAL_REST       26
-#define NUM_CLASS_POWERS       27
+#define POWER_SHADOWSTEP       27
+#define POWER_SHROUD           28
+#define POWER_UMBRAL_EDGE      29
+#define POWER_FAST_SHADOWSTEP  30
+#define POWER_ECLIPSE          31
+#define POWER_MARK             32
+#define POWER_REVEAL           33
+#define POWER_SOLACE           34
+#define POWER_CENSURE          35
+#define POWER_VERDICT          36
+#define POWER_STRONG_MARK      37
+#define POWER_RELENTLESS       38
+#define NUM_CLASS_POWERS       39
 
 /* The elements in a spellblade's weapon: char_specials.imbued. */
 #define IMBUED_FIRE       (1 << 0)

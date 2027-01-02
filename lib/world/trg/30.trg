@@ -292,6 +292,12 @@ if %actor.is_pc% && %actor.level% < 10
   elseif %actor.class% == Gravewarden
     set weapon 3128
     set armor 3129
+  elseif %actor.class% == Nightblade
+    set weapon 3134
+    set armor 3135
+  elseif %actor.class% == Inquisitor
+    set weapon 3136
+    set armor 3137
   else
     set weapon 3069
     set armor 3072
@@ -542,6 +548,10 @@ if %direction% == west
   set class Reaver
 elseif %direction% == east
   set class Gravewarden
+elseif %direction% == north
+  set class Nightblade
+elseif %direction% == south
+  set class Inquisitor
 else
   halt
 end

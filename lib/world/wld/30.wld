@@ -1826,14 +1826,26 @@ The Landing Below~
    The stairs end on a small stone landing that is not on any plan of the
 house.  Those who come here have chosen once already, and did not choose what
 the house had to offer.  The west door stands open on red light.  The east door
-is shut, and a candle burns in front of it.
+is shut, and a candle burns in front of it.  To the north there is no door, only
+a place where the lamps do not reach.  A plain white door to the south has an
+open eye painted on it.
 ~
 30 8 0 0 0 0
+D0
+It is very dark in there.
+~
+~
+0 -1 3078
 D1
 The door with the candle.
 ~
 ~
 0 -1 3077
+D2
+The eye on the door is looking at you too.
+~
+~
+0 -1 3079
 D3
 The open door, and red light behind it.
 ~
@@ -1847,6 +1859,10 @@ The stairs back up to the hall.
 E
 candle~
    It has burned for a long time, and it is no shorter.
+~
+E
+eye door white~
+   Whoever painted it took great care over it.  It has no lid.
 ~
 S
 #3076
@@ -1885,6 +1901,52 @@ E
 name names wall walls candle candles~
    There is a blank space at the end of the last row.  It is the right length
 for your name.
+~
+S
+#3078
+The Nightblades' Gallery~
+   Lamps hang along this long room, and every one of them casts a shadow
+instead of a light.  Straw figures stand about in the gloom, each with a cut in
+the middle of its back.  None of them is ever quite where you saw it last.  The
+landing is to the south.
+~
+30 12 0 0 0 0
+D2
+The landing.
+~
+~
+0 -1 3075
+E
+straw figure figures~
+   The cuts are all in the same place.  One figure has turned around to hide its
+own.
+~
+E
+lamp lamps shadow shadows~
+   You hold up a hand in front of one.  The shadow on the wall waves first.
+~
+S
+#3079
+The Inquisitors' Archive~
+   White walls, white lamps, and shelf upon shelf of ledgers leave nothing in
+this room to hide behind.  Every ledger is full of names.  Most of them have been
+struck out with a single straight line.  A desk and one hard chair stand in the
+middle of the floor.  The landing is to the north.
+~
+30 12 0 0 0 0
+D0
+The landing.
+~
+~
+0 -1 3075
+E
+ledger ledgers name names shelf shelves~
+   Beside each name there is a place, a date and a short list of what was done.
+The last ledger is still open, and the ink is wet.
+~
+E
+desk chair~
+   The chair faces the desk.  It is not meant for the one who asks the questions.
 ~
 S
 $~

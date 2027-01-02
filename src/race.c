@@ -128,7 +128,19 @@ static const struct race_info races[NUM_RACES] = {
     "+2 Dexterity, +2 Wisdom. +1 to all three saving throws.\r\n"
     "     Can never be slept, charmed or slowed. Protective spells last half as long\r\n"
     "     on you.",
-    DAMAGE_NONE, APPLY_WIS }
+    DAMAGE_NONE, APPLY_WIS },
+  { "Revenant", -1, APPLY_CON, APPLY_NONE, 0, 0, 0, SIGHT_NORMAL, 0,
+    "+2 Constitution, +2 Strength. Immune to sleep spells.\r\n"
+    "     A killing blow leaves you at a quarter of your hit points instead, once\r\n"
+    "     every 30 minutes. Takes half damage from death magic: energy drain and\r\n"
+    "     harm. Healing spells restore 25% less.",
+    DAMAGE_DEATH, APPLY_STR },
+  { "Aasimar", -1, APPLY_WIS, APPLY_NONE, 0, 0, 0, SIGHT_DARK, 0,
+    "+2 Wisdom, +2 Intelligence. Burns every enemy in the room with\r\n"
+    "     daylight, once every 2 minutes. Takes half damage from death magic: energy\r\n"
+    "     drain and harm. Always glows, which lights the way but makes you 20% worse\r\n"
+    "     at sneaking and hiding.",
+    DAMAGE_DEATH, APPLY_INT }
 };
 
 /* The spells each kind learns by itself, in the order it learns them. Indexed
@@ -156,7 +168,9 @@ static const struct {
   { { SPELL_CHILL_TOUCH, 10 } },  /* White Dragonborn */
   { { SPELL_POISON, 15 } },  /* Green Dragonborn */
   { { SPELL_DARKNESS, 8 }, { SPELL_CHARM, 18 } },  /* Vampire */
-  { { SPELL_DETECT_INVIS, 5 }, { SPELL_WORD_OF_RECALL, 15 } }  /* Unbound */
+  { { SPELL_DETECT_INVIS, 5 }, { SPELL_WORD_OF_RECALL, 15 } },  /* Unbound */
+  { { SPELL_SENSE_LIFE, 8 }, { SPELL_CURSE, 18 } },  /* Revenant */
+  { { SPELL_CURE_LIGHT, 5 }, { SPELL_REMOVE_CURSE, 18 } }  /* Aasimar */
 };
 
 /* The scores a human can raise, in menu order. */
@@ -471,6 +485,8 @@ int race_skill_bonus(const struct char_data *ch, int skill)
   if (is_race(ch, RACE_WOOD_ELF) &&
       (skill == SKILL_SNEAK || skill == SKILL_HIDE || skill == SKILL_TRACK))
     return 10;
+  if (is_race(ch, RACE_AASIMAR) && (skill == SKILL_SNEAK || skill == SKILL_HIDE))
+    return -20;
   return 0;
 }
 
@@ -556,7 +572,7 @@ bool race_resists(const struct char_data *ch, int damage_type)
 
 bool race_resists_sleep(const struct char_data *ch)
 {
-  return is_race(ch, RACE_HALF_ELF) || is_race(ch, RACE_UNBOUND) ||
+  return is_race(ch, RACE_HALF_ELF) || is_race(ch, RACE_UNBOUND) || is_race(ch, RACE_REVENANT) ||
     race_of(ch)->family == RACE_FAMILY_ELF;
 }
 
@@ -584,19 +600,34 @@ int race_spell_hours(const struct char_data *ch, int hours)
   return is_race(ch, RACE_UNBOUND) && hours > 1 ? hours / 2 : hours;
 }
 
-/* Called before ch loses dam hit points. TRUE if they hold on at 1 hit point
- * instead of dropping, which uses up the last stand for a while. */
-bool race_last_stand(struct char_data *ch, int dam)
+/* Whether ch can burn a room with daylight. */
+bool race_has_daylight(const struct char_data *ch)
+{
+  return is_race(ch, RACE_AASIMAR);
+}
+
+/* The hit points that a healing spell gives ch, when it would give anyone else the
+ * given number. */
+int race_healing(const struct char_data *ch, int healing)
+{
+  return is_race(ch, RACE_REVENANT) && healing > 1 ? MAX(1, healing * 3 / 4) : healing;
+}
+
+/* Called before ch loses dam hit points. If they hold on instead of dropping, which
+ * they can do only once in a while, this is how many hit points they have then: 1
+ * for a half-orc, and a quarter for a revenant. Otherwise it is 0. */
+int race_last_stand(struct char_data *ch, int dam)
 {
   time_t now = time(0);
+  bool revenant = is_race(ch, RACE_REVENANT);
 
-  if (!is_race(ch, RACE_HALF_ORC) || GET_HIT(ch) < 1 || GET_HIT(ch) - dam >= 1)
-    return FALSE;
-  if (GET_LAST_STAND(ch) && now < GET_LAST_STAND(ch) + LAST_STAND_WAIT)
-    return FALSE;
+  if ((!revenant && !is_race(ch, RACE_HALF_ORC)) || GET_HIT(ch) < 1 || GET_HIT(ch) - dam >= 1)
+    return 0;
+  if (GET_LAST_STAND(ch) && now < GET_LAST_STAND(ch) + (revenant ? REVENANT_WAIT : LAST_STAND_WAIT))
+    return 0;
 
   GET_LAST_STAND(ch) = now;
-  return TRUE;
+  return revenant ? MAX(1, GET_MAX_HIT(ch) / 4) : 1;
 }
 
 /* The number of ch's breath weapon, or 0 for someone without one. */

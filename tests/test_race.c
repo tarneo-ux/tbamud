@@ -91,6 +91,8 @@ void test_each_kind_changes_its_scores(void)
     check_scores(RACE_GREEN_DRAGONBORN, 16, 12, 14, 14, 14);
     check_scores(RACE_VAMPIRE, 16, 16, 14, 14, 14);
     check_scores(RACE_UNBOUND, 14, 16, 14, 14, 16);
+    check_scores(RACE_REVENANT, 16, 14, 16, 14, 14);
+    check_scores(RACE_AASIMAR, 14, 14, 14, 16, 16);
 }
 
 void test_human_raises_the_score_they_choose(void)
@@ -488,6 +490,45 @@ void test_last_stand(void)
     GET_HIT(&ch) = 20;
     GET_RACE(&ch) = RACE_HUMAN;
     TEST_ASSERT_FALSE(race_last_stand(&ch, 500));
+}
+
+void test_a_revenant_gets_up_with_a_quarter_of_their_health(void)
+{
+    GET_RACE(&ch) = RACE_REVENANT;
+    GET_MAX_HIT(&ch) = 400;
+    GET_HIT(&ch) = 20;
+    GET_LAST_STAND(&ch) = 0;
+    TEST_ASSERT_EQUAL_INT(0, race_last_stand(&ch, 19));
+    TEST_ASSERT_EQUAL_INT(100, race_last_stand(&ch, 20));
+    GET_LAST_STAND(&ch) -= LAST_STAND_WAIT;
+    TEST_ASSERT_EQUAL_INT(0, race_last_stand(&ch, 20));
+    GET_LAST_STAND(&ch) -= REVENANT_WAIT - LAST_STAND_WAIT;
+    TEST_ASSERT_EQUAL_INT(100, race_last_stand(&ch, 500));
+}
+
+void test_healing_does_less_for_a_revenant(void)
+{
+    GET_RACE(&ch) = RACE_REVENANT;
+    TEST_ASSERT_EQUAL_INT(75, race_healing(&ch, 100));
+    TEST_ASSERT_EQUAL_INT(1, race_healing(&ch, 1));
+    TEST_ASSERT_EQUAL_INT(0, race_healing(&ch, 0));
+    TEST_ASSERT_TRUE(race_resists_sleep(&ch));
+    TEST_ASSERT_TRUE(race_resists(&ch, DAMAGE_DEATH));
+    GET_RACE(&ch) = RACE_AASIMAR;
+    TEST_ASSERT_EQUAL_INT(100, race_healing(&ch, 100));
+}
+
+void test_an_aasimar_glows(void)
+{
+    GET_RACE(&ch) = RACE_AASIMAR;
+    TEST_ASSERT_EQUAL_INT(-20, race_skill_bonus(&ch, SKILL_SNEAK));
+    TEST_ASSERT_EQUAL_INT(-20, race_skill_bonus(&ch, SKILL_HIDE));
+    TEST_ASSERT_EQUAL_INT(0, race_skill_bonus(&ch, SKILL_TRACK));
+    TEST_ASSERT_TRUE(race_has_daylight(&ch));
+    TEST_ASSERT_TRUE(race_sees_in_dark(&ch, 0));
+    TEST_ASSERT_TRUE(race_resists(&ch, DAMAGE_DEATH));
+    GET_RACE(&ch) = RACE_UNBOUND;
+    TEST_ASSERT_FALSE(race_has_daylight(&ch));
 }
 
 void test_half_elves_resist_sleep_spells(void)
@@ -1102,6 +1143,8 @@ void test_remort_races_are_not_on_the_menus(void)
 {
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("vampire"));
     TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("unbound"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("revenant"));
+    TEST_ASSERT_EQUAL_INT(RACE_CHOICE_NONE, parse_race_family("aasimar"));
 }
 
 void test_those_who_remorted_gain_less_experience(void)
@@ -1164,6 +1207,9 @@ int main(void)
     RUN_TEST(test_hill_dwarf_hit_points_each_level);
     RUN_TEST(test_human_practices_every_third_level);
     RUN_TEST(test_last_stand);
+    RUN_TEST(test_a_revenant_gets_up_with_a_quarter_of_their_health);
+    RUN_TEST(test_healing_does_less_for_a_revenant);
+    RUN_TEST(test_an_aasimar_glows);
     RUN_TEST(test_half_elves_resist_sleep_spells);
     RUN_TEST(test_menu_answers);
     RUN_TEST(test_resistances);

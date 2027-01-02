@@ -158,8 +158,10 @@
 /* Only for those who remort. Each belongs to one of the paths below. */
 #define CLASS_REAVER      8    /**< PC Class Reaver: warrior and draining magic */
 #define CLASS_GRAVEWARDEN 9    /**< PC Class Gravewarden: warrior and cleric */
+#define CLASS_NIGHTBLADE  10   /**< PC Class Nightblade: thief and shadow magic */
+#define CLASS_INQUISITOR  11   /**< PC Class Inquisitor: thief and cleric */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  10
+#define NUM_CLASSES	  12
 
 /* How a character who remorted has answered the darklight. Player files store
  * these numbers. remort.c has the choice, and darklight.c what comes of it. */
@@ -191,7 +193,9 @@
 /* Only for those who remort: */
 #define RACE_VAMPIRE             18
 #define RACE_UNBOUND             19
-#define NUM_RACES                20
+#define RACE_REVENANT            20
+#define RACE_AASIMAR             21
+#define NUM_RACES                22
 
 /* NPC classes (currently unused - feel free to implement!) */
 #define CLASS_OTHER       0    /**< NPC Class Other (or undefined) */
@@ -500,8 +504,10 @@
 #define ITEM_ANTI_THEURGE     28   /**< Not usable by theurges */
 #define ITEM_ANTI_REAVER      29   /**< Not usable by reavers */
 #define ITEM_ANTI_GRAVEWARDEN 30   /**< Not usable by gravewardens */
+#define ITEM_ANTI_NIGHTBLADE  31   /**< Not usable by nightblades */
+#define ITEM_ANTI_INQUISITOR  32   /**< Not usable by inquisitors */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    31
+#define NUM_ITEM_FLAGS    33
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -1081,6 +1087,15 @@ struct char_special_data
   ubyte hallow_rounds; /**< Rounds left of the ground a gravewarden hallowed. */
   room_vnum hallow_room; /**< Where that ground is. */
   ubyte vigil_rounds; /**< Rounds left of a gravewarden standing vigil. */
+  ubyte shadowstep_wait; /**< Rounds until the next shadowstep. */
+  ubyte shroud_rounds; /**< Rounds left of a nightblade's shroud. */
+  ubyte eclipse_rounds; /**< Rounds left of a nightblade's eclipse. */
+  room_vnum eclipse_room; /**< Where that eclipse is. */
+  long mark;        /**< Script id of the one an inquisitor has marked, or 0. */
+  bool relentless;  /**< The mark has just moved on, and a free attack comes with it. */
+  ubyte verdict_wait; /**< Rounds until the next verdict. */
+  ubyte censure_wait; /**< Rounds until the next censure. */
+  ubyte censured;   /**< Rounds left without being able to cast a spell. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -1097,7 +1112,9 @@ struct char_special_data
 #define TIMED_LAST_RUNE     3
 #define TIMED_GLUT          4
 #define TIMED_VIGIL         5
-#define NUM_TIMED_POWERS    6
+#define TIMED_SHROUD        6
+#define TIMED_ECLIPSE       7
+#define NUM_TIMED_POWERS    8
 
 /** A skill or spell that someone who remorted brought from an earlier life. */
 struct remembered_ability

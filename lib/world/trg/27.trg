@@ -604,7 +604,7 @@ wait 2 s
 %load% obj 2730
 %echo% @MThe shard whispers: Seeker... seek thyself.@n
 %purge% %self%
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
 %echoaround% %actor% @GThe shard suddenly glows green in %actor.name%'s hand.@n
 %send% %actor% @GThe shard suddenly glows green in your hand, causing you to drop it.@n
 wait 2 s
@@ -733,7 +733,7 @@ end
 if (%actor.class% == Magic User) || (%actor.class% == Theurge)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
 elseif (%actor.class% == Warrior) || (%actor.class% == Spellblade) || (%actor.class% == Runeguard) || (%actor.class% == Reaver)
@@ -751,7 +751,7 @@ return 0
 elseif (%actor.class% == Cleric) || (%actor.class% == Paladin) || (%actor.class% == Gravewarden)
 %send% %actor% @BThe shard whispers: I am not for you, Healer.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
 end
@@ -778,7 +778,7 @@ end
 if (%actor.class% == Cleric) || (%actor.class% == Paladin) || (%actor.class% == Gravewarden)
 %send% %actor% @BThe shard whispers: I am not for you, Healer.@n
 return 0
-elseif (%actor.class% == Thief)
+elseif (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
 %send% %actor% @GThe shard whispers: I am not for you, Deceiver.@n
 return 0
 elseif (%actor.class% == Warrior) || (%actor.class% == Spellblade) || (%actor.class% == Runeguard) || (%actor.class% == Reaver)
@@ -1003,7 +1003,7 @@ end
 if (%actor.class% == Magic User) || (%actor.class% == Theurge)
   set zn27_class seeker
 end
-if %actor.class% == Thief
+if (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
   set zn27_class deceiver
 end
 if %actor.name% == %zn27_first%
@@ -1069,7 +1069,7 @@ end
 if (%actor.class% == Magic User) || (%actor.class% == Theurge)
   set zn27_class seeker
 end
-if %actor.class% == Thief
+if (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
   set zn27_class deceiver
 end
 wait 1 s

@@ -80,7 +80,19 @@ static const struct {
   { CLASS_GRAVEWARDEN, 25, "stand vigil", "You can now draw every enemy to yourself.  See HELP VIGIL." },
   { CLASS_GRAVEWARDEN, 35, "stronger last rites", "Your last rites now heal your group for 20%." },
   { CLASS_GRAVEWARDEN, 40, "sanctum", "Ground you have hallowed now shelters your group." },
-  { CLASS_GRAVEWARDEN, 45, "final rest", "Ground you have hallowed now lays lesser undead to rest at once." }
+  { CLASS_GRAVEWARDEN, 45, "final rest", "Ground you have hallowed now lays lesser undead to rest at once." },
+  { CLASS_NIGHTBLADE, 5, "shadowstep", "You can now step through the shadows of a fight.  See HELP SHADOWSTEP." },
+  { CLASS_NIGHTBLADE, 15, "shroud", "You can now wrap yourself in shadow.  See HELP SHROUD." },
+  { CLASS_NIGHTBLADE, 25, "umbral edge", "Every blow you land now carries the cold of the grave." },
+  { CLASS_NIGHTBLADE, 40, "faster shadowstep", "You can now shadowstep every 3 rounds." },
+  { CLASS_NIGHTBLADE, 45, "eclipse", "You can now put out every light in a room.  See HELP ECLIPSE." },
+  { CLASS_INQUISITOR, 1, "mark", "You can mark an enemy for judgment.  See HELP MARK." },
+  { CLASS_INQUISITOR, 10, "reveal", "You can now lay bare whatever hides.  See HELP REVEAL." },
+  { CLASS_INQUISITOR, 10, "solace", "The death of an enemy you have marked now heals you." },
+  { CLASS_INQUISITOR, 22, "censure", "You can now forbid the one you marked to cast spells.  See HELP CENSURE." },
+  { CLASS_INQUISITOR, 32, "verdict", "You can now pass judgment on the one you marked.  See HELP VERDICT." },
+  { CLASS_INQUISITOR, 40, "stronger mark", "Your mark now burns twice as hot." },
+  { CLASS_INQUISITOR, 45, "relentless", "When an enemy you marked dies, your mark now moves on to the next." }
 };
 
 bool has_power(struct char_data *ch, int power)
@@ -128,7 +140,9 @@ static const struct {
   { POWER_TWINCAST, 3 * 60, "twincast" },
   { POWER_LAST_RUNE, 30 * 60, "last rune" },
   { POWER_GLUT, 5 * 60, "glut" },
-  { POWER_VIGIL, 3 * 60, "stand vigil" }
+  { POWER_VIGIL, 3 * 60, "stand vigil" },
+  { POWER_SHROUD, 2 * 60, "shroud" },
+  { POWER_ECLIPSE, 5 * 60, "eclipse" }
 };
 
 /* The seconds until ch can use a TIMED_ power again, or 0. */

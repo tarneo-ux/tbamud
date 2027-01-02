@@ -22,6 +22,7 @@
 #include "quest.h"
 #include "race.h"
 #include "hybrid.h"
+#include "hunter.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -584,6 +585,8 @@ int cast_spell(struct char_data *ch, struct char_data *tch,
     }
     return (0);
   }
+  if (censure_stops(ch))
+    return (0);
   if (out_of_mana(ch)) {
     act("$n reaches for a spell, but has no mana left to cast it.", TRUE, ch, 0, 0, TO_ROOM);
     return (0);
@@ -1374,5 +1377,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_HARROW, "harrow");
   skillo(SKILL_HALLOW, "hallow");
   skillo(SKILL_FINAL_REST, "final rest");
+  skillo(SKILL_VERDICT, "verdict");
+  skillo(SKILL_DAYLIGHT, "daylight");
 }
 

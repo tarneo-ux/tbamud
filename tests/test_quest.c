@@ -21,6 +21,7 @@
 #include "comm.h"
 #include "hybrid.h"
 #include "darklight.h"
+#include "hunter.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -6554,6 +6555,290 @@ static void test_a_vigil_draws_the_groups_enemies(void)
   end_fight(friend, other);
 }
 
+/* ---- The nightblade and the inquisitor ---- */
+
+static struct char_data *marked_opponent(struct char_data *ch, int level)
+{
+  struct char_data *mob = new_opponent();
+
+  GET_LEVEL(mob) = level;
+  mob->script_id = 7000 + level;
+  ch->char_specials.mark = mob->script_id;
+  return mob;
+}
+
+static void test_a_shadowstep_stabs_in_the_middle_of_a_fight(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_NIGHTBLADE, 20);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  GET_HITROLL(ch) = 100;
+  GET_POS(mob) = POS_SLEEPING;  /* Always hit. */
+  run(do_shadowstep, ch, "guard");
+  TEST_ASSERT_EQUAL_INT(0, hurt(mob));
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+
+  set_fighting(ch, mob);
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_TRUE(hurt(mob) >= 20);
+  TEST_ASSERT_EQUAL_INT(991, GET_MANA(ch));
+  /* Every four rounds. */
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_EQUAL_INT(991, GET_MANA(ch));
+  end_darklight_rounds(ch);
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_EQUAL_INT(982, GET_MANA(ch));
+
+  GET_LEVEL(ch) = 40;
+  ch->char_specials.shadowstep_wait = 0;
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_EQUAL_INT(3, ch->char_specials.shadowstep_wait);
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_a_shadowstep_needs_a_piercing_weapon(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_NIGHTBLADE, 20);
+  struct char_data *mob = new_opponent();
+
+  arm(ch, TYPE_SLASH, CRIT_20_X2);
+  set_fighting(ch, mob);
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.shadowstep_wait);
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_a_shroud_hides_from_a_quarter_of_the_blows(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_NIGHTBLADE, 15);
+  int i, hidden = 0;
+
+  TEST_ASSERT_FALSE(shroud_hides(ch));
+  run(do_shroud, ch, "");
+  TEST_ASSERT_EQUAL_INT(985, GET_MANA(ch));
+  for (i = 0; i < 4000; i++)
+    hidden += shroud_hides(ch);
+  TEST_ASSERT_INT_WITHIN(150, 1000, hidden);
+  for (i = 0; i < 3; i++)
+    end_darklight_rounds(ch);
+  TEST_ASSERT_FALSE(shroud_hides(ch));
+  /* Once every two minutes. */
+  run(do_shroud, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.shroud_rounds);
+}
+
+static void test_an_eclipse_blinds_enemies_and_readies_every_shadowstep(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_NIGHTBLADE, 45);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  set_fighting(ch, mob);
+  ch->char_specials.shadowstep_wait = 3;
+  TEST_ASSERT_EQUAL_INT(0, eclipse_penalty(mob, ch));
+  run(do_eclipse, ch, "");
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(4, eclipse_penalty(mob, ch));
+  TEST_ASSERT_EQUAL_INT(0, eclipse_penalty(ch, mob));
+  run(do_shadowstep, ch, "");
+  run(do_shadowstep, ch, "");
+  TEST_ASSERT_EQUAL_INT(970 - 2 * 14, GET_MANA(ch));
+
+  /* Only in that room, and for four rounds. */
+  ch->char_specials.eclipse_room = 3002;
+  TEST_ASSERT_EQUAL_INT(0, eclipse_penalty(mob, ch));
+  ch->char_specials.eclipse_room = 3001;
+  for (i = 0; i < 4; i++)
+    end_darklight_rounds(ch);
+  TEST_ASSERT_EQUAL_INT(0, eclipse_penalty(mob, ch));
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_the_umbral_edge_and_the_mark_add_to_blows(void)
+{
+  struct char_data *ch = new_remort(PATH_YIELDED, CLASS_NIGHTBLADE, 24);
+  struct char_data *mob = new_opponent();
+  int i, dam;
+
+  TEST_ASSERT_EQUAL_INT(0, hunter_blow_damage(ch, mob));
+  GET_LEVEL(ch) = 25;
+  for (i = 0; i < 100; i++) {
+    dam = hunter_blow_damage(ch, mob);
+    TEST_ASSERT_TRUE(dam >= 1 && dam <= 6);
+  }
+
+  ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 39);
+  TEST_ASSERT_EQUAL_INT(0, hunter_blow_damage(ch, mob));
+  mob = marked_opponent(ch, 30);
+  for (i = 0; i < 100; i++) {
+    dam = hunter_blow_damage(ch, mob);
+    TEST_ASSERT_TRUE(dam >= 1 + 3 && dam <= 6 + 3);
+  }
+  GET_LEVEL(ch) = 40;
+  for (i = 0; i < 100; i++) {
+    dam = hunter_blow_damage(ch, mob);
+    TEST_ASSERT_TRUE(dam >= 2 + 4 && dam <= 12 + 4);
+  }
+}
+
+static void test_a_mark_starts_a_fight_and_ends_hiding(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 10);
+  struct char_data *mob = new_opponent(), *other = new_opponent();
+
+  mob->script_id = 7001;
+  other->script_id = 7002;
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_HIDE);
+  SET_BIT_AR(AFF_FLAGS(ch), AFF_SENSE_LIFE);
+  TEST_ASSERT_FALSE(is_marked(mob));
+  ch->char_specials.mark = other->script_id;
+  TEST_ASSERT_TRUE(is_marked(other));
+  /* The guard at the front of the room is the last one made. */
+  run(do_mark, ch, "2.guard");
+  TEST_ASSERT_EQUAL_INT(7001, ch->char_specials.mark);
+  TEST_ASSERT_FALSE(is_marked(other));
+  TEST_ASSERT_FALSE(AFF_FLAGGED(mob, AFF_HIDE));
+  TEST_ASSERT_EQUAL_INT(993, GET_MANA(ch));
+  TEST_ASSERT_TRUE(FIGHTING(ch) == mob);
+  end_fight(ch, mob);
+}
+
+static void test_reveal_shows_what_hides(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 10);
+  struct char_data *mob = new_opponent();
+
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_HIDE);
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_INVISIBLE);
+  run(do_reveal, ch, "");
+  TEST_ASSERT_FALSE(AFF_FLAGGED(mob, AFF_HIDE));
+  TEST_ASSERT_FALSE(AFF_FLAGGED(mob, AFF_INVISIBLE));
+  TEST_ASSERT_EQUAL_INT(990, GET_MANA(ch));
+}
+
+static void test_a_censure_stops_spells_for_two_rounds(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 22);
+  struct char_data *mob = new_opponent();
+
+  /* Only for the one with the mark. */
+  set_fighting(ch, mob);
+  run(do_censure, ch, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  end_fight(ch, mob);
+  mob = marked_opponent(ch, 20);
+  GET_SAVE(mob, SAVING_WILL) = -100;
+  while (!mob->char_specials.censured) {
+    ch->char_specials.censure_wait = 0;
+    run(do_censure, ch, "");
+  }
+  TEST_ASSERT_EQUAL_INT(4, ch->char_specials.censure_wait);
+  TEST_ASSERT_TRUE(censure_stops(mob));
+  TEST_ASSERT_EQUAL_INT(0, cast_spell(mob, ch, NULL, SPELL_MAGIC_MISSILE));
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  end_darklight_rounds(mob);
+  TEST_ASSERT_TRUE(censure_stops(mob));
+  end_darklight_rounds(mob);
+  TEST_ASSERT_FALSE(censure_stops(mob));
+  end_fight(ch, mob);
+}
+
+static void test_a_verdict_waits_for_a_weak_marked_enemy(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 32);
+  struct char_data *mob = marked_opponent(ch, 30);
+  int before;
+
+  arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  GET_POS(mob) = POS_SLEEPING;
+  GET_HIT(mob) = GET_MAX_HIT(mob) / 4;
+  run(do_verdict, ch, "");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  before = --GET_HIT(mob);
+  run(do_verdict, ch, "");
+  TEST_ASSERT_EQUAL_INT(985, GET_MANA(ch));
+  /* Ten, twice for a sleeper, five times, and the mark. */
+  TEST_ASSERT_TRUE(before - GET_HIT(mob) >= 100 + 1 + 3 && before - GET_HIT(mob) <= 100 + 6 + 3);
+  run(do_verdict, ch, "");
+  TEST_ASSERT_EQUAL_INT(985, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(3, ch->char_specials.verdict_wait);
+  end_fight(ch, mob);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_the_death_of_the_marked_gives_solace(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 20);
+  struct char_data *friend = new_fighter(20);
+  struct char_data *mob = marked_opponent(ch, 15);
+
+  /* Whoever in the room kills it. */
+  GET_HIT(ch) = 1000;
+  darklight_kill(friend, mob);
+  TEST_ASSERT_EQUAL_INT(1000 + GET_MAX_HIT(ch) / 10, GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.mark);
+  /* Once, and not for a mark that was never there. */
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(1000 + GET_MAX_HIT(ch) / 10, GET_HIT(ch));
+
+  /* Nothing for an enemy far below. */
+  GET_HIT(ch) = 1000;
+  ch->char_specials.mark = mob->script_id;
+  GET_LEVEL(mob) = 14;
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(ch));
+}
+
+static void test_a_relentless_mark_moves_on_with_a_free_attack(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 45);
+  struct char_data *bystander = new_opponent();
+  struct char_data *next = new_opponent();
+  struct char_data *mob = marked_opponent(ch, 45);
+
+  arm(ch, TYPE_PIERCE, CRIT_20_X2);
+  bystander->script_id = 7002;
+  next->script_id = 7001;
+  GET_POS(next) = POS_SLEEPING;  /* Always hit. */
+  next->char_specials.fighting = ch;
+  darklight_kill(ch, mob);
+  TEST_ASSERT_EQUAL_INT(7001, ch->char_specials.mark);
+  TEST_ASSERT_EQUAL_INT(0, hurt(next));
+  relentless_strikes();
+  TEST_ASSERT_TRUE(hurt(next) > 0);
+  TEST_ASSERT_EQUAL_INT(0, hurt(bystander));
+  /* One attack. */
+  GET_HIT(next) = GET_MAX_HIT(next);
+  relentless_strikes();
+  TEST_ASSERT_EQUAL_INT(0, hurt(next));
+  next->char_specials.fighting = NULL;
+  end_fight(ch, bystander);
+  unequip_char(ch, WEAR_WIELD);
+}
+
+static void test_the_end_of_a_life_ends_what_hunters_do(void)
+{
+  struct char_data *ch = new_remort(PATH_ASCENDED, CLASS_INQUISITOR, 45);
+
+  ch->char_specials.mark = 7001;
+  ch->char_specials.relentless = TRUE;
+  ch->char_specials.censured = ch->char_specials.shroud_rounds = ch->char_specials.eclipse_rounds = 2;
+  end_darklight(ch);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.mark);
+  TEST_ASSERT_FALSE(ch->char_specials.relentless);
+  TEST_ASSERT_FALSE(censure_stops(ch));
+  TEST_ASSERT_FALSE(shroud_hides(ch));
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -6846,5 +7131,17 @@ int main(void)
   RUN_TEST(test_last_rites_heal_the_group_in_the_room);
   RUN_TEST(test_a_sanctum_shelters_the_group);
   RUN_TEST(test_a_vigil_draws_the_groups_enemies);
+  RUN_TEST(test_a_shadowstep_stabs_in_the_middle_of_a_fight);
+  RUN_TEST(test_a_shadowstep_needs_a_piercing_weapon);
+  RUN_TEST(test_a_shroud_hides_from_a_quarter_of_the_blows);
+  RUN_TEST(test_an_eclipse_blinds_enemies_and_readies_every_shadowstep);
+  RUN_TEST(test_the_umbral_edge_and_the_mark_add_to_blows);
+  RUN_TEST(test_a_mark_starts_a_fight_and_ends_hiding);
+  RUN_TEST(test_reveal_shows_what_hides);
+  RUN_TEST(test_a_censure_stops_spells_for_two_rounds);
+  RUN_TEST(test_a_verdict_waits_for_a_weak_marked_enemy);
+  RUN_TEST(test_the_death_of_the_marked_gives_solace);
+  RUN_TEST(test_a_relentless_mark_moves_on_with_a_free_attack);
+  RUN_TEST(test_the_end_of_a_life_ends_what_hunters_do);
   return UNITY_END();
 }

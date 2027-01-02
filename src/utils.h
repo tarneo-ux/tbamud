@@ -1002,6 +1002,12 @@ do                                                              \
 /** 1 if ch is a gravewarden, 0 if not. */
 #define IS_GRAVEWARDEN(ch)	(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_GRAVEWARDEN))
+/** 1 if ch is a nightblade, 0 if not. */
+#define IS_NIGHTBLADE(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_NIGHTBLADE))
+/** 1 if ch is an inquisitor, 0 if not. */
+#define IS_INQUISITOR(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_INQUISITOR))
 /** 1 if ch gave in to the darklight, 0 if not. */
 #define IS_YIELDED(ch)		(!IS_NPC(ch) && GET_PATH(ch) == PATH_YIELDED)
 /** 1 if ch rose beyond the darklight, 0 if not. */
