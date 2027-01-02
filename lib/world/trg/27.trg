@@ -597,7 +597,7 @@ wait 2 s
 %load% obj 2727
 %echo% @BThe shard whispers: Healer... heal thyself.@n
 %purge% %self%
-elseif (%actor.class% == Magic User) || (%actor.class% == Theurge)
+elseif (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
 %echoaround% %actor% @MThe shard suddenly glows purple in %actor.name%'s hand.@n
 %send% %actor% @MThe shard suddenly glows purple in your hand, causing you to drop it.@n
 wait 2 s
@@ -730,7 +730,7 @@ end
 (2727) blue shard for healer~
 1 j 100
 ~
-if (%actor.class% == Magic User) || (%actor.class% == Theurge)
+if (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
 elseif (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
@@ -745,7 +745,7 @@ end
 (2728) red shard for conqueror~
 1 j 100
 ~
-if (%actor.class% == Magic User) || (%actor.class% == Theurge)
+if (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
 elseif (%actor.class% == Cleric) || (%actor.class% == Paladin) || (%actor.class% == Gravewarden)
@@ -760,7 +760,7 @@ end
 (2729) green shard for deceiver~
 1 j 100
 ~
-if (%actor.class% == Magic User) || (%actor.class% == Theurge)
+if (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
 %send% %actor% @MThe shard whispers: I am not for you, Seeker.@n
 return 0
 elseif (%actor.class% == Cleric) || (%actor.class% == Paladin) || (%actor.class% == Gravewarden)
@@ -1000,7 +1000,7 @@ end
 if (%actor.class% == Warrior) || (%actor.class% == Spellblade) || (%actor.class% == Runeguard) || (%actor.class% == Reaver)
   set zn27_class conqueror
 end
-if (%actor.class% == Magic User) || (%actor.class% == Theurge)
+if (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
   set zn27_class seeker
 end
 if (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)
@@ -1066,7 +1066,7 @@ end
 if (%actor.class% == Warrior) || (%actor.class% == Spellblade) || (%actor.class% == Runeguard) || (%actor.class% == Reaver)
   set zn27_class conqueror
 end
-if (%actor.class% == Magic User) || (%actor.class% == Theurge)
+if (%actor.class% == Magic User) || (%actor.class% == Theurge) || (%actor.class% == Warlock) || (%actor.class% == Dawncaller)
   set zn27_class seeker
 end
 if (%actor.class% == Thief) || (%actor.class% == Nightblade) || (%actor.class% == Inquisitor)

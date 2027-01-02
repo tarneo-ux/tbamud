@@ -24,6 +24,7 @@
 #include "quest.h"
 #include "class.h"
 #include "race.h"
+#include "caster.h"
 #include "spells.h" /* for TOP_SPELL_DEFINE */
 #include "teleport.h"
 
@@ -375,6 +376,7 @@ int load_char(const char *name, struct char_data *ch)
     GET_HUMAN_SCORE(ch) = PFDEF_HUMANSCORE;
     GET_STAT_POINTS_USED(ch) = 0;
     GET_PATH(ch) = PATH_NONE;
+    GET_PACT(ch) = PACT_NONE;
     GET_REMORTS(ch) = 0;
     GET_FIRST_RACE(ch) = RACE_NONE;
     GET_FIRST_CLASS(ch) = 0;
@@ -555,6 +557,10 @@ int load_char(const char *name, struct char_data *ch)
 	  strlcpy(GET_PASSWD(ch), line, sizeof(GET_PASSWD(ch)));
 	}
 	else if (!strcmp(tag, "Plyd"))	ch->player.time.played	= atoi(line);
+	else if (!strcmp(tag, "Pact")) {
+	  i = atoi(line);
+	  GET_PACT(ch) = i > PACT_NONE && i < NUM_PACTS ? i : PACT_NONE;
+	}
 	else if (!strcmp(tag, "Powr")) {
 	  long when;
 
@@ -851,6 +857,8 @@ void save_char(struct char_data * ch)
         fprintf(fl, "RmAb: %d %d %d %d\n", i, GET_REMEMBERED(ch, i).num, GET_REMEMBERED(ch, i).level,
           GET_REMEMBERED(ch, i).learned);
   }
+  if (GET_PACT(ch) != PACT_NONE)
+    fprintf(fl, "Pact: %d\n", GET_PACT(ch));
   for (i = 0; i < NUM_TIMED_POWERS; i++)
     if (GET_LAST_POWER(ch, i))
       fprintf(fl, "Powr: %d %ld\n", i, (long) GET_LAST_POWER(ch, i));

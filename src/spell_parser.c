@@ -23,6 +23,7 @@
 #include "race.h"
 #include "hybrid.h"
 #include "hunter.h"
+#include "caster.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -117,11 +118,11 @@ bool knows_spell(struct char_data *ch, int spellnum)
 }
 
 /* Monsters above level 30 have more hit points for their level (see
- * medit_autoroll_stats). A magic user or theurge has only spells to fight with, so
+ * medit_autoroll_stats). A magic user or one of their kind has only spells to fight with, so
  * their mana goes further, by 5% a level up to level 40. */
 static int high_mage_cost(struct char_data *ch, int cost)
 {
-  if ((!IS_MAGIC_USER(ch) && !IS_THEURGE(ch)) || GET_LEVEL(ch) <= 30)
+  if (!IS_MAGE(ch) || GET_LEVEL(ch) <= 30)
     return cost;
 
   return cost * 100 / (100 + 5 * MIN(10, GET_LEVEL(ch) - 30));
@@ -139,6 +140,8 @@ int mag_manacost(struct char_data *ch, int spellnum) {
     return race_mana_cost(ch, shield_mana(spellnum, GET_LEVEL(ch)));
   if ((cost = hybrid_spell_mana(spellnum, GET_LEVEL(ch))) > 0)
     return race_mana_cost(ch, cost);
+  if ((cost = caster_spell_mana(spellnum, GET_LEVEL(ch))) > 0)
+    return race_mana_cost(ch, spellnum == SPELL_FIRST_LIGHT ? cost : high_mage_cost(ch, cost));
 
   cost = race_mana_cost(ch, MAX(SINFO.mana_max - (SINFO.mana_change *
       (GET_LEVEL(ch) - ability_level(ch, spellnum))),
@@ -370,6 +373,9 @@ static int apply_magic(struct char_data *caster, struct char_data *cvict,
     case SPELL_TELEPORT:
       MANUAL_SPELL(spell_teleport)
       ;
+      break;
+    case SPELL_FIRST_LIGHT:
+      first_light(caster, cvict, level);
       break;
     default:
       hybrid_spell(caster, spellnum, level);
@@ -634,12 +640,13 @@ bool cast_known_spell(struct char_data *ch, struct char_data *tch,
     struct obj_data *tobj, int spellnum)
 {
   int mana, cast, rounds;
+  bool counts;
 
   if (!check_spell_known(ch, spellnum))
     return FALSE;
 
-  mana = mag_manacost(ch, spellnum);
-  if ((mana > 0) && (GET_MANA(ch) < mana) && (GET_LEVEL(ch) < LVL_IMMORT)) {
+  mana = caster_spell_is_free(ch, spellnum) ? 0 : mag_manacost(ch, spellnum);
+  if (mana > 0 && !can_afford(ch, mana)) {
     send_to_char(ch, "You haven't the energy to cast that spell!\r\n");
     return FALSE;
   }
@@ -650,15 +657,19 @@ bool cast_known_spell(struct char_data *ch, struct char_data *tch,
 
   /* cast spell returns 1 on success; subtract mana & set waitstate */
   ch->char_specials.casting_divine = is_divine_spell(spellnum);
+  counts = begin_caster_spell(ch, spellnum);
   cast = cast_spell(ch, tch, tobj, spellnum);
   ch->char_specials.casting_divine = FALSE;
-  if (!cast)
+  if (!cast) {
+    end_caster_spell(ch, FALSE, FALSE);
     return FALSE;
+  }
 
   if ((rounds = cast_rounds(ch, spellnum)) > 0)
     WAIT_STATE(ch, rounds * PULSE_VIOLENCE);
   if (mana > 0)
-    GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
+    pay_for_power(ch, mana);
+  end_caster_spell(ch, TRUE, counts);
   return TRUE;
 }
 
@@ -1305,6 +1316,15 @@ void mag_assign_spells(void) {
   spello(SPELL_MANABURN, "manaburn", 45, 30, 1, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
 
+  spello(SPELL_DARKFIRE, "darkfire", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_SUNLANCE, "sunlance", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_FIRST_LIGHT, "first light", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_MANUAL, NULL);
+
   /* NON-castable spells should appear below here. */
 
   /* you might want to name this one something more fitting to your theme -Welcor*/
@@ -1379,5 +1399,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_FINAL_REST, "final rest");
   skillo(SKILL_VERDICT, "verdict");
   skillo(SKILL_DAYLIGHT, "daylight");
+  skillo(SKILL_DAYBREAK, "daybreak");
+  skillo(SKILL_DEBT, "debt");
 }
 

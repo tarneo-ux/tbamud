@@ -576,6 +576,50 @@ his elbow, and it throws its light wherever he looks.
 SpellReduction: 20
 WeaponReduction: 30
 E
+#3048
+guildmasters master warlock~
+the warlocks' guildmaster~
+Your guildmaster is sitting behind the counter with a contract and a pen.
+~
+   He is dressed like a banker, and he smiles like one.  The fire in the hearth
+goes down when he speaks, so that it does not miss anything.
+~
+59419 0 0 0 16 0 0 0 1000 E
+53 -1 -22 10d10+5225 12d8+106
+530 337080
+8 8 1
+WeaponReduction: 45
+E
+#3049
+guildmasters master dawncaller~
+the dawncallers' guildmaster~
+A woman is standing at the edge of the terrace with the sun in her hair.
+~
+   She looks as if she had been up all night, and had won.  Wherever she turns,
+the light turns with her.
+~
+59419 0 0 0 16 0 0 0 1000 E
+53 -1 -22 10d10+5225 12d8+106
+530 337080
+8 8 2
+WeaponReduction: 45
+E
+#3050
+watcher doorkeeper keeper guildguard~
+the patient doorkeeper~
+Someone in a gray hood is sitting on the last step.
+~
+   Under the hood there are two eyes: one black, and one the color of the sky
+before sunrise.  Nobody has ever seen them blink at the same time.
+~
+256010 0 0 0 80 0 0 0 800 E
+53 -1 -21 10d10+4565 10d8+105
+530 280900
+8 8 2
+SpellReduction: 20
+WeaponReduction: 30
+E
+T 3030
 #3059
 keeper peacekeeper~
 the Peacekeeper~

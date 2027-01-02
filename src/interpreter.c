@@ -31,6 +31,7 @@
 #include "hybrid.h"
 #include "darklight.h"
 #include "hunter.h"
+#include "caster.h"
 #include "remort.h"
 #include "graph.h"
 #include "hedit.h"
@@ -138,6 +139,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "date"     , "da"      , POS_DEAD    , do_date     , LVL_IMMORT, SCMD_DATE },
   { "daylight" , "dayl"    , POS_FIGHTING, do_daylight , 1, 0 },
   { "dc"       , "dc"      , POS_DEAD    , do_dc       , LVL_GOD, 0 },
+  { "debt"     , "deb"     , POS_FIGHTING, do_debt     , 1, 0 },
   { "deposit"  , "depo"    , POS_STANDING, do_not_here , 1, 0 },
   { "detach"   , "detach"  , POS_DEAD    , do_detach   , LVL_BUILDER, 0 },
   { "diagnose" , "diag"    , POS_RESTING , do_diagnose , 0, 0 },
@@ -217,6 +219,7 @@ cpp_extern const struct command_info cmd_info[] = {
 
   { "look"     , "l"       , POS_RESTING , do_look     , 0, SCMD_LOOK },
   { "last"     , "last"    , POS_DEAD    , do_last     , LVL_GOD, 0 },
+  { "lastbargain", "lastb" , POS_FIGHTING, do_lastbargain, 1, 0 },
   { "lay"      , "lay"    , POS_FIGHTING, do_lay      , 1, 0 },
   { "leave"    , "lea"     , POS_STANDING, do_leave    , 0, 0 },
   { "learn"    , "lear"    , POS_RESTING , do_practice , 1, 0 },
@@ -227,6 +230,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "load"     , "load"     , POS_DEAD    , do_load     , LVL_BUILDER, 0 },
   { "lore"     , "lor"     , POS_RESTING , do_lore     , 1, 0 },
 
+  { "morning"  , "mor"     , POS_FIGHTING, do_morning  , 1, 0 },
   { "motd"     , "motd"    , POS_DEAD    , do_gen_ps   , 0, SCMD_MOTD },
   { "mail"     , "mail"    , POS_STANDING, do_not_here , 1, 0 },
   { "map"      , "map"     , POS_STANDING, do_map      , 1, 0 },
@@ -243,6 +247,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "nogossip" , "nogossip", POS_DEAD    , do_gen_tog  , 0, SCMD_NOGOSSIP },
   { "nograts"  , "nograts" , POS_DEAD    , do_gen_tog  , 0, SCMD_NOGRATZ },
   { "nohassle" , "nohassle", POS_DEAD    , do_gen_tog  , LVL_IMMORT, SCMD_NOHASSLE },
+  { "noon"     , "noo"     , POS_FIGHTING, do_noon     , 1, 0 },
   { "norepeat" , "norepeat", POS_DEAD    , do_gen_tog  , 0, SCMD_NOREPEAT },
   { "noshout"  , "noshout" , POS_SLEEPING, do_gen_tog  , 1, SCMD_NOSHOUT },
   { "nosummon" , "nosummon", POS_DEAD    , do_gen_tog  , 1, SCMD_NOSUMMON },
@@ -263,6 +268,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "peace"    , "pe"      , POS_DEAD    , do_peace    , LVL_BUILDER, 0 },
   { "pick"     , "pi"      , POS_STANDING, do_gen_door , 1, SCMD_PICK },
   { "practice" , "pr"      , POS_RESTING , do_practice , 1, 0 },
+  { "pact"     , "pac"     , POS_RESTING , do_pact     , 1, 0 },
   { "page"     , "pag"     , POS_DEAD    , do_page     , 1, 0 },
   { "pardon"   , "pardon"  , POS_DEAD    , do_wizutil  , LVL_GOD, SCMD_PARDON },
   { "plist"    , "plist"   , POS_DEAD    , do_plist    , LVL_GOD, 0 },

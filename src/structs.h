@@ -160,8 +160,10 @@
 #define CLASS_GRAVEWARDEN 9    /**< PC Class Gravewarden: warrior and cleric */
 #define CLASS_NIGHTBLADE  10   /**< PC Class Nightblade: thief and shadow magic */
 #define CLASS_INQUISITOR  11   /**< PC Class Inquisitor: thief and cleric */
+#define CLASS_WARLOCK     12   /**< PC Class Warlock: magic user who bargains */
+#define CLASS_DAWNCALLER  13   /**< PC Class Dawncaller: cleric and magic user */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  12
+#define NUM_CLASSES	  14
 
 /* How a character who remorted has answered the darklight. Player files store
  * these numbers. remort.c has the choice, and darklight.c what comes of it. */
@@ -506,8 +508,10 @@
 #define ITEM_ANTI_GRAVEWARDEN 30   /**< Not usable by gravewardens */
 #define ITEM_ANTI_NIGHTBLADE  31   /**< Not usable by nightblades */
 #define ITEM_ANTI_INQUISITOR  32   /**< Not usable by inquisitors */
+#define ITEM_ANTI_WARLOCK     33   /**< Not usable by warlocks */
+#define ITEM_ANTI_DAWNCALLER  34   /**< Not usable by dawncallers */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    33
+#define NUM_ITEM_FLAGS    35
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -1096,6 +1100,15 @@ struct char_special_data
   ubyte verdict_wait; /**< Rounds until the next verdict. */
   ubyte censure_wait; /**< Rounds until the next censure. */
   ubyte censured;   /**< Rounds left without being able to cast a spell. */
+  ubyte debt_wait;  /**< Rounds until a warlock can lay the next debt. */
+  ubyte debt_rounds; /**< Rounds left until this one pays a debt. */
+  int debt_stored;  /**< Hit points lost since the debt began. */
+  long debt_to;     /**< Script id of the warlock it is owed to. */
+  ubyte last_bargain; /**< Whether the next spell of a warlock is the last bargain. */
+  int spell_percent; /**< How far above the limit for spells this one can go, or 0. */
+  ubyte dawn;       /**< Spells that a dawncaller has cast toward daybreak. */
+  ubyte noon_rounds; /**< Rounds left of a dawncaller's high noon. */
+  room_vnum noon_room; /**< Where that noon is. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -1114,7 +1127,10 @@ struct char_special_data
 #define TIMED_VIGIL         5
 #define TIMED_SHROUD        6
 #define TIMED_ECLIPSE       7
-#define NUM_TIMED_POWERS    8
+#define TIMED_LAST_BARGAIN  8
+#define TIMED_HIGH_NOON     9
+#define TIMED_MORNING       10
+#define NUM_TIMED_POWERS    11
 
 /** A skill or spell that someone who remorted brought from an earlier life. */
 struct remembered_ability
@@ -1157,6 +1173,7 @@ struct player_special_data_saved
   time_t   last_power[NUM_TIMED_POWERS]; /**< When each TIMED_ power of a hybrid class was last used */
   time_t   last_breath;         /**< When a dragonborn last used their breath weapon */
   sbyte    path;                /**< PATH_ number: the answer to the darklight */
+  sbyte    pact;                /**< PACT_ number: what a warlock has sworn to */
   int      remorts;             /**< Times begun again at level 1 */
   int      first_race;          /**< RACE_ of the first life, once remorted */
   int      first_class;         /**< CLASS_ of the first life, once remorted */

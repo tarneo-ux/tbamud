@@ -92,7 +92,15 @@ static const struct {
   { CLASS_INQUISITOR, 22, "censure", "You can now forbid the one you marked to cast spells.  See HELP CENSURE." },
   { CLASS_INQUISITOR, 32, "verdict", "You can now pass judgment on the one you marked.  See HELP VERDICT." },
   { CLASS_INQUISITOR, 40, "stronger mark", "Your mark now burns twice as hot." },
-  { CLASS_INQUISITOR, 45, "relentless", "When an enemy you marked dies, your mark now moves on to the next." }
+  { CLASS_INQUISITOR, 45, "relentless", "When an enemy you marked dies, your mark now moves on to the next." },
+  { CLASS_WARLOCK, 8, "bargain", "You can now pay for spells with your health.  See HELP BARGAIN." },
+  { CLASS_WARLOCK, 20, "pact", "The darklight offers you a pact.  Type 'pact' to hear it." },
+  { CLASS_WARLOCK, 30, "deeper darkfire", "Your darkfire now heals you for 15% of its damage." },
+  { CLASS_WARLOCK, 35, "debt", "You can now lay a debt on an enemy.  See HELP DEBT." },
+  { CLASS_WARLOCK, 47, "last bargain", "You have one last thing to offer the darklight.  See HELP LAST-BARGAIN." },
+  { CLASS_DAWNCALLER, 20, "daybreak", "Every fifth spell you cast in a fight now brings the dawn.  See HELP DAYBREAK." },
+  { CLASS_DAWNCALLER, 35, "high noon", "You can now put the sun right overhead.  See HELP NOON." },
+  { CLASS_DAWNCALLER, 47, "morning comes", "You can now call a friend back from death.  See HELP MORNING." }
 };
 
 bool has_power(struct char_data *ch, int power)
@@ -142,7 +150,10 @@ static const struct {
   { POWER_GLUT, 5 * 60, "glut" },
   { POWER_VIGIL, 3 * 60, "stand vigil" },
   { POWER_SHROUD, 2 * 60, "shroud" },
-  { POWER_ECLIPSE, 5 * 60, "eclipse" }
+  { POWER_ECLIPSE, 5 * 60, "eclipse" },
+  { POWER_LAST_BARGAIN, 30 * 60, "last bargain" },
+  { POWER_HIGH_NOON, 5 * 60, "high noon" },
+  { POWER_MORNING, 60 * 60, "morning comes" }
 };
 
 /* The seconds until ch can use a TIMED_ power again, or 0. */

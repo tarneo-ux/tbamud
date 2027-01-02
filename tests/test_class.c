@@ -312,6 +312,41 @@ void test_hunters_use_a_thiefs_items(void)
     }
 }
 
+/* The warlock and the dawncaller have the items, saves and attacks of a magic user. */
+void test_remort_casters_are_like_magic_users(void)
+{
+    static const int classes[] = { CLASS_WARLOCK, CLASS_DAWNCALLER };
+    static const int flags[] = { ITEM_ANTI_WARLOCK, ITEM_ANTI_DAWNCALLER };
+    struct char_data ch;
+    struct player_special_data player;
+    struct obj_data obj;
+    int i;
+
+    memset(&ch, 0, sizeof(ch));
+    memset(&player, 0, sizeof(player));
+    ch.player_specials = &player;
+    TEST_ASSERT_EQUAL_INT(CLASS_WARLOCK, parse_class('l'));
+    TEST_ASSERT_EQUAL_INT(CLASS_DAWNCALLER, parse_class('d'));
+    for (i = 0; i < 2; i++) {
+        memset(&obj, 0, sizeof(obj));
+        GET_CLASS(&ch) = classes[i];
+        TEST_ASSERT_TRUE(is_remort_class(classes[i]));
+        TEST_ASSERT_TRUE(IS_MAGE(&ch));
+        TEST_ASSERT_EQUAL_INT(level_exp(CLASS_MAGIC_USER, 40), level_exp(classes[i], 40));
+        TEST_ASSERT_EQUAL_INT(25, base_attack_bonus(classes[i], 50));
+        TEST_ASSERT_EQUAL_INT(27, base_save_bonus(classes[i], SAVING_WILL, 50));
+        TEST_ASSERT_EQUAL_INT(20, base_save_bonus(classes[i], SAVING_FORT, 50));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_WARRIOR);
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), flags[1 - i]);
+        TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_MAGIC_USER);
+        TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+        memset(&obj, 0, sizeof(obj));
+        SET_BIT_AR(GET_OBJ_EXTRA(&obj), flags[i]);
+        TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    }
+}
+
 /* =========================================================
  * main
  * ========================================================= */
@@ -363,5 +398,6 @@ int main(void)
     RUN_TEST(test_parse_class_hybrids);
     RUN_TEST(test_hybrids_have_their_own_item_flags);
     RUN_TEST(test_hunters_use_a_thiefs_items);
+    RUN_TEST(test_remort_casters_are_like_magic_users);
     return UNITY_END();
 }

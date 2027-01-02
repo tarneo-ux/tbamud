@@ -2868,10 +2868,10 @@ ACMD(do_show)
 
   /* show base attack bonuses */
   case 11:
-    len = strlcpy(buf, "LvL - Mu Cl Th Wa Sb Rg Pa Tg Re Gw Nb In\r\n-----------------------------------------\r\n", sizeof(buf));
+    len = strlcpy(buf, "LvL - Mu Cl Th Wa Sb Rg Pa Tg Re Gw Nb In Wl Dc\r\n-----------------------------------------------\r\n", sizeof(buf));
 
     for (j = 1; j < LVL_IMMORT; j++) {
-      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d\r\n", j,
+      nlen = snprintf(buf + len, sizeof(buf) - len,  "%-3d - %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d %-2d\r\n", j,
 				base_attack_bonus(CLASS_MAGIC_USER, j),
 				base_attack_bonus(CLASS_CLERIC, j),
 				base_attack_bonus(CLASS_THIEF, j),
@@ -2883,7 +2883,9 @@ ACMD(do_show)
 				base_attack_bonus(CLASS_REAVER, j),
 				base_attack_bonus(CLASS_GRAVEWARDEN, j),
 				base_attack_bonus(CLASS_NIGHTBLADE, j),
-				base_attack_bonus(CLASS_INQUISITOR, j));
+				base_attack_bonus(CLASS_INQUISITOR, j),
+				base_attack_bonus(CLASS_WARLOCK, j),
+				base_attack_bonus(CLASS_DAWNCALLER, j));
       if (len + nlen >= sizeof(buf))
         break;
       len += nlen;

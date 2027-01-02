@@ -298,6 +298,12 @@ if %actor.is_pc% && %actor.level% < 10
   elseif %actor.class% == Inquisitor
     set weapon 3136
     set armor 3137
+  elseif %actor.class% == Warlock
+    set weapon 3142
+    set armor 3143
+  elseif %actor.class% == Dawncaller
+    set weapon 3144
+    set armor 3145
   else
     set weapon 3069
     set armor 3072
@@ -559,6 +565,24 @@ if %actor.class% != %class%
   return 0
   %send% %actor% The silent doorkeeper raises a hand, and you find that you have stopped.
   %echoaround% %actor% The silent doorkeeper raises a hand, and %actor.name% stops short.
+end
+~
+#3030
+Lowest Landing Guildguard - 3050~
+0 q 100
+~
+* Check which door the player goes for, and which class it belongs to.
+if %direction% == west
+  set class Warlock
+elseif %direction% == east
+  set class Dawncaller
+else
+  halt
+end
+if %actor.class% != %class%
+  return 0
+  %send% %actor% The patient doorkeeper puts a foot across the way, and looks up at you.
+  %echoaround% %actor% The patient doorkeeper puts a foot across %actor.name%'s way.
 end
 ~
 #3099

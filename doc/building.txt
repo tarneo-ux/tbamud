@@ -1063,6 +1063,8 @@ but has no substantive effect otherwise. The flags have the following values:
 31)  ANTI_GRAVEWARDEN  Item cannot be used by the Gravewarden class.
 32)  ANTI_NIGHTBLADE Item cannot be used by the Nightblade class.
 33)  ANTI_INQUISITOR Item cannot be used by the Inquisitor class.
+34)  ANTI_WARLOCK    Item cannot be used by the Warlock class.
+35)  ANTI_DAWNCALLER Item cannot be used by the Dawncaller class.
 
 Wear Bitvector A bitvector (see section 2.4 on ‘Using Bitvectors’) with 
 the following values: 

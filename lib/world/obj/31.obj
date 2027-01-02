@@ -351,7 +351,7 @@ saber thirsting~
 a thirsting saber~
 A saber with a dark groove down its blade is lying here.~
 ~
-5 dgqmnopyzABCEF a 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCEF abc 0 0 an 0 0 0 0 0 0 0
 0 2 6 3
 5 1 0 1 0
 E
@@ -370,7 +370,7 @@ hauberk blood dark blood-dark~
 a blood-dark hauberk~
 A dark red hauberk is standing here with nobody in it.~
 ~
-9 dgqmnopyzABCEF a 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCEF abc 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 20 1 0 1 0
 E
@@ -387,7 +387,7 @@ maul gravekeeper~
 a gravekeeper's maul~
 A long-handled maul is standing here, head down.~
 ~
-5 dgqmnopyzABCDF a 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDF abc 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 7 1 0 1 0
 E
@@ -406,7 +406,7 @@ breastplate breast plate candle lit candle-lit~
 a candle-lit breastplate~
 A gray breastplate is standing here, with a small light behind its chest.~
 ~
-9 dgqmnopyzABCDF a 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDF abc 0 0 ad 0 0 0 0 0 0 0
 8 0 0 0
 20 1 0 1 0
 E
@@ -486,7 +486,7 @@ dagger night bladed night-bladed~
 a night-bladed dagger~
 A dagger is lying here, or a gap in the floor of the same shape.~
 ~
-5 dgqmnopyzABCDE a 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDE abc 0 0 an 0 0 0 0 0 0 0
 0 2 6 11
 1 1 0 1 0
 E
@@ -505,7 +505,7 @@ jacket coat dusk colored dusk-colored~
 a dusk-colored jacket~
 A jacket is lying here, the color of the sky just after sunset.~
 ~
-9 dgqmnopyzABCDE a 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDE abc 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 6 1 0 1 0
 E
@@ -522,7 +522,7 @@ mace questioner~
 a questioner's mace~
 A short white mace is standing here on its head.~
 ~
-5 dgqmnopyzABCDEF 0 0 0 an 0 0 0 0 0 0 0
+5 dgqmnopyzABCDEF bc 0 0 an 0 0 0 0 0 0 0
 0 2 6 7
 5 1 0 1 0
 E
@@ -541,7 +541,7 @@ coat white seeker~
 a seeker's white coat~
 A long white coat is folded here, without a speck of dust on it.~
 ~
-9 dgqmnopyzABCDEF 0 0 0 ad 0 0 0 0 0 0 0
+9 dgqmnopyzABCDEF bc 0 0 ad 0 0 0 0 0 0 0
 6 0 0 0
 6 1 0 1 0
 E
@@ -614,4 +614,134 @@ piece of mail behind it.
 ~
 A
 12 5
+#3142
+staff charred~
+a charred staff~
+A blackened staff is lying here, still warm at one end.~
+~
+5 dgqmnopyzABCDEF ac 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 1 0 1 0
+E
+staff charred~
+   It burned once from end to end, and then it changed its mind.  The warm end
+points at whoever you are thinking about.
+~
+A
+3 1
+A
+18 1
+A
+12 30
+#3143
+robe signatory ink black ink-black~
+a signatory's robe~
+An ink-black robe is folded here.~
+~
+9 dgqmnopyzABCDEF ac 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+4 1 0 1 0
+E
+robe signatory ink black ink-black~
+   The lining is covered in very small print.  The last line has been left blank,
+and there is a pen in the pocket.
+~
+A
+12 15
+#3144
+staff dawn tipped dawn-tipped~
+a dawn-tipped staff~
+A pale staff is leaning here, pink at the tip like an early sky.~
+~
+5 dgqmnopyzABCDEF ab 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 1 0 1 0
+E
+staff dawn tipped dawn-tipped~
+   Turn it as you like: the tip always points east.  It brightens a little before
+anyone would call it morning.
+~
+A
+4 1
+A
+18 1
+A
+12 30
+#3145
+robe morning gray morning-gray~
+a morning-gray robe~
+A gray robe is folded here, with a thin gold hem.~
+~
+9 dgqmnopyzABCDEF ab 0 0 ad 0 0 0 0 0 0 0
+4 0 0 0
+4 1 0 1 0
+E
+robe morning gray morning-gray~
+   The gold creeps up from the hem while you watch it, and is back at the bottom
+as soon as you look away.
+~
+A
+12 15
+#3146
+staff moneylender~
+a moneylender's staff~
+A tall staff with rows of little notches is leaning here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 500 0 15 0
+E
+staff moneylender~
+   There is a notch for everyone who owed, and a line through everyone who paid.
+There are not many lines.
+~
+A
+3 1
+A
+12 20
+#3147
+robe moneylender~
+a moneylender's robe~
+A robe of good dark cloth is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+3 0 0 0
+5 400 0 15 0
+E
+robe moneylender~
+   It is cut to look poorer than it is.
+~
+A
+12 13
+#3148
+staff bell ringer bell-ringer~
+a bell ringer's staff~
+A staff with a small brass bell on top is leaning here.~
+~
+5 0 0 0 0 an 0 0 0 0 0 0 0
+0 1 8 7
+3 500 0 15 0
+E
+staff bell ringer bell-ringer~
+   Somebody once had to walk the whole town with it before sunrise.  The bell has
+no clapper now.
+~
+A
+4 1
+A
+12 20
+#3149
+robe bell ringer bell-ringer~
+a bell ringer's robe~
+A warm woolen robe is lying here.~
+~
+9 0 0 0 0 ad 0 0 0 0 0 0 0
+3 0 0 0
+5 400 0 15 0
+E
+robe bell ringer bell-ringer~
+   It was made for cold mornings, and it has seen all of them.
+~
+A
+12 13
 $~

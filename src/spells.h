@@ -134,8 +134,11 @@
 #define SPELL_HOLY_STRIKE            88
 #define SPELL_UNRAVEL                89
 #define SPELL_MANABURN               90
+#define SPELL_DARKFIRE               91
+#define SPELL_SUNLANCE               92
+#define SPELL_FIRST_LIGHT            93
 /** Total Number of defined spells */
-#define NUM_SPELLS                   90
+#define NUM_SPELLS                   93
 
 /* Insert new spells here, up to MAX_SPELLS */
 #define MAX_SPELLS		    130
@@ -195,6 +198,9 @@
 #define SKILL_VERDICT               180
 /* An aasimar's daylight, for the same reason. */
 #define SKILL_DAYLIGHT              181
+/* A dawncaller's daybreak, and the end of a warlock's debt. */
+#define SKILL_DAYBREAK              182
+#define SKILL_DEBT                  183
 
 /* New skills may be added here up to MAX_SKILLS (200) */
 
@@ -354,6 +360,7 @@ int faerie_fire_penalty(int level);
 int armor_spell_bonus(int level);
 int spell_damage_type(int spellnum);
 int spell_power(struct char_data *ch, int spellnum);
+int grow_mage_damage(int level, int dam);
 int add_healing_power(struct char_data *ch, int healing);
 
 int spell_learn_cost(struct char_data *ch, int spellnum);
