@@ -99,11 +99,11 @@ static const char *class_text(int chclass)
       "     shields.";
   case CLASS_MONK:
     return "a fighter with bare hands, still between the dark and the light.  Has half\r\n"
-      "     of what each path gives, and pays half the price.  Gets mana from Wisdom.\r\n"
+      "     of what each path gives, and pays less for it.  Gets mana from Wisdom.\r\n"
       "     Wears what a thief can, but no weapons or shields.";
   case CLASS_PSION:
     return "a mind that turns between dark and light thoughts.  Has half of what each\r\n"
-      "     path gives, and pays half the price.  Gets mana from Intelligence.  Wears\r\n"
+      "     path gives, and pays less for it.  Gets mana from Intelligence.  Wears\r\n"
       "     and wields what a magic user can, but no shields.";
   }
   return "";

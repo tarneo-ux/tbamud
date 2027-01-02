@@ -40,7 +40,7 @@
 /* How many levels above them the undead still attack. */
 #define HUNTED_LEVELS         5
 
-/* A monk and a psion have half of both, and pay half the price of their own path: the
+/* A monk and a psion have half of both, and pay less of the price of their own path: the
  * undead attack them only up to their own level. */
 #define BALANCE_PERCENT       10
 
