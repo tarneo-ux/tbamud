@@ -53,7 +53,15 @@
 #define POWER_VERDICT          36
 #define POWER_STRONG_MARK      37
 #define POWER_RELENTLESS       38
-#define NUM_CLASS_POWERS       39
+#define POWER_BARGAIN          39
+#define POWER_PACT             40
+#define POWER_DEEP_DARKFIRE    41
+#define POWER_DEBT             42
+#define POWER_LAST_BARGAIN     43
+#define POWER_DAYBREAK         44
+#define POWER_HIGH_NOON        45
+#define POWER_MORNING          46
+#define NUM_CLASS_POWERS       47
 
 /* The elements in a spellblade's weapon: char_specials.imbued. */
 #define IMBUED_FIRE       (1 << 0)

@@ -29,6 +29,7 @@
 #include "hybrid.h"
 #include "darklight.h"
 #include "hunter.h"
+#include "caster.h"
 
 /* What a kill gives someone who yielded, in percent of their most. */
 #define FEED_PERCENT          20
@@ -461,6 +462,7 @@ void end_darklight_rounds(struct char_data *ch)
   if (s->hallow_rounds && --s->hallow_rounds == 0)
     send_to_char(ch, "The light in the ground you hallowed fades.\r\n");
   end_hunter_rounds(ch);
+  end_caster_rounds(ch);
 }
 
 /* End whatever of this still goes on, for someone who dies or remorts. */
@@ -470,6 +472,7 @@ void end_darklight(struct char_data *ch)
 
   s->harrow_wait = s->blood_price = s->glut_rounds = s->vigil_rounds = s->hallow_rounds = 0;
   end_hunter(ch);
+  end_caster(ch);
 }
 
 /* The lines that SCORE adds. */
@@ -492,4 +495,5 @@ void show_darklight_score(struct char_data *ch)
   if (s->vigil_rounds)
     score_line(ch, "Vigil", "%d more round%s", s->vigil_rounds, s->vigil_rounds == 1 ? "" : "s");
   show_hunter_score(ch);
+  show_caster_score(ch);
 }

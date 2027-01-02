@@ -43,6 +43,8 @@ const char *class_abbrevs[] = {
   "Gw",
   "Nb",
   "In",
+  "Wl",
+  "Dc",
   "\n"
 };
 
@@ -59,6 +61,8 @@ const char *pc_class_types[] = {
   "Gravewarden",
   "Nightblade",
   "Inquisitor",
+  "Warlock",
+  "Dawncaller",
   "\n"
 };
 
@@ -96,6 +100,8 @@ int parse_class(char arg)
   case 'g': return CLASS_GRAVEWARDEN;
   case 'n': return CLASS_NIGHTBLADE;
   case 'i': return CLASS_INQUISITOR;
+  case 'l': return CLASS_WARLOCK;
+  case 'd': return CLASS_DAWNCALLER;
   default:  return CLASS_UNDEFINED;
   }
 }
@@ -166,11 +172,11 @@ bitvector_t find_class_bitvector(const char *arg)
 /* #define PRAC_TYPE		3  should it say 'spell' or 'skill'?	*/
 
 int prac_params[4][NUM_CLASSES] = {
-  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA	NIG	INQ */
-  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80,	85,	85	},	/* learned level */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
-  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
-  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL	},	/* prac name */
+  /* MAG	CLE	THE	WAR	SPB	RUN	PAL	THR	REA	GRA	NIG	INQ	WLK	DAW */
+  { 75,		75,	85,	80,	80,	80,	80,	75,	80,	80,	85,	85,	75,	75	},	/* learned level */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* max per practice */
+  { 15,		15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15,	15	},	/* min per practice */
+  { SPELL,	SPELL,	SKILL,	SKILL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SPELL,	SKILL,	SPELL,	SPELL,	SPELL	},	/* prac name */
 };
 
 /* The appropriate rooms for each guildmaster/guildguard; controls which types
@@ -196,6 +202,8 @@ struct guild_info_type guild_info[] = {
  { CLASS_GRAVEWARDEN,   3075,    EAST   },
  { CLASS_NIGHTBLADE,    3075,    NORTH   },
  { CLASS_INQUISITOR,    3075,    SOUTH   },
+ { CLASS_WARLOCK,       3080,    WEST   },
+ { CLASS_DAWNCALLER,    3080,    EAST   },
 
 /* Brass Dragon */
   { -999 /* all */ ,	5065,	WEST	},
@@ -237,6 +245,8 @@ int base_save_bonus(int class_num, int type, int level)
     break;
   case CLASS_MAGIC_USER:
   case CLASS_THEURGE:
+  case CLASS_WARLOCK:
+  case CLASS_DAWNCALLER:
     good = (type == SAVING_WILL);
     break;
   default:
@@ -253,9 +263,9 @@ int base_save_bonus(int class_num, int type, int level)
  * medit_autoroll_stats), so these climb at close to the same pace. That keeps
  * the gap between the classes inside the range of a d20 at any level, and the
  * same formulas carry on past the current top level. Two levels in three
- * give warriors and the remort classes a point, against three in five for
- * clerics, thieves and the three warrior hybrids, and one in two for magic
- * users and theurges. */
+ * give warriors and the remort classes that fight with weapons a point, against
+ * three in five for clerics, thieves and the three warrior hybrids, and one in two
+ * for magic users, theurges, warlocks and dawncallers. */
 int base_attack_bonus(int class_num, int level)
 {
   if (level < 1)
@@ -276,6 +286,8 @@ int base_attack_bonus(int class_num, int level)
     return level * 3 / 5;
   case CLASS_MAGIC_USER:
   case CLASS_THEURGE:
+  case CLASS_WARLOCK:
+  case CLASS_DAWNCALLER:
     return level / 2;
   default:
     log("SYSERR: Unknown class %d in base_attack_bonus.", class_num);
@@ -408,6 +420,22 @@ void roll_real_abils(struct char_data *ch)
     ch->real_abils.intel = table[4];
     ch->real_abils.cha = table[5];
     break;
+  case CLASS_WARLOCK:
+    ch->real_abils.intel = table[0];
+    ch->real_abils.con = table[1];
+    ch->real_abils.dex = table[2];
+    ch->real_abils.wis = table[3];
+    ch->real_abils.str = table[4];
+    ch->real_abils.cha = table[5];
+    break;
+  case CLASS_DAWNCALLER:
+    ch->real_abils.wis = table[0];
+    ch->real_abils.intel = table[1];
+    ch->real_abils.con = table[2];
+    ch->real_abils.dex = table[3];
+    ch->real_abils.str = table[4];
+    ch->real_abils.cha = table[5];
+    break;
   }
   /* New scores hold no points from levels, so those can be spent again. */
   if (!IS_NPC(ch))
@@ -472,13 +500,13 @@ void begin_first_level(struct char_data *ch)
 }
 
 /* Practice sessions gained on reaching a new level. Thieves, warriors, the warrior
- * hybrids and the remort classes have the long skill lists, and gain three however
- * wise they are. Casters gain what their wisdom gives, but never fewer than two.
+ * hybrids and most remort classes have the long skill lists, and gain three however
+ * wise they are. Casters, the warlock and the dawncaller among them, gain what their wisdom gives, but never fewer than two.
  * Exposed so that anything reporting the number to a player reports what levelling
  * will actually give them. */
 int practices_per_level(struct char_data *ch)
 {
-  if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
+  if (IS_MAGE(ch) || IS_CLERIC(ch))
     return MAX(2, wis_app[base_score(ch, APPLY_WIS)].bonus);
 
   return 3;
@@ -505,7 +533,7 @@ void advance_level(struct char_data *ch)
   /* The score that a caster's magic comes from adds mana at the rate that
    * Constitution adds hit points. */
   mana_score = base_score(ch, IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) ||
-    IS_INQUISITOR(ch) ? APPLY_WIS : APPLY_INT);
+    IS_INQUISITOR(ch) || IS_DAWNCALLER(ch) ? APPLY_WIS : APPLY_INT);
   if (IS_THEURGE(ch))
     mana_score = (mana_score + base_score(ch, APPLY_WIS)) / 2;
 
@@ -559,6 +587,8 @@ void advance_level(struct char_data *ch)
     break;
 
   case CLASS_THEURGE:
+  case CLASS_WARLOCK:
+  case CLASS_DAWNCALLER:
     add_hp += rand_number(4, 9);
     add_mana = rand_number(GET_LEVEL(ch), (int)(1.5 * GET_LEVEL(ch)));
     add_mana = MAX(0, MIN(add_mana, 10) + con_app[mana_score].hitp);
@@ -630,12 +660,14 @@ int backstab_mult(int level)
 /* A hybrid class can use what a class it comes from can, so that no item needs a
  * flag for it, unless the flag of the hybrid itself says otherwise. A spellblade
  * swings a warrior's weapons in a thief's armor. The remort classes use what a
- * warrior can, or a thief in the case of the hunters, but fight without a shield. */
+ * warrior can, or a thief in the case of the hunters and a magic user in that of the
+ * casters, but fight without a shield. */
 static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
 {
   static const int own_flags[NUM_CLASSES] = { 0, 0, 0, 0,
     ITEM_ANTI_SPELLBLADE, ITEM_ANTI_RUNEGUARD, ITEM_ANTI_PALADIN, ITEM_ANTI_THEURGE,
-    ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN, ITEM_ANTI_NIGHTBLADE, ITEM_ANTI_INQUISITOR };
+    ITEM_ANTI_REAVER, ITEM_ANTI_GRAVEWARDEN, ITEM_ANTI_NIGHTBLADE, ITEM_ANTI_INQUISITOR,
+    ITEM_ANTI_WARLOCK, ITEM_ANTI_DAWNCALLER };
 
   if (OBJ_FLAGGED(obj, own_flags[GET_CLASS(ch)]))
     return TRUE;
@@ -652,6 +684,8 @@ static bool barred_from_hybrid(struct char_data *ch, struct obj_data *obj)
   case CLASS_SPELLBLADE:
     return OBJ_FLAGGED(obj, GET_OBJ_TYPE(obj) == ITEM_WEAPON ? ITEM_ANTI_WARRIOR : ITEM_ANTI_THIEF) != 0;
   case CLASS_THEURGE:
+  case CLASS_WARLOCK:
+  case CLASS_DAWNCALLER:
     return OBJ_FLAGGED(obj, ITEM_ANTI_MAGIC_USER) != 0;
   case CLASS_NIGHTBLADE:
   case CLASS_INQUISITOR:
@@ -992,6 +1026,43 @@ void init_spell_levels(void)
   spell_level(SPELL_SMITE, CLASS_INQUISITOR, 18);
   spell_level(SKILL_THIRD_ATTACK, CLASS_INQUISITOR, 20);
   spell_level(SKILL_COUNTER_ATTACK, CLASS_INQUISITOR, 36);
+
+  /* WARLOCK: the powers in hybrid.c come on top of these. */
+  spell_level(SPELL_DARKFIRE, CLASS_WARLOCK, 1);
+  spell_level(SKILL_MEDITATION, CLASS_WARLOCK, 3);
+  spell_level(SPELL_LESSER_MANA_SHIELD, CLASS_WARLOCK, 5);
+  spell_level(SKILL_ARCANE_LORE, CLASS_WARLOCK, 6);
+  spell_level(SPELL_BLINDNESS, CLASS_WARLOCK, 9);
+  spell_level(SKILL_EVADE, CLASS_WARLOCK, 12);
+  spell_level(SPELL_DARKNESS, CLASS_WARLOCK, 13);
+  spell_level(SPELL_CURSE, CLASS_WARLOCK, 14);
+  spell_level(SPELL_ENERGY_DRAIN, CLASS_WARLOCK, 16);
+  spell_level(SPELL_MIRROR_IMAGE, CLASS_WARLOCK, 18);
+  spell_level(SPELL_MANA_SHIELD, CLASS_WARLOCK, 20);
+  spell_level(SKILL_ARCANE_FOCUS, CLASS_WARLOCK, 31);
+  spell_level(SPELL_POWER_WORD_PAIN, CLASS_WARLOCK, 33);
+  spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_WARLOCK, 36);
+
+  /* DAWNCALLER: the same. */
+  spell_level(SPELL_SUNLANCE, CLASS_DAWNCALLER, 1);
+  spell_level(SPELL_FIRST_LIGHT, CLASS_DAWNCALLER, 3);
+  spell_level(SKILL_MEDITATION, CLASS_DAWNCALLER, 4);
+  spell_level(SPELL_CURE_BLIND, CLASS_DAWNCALLER, 4);
+  spell_level(SPELL_ARMOR, CLASS_DAWNCALLER, 5);
+  spell_level(SPELL_LESSER_MANA_SHIELD, CLASS_DAWNCALLER, 5);
+  spell_level(SPELL_BLESS, CLASS_DAWNCALLER, 7);
+  spell_level(SKILL_BANDAGE, CLASS_DAWNCALLER, 8);
+  spell_level(SPELL_REMOVE_POISON, CLASS_DAWNCALLER, 10);
+  spell_level(SPELL_DETECT_INVIS, CLASS_DAWNCALLER, 12);
+  spell_level(SKILL_EVADE, CLASS_DAWNCALLER, 14);
+  spell_level(SPELL_WORD_OF_RECALL, CLASS_DAWNCALLER, 15);
+  spell_level(SPELL_SANCTUARY, CLASS_DAWNCALLER, 17);
+  spell_level(SPELL_MANA_SHIELD, CLASS_DAWNCALLER, 20);
+  spell_level(SPELL_HEAL, CLASS_DAWNCALLER, 24);
+  spell_level(SPELL_REMOVE_CURSE, CLASS_DAWNCALLER, 26);
+  spell_level(SKILL_ARCANE_FOCUS, CLASS_DAWNCALLER, 31);
+  spell_level(SPELL_GREATER_MANA_SHIELD, CLASS_DAWNCALLER, 36);
+  spell_level(SPELL_HOLY_WORD, CLASS_DAWNCALLER, 44);
 }
 
 /* This is the exp given to implementors -- it must always be greater than the
@@ -1043,7 +1114,7 @@ int level_exp(int chclass, int level)
   }
 
   /* A hybrid pays what one of the classes it comes from does. */
-  if (chclass == CLASS_THEURGE)
+  if (chclass == CLASS_THEURGE || chclass == CLASS_WARLOCK || chclass == CLASS_DAWNCALLER)
     chclass = CLASS_MAGIC_USER;
   else if (chclass == CLASS_SPELLBLADE || chclass == CLASS_RUNEGUARD || chclass == CLASS_PALADIN ||
       is_remort_class(chclass))
@@ -1168,6 +1239,18 @@ static const char *hybrid_title(int chclass, int level)
       "the Silencer", "the Lantern Bearer",
       "the Bringer of Verdicts", "the Unswerving",
       "the Relentless", "the Last Judge" },
+    { /* Warlock */
+      "the Curious", "the Asker",
+      "the Signer of Names", "the Debtor",
+      "the Sworn", "the Keeper of Accounts",
+      "the Dark Flame", "the Collector",
+      "the Creditor", "the Darklight's Equal" },
+    { /* Dawncaller */
+      "the Early Riser", "the Lamplighter",
+      "the Gray Before Morning", "the Singer of First Light",
+      "the Caller", "the Spear of the Sun",
+      "the Golden Hour", "the High Noon",
+      "the Unsetting", "the Morning" },
   };
 
   if (level >= LVL_IMMORT)

@@ -420,6 +420,11 @@ STUB_ACMD(do_mark)
 STUB_ACMD(do_reveal)
 STUB_ACMD(do_censure)
 STUB_ACMD(do_verdict)
+STUB_ACMD(do_pact)
+STUB_ACMD(do_debt)
+STUB_ACMD(do_lastbargain)
+STUB_ACMD(do_noon)
+STUB_ACMD(do_morning)
 STUB_ACMD(do_hcontrol)
 STUB_ACMD(do_help)
 STUB_ACMD(do_helpcheck)
@@ -868,6 +873,16 @@ __attribute__((weak)) bool in_haven(struct char_data *ch) { (void)ch; return FAL
 /* hunter.c */
 __attribute__((weak)) bool censure_stops(struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) bool is_marked(struct char_data *vict) { (void)vict; return FALSE; }
+/* caster.c */
+__attribute__((weak)) int caster_spell_mana(int spellnum, int level) { (void)spellnum; (void)level; return 0; }
+__attribute__((weak)) bool caster_spell_is_free(struct char_data *ch, int spellnum) { (void)ch; (void)spellnum; return FALSE; }
+__attribute__((weak)) bool can_afford(struct char_data *ch, int mana) { return GET_MANA(ch) >= mana; }
+__attribute__((weak)) void pay_for_power(struct char_data *ch, int mana) { GET_MANA(ch) -= mana; }
+__attribute__((weak)) bool begin_caster_spell(struct char_data *ch, int spellnum) { (void)ch; (void)spellnum; return FALSE; }
+__attribute__((weak)) void end_caster_spell(struct char_data *ch, bool cast, bool counts) { (void)ch; (void)cast; (void)counts; }
+__attribute__((weak)) void first_light(struct char_data *ch, struct char_data *victim, int level)
+{ (void)ch; (void)victim; (void)level; }
+__attribute__((weak)) int darkfire_damage_type(struct char_data *victim) { (void)victim; return 0; }
 
 __attribute__((weak)) bool last_rune_holds(struct char_data *ch, int dam) { (void)ch; (void)dam; return FALSE; }
 __attribute__((weak)) int aura_save_bonus(struct char_data *ch) { (void)ch; return 0; }

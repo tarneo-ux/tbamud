@@ -32,6 +32,7 @@
 #include "race.h"
 #include "hybrid.h"
 #include "darklight.h"
+#include "caster.h"
 #include "remort.h"
 
 /* ------------------------------------------------------------------------
@@ -56,14 +57,14 @@ static const struct {
     "  - The undead never attack you first.\r\n"
     "  - In exchange, you recover half as fast by resting, and bandages do nothing\r\n"
     "    for you.\r\n",
-    { RACE_VAMPIRE, RACE_REVENANT, RACE_NONE }, { CLASS_REAVER, CLASS_NIGHTBLADE, CLASS_UNDEFINED } },
+    { RACE_VAMPIRE, RACE_REVENANT, RACE_NONE }, { CLASS_REAVER, CLASS_NIGHTBLADE, CLASS_WARLOCK, CLASS_UNDEFINED } },
   { "Ascended", "ascend",
     "You have fought it for so long that there is nothing left in you for it to\r\n"
     "hold.  Walk through it, and come out on the other side.\r\n"
     "  - Below half of your hit points, you deal 20% more damage and take 20% less.\r\n"
     "  - You see the undead coming, even if they are hidden.\r\n"
     "  - In exchange, every undead up to 5 levels above you attacks you on sight.\r\n",
-    { RACE_UNBOUND, RACE_AASIMAR, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_INQUISITOR, CLASS_UNDEFINED } }
+    { RACE_UNBOUND, RACE_AASIMAR, RACE_NONE }, { CLASS_GRAVEWARDEN, CLASS_INQUISITOR, CLASS_DAWNCALLER, CLASS_UNDEFINED } }
 };
 
 const char *path_name(int path)
@@ -87,6 +88,13 @@ static const char *class_text(int chclass)
   case CLASS_INQUISITOR:
     return "a thief who marks one enemy at a time, and lets nothing save it.  Gets\r\n"
       "     divine mana from Wisdom.  Wears and wields what a thief can, but no shields.";
+  case CLASS_WARLOCK:
+    return "a caster who pays the darklight for stronger fire.  Gets arcane mana from\r\n"
+      "     Intelligence.  Wears and wields what a magic user can, but no shields.";
+  case CLASS_DAWNCALLER:
+    return "a caster who burns enemies and heals friends with the same light.  Gets\r\n"
+      "     divine mana from Wisdom.  Wears and wields what a magic user can, but no\r\n"
+      "     shields.";
   }
   return "";
 }
@@ -117,6 +125,8 @@ static void suggest_scores(struct remort_choice *choice)
   static const int gravewarden[6] = { APPLY_STR, APPLY_CON, APPLY_WIS, APPLY_DEX, APPLY_INT, APPLY_CHA };
   static const int nightblade[6] = { APPLY_DEX, APPLY_STR, APPLY_CON, APPLY_INT, APPLY_WIS, APPLY_CHA };
   static const int inquisitor[6] = { APPLY_DEX, APPLY_STR, APPLY_CON, APPLY_WIS, APPLY_INT, APPLY_CHA };
+  static const int warlock[6] = { APPLY_INT, APPLY_CON, APPLY_DEX, APPLY_WIS, APPLY_STR, APPLY_CHA };
+  static const int dawncaller[6] = { APPLY_WIS, APPLY_INT, APPLY_CON, APPLY_DEX, APPLY_STR, APPLY_CHA };
   const int *wanted = reaver;
   int i;
 
@@ -126,6 +136,10 @@ static void suggest_scores(struct remort_choice *choice)
     wanted = nightblade;
   else if (choice->chclass == CLASS_INQUISITOR)
     wanted = inquisitor;
+  else if (choice->chclass == CLASS_WARLOCK)
+    wanted = warlock;
+  else if (choice->chclass == CLASS_DAWNCALLER)
+    wanted = dawncaller;
 
   for (i = 0; i < 6; i++)
     choice->scores[score_index(wanted[i])] = score_values[i];
@@ -161,8 +175,9 @@ static void show_scores(struct descriptor_data *d)
  * ------------------------------------------------------------------------ */
 
 /* Whether a skill or spell is one that nobody carries into another life: healing,
- * protection and extra attacks, which would do too much for everyone else, and what
- * takes a shield, which no remort class can use. */
+ * protection and extra attacks, which would do too much for everyone else, what
+ * takes a shield, which no remort class can use, and the spells that only a remort
+ * class has. */
 static bool never_remembered(int num)
 {
   switch (num) {
@@ -195,6 +210,10 @@ static bool never_remembered(int num)
   case SPELL_RUNE_SPITE:
   case SPELL_RUNE_HAVEN:
   case SPELL_RUNE_SEALING:
+
+  case SPELL_DARKFIRE:
+  case SPELL_SUNLANCE:
+  case SPELL_FIRST_LIGHT:
     return TRUE;
   }
   return FALSE;
@@ -397,6 +416,7 @@ static void unlearn(struct char_data *ch)
   GET_LAST_STAND(ch) = GET_LAST_BREATH(ch) = GET_LAST_SECOND_WIND(ch) = GET_LAST_VANISH(ch) = 0;
   for (i = 0; i < NUM_TIMED_POWERS; i++)
     GET_LAST_POWER(ch, i) = 0;
+  GET_PACT(ch) = PACT_NONE;
 }
 
 /* Make ch a new level 1 character. Their name, settings, aliases, mail, alignment,

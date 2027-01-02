@@ -97,7 +97,7 @@ int mana_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
+    if (IS_MAGE(ch) || IS_CLERIC(ch))
       gain *= 2;
     else if (IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_PALADIN(ch) ||
         IS_REAVER(ch) || IS_GRAVEWARDEN(ch) || IS_NIGHTBLADE(ch) || IS_INQUISITOR(ch))
@@ -161,7 +161,7 @@ int hit_gain(struct char_data *ch)
       break;
     }
 
-    if (IS_MAGIC_USER(ch) || IS_CLERIC(ch) || IS_THEURGE(ch))
+    if (IS_MAGE(ch) || IS_CLERIC(ch))
       gain /= 2;	/* Ouch. */
 
     gain += GET_MAX_HIT(ch) * PERCENT_GAIN / 100;

@@ -22,6 +22,7 @@
 #include "class.h"
 #include "race.h"
 #include "hybrid.h"
+#include "caster.h"
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
@@ -46,6 +47,8 @@ int spell_save_type(int spellnum)
   case SPELL_POWER_WORD_KILL:
   case SPELL_SCORCHING_RAY:
   case SPELL_SHOCKING_GRASP:
+  case SPELL_DARKFIRE:
+  case SPELL_SUNLANCE:
     return SAVING_NONE;
   case SPELL_BURNING_HANDS:
   case SPELL_CALL_LIGHTNING:
@@ -98,9 +101,10 @@ int spell_save_dc(struct char_data *ch, int level)
 {
   int ability = MAX(GET_INT(ch), GET_WIS(ch));
 
-  if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch))
+  if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_WARLOCK(ch))
     ability = GET_INT(ch);
-  else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) || IS_INQUISITOR(ch))
+  else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) || IS_INQUISITOR(ch) ||
+      IS_DAWNCALLER(ch))
     ability = GET_WIS(ch);
   else if (IS_THEURGE(ch))
     ability = ch->char_specials.casting_divine ? GET_WIS(ch) : GET_INT(ch);
@@ -564,6 +568,7 @@ int spell_damage_type(int spellnum)
   case SPELL_FLAME_STRIKE:
   case SPELL_FIRE_BREATH:
   case SPELL_FIRE_SHIELD:
+  case SPELL_DARKFIRE: /* Or death: see darkfire_damage_type(). */
     return DAMAGE_FIRE;
   case SPELL_CHILL_TOUCH:
   case SPELL_ICE_STORM:
@@ -591,6 +596,8 @@ int spell_damage_type(int spellnum)
   case SKILL_HALLOW:
   case SKILL_FINAL_REST:
   case SKILL_DAYLIGHT:
+  case SPELL_SUNLANCE:
+  case SKILL_DAYBREAK:
     return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
@@ -662,10 +669,15 @@ static int roll_spell_damage(const struct spell_dice *roll, char *buf, size_t si
   return total;
 }
 
-/* Magic users and theurges learn almost no stronger damage spell after level 30, so
+/* Magic users, theurges and the two remort casters learn almost no stronger damage spell after level 30, so
  * above it their damage spells grow by this many tenths of a percent for each level. */
 #define MAGE_GROWTH_LEVEL  30
 #define MAGE_GROWTH_RATE   35
+
+int grow_mage_damage(int level, int dam)
+{
+  return dam + dam * MAX(0, level - MAGE_GROWTH_LEVEL) * MAGE_GROWTH_RATE / 1000;
+}
 
 /* Add a high level magic user's bonus to a spell's damage, and to the
  * description of the roll in buf. */
@@ -674,10 +686,10 @@ static int add_mage_growth(int level, struct char_data *ch, int dam, char *buf, 
   int grown;
   size_t len = strlen(buf);
 
-  if ((!IS_MAGIC_USER(ch) && !IS_THEURGE(ch)) || level <= MAGE_GROWTH_LEVEL)
+  if (!IS_MAGE(ch) || level <= MAGE_GROWTH_LEVEL)
     return dam;
 
-  grown = dam + dam * (level - MAGE_GROWTH_LEVEL) * MAGE_GROWTH_RATE / 1000;
+  grown = grow_mage_damage(level, dam);
   if (len < size)
     snprintf(buf + len, size - len, ", raised to %d by level %d", grown, level);
 
@@ -736,7 +748,8 @@ static void show_spell_damage(struct char_data *ch, struct char_data *victim, in
 			      const char *rolled, const char *save_result, int hit, int hits)
 {
   const char *attack = HAS_SPELL_ROUTINE(spellnum, MAG_ATTACK) ? "Attack hit" : "No attack roll";
-  const char *type = damage_types[spell_damage_type(spellnum)];
+  const char *type = damage_types[spellnum == SPELL_DARKFIRE ? darkfire_damage_type(victim) :
+    spell_damage_type(spellnum)];
   char count[64] = "";
 
   if (hits > 1)
@@ -774,7 +787,7 @@ bool power_word_fails(struct char_data *ch, struct char_data *victim, int spelln
 static int spell_damage_hit(int level, struct char_data *ch, struct char_data *victim,
 			    int spellnum, int savetype, int hit, int hits)
 {
-  int dam = 0, dealt, hit_before;
+  int dam = 0, dealt, hit_before, raised;
   bool saved = FALSE;
   struct spell_dice roll = { 0, 0, 0, 0 };
   char rolled[256] = "", save_result[64] = "no save";
@@ -857,6 +870,14 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     snprintf(rolled, sizeof(rolled), "%d mana burned", dam);
     break;
 
+    /* The remort casters */
+  case SPELL_DARKFIRE:
+    roll = one_roll(2 + level * 10 / 35, 6, level / 2);
+    break;
+  case SPELL_SUNLANCE:
+    roll = one_roll(2 + level / 4, 6, level / 2);
+    break;
+
     /* Multitarget spells: the damage of one hit */
   case SPELL_SCORCHING_RAY:
     roll = one_roll(2, 6, 1);
@@ -899,6 +920,10 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     dam = add_confluence(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = add_spell_power(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
+    raised = caster_spell_damage(ch, victim, spellnum, dam);
+    if (raised != dam && strlen(rolled) < sizeof(rolled))
+      snprintf(rolled + strlen(rolled), sizeof(rolled) - strlen(rolled), ", raised to %d", raised);
+    dam = raised;
   }
 
   /* divide damage by two if victim makes his saving throw */
@@ -916,6 +941,9 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   /* and finally, inflict the damage */
   hit_before = GET_HIT(victim);
   dealt = damage_with_count(ch, victim, dam, spellnum, MAX(1, roll.rolls));
+
+  /* A killing blow answers -1. */
+  caster_spell_effects(ch, victim, spellnum, MIN(dealt < 0 ? dam : dealt, MAX(0, hit_before)));
 
   if (spellnum == SPELL_UNRAVEL && !saved && dealt > 0 && !DEAD(victim))
     end_sanctuary(ch, victim);

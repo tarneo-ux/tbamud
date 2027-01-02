@@ -26,6 +26,7 @@
 #include "hybrid.h"
 #include "darklight.h"
 #include "hunter.h"
+#include "caster.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -377,7 +378,10 @@ static void finish_kill(struct char_data *ch, struct char_data *killer,
   ch->char_specials.regen_rounds = 0;
   end_darklight(ch);
   if (apply_death_penalty) {
+    int exp_before = GET_EXP(ch);
+
     gain_exp(ch, -(GET_EXP(ch) / 2));
+    remember_death(ch, exp_before - GET_EXP(ch));
     if (!IS_NPC(ch)) {
       REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_KILLER);
       REMOVE_BIT_AR(PLR_FLAGS(ch), PLR_THIEF);
@@ -844,7 +848,8 @@ static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktyp
 {
   bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD &&
     attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER && attacktype != SKILL_HARROW &&
-    attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST && attacktype != SKILL_DAYLIGHT;
+    attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST && attacktype != SKILL_DAYLIGHT &&
+    attacktype != SKILL_DAYBREAK && attacktype != SKILL_DEBT;
 
   if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
@@ -869,6 +874,9 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   int wound, shield; /* What gets through a shield, and what the shield had. */
   /* Who to thank or blame: ch, unless poison is doing the damage. */
   struct char_data *killer = poisoner ? poisoner : ch;
+
+  if (attacktype == SPELL_DARKFIRE)
+    damage_type = darkfire_damage_type(victim);
 
   /* The damage below can set off triggers that do damage of their own. */
   landing_critical = FALSE;
@@ -946,11 +954,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
   if (AFF_FLAGGED(ch, AFF_INVISIBLE) || AFF_FLAGGED(ch, AFF_HIDE))
     appear(ch);
 
-  /* A sanctuary blocks part of the damage, down to 1 at the least. */
-  if (dam >= 2)
+  /* A sanctuary blocks part of the damage, down to 1 at the least. What a debt collects
+   * has been through all of this already. */
+  if (dam >= 2 && attacktype != SKILL_DEBT)
     dam = MAX(1, dam * (100 - sanctuary_percent(victim)) / 100);
   /* A rune of haven and a gravewarden's sanctum add nothing to one, or to each other. */
-  if (dam >= 2 && !sanctuary_percent(victim)) {
+  if (dam >= 2 && attacktype != SKILL_DEBT && !sanctuary_percent(victim)) {
     if (in_sanctum(victim))
       dam = MAX(1, dam * (100 - SANCTUM_PERCENT) / 100);
     else if (in_haven(victim))
@@ -962,11 +971,12 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
 
   /* Spells and skills stop at 100, or higher for a spell with power from items.
    * Weapon hits do not, so that the limit never cuts a critical hit short, and
-   * neither does an execution or a verdict. */
-  if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE && attacktype != SKILL_VERDICT)
-    dam = MIN(dam, 100 + spell_power(ch, attacktype));
+   * neither does an execution, a verdict or a debt. */
+  if (!IS_WEAPON(attacktype) && attacktype != SKILL_EXECUTE && attacktype != SKILL_VERDICT &&
+      attacktype != SKILL_DEBT)
+    dam = MIN(dam, spell_damage_limit(ch, attacktype, 100 + spell_power(ch, attacktype)));
   dam = MAX(dam, 0);
-  if (ch != victim) {
+  if (ch != victim && attacktype != SKILL_DEBT) {
     dam = darklight_damage(ch, victim, dam);
     dam = aegis_share(victim, dam);
   }
@@ -983,6 +993,7 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
     GET_HIT(victim) = MAX(1, last_stand);
   else
     GET_HIT(victim) -= wound;
+  add_to_debt(victim, wound, attacktype);
   update_pos(victim);
 
   /* The hit has landed. XP and combat messages may run scripts that move
@@ -1643,7 +1654,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     w_type = type == SKILL_SECOND_BACKSTAB ? SKILL_BACKSTAB : type;
 
   /* The attack roll is a d20 plus this, and has to reach the armor class. */
-  bonus = attack_bonus(ch) - penalty - eclipse_penalty(ch, victim);
+  bonus = attack_bonus(ch) - penalty - eclipse_penalty(ch, victim) - noon_penalty(ch, victim);
   if (is_bane_of(wielded, victim))
     bonus += BANE_HIT_BONUS;
   victim_ac = compute_armor_class(victim);
@@ -2010,6 +2021,7 @@ void perform_violence(void)
   pain_everyone();
   burn_on_hallowed_ground();
   relentless_strikes();
+  shine_at_noon();
   regenerate();
   focus_mana();
   pick_up_weapons();
@@ -2095,4 +2107,5 @@ void perform_violence(void)
   }
 
   end_tricks();
+  collect_debts();
 }

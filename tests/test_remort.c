@@ -127,6 +127,9 @@ static void test_what_can_be_remembered(void)
   /* The new class learns it as early. */
   TEST_ASSERT_FALSE(can_remember(&ch, SPELL_BLESS, CLASS_GRAVEWARDEN));
   TEST_ASSERT_TRUE(can_remember(&ch, SPELL_BLESS, CLASS_REAVER));
+  /* What only a remort class has. */
+  SET_SKILL(&ch, SPELL_SUNLANCE, 100);
+  TEST_ASSERT_FALSE(can_remember(&ch, SPELL_SUNLANCE, CLASS_REAVER));
   /* Never learned at all. */
   SET_SKILL(&ch, SPELL_SUMMON, 0);
   TEST_ASSERT_FALSE(can_remember(&ch, SPELL_SUMMON, CLASS_GRAVEWARDEN));
@@ -213,6 +216,26 @@ static void test_the_hunters_want_dexterity_first(void)
   TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
   TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_DEX)]);
   TEST_ASSERT_EQUAL_INT(12, desc.remort->scores[score_index(APPLY_WIS)]);
+  say("cancel");
+}
+
+static void test_the_casters_want_what_their_mana_comes_from(void)
+{
+  say("begin");
+  say("yield");
+  say("vampire");
+  say("warlock");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_INT)]);
+  TEST_ASSERT_EQUAL_INT(14, desc.remort->scores[score_index(APPLY_CON)]);
+  say("cancel");
+  say("begin");
+  say("ascend");
+  say("aasimar");
+  say("dawncaller");
+  TEST_ASSERT_EQUAL_INT(STEP_SCORES, desc.remort->step);
+  TEST_ASSERT_EQUAL_INT(16, desc.remort->scores[score_index(APPLY_WIS)]);
+  TEST_ASSERT_EQUAL_INT(14, desc.remort->scores[score_index(APPLY_INT)]);
   say("cancel");
 }
 
@@ -352,6 +375,7 @@ int main(void)
   RUN_TEST(test_cancelling_changes_nothing);
   RUN_TEST(test_a_path_keeps_to_its_own_races_and_classes);
   RUN_TEST(test_the_hunters_want_dexterity_first);
+  RUN_TEST(test_the_casters_want_what_their_mana_comes_from);
   RUN_TEST(test_remort_starts_over);
   RUN_TEST(test_memories_come_back_at_their_level);
   RUN_TEST(test_a_second_remort_keeps_or_swaps);

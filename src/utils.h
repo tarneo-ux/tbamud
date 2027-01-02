@@ -682,6 +682,8 @@ do                                                              \
 #define GET_LAST_POWER(ch, i)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.last_power[i]))
 /** How ch has answered the darklight: a PATH_ number. */
 #define GET_PATH(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.path))
+/** The pact that ch has sworn as a warlock: a PACT_ number. See caster.c. */
+#define GET_PACT(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.pact))
 /** Times ch has begun again at level 1. See remort.c. */
 #define GET_REMORTS(ch)  CHECK_PLAYER_SPECIAL((ch), ((ch)->player_specials->saved.remorts))
 /** The race and class of ch's first life, once they have remorted. */
@@ -1008,6 +1010,14 @@ do                                                              \
 /** 1 if ch is an inquisitor, 0 if not. */
 #define IS_INQUISITOR(ch)	(!IS_NPC(ch) && \
         (GET_CLASS(ch) == CLASS_INQUISITOR))
+/** 1 if ch is a warlock, 0 if not. */
+#define IS_WARLOCK(ch)		(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_WARLOCK))
+/** 1 if ch is a dawncaller, 0 if not. */
+#define IS_DAWNCALLER(ch)	(!IS_NPC(ch) && \
+        (GET_CLASS(ch) == CLASS_DAWNCALLER))
+/** 1 if ch has the magic of a magic user, and little else to fight with. */
+#define IS_MAGE(ch)		(IS_MAGIC_USER(ch) || IS_THEURGE(ch) || IS_WARLOCK(ch) || IS_DAWNCALLER(ch))
 /** 1 if ch gave in to the darklight, 0 if not. */
 #define IS_YIELDED(ch)		(!IS_NPC(ch) && GET_PATH(ch) == PATH_YIELDED)
 /** 1 if ch rose beyond the darklight, 0 if not. */

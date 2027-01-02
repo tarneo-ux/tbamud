@@ -120,6 +120,7 @@ static int test_install_file(const char *scratch, const char *dest)
 #define fclose test_fclose
 #define genolc_install_file test_install_file
 #include "players.c"
+#include "caster.h"
 #undef genolc_install_file
 #undef fclose
 #undef fflush
@@ -793,8 +794,8 @@ static void test_an_earlier_life_is_saved(void)
   struct player_special_data specials;
   FILE *fl;
 
-  write_player("adam", "Levl: 20\nTopL: 50\nRmrt: 1 2 9 7\nRmAb: 0 138 4 88\nRmAb: 1 32 16 70\n", 20);
-  write_player("beth", "Levl: 20\nTopL: 50\nRmrt: 7 1 9 7\nRmAb: 5 138 4 88\nRmAb: 0 99999 4 88\n", 20);
+  write_player("adam", "Levl: 20\nTopL: 50\nRmrt: 1 2 9 7\nRmAb: 0 138 4 88\nRmAb: 1 32 16 70\nPact: 2\n", 20);
+  write_player("beth", "Levl: 20\nTopL: 50\nRmrt: 7 1 9 7\nRmAb: 5 138 4 88\nRmAb: 0 99999 4 88\nPact: 9\n", 20);
   write_player("cara", "Levl: 20\nTopL: 50\n", 20);
   TEST_ASSERT_NOT_NULL(fl = fopen(PLAYER_INDEX_PATH, "a"));
   fprintf(fl, "~\n");
@@ -810,12 +811,14 @@ static void test_an_earlier_life_is_saved(void)
   TEST_ASSERT_EQUAL_INT(4, GET_REMEMBERED(&ch, 0).level);
   TEST_ASSERT_EQUAL_INT(88, GET_REMEMBERED(&ch, 0).learned);
   TEST_ASSERT_EQUAL_INT(32, GET_REMEMBERED(&ch, 1).num);
+  TEST_ASSERT_EQUAL_INT(PACT_CHAINS, GET_PACT(&ch));
 
   /* Nonsense counts for nothing. */
   load_player("beth", &ch, &specials);
   TEST_ASSERT_EQUAL_INT(PATH_NONE, GET_PATH(&ch));
   TEST_ASSERT_EQUAL_INT(0, GET_REMORTS(&ch));
   TEST_ASSERT_EQUAL_INT(0, GET_REMEMBERED(&ch, 0).num);
+  TEST_ASSERT_EQUAL_INT(PACT_NONE, GET_PACT(&ch));
 
   load_player("cara", &ch, &specials);
   TEST_ASSERT_EQUAL_INT(0, GET_REMORTS(&ch));

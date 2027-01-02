@@ -22,6 +22,7 @@
 #include "hybrid.h"
 #include "darklight.h"
 #include "hunter.h"
+#include "caster.h"
 
 /* Globals defined strongly in test_stubs.c */
 extern FILE *logfile;
@@ -6839,6 +6840,332 @@ static void test_the_end_of_a_life_ends_what_hunters_do(void)
   TEST_ASSERT_FALSE(shroud_hides(ch));
 }
 
+/* ---- The warlock and the dawncaller ---- */
+
+static struct char_data *new_caster(int path, int chclass, int level)
+{
+  struct char_data *ch = new_remort(path, chclass, level);
+
+  mag_assign_spells();
+  spell_info[SPELL_DARKFIRE].min_level[CLASS_WARLOCK] = 1;
+  spell_info[SPELL_SUNLANCE].min_level[CLASS_DAWNCALLER] = 1;
+  spell_info[SPELL_FIRST_LIGHT].min_level[CLASS_DAWNCALLER] = 1;
+  SET_SKILL(ch, SPELL_DARKFIRE, 100);
+  SET_SKILL(ch, SPELL_SUNLANCE, 100);
+  SET_SKILL(ch, SPELL_FIRST_LIGHT, 100);
+  return ch;
+}
+
+static void test_the_casters_spells_grow_with_the_level(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 20);
+  struct char_data *mob = new_opponent(), *undead = new_undead(20);
+  int i, dam;
+
+  for (i = 0; i < 100; i++) {
+    GET_HIT(mob) = GET_MAX_HIT(mob);
+    dam = mag_damage(20, ch, mob, SPELL_DARKFIRE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam >= 7 + 10 && dam <= 42 + 10);
+  }
+  end_fight(ch, mob);
+  TEST_ASSERT_EQUAL_INT(10, mag_manacost(ch, SPELL_DARKFIRE));
+  GET_LEVEL(ch) = 50;
+  TEST_ASSERT_EQUAL_INT(20 * 100 / 150, mag_manacost(ch, SPELL_DARKFIRE));
+
+  ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 20);
+  TEST_ASSERT_EQUAL_INT(15, mag_manacost(ch, SPELL_SUNLANCE));
+  TEST_ASSERT_EQUAL_INT(20, mag_manacost(ch, SPELL_FIRST_LIGHT));
+  for (i = 0; i < 100; i++) {
+    GET_HIT(mob) = GET_HIT(undead) = 30000;
+    dam = mag_damage(20, ch, mob, SPELL_SUNLANCE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam >= 7 + 10 && dam <= 42 + 10);
+    dam = mag_damage(20, ch, undead, SPELL_SUNLANCE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam >= 17 * 3 / 2 && dam <= 52 * 3 / 2);
+  }
+  /* A first light does not get cheaper. */
+  GET_LEVEL(ch) = 50;
+  TEST_ASSERT_EQUAL_INT(38, mag_manacost(ch, SPELL_FIRST_LIGHT));
+  end_fight(ch, mob);
+  end_fight(ch, undead);
+}
+
+static void test_darkfire_burns_as_what_is_resisted_less(void)
+{
+  struct char_data *mob = new_opponent();
+
+  TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, darkfire_damage_type(mob));
+  resisted_type = DAMAGE_FIRE;
+  TEST_ASSERT_EQUAL_INT(DAMAGE_DEATH, darkfire_damage_type(mob));
+  resisted_type = DAMAGE_DEATH;
+  TEST_ASSERT_EQUAL_INT(DAMAGE_FIRE, darkfire_damage_type(mob));
+  resisted_type = DAMAGE_NONE;
+}
+
+static void test_a_bargain_pays_for_spells_in_blood(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 7);
+  struct char_data *mob = new_opponent();
+
+  /* Darkfire costs 6 at levels 7 and 8. */
+  GET_MANA(ch) = 1;
+  TEST_ASSERT_FALSE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  GET_LEVEL(ch) = 8;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_EQUAL_INT(0, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(3, hurt(ch));
+  /* Mana first, if there is enough. */
+  GET_MANA(ch) = 7;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_EQUAL_INT(1, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(3, hurt(ch));
+  /* It never takes the last hit point. */
+  GET_MANA(ch) = 0;
+  GET_HIT(ch) = 3;
+  TEST_ASSERT_FALSE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_EQUAL_INT(3, GET_HIT(ch));
+  GET_HIT(ch) = 4;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_EQUAL_INT(1, GET_HIT(ch));
+  end_fight(ch, mob);
+}
+
+static void test_a_pact_is_sworn_once(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 19);
+
+  run(do_pact, ch, "ruin forever");
+  TEST_ASSERT_EQUAL_INT(PACT_NONE, GET_PACT(ch));
+  GET_LEVEL(ch) = 20;
+  run(do_pact, ch, "");
+  run(do_pact, ch, "ruin");
+  run(do_pact, ch, "nonsense forever");
+  TEST_ASSERT_EQUAL_INT(PACT_NONE, GET_PACT(ch));
+  run(do_pact, ch, "ruin forever");
+  TEST_ASSERT_EQUAL_INT(PACT_RUIN, GET_PACT(ch));
+  run(do_pact, ch, "hunger forever");
+  TEST_ASSERT_EQUAL_INT(PACT_RUIN, GET_PACT(ch));
+}
+
+static void test_what_each_pact_does_to_darkfire(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 20);
+  struct char_data *mob = new_opponent();
+  int i, dam, doubled = 0, slowed = 0;
+
+  /* Hunger, and the deeper darkfire of level 30 on top. */
+  GET_PACT(ch) = PACT_HUNGER;
+  GET_HIT(ch) = 1000;
+  dam = mag_damage(20, ch, mob, SPELL_DARKFIRE, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(1000 + dam * 15 / 100, GET_HIT(ch));
+  GET_LEVEL(ch) = 30;
+  GET_HIT(ch) = 1000;
+  dam = mag_damage(30, ch, mob, SPELL_DARKFIRE, SAVING_NONE);
+  TEST_ASSERT_EQUAL_INT(1000 + dam * 30 / 100, GET_HIT(ch));
+
+  GET_PACT(ch) = PACT_CHAINS;
+  for (i = 0; i < 1000; i++) {
+    GET_HIT(mob) = GET_MAX_HIT(mob);
+    mob->char_specials.slowed = 0;
+    mag_damage(30, ch, mob, SPELL_DARKFIRE, SAVING_NONE);
+    slowed += mob->char_specials.slowed > 0;
+  }
+  TEST_ASSERT_INT_WITHIN(70, 330, slowed);
+
+  /* Ruin doubles the limit too. Nothing but a doubled one is above 100. */
+  GET_PACT(ch) = PACT_RUIN;
+  GET_LEVEL(ch) = 50;
+  for (i = 0; i < 1000; i++) {
+    GET_HIT(mob) = GET_MAX_HIT(mob);
+    dam = mag_damage(50, ch, mob, SPELL_DARKFIRE, SAVING_NONE);
+    TEST_ASSERT_TRUE(dam <= 200);
+    doubled += dam > 100;
+  }
+  TEST_ASSERT_INT_WITHIN(60, 200, doubled);
+  end_fight(ch, mob);
+}
+
+static void test_a_debt_collects_a_quarter_of_the_damage(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 35);
+  struct char_data *friend = new_fighter(35);
+  struct char_data *mob = new_opponent();
+  int i, before;
+
+  ch->script_id = 7001;
+  run(do_debt, ch, "guard");
+  TEST_ASSERT_EQUAL_INT(980, GET_MANA(ch));
+  TEST_ASSERT_TRUE(FIGHTING(ch) == mob);
+  /* Anyone's blows count, and the limit for spells does not. */
+  for (i = 0; i < 10; i++)
+    damage(friend, mob, 100, TYPE_HIT);
+  before = hurt(mob);
+  TEST_ASSERT_EQUAL_INT(1000, before);
+  SET_BIT_AR(AFF_FLAGS(mob), AFF_SANCTUARY);
+  for (i = 0; i < 4; i++)
+    collect_debts();
+  TEST_ASSERT_EQUAL_INT(before, hurt(mob));
+  collect_debts();
+  TEST_ASSERT_EQUAL_INT(before + 250, hurt(mob));
+  collect_debts();
+  TEST_ASSERT_EQUAL_INT(before + 250, hurt(mob));
+  /* Once every ten rounds. */
+  run(do_debt, ch, "");
+  TEST_ASSERT_EQUAL_INT(980, GET_MANA(ch));
+  for (i = 0; i < 10; i++)
+    end_darklight_rounds(ch);
+  run(do_debt, ch, "");
+  TEST_ASSERT_EQUAL_INT(960, GET_MANA(ch));
+  end_fight(ch, mob);
+  if (FIGHTING(friend))
+    stop_fighting(friend);
+}
+
+static void test_a_last_bargain_is_free_and_costs_half(void)
+{
+  struct char_data *ch = new_caster(PATH_YIELDED, CLASS_WARLOCK, 47);
+  struct char_data *mob = new_opponent();
+
+  GET_PACT(ch) = PACT_RUIN;  /* Which must not double it again. */
+  run(do_lastbargain, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, hurt(ch));
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(GET_MAX_HIT(ch) / 2, GET_HIT(ch));
+  TEST_ASSERT_TRUE(hurt(mob) > 100 && hurt(mob) <= 200);
+  GET_PACT(ch) = PACT_NONE;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_DARKFIRE));
+  TEST_ASSERT_TRUE(GET_MANA(ch) < 1000);
+  /* Once every half hour. */
+  run(do_lastbargain, ch, "");
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.last_bargain);
+  end_fight(ch, mob);
+}
+
+static void test_first_light_heals_one_and_the_group_a_little(void)
+{
+  struct char_data *ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 19);
+  struct char_data *friend = new_fighter(20), *other = new_fighter(20), *stranger = new_fighter(20);
+
+  join_group(friend, create_group(ch));
+  join_group(other, GROUP(ch));
+  GET_HIT(ch) = GET_HIT(friend) = GET_HIT(other) = GET_HIT(stranger) = 1000;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, friend, NULL, SPELL_FIRST_LIGHT));
+  TEST_ASSERT_TRUE(GET_HIT(friend) >= 1040 && GET_HIT(friend) <= 1054);
+  TEST_ASSERT_TRUE(GET_HIT(other) >= 1010 && GET_HIT(other) <= 1013);
+  TEST_ASSERT_EQUAL_INT(GET_HIT(other), GET_HIT(ch));
+  TEST_ASSERT_EQUAL_INT(1000, GET_HIT(stranger));
+  leave_group(other);
+  leave_group(friend);
+  leave_group(ch);
+}
+
+static void test_every_fifth_spell_brings_the_dawn(void)
+{
+  struct char_data *ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 20);
+  struct char_data *mob = new_opponent(), *second = new_opponent(), *bystander = new_opponent();
+  int i, before;
+
+  /* A friendly spell outside a fight does not count. */
+  TEST_ASSERT_TRUE(cast_known_spell(ch, ch, NULL, SPELL_FIRST_LIGHT));
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.dawn);
+  set_fighting(ch, mob);
+  set_fighting(mob, ch);
+  set_fighting(second, ch);
+  GET_MANA(ch) = 1000;
+  for (i = 0; i < 4; i++)
+    TEST_ASSERT_TRUE(cast_known_spell(ch, ch, NULL, SPELL_FIRST_LIGHT));
+  TEST_ASSERT_EQUAL_INT(920, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(0, hurt(second));
+  GET_HIT(ch) = 1000;
+  TEST_ASSERT_TRUE(cast_known_spell(ch, mob, NULL, SPELL_SUNLANCE));
+  TEST_ASSERT_EQUAL_INT(920, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(1000 + GET_MAX_HIT(ch) / 10, GET_HIT(ch));
+  before = hurt(second);
+  TEST_ASSERT_TRUE(before >= 6 && before <= 36);
+  TEST_ASSERT_TRUE(hurt(mob) >= 17 + 6);
+  TEST_ASSERT_EQUAL_INT(0, hurt(bystander));
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.dawn);
+  stop_fighting(second);
+  end_fight(ch, mob);
+}
+
+static void test_high_noon_blinds_enemies_and_heals_friends(void)
+{
+  struct char_data *ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 35);
+  struct char_data *friend = new_fighter(20);
+  struct char_data *mob = new_opponent();
+  int i;
+
+  join_group(friend, create_group(ch));
+  TEST_ASSERT_EQUAL_INT(0, noon_penalty(mob, friend));
+  run(do_noon, ch, "");
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  TEST_ASSERT_EQUAL_INT(2, noon_penalty(mob, ch));
+  TEST_ASSERT_EQUAL_INT(2, noon_penalty(mob, friend));
+  TEST_ASSERT_EQUAL_INT(0, noon_penalty(ch, mob));
+  GET_HIT(friend) = 1000;
+  for (i = 0; i < 5; i++) {
+    shine_at_noon();
+    end_darklight_rounds(ch);
+  }
+  TEST_ASSERT_EQUAL_INT(1000 + 3 * (GET_MAX_HIT(friend) / 20), GET_HIT(friend));
+  TEST_ASSERT_EQUAL_INT(0, noon_penalty(mob, ch));
+  run(do_noon, ch, "");
+  TEST_ASSERT_EQUAL_INT(970, GET_MANA(ch));
+  leave_group(friend);
+  leave_group(ch);
+}
+
+static void test_morning_brings_back_a_friend_and_what_they_lost(void)
+{
+  struct char_data *ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 47);
+  struct char_data *friend = new_fighter(20);
+
+  GET_PC_NAME(ch) = strdup("Aurora");
+  GET_PC_NAME(friend) = strdup("Bram");
+  GET_IDNUM(ch) = 901;
+  GET_IDNUM(friend) = 902;
+  GET_EXP(friend) = 5000;
+
+  /* Nobody has died. */
+  run(do_morning, ch, "bram");
+  run(do_morning, friend, "");
+  TEST_ASSERT_EQUAL_INT(0, GET_LAST_POWER(ch, TIMED_MORNING));
+
+  remember_death(friend, 5000);
+  char_from_room(friend);
+  char_to_room(friend, IN_ROOM(ch) == CELL ? HALL : CELL);
+  GET_HIT(friend) = 1;
+  /* Not without being called. */
+  run(do_morning, friend, "");
+  TEST_ASSERT_TRUE(IN_ROOM(friend) != IN_ROOM(ch));
+  run(do_morning, ch, "bram");
+  TEST_ASSERT_EQUAL_INT(1000, GET_MANA(ch));
+  TEST_ASSERT_TRUE(IN_ROOM(friend) != IN_ROOM(ch));
+  run(do_morning, friend, "");
+  TEST_ASSERT_TRUE(IN_ROOM(friend) == IN_ROOM(ch));
+  TEST_ASSERT_EQUAL_INT(10000, GET_EXP(friend));
+  TEST_ASSERT_EQUAL_INT(GET_MAX_HIT(friend) / 2, GET_HIT(friend));
+  TEST_ASSERT_EQUAL_INT(950, GET_MANA(ch));
+  TEST_ASSERT_TRUE(GET_LAST_POWER(ch, TIMED_MORNING) > 0);
+  /* Once for each death. */
+  run(do_morning, friend, "");
+  TEST_ASSERT_EQUAL_INT(10000, GET_EXP(friend));
+}
+
+static void test_the_end_of_a_life_ends_what_casters_do(void)
+{
+  struct char_data *ch = new_caster(PATH_ASCENDED, CLASS_DAWNCALLER, 47);
+
+  ch->char_specials.dawn = ch->char_specials.noon_rounds = ch->char_specials.debt_rounds = 2;
+  ch->char_specials.last_bargain = 1;
+  end_darklight(ch);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.dawn);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.noon_rounds);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.debt_rounds);
+  TEST_ASSERT_EQUAL_INT(0, ch->char_specials.last_bargain);
+}
+
 int main(void)
 {
   UNITY_BEGIN();
@@ -7143,5 +7470,17 @@ int main(void)
   RUN_TEST(test_the_death_of_the_marked_gives_solace);
   RUN_TEST(test_a_relentless_mark_moves_on_with_a_free_attack);
   RUN_TEST(test_the_end_of_a_life_ends_what_hunters_do);
+  RUN_TEST(test_the_casters_spells_grow_with_the_level);
+  RUN_TEST(test_darkfire_burns_as_what_is_resisted_less);
+  RUN_TEST(test_a_bargain_pays_for_spells_in_blood);
+  RUN_TEST(test_a_pact_is_sworn_once);
+  RUN_TEST(test_what_each_pact_does_to_darkfire);
+  RUN_TEST(test_a_debt_collects_a_quarter_of_the_damage);
+  RUN_TEST(test_a_last_bargain_is_free_and_costs_half);
+  RUN_TEST(test_first_light_heals_one_and_the_group_a_little);
+  RUN_TEST(test_every_fifth_spell_brings_the_dawn);
+  RUN_TEST(test_high_noon_blinds_enemies_and_heals_friends);
+  RUN_TEST(test_morning_brings_back_a_friend_and_what_they_lost);
+  RUN_TEST(test_the_end_of_a_life_ends_what_casters_do);
   return UNITY_END();
 }
