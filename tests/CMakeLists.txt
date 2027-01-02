@@ -459,6 +459,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
         ${MUD_SRCDIR}/darklight.c
         ${MUD_SRCDIR}/hunter.c
         ${MUD_SRCDIR}/caster.c
+        ${MUD_SRCDIR}/balance.c
         ${MUD_SRCDIR}/remort.c
         ${CMAKE_CURRENT_SOURCE_DIR}/test_quest.c
     )

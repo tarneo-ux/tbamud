@@ -61,7 +61,18 @@
 #define POWER_DAYBREAK         44
 #define POWER_HIGH_NOON        45
 #define POWER_MORNING          46
-#define NUM_CLASS_POWERS       47
+#define POWER_OPEN_HAND        47
+#define POWER_PALMS            48
+#define POWER_STILLNESS        49
+#define POWER_EMPTY_STEP       50
+#define POWER_QUIET_HEART      51
+#define POWER_STILL_POINT      52
+#define POWER_THOUGHTS         53
+#define POWER_THIRD_THOUGHT    54
+#define POWER_FORESIGHT        55
+#define POWER_PUPPET           56
+#define POWER_CLEAR_MIND       57
+#define NUM_CLASS_POWERS       58
 
 /* The elements in a spellblade's weapon: char_specials.imbued. */
 #define IMBUED_FIRE       (1 << 0)
@@ -82,6 +93,7 @@ void show_hybrid_score(struct char_data *ch);
 void end_hybrid_rounds(struct char_data *ch);
 int timed_power_wait(struct char_data *ch, int timed);
 bool timed_power_ready(struct char_data *ch, int timed);
+struct char_data *power_nearby(struct char_data *ch, int power);
 bool fights_group_of(struct char_data *tch, struct char_data *ch);
 bool has_hybrid_spell(struct char_data *ch, int spellnum);
 

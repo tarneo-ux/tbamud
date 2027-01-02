@@ -23,6 +23,7 @@
 #include "race.h"
 #include "hybrid.h"
 #include "caster.h"
+#include "balance.h"
 #include "fight.h"
 #include "mud_event.h"
 #include "quest.h"
@@ -87,7 +88,7 @@ int save_bonus(struct char_data *ch, int type)
   case SAVING_FORT:
     return bonus + ABILITY_MOD(GET_CON(ch));
   case SAVING_REFLEX:
-    return bonus + ABILITY_MOD(GET_DEX(ch));
+    return bonus + ABILITY_MOD(GET_DEX(ch)) + foresight_bonus(ch);
   default:
     return bonus + ABILITY_MOD(GET_WIS(ch));
   }
@@ -101,10 +102,10 @@ int spell_save_dc(struct char_data *ch, int level)
 {
   int ability = MAX(GET_INT(ch), GET_WIS(ch));
 
-  if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_WARLOCK(ch))
+  if (IS_MAGIC_USER(ch) || IS_SPELLBLADE(ch) || IS_RUNEGUARD(ch) || IS_WARLOCK(ch) || IS_PSION(ch))
     ability = GET_INT(ch);
   else if (IS_CLERIC(ch) || IS_PALADIN(ch) || IS_GRAVEWARDEN(ch) || IS_INQUISITOR(ch) ||
-      IS_DAWNCALLER(ch))
+      IS_DAWNCALLER(ch) || IS_MONK(ch))
     ability = GET_WIS(ch);
   else if (IS_THEURGE(ch))
     ability = ch->char_specials.casting_divine ? GET_WIS(ch) : GET_INT(ch);
@@ -148,9 +149,12 @@ bool saving_throw(struct char_data *ch, struct char_data *victim, int type, int 
   return saved;
 }
 
-/* Roll victim's saving throw against a spell ch cast at the given level. */
+/* Roll victim's saving throw against a spell ch cast at the given level. There is none
+ * against a psion's third thought. */
 bool mag_savingthrow(struct char_data *ch, struct char_data *victim, int type, int level)
 {
+  if (ch->char_specials.sure_thought && ch != victim && (IS_NPC(victim) || GET_LEVEL(victim) < LVL_IMMORT))
+    return FALSE;
   return saving_throw(ch, victim, type, spell_save_dc(ch, level), 0);
 }
 
@@ -589,6 +593,7 @@ int spell_damage_type(int spellnum)
   case SPELL_HARM:
   case SPELL_POWER_WORD_KILL:
   case SKILL_HARROW:
+  case SKILL_DARK_PALM:
     return DAMAGE_DEATH;
   case SPELL_SPIRIT_GUARDIANS:
   case SPELL_HOLY_WORD:
@@ -598,6 +603,7 @@ int spell_damage_type(int spellnum)
   case SKILL_DAYLIGHT:
   case SPELL_SUNLANCE:
   case SKILL_DAYBREAK:
+  case SKILL_LIGHT_PALM:
     return DAMAGE_HOLY;
   }
   return DAMAGE_NONE;
@@ -877,6 +883,9 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
   case SPELL_SUNLANCE:
     roll = one_roll(2 + level / 4, 6, level / 2);
     break;
+  case SPELL_MIND_THRUST:
+    roll = one_roll(2 + level * 10 / 32, 6, level / 2);
+    break;
 
     /* Multitarget spells: the damage of one hit */
   case SPELL_SCORCHING_RAY:
@@ -920,7 +929,7 @@ static int spell_damage_hit(int level, struct char_data *ch, struct char_data *v
     dam = add_confluence(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = add_spell_power(ch, spellnum, dam, rolled, sizeof(rolled));
     dam = reduce_spell_damage(victim, dam, rolled, sizeof(rolled));
-    raised = caster_spell_damage(ch, victim, spellnum, dam);
+    raised = thought_damage(ch, spellnum, caster_spell_damage(ch, victim, spellnum, dam));
     if (raised != dam && strlen(rolled) < sizeof(rolled))
       snprintf(rolled + strlen(rolled), sizeof(rolled) - strlen(rolled), ", raised to %d", raised);
     dam = raised;
@@ -1019,7 +1028,10 @@ static const struct {
     "A crackling storm whirls up around you.", "A crackling storm whirls up around $n." },
   /* warding_percent() has the percentage of this one. */
   { SPELL_RUNE_WARDING,        10, 10, 0,
-    "You carve a rune of warding, and it hums.", "The rune on $n's shield hums." }
+    "You carve a rune of warding, and it hums.", "The rune on $n's shield hums." },
+  /* On anyone but the psion this is half as strong. */
+  { SPELL_FORCE_WALL,          10,  5, 500,
+    "The air in front of you goes hard.", "The air in front of $n goes hard." }
 };
 #define NUM_SHIELDS  ((int) (sizeof(shields) / sizeof(shields[0])))
 #define SHIELD_HOURS 8
@@ -1154,9 +1166,9 @@ static void replace_shield(struct char_data *ch, int spellnum, int modifier)
   affect_to_char(ch, &af);
 }
 
-static void raise_shield(struct char_data *ch, int spellnum, int level)
+static void raise_shield(struct char_data *ch, int spellnum, int level, int percent)
 {
-  int i = find_shield(spellnum), points = shield_strength(spellnum, level);
+  int i = find_shield(spellnum), points = shield_strength(spellnum, level) * percent / 100;
 
   replace_shield(ch, spellnum, points);
   send_to_char(ch, "%s Your shield will absorb %d damage.\r\n", shields[i].to_char, points);
@@ -1432,7 +1444,7 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     if (!may_hinder(ch, victim))
       return;
     provoke(ch, victim);
-    if (race_is_unbound(victim)) {
+    if (cant_be_slowed(victim)) {
       act("Nothing can slow $N down.", FALSE, ch, 0, victim, TO_CHAR);
       act("$n's spell finds nothing in you to hold on to.", FALSE, ch, 0, victim, TO_VICT);
       return;
@@ -1622,7 +1634,18 @@ void mag_affects(int level, struct char_data *ch, struct char_data *victim,
     if (victim != ch)
       send_to_char(ch, "That spell can only protect the one who casts it.\r\n");
     else
-      raise_shield(ch, spellnum, level);
+      raise_shield(ch, spellnum, level, 100);
+    return;
+
+  case SPELL_FORCE_WALL:
+    /* A friend's own shield may be the better one. */
+    if (victim != ch && (shield_points(victim) >= shield_strength(spellnum, level) / 2 || mirror_images(victim))) {
+      act("$N is better protected as $E is.", FALSE, ch, 0, victim, TO_CHAR);
+      return;
+    }
+    raise_shield(victim, spellnum, level, victim == ch ? 100 : 50);
+    if (victim != ch)
+      act("You put a wall between $N and the world.", FALSE, ch, 0, victim, TO_CHAR);
     return;
 
   case SPELL_MIRROR_IMAGE:

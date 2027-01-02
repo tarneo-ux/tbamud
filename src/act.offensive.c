@@ -22,6 +22,7 @@
 #include "mud_event.h"
 #include "quest.h"
 #include "race.h"
+#include "hybrid.h"
 #include "hunter.h"
 #include "constants.h"
 #include "shop.h"
@@ -372,7 +373,7 @@ ACMD(do_bash)
   percent = rand_number(1, 101);	/* 101% is a complete failure */
   prob = race_bash_chance(vict, GET_SKILL(ch, SKILL_BASH));
 
-  if (MOB_FLAGGED(vict, MOB_NOBASH))
+  if (MOB_FLAGGED(vict, MOB_NOBASH) || has_power(vict, POWER_EMPTY_STEP))
     percent = 101;
 
   if (percent > prob) {

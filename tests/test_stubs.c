@@ -425,6 +425,11 @@ STUB_ACMD(do_debt)
 STUB_ACMD(do_lastbargain)
 STUB_ACMD(do_noon)
 STUB_ACMD(do_morning)
+STUB_ACMD(do_palm)
+STUB_ACMD(do_stillpoint)
+STUB_ACMD(do_thought)
+STUB_ACMD(do_puppet)
+STUB_ACMD(do_clearmind)
 STUB_ACMD(do_hcontrol)
 STUB_ACMD(do_help)
 STUB_ACMD(do_helpcheck)
@@ -883,6 +888,16 @@ __attribute__((weak)) void end_caster_spell(struct char_data *ch, bool cast, boo
 __attribute__((weak)) void first_light(struct char_data *ch, struct char_data *victim, int level)
 { (void)ch; (void)victim; (void)level; }
 __attribute__((weak)) int darkfire_damage_type(struct char_data *victim) { (void)victim; return 0; }
+/* balance.c */
+__attribute__((weak)) int mind_mana(int spellnum, int level) { (void)spellnum; (void)level; return 0; }
+__attribute__((weak)) int thought_mana(struct char_data *ch, int spellnum, int mana) { (void)ch; (void)spellnum; return mana; }
+__attribute__((weak)) int thought_damage(struct char_data *ch, int spellnum, int dam) { (void)ch; (void)spellnum; return dam; }
+__attribute__((weak)) void begin_psion_spell(struct char_data *ch, int spellnum) { (void)ch; (void)spellnum; }
+__attribute__((weak)) void end_psion_spell(struct char_data *ch, int spellnum, bool cast) { (void)ch; (void)spellnum; (void)cast; }
+__attribute__((weak)) int dazzle_penalty(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) void open_hand_dice(int level, int *num, int *size) { (void)level; *num = 1; *size = 2; }
+__attribute__((weak)) int foresight_bonus(struct char_data *ch) { (void)ch; return 0; }
+__attribute__((weak)) bool cant_be_slowed(struct char_data *ch) { (void)ch; return FALSE; }
 
 __attribute__((weak)) bool last_rune_holds(struct char_data *ch, int dam) { (void)ch; (void)dam; return FALSE; }
 __attribute__((weak)) int aura_save_bonus(struct char_data *ch) { (void)ch; return 0; }
@@ -897,6 +912,9 @@ __attribute__((weak)) int burn_mana(struct char_data *ch, struct char_data *vict
 { (void)ch; (void)victim; (void)level; return 0; }
 __attribute__((weak)) bool out_of_mana(struct char_data *ch) { (void)ch; return FALSE; }
 __attribute__((weak)) void end_sanctuary(struct char_data *ch, struct char_data *victim) { (void)ch; (void)victim; }
+
+/* darklight.c */
+__attribute__((weak)) int yielded_gain(struct char_data *ch, int gain) { (void)ch; return gain; }
 
 /* comm.c */
 __attribute__((weak)) void perform_act(const char *orig, struct char_data *ch, struct obj_data *obj,

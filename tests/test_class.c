@@ -347,6 +347,51 @@ void test_remort_casters_are_like_magic_users(void)
     }
 }
 
+/* A monk is armored like a thief, but never holds a weapon. A psion is a magic user. */
+void test_the_monk_and_the_psion(void)
+{
+    struct char_data ch;
+    struct player_special_data player;
+    struct obj_data obj;
+
+    memset(&ch, 0, sizeof(ch));
+    memset(&player, 0, sizeof(player));
+    memset(&obj, 0, sizeof(obj));
+    ch.player_specials = &player;
+    TEST_ASSERT_EQUAL_INT(CLASS_MONK, parse_class('k'));
+    TEST_ASSERT_EQUAL_INT(CLASS_PSION, parse_class('o'));
+    TEST_ASSERT_TRUE(is_remort_class(CLASS_MONK));
+    TEST_ASSERT_TRUE(is_remort_class(CLASS_PSION));
+    TEST_ASSERT_EQUAL_INT(base_attack_bonus(CLASS_WARRIOR, 50), base_attack_bonus(CLASS_MONK, 50));
+    TEST_ASSERT_EQUAL_INT(25, base_attack_bonus(CLASS_PSION, 50));
+    TEST_ASSERT_EQUAL_INT(27, base_save_bonus(CLASS_MONK, SAVING_REFLEX, 50));
+    TEST_ASSERT_EQUAL_INT(27, base_save_bonus(CLASS_PSION, SAVING_WILL, 50));
+    TEST_ASSERT_EQUAL_INT(level_exp(CLASS_WARRIOR, 40), level_exp(CLASS_MONK, 40));
+    TEST_ASSERT_EQUAL_INT(level_exp(CLASS_MAGIC_USER, 40), level_exp(CLASS_PSION, 40));
+
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_WARRIOR);
+    GET_CLASS(&ch) = CLASS_MONK;
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_MAGIC_USER);
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_PSION;
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+
+    memset(&obj, 0, sizeof(obj));
+    GET_OBJ_TYPE(&obj) = ITEM_WEAPON;
+    SET_BIT_AR(GET_OBJ_WEAR(&obj), ITEM_WEAR_WIELD);
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_MONK;
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    memset(&obj, 0, sizeof(obj));
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_MONK);
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+    GET_CLASS(&ch) = CLASS_PSION;
+    TEST_ASSERT_FALSE(invalid_class(&ch, &obj));
+    SET_BIT_AR(GET_OBJ_EXTRA(&obj), ITEM_ANTI_PSION);
+    TEST_ASSERT_TRUE(invalid_class(&ch, &obj));
+}
+
 /* =========================================================
  * main
  * ========================================================= */
@@ -399,5 +444,6 @@ int main(void)
     RUN_TEST(test_hybrids_have_their_own_item_flags);
     RUN_TEST(test_hunters_use_a_thiefs_items);
     RUN_TEST(test_remort_casters_are_like_magic_users);
+    RUN_TEST(test_the_monk_and_the_psion);
     return UNITY_END();
 }

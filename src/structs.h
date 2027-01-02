@@ -162,8 +162,10 @@
 #define CLASS_INQUISITOR  11   /**< PC Class Inquisitor: thief and cleric */
 #define CLASS_WARLOCK     12   /**< PC Class Warlock: magic user who bargains */
 #define CLASS_DAWNCALLER  13   /**< PC Class Dawncaller: cleric and magic user */
+#define CLASS_MONK        14   /**< PC Class Monk: fights with bare hands */
+#define CLASS_PSION       15   /**< PC Class Psion: fights with thoughts */
 /** Total number of available PC Classes */
-#define NUM_CLASSES	  14
+#define NUM_CLASSES	  16
 
 /* How a character who remorted has answered the darklight. Player files store
  * these numbers. remort.c has the choice, and darklight.c what comes of it. */
@@ -510,8 +512,10 @@
 #define ITEM_ANTI_INQUISITOR  32   /**< Not usable by inquisitors */
 #define ITEM_ANTI_WARLOCK     33   /**< Not usable by warlocks */
 #define ITEM_ANTI_DAWNCALLER  34   /**< Not usable by dawncallers */
+#define ITEM_ANTI_MONK        35   /**< Not usable by monks */
+#define ITEM_ANTI_PSION       36   /**< Not usable by psions */
 /** Total number of item flags */
-#define NUM_ITEM_FLAGS    35
+#define NUM_ITEM_FLAGS    37
 
 /* Modifier constants used with obj affects ('A' fields) */
 #define APPLY_NONE              0	/**< No effect			*/
@@ -1109,6 +1113,19 @@ struct char_special_data
   ubyte dawn;       /**< Spells that a dawncaller has cast toward daybreak. */
   ubyte noon_rounds; /**< Rounds left of a dawncaller's high noon. */
   room_vnum noon_room; /**< Where that noon is. */
+  ubyte palm_wait;  /**< Rounds until a monk's next palm. */
+  ubyte last_palm;  /**< SIDE_ of the palm that the other one makes a stillness with. */
+  ubyte stillness;  /**< Rounds left of a monk's stillness. */
+  ubyte still_point; /**< Rounds left that nothing can touch a monk. */
+  ubyte dazzled;    /**< Rounds left of missing more, after a light palm. */
+  ubyte thought;    /**< SIDE_ that a psion leans to. */
+  ubyte same_side;  /**< Powers a psion has used on an enemy from that side. */
+  bool third_thought; /**< A psion's next power on an enemy is a third thought. */
+  bool sure_thought; /**< The power being used is one, and there is no saving throw. */
+  ubyte clear_mind; /**< Rounds left in which each of them is one. */
+  ubyte puppet_wait; /**< Rounds until a psion can make the next puppet. */
+  ubyte puppet_rounds; /**< Rounds left of being a puppet. */
+  long puppet_of;   /**< Script id of the psion who holds the strings. */
 
   int carry_weight; /**< Carried weight */
   byte carry_items; /**< Number of items carried */
@@ -1130,7 +1147,9 @@ struct char_special_data
 #define TIMED_LAST_BARGAIN  8
 #define TIMED_HIGH_NOON     9
 #define TIMED_MORNING       10
-#define NUM_TIMED_POWERS    11
+#define TIMED_STILL_POINT   11
+#define TIMED_CLEAR_MIND    12
+#define NUM_TIMED_POWERS    13
 
 /** A skill or spell that someone who remorted brought from an earlier life. */
 struct remembered_ability

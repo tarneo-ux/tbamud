@@ -29,6 +29,7 @@
 #include "hybrid.h"
 #include "darklight.h"
 #include "caster.h"
+#include "balance.h"
 
 #define HIT_POINT_MANA          2   /* What a bargain pays for one hit point. */
 #define DEEP_DARKFIRE_PERCENT   15
@@ -270,7 +271,7 @@ void caster_spell_effects(struct char_data *ch, struct char_data *victim, int sp
 
   if (has_power(ch, POWER_PACT) && GET_PACT(ch) == PACT_CHAINS && !DEAD(victim) &&
       GET_POS(victim) > POS_DEAD && IN_ROOM(victim) == IN_ROOM(ch) && !victim->char_specials.slowed &&
-      !race_is_unbound(victim) && rand_number(1, 100) <= CHAINS_CHANCE) {
+      !cant_be_slowed(victim) && rand_number(1, 100) <= CHAINS_CHANCE) {
     victim->char_specials.slowed = SLOWED_ROUNDS;
     act("Chains of dark fire drag at $N!", FALSE, ch, 0, victim, TO_CHAR);
     act("Chains of dark fire drag at you!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);

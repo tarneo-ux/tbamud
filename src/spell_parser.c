@@ -24,6 +24,7 @@
 #include "hybrid.h"
 #include "hunter.h"
 #include "caster.h"
+#include "balance.h"
 
 #define SINFO spell_info[spellnum]
 
@@ -128,7 +129,9 @@ static int high_mage_cost(struct char_data *ch, int cost)
   return cost * 100 / (100 + 5 * MIN(10, GET_LEVEL(ch) - 30));
 }
 
-int mag_manacost(struct char_data *ch, int spellnum) {
+/* What a spell costs ch, before what a psion thinks about it. */
+static int base_manacost(struct char_data *ch, int spellnum)
+{
   int cost;
 
   /* A racial spell never gets cheaper, unless ch's class knows it too. */
@@ -136,6 +139,10 @@ int mag_manacost(struct char_data *ch, int spellnum) {
     return race_mana_cost(ch, SINFO.mana_max);
 
   /* What a shield absorbs follows from its mana, so it never gets cheaper. */
+  if (spellnum == SPELL_FORCE_WALL)
+    return race_mana_cost(ch, high_mage_cost(ch, shield_mana(spellnum, GET_LEVEL(ch))));
+  if ((cost = mind_mana(spellnum, GET_LEVEL(ch))) > 0)
+    return race_mana_cost(ch, high_mage_cost(ch, cost));
   if (is_shield_spell(spellnum))
     return race_mana_cost(ch, shield_mana(spellnum, GET_LEVEL(ch)));
   if ((cost = hybrid_spell_mana(spellnum, GET_LEVEL(ch))) > 0)
@@ -149,6 +156,11 @@ int mag_manacost(struct char_data *ch, int spellnum) {
 
   /* Mirror images do a shield's work, and don't get cheaper either. */
   return spellnum == SPELL_MIRROR_IMAGE ? cost : confluence_mana(ch, spellnum, high_mage_cost(ch, cost));
+}
+
+int mag_manacost(struct char_data *ch, int spellnum)
+{
+  return thought_mana(ch, spellnum, base_manacost(ch, spellnum));
 }
 
 static char *obfuscate_spell(const char *unobfuscated) {
@@ -658,8 +670,10 @@ bool cast_known_spell(struct char_data *ch, struct char_data *tch,
   /* cast spell returns 1 on success; subtract mana & set waitstate */
   ch->char_specials.casting_divine = is_divine_spell(spellnum);
   counts = begin_caster_spell(ch, spellnum);
+  begin_psion_spell(ch, spellnum);
   cast = cast_spell(ch, tch, tobj, spellnum);
   ch->char_specials.casting_divine = FALSE;
+  end_psion_spell(ch, spellnum, cast != 0);
   if (!cast) {
     end_caster_spell(ch, FALSE, FALSE);
     return FALSE;
@@ -1322,6 +1336,12 @@ void mag_assign_spells(void) {
   spello(SPELL_SUNLANCE, "sunlance", 0, 0, 0, POS_FIGHTING,
   TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
 
+  spello(SPELL_MIND_THRUST, "mind thrust", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_NOT_SELF, TRUE, MAG_DAMAGE, NULL);
+
+  spello(SPELL_FORCE_WALL, "force wall", 0, 0, 0, POS_FIGHTING,
+  TAR_CHAR_ROOM, FALSE, MAG_AFFECTS, "The air in front of you is only air again.");
+
   spello(SPELL_FIRST_LIGHT, "first light", 0, 0, 0, POS_FIGHTING,
   TAR_CHAR_ROOM, FALSE, MAG_MANUAL, NULL);
 
@@ -1401,5 +1421,7 @@ void mag_assign_spells(void) {
   skillo(SKILL_DAYLIGHT, "daylight");
   skillo(SKILL_DAYBREAK, "daybreak");
   skillo(SKILL_DEBT, "debt");
+  skillo(SKILL_DARK_PALM, "dark palm");
+  skillo(SKILL_LIGHT_PALM, "light palm");
 }
 

@@ -488,6 +488,8 @@ const char *extra_bits[] = {
   "ANTI_INQUISITOR",
   "ANTI_WARLOCK",
   "ANTI_DAWNCALLER",
+  "ANTI_MONK",
+  "ANTI_PSION",
   "\n"
 };
 

@@ -17,6 +17,7 @@
 
 /* The two paths */
 int undead_attitude(struct char_data *mob, struct char_data *vict);
+int yielded_gain(struct char_data *ch, int gain);
 int darklight_damage(struct char_data *ch, struct char_data *victim, int dam);
 void darklight_kill(struct char_data *killer, struct char_data *victim);
 

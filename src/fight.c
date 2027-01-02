@@ -27,6 +27,7 @@
 #include "darklight.h"
 #include "hunter.h"
 #include "caster.h"
+#include "balance.h"
 #include "fight.h"
 #include "shop.h"
 #include "quest.h"
@@ -74,6 +75,7 @@ static int defense_used = 0;
 #define PARTIAL_DODGE (MAX_SKILLS + 1)
 #define MIRROR_IMAGE_STRUCK (MAX_SKILLS + 2)
 #define SHROUDED (MAX_SKILLS + 3)
+#define TURNED_ASIDE (MAX_SKILLS + 4)
 
 /* The hit points at which update_pos() finds someone dead. */
 #define KILLED_AT (-11)
@@ -773,6 +775,11 @@ static void defense_message(struct char_data *ch, struct char_data *victim, int 
     act("$n strikes at a shadow, and you are not in it!", FALSE, ch, 0, victim, TO_VICT);
     act("$n strikes at a shadow, and $N is not in it!", FALSE, ch, 0, victim, TO_NOTVICT);
     break;
+  case TURNED_ASIDE:
+    act("$N moves one hand, and your blow goes past $M!", FALSE, ch, 0, victim, TO_CHAR);
+    act("You move one hand, and $n's blow goes past you!", FALSE, ch, 0, victim, TO_VICT);
+    act("$N moves one hand, and $n's blow goes past $M!", FALSE, ch, 0, victim, TO_NOTVICT);
+    break;
   case MIRROR_IMAGE_STRUCK:
     act("You strike a mirror image of $N, which bursts!", FALSE, ch, 0, victim, TO_CHAR);
     act("$n strikes one of your mirror images, which bursts!", FALSE, ch, 0, victim, TO_VICT | TO_SLEEP);
@@ -849,7 +856,8 @@ static int reduce_weapon_damage(struct char_data *victim, int dam, int attacktyp
   bool skill = attacktype > MAX_SPELLS && attacktype <= MAX_SKILLS && attacktype != SKILL_TURN_UNDEAD &&
     attacktype != SKILL_DISCHARGE && attacktype != SKILL_SHATTER && attacktype != SKILL_HARROW &&
     attacktype != SKILL_HALLOW && attacktype != SKILL_FINAL_REST && attacktype != SKILL_DAYLIGHT &&
-    attacktype != SKILL_DAYBREAK && attacktype != SKILL_DEBT;
+    attacktype != SKILL_DAYBREAK && attacktype != SKILL_DEBT && attacktype != SKILL_DARK_PALM &&
+    attacktype != SKILL_LIGHT_PALM;
 
   if (dam < 2 || !(IS_WEAPON(attacktype) || skill))
     return dam;
@@ -915,6 +923,9 @@ static int apply_damage(struct char_data *ch, struct char_data *victim, int dam,
 
   /* You can't damage an immortal! */
   if (!IS_NPC(victim) && ((GET_LEVEL(victim) >= LVL_IMMORT) && PRF_FLAGGED(victim, PRF_NOHASSLE)))
+    dam = 0;
+  /* Or a monk at the still point. */
+  if (ch != victim && is_untouchable(victim))
     dam = 0;
 
   attacker_was_pet = ch != victim && is_player_pet(ch);
@@ -1226,6 +1237,7 @@ int attack_bonus(struct char_data *ch)
     bonus += base_attack_bonus(GET_CLASS(ch), GET_LEVEL(ch));
   if (ch->char_specials.blinded)
     bonus -= TRICK_PENALTY;
+  bonus += foresight_bonus(ch) - dazzle_penalty(ch);
 
   return bonus;
 }
@@ -1277,10 +1289,11 @@ int level_damage(struct char_data *ch)
   return missing > 0 ? (missing + 5) / 10 : 0;
 }
 
-/* What Strength, damroll and a monster's level add to every hit. */
+/* What Strength, damroll and a monster's level add to every hit. A monk strikes with
+ * Dexterity, if that is better. */
 int damage_bonus(struct char_data *ch)
 {
-  return str_app[GET_STR(ch)].todam + GET_DAMROLL(ch) + level_damage(ch);
+  return str_app[IS_MONK(ch) ? MAX(GET_STR(ch), GET_DEX(ch)) : GET_STR(ch)].todam + GET_DAMROLL(ch) + level_damage(ch);
 }
 
 /* The dice ch rolls for a hit: the weapon's, or bare hands. A monster's own dice
@@ -1295,6 +1308,8 @@ void damage_dice(struct char_data *ch, int *num, int *size)
   } else if (IS_NPC(ch) && !ch->char_specials.disarmed) {
     *num = ch->mob_specials.damnodice;
     *size = ch->mob_specials.damsizedice;
+  } else if (IS_MONK(ch)) {
+    open_hand_dice(GET_LEVEL(ch), num, size);
   } else {
     *num = 1;
     *size = 3;
@@ -1529,7 +1544,7 @@ void answer_blow(struct char_data *victim, struct char_data *attacker)
     /* Damage can set off scripts, which may end the spell. */
     spellnum = shield->spell;
     if (damage(victim, attacker, dice(1, 6) + level / 5, spellnum) > 0 && can_answer(victim, attacker)) {
-      if (spellnum == SPELL_ICE_SHIELD && !race_is_unbound(attacker) && rand_number(1, 100) <= 12) {
+      if (spellnum == SPELL_ICE_SHIELD && !cant_be_slowed(attacker) && rand_number(1, 100) <= 12) {
         act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_CHAR);
         act("The cold slows you down!", FALSE, victim, 0, attacker, TO_VICT | TO_SLEEP);
         act("The cold slows $N down!", FALSE, victim, 0, attacker, TO_NOTVICT);
@@ -1663,7 +1678,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
   diceroll = rand_number(1, 20);
 
   /* Someone asleep is always hit. */
-  dam = !AWAKE(victim) || attack_roll_hits(diceroll, bonus, victim_ac);
+  dam = !AWAKE(victim) || is_untouchable(ch) || attack_roll_hits(diceroll, bonus, victim_ac);
 
   /* A high enough roll threatens a critical hit, and is one if a second attack
    * roll hits too. A backstab or circle already multiplies its damage. */
@@ -1684,7 +1699,7 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
 
   /* Show both sides the roll if debugging is on, for judging the numbers. */
   if (debug) {
-    const char *result = !AWAKE(victim) ? "automatic hit" : dam ? "hit" : "miss";
+    const char *result = !AWAKE(victim) || is_untouchable(ch) ? "automatic hit" : dam ? "hit" : "miss";
 
     send_to_char(ch, "\t2[You roll %d%+d = %d against armor class %d: %s]\tn\r\n",
       diceroll, bonus, diceroll + bonus, victim_ac, result);
@@ -1705,6 +1720,8 @@ static void attack(struct char_data *ch, struct char_data *victim, int type, int
     defense = meet_blow(ch, victim);
   if (dam && !stab_mult && !defense && shroud_hides(victim))
     defense = SHROUDED;
+  if (dam && !stab_mult && !defense && stillness_turns_blow(victim))
+    defense = TURNED_ASIDE;
   if (dam && (!defense || defense_halves(defense)) && image_takes_blow(victim))
     defense = MIRROR_IMAGE_STRUCK;
   if (defense && !defense_halves(defense))
@@ -1827,6 +1844,9 @@ static void extra_attacks(struct char_data *ch, struct char_data *victim)
     if (IS_NPC(ch) ? (i == 0 && GET_LEVEL(ch) >= MOB_SECOND_ATTACK_LEVEL) : skill_works(ch, skills[i]))
       attack(ch, victim, TYPE_UNDEFINED, (i + 1) * EXTRA_ATTACK_PENALTY);
   }
+
+  if (still_fighting(ch, victim) && ch->char_specials.stillness)
+    attack(ch, victim, TYPE_UNDEFINED, EXTRA_ATTACK_PENALTY);
 
   if (still_fighting(ch, victim) && affected_by_spell(ch, SPELL_HASTE))
     attack(ch, victim, TYPE_UNDEFINED, EXTRA_ATTACK_PENALTY);
